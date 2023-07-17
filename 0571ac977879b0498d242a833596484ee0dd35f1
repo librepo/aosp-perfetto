@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "979b02df_0f8eaf6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "This also fixes:\n\nBug: 290798988\n\nPlease include that as well (or mark 290798988 as a duplicate of 290799105)",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1894d674_b86393c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ecbdba_49170ddd",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2236,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "`GetTriggerMode(tracing_session-\u003econfig.trigger_config())`\n\notherwise the code will misbehave with `use_clone_snapshot_if_available: true`",
+      "range": {
+        "startLine": 2236,
+        "startChar": 6,
+        "endLine": 2236,
+        "endChar": 61
+      },
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2bbb5e_956cd7b7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3701,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "Please add a comment that explains what\u0027s happening here with a link to the bugs.",
+      "range": {
+        "startLine": 3698,
+        "startChar": 0,
+        "endLine": 3701,
+        "endChar": 0
+      },
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5823c07e_8609af48",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "and b/290798988",
+      "range": {
+        "startLine": 1488,
+        "startChar": 63,
+        "endLine": 1488,
+        "endChar": 74
+      },
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023fd920_e8e14a6d",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1530,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "Nit: \n\n`EXPECT_THAT(orig_session-\u003ereceived_triggers, ElementsAre(Field(\u0026TriggerInfo::trigger_name, trigger_name)))` (untested)\n\nor at least let\u0027s avoid yoda comparison (go/noyoda) :-)",
+      "range": {
+        "startLine": 1528,
+        "startChar": 0,
+        "endLine": 1530,
+        "endChar": 0
+      },
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a4fa05_0b6f7d3b",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "Nit: this does not capture anything, I think",
+      "range": {
+        "startLine": 1552,
+        "startChar": 36,
+        "endLine": 1552,
+        "endChar": 37
+      },
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ef74f7d_030019f0",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1562,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-17T18:14:12Z",
+      "side": 1,
+      "message": "What expectation are we waiting for? producer-\u003eWaitForFlush() should wait until we receive a flush, right?\n\nAnything else? (If so, maybe could you add a comment, otherwise I\u0027d suggest removing this).",
+      "range": {
+        "startLine": 1562,
+        "startChar": 4,
+        "endLine": 1562,
+        "endChar": 53
+      },
+      "revId": "0571ac977879b0498d242a833596484ee0dd35f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
