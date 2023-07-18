@@ -144,7 +144,7 @@ export async function addLatencyTracks(engine: Engine):
     id: uuidv4(),
     engineId: engine.id,
     kind: EventLatencyTrack.kind,
-    trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+    trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
     name: 'Chrome Scroll Input Latencies',
     config: {baseTable: baseTable},
     trackGroup: SCROLLING_TRACK_GROUP,
