@@ -56,6 +56,26 @@ enum Status {
   Done,
 }
 
+function shallowEquals(a: any, b: any) {
+  if (a === b) {
+    return true;
+  }
+  if (a === undefined || b === undefined) {
+    return false;
+  }
+  for (const key of Object.keys(a)) {
+    if (a[key] !== b[key]) {
+      return false;
+    }
+  }
+  for (const key of Object.keys(b)) {
+    if (a[key] !== b[key]) {
+      return false;
+    }
+  }
+  return true;
+}
+
 class VegaWrapper {
   private dom: Element;
   private _spec?: string;
@@ -86,10 +106,11 @@ class VegaWrapper {
   }
 
   set data(value: VegaViewData) {
-    if (this._data !== value) {
-      this._data = value;
-      this.updateView();
+    if (this._data === value || shallowEquals(this._data, value)) {
+      return;
     }
+    this._data = value;
+    this.updateView();
   }
 
   private updateView() {
@@ -134,6 +155,7 @@ class VegaWrapper {
       for (const [key, value] of Object.entries(this._data)) {
         this.view.data(key, value);
       }
+      console.log('update data');
 
       const pending = this.view.runAsync();
       pending
