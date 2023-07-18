@@ -16,6 +16,24 @@
       "message": "Okay the API/ABI and overall machinery I\u0027m convinced about.\nThe only thing I\u0027d like to have a chat together is: do we need the macros?\nTHe more I look into them the more I start getting the feeling (and hope) that we can turn that into inline C functions.\n\nBut very likely you\u0027ll destroy my dreams in 10 minutes with a couple of \"how would you handle this then?\"\n\nLet\u0027s setup some time to go through this together",
       "revId": "bd25c96b1747ed72d02153ae57cafdb1f00036f0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad27799f_ba57a7ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 37
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-18T13:26:52Z",
+      "side": 1,
+      "message": "Discussed offline: we agreed on a simpler implementation that doesn\u0027t require many internal macros, but doesn\u0027t support the low-level ABI.",
+      "parentUuid": "dfce299d_fb3d062d",
+      "revId": "bd25c96b1747ed72d02153ae57cafdb1f00036f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

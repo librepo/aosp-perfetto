@@ -661,6 +661,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ad8182_09fa102c",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-18T13:26:52Z",
+      "side": 1,
+      "message": "Most of the internal macros have been removed in the last version.",
+      "parentUuid": "89f2a9cc_37b6c86f",
+      "range": {
+        "startLine": 313,
+        "startChar": 8,
+        "endLine": 313,
+        "endChar": 52
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85b383b_f394d8e3",
@@ -708,6 +732,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44ea3bc1_89b5df2c",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-18T13:26:52Z",
+      "side": 1,
+      "message": "Most of the internal macros have been removed in the last version.",
+      "parentUuid": "c76c46bb_ff44277c",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 57
+      },
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eea5166_baf80c5a",
@@ -739,6 +787,24 @@
       "side": 1,
       "message": "Yep, or maybe there\u0027s a simpler solution if we accept some limitation.",
       "parentUuid": "1eea5166_baf80c5a",
+      "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d6ca5c2_c0cd2411",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 29
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-18T13:26:52Z",
+      "side": 1,
+      "message": "Most of the internal macros have been removed in the last version.",
+      "parentUuid": "20b7d9e6_cee72586",
       "revId": "e43ad35b50918415a3c82fa0f87dcaef8da67152",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
