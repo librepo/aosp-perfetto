@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ae39254_99a31b86",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T15:32:56Z",
+      "side": 1,
+      "message": "Please move these back. Keeping these in the .h file was intentional as you will break inlining (and thus avx). You should be able to see this by running the benchmarks.",
+      "range": {
+        "startLine": 55,
+        "startChar": 10,
+        "endLine": 85,
+        "endChar": 67
+      },
+      "revId": "857366ee59222a0b5be84f42bcf78590b8c4e546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
