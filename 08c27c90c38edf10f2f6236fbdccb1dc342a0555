@@ -16,6 +16,23 @@
       "message": "Hey Sami, I don\u0027t have permissions to run try jobs or land changes. Can you do this for me (as well as reviewing)?",
       "revId": "08c27c90c38edf10f2f6236fbdccb1dc342a0555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f432fa4d_296cab75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1897755
+      },
+      "writtenOn": "2023-07-18T21:09:13Z",
+      "side": 1,
+      "message": "Ping! PTAL",
+      "revId": "08c27c90c38edf10f2f6236fbdccb1dc342a0555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
