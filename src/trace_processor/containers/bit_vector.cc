@@ -329,5 +329,58 @@ BitVector BitVector::IntersectRange(uint32_t range_start,
   return std::move(builder).Build();
 }
 
+BitVector::Builder::Builder(uint32_t size, uint32_t skip)
+    : words_(BlockCount(size) * Block::kWords),
+      global_bit_offset_(skip),
+      size_(size),
+      skipped_blocks_(skip / Block::kBits) {
+  PERFETTO_CHECK(global_bit_offset_ <= size_);
+}
+
+void BitVector::Builder::Append(bool value) {
+  PERFETTO_DCHECK(global_bit_offset_ < size_);
+
+  words_[global_bit_offset_ / BitWord::kBits] |=
+      static_cast<uint64_t>(value) << global_bit_offset_ % BitWord::kBits;
+  global_bit_offset_++;
+}
+
+void BitVector::Builder::AppendWord(uint64_t word) {
+  PERFETTO_DCHECK(global_bit_offset_ % BitWord::kBits == 0);
+  PERFETTO_DCHECK(global_bit_offset_ + BitWord::kBits <= size_);
+
+  words_[global_bit_offset_ / BitWord::kBits] = word;
+  global_bit_offset_ += BitWord::kBits;
+}
+
+BitVector BitVector::Builder::Build() && {
+  if (size_ == 0)
+    return BitVector();
+
+  std::vector<uint32_t> counts(BlockCount(size_));
+  PERFETTO_CHECK(skipped_blocks_ < counts.size());
+  for (uint32_t i = skipped_blocks_ + 1; i < counts.size(); ++i) {
+    counts[i] = counts[i - 1] +
+                ConstBlock(&words_[Block::kWords * (i - 1)]).CountSetBits();
+  }
+  return BitVector(std::move(words_), std::move(counts), size_);
+}
+
+uint32_t BitVector::Builder::BitsInCompleteWordsUntilFull() {
+  uint32_t next_word = WordCount(global_bit_offset_);
+  uint32_t end_word = WordFloor(size_);
+  uint32_t complete_words = next_word < end_word ? end_word - next_word : 0;
+  return complete_words * BitWord::kBits;
+}
+
+uint32_t BitVector::Builder::BitsUntilWordBoundaryOrFull() {
+  if (global_bit_offset_ == 0 && size_ < BitWord::kBits) {
+    return size_;
+  }
+  uint8_t word_bit_offset = global_bit_offset_ % BitWord::kBits;
+  return std::min(BitsUntilFull(),
+                  (BitWord::kBits - word_bit_offset) % BitWord::kBits);
+}
+
 }  // namespace trace_processor
 }  // namespace perfetto
