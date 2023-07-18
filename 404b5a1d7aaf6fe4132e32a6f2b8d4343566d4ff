@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad26d152_92937a90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T17:48:45Z",
+      "side": 1,
+      "message": "Partially addressed comments, subsequent upload to address max delay metrics properly.",
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27654587_36af5c89",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-07-18T10:21:37Z",
       "side": 1,
       "message": "This shouldn\u0027t be based on InputLatency but rather\n\nEventLatency event_type \u003d \"TOUCH_MOVE\"\n\n(they should be equivalent if you could do a double check that would be good)",
+      "range": {
+        "startLine": 121,
+        "startChar": 24,
+        "endLine": 121,
+        "endChar": 48
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5c1d976_d3d77bc6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T17:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27654587_36af5c89",
       "range": {
         "startLine": 121,
         "startChar": 24,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faa2e88e_a832e9f8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T17:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86fe336d_53c9cb67",
+      "range": {
+        "startLine": 206,
+        "startChar": 13,
+        "endLine": 206,
+        "endChar": 30
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ec4247d_72478685",
@@ -60,6 +125,30 @@
       "writtenOn": "2023-07-18T10:21:37Z",
       "side": 1,
       "message": "Total Frames feels a bit undefined to me without my expert knowledge.\n\n\"Total device frames\"?\n\"Total possible frames\"?\n\"Total Vsyncs within Scrolling period\"?\n\"Total frames within Scrolling period\"?\n\nI think it is important we make it clear what these things are and how they relate.",
+      "range": {
+        "startLine": 207,
+        "startChar": 13,
+        "endLine": 207,
+        "endChar": 25
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c72f329_0b1db184",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T17:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ec4247d_72478685",
       "range": {
         "startLine": 207,
         "startChar": 13,
@@ -93,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02492440_3296d213",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T17:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4eb2fc6_0098bb3a",
+      "range": {
+        "startLine": 208,
+        "startChar": 12,
+        "endLine": 208,
+        "endChar": 35
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5c8f49b_144175ae",
@@ -116,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d17608c_a21cd791",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T17:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5c8f49b_144175ae",
+      "range": {
+        "startLine": 209,
+        "startChar": 13,
+        "endLine": 209,
+        "endChar": 27
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70fd921b_e9d85e75",
@@ -129,6 +266,30 @@
       "writtenOn": "2023-07-18T10:21:37Z",
       "side": 1,
       "message": "nit: Janky Frame Percentage (Total Janky Frames / Total Chrome Presented Frames)\n\nThe brackets make it clear what we\u0027re computing here.",
+      "range": {
+        "startLine": 213,
+        "startChar": 15,
+        "endLine": 213,
+        "endChar": 37
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53ba69d1_9034fd77",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T17:48:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70fd921b_e9d85e75",
       "range": {
         "startLine": 213,
         "startChar": 15,
