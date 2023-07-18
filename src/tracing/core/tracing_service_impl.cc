@@ -1140,7 +1140,8 @@ void TracingServiceImpl::ChangeTraceConfig(ConsumerEndpointImpl* consumer,
            instance_it != ds_instances.end(); ++instance_it) {
         if (instance_it->first == it->second.producer_id &&
             instance_it->second.data_source_name ==
-                cfg_data_source.config().name()) {
+                cfg_data_source.config().name() &&
+            instance_it->second.instance_id == it->second.descriptor.id()) {
           already_setup = true;
           break;
         }
