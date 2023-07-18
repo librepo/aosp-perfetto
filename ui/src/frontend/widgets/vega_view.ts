@@ -16,6 +16,8 @@ import m from 'mithril';
 import * as vega from 'vega';
 import * as vegaLite from 'vega-lite';
 
+import {Disposable} from '../../base/disposable';
+import {SimpleResizeObserver} from '../../base/resize_observer';
 import {getErrorMessage} from '../../common/errors';
 import {raf} from '../../core/raf_scheduler';
 
@@ -56,6 +58,26 @@ enum Status {
   Done,
 }
 
+function shallowEquals(a: any, b: any) {
+  if (a === b) {
+    return true;
+  }
+  if (a === undefined || b === undefined) {
+    return false;
+  }
+  for (const key of Object.keys(a)) {
+    if (a[key] !== b[key]) {
+      return false;
+    }
+  }
+  for (const key of Object.keys(b)) {
+    if (a[key] !== b[key]) {
+      return false;
+    }
+  }
+  return true;
+}
+
 class VegaWrapper {
   private dom: Element;
   private _spec?: string;
@@ -86,9 +108,17 @@ class VegaWrapper {
   }
 
   set data(value: VegaViewData) {
-    if (this._data !== value) {
-      this._data = value;
-      this.updateView();
+    if (this._data === value || shallowEquals(this._data, value)) {
+      return;
+    }
+    this._data = value;
+    this.updateView();
+  }
+
+  onResize() {
+    if (this.view) {
+      console.log('onResize');
+      this.view.resize();
     }
   }
 
@@ -180,12 +210,16 @@ class VegaWrapper {
 
 export class VegaView implements m.ClassComponent<VegaViewAttrs> {
   private wrapper?: VegaWrapper;
+  private resize?: Disposable;
 
   oncreate({dom, attrs}: m.CVnodeDOM<VegaViewAttrs>) {
     const wrapper = new VegaWrapper(dom.firstElementChild!);
     wrapper.spec = attrs.spec;
     wrapper.data = attrs.data;
     this.wrapper = wrapper;
+    this.resize = new SimpleResizeObserver(dom, () => {
+      wrapper.onResize();
+    });
   }
 
   onupdate({attrs}: m.CVnodeDOM<VegaViewAttrs>) {
@@ -196,6 +230,10 @@ export class VegaView implements m.ClassComponent<VegaViewAttrs> {
   }
 
   onremove() {
+    if (this.resize) {
+      this.resize.dispose();
+      this.resize = undefined;
+    }
     if (this.wrapper) {
       this.wrapper.dispose();
       this.wrapper = undefined;

@@ -22,6 +22,7 @@ import {trackRegistry} from '../frontend/track_registry';
 import {
   Command,
   EngineProxy,
+  MetricVisualization,
   PluginContext,
   PluginInfo,
   Store,
@@ -195,6 +196,17 @@ export class PluginManager {
       const tracePlugin = ctx.tracePlugin;
       if (tracePlugin && tracePlugin.commands) {
         return tracePlugin.commands();
+      } else {
+        return [];
+      }
+    });
+  }
+
+  metricVisualizations(): MetricVisualization[] {
+    return Array.from(this.contexts.values()).flatMap((ctx) => {
+      const tracePlugin = ctx.tracePlugin;
+      if (tracePlugin && tracePlugin.metricVisualizations) {
+        return tracePlugin.metricVisualizations();
       } else {
         return [];
       }
