@@ -33,6 +33,23 @@
       "message": "Ping! PTAL",
       "revId": "08c27c90c38edf10f2f6236fbdccb1dc342a0555",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8155ef18_1805daa2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-07-18T23:46:17Z",
+      "side": 1,
+      "message": "Thanks for the fix!",
+      "revId": "08c27c90c38edf10f2f6236fbdccb1dc342a0555",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
