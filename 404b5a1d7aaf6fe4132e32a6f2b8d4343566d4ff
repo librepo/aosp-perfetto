@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ab6d815_3b09d8d0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-18T18:24:23Z",
+      "side": 1,
+      "message": "Could we use two-space offset?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f58bfb4_20ca36f3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-18T18:24:23Z",
+      "side": 1,
+      "message": "Let\u0027s prefer to use NULL over -1 when we don\u0027t have data.\n\n(as it\u0027s too easy to confuse -1 with a meaningful value)",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 60
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27654587_36af5c89",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
         "patchSetId": 5
