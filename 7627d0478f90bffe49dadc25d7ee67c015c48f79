@@ -16,6 +16,23 @@
       "message": "Sami, I hit some errors when uploading my previous Perfetto CL because some of the presubmits crash on Windows. This CL disables those presubmits on Windows. Fixing them would be better, but perhaps not worth it.",
       "revId": "7627d0478f90bffe49dadc25d7ee67c015c48f79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d96d4aec_369d1ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-07-18T23:54:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7627d0478f90bffe49dadc25d7ee67c015c48f79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
