@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34222868_d568efba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:30:40Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "6b8d7cfd69210ff01d49747fb7fe9c1cabf1619b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca2cdd2_b529fd8a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/timestamps.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:30:40Z",
+      "side": 1,
+      "message": "All of these seem important to be builtin functions. Thoughts on that?",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 39
+      },
+      "revId": "6b8d7cfd69210ff01d49747fb7fe9c1cabf1619b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4877c07c_75856dd7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/timestamps.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:30:40Z",
+      "side": 1,
+      "message": "nit: for consistency with everything else, can you keep these upper case?",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 27
+      },
+      "revId": "6b8d7cfd69210ff01d49747fb7fe9c1cabf1619b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
