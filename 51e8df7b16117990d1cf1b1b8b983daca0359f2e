@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f7b593_f242ead8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1a7dfb_3f24cad8",
+      "revId": "51e8df7b16117990d1cf1b1b8b983daca0359f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65f280a0_7e554aa0",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-07-18T08:57:24Z",
       "side": 1,
       "message": "Can you add a comment?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 14
+      },
+      "revId": "51e8df7b16117990d1cf1b1b8b983daca0359f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559a01f4_afdb10bc",
+        "filename": "src/trace_processor/perfetto_sql/engine/created_table_function.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65f280a0_7e554aa0",
       "range": {
         "startLine": 35,
         "startChar": 2,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e34352fb_20d175d9",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:16:00Z",
+      "side": 1,
+      "message": "They cannot and should not. These are only intended for testing so live here and they cannot live in the anonymous namespace because of complaints from the compiler.",
+      "parentUuid": "030f5cc7_de635b5d",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 1
+      },
+      "revId": "51e8df7b16117990d1cf1b1b8b983daca0359f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9291f36_5d8c539f",
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4993e4e_f4b85e65",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9291f36_5d8c539f",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 58
+      },
+      "revId": "51e8df7b16117990d1cf1b1b8b983daca0359f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f78bb7_6434de5b",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-07-18T08:57:24Z",
       "side": 1,
       "message": "Can you add a comment describing this struct, or change the name to something more verbose?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 15
+      },
+      "revId": "51e8df7b16117990d1cf1b1b8b983daca0359f2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1a8c98_e002927e",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-18T21:16:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f78bb7_6434de5b",
       "range": {
         "startLine": 88,
         "startChar": 2,
