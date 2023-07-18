@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f9bd7b_021ae174",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T22:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac61beba_077e4af8",
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af9e3cc9_290f71cd",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-07-13T08:15:58Z",
       "side": 1,
       "message": "We should export only the functions which are needed (and we should think about the right names and the right shape for them).",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 6
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "176dd249_c1f8da0d",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T22:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af9e3cc9_290f71cd",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b982307_94d427de",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T22:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59b51598_739ae3e5",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 289,
+        "endChar": 1
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "197413b6_51643083",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-07-13T08:15:58Z",
       "side": 1,
       "message": "This can go into its own file (slice_details.ts).",
+      "range": {
+        "startLine": 291,
+        "startChar": 16,
+        "endLine": 291,
+        "endChar": 29
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a90809_8a8f0a14",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T22:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "197413b6_51643083",
       "range": {
         "startLine": 291,
         "startChar": 16,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c68b982_da1a0376",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T22:11:07Z",
+      "side": 1,
+      "message": "This sounds reasonable - perhaps out of scope for the plugin and this patch as we won\u0027t be using it. As such I have moved this logic back to the chrome_slice_details_tab.ts.",
+      "parentUuid": "e2c0bee8_3435da8d",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 447,
+        "endChar": 1
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ddba063_5239946e",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-07-13T08:15:58Z",
       "side": 1,
       "message": "This is the key thing here — we should only export it and treat the rest of arg-related stuff as an implementation detail.\n\nAlso the arg-related stuff deserves to be put into its own file.",
+      "range": {
+        "startLine": 449,
+        "startChar": 0,
+        "endLine": 461,
+        "endChar": 0
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae758eda_0247ff3b",
+        "filename": "ui/src/frontend/chrome_slice_details_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-18T22:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ddba063_5239946e",
       "range": {
         "startLine": 449,
         "startChar": 0,
