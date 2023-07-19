@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c302b38_6f35e832",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-19T13:42:11Z",
+      "side": 1,
+      "message": "can you please copy over the comment (or parts thereof) that explains this section from what I wrote in https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2646926/comment/4d18bf0b_0723178c/.\n\nOtherwise it\u0027s unclear what this is doing in this file, or/and how it relates to perfetto boot tracing.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "135d5f977245b804471bb7e9175fddb9f54a0ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "603a3c52_b272a41d",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-19T13:42:11Z",
+      "side": 1,
+      "message": "My understanding was that if perfetto is involved, we shouldn\u0027t need this rule at all. perfetto will do the atrace sysprop cleanups if the config specifies at least one atrace_category since it\u0027ll invoke `atrace --userspace-only --async-start \u003ccategories\u003e` at the beginning and `atrace --userspace-only --async-stop` at the end.\n\nSo you\u0027d have something like:\n```\ndata_sources: {\n  config: {\n    name: \"linux.ftrace\"\n    ftrace_config: {\n      compact_sched: { enabled: true }\n      ftrace_events: \"sched/sched_switch\"\n      ftrace_events: \"sched/sched_waking\"\n\n      atrace_categories: \"ss\"\n      atrace_categories: \"pm\"\n      # other categories that the currently-hardcoded \"802922\" \n      # setprop decodes to, or even a wider list if desired\n    }\n  }\n}\n```\n\nAnd perfetto would go through the normal codepaths to set up and reset the `debug.atrace.tags.enableflags` sysprop. AND, if boottrace is involved, then the hardcoded early-enable above actually enables the atrace categories earlier -\u003e perfetto\u0027s setup is effectively a nop, but the teardown is still clean and perfetto accurately tracks what atrace categories are on itself.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 43
+      },
+      "revId": "135d5f977245b804471bb7e9175fddb9f54a0ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d23f446b_e48253d7",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-19T13:42:11Z",
+      "side": 1,
+      "message": "Fine as is, but to check: is the reason for using `init.svc.perfetto_trace_on_boot` instead of `persist.debug.perfetto.boottrace` to avoid re-evaluating the rule if a person is trying to enable perfetto tracing for the /next/ boot (instead of going through a separately-declared \"trigger\" rule as we do with `perfetto_maybe_trace_on_boot` above)?",
+      "range": {
+        "startLine": 141,
+        "startChar": 83,
+        "endLine": 141,
+        "endChar": 124
+      },
+      "revId": "135d5f977245b804471bb7e9175fddb9f54a0ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
