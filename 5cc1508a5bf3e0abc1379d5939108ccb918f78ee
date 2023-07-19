@@ -39,6 +39,30 @@
       },
       "revId": "5cc1508a5bf3e0abc1379d5939108ccb918f78ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4fba6f_5b1936e9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-07-19T10:44:51Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "09a95efc_cbd0ffce",
+      "range": {
+        "startLine": 1124,
+        "startChar": 9,
+        "endLine": 1124,
+        "endChar": 12
+      },
+      "revId": "5cc1508a5bf3e0abc1379d5939108ccb918f78ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
