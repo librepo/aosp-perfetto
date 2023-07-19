@@ -33,6 +33,24 @@
       "message": "Nit: The type assertion raised red flags for me, even though it\u0027s harmless in this case. Could we avoid?\n\nSomething like this:\n\n```suggestion\n    const isDebuggable \u003d (\u0027isDebuggable\u0027 in config) \u0026\u0026 confg.isDebuggable;\n```",
       "revId": "c5a6fc582db03f5cdcab9251a3f7c86cda66ef21",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ce7e6b_71f2199f",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-19T17:36:53Z",
+      "side": 1,
+      "message": "good point, done!",
+      "parentUuid": "a683475e_22b15b74",
+      "revId": "c5a6fc582db03f5cdcab9251a3f7c86cda66ef21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
