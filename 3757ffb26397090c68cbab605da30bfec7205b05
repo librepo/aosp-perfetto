@@ -63,6 +63,30 @@
       },
       "revId": "3757ffb26397090c68cbab605da30bfec7205b05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751f77e7_50838d59",
+        "filename": "test/cts/perfetto_device_preparer.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 2009127
+      },
+      "writtenOn": "2023-07-19T07:42:58Z",
+      "side": 1,
+      "message": "I guess you misunderstan my comment.\nI mentioned about \"!\"",
+      "parentUuid": "50ee8f2f_9eab48b5",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "3757ffb26397090c68cbab605da30bfec7205b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
