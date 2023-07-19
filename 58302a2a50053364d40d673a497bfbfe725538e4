@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fee8384_b70604fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T19:31:52Z",
+      "side": 1,
+      "message": "Next upload to include max delay changes.",
+      "revId": "58302a2a50053364d40d673a497bfbfe725538e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51b7932a_fc7ef0bd",
@@ -14,6 +31,30 @@
       "writtenOn": "2023-07-18T18:24:23Z",
       "side": 1,
       "message": "frame",
+      "range": {
+        "startLine": 89,
+        "startChar": 45,
+        "endLine": 89,
+        "endChar": 46
+      },
+      "revId": "58302a2a50053364d40d673a497bfbfe725538e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "469e9f35_5e9caca7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T19:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b7932a_fc7ef0bd",
       "range": {
         "startLine": 89,
         "startChar": 45,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25c2607b_daf2beaf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T19:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d09ac0ef_35895d52",
+      "range": {
+        "startLine": 90,
+        "startChar": 24,
+        "endLine": 90,
+        "endChar": 25
+      },
+      "revId": "58302a2a50053364d40d673a497bfbfe725538e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da02aca2_f757d9ba",
@@ -60,6 +125,30 @@
       "writtenOn": "2023-07-18T18:24:23Z",
       "side": 1,
       "message": "Let\u0027s avoid the one-letter aliases (here the names are short enough that we can use it directly)",
+      "range": {
+        "startLine": 104,
+        "startChar": 19,
+        "endLine": 104,
+        "endChar": 20
+      },
+      "revId": "58302a2a50053364d40d673a497bfbfe725538e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75368c42_cef41691",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T19:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da02aca2_f757d9ba",
       "range": {
         "startLine": 104,
         "startChar": 19,
@@ -93,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9ed257f_b24e0f3c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T19:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb15f00a_6dc928db",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 106,
+        "endChar": 33
+      },
+      "revId": "58302a2a50053364d40d673a497bfbfe725538e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "175ff01a_09b705dd",
@@ -116,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15b58646_9cfc998f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T19:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "175ff01a_09b705dd",
+      "range": {
+        "startLine": 166,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 9
+      },
+      "revId": "58302a2a50053364d40d673a497bfbfe725538e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a0510fe_5933219e",
@@ -129,6 +266,30 @@
       "writtenOn": "2023-07-18T18:24:23Z",
       "side": 1,
       "message": "Duration?",
+      "range": {
+        "startLine": 257,
+        "startChar": 7,
+        "endLine": 257,
+        "endChar": 21
+      },
+      "revId": "58302a2a50053364d40d673a497bfbfe725538e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e0f97af_bfa31c9c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T19:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a0510fe_5933219e",
       "range": {
         "startLine": 257,
         "startChar": 7,
