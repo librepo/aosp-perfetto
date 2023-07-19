@@ -415,6 +415,30 @@
       },
       "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6369d8f3_58c6da6f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-07-19T20:06:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306bef4c_41fb6eec",
+      "range": {
+        "startLine": 220,
+        "startChar": 10,
+        "endLine": 220,
+        "endChar": 58
+      },
+      "revId": "404b5a1d7aaf6fe4132e32a6f2b8d4343566d4ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
