@@ -22,6 +22,30 @@
       },
       "revId": "4b5c6e5892fcdb36be42b9150e3da3af42cafc3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5de71bd3_3b4cae66",
+        "filename": "test/cts/Android.bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1955624
+      },
+      "writtenOn": "2023-07-19T18:53:06Z",
+      "side": 1,
+      "message": "Who needs soong to parse this when we have you?\n\nVery nice catch! Thanks!",
+      "parentUuid": "80bf91cf_16248eaf",
+      "range": {
+        "startLine": 59,
+        "startChar": 32,
+        "endLine": 59,
+        "endChar": 33
+      },
+      "revId": "4b5c6e5892fcdb36be42b9150e3da3af42cafc3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
