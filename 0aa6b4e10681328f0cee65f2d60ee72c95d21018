@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5e2a7e_b5ba1b9f",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-19T18:34:44Z",
+      "side": 1,
+      "message": "Please update this comment.",
+      "range": {
+        "startLine": 55,
+        "startChar": 80,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "0aa6b4e10681328f0cee65f2d60ee72c95d21018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
