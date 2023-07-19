@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744e064f_271d5a86",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-19T10:39:14Z",
+      "side": 1,
+      "message": "Name `FromInternal` doesn\u0027t work, as it seems like it is from something internal. even InternalFrom would be better. Why do we need to mention the fact that it is an implementation detail in the name?",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 31
+      },
+      "revId": "197e107be0b2d07db3441b09b160f7be3e09511a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db3d7db_e8a8dd83",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-19T10:39:14Z",
+      "side": 1,
+      "message": "Can you add a comment (or move the comment from constructor) and also explain what is the purpose of this class?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "197e107be0b2d07db3441b09b160f7be3e09511a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887ffb21_1dd049d3",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-19T10:39:14Z",
+      "side": 1,
+      "message": "Can you add a comment? Also, can you use /*name\u003d*/ or something similar to determine what are the uint32_ts?",
+      "range": {
+        "startLine": 137,
+        "startChar": 2,
+        "endLine": 137,
+        "endChar": 66
+      },
+      "revId": "197e107be0b2d07db3441b09b160f7be3e09511a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
