@@ -33,6 +33,24 @@
       "message": "Can we also do this for the builtin functions + have a presubmit check?",
       "revId": "535c2ca19b17955362633774133a632a81103880",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7e64b8d_79954696",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-19T16:40:14Z",
+      "side": 1,
+      "message": "Do we have a list of built-in functions anywhere?\n\nIn general, as far as callsites are concerned, I don\u0027t think that we can have a presubmit check here without a SQL parser / AST.",
+      "parentUuid": "f09d40db_bad1845a",
+      "revId": "535c2ca19b17955362633774133a632a81103880",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
