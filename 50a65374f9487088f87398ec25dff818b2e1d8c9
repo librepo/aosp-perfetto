@@ -50,6 +50,24 @@
       "message": "Nit: Could we use Anchor here instead - should be a straight swap.\n\n```suggestion\n    return m(Anchor, {id, href}, m(\u0027h2\u0027, label));\n```",
       "revId": "50a65374f9487088f87398ec25dff818b2e1d8c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf4ced8_9c5cb14f",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-19T17:38:13Z",
+      "side": 1,
+      "message": "thanks :) Done.",
+      "parentUuid": "969250b8_497bebb0",
+      "revId": "50a65374f9487088f87398ec25dff818b2e1d8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
