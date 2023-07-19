@@ -16,6 +16,40 @@
       "message": "ptal, thanks!",
       "revId": "50a65374f9487088f87398ec25dff818b2e1d8c9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d29179_152546e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-19T07:24:20Z",
+      "side": 1,
+      "message": "Very nice!",
+      "revId": "50a65374f9487088f87398ec25dff818b2e1d8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969250b8_497bebb0",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-19T07:24:20Z",
+      "side": 1,
+      "message": "Nit: Could we use Anchor here instead - should be a straight swap.\n\n```suggestion\n    return m(Anchor, {id, href}, m(\u0027h2\u0027, label));\n```",
+      "revId": "50a65374f9487088f87398ec25dff818b2e1d8c9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
