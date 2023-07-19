@@ -59,6 +59,10 @@ cc_test {
         ":CtsPerfettoProducerApp",
         ":CtsPerfettoReleaseApp",
         ":CtsPerfettoDebuggableApp",
+<<<<<<< HEAD   (d4482a Fix duplicated `data` field)
+=======
+        ":CtsPerfettoReporterApp",
+>>>>>>> BRANCH (5c8d32 [DO NOT MERGE] Fix duplicated `data` field)
         "perfetto_device_preparer.sh",
   ],
   stl: "libc++_static",
