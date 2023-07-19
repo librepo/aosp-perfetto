@@ -39,6 +39,30 @@
       },
       "revId": "3757ffb26397090c68cbab605da30bfec7205b05",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ee8f2f_9eab48b5",
+        "filename": "test/cts/perfetto_device_preparer.sh",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1955624
+      },
+      "writtenOn": "2023-07-19T07:39:09Z",
+      "side": 1,
+      "message": "You are right, the square brackets aren\u0027t needed. Sorry for that! I\u0027ve just uploaded a newer patch set.",
+      "parentUuid": "df7cf575_cfa6ec97",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 7
+      },
+      "revId": "3757ffb26397090c68cbab605da30bfec7205b05",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
