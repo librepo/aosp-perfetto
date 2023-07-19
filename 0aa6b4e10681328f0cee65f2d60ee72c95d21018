@@ -22,6 +22,30 @@
       },
       "revId": "0aa6b4e10681328f0cee65f2d60ee72c95d21018",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6c03c3f_f5ef23ba",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-19T19:56:20Z",
+      "side": 1,
+      "message": "Done. How do I invoke these tests locally? https://source.corp.google.com/h/chrome-internal/codesearch/chrome/src/+/refs/branch-heads/5719:third_party/perfetto/src/trace_processor/importers/ftrace/thread_state_tracker_unittest.cc",
+      "parentUuid": "1e5e2a7e_b5ba1b9f",
+      "range": {
+        "startLine": 55,
+        "startChar": 80,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "0aa6b4e10681328f0cee65f2d60ee72c95d21018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
