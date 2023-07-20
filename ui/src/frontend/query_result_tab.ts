@@ -134,14 +134,11 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
     const viewId = uuidToViewName(uuid);
     // Assuming that the query results come from a SELECT query, try creating a
     // view to allow us to reuse it for further queries.
-    const hasValidQueryResponse =
-        this.queryResponse && this.queryResponse.error === undefined;
-    const sqlQuery = hasValidQueryResponse ?
-        this.queryResponse!.lastStatementSql :
-        this.config.query;
+    // TODO(altimin): This should get the actual query that was used to
+    // generate the results from the SQL query iterator.
     try {
-      const createViewResult =
-          await this.engine.query(`create view ${viewId} as ${sqlQuery}`);
+      const createViewResult = await this.engine.query(
+          `create view ${viewId} as ${this.config.query}`);
       if (createViewResult.error()) {
         // If it failed, do nothing.
         return '';
