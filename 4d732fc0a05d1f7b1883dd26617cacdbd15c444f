@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "496978db_6a061bfd",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-20T18:53:37Z",
+      "side": 1,
+      "message": "\u003e should all the \u003d\u003d here be !\u003d?\n\nOf course, done.\n\n\u003e (if above is true, are we missing a test for the case of deleting more than one chunk at a time? 😊)\n\nDefinitely, I\u0027ll do that in the next version",
+      "parentUuid": "f7fbd6eb_e0aa52fa",
+      "range": {
+        "startLine": 310,
+        "startChar": 43,
+        "endLine": 310,
+        "endChar": 45
+      },
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3740a362_78c03a96",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 1
@@ -54,6 +78,24 @@
       "writtenOn": "2023-07-20T17:22:06Z",
       "side": 1,
       "message": "Is it not (do we need to fix the TODO)? Can we DCHECK this or something?",
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88bf0380_38722e7f",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-20T18:53:37Z",
+      "side": 1,
+      "message": "\u003e Is it not (do we need to fix the TODO)?\n\nThis was mostly a question for you: are we guaranteed that chunks are deleted in order? Are chunks in the buffer in sequence order (or are they just ordered in the index)?",
+      "parentUuid": "3740a362_78c03a96",
       "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -83,6 +125,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fb70bdc_fc016030",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-20T18:53:37Z",
+      "side": 1,
+      "message": "\u003e Either way, we should probably update this comment, e.g. \"We track the last deleted but fully read chunk of each sequence to avoid spuriously setting previous_packet_dropped when the sequence was pushed out entirely from the buffer during a session.\"\n\nDone\n\n\u003e I\u0027m just wondering if it would make sense not to set previous_packet_dropped for the very first recorded packet in each sequence anymore -- I think the tracking you\u0027re adding would allow for that.\n\nI hadn\u0027t considered that, it would be nice. Let me see if it\u0027s easily doable.",
+      "parentUuid": "cf13c5ad_86d6c216",
+      "range": {
+        "startLine": 490,
+        "startChar": 5,
+        "endLine": 491,
+        "endChar": 12
+      },
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "002bceef_45c079da",
         "filename": "src/tracing/core/trace_buffer.h",
         "patchSetId": 1
@@ -94,6 +160,30 @@
       "writtenOn": "2023-07-20T17:22:06Z",
       "side": 1,
       "message": "Did you consider an alternative where we simply track whenever we completed the read of a chunk for each sequence?\n\ni.e. whenever ReadNextPacketInChunk() reads the last packet of a chunk successfully, update a \"last_chunk_read_successfully_[{sequence_id, writer_id}]\" to the chunk\u0027s id, and check that whenever we move from one sequence to the next in ReadNextTracePacket()?\n\nIt\u0027s probably a little more tracking overhead but maybe simpler? Though maybe I\u0027m forgetting an edge case where that won\u0027t work 😊",
+      "range": {
+        "startLine": 677,
+        "startChar": 7,
+        "endLine": 677,
+        "endChar": 43
+      },
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32fc541_5521abb1",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-20T18:53:37Z",
+      "side": 1,
+      "message": "I did, but I thought I would have to touch too many places in ReadNextTracePacket(). Also I would need to set that only if a chunk was read entirely.\n\nLet me try, thank you very much for you input!",
+      "parentUuid": "002bceef_45c079da",
       "range": {
         "startLine": 677,
         "startChar": 7,
