@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42fd85ea_a1555638",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:24:43Z",
+      "side": 1,
+      "message": "Thanks! Just a few comments, but this is looking really close now 😊.\n\nNote: you\u0027ll need to rebase on main (or master).",
+      "revId": "d448b01ff07258c1f9412ef26295f2c5a881af62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e9a43fb_21bd419d",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:24:43Z",
+      "side": 1,
+      "message": "Nit: Extra whitespace.",
+      "range": {
+        "startLine": 45,
+        "startChar": 26,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "d448b01ff07258c1f9412ef26295f2c5a881af62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d86a4bc_7aa73e87",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 13
+      },
+      "lineNbr": 682,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:24:43Z",
+      "side": 1,
+      "message": "It looks like the changes here mean that the track group DOM elements hide the canvas, so anything rendered to the canvas is no longer visible. \n\nCheck out the track groups in the default Android example and you\u0027ll see the difference.\n\nI think it\u0027s because you\u0027re using some opaque colours where transparent ones were used before.\n\nI\u0027d put some dedicated \"track group\" elements in our colour palette, as it would be nice to be able to control these separately from the other elements - something like:\n\n```\n  --collapsed-background: hsla(190, 49%, 97%, 1);\n  --collapsed-transparent: hsla(190, 49%, 97%, 0);\n  --expanded-background: hsl(215, 22%, 19%);\n  --expanded-transparent: hsl(215, 22%, 19%, 0);\n```\n\nNote: it would be nice to keep the pale blue colour here rather than the grey (at least in light mode).",
+      "revId": "d448b01ff07258c1f9412ef26295f2c5a881af62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12df2ed7_f81f52bf",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:24:43Z",
+      "side": 1,
+      "message": "Probably a merge conflict/issue but make sure to remove this diff as the `if (this.width \u003e TRACK_SHELL_WIDTH) {` check is important!",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 5
+      },
+      "revId": "d448b01ff07258c1f9412ef26295f2c5a881af62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b1cfa3_c18388d8",
+        "filename": "ui/src/frontend/overview_timeline_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:24:43Z",
+      "side": 1,
+      "message": "```suggestion\n    ctx.fillStyle \u003d BORDER_COLOR;\n```",
+      "revId": "d448b01ff07258c1f9412ef26295f2c5a881af62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

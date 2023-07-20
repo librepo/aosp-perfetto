@@ -202,6 +202,24 @@
       "message": "Nit: Remove this import. Probably a merge conflict issue but it was causing a build error for me.",
       "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7988a09f_a2688d62",
+        "filename": "ui/src/frontend/gridline_helper.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:24:43Z",
+      "side": 1,
+      "message": "When rebasing you\u0027ll probably have another merge conflict, but I\u0027d just accept as much of the current (main branch) as possible.",
+      "parentUuid": "324cb375_c5394c0c",
+      "revId": "af184216a688c1720d04bd31b5cfe6970582d253",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
