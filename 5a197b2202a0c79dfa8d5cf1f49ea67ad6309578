@@ -33,6 +33,23 @@
       "message": "neat, thanks! :)",
       "revId": "5a197b2202a0c79dfa8d5cf1f49ea67ad6309578",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddf8a04_685eeaa0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-20T16:54:04Z",
+      "side": 1,
+      "message": "Thanks! \n\nA couple of optional suggestions w.r.t. styling:\n- Could we increase the column-gap in pf-form a bit? Probably to 8px or something similar. Current 4px seems to be too small.\n- Could we add margin: 2px to pf-popup-content?",
+      "revId": "5a197b2202a0c79dfa8d5cf1f49ea67ad6309578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
