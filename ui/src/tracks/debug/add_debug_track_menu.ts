@@ -16,7 +16,9 @@ import m from 'mithril';
 
 import {EngineProxy} from '../../common/engine';
 import {Button} from '../../frontend/widgets/button';
-import {Form, FormButtonBar, FormLabel} from '../../frontend/widgets/form';
+import {FormLabel} from '../../frontend/widgets/form';
+import {PopupPosition} from '../../frontend/widgets/popup';
+import {PopupForm} from '../../frontend/widgets/popup_form';
 import {Select} from '../../frontend/widgets/select';
 import {TextInput} from '../../frontend/widgets/text_input';
 
@@ -104,7 +106,20 @@ export class AddDebugTrackMenu implements
       ];
     };
     return m(
-        Form,
+        PopupForm,
+        {
+          onSubmit: () => {
+            addDebugTrack(
+                vnode.attrs.engine,
+                vnode.attrs.sqlViewName,
+                this.name,
+                this.sliceColumns,
+                vnode.attrs.columns);
+          },
+          trigger: m(Button, {label: 'Show debug track', minimal: true}),
+          position: PopupPosition.Top,
+          submitLabel: 'Show',
+        },
         m(FormLabel,
           {for: 'track_name',
           },
@@ -124,22 +139,6 @@ export class AddDebugTrackMenu implements
         renderSelect('ts'),
         renderSelect('dur'),
         renderSelect('name'),
-        m(
-            FormButtonBar,
-            m(Button, {
-              label: 'Show',
-              dismissPopup: true,
-              onclick: (e: Event) => {
-                e.preventDefault();
-                addDebugTrack(
-                    vnode.attrs.engine,
-                    vnode.attrs.sqlViewName,
-                    this.name,
-                    this.sliceColumns,
-                    vnode.attrs.columns);
-              },
-            }),
-            ),
     );
   }
 }
