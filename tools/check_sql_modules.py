@@ -81,6 +81,13 @@ def main():
                       'Prefer CREATE PERFETTO FUNCTION instead.')
         errors.append('Offending file: %s' % path)
 
+      # Ban the use of CREATE_FUNCTION.
+      if 'create_function' in line.casefold():
+        errors.append(
+            'CREATE_FUNCTION is deprecated in trace processor. '
+            'Prefer CREATE PERFETTO FUNCTION ... RETURNS TABLE instead.')
+        errors.append('Offending file: %s' % path)
+
   sys.stderr.write("\n".join(errors))
   sys.stderr.write("\n")
   return 0 if not errors else 1

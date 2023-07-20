@@ -343,9 +343,8 @@ ON experimental_thread_executing_span_graph(parent_id);
 -- @column is_leaf            Whether this span is the leaf in the slice tree.
 -- @column depth              Tree depth from |root_id|
 -- @column root_id            Thread state id used to start the recursion. Helpful for SQL JOINs
-SELECT CREATE_VIEW_FUNCTION(
-'EXPERIMENTAL_THREAD_EXECUTING_SPAN_DESCENDANTS(root_id INT)',
-'
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_descendants(root_id INT)
+RETURNS TABLE(
   parent_id LONG,
   id LONG,
   ts LONG,
@@ -369,8 +368,7 @@ SELECT CREATE_VIEW_FUNCTION(
   is_leaf INT,
   depth INT,
   root_id INT
-',
-'
+) AS
 WITH chain AS (
   SELECT
     *,
@@ -386,8 +384,7 @@ WITH chain AS (
   FROM experimental_thread_executing_span_graph graph
   JOIN chain ON chain.id = graph.parent_id
 )
-SELECT * FROM chain
-');
+SELECT * FROM chain;
 
 -- All thread_executing_spans that are ancestors of |leaf_id|
 --
@@ -416,9 +413,8 @@ SELECT * FROM chain
 -- @column is_leaf            Whether this span is the leaf in the slice tree.
 -- @column height             Tree height from |leaf_id|
 -- @column leaf_id            Thread state id used to start the recursion. Helpful for SQL JOINs
-SELECT CREATE_VIEW_FUNCTION(
-'EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(leaf_id INT)',
-'
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_ancestors(leaf_id INT)
+RETURNS TABLE(
   parent_id LONG,
   id LONG,
   ts LONG,
@@ -442,8 +438,7 @@ SELECT CREATE_VIEW_FUNCTION(
   is_leaf INT,
   height INT,
   leaf_id INT
-',
-'
+) AS
 WITH
 chain AS (
   SELECT
