@@ -38,6 +38,39 @@ export interface Command {
   callback: (...args: any[]) => void;
 }
 
+export interface MetricVisualization {
+  // The name of the metric e.g. 'android_camera'
+  metric: string;
+
+  // A vega or vega-lite visualisation spec.
+  // The data from the metric under path will be exposed as a
+  // datasource named "metric" in Vega(-Lite)
+  spec: string;
+
+  // A path index into the metric.
+  // For example if the metric returns the folowing protobuf:
+  // {
+  //   foo {
+  //     bar {
+  //       baz: { name: "a" }
+  //       baz: { name: "b" }
+  //       baz: { name: "c" }
+  //     }
+  //   }
+  // }
+  // That becomes the following json:
+  // { "foo": { "bar": { "baz": [
+  //  {"name": "a"},
+  //  {"name": "b"},
+  //  {"name": "c"},
+  // ]}}}
+  // And given path = ["foo", "bar", "baz"]
+  // We extract:
+  // [ {"name": "a"}, {"name": "b"}, {"name": "c"} ]
+  // And pass that to the vega(-lite) visualization.
+  path: string[];
+}
+
 // All trace plugins must implement this interface.
 export interface TracePlugin extends Disposable {
   commands?: () => Command[];
@@ -46,6 +79,9 @@ export interface TracePlugin extends Disposable {
   // potential tracks. Zero or more of the provided tracks may be
   // instantiated depending on the users choices.
   tracks?: () => Promise<TrackInfo[]>;
+
+  // Visualisations
+  metricVisualizations?: () => MetricVisualization[];
 }
 
 // This interface defines what a plugin factory should look like.
