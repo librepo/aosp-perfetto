@@ -90,15 +90,16 @@ GROUP BY utid;
 CREATE VIEW internal_fork_sleep_state
 AS
 SELECT
-  MIN(thread_state.id) AS id,
-  thread_state.ts,
-  thread_state.dur,
-  thread_state.state,
-  thread_state.blocked_function,
-  thread_state.utid
-FROM thread_state
-WHERE dur != -1 AND (state = 'S' OR state = 'D')
-GROUP BY utid;
+  MIN(s.id) AS id,
+  s.ts,
+  s.dur,
+  s.state,
+  s.blocked_function,
+  s.utid
+FROM internal_sleep_state s
+JOIN internal_runnable_state r
+  ON s.utid = r.utid AND (s.ts + s.dur = r.ts)
+GROUP BY s.utid;
 
 --
 -- Finds all neighbouring ('Sleeping', 'Runnable') thread_states pairs from the same thread.
@@ -183,13 +184,15 @@ UNION ALL
   r.waker_utid,
   r.is_fork,
   s.id AS end_id,
-  s.ts AS end_ts,
+  IFNULL(s.ts, thread_end.end_ts)  AS end_ts,
   s.dur AS end_dur,
   s.state AS end_state,
   s.blocked_function AS blocked_function
 FROM internal_fork_runnable_state r
-JOIN internal_fork_sleep_state s
-  ON s.utid = r.utid;
+LEFT JOIN internal_fork_sleep_state s
+  ON s.utid = r.utid
+LEFT JOIN internal_thread_end_ts thread_end USING(utid);
+
 
 -- Improves performance of |internal_wakeup_chain| computation.
 CREATE
