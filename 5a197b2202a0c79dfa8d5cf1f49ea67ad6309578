@@ -50,6 +50,24 @@
       "message": "Thanks! \n\nA couple of optional suggestions w.r.t. styling:\n- Could we increase the column-gap in pf-form a bit? Probably to 8px or something similar. Current 4px seems to be too small.\n- Could we add margin: 2px to pf-popup-content?",
       "revId": "5a197b2202a0c79dfa8d5cf1f49ea67ad6309578",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "165a9eac_12baf16f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T20:01:41Z",
+      "side": 1,
+      "message": "- Increased the column gap to 8px.\n- I\u0027ve already got a 4px margin on the pf-popup, I fear any more will be too much for the menu. Instead I added some conditional margin to the form when it\u0027s inside a menu.",
+      "parentUuid": "fddf8a04_685eeaa0",
+      "revId": "5a197b2202a0c79dfa8d5cf1f49ea67ad6309578",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
