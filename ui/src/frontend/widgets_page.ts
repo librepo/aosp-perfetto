@@ -37,6 +37,7 @@ import {
   PopupMultiSelect,
 } from './widgets/multiselect';
 import {Popup, PopupPosition} from './widgets/popup';
+import {PopupForm} from './widgets/popup_form';
 import {Portal} from './widgets/portal';
 import {FilterableSelect, Select} from './widgets/select';
 import {Spinner} from './widgets/spinner';
@@ -850,8 +851,8 @@ export const WidgetsPage = createPage({
                 m('option', {value: 'baz', label: 'Baz'}),
               ]),
               m(FormButtonBar,
-                m(Button, {label: 'Submit', rightIcon: 'chevron_right'}),
-                m(Button, {label: 'Cancel', minimal: true}),
+                m(Button, {label: 'Submit', rightIcon: 'send'}),
+                m(Button, {label: 'Reset', minimal: true, type: 'reset'}),
               )),
           }),
         m('h2', 'Nested Popups'),
@@ -911,6 +912,28 @@ export const WidgetsPage = createPage({
 
             },
           }),
+          m('h2', 'PopupForm'),
+          m(
+            WidgetShowcase, {
+              renderWidget: () => m(
+                PopupForm,
+                {
+                  trigger: m(Button, {label: 'Popup!'}),
+                  position: PopupPosition.Top,
+                  submitLabel: 'Go',
+                  submitIcon: 'chevron_right',
+                  cancelLabel: 'Cancel',
+                  onSubmit: () => window.alert('Form submitted!'),
+                },
+                m(FormLabel, {for: 'foo'}, 'Foo'),
+                m(TextInput, {id: 'foo'}),
+                m(FormLabel, {for: 'bar'}, 'Bar'),
+                m(Select, {id: 'bar'}, [
+                  m('option', {value: 'foo', label: 'Foo'}),
+                  m('option', {value: 'bar', label: 'Bar'}),
+                  m('option', {value: 'baz', label: 'Baz'}),
+                ])),
+            }),
     );
   },
 });
