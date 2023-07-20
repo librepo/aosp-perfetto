@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae6648e_0a38a6e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-07-20T13:37:03Z",
+      "side": 1,
+      "message": "Echoing my comment from a chat for posterity:\nFor compact_sched, the hypothetical scenario being fixed is:\n1) we\u0027ve seen a compact sched_switch for cpu0 between unknown_tid -\u003e tid100, so we\u0027ve primed some knowledge about what is running on the cpu in the compact_sched unpacking code, but haven\u0027t yet informed the thread_state_tracker about any \"full\" sched_switch events (https://cs.android.com/android/platform/superproject/main/+/refs/heads/main:external/perfetto/src/trace_processor/importers/ftrace/sched_event_tracker.cc;l\u003d169;drc\u003df322fa1d5c9f4a659ac351eb8ef748a2200bf39e)\n2) we\u0027re now seeing compact sched_waking events from that cpu, so we infer that they\u0027re coming from tid100 and try to push them into the thread_state_tracker\n3) thread_state_tracker drops the waking event as it hasn\u0027t been informed about a full switch yet",
+      "revId": "a62a2d64259543b2a4f94ecf4f4eca035d0e5d8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
