@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a21855c_8dab0986",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-20T11:53:18Z",
+      "side": 1,
+      "message": "Can you write it more as a natural language? So more like Thread state duration blocked of the |leaf_id|. Here and lower.",
+      "range": {
+        "startLine": 420,
+        "startChar": 48,
+        "endLine": 420,
+        "endChar": 59
+      },
+      "revId": "81cbe5a2ec9b374879d89143f5148b4bfb14e414",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
