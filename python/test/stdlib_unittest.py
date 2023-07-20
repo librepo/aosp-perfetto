@@ -20,7 +20,7 @@ ROOT_DIR = os.path.dirname(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.append(os.path.join(ROOT_DIR))
 
-from python.generators.stdlib_docs.parse import parse_file_to_dict
+from python.generators.stdlib_docs.parse import parse_file
 
 DESC = """--
 -- First line.
@@ -49,7 +49,7 @@ SQL_STR = "SELECT * FROM slice"
 class TestStdlib(unittest.TestCase):
 
   def test_valid_table(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 {COLS_STR}
@@ -68,7 +68,7 @@ CREATE TABLE foo_table AS
     })
 
   def test_valid_function(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 {ARGS_STR}
@@ -98,7 +98,7 @@ AS
     self.assertEqual(fn['return_desc'], 'Exists.')
 
   def test_valid_view_function(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 {ARGS_STR}
@@ -131,7 +131,7 @@ SELECT CREATE_VIEW_FUNCTION(
     })
 
   def test_missing_module_name(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 {COLS_STR}
@@ -141,7 +141,7 @@ CREATE TABLE bar_table AS
     assert isinstance(res, list)
 
   def test_common_does_not_include_module_name(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'common/bar.sql', f'''
 {DESC}
 {COLS_STR}
@@ -151,7 +151,7 @@ CREATE TABLE common_table AS
     assert isinstance(res, list)
 
   def test_cols_typo(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 --
@@ -163,7 +163,7 @@ CREATE TABLE bar_table AS
     assert isinstance(res, list)
 
   def test_cols_no_desc(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 --
@@ -175,7 +175,7 @@ CREATE TABLE bar_table AS
     assert isinstance(res, list)
 
   def test_args_typo(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 --
@@ -190,7 +190,7 @@ AS
     assert isinstance(res, list)
 
   def test_args_no_desc(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 --
@@ -205,7 +205,7 @@ AS
     assert isinstance(res, list)
 
   def test_ret_no_desc(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 {ARGS_STR}
@@ -216,10 +216,10 @@ RETURNS {RET_SQL_STR}
 AS
 {SQL_STR};
     '''.strip())
-    assert isinstance(res, list)
+    assert len(res.errors) == 0
 
   def test_multiline_desc(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 -- This
 -- is
@@ -239,11 +239,11 @@ AS
     '''.strip())
     assert isinstance(res, dict)
 
-    fn = res['functions'][0]
+    fn = res.functions[0]
     self.assertEqual(fn['desc'], 'This is a very long description.')
 
   def test_multiline_arg_desc(self):
-    res = parse_file_to_dict(
+    res = parse_file(
         'foo/bar.sql', f'''
 {DESC}
 --
@@ -260,9 +260,8 @@ RETURNS {RET_SQL_STR}
 AS
 {SQL_STR};
     '''.strip())
-    assert isinstance(res, dict)
 
-    fn = res['functions'][0]
+    fn = res.functions[0]
     self.assertEqual(
         fn['args'], {
             'utid': {

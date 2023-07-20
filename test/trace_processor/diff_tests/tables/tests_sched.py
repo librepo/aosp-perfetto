@@ -344,7 +344,7 @@ class TablesSched(TestSuite):
         trace=DataPath('sched_wakeup_trace.atr'),
         query="""
         SELECT IMPORT('experimental.thread_executing_span');
-        SELECT EXPERIMENTAL_THREAD_EXECUTING_SPAN_ID_FROM_THREAD_STATE_ID(11933) AS thread_executing_span_id
+        SELECT experimental_thread_executing_span_id_from_thread_state_id(11933) AS thread_executing_span_id
         """,
         out=Csv("""
         "thread_executing_span_id"
@@ -356,7 +356,7 @@ class TablesSched(TestSuite):
         trace=DataPath('sched_wakeup_trace.atr'),
         query="""
         SELECT IMPORT('experimental.thread_executing_span');
-        SELECT EXPERIMENTAL_THREAD_EXECUTING_SPAN_ID_FROM_THREAD_STATE_ID(11845) AS thread_executing_span_id
+        SELECT experimental_thread_executing_span_id_from_thread_state_id(11845) AS thread_executing_span_id
         """,
         out=Csv("""
         "thread_executing_span_id"
