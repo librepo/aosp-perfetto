@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e5644fe_16866a6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:46:35Z",
+      "side": 1,
+      "message": "Looks great!",
+      "revId": "064e2f56f706f6ed783bda3a1f7734ddaa19b066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdfa9312_5dd8efce",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:46:35Z",
+      "side": 1,
+      "message": "```suggestion\n          raf.scheduleFullRedraw();\n```",
+      "revId": "064e2f56f706f6ed783bda3a1f7734ddaa19b066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40f5ac55_2ad00c8b",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:46:35Z",
+      "side": 1,
+      "message": "```suggestion\n          raf.scheduleFullRedraw();\n```",
+      "revId": "064e2f56f706f6ed783bda3a1f7734ddaa19b066",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8a33f0_3145c0db",
+        "filename": "ui/src/frontend/sql_table/tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:46:35Z",
+      "side": 1,
+      "message": "Makes sense to me!",
+      "parentUuid": "dd7d35d5_97e1b137",
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bb37f38_de5c2c3a",
@@ -230,6 +248,24 @@
       "writtenOn": "2023-06-22T10:35:32Z",
       "side": 1,
       "message": "This currently crashes the UI if the fields are blank.\n\nThis should be inside a form which would allow popup close on enter, and the button should have `dismissPopup: true` so it closes the popup when activated.\n\nWould be good to have some guidance on what type of SQL we can type in here. I was a little confused about how to use it. Would be real nice if we could edit the statements after creating them to allow tinkering.\n\nNit: The padding looks a bit off. Not sure on the best option to fix this (i.e. go widget based or custom css rule just for this panel). For now I think adding a new scss file for this panel, and adding a custom padding rule for this specific popup would make the most sense.",
+      "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10314118_ab3c376b",
+        "filename": "ui/src/frontend/sql_table/table.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-20T06:46:35Z",
+      "side": 1,
+      "message": "UI no longer crashes if field is blank. Nice!\n\nI still think this should be inside a form so enter submits and dismisses the whole stack of popups, but this can be a separate CL.\n\nIt would still be great to have some more guidance on what SQL to put here (i.e. where the statement is inserted into the statement), but this can be a separate CL.\n\nPadding can also be a separate CL.",
+      "parentUuid": "2acab2bd_470cd641",
       "revId": "2170f713452cf829660cca93dc90ca7607e360d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
