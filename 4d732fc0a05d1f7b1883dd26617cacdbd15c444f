@@ -16,6 +16,92 @@
       "message": "I\u0027m sharing this mostly because I finally come up with a reliable repro for the bug (in the unit tests).\n\nI\u0027m not sure about the implementation, there are probably better ways to achieve the same result. Since you\u0027re more familiar with this code (or maybe you looked at this in the past), do you have any better idea on how to achieve this?\n\nThanks!",
       "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7fbd6eb_e0aa52fa",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-07-20T17:22:06Z",
+      "side": 1,
+      "message": "should all the \u003d\u003d here be !\u003d?\n\nRight now this seems to check if there is a next chunk of the same sequence, in which case |it| shouldn\u0027t be the last one, right?\n\nThe second check below also seems to check if there\u0027s another chunk from the same sequence before, so similarly would suggest there is another chunk?\n\n(if above is true, are we missing a test for the case of deleting more than one chunk at a time? 😊)",
+      "range": {
+        "startLine": 310,
+        "startChar": 43,
+        "endLine": 310,
+        "endChar": 45
+      },
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3740a362_78c03a96",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-07-20T17:22:06Z",
+      "side": 1,
+      "message": "Is it not (do we need to fix the TODO)? Can we DCHECK this or something?",
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf13c5ad_86d6c216",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-07-20T17:22:06Z",
+      "side": 1,
+      "message": "Do we still need to do this?\n\nIt\u0027s probably OK to keep it, of course. I\u0027m just wondering if it would make sense not to set previous_packet_dropped for the very first recorded packet in each sequence anymore -- I think the tracking you\u0027re adding would allow for that.\n\nEither way, we should probably update this comment, e.g. \"We track the last deleted but fully read chunk of each sequence to avoid spuriously setting previous_packet_dropped when the sequence was pushed out entirely from the buffer during a session.\"",
+      "range": {
+        "startLine": 490,
+        "startChar": 5,
+        "endLine": 491,
+        "endChar": 12
+      },
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002bceef_45c079da",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-07-20T17:22:06Z",
+      "side": 1,
+      "message": "Did you consider an alternative where we simply track whenever we completed the read of a chunk for each sequence?\n\ni.e. whenever ReadNextPacketInChunk() reads the last packet of a chunk successfully, update a \"last_chunk_read_successfully_[{sequence_id, writer_id}]\" to the chunk\u0027s id, and check that whenever we move from one sequence to the next in ReadNextTracePacket()?\n\nIt\u0027s probably a little more tracking overhead but maybe simpler? Though maybe I\u0027m forgetting an edge case where that won\u0027t work 😊",
+      "range": {
+        "startLine": 677,
+        "startChar": 7,
+        "endLine": 677,
+        "endChar": 43
+      },
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
