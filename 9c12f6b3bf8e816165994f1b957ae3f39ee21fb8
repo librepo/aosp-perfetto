@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f52375_8f8d4f39",
+        "filename": "protos/perfetto/metrics/android/codec_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-20T22:36:09Z",
+      "side": 1,
+      "message": "Please reserve the field 3 and introduce a new field. Fields should not be reused while changing semantics.",
+      "range": {
+        "startLine": 60,
+        "startChar": 42,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "9c12f6b3bf8e816165994f1b957ae3f39ee21fb8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
