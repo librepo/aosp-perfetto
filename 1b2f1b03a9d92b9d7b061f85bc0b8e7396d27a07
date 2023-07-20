@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73a9159f_cb3386a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-20T15:35:34Z",
+      "side": 1,
+      "message": "Presbumit-Verified on a previous patchset. Only diff was removing a comma from a comment",
+      "revId": "1b2f1b03a9d92b9d7b061f85bc0b8e7396d27a07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
