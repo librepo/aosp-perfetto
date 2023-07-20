@@ -58,7 +58,7 @@ message AndroidCodecMetrics {
     // name of the codec thread
     optional string thread_name = 2;
     // total cpu usage of the codec thread
-    optional int64 thread_cpu_us = 3;
+    optional int64 thread_cpu_ns = 3;
     // can be number of codec framework thread
     optional uint32 num_threads = 4;
     // core type data info used by codec thread
