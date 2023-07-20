@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2844a44_666dbf12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-20T14:50:40Z",
+      "side": 1,
+      "message": "I\u0027m sharing this mostly because I finally come up with a reliable repro for the bug (in the unit tests).\n\nI\u0027m not sure about the implementation, there are probably better ways to achieve the same result. Since you\u0027re more familiar with this code (or maybe you looked at this in the past), do you have any better idea on how to achieve this?\n\nThanks!",
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
