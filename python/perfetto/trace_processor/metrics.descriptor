@@ -160,7 +160,7 @@ totalCpuNs$
 process_name (	RprocessName
 thread_name (	R
 threadName"
-thread_cpu_us (RthreadCpuUs
+thread_cpu_ns (RthreadCpuNs
 num_threads (R
 numThreadsK
 	core_data (2..perfetto.protos.AndroidCpuMetric.CoreTypeDataRcoreData
