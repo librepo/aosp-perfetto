@@ -46,6 +46,30 @@
       },
       "revId": "0aa6b4e10681328f0cee65f2d60ee72c95d21018",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c9aae8f_031721ee",
+        "filename": "src/trace_processor/importers/ftrace/thread_state_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-20T01:31:52Z",
+      "side": 1,
+      "message": "./out/linux_clang_release/perfetto_unittests",
+      "parentUuid": "c6c03c3f_f5ef23ba",
+      "range": {
+        "startLine": 55,
+        "startChar": 80,
+        "endLine": 56,
+        "endChar": 77
+      },
+      "revId": "0aa6b4e10681328f0cee65f2d60ee72c95d21018",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
