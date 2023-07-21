@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e779785d_d709a3ae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-21T09:51:20Z",
+      "side": 1,
+      "message": "\"the first runnable state at thread\"?",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 86
+      },
+      "revId": "fd991eb3e5dd784c0fe8d6894711edbc3ad0440f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
