@@ -473,13 +473,10 @@ export class TraceController extends Controller<States> {
       }
     }
 
-    const emptyOmniboxState = {
-      omnibox: '',
-      mode: globals.state.omniboxState.mode || 'SEARCH',
-    };
-
     const actions: DeferredAction[] = [
-      Actions.setOmnibox(emptyOmniboxState),
+      Actions.setOmniboxMode(
+          {mode: globals.state.omniboxState.mode || 'SEARCH'}),
+      Actions.setOmniboxText({text: ''}),
       Actions.setTraceUuid({traceUuid}),
       Actions.setTraceTime(traceTimeState),
     ];

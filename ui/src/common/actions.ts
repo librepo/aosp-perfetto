@@ -54,6 +54,7 @@ import {
   FtraceFilterPatch,
   LoadedConfig,
   NewEngineMode,
+  OmniboxMode,
   OmniboxState,
   Pagination,
   PendingDeeplinkState,
@@ -927,6 +928,18 @@ export const StateActions = {
 
   setOmnibox(state: StateDraft, args: OmniboxState): void {
     state.omniboxState = args;
+  },
+
+  setOmniboxMode(state: StateDraft, args: {mode: OmniboxMode}): void {
+    state.omniboxState.mode = args.mode;
+  },
+
+  setOmniboxText(state: StateDraft, args: {text: string}): void {
+    state.omniboxState.omnibox = args.text;
+  },
+
+  setSearchTerm(state: StateDraft, args: {text: string}): void {
+    state.omniboxState.omnibox = args.text;
   },
 
   selectArea(state: StateDraft, args: {area: Area}): void {

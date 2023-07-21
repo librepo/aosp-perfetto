@@ -175,6 +175,9 @@ class KeyMappingsHelp implements m.ClassComponent {
             m('tr',
               m('td', keycap(ctrlOrCmd), ' + ', keycap('a')),
               m('td', 'Select all')),
+            m('tr',
+              m('td', keycap(ctrlOrCmd), ' + ', keycap('p')),
+              m('td', 'Open command palette')),
             ...sidebarInstructions,
             m('tr', m('td', keycap('?')), m('td', 'Show help')),
             ));
