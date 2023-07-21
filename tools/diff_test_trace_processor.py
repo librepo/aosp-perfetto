@@ -62,7 +62,7 @@ def main():
       '--no-colors', action='store_true', help='Print without coloring')
   parser.add_argument(
       'trace_processor', type=str, help='location of trace processor binary')
-  args = parser.parse_args()
+  args, _ = parser.parse_known_args()
 
   out_path = os.path.dirname(args.trace_processor)
   if args.chrome_track_event_descriptor is None:
