@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e75f57_d360095b",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-21T16:47:18Z",
+      "side": 1,
+      "message": "who frees this btw? (I see it wa already malloc-ed before, didn\u0027t realize before)\n\nIf this is leaked, fine but mark it as such in a comment",
+      "range": {
+        "startLine": 102,
+        "startChar": 15,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "2ee499aa2d018ad6eb88851712b577ef2b6e389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
