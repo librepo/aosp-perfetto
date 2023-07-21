@@ -23,7 +23,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-class ExperimentalCounterDur : public TableFunction {
+class ExperimentalCounterDur : public StaticTableFn {
  public:
   using CounterTable = tables::CounterTable;
 

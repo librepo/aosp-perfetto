@@ -93,7 +93,7 @@ base::Status AddTracebackIfNeeded(base::Status status,
 
 PerfettoSqlEngine::PerfettoSqlEngine(StringPool* pool)
     : query_cache_(new QueryCache()), pool_(pool), engine_(new SqliteEngine()) {
-  engine_->RegisterVirtualTableModule<CreatedTableFunction>(
+  engine_->RegisterVirtualTableModule<RuntimeTableFn>(
       "created_table_function", this, SqliteTable::TableType::kExplicitCreate,
       false);
 }
@@ -105,8 +105,8 @@ PerfettoSqlEngine::~PerfettoSqlEngine() {
   PERFETTO_CHECK(created_table_function_state_.size() == 0);
 }
 
-void PerfettoSqlEngine::RegisterTable(const Table& table,
-                                      const std::string& table_name) {
+void PerfettoSqlEngine::RegisterStaticTable(const Table& table,
+                                            const std::string& table_name) {
   DbSqliteTable::Context context{
       query_cache_.get(), DbSqliteTable::TableComputation::kStatic, &table,
       /*sql_table=*/nullptr, /*generator=*/nullptr};
@@ -127,8 +127,8 @@ void PerfettoSqlEngine::RegisterTable(const Table& table,
   }
 }
 
-void PerfettoSqlEngine::RegisterTableFunction(
-    std::unique_ptr<TableFunction> fn) {
+void PerfettoSqlEngine::RegisterStaticTableFn(
+    std::unique_ptr<StaticTableFn> fn) {
   std::string table_name = fn->TableName();
   DbSqliteTable::Context context{
       query_cache_.get(), DbSqliteTable::TableComputation::kTableFunction,
@@ -389,7 +389,7 @@ base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
         SqlSource::FromTraceProcessorImplementation("SELECT 0 WHERE 0"));
   }
 
-  CreatedTableFunction::State state{cf.prototype, cf.sql, {}, {}, std::nullopt};
+  RuntimeTableFn::State state{cf.prototype, cf.sql, {}, {}, std::nullopt};
   base::StringView function_name;
   RETURN_IF_ERROR(
       ParseFunctionName(state.prototype_str.c_str(), function_name));
@@ -494,8 +494,7 @@ base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
   }
 
   auto it_and_inserted = created_table_function_state_.Insert(
-      lower_name,
-      std::make_unique<CreatedTableFunction::State>(std::move(state)));
+      lower_name, std::make_unique<RuntimeTableFn::State>(std::move(state)));
   PERFETTO_CHECK(it_and_inserted.second);
 
   base::StackString<1024> create(
@@ -504,7 +503,7 @@ base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
       SqlSource::FromTraceProcessorImplementation(create.ToStdString()));
 }
 
-CreatedTableFunction::State* PerfettoSqlEngine::GetTableFunctionState(
+RuntimeTableFn::State* PerfettoSqlEngine::GetTableFunctionState(
     const std::string& name) const {
   auto it = created_table_function_state_.Find(base::ToLower(name));
   PERFETTO_CHECK(it);

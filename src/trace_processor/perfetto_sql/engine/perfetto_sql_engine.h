@@ -113,13 +113,13 @@ class PerfettoSqlEngine {
 
   // Registers a trace processor C++ table with SQLite with an SQL name of
   // |name|.
-  void RegisterTable(const Table& table, const std::string& name);
+  void RegisterStaticTable(const Table& table, const std::string& name);
 
   // Registers a trace processor C++ table function with SQLite.
-  void RegisterTableFunction(std::unique_ptr<TableFunction> fn);
+  void RegisterStaticTableFn(std::unique_ptr<StaticTableFn> fn);
 
   // Returns the state for the given table function.
-  CreatedTableFunction::State* GetTableFunctionState(const std::string&) const;
+  RuntimeTableFn::State* GetTableFunctionState(const std::string&) const;
 
   // Should be called when a table function is destroyed.
   void OnTableFunctionDestroyed(const std::string&);
@@ -135,7 +135,7 @@ class PerfettoSqlEngine {
 
   std::unique_ptr<QueryCache> query_cache_;
   StringPool* pool_ = nullptr;
-  base::FlatHashMap<std::string, std::unique_ptr<CreatedTableFunction::State>>
+  base::FlatHashMap<std::string, std::unique_ptr<RuntimeTableFn::State>>
       created_table_function_state_;
   std::unique_ptr<SqliteEngine> engine_;
 };

@@ -26,7 +26,7 @@ namespace trace_processor {
 
 class TraceProcessorContext;
 
-class ExperimentalFlamegraph : public TableFunction {
+class ExperimentalFlamegraph : public StaticTableFn {
  public:
   enum class ProfileType { kGraph, kHeapProfile, kPerf };
 

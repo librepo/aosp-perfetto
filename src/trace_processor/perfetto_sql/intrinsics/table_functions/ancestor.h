@@ -33,7 +33,7 @@ class TraceProcessorContext;
 // * ancestor_slice_by_stack
 //
 // See docs/analysis/trace-processor for usage.
-class Ancestor : public TableFunction {
+class Ancestor : public StaticTableFn {
  public:
   enum class Type { kSlice = 1, kStackProfileCallsite = 2, kSliceByStack = 3 };
 

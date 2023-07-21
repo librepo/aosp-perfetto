@@ -25,7 +25,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-class ExperimentalSchedUpid : public TableFunction {
+class ExperimentalSchedUpid : public StaticTableFn {
  public:
   ExperimentalSchedUpid(const tables::SchedSliceTable&,
                         const tables::ThreadTable&);

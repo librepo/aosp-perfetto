@@ -28,9 +28,9 @@ namespace trace_processor {
 // at filter time.
 // This class is used to implement table-valued functions and other similar
 // tables.
-class TableFunction {
+class StaticTableFn {
  public:
-  virtual ~TableFunction();
+  virtual ~StaticTableFn();
 
   // Returns the schema of the table that will be returned by ComputeTable.
   virtual Table::Schema CreateSchema() = 0;
