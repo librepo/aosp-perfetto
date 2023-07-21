@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d443231_1be9881d",
+        "filename": "include/perfetto/public/producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-21T16:42:39Z",
+      "side": 1,
+      "message": "can we make it so if people pass 0 we figure out some reasonable default (or not expose it at all?)\nIt\u0027s probably better if we figure out a TTL ourselves than N users pick random value.\nNobody will know how to pick something sensible",
+      "range": {
+        "startLine": 50,
+        "startChar": 60,
+        "endLine": 50,
+        "endChar": 66
+      },
+      "revId": "2435fa2d698923166ba978cd629be723a7f3a4d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
