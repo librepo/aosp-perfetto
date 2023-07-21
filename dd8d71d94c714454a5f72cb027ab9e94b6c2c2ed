@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6c5980_154e2df8",
+        "filename": "python/generators/stdlib_docs/parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-21T01:41:18Z",
+      "side": 1,
+      "message": "nit: TableFunction",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 18
+      },
+      "revId": "dd8d71d94c714454a5f72cb027ab9e94b6c2c2ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7289eda_8291bc3c",
+        "filename": "python/test/stdlib_unittest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-21T01:41:18Z",
+      "side": 1,
+      "message": "Can we add unittests for the non-snake case and non-lower cases situations?",
+      "range": {
+        "startLine": 275,
+        "startChar": 14,
+        "endLine": 277,
+        "endChar": 0
+      },
+      "revId": "dd8d71d94c714454a5f72cb027ab9e94b6c2c2ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
