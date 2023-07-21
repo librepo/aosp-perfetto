@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b5b4725_ae996306",
+        "filename": "protos/perfetto/metrics/android/codec_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-07-21T11:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "068c402f_101702d0",
+      "range": {
+        "startLine": 59,
+        "startChar": 36,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "9ffe331734bca4c89b6d8101f9f378503aa3c39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "587d4177_665455fa",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-21T01:20:50Z",
       "side": 1,
       "message": "```suggestion\n    // total cpu usage of the codec thread\n    optional int64 thread_cpu_ns \u003d 6;\n    // can be number of codec framework thread\n    optional uint32 num_threads \u003d 4;\n    // core type data info used by codec thread\n    repeated AndroidCpuMetric.CoreTypeData core_data \u003d 5;\n```",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 57
+      },
+      "revId": "9ffe331734bca4c89b6d8101f9f378503aa3c39c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc35ec40_6f29b89f",
+        "filename": "protos/perfetto/metrics/android/codec_metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-07-21T11:19:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "587d4177_665455fa",
       "range": {
         "startLine": 62,
         "startChar": 0,
