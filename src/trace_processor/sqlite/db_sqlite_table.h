@@ -51,7 +51,7 @@ struct DbSqliteTableContext {
   std::unique_ptr<RuntimeTable> sql_table;
 
   // Only valid when computation == TableComputation::kDynamic.
-  std::unique_ptr<TableFunction> generator;
+  std::unique_ptr<StaticTableFn> generator;
 };
 
 // Implements the SQLite table interface for db tables.
@@ -172,7 +172,7 @@ class DbSqliteTable final
   std::unique_ptr<RuntimeTable> sql_table_;
 
   // Only valid when computation_ == TableComputation::kDynamic.
-  std::unique_ptr<TableFunction> generator_;
+  std::unique_ptr<StaticTableFn> generator_;
 };
 
 }  // namespace trace_processor

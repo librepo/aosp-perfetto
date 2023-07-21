@@ -25,10 +25,10 @@
 namespace perfetto {
 namespace trace_processor {
 
-class ViewTableFunction : public TableFunction {
+class ViewStaticTableFn : public StaticTableFn {
  public:
-  explicit ViewTableFunction(const View*, const char* name);
-  ~ViewTableFunction() override;
+  explicit ViewStaticTableFn(const View*, const char* name);
+  ~ViewStaticTableFn() override;
 
   Table::Schema CreateSchema() override;
   std::string TableName() override;

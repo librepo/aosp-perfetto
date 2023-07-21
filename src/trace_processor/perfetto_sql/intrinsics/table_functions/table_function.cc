@@ -19,7 +19,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-TableFunction::~TableFunction() = default;
+StaticTableFn::~StaticTableFn() = default;
 
 }  // namespace trace_processor
 }  // namespace perfetto

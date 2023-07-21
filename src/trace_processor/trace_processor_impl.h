@@ -108,12 +108,12 @@ class TraceProcessorImpl : public TraceProcessor,
   friend class IteratorImpl;
 
   template <typename Table>
-  void RegisterDbTable(const Table& table) {
-    engine_.RegisterTable(table, Table::Name());
+  void RegisterStaticTable(const Table& table) {
+    engine_.RegisterStaticTable(table, Table::Name());
   }
 
-  void RegisterTableFunction(std::unique_ptr<TableFunction> fn) {
-    engine_.RegisterTableFunction(std::move(fn));
+  void RegisterStaticTableFn(std::unique_ptr<StaticTableFn> fn) {
+    engine_.RegisterStaticTableFn(std::move(fn));
   }
 
   template <typename View>

@@ -53,7 +53,7 @@ class TraceProcessorContext;
 // (which picks all slices with ts + dur >= bound) and is more akin to doing
 // a simple ts >= bound. However, slices *will* be truncated at the end
 // if they would spill past the provided end bound.
-class ExperimentalFlatSlice : public TableFunction {
+class ExperimentalFlatSlice : public StaticTableFn {
  public:
   ExperimentalFlatSlice(TraceProcessorContext* context);
 

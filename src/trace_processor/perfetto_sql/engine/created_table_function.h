@@ -29,11 +29,11 @@ class PerfettoSqlEngine;
 
 // The implementation of the SqliteTable interface for table functions defined
 // at runtime using SQL.
-class CreatedTableFunction final
-    : public TypedSqliteTable<CreatedTableFunction, PerfettoSqlEngine*> {
+class RuntimeTableFn final
+    : public TypedSqliteTable<RuntimeTableFn, PerfettoSqlEngine*> {
  public:
-  // The state of this function. This is separated from |CreatedTableFunction|
-  // because |CreatedTableFunction| is owned by Sqlite while |State| is owned by
+  // The state of this function. This is separated from |RuntimeTableFn|
+  // because |RuntimeTableFn| is owned by Sqlite while |State| is owned by
   // PerfettoSqlEngine.
   struct State {
     std::string prototype_str;
@@ -68,7 +68,7 @@ class CreatedTableFunction final
   };
   class Cursor final : public SqliteTable::BaseCursor {
    public:
-    explicit Cursor(CreatedTableFunction* table, State* state);
+    explicit Cursor(RuntimeTableFn* table, State* state);
     ~Cursor() final;
 
     base::Status Filter(const QueryConstraints& qc,
@@ -79,7 +79,7 @@ class CreatedTableFunction final
     base::Status Column(sqlite3_context* context, int N);
 
    private:
-    CreatedTableFunction* table_ = nullptr;
+    RuntimeTableFn* table_ = nullptr;
     State* state_ = nullptr;
 
     std::optional<SqliteEngine::PreparedStatement> stmt_;
@@ -89,8 +89,8 @@ class CreatedTableFunction final
     int next_call_count_ = 0;
   };
 
-  CreatedTableFunction(sqlite3*, PerfettoSqlEngine*);
-  ~CreatedTableFunction() final;
+  RuntimeTableFn(sqlite3*, PerfettoSqlEngine*);
+  ~RuntimeTableFn() final;
 
   base::Status Init(int argc, const char* const* argv, Schema*) final;
   std::unique_ptr<SqliteTable::BaseCursor> CreateCursor() final;

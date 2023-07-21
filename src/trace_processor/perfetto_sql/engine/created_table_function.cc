@@ -34,16 +34,14 @@ void ResetStatement(sqlite3_stmt* stmt) {
 
 }  // namespace
 
-CreatedTableFunction::CreatedTableFunction(sqlite3*, PerfettoSqlEngine* engine)
+RuntimeTableFn::RuntimeTableFn(sqlite3*, PerfettoSqlEngine* engine)
     : engine_(engine) {}
 
-CreatedTableFunction::~CreatedTableFunction() {
+RuntimeTableFn::~RuntimeTableFn() {
   engine_->OnTableFunctionDestroyed(name());
 }
 
-base::Status CreatedTableFunction::Init(int,
-                                        const char* const*,
-                                        Schema* schema) {
+base::Status RuntimeTableFn::Init(int, const char* const*, Schema* schema) {
   state_ = engine_->GetTableFunctionState(name());
 
   // Now we've parsed prototype and return values, create the schema.
@@ -51,7 +49,7 @@ base::Status CreatedTableFunction::Init(int,
   return base::OkStatus();
 }
 
-SqliteTable::Schema CreatedTableFunction::CreateSchema() {
+SqliteTable::Schema RuntimeTableFn::CreateSchema() {
   std::vector<Column> columns;
   for (size_t i = 0; i < state_->return_values.size(); ++i) {
     const auto& ret = state_->return_values[i];
@@ -82,12 +80,11 @@ SqliteTable::Schema CreatedTableFunction::CreateSchema() {
   return SqliteTable::Schema(std::move(columns), std::move(primary_keys));
 }
 
-std::unique_ptr<SqliteTable::BaseCursor> CreatedTableFunction::CreateCursor() {
+std::unique_ptr<SqliteTable::BaseCursor> RuntimeTableFn::CreateCursor() {
   return std::unique_ptr<Cursor>(new Cursor(this, state_));
 }
 
-int CreatedTableFunction::BestIndex(const QueryConstraints& qc,
-                                    BestIndexInfo* info) {
+int RuntimeTableFn::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
   // Only accept constraint sets where every input parameter has a value.
   size_t seen_argument_constraints = 0;
   for (size_t i = 0; i < qc.constraints().size(); ++i) {
@@ -107,7 +104,7 @@ int CreatedTableFunction::BestIndex(const QueryConstraints& qc,
   return SQLITE_OK;
 }
 
-CreatedTableFunction::Cursor::Cursor(CreatedTableFunction* table, State* state)
+RuntimeTableFn::Cursor::Cursor(RuntimeTableFn* table, State* state)
     : SqliteTable::BaseCursor(table), table_(table), state_(state) {
   if (state->reusable_stmt) {
     stmt_ = std::move(state->reusable_stmt);
@@ -116,16 +113,16 @@ CreatedTableFunction::Cursor::Cursor(CreatedTableFunction* table, State* state)
   }
 }
 
-CreatedTableFunction::Cursor::~Cursor() {
+RuntimeTableFn::Cursor::~Cursor() {
   if (return_stmt_to_state_) {
     ResetStatement(stmt_->sqlite_stmt());
     state_->reusable_stmt = std::move(stmt_);
   }
 }
 
-base::Status CreatedTableFunction::Cursor::Filter(const QueryConstraints& qc,
-                                                  sqlite3_value** argv,
-                                                  FilterHistory) {
+base::Status RuntimeTableFn::Cursor::Filter(const QueryConstraints& qc,
+                                            sqlite3_value** argv,
+                                            FilterHistory) {
   PERFETTO_TP_TRACE(metatrace::Category::FUNCTION, "TABLE_FUNCTION_CALL",
                     [this](metatrace::Record* r) {
                       r->AddArg("Function",
@@ -216,17 +213,17 @@ base::Status CreatedTableFunction::Cursor::Filter(const QueryConstraints& qc,
   return Next();
 }
 
-base::Status CreatedTableFunction::Cursor::Next() {
+base::Status RuntimeTableFn::Cursor::Next() {
   is_eof_ = !stmt_->Step();
   next_call_count_++;
   return stmt_->status();
 }
 
-bool CreatedTableFunction::Cursor::Eof() {
+bool RuntimeTableFn::Cursor::Eof() {
   return is_eof_;
 }
 
-base::Status CreatedTableFunction::Cursor::Column(sqlite3_context* ctx, int i) {
+base::Status RuntimeTableFn::Cursor::Column(sqlite3_context* ctx, int i) {
   size_t idx = static_cast<size_t>(i);
   if (state_->IsReturnValueColumn(idx)) {
     sqlite3_result_value(ctx, sqlite3_column_value(stmt_->sqlite_stmt(), i));

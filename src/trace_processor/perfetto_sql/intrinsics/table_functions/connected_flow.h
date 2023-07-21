@@ -33,7 +33,7 @@ class TraceProcessorContext;
 // - DIRECTLY_CONNECTED_FLOW
 // - PRECEDING_FLOW
 // - FOLLOWING_FLOW
-class ConnectedFlow : public TableFunction {
+class ConnectedFlow : public StaticTableFn {
  public:
   enum class Mode {
     // Directly connected slices through the same flow ID given by the trace

@@ -19,16 +19,16 @@
 namespace perfetto {
 namespace trace_processor {
 
-ViewTableFunction::ViewTableFunction(const View* view, const char* name)
+ViewStaticTableFn::ViewStaticTableFn(const View* view, const char* name)
     : view_(view), name_(name) {}
 
-ViewTableFunction::~ViewTableFunction() = default;
+ViewStaticTableFn::~ViewStaticTableFn() = default;
 
-base::Status ViewTableFunction::ValidateConstraints(const QueryConstraints&) {
+base::Status ViewStaticTableFn::ValidateConstraints(const QueryConstraints&) {
   return base::OkStatus();
 }
 
-base::Status ViewTableFunction::ComputeTable(const std::vector<Constraint>& cs,
+base::Status ViewStaticTableFn::ComputeTable(const std::vector<Constraint>& cs,
                                              const std::vector<Order>& ob,
                                              const BitVector& cols_used,
                                              std::unique_ptr<Table>& table) {
@@ -36,15 +36,15 @@ base::Status ViewTableFunction::ComputeTable(const std::vector<Constraint>& cs,
   return base::OkStatus();
 }
 
-Table::Schema ViewTableFunction::CreateSchema() {
+Table::Schema ViewStaticTableFn::CreateSchema() {
   return view_->schema();
 }
 
-std::string ViewTableFunction::TableName() {
+std::string ViewStaticTableFn::TableName() {
   return name_;
 }
 
-uint32_t ViewTableFunction::EstimateRowCount() {
+uint32_t ViewStaticTableFn::EstimateRowCount() {
   return view_->EstimateRowCount();
 }
 
