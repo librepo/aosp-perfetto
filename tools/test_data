@@ -20,6 +20,7 @@ import os
 import sys
 import hashlib
 import subprocess
+import platform
 
 from multiprocessing.pool import ThreadPool
 from collections import namedtuple, defaultdict
@@ -43,8 +44,10 @@ def relpath(path):
 
 
 def download(url, out_file):
-  subprocess.check_call(['curl', '-L', '-s', '-o', out_file, url])
-
+  if platform.system() == "Windows":
+    subprocess.check_call(['curl', '-L', '-s', '-o', out_file, url], shell=True)
+  else:
+    subprocess.check_call(['curl', '-L', '-s', '-o', out_file, url])
 
 def list_files(path, scan_new_files=False):
   """ List files recursively in path.
