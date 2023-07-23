@@ -22,13 +22,13 @@ import {
   extractTraceConfig,
   hasSystemDataSourceConfig,
 } from '../base/trace_config_utils';
-import {TraceConfig} from '../common/protos';
 import {
   ConsumerPortResponse,
   GetTraceStatsResponse,
   ReadBuffersResponse,
 } from '../controller/consumer_port_types';
 import {RpcConsumerPort} from '../controller/record_controller_interfaces';
+import {TraceConfig} from '../core/protos';
 import {perfetto} from '../gen/protos';
 
 import {DevToolsSocket} from './devtools_socket';
