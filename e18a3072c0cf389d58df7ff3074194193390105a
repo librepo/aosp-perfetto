@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2312f81_1fbfbdfa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-23T01:38:14Z",
+      "side": 1,
+      "message": "So cool! :) Couple minor things and one question about \u003cmain\u003e vs. \u003cbody\u003e in index.html. If that is resolved, feel free to land this while I\u0027m out.",
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25cceea4_0e7e875b",
+        "filename": "ui/src/assets/topbar.scss",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-23T01:38:14Z",
+      "side": 1,
+      "message": "nit: this could be turned into a `pf-transparent` variable maybe",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0772a62b_5d60c84d",
+        "filename": "ui/src/assets/topbar.scss",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-23T01:38:14Z",
+      "side": 1,
+      "message": "`pf-translucent`? maybe :P",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ceb52850_8d6de356",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-23T01:38:14Z",
+      "side": 1,
+      "message": "Is this on purpose? I can\u0027t remember if the main vs. body thing was important for some reason.",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 62
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8136de05_5ead75fd",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-23T01:38:14Z",
+      "side": 1,
+      "message": "nit: what does offset do?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

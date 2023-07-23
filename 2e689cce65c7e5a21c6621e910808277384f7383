@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "467b69a0_d8b31613",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-23T01:38:14Z",
+      "side": 0,
+      "message": "just checking you want these gone and it\u0027s not a rebase issue",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 30
+      },
+      "revId": "2e689cce65c7e5a21c6621e910808277384f7383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
