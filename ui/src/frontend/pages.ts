@@ -68,7 +68,10 @@ export function createPage(component: m.Component<PageAttrs>):
           key: 'b',
           mods: ['Mod'],
           allowInEditable: true,
-          callback: () => globals.dispatch(Actions.toggleSidebar({})),
+          callback: () => {
+            globals.commandManager.runCommand(
+                'dev.perfetto.CoreCommands.ToggleLeftSidebar');
+          },
         },
       ];
 

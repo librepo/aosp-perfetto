@@ -284,13 +284,6 @@ function main() {
           },
         },
         {
-          id: 'dev.perfetto.ToggleLeftSidebar',
-          name: 'Toggle left sidebar',
-          callback: () => {
-            globals.dispatch(Actions.toggleSidebar({}));
-          },
-        },
-        {
           id: 'dev.perfetto.TogglePerformanceMetrics',
           name: 'Toggle performance metrics',
           callback: () => {
