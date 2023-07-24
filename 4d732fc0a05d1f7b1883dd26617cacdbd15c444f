@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1e8c8199_59a79e88",
+        "filename": "src/tracing/core/trace_buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-07-24T10:01:35Z",
+      "side": 1,
+      "message": "In the buffer, they are in the order that the producer submitted them and/or we scraped them. That\u0027s often in-order but isn\u0027t guaranteed, especially because of SMB scraping (which just iterates the SMB pages and copies new chunks as it finds them).\n\nThe index is what adds the order on top -- so yeah, we probably need to fix this and assume index_delete is not sorted?",
+      "parentUuid": "88bf0380_38722e7f",
+      "revId": "4d732fc0a05d1f7b1883dd26617cacdbd15c444f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf13c5ad_86d6c216",
         "filename": "src/tracing/core/trace_buffer.cc",
         "patchSetId": 1
