@@ -46,6 +46,30 @@
       },
       "revId": "f4aa63bf4afacb8fbe2c94e62266b0e01f180b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9264d135_4871ed78",
+        "filename": "protos/perfetto/metrics/android/codec_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-24T15:13:17Z",
+      "side": 1,
+      "message": "Please do:\n```\n// was thread_cpu_us\nreserved 3;\n```\n\nin that case.",
+      "parentUuid": "93b71292_cf83de26",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "f4aa63bf4afacb8fbe2c94e62266b0e01f180b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
