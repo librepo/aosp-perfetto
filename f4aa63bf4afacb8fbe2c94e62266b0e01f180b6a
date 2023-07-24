@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27489786_ad7014be",
+        "filename": "protos/perfetto/metrics/android/codec_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-24T13:23:28Z",
+      "side": 1,
+      "message": "This is still not correct. Please do:\n\n```suggestion\n    reserved 3; // was thread_cpu_us\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "f4aa63bf4afacb8fbe2c94e62266b0e01f180b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
