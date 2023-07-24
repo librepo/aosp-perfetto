@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7f8de3_caead626",
+        "filename": "ui/src/assets/topbar.scss",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-24T06:31:28Z",
+      "side": 1,
+      "message": "In the process of changing this, I discovered the `transparent` which I think fits well here.",
+      "parentUuid": "25cceea4_0e7e875b",
+      "range": {
+        "startLine": 41,
+        "startChar": 22,
+        "endLine": 41,
+        "endChar": 38
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0772a62b_5d60c84d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-23T01:38:14Z",
       "side": 1,
       "message": "`pf-translucent`? maybe :P",
+      "range": {
+        "startLine": 43,
+        "startChar": 20,
+        "endLine": 43,
+        "endChar": 38
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83f36a7_1101b355",
+        "filename": "ui/src/assets/topbar.scss",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-24T06:31:28Z",
+      "side": 1,
+      "message": "I think `$pf-colour-thin-border` works better here actually.",
+      "parentUuid": "0772a62b_5d60c84d",
       "range": {
         "startLine": 43,
         "startChar": 20,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4087ac83_0d6f7688",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-24T06:31:28Z",
+      "side": 1,
+      "message": "Ah, sorry I should have tidied this up.\n\nThis is intentional because the `App` component now controls the `\u003cmain\u003e` element. The resultant DOM is identical.\n\nAs to why `App` controls `\u003cmain\u003e`, it\u0027s neater that `App` outputs a single element vs an array because this simplifies DOM access within oncreate/onupdate/onremove callbacks.\n\nI.e.\n\n```\nview() {\n  return m(\u0027main\u0027, m(Sidebar), m(Topbar), ...);\n}\noncreate({dom}) {\n  // dom --\u003e main\n}\n```\n\nRather than:\n\n```\nview() {\n  return [m(Sidebar), m(Topbar), ...]\n}\noncreate({dom}) {\n  // dom --\u003e Sidebar\n}\n```\n\nThis could have been an invisible div e.g. `\u003cdiv style\u003d\"display:contents\"\u003e`, but figured it neater to avoid the extra tag.",
+      "parentUuid": "ceb52850_8d6de356",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 297,
+        "endChar": 62
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8136de05_5ead75fd",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-23T01:38:14Z",
       "side": 1,
       "message": "nit: what does offset do?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 18
+      },
+      "revId": "e18a3072c0cf389d58df7ff3074194193390105a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0793c4fc_65ea3dd3",
+        "filename": "ui/src/frontend/widgets/popup.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-24T06:31:28Z",
+      "side": 1,
+      "message": "Oops, added a comment.",
+      "parentUuid": "8136de05_5ead75fd",
       "range": {
         "startLine": 90,
         "startChar": 0,

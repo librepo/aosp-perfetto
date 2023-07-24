@@ -22,6 +22,30 @@
       },
       "revId": "2e689cce65c7e5a21c6621e910808277384f7383",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5878e7c9_f93204e4",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-24T06:31:28Z",
+      "side": 0,
+      "message": "Yes it\u0027s correct. It made no sense allowing an \"Enter\" hotkey to work inside text inputs, and it was causing issues with pressing enter on commands within the new omnibox.\n\nThey\u0027re removed because this setting defaults to false.",
+      "parentUuid": "467b69a0_d8b31613",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 320,
+        "endChar": 30
+      },
+      "revId": "2e689cce65c7e5a21c6621e910808277384f7383",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
