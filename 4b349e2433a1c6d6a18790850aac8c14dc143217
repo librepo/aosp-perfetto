@@ -16,6 +16,23 @@
       "message": "PTAL! 😊",
       "revId": "4b349e2433a1c6d6a18790850aac8c14dc143217",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdad983_5af3aa3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-24T13:19:50Z",
+      "side": 1,
+      "message": "Not a fan of this: why is the wrapper passing arguments to this script which it cannot parse? Surely the removal of args which this script should not be passed should be handed at the wrapper level?",
+      "revId": "4b349e2433a1c6d6a18790850aac8c14dc143217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
