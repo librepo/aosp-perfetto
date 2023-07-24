@@ -118,6 +118,30 @@
       },
       "revId": "f4aa63bf4afacb8fbe2c94e62266b0e01f180b6a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c3a0d4d_a1c52934",
+        "filename": "protos/perfetto/metrics/android/codec_metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-07-24T16:25:02Z",
+      "side": 1,
+      "message": "Totally misread that part, uploaded the patch",
+      "parentUuid": "27b68273_f2f27cbb",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 32
+      },
+      "revId": "f4aa63bf4afacb8fbe2c94e62266b0e01f180b6a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
