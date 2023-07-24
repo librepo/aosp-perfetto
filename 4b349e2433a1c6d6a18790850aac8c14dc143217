@@ -51,6 +51,24 @@
       "parentUuid": "cfdad983_5af3aa3d",
       "revId": "4b349e2433a1c6d6a18790850aac8c14dc143217",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef69c71e_60f45ae6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-07-24T13:41:26Z",
+      "side": 1,
+      "message": "I see, the arguments are being passed to the script that calls this executable. FOr context:\n\n```\ncommand - [\"result_adapter\" \"gtest\" \"-result-file\" \"/b/s/w/io6t6xzn45/output.json\" \"-artifact-directory\" \"/b/s/w/io6t6xzn45\" \"--\" \"luci-auth\" \"context\" \"--\" \"bin/run_perfetto_diff_tests\" \"--test-launcher-summary-output\u003d/b/s/w/io6t6xzn45/output.json\"]\nusage: diff_test_trace_processor.py [-h] [--test-type TEST_TYPE]\n                                    [--trace-descriptor TRACE_DESCRIPTOR]\n                                    [--metrics-descriptor METRICS_DESCRIPTOR [METRICS_DESCRIPTOR ...]]\n                                    [--chrome-track-event-descriptor CHROME_TRACK_EVENT_DESCRIPTOR]\n                                    [--test-extensions TEST_EXTENSIONS]\n                                    [--perf-file PERF_FILE]\n                                    [--override-sql-module OVERRIDE_SQL_MODULE]\n                                    [--test-dir TEST_DIR]\n                                    [--name-filter NAME_FILTER] [--keep-input]\n                                    [--rebase] [--no-colors]\n                                    trace_processor\ndiff_test_trace_processor.py: error: unrecognized arguments: --test-launcher-summary-output\u003d/b/s/w/io6t6xzn45/output.json\n```\n\nwhere bin/run_perfetto_diff_tests runs diff_test_trace_processor.py",
+      "parentUuid": "86f7b135_d9948487",
+      "revId": "4b349e2433a1c6d6a18790850aac8c14dc143217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
