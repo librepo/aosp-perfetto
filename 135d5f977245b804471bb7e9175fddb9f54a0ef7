@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1ab4925_38e40eea",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-25T14:39:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c302b38_6f35e832",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "135d5f977245b804471bb7e9175fddb9f54a0ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "603a3c52_b272a41d",
@@ -49,6 +73,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "eab240f5_03ca574e",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-25T14:39:45Z",
+      "side": 1,
+      "message": "Okay! You are right, tested this. Done",
+      "parentUuid": "603a3c52_b272a41d",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 43
+      },
+      "revId": "135d5f977245b804471bb7e9175fddb9f54a0ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d23f446b_e48253d7",
         "filename": "perfetto.rc",
         "patchSetId": 4
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-19T13:42:11Z",
       "side": 1,
       "message": "Fine as is, but to check: is the reason for using `init.svc.perfetto_trace_on_boot` instead of `persist.debug.perfetto.boottrace` to avoid re-evaluating the rule if a person is trying to enable perfetto tracing for the /next/ boot (instead of going through a separately-declared \"trigger\" rule as we do with `perfetto_maybe_trace_on_boot` above)?",
+      "range": {
+        "startLine": 141,
+        "startChar": 83,
+        "endLine": 141,
+        "endChar": 124
+      },
+      "revId": "135d5f977245b804471bb7e9175fddb9f54a0ef7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c55430b_83bd00b5",
+        "filename": "perfetto.rc",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-07-25T14:39:45Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "d23f446b_e48253d7",
       "range": {
         "startLine": 141,
         "startChar": 83,
