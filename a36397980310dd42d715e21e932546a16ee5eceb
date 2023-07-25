@@ -16,6 +16,23 @@
       "message": "ptal, thanks",
       "revId": "a36397980310dd42d715e21e932546a16ee5eceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54263c4e_0c32e907",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-25T11:45:19Z",
+      "side": 1,
+      "message": "I\u0027d avoid symlinks unless striclty needed. THey create a lot of weird side effects with other tools. Can we replace them with bash scripts that exec the tool, like in tools/npm ?",
+      "revId": "a36397980310dd42d715e21e932546a16ee5eceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
