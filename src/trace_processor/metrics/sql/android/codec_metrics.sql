@@ -36,7 +36,10 @@ SELECT
   process.name AS process_name,
   thread.name AS thread_name,
   CAST(SUM(sched.dur) as INT64) AS cpu_time_ns,
-  COUNT(DISTINCT utid) AS num_threads
+  COUNT(DISTINCT utid) AS num_threads,
+  AndroidCodecMetrics_Metrics (
+    'total_cpu_ns', CAST(SUM(sched.dur) as INT64)
+  ) AS proto
 FROM sched
 JOIN thread USING(utid)
 JOIN process USING(upid)
@@ -73,9 +76,15 @@ GROUP BY process_name;
 DROP VIEW IF EXISTS codec_per_process_thread_cpu_use;
 CREATE VIEW codec_per_process_thread_cpu_use AS
 SELECT
-  *
+  *,
+  AndroidCodecMetrics_ThreadDetail(
+    'thread_name', thread_name,
+    'usage', codec_per_thread_cpu_use.proto,
+    'core_data', core_type_proto_per_thread_name.proto
+  ) AS thread_proto
 FROM codec_total_per_process_cpu_use
-JOIN codec_per_thread_cpu_use using(process_name);
+JOIN codec_per_thread_cpu_use using(process_name)
+JOIN core_type_proto_per_thread_name using(thread_name);
 
 -- Traces are collected using specific traits in codec framework. These traits
 -- are mapped to actual names of slices and then combined with other tables to
@@ -148,23 +157,26 @@ SELECT
   thread_name,
   process.name as process_name,
   slice_id,
-  slice_name
+  slice_name,
+  AndroidCodecMetrics_Metrics (
+    'total_cpu_ns', sum(dur),
+    'running_cpu_ns', sum(case when state = 'Running' then dur else 0 end)
+  ) AS proto
 FROM slice_thread_state_breakdown
 LEFT JOIN process using(upid)
 where codec_string in (select codec_slice_string from codec_slices)
 GROUP BY codec_string, thread_name, process_name;
 
 
--- Generate proto for the trace
+-- Generate proto for the thread
 DROP VIEW IF EXISTS metrics_per_slice_type;
 CREATE VIEW metrics_per_slice_type AS
 SELECT
   process_name,
   codec_string,
-  AndroidCodecMetrics_Detail(
+  AndroidCodecMetrics_ThreadDetail(
     'thread_name', thread_name,
-    'total_cpu_ns', CAST(cpu_time as INT64),
-    'running_cpu_ns', CAST(cpu_run_ns as INT64)
+    'usage', slice_cpu_running.proto
   ) AS proto
 FROM slice_cpu_running;
 
@@ -176,20 +188,18 @@ SELECT AndroidCodecMetrics(
     SELECT RepeatedField(
       AndroidCodecMetrics_CpuUsage(
         'process_name', process_name,
-        'thread_name', thread_name,
-        'thread_cpu_ns', CAST((cpu_time_ns) as INT64),
-        'num_threads', num_threads,
-        'core_data', core_type_proto_per_thread_name.proto
+        'thread_detail', codec_per_process_thread_cpu_use.thread_proto
       )
     ) FROM codec_per_process_thread_cpu_use
-      JOIN core_type_proto_per_thread_name using(thread_name)
   ),
   'codec_function', (
     SELECT RepeatedField (
       AndroidCodecMetrics_CodecFunction(
         'codec_string', codec_string,
-        'process_name', process_name,
-        'detail', metrics_per_slice_type.proto
+        'detail', AndroidCodecMetrics_ProcessDetail(
+                   'process_name', process_name,
+                   'thread_detail', metrics_per_slice_type.proto
+                  )
       )
     ) FROM metrics_per_slice_type
   )

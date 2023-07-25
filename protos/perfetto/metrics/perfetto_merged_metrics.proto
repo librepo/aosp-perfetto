@@ -432,14 +432,29 @@ message AndroidCpuMetric {
 // framework
 message AndroidCodecMetrics {
 
-  // profile details in messages
-  message Detail {
-    // function thread
-    optional string thread_name = 1;
-    // total time
-    optional int64 total_cpu_ns = 2;
+  message Metrics {
+    // Total cpu usage
+    optional int64 total_cpu_ns = 1;
     // CPU time ( time 'Running' on cpu)
-    optional int64 running_cpu_ns = 3;
+    optional int64 running_cpu_ns = 2;
+  }
+  // Details captured at thread level.
+  message ThreadDetail {
+    // Thread name
+    optional string thread_name = 1;
+    // Thread's cpu usage
+    optional Metrics usage = 2;
+    // core type data info used by codec thread
+    repeated AndroidCpuMetric.CoreTypeData core_data = 3;
+  }
+
+  // Details captured at process level
+  message ProcessDetail {
+    // Name of the process
+    optional string process_name = 1;
+    // Thread within the process. Multiple threads within
+    // the process are reported seperatly.
+    optional ThreadDetail thread_detail = 2;
   }
 
   // These are traces and could indicate framework queue latency
@@ -450,10 +465,11 @@ message AndroidCodecMetrics {
   message CodecFunction {
     // codec string
     optional string codec_string = 1;
-    // process_name
-    optional string process_name = 2;
-    // details
-    optional Detail detail = 3;
+    // 2 was process_name
+    // 3 was Detail
+    reserved 2, 3;
+    // Details of the process where this codec_string comes in.
+    optional ProcessDetail detail = 4;
   }
 
   // This message can indicate overall cpu
@@ -463,14 +479,9 @@ message AndroidCodecMetrics {
     optional string process_name = 1;
     // name of the codec thread
     optional string thread_name = 2;
-    // was thread_cpu_us
-    reserved 3;
-    // total cpu usage of the codec thread
-    optional int64 thread_cpu_ns = 6;
-    // can be number of codec framework thread
-    optional uint32 num_threads = 4;
-    // core type data info used by codec thread
-    repeated AndroidCpuMetric.CoreTypeData core_data = 5;
+    // 3 was thread_cpu_us
+    reserved 3, 4, 5, 6;
+    optional ThreadDetail thread_detail = 7;
   }
 
   repeated CpuUsage cpu_usage = 1;
