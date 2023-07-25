@@ -360,3 +360,61 @@ class TablesSched(TestSuite):
         "thread_executing_span_id"
         "[NULL]"
         """))
+
+  def test_thread_executing_span_following_from_sleep_thread_state(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT EXPERIMENTAL_THREAD_EXECUTING_SPAN_FOLLOWING_THREAD_STATE_ID(15957) AS thread_executing_span_id
+        """,
+        out=Csv("""
+        "thread_executing_span_id"
+        16022
+        """))
+
+  def test_thread_executing_span_following_from_non_sleep_thread_state(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT EXPERIMENTAL_THREAD_EXECUTING_SPAN_FOLLOWING_THREAD_STATE_ID(16170) AS thread_executing_span_id
+        """,
+        out=Csv("""
+        "thread_executing_span_id"
+        "[NULL]"
+        """))
+
+  def test_thread_executing_span_critical_path(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        SELECT IMPORT('experimental.thread_executing_span');
+        SELECT
+          ts,
+          dur,
+          tid,
+          pid,
+          thread_name,
+          process_name,
+          waker_thread_name,
+          waker_process_name,
+          blocked_dur,
+          blocked_state,
+          blocked_function,
+          height,
+          is_leaf,
+          leaf_ts,
+          leaf_blocked_dur,
+          leaf_blocked_state,
+          leaf_blocked_function
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_CRITICAL_PATH(EXPERIMENTAL_THREAD_EXECUTING_SPAN_FOLLOWING_THREAD_STATE_ID(15957))
+        """,
+        out=Csv("""
+        "ts","dur","tid","pid","thread_name","process_name","waker_thread_name","waker_process_name","blocked_dur","blocked_state","blocked_function","height","is_leaf","leaf_ts","leaf_blocked_dur","leaf_blocked_state","leaf_blocked_function"
+        1737724660223,12549171,675,642,"OomAdjuster","system_server","android.bg","system_server",747005,"S","[NULL]",4,0,1737737814530,13154307,"S","[NULL]"
+        1737737209394,60382,3487,3487,"rs.media.module","com.android.providers.media.module","OomAdjuster","system_server",14043250,"D","percpu_rwsem_wait",3,0,1737737814530,13154307,"S","[NULL]"
+        1737737269776,366974,3522,3487,"queued-work-loo","com.android.providers.media.module","rs.media.module","com.android.providers.media.module","[NULL]","[NULL]","[NULL]",2,0,1737737814530,13154307,"S","[NULL]"
+        1737737636750,177780,3487,3487,"rs.media.module","com.android.providers.media.module","queued-work-loo","com.android.providers.media.module",255189,"S","[NULL]",1,0,1737737814530,13154307,"S","[NULL]"
+        1737737814530,20331279,657,642,"binder:642_1","system_server","rs.media.module","com.android.providers.media.module",13154307,"S","[NULL]",0,0,1737737814530,13154307,"S","[NULL]"
+        """))
