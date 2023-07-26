@@ -16,6 +16,69 @@
       "message": "PTAL, thanks!",
       "revId": "7218b959629c0a754464cce05d679f04c7ebc883",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bb219e_33d97e8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-26T15:28:13Z",
+      "side": 1,
+      "message": "Do you happen to have a trace with the new events?",
+      "revId": "7218b959629c0a754464cce05d679f04c7ebc883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b512d57e_0686131b",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-26T15:28:13Z",
+      "side": 1,
+      "message": "I wonder if it would be useful to include the `action.type` into the name here directly?\n\n(it makes it much easier to see at a glance rather than having to click through a bunch of different items)",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "7218b959629c0a754464cce05d679f04c7ebc883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cbe4d86_7da6ab93",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-26T15:28:13Z",
+      "side": 1,
+      "message": "Could we move this to a commonly available helper as this seems to be a recurring thing?",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 72
+      },
+      "revId": "7218b959629c0a754464cce05d679f04c7ebc883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
