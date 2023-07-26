@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79840007_3b0bc207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1939216
+      },
+      "writtenOn": "2023-07-26T17:23:43Z",
+      "side": 1,
+      "message": "Had to change the nesting for crystalball parser format.",
+      "revId": "d6792f2b687b43dac6d917a877e8008dfb36c520",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
