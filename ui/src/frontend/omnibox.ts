@@ -120,6 +120,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
         Popup,
         {
           className: 'pf-popup-padded',
+          padded: false,
           onPopupMount: (dom: HTMLElement) => this.popupElement = dom,
           onPopupUnMount: (_dom: HTMLElement) => this.popupElement = undefined,
           isOpen: exists(options),
