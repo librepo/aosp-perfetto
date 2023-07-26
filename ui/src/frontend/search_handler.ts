@@ -14,6 +14,8 @@
 
 import {searchSegment} from '../base/binary_search';
 import {Actions} from '../common/actions';
+import {onSelectionChanged} from '../common/selection_observer';
+
 import {globals} from './globals';
 
 function setToPrevious(current: number) {
@@ -84,6 +86,8 @@ function selectCurrentSearchResult() {
 
   if (currentId === undefined) return;
 
+  const previousState = globals.state;
+
   if (source === 'cpu') {
     globals.dispatch(
         Actions.selectSlice({id: currentId, trackId, scroll: true}));
@@ -94,5 +98,9 @@ function selectCurrentSearchResult() {
     // When we include annotations we need to pass the correct table.
     globals.dispatch(Actions.selectChromeSlice(
         {id: currentId, trackId, table: 'slice', scroll: true}));
+  }
+
+  if (globals.state.currentSelection !== previousState.currentSelection) {
+    onSelectionChanged(globals.state.currentSelection ?? undefined, true);
   }
 }
