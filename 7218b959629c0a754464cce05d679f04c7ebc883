@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f2a59a_db5a68fd",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-26T16:00:11Z",
+      "side": 1,
+      "message": "Good idea!",
+      "parentUuid": "b512d57e_0686131b",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "7218b959629c0a754464cce05d679f04c7ebc883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cbe4d86_7da6ab93",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-07-26T15:28:13Z",
       "side": 1,
       "message": "Could we move this to a commonly available helper as this seems to be a recurring thing?",
+      "range": {
+        "startLine": 97,
+        "startChar": 18,
+        "endLine": 100,
+        "endChar": 72
+      },
+      "revId": "7218b959629c0a754464cce05d679f04c7ebc883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d23d00_d1f2cd6e",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-26T16:00:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cbe4d86_7da6ab93",
       "range": {
         "startLine": 97,
         "startChar": 18,
