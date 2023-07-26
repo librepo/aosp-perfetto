@@ -89,6 +89,8 @@ export interface PopupAttrs {
   matchWidth?: boolean;
   // Distance in px between the popup and its trigger. Default = 0.
   offset?: number;
+  // Whether the popup should be padded or not. Default = true.
+  padded?: boolean;
 }
 
 // A popup is a portal whose position is dynamically updated so that it floats
@@ -150,6 +152,7 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
       createNewGroup = true,
       onPopupMount = () => {},
       onPopupUnMount = () => {},
+      padded = true,
     } = attrs;
 
     const portalAttrs: PortalAttrs = {
@@ -201,7 +204,11 @@ export class Popup implements m.ClassComponent<PopupAttrs> {
             ref: Popup.POPUP_REF,
           },
           showArrow && m('.pf-popup-arrow[data-popper-arrow]'),
-          m('.pf-popup-content', children)),
+          m('.pf-popup-content',
+            {
+              class: classNames(padded && 'pf-padded'),
+            },
+            children)),
     );
   }
 
