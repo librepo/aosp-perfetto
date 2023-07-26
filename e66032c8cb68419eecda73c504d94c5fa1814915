@@ -182,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d500cac_ff7c4ba5",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Consistently name it as \"use_shmem_emulation\"",
+      "parentUuid": "8c3eee01_4e0b7189",
+      "range": {
+        "startLine": 191,
+        "startChar": 16,
+        "endLine": 191,
+        "endChar": 39
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e76e66_cfe89e7c",
@@ -195,6 +219,30 @@
       "writtenOn": "2023-07-14T16:18:09Z",
       "side": 1,
       "message": "imho they could both be inline functions in the header file, no need to create two extra symbols, as they are trivial and boil down to an \u003d\u003d comparison",
+      "range": {
+        "startLine": 280,
+        "startChar": 0,
+        "endLine": 287,
+        "endChar": 0
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8972b565_88c5c158",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "85e76e66_cfe89e7c",
       "range": {
         "startLine": 280,
         "startChar": 0,
@@ -252,6 +300,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2290e130_99786715",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Done in PS#4:\n\nIntroduces |use_shmem_emulation_| that defines the behavior in the \"emulation mode\".\n\nkChunkBeingWritten -\u003e kChunkComplete -\u003e kChunkFree all on the producer side.",
+      "parentUuid": "62578cd8_1f5fe6e5",
+      "range": {
+        "startLine": 225,
+        "startChar": 54,
+        "endLine": 225,
+        "endChar": 55
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a499a567_f0612b05",
@@ -299,6 +371,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59a1442f_2a560ccc",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Done (and this moved to FlushPendingCommitDataRequests()).",
+      "parentUuid": "de866023_b9ed604e",
+      "range": {
+        "startLine": 285,
+        "startChar": 40,
+        "endLine": 285,
+        "endChar": 72
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0db01c3_521cf049",
@@ -336,6 +432,30 @@
       "side": 1,
       "message": "Will do in next revision.",
       "parentUuid": "b0db01c3_521cf049",
+      "range": {
+        "startLine": 254,
+        "startChar": 7,
+        "endLine": 254,
+        "endChar": 19
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "730d756a_4c03d78e",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2dac918_f3e5e0a9",
       "range": {
         "startLine": 254,
         "startChar": 7,
@@ -440,6 +560,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ae44e4b_2e717a71",
+        "filename": "src/tracing/internal/in_process_tracing_backend.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "This is moved to shared_memory_emulated.h.",
+      "parentUuid": "b9e0d11f_45b99631",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 61
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "862e5fcd_6f079614",
@@ -453,6 +597,30 @@
       "writtenOn": "2023-07-14T16:18:09Z",
       "side": 1,
       "message": "s/fallback/emulation/ imho gives more hints about what\u0027s goign on",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f458eeb8_a79ec46c",
+        "filename": "src/tracing/ipc/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Proposing shared_memory_emulated.h in PS#4.",
+      "parentUuid": "862e5fcd_6f079614",
       "range": {
         "startLine": 34,
         "startChar": 19,
@@ -486,6 +654,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d134f85_f2f4a9fd",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93471cb6_be95f247",
+      "range": {
+        "startLine": 135,
+        "startChar": 7,
+        "endLine": 135,
+        "endChar": 26
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e11ca3ae_43e508b0",
@@ -499,6 +691,30 @@
       "writtenOn": "2023-07-14T16:18:09Z",
       "side": 1,
       "message": "I\u0027d probably do\n\nuse_shmem_emulation \u003d false\n\nbecause this is a new feature",
+      "range": {
+        "startLine": 129,
+        "startChar": 7,
+        "endLine": 129,
+        "endChar": 26
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1387783f_de3a9ad1",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e11ca3ae_43e508b0",
       "range": {
         "startLine": 129,
         "startChar": 7,
@@ -546,6 +762,30 @@
       "side": 1,
       "message": "Template is used to implement the shmem and its factory classes so I can create type aliases for different uses base on whether the shmem is \"emulated\", which is only visible to the producer, or is it in-process shared that this instance is visible to producer and the service in in the same process.\n\nThis is prob. an overkill. I\u0027ll try using a bool 😊",
       "parentUuid": "eb17e6bf_dce00549",
+      "range": {
+        "startLine": 35,
+        "startChar": 15,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a9be53_e44d80dd",
+        "filename": "src/tracing/ipc/shared_memory_fallback.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efc45bba_9ea70ea3",
       "range": {
         "startLine": 35,
         "startChar": 15,

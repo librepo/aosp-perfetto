@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea7dc40a_19509d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-26T09:34:23Z",
+      "side": 1,
+      "message": "Sorry for the CL size 😊. PTAL.\n\nUpdates to PS#3:\n\n* Redefined the shmem-less ABI:\n\nI think it\u0027s clearer handling the emulation mode in SharedMemoryArbiterImpl::FlushPendingCommitDataRequests(). It\u0027s right before the producer sends the IPC message. It\u0027s easier to handle producer-side patching and batching.\n\nThe chunk state transitions is changed:\nDon\u0027t free the chunk when the producer tries to ReleaseChunkAsComplete(): there are multiple places (e.g. direct patching) this is called. We\u0027ll need to free the chunk in flushing the CommitDataRequest anyway. It\u0027s unsafe to check chunk state because a chunk may be freed and taken for reuse. Instead, with the transition of kChunkComplete -\u003e kCunkFree in flushing, we are sure it\u0027s safe to check chunk state.",
+      "revId": "71f5fffb935669a471e1ef0063c48d5646166efa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
