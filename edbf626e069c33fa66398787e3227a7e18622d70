@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc12d29_e32287d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-07-26T08:15:54Z",
+      "side": 1,
+      "message": "Heya, this is more in the \"what am I missing?\" stage than anything else so far :)\n\nBasically I\u0027m trying to see if base::TraceLog could completely rely on public\nSDK APIs, and the only blocker left is base::PerfettoPlatform which uses stuff\nlike perfetto::TaskRunner which isn\u0027t part of the SDK.\n\nSince base::TraceLog only needs to initialize Perfetto in tests these days, it\nshouldn\u0027t need the real PerfettoPlatform implementation either since everything\nis in-process. So here I\u0027m trying to swap `platform_fake` into `platform_impl`\nso that base::TraceLog can just use the normal Perfetto platform. In Chrome builds,\n`platform_impl` will get dead-code-eliminated since //services/tracing uses the\nreal platform implementation (nowadays in //base/tracing, but could be moved to\n//services I guess).\n\nThings seem to build and run locally, but I\u0027m sure I\u0027m missing something :)\n\nChrome-side tryjob: https://chromium-review.googlesource.com/c/chromium/src/+/4717693",
+      "revId": "edbf626e069c33fa66398787e3227a7e18622d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
