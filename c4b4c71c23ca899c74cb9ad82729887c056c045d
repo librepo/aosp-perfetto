@@ -16,6 +16,23 @@
       "message": "Updated screenshots.",
       "revId": "c4b4c71c23ca899c74cb9ad82729887c056c045d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4634ce88_9320210b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-26T15:27:14Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c4b4c71c23ca899c74cb9ad82729887c056c045d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
