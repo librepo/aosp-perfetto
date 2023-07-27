@@ -136,7 +136,7 @@ const ITEMS: ContextMenuItem[] = [
     },
   },
   {
-    name: 'Lock graph',
+    name: 'Java lock contention graph',
     shouldDisplay: (slice: SliceDetails) => hasId(slice),
     run: (slice: SliceDetails) => runQueryInNewTab(
         `SELECT IMPORT('android.monitor_contention');
@@ -177,6 +177,50 @@ const ITEMS: ContextMenuItem[] = [
          )
          SELECT TITLE.process_name, EXPERIMENTAL_PROFILE(stack, 'duration', 'ns', dur) AS pprof
          FROM R, (SELECT process_name FROM FAST LIMIT 1) TITLE;`,
+        'Lock graph',
+        ),
+  },
+  {
+    name: 'Binder outgoing graph',
+    shouldDisplay: (slice: SliceDetails) => hasId(slice),
+    run: (slice: SliceDetails) => runQueryInNewTab(
+        `
+         SELECT IMPORT('android.binder');
+
+         WITH slice_id AS (
+           SELECT process.upid FROM slice
+           JOIN thread_track ON thread_track.id = slice.track_id
+           JOIN thread USING(utid)
+           JOIN process USING(upid)
+           WHERE slice.id = ${slice.id}
+         ),
+          threads AS (
+            SELECT
+             binder_txn_id,
+             CAT_STACKS(client_thread) AS stack
+             FROM android_binder_txns, slice_id
+            WHERE client_upid = slice_id.upid
+         ), server_process AS (
+           SELECT
+             binder_txn_id,
+             CAT_STACKS(stack, server_process) AS stack
+             FROM android_binder_txns
+            JOIN threads USING(binder_txn_id)
+         ), end_points AS (
+           SELECT
+             binder_txn_id,
+             CAT_STACKS(stack, STR_SPLIT(aidl_name, '::', IIF(aidl_name GLOB 'AIDL*', 2, 1))) AS stack
+             FROM android_binder_txns
+            JOIN server_process USING(binder_txn_id)
+         ), aidl_names AS (
+           SELECT
+             binder_txn_id,
+             server_dur,
+             CAT_STACKS(stack, STR_SPLIT(aidl_name, '::', IIF(aidl_name GLOB 'AIDL*', 3, 2))) AS stack
+             FROM android_binder_txns
+            JOIN end_points USING(binder_txn_id)
+         ) SELECT slice_id.process_name || " outgoing binder graph", EXPERIMENTAL_PROFILE(stack, 'duration', 'ns', server_dur) AS pprof
+           FROM aidl_name, slice_id;`,
         'Lock graph',
         ),
   },
