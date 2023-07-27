@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6007ca44_bc869bc8",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T11:19:51Z",
+      "side": 1,
+      "message": "Could we turn this into `globals.makeSelection(Actions.selectSlice(...))`?\n\n(here and below)",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
