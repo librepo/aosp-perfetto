@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b59b6914_0edb4c8e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T23:04:15Z",
+      "side": 1,
+      "message": "Could we use a more readable name here, e.g. \u0027sleeping_states\u0027?",
+      "range": {
+        "startLine": 517,
+        "startChar": 2,
+        "endLine": 517,
+        "endChar": 3
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61b7bc3_87fb99ee",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T23:04:15Z",
+      "side": 1,
+      "message": "wakeup?",
+      "range": {
+        "startLine": 526,
+        "startChar": 21,
+        "endLine": 526,
+        "endChar": 22
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d541b63a_cdff42b7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T23:04:15Z",
+      "side": 1,
+      "message": "I wouldn\u0027t mention visualisation here (as it\u0027s not just visualisation, and e.g aggregation would benefit from this) and something like \"for a given thread state span, its duration in the critical path is the range between the start of the thread state span and the start of the next span in the critical path\".",
+      "range": {
+        "startLine": 531,
+        "startChar": 31,
+        "endLine": 532,
+        "endChar": 21
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5ccba5_3220373b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T23:04:15Z",
+      "side": 1,
+      "message": "CREATE PERFETTO FUNCTION(...)\nRETURNS TABLE",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 0
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c6727f9_3f172aef",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T23:04:15Z",
+      "side": 1,
+      "message": "Why do we need this?\n\nWhy isn\u0027t it just \n\n```\n  ts,\n  MIN(\n    dur, \n    IFNULL(\n      LEAD(ts) over (...) - ts,\n      dur\n    )\n  ) as dur,\n```\n?\n\nIf we truly need it, let\u0027s add a helper function to compute ts and dur :\n\n```\ncreate perfetto function internal_compute_critical_path_span_boundaries(...)\nreturns table(ts INT, dur INT) as\n...\n```",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 48
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
