@@ -16,6 +16,52 @@
       "message": "PTA(nother)L, thanks!",
       "revId": "a44f34a222e98048b7ce9878ec009092326a78c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15f8ca0b_96eb9170",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T10:37:10Z",
+      "side": 1,
+      "message": "This is the first time I saw this naming scheme!\n\nI would probably recommend something like \"action: ${action.type}\", as it\u0027s easier to manipulate in SQL (stripping the last \u0027]\u0027 from the name is a bit of a pain).",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 56
+      },
+      "revId": "a44f34a222e98048b7ce9878ec009092326a78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d2de2cd_712399c0",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T10:37:10Z",
+      "side": 1,
+      "message": "nit: we can probably merge the two \"args\" dictionaries here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "a44f34a222e98048b7ce9878ec009092326a78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
