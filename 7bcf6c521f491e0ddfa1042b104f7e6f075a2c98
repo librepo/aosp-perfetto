@@ -33,6 +33,24 @@
       "message": "lgtm, but there still seems to be an offset when the last menu of the subitem is aligned to the parent menu item: https://imgur.com/55rbUXF.",
       "revId": "7bcf6c521f491e0ddfa1042b104f7e6f075a2c98",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55a19d4_f54060ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-27T12:12:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad9438e8_04348c75",
+      "revId": "7bcf6c521f491e0ddfa1042b104f7e6f075a2c98",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
