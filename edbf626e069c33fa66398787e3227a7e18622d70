@@ -34,6 +34,24 @@
       "parentUuid": "9dc12d29_e32287d6",
       "revId": "edbf626e069c33fa66398787e3227a7e18622d70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f00009bb_5cc0ebb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-07-27T07:46:43Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s just the task runners and TLS that we replace, and both of those should work with the built-in implementation too now that we\u0027ve got Windows covered.\n\nThe try job seems have passed -- except on Windows where my trick of patching third_party/perfetto didn\u0027t work. I did a manual test build on Windows and it seems happy with this too.\n\nLet\u0027s give it a shot 😜",
+      "parentUuid": "f0a44ca1_da016811",
+      "revId": "edbf626e069c33fa66398787e3227a7e18622d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
