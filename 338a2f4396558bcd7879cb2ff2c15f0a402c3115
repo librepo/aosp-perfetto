@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "917ec0be_56350d01",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T17:01:56Z",
+      "side": 1,
+      "message": "I\u0027m going to try from my laptop later tonight.\nIt should work because MSDN says winsock2.h has all these methods.\nBUt i suspect some cast\u003c\u003e will be necessary, because winsock2.h authors really really like to take unix BSD apis and create variants that work MOSTLY like the original ones, but not quite. XD",
+      "parentUuid": "f50a3189_d93a0103",
+      "range": {
+        "startLine": 694,
+        "startChar": 48,
+        "endLine": 725,
+        "endChar": 0
+      },
+      "revId": "338a2f4396558bcd7879cb2ff2c15f0a402c3115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0922636_139eaafe",
         "filename": "src/base/unix_socket_unittest.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-27T15:40:20Z",
       "side": 1,
       "message": "Can we use AF_VSOCK detection instead of this?",
+      "range": {
+        "startLine": 505,
+        "startChar": 42,
+        "endLine": 506,
+        "endChar": 41
+      },
+      "revId": "338a2f4396558bcd7879cb2ff2c15f0a402c3115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3830b7b0_c37ea031",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T17:01:56Z",
+      "side": 1,
+      "message": "No. it\u0027s not only a build-time thing, it\u0027s a runtime thing.\nthe build-time thing is a function of the compiler toolchain (well, actually the sysroot).\nBut that is not enough. This code can only run if you `insmod vsock-loopback`, hence the runtime chec.",
+      "parentUuid": "f0922636_139eaafe",
       "range": {
         "startLine": 505,
         "startChar": 42,
@@ -77,6 +125,30 @@
       "writtenOn": "2023-07-27T15:40:20Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 1106,
+        "startChar": 37,
+        "endLine": 1108,
+        "endChar": 0
+      },
+      "revId": "338a2f4396558bcd7879cb2ff2c15f0a402c3115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db10a77_cde48f22",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T17:01:56Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "5b053c1d_15581125",
       "range": {
         "startLine": 1106,
         "startChar": 37,
