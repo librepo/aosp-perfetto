@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f8f6f3c_f7cffcbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-27T07:41:40Z",
+      "side": 1,
+      "message": "These targets are internal implementation details of our build rules and should not depended upon directly. Is it not possible to fix the JSPB build in G3 instead of changing this?",
+      "revId": "dc8b0dea72ad77374b1a9a95e9d5e10b2ecc4243",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
