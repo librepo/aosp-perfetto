@@ -515,6 +515,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9004dcef_be2d524e",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "But you are not changing the |data| because this is the IPC content right?\nI guess the issue is that here we want to readlly create a read-only Chunk, but Chunk is designed both for read-only and read-write cases.\n\nIn this case I\u0027d add a comment saying \"data is not altered, but we need the const-cast because Chunk doesn\u0027t distinguish between read-only and read-write chunks\"\n\nAlso probably I\u0027d do the const_cast down to data.data() not at the std::string level, otherwise feels like you are altering the string",
+      "parentUuid": "aa74dc0d_ee604e7a",
+      "range": {
+        "startLine": 4146,
+        "startChar": 0,
+        "endLine": 4146,
+        "endChar": 65
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "087eeaf7_de78374e",
         "filename": "src/tracing/internal/in_process_tracing_backend.cc",
         "patchSetId": 3

@@ -1,0 +1,429 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8bb550e_88b34f50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "I really like where this is going. Some final comments, looks mostly great.\n\nI have some top-level comment on layering. I am not convinced about the fact that SharedMemory should have a \"use_emulation_mode()\" method given what it does, and I think we shouln\u0027d need both InProcess and Emulated shmem.\nIf you look at what they do, shmem is just a wrapper around a buffer.\nIn my mind the information about \"do we run in shmem emulation mode\" should always come all the way up from the IPC layer.\n\nAlso there\u0027s some suspicious build-system dependency on the ipc:common. Not sure where it comes from but the core service logic should not depend on ipc",
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9333b346_69b554ad",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "I\u0027d make this SockShmemSupported() and just make it positive, imho easier to read and reason about (also given this goes into the base namespace, base::UseShmemEmulation is a too generic name)\n\nFine to keep the use_shmem_emulation elsewhere.",
+      "range": {
+        "startLine": 96,
+        "startChar": 12,
+        "endLine": 96,
+        "endChar": 29
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2e46e7_ca6f4359",
+        "filename": "include/perfetto/ext/ipc/host.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "```\n// If true, the underlying socket does NOT support shared memory\n// and the protocol should use instead shmem-less data commits over IPC\n```",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 58
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4ed41c8_6c75e346",
+        "filename": "protos/perfetto/common/commit_data_request.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "+ `See |use_shemem_emulation| in the codebase for reference\"`",
+      "range": {
+        "startLine": 39,
+        "startChar": 76,
+        "endLine": 39,
+        "endChar": 77
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2776e8e1_9b008112",
+        "filename": "src/base/test/utils.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "unrelated with your CL, I ended up hating the random port generation code and wrote http://aosp/2679084. That cleanup was long due :D\n\nIf you rebase on this, you can get rid of the changes here",
+      "range": {
+        "startLine": 47,
+        "startChar": 24,
+        "endLine": 47,
+        "endChar": 46
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b6951e_ebe8bb67",
+        "filename": "src/base/test/utils.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "can you remove the attempts from the arg and just bake it in the implemntation? I doubt anybody has a good reason to customize this, If a test fails, we should bump the attempts for everybody, not just a call site.\n\nThe same goes for the min and max. Can we just pick good defaults? Unless there is a port where the range matters...",
+      "range": {
+        "startLine": 60,
+        "startChar": 59,
+        "endLine": 61,
+        "endChar": 59
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15616e0_a243d29a",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "ditto, I fixed this in aosp/2679084. Rebase and revert these changes o/",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 65
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e330d06e_fc340172",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "hmm why is this needed? THe in-process backend shouldn\u0027t depend on the IPC layer.",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 230,
+        "endChar": 0
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755f539d_1c73dd9c",
+        "filename": "src/tracing/core/shared_memory_abi.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "It\u0027s a bit cleaner if you do\n\nin the header:\n```\nenum class ShmemMode {\n kDefault, kShememEmulation\n} \n\nand then\n\nSharedMemoryABI(uint8_t* start, size_t size, size_t page_size, ShmemMode mode) {\n\nuse_shmem_emulation_ \u003d mode \u003d\u003d kUseShememEmulation;\n}\n```\n\nOtherwise there is the risk that some merge conflict or typo can end up promoting some number (e.g. the page size) to a boolean and cause odd bugs.\n\nYou can also use the same enum in shmem_arbiter_impl.h",
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2cffacd_bcfb3aeb",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "I Think this is a bit of a layering mismatch.\nIn my mind the caller of SharedMemoryArbiter::CreateInstance should decide whether the SMA is running in emulation mode or not. Should not be inferred by the shmem object, which should stay oblivious (see my other comment on shared_memory_emulated.h#76)",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 42
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5756c8b_437ea250",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "at this point, for consistency do the same indentation pattern:\n\n```\nif (use_shmem_emulation_) {\n  auto chunk \u003d ...\n   ...\n}\n```",
+      "range": {
+        "startLine": 554,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 19
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828394ba_ed764d5f",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "+const as this is only initialized in the ctor, right?",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 6
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1b190b_45da24df",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "a bit more readable if you do\n\nabove:\n```\nbool commit_data_over_ipc \u003d false;\n\nif (PERFETTO_UNLIKELY(entry.has_data())) {\n  // shmem-less case, used only for cases like VSock or TCP. \n  commit_data_over_ipc \u003d true;\n  ...\n  MakeChunkFromSerializedData\n}\n\n...\n...\nif (!commit_data_over_ipc) {\n  shmem_abi_.ReleaseChunkAsFree(std::move(chunk));\n}\n```",
+      "range": {
+        "startLine": 4179,
+        "startChar": 4,
+        "endLine": 4179,
+        "endChar": 26
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2779e2fd_cd6c6471",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4215,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "doesn\u0027t this mean we end up in a state where ShmemABI has use_shmem_emulation\u003dfalse but the SHmemArbiterImpl has use_shmem_emulation\u003dtrue?\nHow does that work? Seems a bit weird when reading the code.\nI would have expected use_shmem_emulation to be consistent across all classes",
+      "range": {
+        "startLine": 4215,
+        "startChar": 24,
+        "endLine": 4215,
+        "endChar": 43
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c1a9a3_b804c4b0",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "why the has_ ? I think this is a subtle bug.\nI think this should be use_shmem_emulation(), without the has.\nhas_xxx tells you if the proto field is set or no. You instead want to know if the field is true (if not existing, it will return false anyways)",
+      "range": {
+        "startLine": 169,
+        "startChar": 36,
+        "endLine": 169,
+        "endChar": 40
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fe9cfc4_9fd8e02f",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "rather than plumbing the boolean also here, can we not infer this by looking at producer-\u003eservice_endpoint-\u003eshared_memory().use_shmem_emulation() ?",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b435f66c_b929edae",
+        "filename": "src/tracing/ipc/shared_memory_emulated.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "s/requires/forces/",
+      "range": {
+        "startLine": 64,
+        "startChar": 44,
+        "endLine": 64,
+        "endChar": 52
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac74cc2_94b3c1d2",
+        "filename": "src/tracing/ipc/shared_memory_emulated.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "Reached this point A quesiton arises to me.\nWhy the SharedMemory class needs to know if it\u0027s emulated or not?\nIn other words, why the knowledge around use_shmem_emulation made its way all the way down into SharedMemory? Shouldn\u0027t this layer be oblivious to that?\n\nMy theory is that we don\u0027t need this SharedMemoryEmulated class at all and we should just use InProcessSharedMemory for the emulated case.",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc751e2c_6e91df1c",
+        "filename": "src/tracing/test/test_shared_memory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-27T16:58:03Z",
+      "side": 1,
+      "message": "i like this",
+      "range": {
+        "startLine": 32,
+        "startChar": 25,
+        "endLine": 32,
+        "endChar": 46
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
