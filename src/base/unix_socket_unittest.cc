@@ -422,21 +422,83 @@ TEST_F(UnixSocketTest, ReleaseSocket) {
   ASSERT_STREQ(buf, "test");
 }
 
-TEST_F(UnixSocketTest, TcpStream) {
-  char host_and_port[32];
-  int attempt = 0;
-  std::unique_ptr<UnixSocket> srv;
-
-  // Try listening on a random port. Some ports might be taken by other syste
-  // services. Do a bunch of attempts on different ports before giving up.
-  do {
-    base::SprintfTrunc(host_and_port, sizeof(host_and_port), "127.0.0.1:%d",
-                       10000 + (rand() % 10000));
-    srv = UnixSocket::Listen(host_and_port, &event_listener_, &task_runner_,
-                             SockFamily::kInet, SockType::kStream);
-  } while ((!srv || !srv->is_listening()) && attempt++ < 10);
+// Tests that the return value of GetSockAddr() returns a well formatted address
+// that can be passed to UnixSocket::Connect().
+TEST_F(UnixSocketTest, GetSockAddrTcp4) {
+  auto srv = UnixSocket::Listen("127.0.0.1:0", &event_listener_, &task_runner_,
+                                SockFamily::kInet, SockType::kStream);
   ASSERT_TRUE(srv->is_listening());
 
+  auto cli =
+      UnixSocket::Connect(srv->GetSockAddr(), &event_listener_, &task_runner_,
+                          SockFamily::kInet, SockType::kStream);
+  EXPECT_CALL(event_listener_, OnConnect(cli.get(), true))
+      .WillOnce(InvokeWithoutArgs(task_runner_.CreateCheckpoint("connected")));
+  task_runner_.RunUntilCheckpoint("connected");
+}
+
+TEST_F(UnixSocketTest, GetSockAddrTcp6) {
+  auto srv = UnixSocket::Listen("[::1]:0", &event_listener_, &task_runner_,
+                                SockFamily::kInet6, SockType::kStream);
+  ASSERT_TRUE(srv->is_listening());
+  auto cli =
+      UnixSocket::Connect(srv->GetSockAddr(), &event_listener_, &task_runner_,
+                          SockFamily::kInet6, SockType::kStream);
+
+  EXPECT_CALL(event_listener_, OnConnect(cli.get(), true))
+      .WillOnce(InvokeWithoutArgs(task_runner_.CreateCheckpoint("connected")));
+  task_runner_.RunUntilCheckpoint("connected");
+}
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_MAC)
+TEST_F(UnixSocketTest, GetSockAddrUnixLinked) {
+  TempDir tmp_dir = TempDir::Create();
+  std::string sock_path = tmp_dir.path() + "/test.sock";
+  auto srv = UnixSocket::Listen(sock_path, &event_listener_, &task_runner_,
+                                SockFamily::kUnix, SockType::kStream);
+  ASSERT_TRUE(srv->is_listening());
+  EXPECT_EQ(sock_path, srv->GetSockAddr());
+  auto cli =
+      UnixSocket::Connect(srv->GetSockAddr(), &event_listener_, &task_runner_,
+                          SockFamily::kUnix, SockType::kStream);
+  EXPECT_CALL(event_listener_, OnConnect(cli.get(), true))
+      .WillOnce(InvokeWithoutArgs(task_runner_.CreateCheckpoint("connected")));
+  task_runner_.RunUntilCheckpoint("connected");
+  cli.reset();
+  srv.reset();
+  remove(sock_path.c_str());
+}
+#endif
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+TEST_F(UnixSocketTest, GetSockAddrUnixAbstract) {
+  StackString<128> sock_name("@perfetto_sock_%d_%d", getpid(), rand() % 100000);
+
+  auto srv =
+      UnixSocket::Listen(sock_name.ToStdString(), &event_listener_,
+                         &task_runner_, SockFamily::kUnix, SockType::kStream);
+  ASSERT_TRUE(srv->is_listening());
+  EXPECT_EQ(sock_name.ToStdString(), srv->GetSockAddr());
+  auto cli =
+      UnixSocket::Connect(srv->GetSockAddr(), &event_listener_, &task_runner_,
+                          SockFamily::kUnix, SockType::kStream);
+  EXPECT_CALL(event_listener_, OnConnect(cli.get(), true))
+      .WillOnce(InvokeWithoutArgs(task_runner_.CreateCheckpoint("connected")));
+  task_runner_.RunUntilCheckpoint("connected");
+}
+#endif
+
+TEST_F(UnixSocketTest, TcpStream) {
+  // Try listening on a random port. Some ports might be taken by other syste
+  // services. Do a bunch of attempts on different ports before giving up.
+  std::unique_ptr<UnixSocket> srv =
+      UnixSocket::Listen("127.0.0.1:0", &event_listener_, &task_runner_,
+                         SockFamily::kInet, SockType::kStream);
+  ASSERT_TRUE(srv->is_listening());
+  std::string host_and_port = srv->GetSockAddr();
   constexpr size_t kNumClients = 3;
   std::unique_ptr<UnixSocket> cli[kNumClients];
   EXPECT_CALL(event_listener_, OnNewIncomingConnection(srv.get(), _))
