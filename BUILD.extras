@@ -59,10 +59,26 @@ perfetto_go_proto_library(
 )
 
 perfetto_jspb_proto_library(
-    name = "perfetto_trace_jspb_proto",
+    name = "perfetto_common_jspb_proto",
     visibility = PERFETTO_CONFIG.public_visibility,
     deps = [
-        ":trace_proto",
+        ":protos_perfetto_common_protos",
+    ],
+)
+
+perfetto_jspb_proto_library(
+    name = "perfetto_trace_minimal_jspb_proto",
+    visibility = PERFETTO_CONFIG.public_visibility,
+    deps = [
+        ":protos_perfetto_trace_minimal_protos",
+    ],
+)
+
+perfetto_jspb_proto_library(
+    name = "perfetto_trace_non_minimal_jspb_proto",
+    visibility = PERFETTO_CONFIG.public_visibility,
+    deps = [
+        ":protos_perfetto_trace_non_minimal_protos",
     ],
 )
 
