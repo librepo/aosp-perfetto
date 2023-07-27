@@ -96,6 +96,14 @@
         grid-area: icon;
       }
     }
+    &.prompt-mode {
+      &:before {
+        @include material-icon("question_mark");
+        margin: 5px;
+        color: #aaa;
+        grid-area: icon;
+      }
+    }
     &.message-mode {
       background-color: hsl(0, 0%, 89%);
       border-radius: $pf-border-radius;
