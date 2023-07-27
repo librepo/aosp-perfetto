@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28704f31_5dc222b8",
+        "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-27T23:19:53Z",
+      "side": 1,
+      "message": "Are we actually using the id here?\n\nIf not (and it\u0027s a global query), we should put this into [a command palette](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/app.ts;l\u003d148;drc\u003dc4b4c71c23ca899c74cb9ad82729887c056c045d) instead.\n\nAlso, could we make the logic into an stdlib function (which would return bytes)?",
+      "range": {
+        "startLine": 185,
+        "startChar": 44,
+        "endLine": 185,
+        "endChar": 57
+      },
+      "revId": "b6ec82a90919d6aaeb6143dd7ea00b72761dce24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
