@@ -111,7 +111,8 @@ WITH maybe_broken_binder_txn AS (
       reply_thread.tid AS server_tid,
       reply_process.pid AS server_pid,
       reply_process.upid AS server_upid,
-      aidl.name AS aidl_name
+      aidl.name AS aidl_name,
+      aidl.ts AS aidl_ts
     FROM binder_txn
     JOIN flow binder_flow ON binder_txn.binder_txn_id = binder_flow.slice_out
     JOIN slice binder_reply ON binder_flow.slice_in = binder_reply.id
@@ -126,6 +127,7 @@ WITH maybe_broken_binder_txn AS (
   )
 SELECT
   MIN(aidl_name) AS aidl_name,
+  aidl_ts,
   binder_txn_id,
   process_name AS client_process,
   thread_name AS client_thread,
@@ -368,7 +370,8 @@ WITH async_reply AS MATERIALIZED (
     OR name GLOB 'AIDL::java*server'
     OR name GLOB 'HIDL::*server'
     OR name = 'binder async rcv'
-) SELECT *, LEAD(name) OVER (PARTITION BY track_id ORDER BY ts) AS next_name FROM async_reply;
+) SELECT *, LEAD(name) OVER (PARTITION BY track_id ORDER BY ts) AS next_name,
+    LEAD(ts) OVER (PARTITION BY track_id ORDER BY ts) AS next_ts FROM async_reply;
 
 CREATE TABLE internal_binder_async_txn_raw AS
 SELECT
@@ -394,6 +397,7 @@ WHERE slice.name = 'binder transaction async';
 CREATE PERFETTO TABLE internal_binder_async_txn AS
 SELECT
   IIF(binder_reply.next_name = 'binder async rcv', NULL, binder_reply.next_name) AS aidl_name,
+  IIF(binder_reply.next_name = 'binder async rcv', NULL, binder_reply.next_ts) AS aidl_ts,
   binder_txn.*,
   binder_reply.id AS binder_reply_id,
   reply_process.name AS server_process,
@@ -481,6 +485,8 @@ LEFT JOIN internal_oom_score server_oom
 CREATE PERFETTO VIEW android_binder_txns(
   -- name of the binder interface if existing.
   aidl_name STRING,
+  -- Timestamp the binder interface name was emitted.
+  aidl_ts INT,
   -- slice id of the binder txn.
   binder_txn_id INT,
   -- name of the client process.
