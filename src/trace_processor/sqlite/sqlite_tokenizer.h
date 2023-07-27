@@ -80,7 +80,7 @@ class SqliteTokenizer {
     std::string_view str;
 
     // The type of the token.
-    SqliteTokenType token_type;
+    SqliteTokenType token_type = SqliteTokenType::TK_ILLEGAL;
 
     bool operator==(const Token& o) const {
       return str == o.str && token_type == o.token_type;
@@ -92,6 +92,7 @@ class SqliteTokenizer {
     }
   };
 
+  // Creates a tokenizer which tokenizes |sql|.
   explicit SqliteTokenizer(SqlSource sql);
 
   // Returns the next SQL token.
@@ -103,11 +104,16 @@ class SqliteTokenizer {
   // Returns the next SQL token which is terminal.
   Token NextTerminal();
 
-  // Returns an SqlSource containing all the token between |start| and |end|.
+  // Returns an SqlSource containing all the tokens between |start| and |end|.
   //
   // Note: |start| and |end| must both have been previously returned by this
   // tokenizer.
   SqlSource Substr(Token start, Token end) const;
+
+  // Returns an SqlSource containing only the SQL backing |token|.
+  //
+  // Note: |token| must have been previously returned by this tokenizer.
+  SqlSource SubstrToken(Token token) const;
 
   // Returns a traceback error message for the SqlSource backing this tokenizer
   // pointing to |token|. See SqlSource::AsTraceback for more information about

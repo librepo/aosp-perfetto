@@ -32,6 +32,7 @@ using Result = PerfettoSqlParser::Statement;
 using SqliteSql = PerfettoSqlParser::SqliteSql;
 using CreateFn = PerfettoSqlParser::CreateFunction;
 using CreateTable = PerfettoSqlParser::CreateTable;
+using CreateMacro = PerfettoSqlParser::CreateMacro;
 
 inline bool operator==(const SqlSource& a, const SqlSource& b) {
   return a.sql() == b.sql();
@@ -48,6 +49,11 @@ inline bool operator==(const CreateFn& a, const CreateFn& b) {
 
 inline bool operator==(const CreateTable& a, const CreateTable& b) {
   return std::tie(a.name, a.sql) == std::tie(b.name, b.sql);
+}
+
+constexpr bool operator==(const CreateMacro& a, const CreateMacro& b) {
+  return std::tie(a.replace, a.name, a.sql, a.args) ==
+         std::tie(b.replace, b.name, b.sql, b.args);
 }
 
 namespace {
@@ -135,10 +141,30 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoFunctionScalarError) {
 TEST_F(PerfettoSqlParserTest, CreatePerfettoFunctionAndOther) {
   auto res = SqlSource::FromExecuteQuery(
       "create perfetto function foo() returns INT as select 1; select foo()");
-  ASSERT_THAT(*Parse(res), testing::ElementsAre(
-                               CreateFn{false, "foo()", "INT",
-                                        FindSubstr(res, "select 1;"), false},
-                               SqliteSql{FindSubstr(res, "select foo()")}));
+  ASSERT_THAT(*Parse(res),
+              testing::ElementsAre(CreateFn{false, "foo()", "INT",
+                                            FindSubstr(res, "select 1"), false},
+                                   SqliteSql{FindSubstr(res, "select foo()")}));
+}
+
+TEST_F(PerfettoSqlParserTest, CreatePerfettoMacro) {
+  auto res = SqlSource::FromExecuteQuery(
+      "create perfetto macro foo(a, b1,c3_d) as random sql snippet");
+  ASSERT_THAT(*Parse(res), testing::ElementsAre(CreateMacro{
+                               false,
+                               FindSubstr(res, "foo"),
+                               {"a", "b1", "c3_d"},
+                               FindSubstr(res, "random sql snippet")}));
+
+  res = SqlSource::FromExecuteQuery(
+      "create perfetto macro foo() as random sql snippet; select 1");
+  ASSERT_THAT(
+      *Parse(res),
+      testing::ElementsAre(CreateMacro{false,
+                                       FindSubstr(res, "foo"),
+                                       {},
+                                       FindSubstr(res, "random sql snippet")},
+                           SqliteSql{FindSubstr(res, "select 1")}));
 }
 
 }  // namespace

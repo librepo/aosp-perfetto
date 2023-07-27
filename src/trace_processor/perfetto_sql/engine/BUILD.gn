@@ -28,6 +28,8 @@ source_set("engine") {
     "perfetto_sql_engine.h",
     "perfetto_sql_parser.cc",
     "perfetto_sql_parser.h",
+    "perfetto_sql_preprocessor.cc",
+    "perfetto_sql_preprocessor.h",
   ]
   deps = [
     "../..:metatrace",

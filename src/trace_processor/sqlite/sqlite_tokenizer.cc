@@ -460,6 +460,13 @@ SqlSource SqliteTokenizer::Substr(Token start, Token end) const {
   return source_.Substr(offset, len);
 }
 
+SqlSource SqliteTokenizer::SubstrToken(Token token) const {
+  uint32_t offset =
+      static_cast<uint32_t>(token.str.data() - source_.sql().c_str());
+  uint32_t len = static_cast<uint32_t>(token.str.size());
+  return source_.Substr(offset, len);
+}
+
 std::string SqliteTokenizer::AsTraceback(Token token) const {
   uint32_t offset =
       static_cast<uint32_t>(token.str.data() - source_.sql().c_str());
