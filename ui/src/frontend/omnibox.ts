@@ -95,10 +95,13 @@ export interface OmniboxAttrs {
   closeOnOutsideClick?: boolean;
 
   rightContent?: m.Children;
+
+  selectedOptionIndex?: number;
+
+  onSelectedOptionChanged?: (index: number) => void;
 }
 
 export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
-  private highlightedOptionIndex = 0;
   private popupElement?: HTMLElement;
   private dom?: Element;
   private attrs?: OmniboxAttrs;
@@ -114,6 +117,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
       options,
       closeOnSubmit = false,
       rightContent,
+      selectedOptionIndex = 0,
     } = attrs;
 
     return m(
@@ -136,7 +140,6 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                 value,
                 placeholder,
                 oninput: (e: Event) => {
-                  this.highlightedOptionIndex = 0;
                   onInput((e.target as HTMLInputElement).value, value);
                 },
                 onkeydown: (e: KeyboardEvent) => {
@@ -150,14 +153,14 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                   if (options) {
                     if (e.key === 'ArrowUp') {
                       e.preventDefault();
-                      this.highlightPreviousOption();
+                      this.highlightPreviousOption(attrs);
                     } else if (e.key === 'ArrowDown') {
                       e.preventDefault();
-                      this.highlightNextOption(options);
+                      this.highlightNextOption(attrs);
                     } else if (e.key === 'Enter') {
                       e.preventDefault();
 
-                      const option = options[this.highlightedOptionIndex];
+                      const option = options[selectedOptionIndex];
                       if (option) {
                         closeOnSubmit && this.close(attrs);
 
@@ -191,6 +194,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
       onSubmit = () => {},
       options,
       closeOnSubmit = false,
+      selectedOptionIndex,
     } = attrs;
 
     if (!options) return null;
@@ -204,7 +208,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
             return m(OmniboxOptionRow, {
               key,
               title: displayName,
-              highlighted: index === this.highlightedOptionIndex,
+              highlighted: index === selectedOptionIndex,
               onclick: () => {
                 closeOnSubmit && onClose();
                 onSubmit(key, false, false);
@@ -257,18 +261,25 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
   private close(attrs: OmniboxAttrs): void {
     const {onClose = () => {}} = attrs;
     raf.scheduleFullRedraw();
-    this.highlightedOptionIndex = 0;
     onClose();
   }
 
-  private highlightPreviousOption() {
-    this.highlightedOptionIndex = Math.max(0, --this.highlightedOptionIndex);
-    raf.scheduleFullRedraw();
+  private highlightPreviousOption(attrs: OmniboxAttrs) {
+    const {
+      selectedOptionIndex = 0,
+      onSelectedOptionChanged = () => {},
+    } = attrs;
+
+    onSelectedOptionChanged(Math.max(0, selectedOptionIndex - 1));
   }
 
-  private highlightNextOption(commands: OmniboxOption[]) {
-    const max = commands.length - 1;
-    this.highlightedOptionIndex = Math.min(max, ++this.highlightedOptionIndex);
-    raf.scheduleFullRedraw();
+  private highlightNextOption(attrs: OmniboxAttrs) {
+    const {
+      selectedOptionIndex = 0,
+      onSelectedOptionChanged = () => {},
+      options = [],
+    } = attrs;
+
+    onSelectedOptionChanged(Math.min(options.length, selectedOptionIndex + 1));
   }
 }
