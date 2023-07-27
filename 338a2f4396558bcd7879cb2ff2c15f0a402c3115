@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b540c6a_17bdd0a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-27T15:40:20Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "338a2f4396558bcd7879cb2ff2c15f0a402c3115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f50a3189_d93a0103",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-27T15:40:20Z",
+      "side": 1,
+      "message": "Will all of this work on WindowS? From above, looks like this file compiles there.",
+      "range": {
+        "startLine": 694,
+        "startChar": 48,
+        "endLine": 725,
+        "endChar": 0
+      },
+      "revId": "338a2f4396558bcd7879cb2ff2c15f0a402c3115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0922636_139eaafe",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-27T15:40:20Z",
+      "side": 1,
+      "message": "Can we use AF_VSOCK detection instead of this?",
+      "range": {
+        "startLine": 505,
+        "startChar": 42,
+        "endLine": 506,
+        "endChar": 41
+      },
+      "revId": "338a2f4396558bcd7879cb2ff2c15f0a402c3115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b053c1d_15581125",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-27T15:40:20Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 1106,
+        "startChar": 37,
+        "endLine": 1108,
+        "endChar": 0
+      },
+      "revId": "338a2f4396558bcd7879cb2ff2c15f0a402c3115",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
