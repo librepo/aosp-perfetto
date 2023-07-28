@@ -478,3 +478,6 @@ hyp/host_mem_abort
 synthetic/suspend_resume_minimal
 mali/mali_CSF_INTERRUPT_START
 mali/mali_CSF_INTERRUPT_END
+mali/mali_CSG_SLOT_START_REQ
+mali/mali_CSG_SLOT_CLEANED
+mali/mali_CSG_SLOT_PRIO_UPDATE
