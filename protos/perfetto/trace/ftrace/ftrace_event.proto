@@ -609,5 +609,8 @@ message FtraceEvent {
     PanelWriteGenericFtraceEvent panel_write_generic = 490;
     MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 491;
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 492;
+    MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 493;
+    MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 494;
+    MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 495;
   }
 }

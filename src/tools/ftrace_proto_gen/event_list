@@ -487,3 +487,6 @@ rpm/rpm_status
 panel/panel_write_generic
 mali/mali_pm_mcu_state
 mali/mali_protected_mode
+mali/mali_CSG_SLOT_CLEANED
+mali/mali_CSG_SLOT_PRIO_UPDATE
+mali/mali_CSG_SLOT_START_REQ
