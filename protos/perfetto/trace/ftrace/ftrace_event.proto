@@ -613,5 +613,8 @@ message FtraceEvent {
     DpuDsiTxFtraceEvent dpu_dsi_tx = 494;
     MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 495;
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 496;
+    MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 497;
+    MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 498;
+    MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 499;
   }
 }
