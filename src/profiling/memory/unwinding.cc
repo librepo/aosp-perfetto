@@ -111,6 +111,8 @@ std::unique_ptr<unwindstack::Regs> CreateRegsFromRawData(
       ret.reset(new unwindstack::RegsRiscv64());
       break;
     case unwindstack::ARCH_UNKNOWN:
+    case unwindstack::ARCH_MIPS:
+    case unwindstack::ARCH_MIPS64:
       break;
   }
   if (ret)
