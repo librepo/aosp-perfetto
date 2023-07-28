@@ -484,3 +484,6 @@ binder/binder_return
 mali/mali_pm_mcu_state
 mali/mali_protected_mode
 power/gpu_work_period
+mali/mali_CSG_SLOT_CLEANED
+mali/mali_CSG_SLOT_PRIO_UPDATE
+mali/mali_CSG_SLOT_START_REQ

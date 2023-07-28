@@ -7897,6 +7897,33 @@ message MaliMaliPmMcuStateFtraceEvent {
 message MaliMaliProtectedModeFtraceEvent {
   optional uint32 protm = 1;
 }
+message MaliMaliCSGSLOTCLEANEDFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
+message MaliMaliCSGSLOTPRIOUPDATEFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
+message MaliMaliCSGSLOTSTARTREQFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -9427,6 +9454,9 @@ message FtraceEvent {
     MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 487;
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
     GpuWorkPeriodFtraceEvent gpu_work_period = 489;
+    MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 490;
+    MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 491;
+    MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 492;
   }
 }
 

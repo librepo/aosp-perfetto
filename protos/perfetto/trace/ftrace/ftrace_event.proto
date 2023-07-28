@@ -604,5 +604,8 @@ message FtraceEvent {
     MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 487;
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
     GpuWorkPeriodFtraceEvent gpu_work_period = 489;
+    MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 490;
+    MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 491;
+    MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 492;
   }
 }
