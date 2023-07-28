@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f6774a8_8ebec819",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4e6aaf_3bcf1a3a",
+      "range": {
+        "startLine": 47,
+        "startChar": 33,
+        "endLine": 47,
+        "endChar": 34
+      },
+      "revId": "2ef91fc5d78117526269f26fb4350ecab752b5c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc873d17_d36430c8",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7430ed2_52102a7b",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc873d17_d36430c8",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 46
+      },
+      "revId": "2ef91fc5d78117526269f26fb4350ecab752b5c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "119d9200_c975dd08",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-07-21T01:39:21Z",
       "side": 1,
       "message": "CREATE_VIEW_FUNCTION",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 28
+      },
+      "revId": "2ef91fc5d78117526269f26fb4350ecab752b5c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0cdca29_6f6f0794",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:02:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "119d9200_c975dd08",
       "range": {
         "startLine": 87,
         "startChar": 13,
