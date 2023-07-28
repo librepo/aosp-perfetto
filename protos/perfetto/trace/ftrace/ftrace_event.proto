@@ -620,5 +620,8 @@ message FtraceEvent {
     FastrpcDmaMapFtraceEvent fastrpc_dma_map = 501;
     MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 502;
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 503;
+    MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 504;
+    MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 505;
+    MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 506;
   }
 }
