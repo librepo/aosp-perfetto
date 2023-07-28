@@ -63,6 +63,30 @@
       },
       "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1caeadb_9df73233",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:33:46Z",
+      "side": 1,
+      "message": "Could we just make `makeSelection` take a dictionary of params, with `update_search_index` being one of them (true by default, explicitly passing false here?). \n\nI think this should be significanlyt",
+      "parentUuid": "cadd32e4_68d98385",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
