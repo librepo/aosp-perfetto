@@ -1306,12 +1306,19 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseBclIrq(ts, fld_bytes);
         break;
       }
+<<<<<<< HEAD
       case FtraceEvent::kPixelMmKswapdWakeFieldNumber: {
         pixel_mm_kswapd_event_tracker_.ParsePixelMmKswapdWake(ts, pid);
         break;
       }
       case FtraceEvent::kPixelMmKswapdDoneFieldNumber: {
         pixel_mm_kswapd_event_tracker_.ParsePixelMmKswapdDone(ts, pid, fld_bytes);
+=======
+      case FtraceEvent::kMaliMaliCSGSLOTSTARTREQFieldNumber:
+      case FtraceEvent::kMaliMaliCSGSLOTCLEANEDFieldNumber:
+      case FtraceEvent::kMaliMaliCSGSLOTPRIOUPDATEFieldNumber: {
+        mali_gpu_event_tracker_.ParseMaliGpuCsgEvent(ts, fld.id(), fld_bytes);
+>>>>>>> CSG slots
         break;
       }
       default:
