@@ -46,6 +46,7 @@ target_link_libraries(example_startup_trace perfetto
 
 # On Android we also need the logging library.
 if (ANDROID)
+  set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -Os")
   target_link_libraries(example log)
   target_link_libraries(example_system_wide log)
   target_link_libraries(example_custom_data_source log)

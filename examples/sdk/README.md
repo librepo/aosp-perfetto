@@ -67,7 +67,12 @@ To build:
 ```bash
 export NDK=/path/to/ndk
 cmake -DCMAKE_TOOLCHAIN_FILE=$NDK/build/cmake/android.toolchain.cmake \
-      -B build_android
+      -DANDROID_ABI=arm64-v8a \
+      -DANDROID_PLATFORM=android-21 \
+      -DANDROID_STL="c++_shared" \
+      -DANDROID_LD=lld \
+      -DCMAKE_BUILD_TYPE=Release \
+      -B build
 cmake --build build_android
 ```
 
