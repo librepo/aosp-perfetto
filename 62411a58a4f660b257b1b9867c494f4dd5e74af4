@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d44f50b_029f6246",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:38:52Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "62411a58a4f660b257b1b9867c494f4dd5e74af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74fd96d_fe41ef28",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:38:52Z",
+      "side": 1,
+      "message": "FYI: I have landed a change to make the function names hacker_style.",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 60
+      },
+      "revId": "62411a58a4f660b257b1b9867c494f4dd5e74af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae61116_99c5dfbe",
+        "filename": "test/trace_processor/diff_tests/tables/tests_sched.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:38:52Z",
+      "side": 1,
+      "message": "Btw, thread_state_ids aren\u0027t really persistent (they depend on trace processor parsing logic).\n\nWe should add a helper function which can look up the correct thread_state_id by persistent identifiers (ts, tid).",
+      "range": {
+        "startLine": 369,
+        "startChar": 76,
+        "endLine": 369,
+        "endChar": 81
+      },
+      "revId": "62411a58a4f660b257b1b9867c494f4dd5e74af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
