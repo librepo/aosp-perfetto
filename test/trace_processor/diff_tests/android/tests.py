@@ -671,3 +671,51 @@ class Android(TestSuite):
         "AIDL::cpp::IInstalld::prepareAppProfile::cppServer","system_server","/system/bin/installd","system_server",641,548,1,-1000,-1000,25281131360,25281145719
         "AIDL::cpp::IInstalld::prepareAppProfile::cppServer","system_server","/system/bin/installd","system_server",641,548,1,-1000,-1000,25281273755,25281315273
       """))
+
+  def test_binder_outgoing_graph(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_binder_metric_trace.atr'),
+        query="""
+        SELECT IMPORT('android.binder');
+        SELECT * FROM ANDROID_BINDER_OUTGOING_GRAPH(311)
+      """,
+        out=Csv("""
+        "pprof"
+        "<raw bytes>"
+      """))
+
+  def test_binder_incomin_graph(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_binder_metric_trace.atr'),
+        query="""
+        SELECT IMPORT('android.binder');
+        SELECT * FROM ANDROID_BINDER_INCOMING_GRAPH(311)
+      """,
+        out=Csv("""
+        "pprof"
+        "<raw bytes>"
+      """))
+
+  def test_binder_graph_invalid_oom(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_binder_metric_trace.atr'),
+        query="""
+        SELECT IMPORT('android.binder');
+        SELECT * FROM ANDROID_BINDER_GRAPH(2000, 2000, 2000, 2000)
+      """,
+        out=Csv("""
+        "pprof"
+        "[NULL]"
+      """))
+
+  def test_binder_graph_valid_oom(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_binder_metric_trace.atr'),
+        query="""
+        SELECT IMPORT('android.binder');
+        SELECT * FROM ANDROID_BINDER_GRAPH(-1000, 1000, -1000, 1000)
+      """,
+        out=Csv("""
+        "pprof"
+        "<raw bytes>"
+      """))
