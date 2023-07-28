@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "17559688a744983337e04394fc19e102e5fcf844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd6915b_c6215f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:52:59Z",
+      "side": 1,
+      "message": "Trying to run \"Open Command Palette\" command now crashes the UI: b/293640748.",
+      "revId": "17559688a744983337e04394fc19e102e5fcf844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184ff3ab_cf1c5e11",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:52:59Z",
+      "side": 1,
+      "message": "Could we make PromptOptions generic? We probably then can avoid having to explicitly typecast here.\n\n(i.e. \n\n```\nconst result \u003d await this.prompt\u003cTimestampFormat\u003e(promptText, options);\n\n\nprompt\u003cT\u003e(promptText: string, options: PromptOptions\u003cT\u003e) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 213,
+        "startChar": 40,
+        "endLine": 213,
+        "endChar": 58
+      },
+      "revId": "17559688a744983337e04394fc19e102e5fcf844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
