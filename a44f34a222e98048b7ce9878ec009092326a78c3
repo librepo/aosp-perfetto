@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "112b04ce_e439e209",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-28T07:25:42Z",
+      "side": 1,
+      "message": "Went with `action.${action.type}` (without the space) as this feels a bit nicer than the colon \u0026 space.",
+      "parentUuid": "15f8ca0b_96eb9170",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 56
+      },
+      "revId": "a44f34a222e98048b7ce9878ec009092326a78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d2de2cd_712399c0",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-27T10:37:10Z",
       "side": 1,
       "message": "nit: we can probably merge the two \"args\" dictionaries here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "a44f34a222e98048b7ce9878ec009092326a78c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df201fd5_47ce3e2f",
+        "filename": "ui/src/frontend/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-28T07:25:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d2de2cd_712399c0",
       "range": {
         "startLine": 96,
         "startChar": 8,
