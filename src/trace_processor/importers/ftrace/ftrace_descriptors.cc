@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 491> descriptors{{
+std::array<FtraceMessageDescriptor, 494> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5402,6 +5402,48 @@ std::array<FtraceMessageDescriptor, 491> descriptors{{
         {
             {},
             {"protm", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "mali_mali_CSG_SLOT_CLEANED",
+        7,
+        {
+            {},
+            {"info_val", ProtoSchemaType::kUint64},
+            {"kctx_tgid", ProtoSchemaType::kInt32},
+            {"kctx_id", ProtoSchemaType::kUint32},
+            {"group_handle", ProtoSchemaType::kUint32},
+            {"csg_nr", ProtoSchemaType::kInt32},
+            {"slot_prio", ProtoSchemaType::kUint32},
+            {"csi_index", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "mali_mali_CSG_SLOT_PRIO_UPDATE",
+        7,
+        {
+            {},
+            {"info_val", ProtoSchemaType::kUint64},
+            {"kctx_tgid", ProtoSchemaType::kInt32},
+            {"kctx_id", ProtoSchemaType::kUint32},
+            {"group_handle", ProtoSchemaType::kUint32},
+            {"csg_nr", ProtoSchemaType::kInt32},
+            {"slot_prio", ProtoSchemaType::kUint32},
+            {"csi_index", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "mali_mali_CSG_SLOT_START_REQ",
+        7,
+        {
+            {},
+            {"info_val", ProtoSchemaType::kUint64},
+            {"kctx_tgid", ProtoSchemaType::kInt32},
+            {"kctx_id", ProtoSchemaType::kUint32},
+            {"group_handle", ProtoSchemaType::kUint32},
+            {"csg_nr", ProtoSchemaType::kInt32},
+            {"slot_prio", ProtoSchemaType::kUint32},
+            {"csi_index", ProtoSchemaType::kInt32},
         },
     },
 }};
