@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dda1cd95_79457212",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:40:37Z",
+      "side": 1,
+      "message": "upids are not stable over time (they can change due to change to the trace processor parsing logic).\n\nCould we instead add a tid_to_utid / pid_to_upid helper functions to stdlib/common and have it run?",
+      "range": {
+        "startLine": 680,
+        "startChar": 52,
+        "endLine": 680,
+        "endChar": 55
+      },
+      "revId": "a83309fcc16d4112daf120d531bdd31cde5c6bcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "74af62a5_bdcf1be0",
         "filename": "test/trace_processor/diff_tests/android/tests.py",
         "patchSetId": 1
@@ -14,6 +37,30 @@
       "writtenOn": "2023-07-28T13:24:34Z",
       "side": 1,
       "message": "These don\u0027t seem like great tests :P\n\nCan we somehow have a table version of these so we actually test this code?",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 0
+      },
+      "revId": "a83309fcc16d4112daf120d531bdd31cde5c6bcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d3b77b5_2047ab0b",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:40:37Z",
+      "side": 1,
+      "message": "We have this helper [1] for testing flamegraphs (example [2]).\n\nCould we put this helper into generators.diff_tests.testing and use it here as well?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/test/trace_processor/diff_tests/functions/tests.py;l\u003d23;drc\u003df12a97f1617141aef8f153719823d1806f8cd74f\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/test/trace_processor/diff_tests/functions/tests.py;l\u003d560;drc\u003df12a97f1617141aef8f153719823d1806f8cd74f",
+      "parentUuid": "74af62a5_bdcf1be0",
       "range": {
         "startLine": 674,
         "startChar": 0,
