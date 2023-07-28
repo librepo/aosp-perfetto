@@ -39,6 +39,30 @@
       },
       "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cadd32e4_68d98385",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-28T07:33:33Z",
+      "side": 1,
+      "message": "No because the first thing `makeSelection` does is cancel the current search selection 😞\n\n```\n    // A new selection should cancel the current search selection.\n    globals.dispatch(Actions.setSearchIndex({index: -1}));\n```",
+      "parentUuid": "6007ca44_bc869bc8",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
