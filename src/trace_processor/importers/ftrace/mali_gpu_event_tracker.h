@@ -33,7 +33,9 @@ class MaliGpuEventTracker {
                             uint32_t field_id,
                             uint32_t cpu,
                             protozero::ConstBytes blob);
-
+  void ParseMaliGpuCsgEvent(int64_t timestamp,
+                            uint32_t field_id,
+                            protozero::ConstBytes blob);
   void ParseMaliPmMcuStateUpdated(int64_t timestamp,
                                   protozero::ConstBytes blob);
   void ParseMaliProtectedModeUpdated(int64_t timestamp,
@@ -63,6 +65,26 @@ class MaliGpuEventTracker {
   void UpdateMcuStateSlice(int64_t timestamp);
   StringId GetMcuStateDisplayName();
 
+  void ParseMaliCsgSlotProgrammed(int64_t timestamp,
+                                  protozero::ConstBytes blob);
+  void ParseMaliCsgSlotCleaned(int64_t timestamp, protozero::ConstBytes blob);
+  void ParseMaliCsgSlotPrioUpdated(int64_t timestamp,
+                                   protozero::ConstBytes blob);
+
+  void UpdateCsgSlice(int64_t timestamp, int csg_nr, bool occupied);
+  bool AllocateSlotInfoIfNeeded(int csg_nr);
+
+  struct CsgSlotInfo {
+    StringId process_name_id;
+    int prio;
+    bool occupied;
+  };
+
+  StringId GetCsgDisplayName(const CsgSlotInfo& slot_info);
+
+  // We know CSG numbers are small positive integers, so the info structs
+  // can be stored in a vector instead of map.
+  std::vector<CsgSlotInfo> csg_slots_;
   int current_mcu_state;
   bool in_protected_mode;
   bool mcu_state_open;
