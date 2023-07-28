@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb91b956_4d7f8700",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-28T01:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b59b6914_0edb4c8e",
+      "range": {
+        "startLine": 517,
+        "startChar": 2,
+        "endLine": 517,
+        "endChar": 3
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f61b7bc3_87fb99ee",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-27T23:04:15Z",
       "side": 1,
       "message": "wakeup?",
+      "range": {
+        "startLine": 526,
+        "startChar": 21,
+        "endLine": 526,
+        "endChar": 22
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf43a0c_af8bdef2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-28T01:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61b7bc3_87fb99ee",
       "range": {
         "startLine": 526,
         "startChar": 21,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3990267c_eb17aa5f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-28T01:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d541b63a_cdff42b7",
+      "range": {
+        "startLine": 531,
+        "startChar": 31,
+        "endLine": 532,
+        "endChar": 21
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a5ccba5_3220373b",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba34b02_3fb11edd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-28T01:21:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a5ccba5_3220373b",
+      "range": {
+        "startLine": 563,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 0
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c6727f9_3f172aef",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-07-27T23:04:15Z",
       "side": 1,
       "message": "Why do we need this?\n\nWhy isn\u0027t it just \n\n```\n  ts,\n  MIN(\n    dur, \n    IFNULL(\n      LEAD(ts) over (...) - ts,\n      dur\n    )\n  ) as dur,\n```\n?\n\nIf we truly need it, let\u0027s add a helper function to compute ts and dur :\n\n```\ncreate perfetto function internal_compute_critical_path_span_boundaries(...)\nreturns table(ts INT, dur INT) as\n...\n```",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 48
+      },
+      "revId": "e6c659d0e3400e7cf40b66c1946da2180ba431d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1204b2d_b0c07347",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-28T01:21:43Z",
+      "side": 1,
+      "message": "Yea, the additional computation is needed to chop off the start of the first thread_state that may overshoot the blocked duration.",
+      "parentUuid": "1c6727f9_3f172aef",
       "range": {
         "startLine": 598,
         "startChar": 0,
