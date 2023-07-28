@@ -70,3 +70,30 @@ message MaliMaliPmMcuStateFtraceEvent {
 message MaliMaliProtectedModeFtraceEvent {
   optional uint32 protm = 1;
 }
+message MaliMaliCSGSLOTCLEANEDFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
+message MaliMaliCSGSLOTPRIOUPDATEFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
+message MaliMaliCSGSLOTSTARTREQFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
