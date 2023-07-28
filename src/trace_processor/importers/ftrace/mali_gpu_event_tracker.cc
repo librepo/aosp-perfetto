@@ -23,6 +23,7 @@
 #include "perfetto/protozero/field.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "src/trace_processor/importers/common/async_track_set_tracker.h"
+#include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/common/tracks.h"
@@ -170,6 +171,30 @@ void MaliGpuEventTracker::ParseMaliGpuMcuStateEvent(int64_t timestamp,
   current_mcu_state_name_ = state_name;
 }
 
+void MaliGpuEventTracker::ParseMaliGpuCsgEvent(int64_t timestamp,
+                                               uint32_t field_id,
+                                               protozero::ConstBytes blob) {
+  using protos::pbzero::FtraceEvent;
+
+  switch (field_id) {
+    case FtraceEvent::kMaliMaliCSGSLOTSTARTREQFieldNumber: {
+      ParseMaliCsgSlotProgrammed(timestamp, blob);
+      break;
+    }
+    case FtraceEvent::kMaliMaliCSGSLOTCLEANEDFieldNumber: {
+      ParseMaliCsgSlotCleaned(timestamp, blob);
+      break;
+    }
+    case FtraceEvent::kMaliMaliCSGSLOTPRIOUPDATEFieldNumber: {
+      ParseMaliCsgSlotPrioUpdated(timestamp, blob);
+      break;
+    }
+    default:
+      PERFETTO_DFATAL("Unexpected field id");
+      break;
+  }
+}
+
 void MaliGpuEventTracker::ParseMaliCSFInterruptStart(
     int64_t timestamp,
     TrackId track_id,
@@ -194,5 +219,132 @@ void MaliGpuEventTracker::ParseMaliCSFInterruptEnd(int64_t timestamp,
         inserter->AddArg(mali_CSF_INTERRUPT_info_val_id_,
                          Variadic::UnsignedInteger(evt.info_val()));
       });
+}
+
+void MaliGpuEventTracker::ParseMaliCsgSlotProgrammed(
+    int64_t timestamp,
+    protozero::ConstBytes blob) {
+  protos::pbzero::MaliMaliCSGSLOTSTARTREQFtraceEvent::Decoder evt(blob.data,
+                                                                  blob.size);
+
+  if (evt.csg_nr() < 0) {
+    // This happens when the driver outputs a trace event with a NULL queue,
+    // which is not interesting to us.
+    return;
+  }
+
+  int csg_nr = evt.csg_nr();
+  if (!AllocateSlotInfoIfNeeded(csg_nr)) {
+    return;
+  }
+
+  size_t csg_ind = static_cast<size_t>(csg_nr);
+
+  const auto& thread_table = context_->storage->thread_table();
+  const auto& process_table = context_->storage->process_table();
+  auto utid = context_->process_tracker->GetOrCreateThread(
+      static_cast<uint32_t>(evt.kctx_tgid()));
+
+  StringId process_name_id = kNullStringId;
+
+  auto upid_opt = thread_table.upid()[utid];
+  if (upid_opt.has_value()) {
+    auto pid_name_opt = process_table.name()[*upid_opt];
+    if (pid_name_opt.has_value()) {
+      process_name_id = *pid_name_opt;
+    }
+  }
+
+  csg_slots_[csg_ind].process_name_id = process_name_id;
+  csg_slots_[csg_ind].prio = static_cast<int>(evt.slot_prio());
+
+  UpdateCsgSlice(timestamp, csg_nr, true);
+}
+
+void MaliGpuEventTracker::ParseMaliCsgSlotCleaned(int64_t timestamp,
+                                                  protozero::ConstBytes blob) {
+  protos::pbzero::MaliMaliCSGSLOTCLEANEDFtraceEvent::Decoder evt(blob.data,
+                                                                 blob.size);
+
+  int csg_nr = static_cast<int>(evt.info_val());
+  if (!AllocateSlotInfoIfNeeded(csg_nr)) {
+    return;
+  }
+
+  UpdateCsgSlice(timestamp, csg_nr, false);
+}
+
+void MaliGpuEventTracker::ParseMaliCsgSlotPrioUpdated(
+    int64_t timestamp,
+    protozero::ConstBytes blob) {
+  protos::pbzero::MaliMaliCSGSLOTPRIOUPDATEFtraceEvent::Decoder evt(blob.data,
+                                                                    blob.size);
+  int csg_nr = evt.csg_nr();
+  if (!AllocateSlotInfoIfNeeded(csg_nr)) {
+    return;
+  }
+
+  csg_slots_[static_cast<size_t>(csg_nr)].prio =
+      static_cast<int>(evt.slot_prio());
+
+  UpdateCsgSlice(timestamp, csg_nr, true);
+}
+
+void MaliGpuEventTracker::UpdateCsgSlice(int64_t timestamp,
+                                         int csg_nr,
+                                         bool occupied) {
+  static constexpr auto kCsgBlueprint =
+    tracks::SliceBlueprint("mali_csg_state",
+                           tracks::DimensionBlueprints(
+                               tracks::StringDimensionBlueprint("csg_name")
+                           ),
+                           tracks::DynamicNameBlueprint());
+
+  base::StackString<32> track_name("Mali CSG slot %d", csg_nr);
+  StringId track_name_id =
+      context_->storage->InternString(track_name.c_str());
+
+  TrackId track_id = context_->track_tracker->InternTrack(kCsgBlueprint, tracks::Dimensions(track_name.string_view()), tracks::DynamicName(track_name_id));
+
+  if (!occupied) {
+    if (csg_slots_[static_cast<size_t>(csg_nr)].occupied) {
+      context_->slice_tracker->End(timestamp, track_id, kNullStringId,
+                                   kNullStringId);
+      csg_slots_[static_cast<size_t>(csg_nr)].occupied = false;
+    }
+  } else {
+    // Since we display properties in the slice name, we need to end and restart
+    // the slice if any of the properties changes.
+    if (csg_slots_[static_cast<size_t>(csg_nr)].occupied) {
+      context_->slice_tracker->End(timestamp, track_id, kNullStringId,
+                                   kNullStringId);
+    }
+
+    context_->slice_tracker->Begin(
+        timestamp, track_id, kNullStringId,
+        GetCsgDisplayName(csg_slots_[static_cast<size_t>(csg_nr)]));
+    csg_slots_[static_cast<size_t>(csg_nr)].occupied = true;
+  }
+}
+
+bool MaliGpuEventTracker::AllocateSlotInfoIfNeeded(int csg_nr) {
+  if (csg_nr < 0 || csg_nr >= 64) {
+    PERFETTO_ELOG("Got invalid csg_nr=%d, ignoring", csg_nr);
+    return false;
+  }
+
+  if (csg_slots_.size() <= static_cast<size_t>(csg_nr)) {
+    csg_slots_.resize(static_cast<size_t>(csg_nr + 1));
+  }
+
+  return true;
+}
+
+StringId MaliGpuEventTracker::GetCsgDisplayName(const CsgSlotInfo& slot_info) {
+  base::StackString<255> display_name(
+      "%s [PRIO=%d]",
+      context_->storage->string_pool().Get(slot_info.process_name_id).c_str(),
+      slot_info.prio);
+  return context_->storage->InternString(display_name.string_view());
 }
 }  // namespace perfetto::trace_processor

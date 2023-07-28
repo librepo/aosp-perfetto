@@ -37,6 +37,9 @@ class MaliGpuEventTracker {
                             uint32_t cpu,
                             protozero::ConstBytes blob);
   void ParseMaliGpuMcuStateEvent(int64_t timestamp, uint32_t field_id);
+  void ParseMaliGpuCsgEvent(int64_t timestamp,
+                            uint32_t field_id,
+                            protozero::ConstBytes blob);
 
  private:
   void ParseMaliCSFInterruptStart(int64_t timestamp,
@@ -48,6 +51,23 @@ class MaliGpuEventTracker {
 
   template <uint32_t FieldId>
   void RegisterMcuState(const char* state_name);
+
+  void ParseMaliCsgSlotProgrammed(int64_t timestamp,
+                                  protozero::ConstBytes blob);
+  void ParseMaliCsgSlotCleaned(int64_t timestamp, protozero::ConstBytes blob);
+  void ParseMaliCsgSlotPrioUpdated(int64_t timestamp,
+                                   protozero::ConstBytes blob);
+
+  void UpdateCsgSlice(int64_t timestamp, int csg_nr, bool occupied);
+  bool AllocateSlotInfoIfNeeded(int csg_nr);
+
+  struct CsgSlotInfo {
+    StringId process_name_id;
+    int prio;
+    bool occupied;
+  };
+
+  StringId GetCsgDisplayName(const CsgSlotInfo& slot_info);
 
   static constexpr uint32_t kFirstMcuStateId = protos::pbzero::FtraceEvent::
       kMaliMaliPMMCUHCTLCORESDOWNSCALENOTIFYPENDFieldNumber;
@@ -65,6 +85,10 @@ class MaliGpuEventTracker {
   std::array<StringId, (kLastMcuStateId - kFirstMcuStateId) + 1>
       mcu_state_names_;
   StringId current_mcu_state_name_;
+
+  // We know CSG numbers are small positive integers, so the info structs
+  // can be stored in a vector instead of map.
+  std::vector<CsgSlotInfo> csg_slots_;
 };
 
 }  // namespace perfetto::trace_processor
