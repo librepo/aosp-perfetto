@@ -1254,6 +1254,12 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseDevicePmCallbackEnd(ts, fld_bytes);
         break;
       }
+      case FtraceEvent::kMaliMaliCSGSLOTSTARTREQFieldNumber:
+      case FtraceEvent::kMaliMaliCSGSLOTCLEANEDFieldNumber:
+      case FtraceEvent::kMaliMaliCSGSLOTPRIOUPDATEFieldNumber: {
+        mali_gpu_event_tracker_.ParseMaliGpuCsgEvent(ts, fld.id(), fld_bytes);
+        break;
+      }
       default:
         break;
     }
