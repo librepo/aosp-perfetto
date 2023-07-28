@@ -69,6 +69,30 @@
       },
       "revId": "d9a639a736201a7de929f4fd69c41cc21fb27cf6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8002c796_a4640c8e",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-07-28T20:09:49Z",
+      "side": 1,
+      "message": "Ah, okay, this is not stdlib.\n\nDone.",
+      "parentUuid": "011758aa_c13e5078",
+      "range": {
+        "startLine": 78,
+        "startChar": 25,
+        "endLine": 78,
+        "endChar": 51
+      },
+      "revId": "d9a639a736201a7de929f4fd69c41cc21fb27cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
