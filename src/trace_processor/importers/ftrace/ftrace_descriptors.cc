@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 543> descriptors{{
+std::array<FtraceMessageDescriptor, 548> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5626,6 +5626,62 @@ std::array<FtraceMessageDescriptor, 543> descriptors{{
         },
     },
     {
+        "mali_mali_pm_mcu_state",
+        0,
+        {
+            {},
+        },
+    },
+    {
+        "mali_mali_protected_mode",
+        0,
+        {
+            {},
+        },
+    },
+    {
+        "mali_mali_CSG_SLOT_CLEANED",
+        7,
+        {
+            {},
+            {"info_val", ProtoSchemaType::kUint64},
+            {"kctx_tgid", ProtoSchemaType::kInt32},
+            {"kctx_id", ProtoSchemaType::kUint32},
+            {"group_handle", ProtoSchemaType::kUint32},
+            {"csg_nr", ProtoSchemaType::kInt32},
+            {"slot_prio", ProtoSchemaType::kUint32},
+            {"csi_index", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "mali_mali_CSG_SLOT_PRIO_UPDATE",
+        7,
+        {
+            {},
+            {"info_val", ProtoSchemaType::kUint64},
+            {"kctx_tgid", ProtoSchemaType::kInt32},
+            {"kctx_id", ProtoSchemaType::kUint32},
+            {"group_handle", ProtoSchemaType::kUint32},
+            {"csg_nr", ProtoSchemaType::kInt32},
+            {"slot_prio", ProtoSchemaType::kUint32},
+            {"csi_index", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "mali_mali_CSG_SLOT_START_REQ",
+        7,
+        {
+            {},
+            {"info_val", ProtoSchemaType::kUint64},
+            {"kctx_tgid", ProtoSchemaType::kInt32},
+            {"kctx_id", ProtoSchemaType::kUint32},
+            {"group_handle", ProtoSchemaType::kUint32},
+            {"csg_nr", ProtoSchemaType::kInt32},
+            {"slot_prio", ProtoSchemaType::kUint32},
+            {"csi_index", ProtoSchemaType::kInt32},
+        },
+    },
+    {
         "dcvsh_freq",
         2,
         {
@@ -5933,6 +5989,15 @@ std::array<FtraceMessageDescriptor, 543> descriptors{{
         },
     },
     {
+        "kprobe_event",
+        2,
+        {
+            {},
+            {"name", ProtoSchemaType::kString},
+            {"type", ProtoSchemaType::kInt32},
+        },
+    },
+    {
         "kgsl_adreno_cmdbatch_retired",
         17,
         {
@@ -5995,15 +6060,6 @@ std::array<FtraceMessageDescriptor, 543> descriptors{{
             {"prev_freq", ProtoSchemaType::kUint64},
             {"busy_time", ProtoSchemaType::kUint64},
             {"total_time", ProtoSchemaType::kUint64},
-        },
-    },
-    {
-        "kprobe_event",
-        2,
-        {
-            {},
-            {"name", ProtoSchemaType::kString},
-            {"type", ProtoSchemaType::kInt32},
         },
     },
 }};

@@ -8909,8 +8909,10 @@ message DrmSchedProcessJobFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/hyp.proto
 
-message HypEnterFtraceEvent {}
-message HypExitFtraceEvent {}
+message HypEnterFtraceEvent {
+}
+message HypExitFtraceEvent {
+}
 message HostHcallFtraceEvent {
   optional uint32 id = 1;
   optional uint32 invalid = 2;
@@ -9586,6 +9588,37 @@ message MaliMaliCSFINTERRUPTENDFtraceEvent {
   optional uint32 kctx_id = 2;
   optional uint64 info_val = 3;
 }
+message MaliMaliPmMcuStateFtraceEvent {
+}
+message MaliMaliProtectedModeFtraceEvent {
+}
+message MaliMaliCSGSLOTCLEANEDFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
+message MaliMaliCSGSLOTPRIOUPDATEFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
+message MaliMaliCSGSLOTSTARTREQFtraceEvent {
+  optional uint64 info_val = 1;
+  optional int32 kctx_tgid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 group_handle = 4;
+  optional int32 csg_nr = 5;
+  optional uint32 slot_prio = 6;
+  optional int32 csi_index = 7;
+}
 message MaliMaliPMMCUHCTLCORESDOWNSCALENOTIFYPENDFtraceEvent {
   optional int32 kctx_tgid = 1;
   optional uint32 kctx_id = 2;
@@ -10250,7 +10283,8 @@ message ScmCallStartFtraceEvent {
   optional uint64 x0 = 2;
   optional uint64 x5 = 3;
 }
-message ScmCallEndFtraceEvent {}
+message ScmCallEndFtraceEvent {
+}
 
 // End of protos/perfetto/trace/ftrace/scm.proto
 
@@ -11363,54 +11397,59 @@ message FtraceEvent {
     ThermalExynosAcpmBulkFtraceEvent thermal_exynos_acpm_bulk = 506;
     ThermalExynosAcpmHighOverheadFtraceEvent thermal_exynos_acpm_high_overhead =
         507;
-    DcvshFreqFtraceEvent dcvsh_freq = 508;
-    KgslGpuFrequencyFtraceEvent kgsl_gpu_frequency = 509;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 508;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 509;
+    MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 510;
+    MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 511;
+    MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 512;
+    DcvshFreqFtraceEvent dcvsh_freq = 513;
+    KgslGpuFrequencyFtraceEvent kgsl_gpu_frequency = 514;
     MaliMaliPMMCUHCTLCORESDOWNSCALENOTIFYPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_CORES_DOWN_SCALE_NOTIFY_PEND = 510;
+        mali_mali_PM_MCU_HCTL_CORES_DOWN_SCALE_NOTIFY_PEND = 515;
     MaliMaliPMMCUHCTLCORESNOTIFYPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_CORES_NOTIFY_PEND = 511;
+        mali_mali_PM_MCU_HCTL_CORES_NOTIFY_PEND = 516;
     MaliMaliPMMCUHCTLCOREINACTIVEPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_CORE_INACTIVE_PEND = 512;
+        mali_mali_PM_MCU_HCTL_CORE_INACTIVE_PEND = 517;
     MaliMaliPMMCUHCTLMCUONRECHECKFtraceEvent
-        mali_mali_PM_MCU_HCTL_MCU_ON_RECHECK = 513;
+        mali_mali_PM_MCU_HCTL_MCU_ON_RECHECK = 518;
     MaliMaliPMMCUHCTLSHADERSCOREOFFPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_CORE_OFF_PEND = 514;
+        mali_mali_PM_MCU_HCTL_SHADERS_CORE_OFF_PEND = 519;
     MaliMaliPMMCUHCTLSHADERSPENDOFFFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_PEND_OFF = 515;
+        mali_mali_PM_MCU_HCTL_SHADERS_PEND_OFF = 520;
     MaliMaliPMMCUHCTLSHADERSPENDONFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_PEND_ON = 516;
+        mali_mali_PM_MCU_HCTL_SHADERS_PEND_ON = 521;
     MaliMaliPMMCUHCTLSHADERSREADYOFFFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_READY_OFF = 517;
-    MaliMaliPMMCUINSLEEPFtraceEvent mali_mali_PM_MCU_IN_SLEEP = 518;
-    MaliMaliPMMCUOFFFtraceEvent mali_mali_PM_MCU_OFF = 519;
-    MaliMaliPMMCUONFtraceEvent mali_mali_PM_MCU_ON = 520;
+        mali_mali_PM_MCU_HCTL_SHADERS_READY_OFF = 522;
+    MaliMaliPMMCUINSLEEPFtraceEvent mali_mali_PM_MCU_IN_SLEEP = 523;
+    MaliMaliPMMCUOFFFtraceEvent mali_mali_PM_MCU_OFF = 524;
+    MaliMaliPMMCUONFtraceEvent mali_mali_PM_MCU_ON = 525;
     MaliMaliPMMCUONCOREATTRUPDATEPENDFtraceEvent
-        mali_mali_PM_MCU_ON_CORE_ATTR_UPDATE_PEND = 521;
+        mali_mali_PM_MCU_ON_CORE_ATTR_UPDATE_PEND = 526;
     MaliMaliPMMCUONGLBREINITPENDFtraceEvent
-        mali_mali_PM_MCU_ON_GLB_REINIT_PEND = 522;
-    MaliMaliPMMCUONHALTFtraceEvent mali_mali_PM_MCU_ON_HALT = 523;
+        mali_mali_PM_MCU_ON_GLB_REINIT_PEND = 527;
+    MaliMaliPMMCUONHALTFtraceEvent mali_mali_PM_MCU_ON_HALT = 528;
     MaliMaliPMMCUONHWCNTDISABLEFtraceEvent mali_mali_PM_MCU_ON_HWCNT_DISABLE =
-        524;
+        529;
     MaliMaliPMMCUONHWCNTENABLEFtraceEvent mali_mali_PM_MCU_ON_HWCNT_ENABLE =
-        525;
-    MaliMaliPMMCUONPENDHALTFtraceEvent mali_mali_PM_MCU_ON_PEND_HALT = 526;
-    MaliMaliPMMCUONPENDSLEEPFtraceEvent mali_mali_PM_MCU_ON_PEND_SLEEP = 527;
+        530;
+    MaliMaliPMMCUONPENDHALTFtraceEvent mali_mali_PM_MCU_ON_PEND_HALT = 531;
+    MaliMaliPMMCUONPENDSLEEPFtraceEvent mali_mali_PM_MCU_ON_PEND_SLEEP = 532;
     MaliMaliPMMCUONSLEEPINITIATEFtraceEvent mali_mali_PM_MCU_ON_SLEEP_INITIATE =
-        528;
-    MaliMaliPMMCUPENDOFFFtraceEvent mali_mali_PM_MCU_PEND_OFF = 529;
-    MaliMaliPMMCUPENDONRELOADFtraceEvent mali_mali_PM_MCU_PEND_ON_RELOAD = 530;
-    MaliMaliPMMCUPOWERDOWNFtraceEvent mali_mali_PM_MCU_POWER_DOWN = 531;
-    MaliMaliPMMCURESETWAITFtraceEvent mali_mali_PM_MCU_RESET_WAIT = 532;
-    BclIrqTriggerFtraceEvent bcl_irq_trigger = 533;
-    KgslAdrenoCmdbatchQueuedFtraceEvent kgsl_adreno_cmdbatch_queued = 534;
-    KgslAdrenoCmdbatchSubmittedFtraceEvent kgsl_adreno_cmdbatch_submitted = 535;
-    KgslAdrenoCmdbatchSyncFtraceEvent kgsl_adreno_cmdbatch_sync = 536;
-    KgslAdrenoCmdbatchRetiredFtraceEvent kgsl_adreno_cmdbatch_retired = 537;
-    PixelMmKswapdWakeFtraceEvent pixel_mm_kswapd_wake = 538;
-    PixelMmKswapdDoneFtraceEvent pixel_mm_kswapd_done = 539;
-    SchedWakeupTaskAttrFtraceEvent sched_wakeup_task_attr = 540;
-    DevfreqFrequencyFtraceEvent devfreq_frequency = 541;
+        533;
+    MaliMaliPMMCUPENDOFFFtraceEvent mali_mali_PM_MCU_PEND_OFF = 534;
+    MaliMaliPMMCUPENDONRELOADFtraceEvent mali_mali_PM_MCU_PEND_ON_RELOAD = 535;
+    MaliMaliPMMCUPOWERDOWNFtraceEvent mali_mali_PM_MCU_POWER_DOWN = 536;
+    MaliMaliPMMCURESETWAITFtraceEvent mali_mali_PM_MCU_RESET_WAIT = 537;
+    BclIrqTriggerFtraceEvent bcl_irq_trigger = 538;
+    KgslAdrenoCmdbatchQueuedFtraceEvent kgsl_adreno_cmdbatch_queued = 539;
+    KgslAdrenoCmdbatchSubmittedFtraceEvent kgsl_adreno_cmdbatch_submitted = 540;
+    KgslAdrenoCmdbatchSyncFtraceEvent kgsl_adreno_cmdbatch_sync = 541;
     KprobeEvent kprobe_event = 542;
+    KgslAdrenoCmdbatchRetiredFtraceEvent kgsl_adreno_cmdbatch_retired = 543;
+    PixelMmKswapdWakeFtraceEvent pixel_mm_kswapd_wake = 544;
+    PixelMmKswapdDoneFtraceEvent pixel_mm_kswapd_done = 545;
+    SchedWakeupTaskAttrFtraceEvent sched_wakeup_task_attr = 546;
+    DevfreqFrequencyFtraceEvent devfreq_frequency = 547;
   }
 }
 
