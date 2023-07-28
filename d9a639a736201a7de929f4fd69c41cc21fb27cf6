@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10b01510_840c6f19",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-28T20:09:22Z",
+      "side": 1,
+      "message": "nit: typo as well",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "d9a639a736201a7de929f4fd69c41cc21fb27cf6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b1b509a_a7bc544d",
         "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
         "patchSetId": 3
