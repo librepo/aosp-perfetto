@@ -21,6 +21,7 @@
 
 #include <memory>
 
+#include "perfetto/base/compiler.h"
 #include "perfetto/ext/ipc/basic_types.h"
 #include "perfetto/ext/ipc/deferred.h"
 #include "perfetto/ext/ipc/service.h"
