@@ -1,0 +1,146 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
+
+#include <optional>
+
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_test_utils.h"
+#include "test/gtest_and_gmock.h"
+
+namespace perfetto {
+namespace trace_processor {
+namespace {
+
+using Macro = PerfettoSqlPreprocessor::Macro;
+
+class PerfettoSqlPreprocessorUnittest : public ::testing::Test {};
+
+TEST_F(PerfettoSqlPreprocessorUnittest, Empty) {
+  PerfettoSqlPreprocessor preprocessor(SqlSource::FromExecuteQuery(""));
+  ASSERT_FALSE(preprocessor.NextStatement());
+  ASSERT_TRUE(preprocessor.status().ok());
+}
+
+TEST_F(PerfettoSqlPreprocessorUnittest, SemiColonTerminatedStatement) {
+  auto source = SqlSource::FromExecuteQuery("SELECT * FROM slice;");
+  PerfettoSqlPreprocessor preprocessor(source);
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(preprocessor.statement(),
+            FindSubstr(source, "SELECT * FROM slice"));
+  ASSERT_FALSE(preprocessor.NextStatement());
+  ASSERT_TRUE(preprocessor.status().ok());
+}
+
+TEST_F(PerfettoSqlPreprocessorUnittest, IgnoreOnlySpace) {
+  auto source = SqlSource::FromExecuteQuery(" ; SELECT * FROM s; ; ;");
+  PerfettoSqlPreprocessor preprocessor(source);
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(preprocessor.statement(), FindSubstr(source, "SELECT * FROM s"));
+  ASSERT_FALSE(preprocessor.NextStatement());
+  ASSERT_TRUE(preprocessor.status().ok());
+}
+
+TEST_F(PerfettoSqlPreprocessorUnittest, MultipleStmts) {
+  auto source =
+      SqlSource::FromExecuteQuery("SELECT * FROM slice; SELECT * FROM s");
+  PerfettoSqlPreprocessor preprocessor(source);
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(preprocessor.statement(),
+            FindSubstr(source, "SELECT * FROM slice"));
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(preprocessor.statement(), FindSubstr(source, "SELECT * FROM s"));
+  ASSERT_FALSE(preprocessor.NextStatement());
+  ASSERT_TRUE(preprocessor.status().ok());
+}
+
+TEST_F(PerfettoSqlPreprocessorUnittest, CreateMacro) {
+  auto source = SqlSource::FromExecuteQuery(
+      "CREATE PERFETTO MACRO foo(a, b) AS SELECT $a + $b");
+  PerfettoSqlPreprocessor preprocessor(source);
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(
+      preprocessor.statement(),
+      FindSubstr(source, "CREATE PERFETTO MACRO foo(a, b) AS SELECT $a + $b"));
+  ASSERT_FALSE(preprocessor.NextStatement());
+  ASSERT_TRUE(preprocessor.status().ok());
+}
+
+TEST_F(PerfettoSqlPreprocessorUnittest, SingleMacro) {
+  auto foo = SqlSource::FromExecuteQuery(
+      "CREATE PERFETTO MACRO foo(a, b) AS SELECT $a + $b");
+  auto source = SqlSource::FromExecuteQuery(
+      "foo!((select s.ts + r.dur from s, r), 1234); SELECT 1");
+  PerfettoSqlPreprocessor preprocessor(source);
+  ASSERT_TRUE(
+      preprocessor.RegisterMacro(Macro{false,
+                                       FindSubstr(foo, "foo"),
+                                       {"a", "b"},
+                                       FindSubstr(foo, "SELECT $a + $b")}));
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(preprocessor.statement().AsTraceback(std::nullopt),
+            "Traceback (most recent call last):\n"
+            "  File \"stdin\" line 1 col 1\n"
+            "    foo!((select s.ts + r.dur from s, r), 1234)\n"
+            "    ^\n"
+            "  File \"stdin\" line 1 col 36\n"
+            "    SELECT $a + $b\n"
+            "    ^\n");
+  ASSERT_EQ(preprocessor.statement().AsTraceback(7),
+            "Traceback (most recent call last):\n"
+            "  File \"stdin\" line 1 col 1\n"
+            "    foo!((select s.ts + r.dur from s, r), 1234)\n"
+            "    ^\n"
+            "  File \"stdin\" line 1 col 43\n"
+            "    SELECT $a + $b\n"
+            "           ^\n"
+            "  File \"stdin\" line 1 col 6\n"
+            "    (select s.ts + r.dur from s, r)\n"
+            "    ^\n");
+  ASSERT_EQ(preprocessor.statement().sql(),
+            "SELECT (select s.ts + r.dur from s, r) + 1234");
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(preprocessor.statement(), FindSubstr(source, "SELECT 1"));
+  ASSERT_FALSE(preprocessor.NextStatement());
+  ASSERT_TRUE(preprocessor.status().ok());
+}
+
+TEST_F(PerfettoSqlPreprocessorUnittest, NestedMacro) {
+  auto foo =
+      SqlSource::FromExecuteQuery("CREATE PERFETTO MACRO foo(a, b) AS $a + $b");
+  auto bar = SqlSource::FromExecuteQuery(
+      "CREATE PERFETTO MACRO bar(a, b) AS foo!($a, $b) + foo!($b, $a)");
+  auto source = SqlSource::FromExecuteQuery(
+      "SELECT bar!((select s.ts + r.dur from s, r), 1234); SELECT 1");
+  PerfettoSqlPreprocessor preprocessor(source);
+  ASSERT_TRUE(preprocessor.RegisterMacro(Macro{
+      false, FindSubstr(foo, "foo"), {"a", "b"}, FindSubstr(foo, "$a + $b")}));
+  ASSERT_TRUE(preprocessor.RegisterMacro(
+      Macro{false,
+            FindSubstr(bar, "bar"),
+            {"a", "b"},
+            FindSubstr(bar, "foo!($a, $b) + foo!($b, $a)")}));
+  ASSERT_TRUE(preprocessor.NextStatement());
+  ASSERT_EQ(preprocessor.statement().sql(),
+            "SELECT (select s.ts + r.dur from s, r) + 1234 + 1234 + "
+            "(select s.ts + r.dur from s, r)");
+  // ASSERT_EQ(PreprocessNext(preprocessor), Res("SELECT 1"));
+  // ASSERT_EQ(PreprocessNext(preprocessor), Res(std::nullopt));
+}
+
+}  // namespace
+}  // namespace trace_processor
+}  // namespace perfetto
