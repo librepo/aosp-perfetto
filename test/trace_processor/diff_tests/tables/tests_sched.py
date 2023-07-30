@@ -278,7 +278,7 @@ class TablesSched(TestSuite):
           leaf_blocked_dur,
           leaf_blocked_state,
           leaf_blocked_function
-        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(NULL)
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(NULL, NULL)
         WHERE leaf_blocked_function IS NOT NULL
         ORDER BY height DESC, ts, tid
         LIMIT 10
@@ -328,7 +328,7 @@ class TablesSched(TestSuite):
           waker_thread_name,
           height,
           is_leaf
-        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(15923) ORDER BY height
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(15923, NULL) ORDER BY height
         """,
         out=Csv("""
         "thread_name","waker_thread_name","height","is_leaf"
@@ -407,7 +407,7 @@ class TablesSched(TestSuite):
           leaf_blocked_dur,
           leaf_blocked_state,
           leaf_blocked_function
-        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_CRITICAL_PATH(EXPERIMENTAL_THREAD_EXECUTING_SPAN_FOLLOWING_THREAD_STATE_ID(15173))
+        FROM EXPERIMENTAL_THREAD_EXECUTING_SPAN_CRITICAL_PATH(EXPERIMENTAL_THREAD_EXECUTING_SPAN_FOLLOWING_THREAD_STATE_ID(15173), NULL)
         ORDER BY ts
         """,
         out=Csv("""
