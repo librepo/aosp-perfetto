@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0835706_74deff19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-30T13:18:28Z",
+      "side": 1,
+      "message": "Ah, well spotted. Thanks!",
+      "parentUuid": "ddd6915b_c6215f81",
+      "revId": "17559688a744983337e04394fc19e102e5fcf844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184ff3ab_cf1c5e11",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-07-28T20:52:59Z",
       "side": 1,
       "message": "Could we make PromptOptions generic? We probably then can avoid having to explicitly typecast here.\n\n(i.e. \n\n```\nconst result \u003d await this.prompt\u003cTimestampFormat\u003e(promptText, options);\n\n\nprompt\u003cT\u003e(promptText: string, options: PromptOptions\u003cT\u003e) {\n  ...\n}\n```",
+      "range": {
+        "startLine": 213,
+        "startChar": 40,
+        "endLine": 213,
+        "endChar": 58
+      },
+      "revId": "17559688a744983337e04394fc19e102e5fcf844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d94a4f_7dcd197a",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-30T13:18:28Z",
+      "side": 1,
+      "message": "Great idea, might take a bit of work to get the type pushed all the way through to the omnibox options too, but I think we should aim for this.\n\nI\u0027ll tackle this in another CL if that\u0027s alright?",
+      "parentUuid": "184ff3ab_cf1c5e11",
       "range": {
         "startLine": 213,
         "startChar": 40,
