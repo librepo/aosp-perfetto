@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a6abe86_1f0aaf53",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-30T14:56:08Z",
+      "side": 1,
+      "message": "Cool. Renamed these",
+      "parentUuid": "e74fd96d_fe41ef28",
+      "range": {
+        "startLine": 514,
+        "startChar": 0,
+        "endLine": 514,
+        "endChar": 60
+      },
+      "revId": "62411a58a4f660b257b1b9867c494f4dd5e74af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ae61116_99c5dfbe",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-28T20:38:52Z",
       "side": 1,
       "message": "Btw, thread_state_ids aren\u0027t really persistent (they depend on trace processor parsing logic).\n\nWe should add a helper function which can look up the correct thread_state_id by persistent identifiers (ts, tid).",
+      "range": {
+        "startLine": 369,
+        "startChar": 76,
+        "endLine": 369,
+        "endChar": 81
+      },
+      "revId": "62411a58a4f660b257b1b9867c494f4dd5e74af4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5912c444_a4b3c0ef",
+        "filename": "test/trace_processor/diff_tests/tables/tests_sched.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-30T14:56:08Z",
+      "side": 1,
+      "message": "Will do this in a follow up and clean up some existing tests",
+      "parentUuid": "9ae61116_99c5dfbe",
       "range": {
         "startLine": 369,
         "startChar": 76,
