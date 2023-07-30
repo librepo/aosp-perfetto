@@ -61,14 +61,16 @@ def check(path):
       sys.stderr.write('Offending file: %s\n' % path)
       errors += 1
 
-  # Ban the use of CREATE_FUNCTION.
-  for line in lines:
-    if line.startswith('--'):
-      continue
-
     if 'create_function' in line.casefold():
       sys.stderr.write('CREATE_FUNCTION is deprecated in trace processor. '
                        'Prefer CREATE PERFETTO FUNCTION instead.\n')
+      sys.stderr.write('Offending file: %s\n' % path)
+      errors += 1
+
+    if 'create_view_function' in line.casefold():
+      sys.stderr.write(
+          'CREATE_VIEW_FUNCTION Is deprecated in trace processor. '
+          'Prefer CREATE PERFETTO FUNCTION ... RETURNS TABLE instead.\n')
       sys.stderr.write('Offending file: %s\n' % path)
       errors += 1
 
