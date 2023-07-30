@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b303a6d_2ec6b51d",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-30T20:16:05Z",
+      "side": 1,
+      "message": "Will do in a follow up. There\u0027s a bunch of old stuff I need to clean up as well",
+      "parentUuid": "dda1cd95_79457212",
+      "range": {
+        "startLine": 680,
+        "startChar": 52,
+        "endLine": 680,
+        "endChar": 55
+      },
+      "revId": "a83309fcc16d4112daf120d531bdd31cde5c6bcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74af62a5_bdcf1be0",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "We have this helper [1] for testing flamegraphs (example [2]).\n\nCould we put this helper into generators.diff_tests.testing and use it here as well?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/test/trace_processor/diff_tests/functions/tests.py;l\u003d23;drc\u003df12a97f1617141aef8f153719823d1806f8cd74f\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/test/trace_processor/diff_tests/functions/tests.py;l\u003d560;drc\u003df12a97f1617141aef8f153719823d1806f8cd74f",
       "parentUuid": "74af62a5_bdcf1be0",
+      "range": {
+        "startLine": 674,
+        "startChar": 0,
+        "endLine": 698,
+        "endChar": 0
+      },
+      "revId": "a83309fcc16d4112daf120d531bdd31cde5c6bcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2794f09e_70891813",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 698,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-07-30T20:16:05Z",
+      "side": 1,
+      "message": "Thanks for these pointers!",
+      "parentUuid": "1d3b77b5_2047ab0b",
       "range": {
         "startLine": 674,
         "startChar": 0,
