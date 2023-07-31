@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82c1216_a4a3b06e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/threads.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-31T12:45:18Z",
+      "side": 1,
+      "message": "a) can we make these for_testing functions and move them to a new testing module? I would never expect these functions to be called outside of tests\nb) Can we just do `select utid from thread where tid \u003d $tid` and rely on an error being thrown in cases where there are duplicates?",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "273ca77d043f4694053c5ad615f896027db29317",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
