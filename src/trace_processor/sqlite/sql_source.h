@@ -97,8 +97,8 @@ class SqlSource {
     uint32_t col = 1;
     std::vector<Rewrite> rewrites;
 
-    std::string AsTraceback(uint32_t offset) const;
-    std::string SelfTraceback(uint32_t offset) const;
+    std::string AsTraceback(uint32_t offset, bool is_root_node) const;
+    std::string SelfTraceback(uint32_t offset, bool is_root_node) const;
     Node Substr(uint32_t offset, uint32_t len) const;
   };
   struct Rewrite {
