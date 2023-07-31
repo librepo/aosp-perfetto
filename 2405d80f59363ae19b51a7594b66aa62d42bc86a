@@ -16,6 +16,98 @@
       "message": "PTAL thanks!",
       "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be92f3d9_56e3e6d3",
+        "filename": "examples/sdk/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T14:02:56Z",
+      "side": 1,
+      "message": "I wouldn\u0027t add custom optimization flags in example makefiles. People might want different optimization tradeoffs and I would let CMake pick a default.\n\nPeople that want to optimize for something specific should know how to override these.",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 63
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66c8f550_6146f3e6",
+        "filename": "examples/sdk/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T14:02:56Z",
+      "side": 1,
+      "message": "The problem with c++_shared is that you have to push to the device also libc++_shared.so from the NDK, otherwise the executable won\u0027t run.\n\nI would leave it as it is, so that this is easier to run.",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee33d32f_3d88c6e5",
+        "filename": "examples/sdk/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T14:02:56Z",
+      "side": 1,
+      "message": "I tested this with NDK\u003dperfetto/buildtools/ndk/ and it doesn\u0027t work. If I remove this line, it does.",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b860cc9f_ce8abad3",
+        "filename": "examples/sdk/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T14:02:56Z",
+      "side": 1,
+      "message": "build_android",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
