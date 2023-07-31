@@ -16,6 +16,69 @@
       "message": "Very nice, thanks!",
       "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2b23cf_28475b92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T14:00:07Z",
+      "side": 1,
+      "message": "Can you split this commit into two (the Deferred optimization, later and the protozero optimization first)?",
+      "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c13b5d1_a592a5c2",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T14:00:07Z",
+      "side": 1,
+      "message": "I\u0027d remove the `_` from the name",
+      "range": {
+        "startLine": 153,
+        "startChar": 24,
+        "endLine": 153,
+        "endChar": 31
+      },
+      "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115faf4d_29eb4bcf",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T14:00:07Z",
+      "side": 1,
+      "message": "If possible I\u0027d rather not use PERFETTO_NO_INLINE (it\u0027s compiler specific, we disabled on gcc).\n\nCan we define a generic template and do an extern specialization only for std::string (like SerializeFixed)?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 1
+      },
+      "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
