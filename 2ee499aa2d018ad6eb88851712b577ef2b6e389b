@@ -22,6 +22,30 @@
       },
       "revId": "2ee499aa2d018ad6eb88851712b577ef2b6e389b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "744ce488_7031e7cd",
+        "filename": "include/perfetto/public/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T11:05:33Z",
+      "side": 1,
+      "message": "There is a free(desc_buf) in this function below, which should be called on all code paths where desc_buf is successfully allocated.",
+      "parentUuid": "13e75f57_d360095b",
+      "range": {
+        "startLine": 102,
+        "startChar": 15,
+        "endLine": 102,
+        "endChar": 21
+      },
+      "revId": "2ee499aa2d018ad6eb88851712b577ef2b6e389b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
