@@ -178,7 +178,7 @@ bool PerfettoSqlParser::ParseCreatePerfettoTable() {
   tok = tokenizer_.NextTerminal();
 
   uint32_t offset = static_cast<uint32_t>(first.str.data() - sql_.sql().data());
-  uint32_t len = static_cast<uint32_t>(tok.str.end() - sql_.sql().data());
+  uint32_t len = static_cast<uint32_t>(&*tok.str.end() - sql_.sql().data());
 
   statement_ = CreateTable{std::move(name), sql_.Substr(offset, len)};
   return true;
