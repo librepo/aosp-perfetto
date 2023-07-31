@@ -232,11 +232,6 @@ export class App implements m.ClassComponent {
           },
     },
     {
-      id: 'perfetto.ToggleLeftSidebar',
-      name: 'Toggle left sidebar',
-      callback: () => globals.dispatch(Actions.toggleSidebar({})),
-    },
-    {
       id: 'perfetto.TogglePerformanceMetrics',
       name: 'Toggle performance metrics',
       callback:
