@@ -537,6 +537,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0ed2a6_e8ceb3d8",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4146,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-31T09:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9004dcef_be2d524e",
+      "range": {
+        "startLine": 4146,
+        "startChar": 0,
+        "endLine": 4146,
+        "endChar": 65
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087eeaf7_de78374e",
@@ -645,6 +669,30 @@
       "side": 1,
       "message": "Proposing shared_memory_emulated.h in PS#4.",
       "parentUuid": "862e5fcd_6f079614",
+      "range": {
+        "startLine": 34,
+        "startChar": 19,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "e66032c8cb68419eecda73c504d94c5fa1814915",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "042674e8_b86ae6a1",
+        "filename": "src/tracing/ipc/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-07-31T09:49:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f458eeb8_a79ec46c",
       "range": {
         "startLine": 34,
         "startChar": 19,
