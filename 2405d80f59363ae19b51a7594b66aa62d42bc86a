@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c8fbb4_5c17a16c",
+        "filename": "examples/sdk/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T15:27:10Z",
+      "side": 1,
+      "message": "Sorry, I get no error now. Maybe it was shared_libc++ that was causing the problem with lld.\n\nThanks!",
+      "parentUuid": "baefdec4_1b1aa314",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b860cc9f_ce8abad3",
