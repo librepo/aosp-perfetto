@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e145bd6_197c75d6",
+        "filename": "examples/sdk/CMakeLists.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-31T14:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be92f3d9_56e3e6d3",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 63
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66c8f550_6146f3e6",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-07-31T14:02:56Z",
       "side": 1,
       "message": "The problem with c++_shared is that you have to push to the device also libc++_shared.so from the NDK, otherwise the executable won\u0027t run.\n\nI would leave it as it is, so that this is easier to run.",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fbcf53f_93ee2fd7",
+        "filename": "examples/sdk/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-31T14:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c8f550_6146f3e6",
       "range": {
         "startLine": 72,
         "startChar": 6,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "baefdec4_1b1aa314",
+        "filename": "examples/sdk/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-31T14:12:53Z",
+      "side": 1,
+      "message": "```\nexport NDK\u003d$HOME/perfetto/buildtools/ndk\ncmake -DCMAKE_TOOLCHAIN_FILE\u003d$NDK/build/cmake/android.toolchain.cmake \\\n              -DANDROID_ABI\u003darm64-v8a \\\n              -DANDROID_PLATFORM\u003dandroid-21 \\\n              -DANDROID_LD\u003dlld \\\n              -DCMAKE_BUILD_TYPE\u003dRelease \\\n              -B build\n```\n\nworks for me. What the error you are getting?",
+      "parentUuid": "ee33d32f_3d88c6e5",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 24
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b860cc9f_ce8abad3",
         "filename": "examples/sdk/README.md",
         "patchSetId": 1
@@ -100,6 +172,30 @@
       "writtenOn": "2023-07-31T14:02:56Z",
       "side": 1,
       "message": "build_android",
+      "range": {
+        "startLine": 75,
+        "startChar": 9,
+        "endLine": 75,
+        "endChar": 14
+      },
+      "revId": "2405d80f59363ae19b51a7594b66aa62d42bc86a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6557dbd6_79703491",
+        "filename": "examples/sdk/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-07-31T14:12:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b860cc9f_ce8abad3",
       "range": {
         "startLine": 75,
         "startChar": 9,
