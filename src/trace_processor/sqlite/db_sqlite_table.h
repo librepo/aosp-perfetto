@@ -21,7 +21,7 @@
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
-#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_function.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
@@ -47,11 +47,11 @@ struct DbSqliteTableContext {
   // Only valid when computation == TableComputation::kStatic.
   const Table* static_table;
 
-  // Only valid when computation == TableComputation::kSql.
+  // Only valid when computation == TableComputation::kRuntime.
   std::unique_ptr<RuntimeTable> sql_table;
 
-  // Only valid when computation == TableComputation::kDynamic.
-  std::unique_ptr<TableFunction> generator;
+  // Only valid when computation == TableComputation::kTableFunction.
+  std::unique_ptr<StaticTableFunction> generator;
 };
 
 // Implements the SQLite table interface for db tables.
@@ -172,7 +172,7 @@ class DbSqliteTable final
   std::unique_ptr<RuntimeTable> sql_table_;
 
   // Only valid when computation_ == TableComputation::kDynamic.
-  std::unique_ptr<TableFunction> generator_;
+  std::unique_ptr<StaticTableFunction> generator_;
 };
 
 }  // namespace trace_processor
