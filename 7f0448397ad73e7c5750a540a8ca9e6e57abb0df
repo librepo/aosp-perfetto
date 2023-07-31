@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af0b6b40_d3a87df5",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-07-31T13:43:18Z",
+      "side": 1,
+      "message": "just `\u0027 \u0027` for clarity ?",
+      "range": {
+        "startLine": 124,
+        "startChar": 34,
+        "endLine": 124,
+        "endChar": 39
+      },
+      "revId": "7f0448397ad73e7c5750a540a8ca9e6e57abb0df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
