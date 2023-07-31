@@ -50,6 +50,24 @@
       "message": "Typo?\n\n```suggestion\n// An imperative API for plugins to change the UI.\n```",
       "revId": "4d8ff409d651960dff95bd74c6e9131301222820",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e33b84a0_3d535366",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-31T20:32:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "533d7b21_e9048f7b",
+      "revId": "4d8ff409d651960dff95bd74c6e9131301222820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
