@@ -691,12 +691,14 @@ class Android(TestSuite):
         trace=DataPath('android_binder_metric_trace.atr'),
         query="""
         SELECT IMPORT('android.binder');
-        SELECT HEX(pprof) FROM ANDROID_BINDER_OUTGOING_GRAPH(259)
+        SELECT IMPORT('common.threads');
+
+        SELECT HEX(pprof) FROM ANDROID_BINDER_OUTGOING_GRAPH(pid_to_upid(446))
       """,
-      out=BinaryProto(
-        message_type="perfetto.third_party.perftools.profiles.Profile",
-        post_processing=PrintProfileProto,
-        contents="""
+        out=BinaryProto(
+            message_type="perfetto.third_party.perftools.profiles.Profile",
+            post_processing=PrintProfileProto,
+            contents="""
         Sample:
         Values: 0
         Stack:
@@ -717,12 +719,14 @@ class Android(TestSuite):
         trace=DataPath('android_binder_metric_trace.atr'),
         query="""
         SELECT IMPORT('android.binder');
-        SELECT HEX(pprof) FROM ANDROID_BINDER_INCOMING_GRAPH(296)
+        SELECT IMPORT('common.threads');
+
+        SELECT HEX(pprof) FROM ANDROID_BINDER_INCOMING_GRAPH(pid_to_upid(548))
       """,
-      out=BinaryProto(
-        message_type="perfetto.third_party.perftools.profiles.Profile",
-        post_processing=PrintProfileProto,
-        contents="""
+        out=BinaryProto(
+            message_type="perfetto.third_party.perftools.profiles.Profile",
+            post_processing=PrintProfileProto,
+            contents="""
         Sample:
         Values: 1764197
         Stack:
