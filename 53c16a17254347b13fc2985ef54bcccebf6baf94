@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcd31762_6170010d",
+        "filename": "src/trace_processor/perfetto_sql/engine/created_table_function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-31T09:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef74404_79062977",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "53c16a17254347b13fc2985ef54bcccebf6baf94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "769bd2e8_8d7cb8ac",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-07-31T07:56:24Z",
       "side": 1,
       "message": "StaticTableFunction - also rename the file as well.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 19
+      },
+      "revId": "53c16a17254347b13fc2985ef54bcccebf6baf94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03007a85_d7c8c503",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/table_function.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-31T09:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "769bd2e8_8d7cb8ac",
       "range": {
         "startLine": 31,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba4480a8_d1cdeb46",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-31T09:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6359a731_7bc6005c",
+      "range": {
+        "startLine": 50,
+        "startChar": 54,
+        "endLine": 50,
+        "endChar": 58
+      },
+      "revId": "53c16a17254347b13fc2985ef54bcccebf6baf94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d755721a_ad6c7a1b",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2bfa99c_b6ead9e3",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-31T09:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d755721a_ad6c7a1b",
+      "range": {
+        "startLine": 53,
+        "startChar": 54,
+        "endLine": 53,
+        "endChar": 62
+      },
+      "revId": "53c16a17254347b13fc2985ef54bcccebf6baf94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46f2ffce_c3f4f882",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-07-31T07:56:24Z",
       "side": 1,
       "message": "RegisterStaticTableFunction (no need to shorten this).",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 23
+      },
+      "revId": "53c16a17254347b13fc2985ef54bcccebf6baf94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ef37e2_e71754ed",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-07-31T09:45:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46f2ffce_c3f4f882",
       "range": {
         "startLine": 503,
         "startChar": 2,
