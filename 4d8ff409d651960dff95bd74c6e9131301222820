@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6b2b3c_1b872cd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-31T09:28:17Z",
+      "side": 1,
+      "message": "Looks awesome! Apologies for the merge conflict.",
+      "revId": "4d8ff409d651960dff95bd74c6e9131301222820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17d87df_6075d4e3",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-31T09:28:17Z",
+      "side": 1,
+      "message": "Taking this even further, I wonder if we could have a nice way to bind commands to buttons so that it would show information related to the command in the button\u0027s tooltip e.g. the hotkey. Maybe a new CommandButton widget or something.",
+      "revId": "4d8ff409d651960dff95bd74c6e9131301222820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "533d7b21_e9048f7b",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-31T09:28:17Z",
+      "side": 1,
+      "message": "Typo?\n\n```suggestion\n// An imperative API for plugins to change the UI.\n```",
+      "revId": "4d8ff409d651960dff95bd74c6e9131301222820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
