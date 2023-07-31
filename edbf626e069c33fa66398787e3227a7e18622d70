@@ -69,6 +69,24 @@
       "message": "I guess... :D I lost track of the various libbase discussions a while ago, but if this works i don\u0027t have many concerns.\n\nAlso +ddiproietto in case this has any weird interaction with the C-SDK",
       "revId": "edbf626e069c33fa66398787e3227a7e18622d70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a825371_b4aed12d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T09:20:31Z",
+      "side": 1,
+      "message": "No objections from me, but I know very little about the chromium integration :-)",
+      "parentUuid": "1ee322c8_ee0a1515",
+      "revId": "edbf626e069c33fa66398787e3227a7e18622d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
