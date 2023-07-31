@@ -36,15 +36,16 @@ perfetto::base::TempFile MkTemp(const char* str) {
 
 std::string FilterToText(FilterUtil& filter,
                          std::optional<std::string> bytecode = {}) {
-  perfetto::base::TempFile tmp = perfetto::base::TempFile::Create();
+  std::string tmp_path = perfetto::base::TempFile::Create().path();
   {
-    perfetto::base::ScopedFstream tmp_stream(fopen(tmp.path().c_str(), "w"));
+    perfetto::base::ScopedFstream tmp_stream(fopen(tmp_path.c_str(), "wb"));
+    PERFETTO_CHECK(!!tmp_stream);
     filter.set_print_stream_for_testing(*tmp_stream);
     filter.PrintAsText(bytecode);
     filter.set_print_stream_for_testing(stdout);
   }
   std::string output;
-  PERFETTO_CHECK(perfetto::base::ReadFile(tmp.path(), &output));
+  PERFETTO_CHECK(perfetto::base::ReadFile(tmp_path, &output));
   // Make the output a bit more compact.
   output = std::regex_replace(output, std::regex(" +"), " ");
   return std::regex_replace(output, std::regex(" +\\n"), "\n");
@@ -218,9 +219,9 @@ TEST(SchemaParserTest, PrintAsText) {
     }
   }
   )");
-
   FilterUtil filter;
   ASSERT_TRUE(filter.LoadMessageDefinition(schema.path(), "Root", ""));
+  FilterToText(filter);
 
   EXPECT_EQ(R"(Root 2 message c1 Child1
 Root 7 message c2 Child2
@@ -234,7 +235,6 @@ Child2 6 message n1 Child2.Nested
 Child2.Nested 1 int64 f1
 )",
             FilterToText(filter));
-
   // If we generate bytecode from the schema itself, all fields are allowed and
   // the result is identical to the unfiltered output.
   EXPECT_EQ(FilterToText(filter),
