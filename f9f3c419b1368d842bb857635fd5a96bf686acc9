@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b3ca092_275ddb1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-07-31T13:15:59Z",
+      "side": 1,
+      "message": "PTAL. I decided to do the replacement at query time rather than at paste time, to avoid having to work out how to do it at paste time in CodeMirror.",
+      "revId": "f9f3c419b1368d842bb857635fd5a96bf686acc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
