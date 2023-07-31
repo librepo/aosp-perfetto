@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e009c439_ae00cb96",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-07-31T08:26:07Z",
+      "side": 1,
+      "message": "Thinking about adding something approximately like this.\nLet me know what you think!",
+      "revId": "6b091dd7f3a36517816d24f185e819f4c4e84f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
