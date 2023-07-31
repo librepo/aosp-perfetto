@@ -22,6 +22,30 @@
       },
       "revId": "2435fa2d698923166ba978cd629be723a7f3a4d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cd654b6_06f802c5",
+        "filename": "include/perfetto/public/producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-07-31T11:04:10Z",
+      "side": 1,
+      "message": "Good point. I guess perfetto::Tracing::ActivateTriggers has the same problem. I\u0027ve opened https://b.corp.google.com/issues/293848613 for this.",
+      "parentUuid": "5d443231_1be9881d",
+      "range": {
+        "startLine": 50,
+        "startChar": 60,
+        "endLine": 50,
+        "endChar": 66
+      },
+      "revId": "2435fa2d698923166ba978cd629be723a7f3a4d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
