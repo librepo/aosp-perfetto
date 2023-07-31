@@ -93,7 +93,9 @@ class DeferredBase {
 template <typename T>  // T : ProtoMessage subclass
 class Deferred : public DeferredBase {
  public:
-  explicit Deferred(std::function<void(AsyncResult<T>)> callback = nullptr) {
+  explicit Deferred() = default;
+  template <typename Fn>
+  explicit Deferred(Fn callback) {
     Bind(std::move(callback));
   }
 
@@ -105,10 +107,8 @@ class Deferred : public DeferredBase {
     other.callback_ = nullptr;
   }
 
-  void Bind(std::function<void(AsyncResult<T>)> callback) {
-    if (!callback)
-      return;
-
+  template <typename Fn>
+  void Bind(Fn callback) {
     // Here we need a callback adapter to downcast the callback to a generic
     // callback that takes an AsyncResult<ProtoMessage>, so that it can be
     // stored in the base class |callback_|.
