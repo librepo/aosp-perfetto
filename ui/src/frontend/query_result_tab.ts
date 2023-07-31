@@ -16,6 +16,7 @@ import m from 'mithril';
 import {v4 as uuidv4} from 'uuid';
 
 import {assertExists} from '../base/logging';
+import {undoCommonChatAppReplacements} from '../base/string_utils';
 import {QueryResponse, runQuery} from '../common/queries';
 import {QueryError} from '../common/query_result';
 import {raf} from '../core/raf_scheduler';
@@ -77,7 +78,8 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
       this.queryResponse = this.config.prefetchedResponse;
       uuid = args.uuid;
     } else {
-      const result = await runQuery(this.config.query, this.engine);
+      const result = await runQuery(
+          undoCommonChatAppReplacements(this.config.query), this.engine);
       this.queryResponse = result;
       raf.scheduleFullRedraw();
       if (result.error !== undefined) {
