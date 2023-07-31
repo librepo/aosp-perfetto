@@ -278,3 +278,10 @@ li.pf-omnibox-option {
     color: white;
   }
 }
+
+.pf-omnibox-section-header {
+  font-family: $pf-font;
+  font-size: smaller;
+  margin: 4px 0;
+  border-bottom: solid 1px $pf-colour-thin-border;
+}

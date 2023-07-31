@@ -76,6 +76,11 @@ export interface OmniboxOption {
   displayName: FuzzySegment[];
 }
 
+export interface OmniboxOptionsCollection {
+  name?: string;
+  options: OmniboxOption[];
+}
+
 export interface OmniboxAttrs {
   // Current value of the omnibox input.
   value: string;
@@ -95,7 +100,7 @@ export interface OmniboxAttrs {
   // Dropdown items to show. If none are supplied, the omnibox runs in free text
   // mode, where anyt text can be input. Otherwise, onSubmit will always be
   // called with one of the options.
-  options?: OmniboxOption[];
+  options?: OmniboxOptionsCollection[];
 
   // Called when the user expresses the intent to "execute" the thing.
   onSubmit?: (value: string, mod: boolean, shift: boolean) => void;
@@ -144,6 +149,8 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
       selectedOptionIndex = 0,
     } = attrs;
 
+    const flatOptions = options?.flatMap(({options}) => options);
+
     return m(
         Popup,
         {
@@ -174,7 +181,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                     this.close(attrs);
                   }
 
-                  if (options) {
+                  if (flatOptions) {
                     if (e.key === 'ArrowUp') {
                       e.preventDefault();
                       this.highlightPreviousOption(attrs);
@@ -184,7 +191,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                     } else if (e.key === 'Enter') {
                       e.preventDefault();
 
-                      const option = options[selectedOptionIndex];
+                      const option = flatOptions[selectedOptionIndex];
                       if (option) {
                         closeOnSubmit && this.close(attrs);
 
@@ -223,23 +230,28 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
 
     if (!options) return null;
 
+    let index = 0;
+
     if (options.length === 0) {
       return m(EmptyState, {header: 'No matching options...'});
     } else {
-      return m(
-          'ul.pf-omnibox-dropdown',
-          options.map(({displayName, key}, index) => {
-            return m(OmniboxOptionRow, {
-              key,
-              displayName: displayName,
-              highlighted: index === selectedOptionIndex,
-              onclick: () => {
-                closeOnSubmit && onClose();
-                onSubmit(key, false, false);
-              },
-            });
-          }),
-      );
+      return options.map(({name, options}) => {
+        return m(
+            'ul.pf-omnibox-dropdown',
+            name && m('.pf-omnibox-section-header', name),
+            options.map(({displayName, key}) => {
+              return m(OmniboxOptionRow, {
+                key,
+                displayName: displayName,
+                highlighted: index++ === selectedOptionIndex,
+                onclick: () => {
+                  closeOnSubmit && onClose();
+                  onSubmit(key, false, false);
+                },
+              });
+            }),
+        );
+      });
     }
   }
 
@@ -304,7 +316,7 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
       options = [],
     } = attrs;
 
-    const max = options.length - 1;
+    const max = options.reduce((sum, {options}) => sum + options.length, 0) - 1;
     onSelectedOptionChanged(Math.min(max, selectedOptionIndex + 1));
   }
 }

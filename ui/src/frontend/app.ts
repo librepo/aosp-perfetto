@@ -19,6 +19,7 @@ import {findRef} from '../base/dom_utils';
 import {FuzzyFinder} from '../base/fuzzy';
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
+import {CommandWithMatchInfo} from '../common/commands';
 import {setTimestampFormat, TimestampFormat} from '../common/time';
 import {raf} from '../core/raf_scheduler';
 
@@ -89,6 +90,8 @@ export class App implements m.ClassComponent {
   private pendingPrompt?: Prompt;
   static readonly OMNIBOX_INPUT_REF = 'omnibox';
   private omniboxInputEl?: HTMLInputElement;
+
+  private recentCommands: string[] = [];
 
   private enterCommandMode(): void {
     this.omniboxMode = OmniboxMode.Command;
@@ -351,7 +354,7 @@ export class App implements m.ClassComponent {
       inputRef: App.OMNIBOX_INPUT_REF,
       extraClasses: 'prompt-mode',
       closeOnOutsideClick: true,
-      options,
+      options: options && [{options}],
       selectedOptionIndex: this.omniboxSelectionIndex,
       onSelectedOptionChanged: (index) => {
         this.omniboxSelectionIndex = index;
@@ -359,6 +362,7 @@ export class App implements m.ClassComponent {
       },
       onInput: (value) => {
         this.omniboxText = value;
+        this.omniboxSelectionIndex = 0;
         raf.scheduleFullRedraw();
       },
       onSubmit: (value, _alt) => {
@@ -373,19 +377,39 @@ export class App implements m.ClassComponent {
   renderCommandOmnibox(): m.Children {
     const cmdMgr = globals.commandManager;
     const filteredCmds = cmdMgr.fuzzyFilterCommands(this.omniboxText);
-    const options: OmniboxOption[] = filteredCmds.map(({segments, id}) => {
+    const sortedFilteredCommands =
+        filteredCmds.sort((a, b) => a.name.localeCompare(b.name));
+
+    const recents =
+        this.recentCommands
+            .map((value) => sortedFilteredCommands.find(({id}) => id === value))
+            .filter((cmd) => cmd !== undefined) as CommandWithMatchInfo[];
+
+    const cmdToOpt = ({segments, id}: CommandWithMatchInfo) => {
       return {
         key: id,
         displayName: segments,
       };
-    });
+    };
+
+    const recentOptions: OmniboxOption[] = recents.map(cmdToOpt);
+    const allOptions: OmniboxOption[] = filteredCmds.map(cmdToOpt);
+
+    const optionCategories = recentOptions.length > 0 ?
+        [
+          {name: 'Recent Commands', options: recentOptions},
+          {name: 'All Commands', options: allOptions},
+        ] :
+        [
+          {name: 'All Commands', options: allOptions},
+        ];
 
     return m(Omnibox, {
       value: this.omniboxText,
       placeholder: 'Start typing a command...',
       inputRef: App.OMNIBOX_INPUT_REF,
       extraClasses: 'command-mode',
-      options,
+      options: optionCategories,
       closeOnSubmit: true,
       closeOnOutsideClick: true,
       selectedOptionIndex: this.omniboxSelectionIndex,
@@ -395,6 +419,7 @@ export class App implements m.ClassComponent {
       },
       onInput: (value) => {
         this.omniboxText = value;
+        this.omniboxSelectionIndex = 0;
         raf.scheduleFullRedraw();
       },
       onClose: () => {
@@ -405,9 +430,16 @@ export class App implements m.ClassComponent {
         raf.scheduleFullRedraw();
       },
       onSubmit: (key: string) => {
+        this.addRecentCommand(key);
         cmdMgr.runCommand(key);
       },
     });
+  }
+
+  private addRecentCommand(id: string): void {
+    this.recentCommands = this.recentCommands.filter((x) => x !== id);
+    this.recentCommands.unshift(id);
+    this.recentCommands.length = Math.min(this.recentCommands.length, 6);
   }
 
   renderQueryOmnibox(): m.Children {
