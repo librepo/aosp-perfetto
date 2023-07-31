@@ -19,11 +19,18 @@ import {findRef} from '../base/dom_utils';
 import {FuzzyFinder} from '../base/fuzzy';
 import {assertExists} from '../base/logging';
 import {Actions} from '../common/actions';
-import {setTimestampFormat, TimestampFormat} from '../common/time';
+import {
+  duration,
+  setTimestampFormat,
+  Span,
+  time,
+  TimeSpan,
+  TimestampFormat,
+} from '../common/time';
 import {raf} from '../core/raf_scheduler';
 
 import {addTab} from './bottom_tab';
-import {onClickCopy} from './clipboard';
+import {copyToClipboard, onClickCopy} from './clipboard';
 import {CookieConsent} from './cookie_consent';
 import {globals} from './globals';
 import {fullscreenModalContainer} from './modal';
@@ -86,6 +93,7 @@ export class App implements m.ClassComponent {
   private queryText = '';
   private omniboxSelectionIndex = 0;
   private focusOmniboxNextRender = false;
+  private pendingCursorPlacement = -1;
   private pendingPrompt?: Prompt;
   static readonly OMNIBOX_INPUT_REF = 'omnibox';
   private omniboxInputEl?: HTMLInputElement;
@@ -279,6 +287,52 @@ export class App implements m.ClassComponent {
       id: 'perfetto.Search',
       name: 'Search',
       callback: () => this.enterSearchMode(true),
+    },
+    {
+      id: 'perfetto.RunQueryInSelectedTimeWindow',
+      name: `Run query in selected time window`,
+      callback:
+          () => {
+            let window: Span<time, duration>|undefined;
+            const selection = globals.state.currentSelection;
+            if (selection && selection.kind === 'AREA') {
+              const area = globals.state.areas[selection.areaId];
+              window = new TimeSpan(area.start, area.end);
+            }
+
+            if (!window) {
+              window = globals.stateVisibleTime();
+            }
+
+            if (window) {
+              this.enterQueryMode();
+              this.queryText =
+                  `select  where ts >= ${window.start} and ts < ${window.end}`;
+              this.pendingCursorPlacement = 7;
+            }
+          },
+    },
+    {
+      id: 'perfetto.CopyTimeWindow',
+      name: `Copy selected time window to clipboard`,
+      callback:
+          () => {
+            let window: Span<time, duration>|undefined;
+            const selection = globals.state.currentSelection;
+            if (selection && selection.kind === 'AREA') {
+              const area = globals.state.areas[selection.areaId];
+              window = new TimeSpan(area.start, area.end);
+            }
+
+            if (!window) {
+              window = globals.stateVisibleTime();
+            }
+
+            if (window) {
+              const query = `ts >= ${window.start} and ts < ${window.end}`;
+              copyToClipboard(query);
+            }
+          },
     },
   ];
 
@@ -547,9 +601,16 @@ export class App implements m.ClassComponent {
 
   private maybeFocusOmnibar() {
     if (this.focusOmniboxNextRender) {
-      if (this.omniboxInputEl) {
-        this.omniboxInputEl.focus();
-        this.omniboxInputEl.select();
+      const omniboxEl = this.omniboxInputEl;
+      if (omniboxEl) {
+        omniboxEl.focus();
+        if (this.pendingCursorPlacement === -1) {
+          omniboxEl.select();
+        } else {
+          omniboxEl.setSelectionRange(
+              this.pendingCursorPlacement, this.pendingCursorPlacement);
+          this.pendingCursorPlacement = -1;
+        }
       }
       this.focusOmniboxNextRender = false;
     }
