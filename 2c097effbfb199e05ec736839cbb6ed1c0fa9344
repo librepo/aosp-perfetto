@@ -96,6 +96,30 @@
       },
       "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "661fd707_ee1a8a4d",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T10:13:38Z",
+      "side": 1,
+      "message": "But that means that every time somebody introduces a nested sub-field they need to specialize the template for that specific submessage right? if that\u0027s the case that doesn\u0027t scale.\n\nOr is there a way to have an explicit extern definition for some types, and leave the implicit inlined version for all the rest?\n\nOTOH the NO_INLINE really works here on a per-translation-unit basis (which I guess saves some binary size nevertheless)",
+      "parentUuid": "115faf4d_29eb4bcf",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 1
+      },
+      "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

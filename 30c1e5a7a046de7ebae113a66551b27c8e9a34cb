@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc6791c_62dc57d4",
+        "filename": "include/perfetto/ext/ipc/deferred.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T10:13:38Z",
+      "side": 0,
+      "message": "what happened to this?\nOr are you saying that given the template here it\u0027s structurally impossible to pass an empty function? (I guess so, but checking it\u0027s not accidentally)",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "30c1e5a7a046de7ebae113a66551b27c8e9a34cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
