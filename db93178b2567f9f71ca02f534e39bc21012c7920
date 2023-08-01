@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7559714_5518a4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388536
+      },
+      "writtenOn": "2023-08-01T16:02:08Z",
+      "side": 1,
+      "message": "Hi Daniele, PTAL, hopefully I followed your instructions correctly from: ag/24231183.",
+      "revId": "db93178b2567f9f71ca02f534e39bc21012c7920",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
