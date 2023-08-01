@@ -158,6 +158,7 @@ export class PopupMenu2 implements m.ClassComponent<PopupMenu2Attrs> {
         {
           trigger,
           position: popupPosition,
+          padded: false,
           ...popupAttrs,
         },
         m(Menu, children));
