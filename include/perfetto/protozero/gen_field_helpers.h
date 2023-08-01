@@ -145,6 +145,15 @@ class MessageSerializer {
   HeapBuffered<Message> msg_;
 };
 
+// Wrapper about operator==() which reduces the binary size of generated protos.
+// This is needed because std::string's operator== is inlined aggressively (even
+// when optimizing for size). Having this layer of indirection with
+// PERFETTO_NO_INLINE removes this overhead.
+template <typename T>
+PERFETTO_NO_INLINE bool _Equals(const T& a, const T& b) {
+  return a == b;
+}
+
 }  // namespace gen_helpers
 }  // namespace internal
 }  // namespace protozero
