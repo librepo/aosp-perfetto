@@ -368,6 +368,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e19f5624_0ab9e612",
+        "filename": "include/perfetto/public/abi/thread_utils_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-01T17:35:18Z",
+      "side": 1,
+      "message": "I added inline calls to gettid and syscall for bionic and linux.\n\nI think this code has to build on fuchsia, so I kept the ABI. It\u0027s not used on linux and android.",
+      "parentUuid": "41e8063b_32ad011e",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f0f2adc_93997fbf",
         "filename": "include/perfetto/public/abi/track_event_abi.h",
         "patchSetId": 33
