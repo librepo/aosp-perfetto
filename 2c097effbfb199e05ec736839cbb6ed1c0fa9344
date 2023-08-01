@@ -120,6 +120,30 @@
       },
       "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d496223e_8b4a7025",
+        "filename": "include/perfetto/protozero/gen_field_helpers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-01T10:23:25Z",
+      "side": 1,
+      "message": "\u003e Or is there a way to have an explicit extern definition for some types, and leave the implicit inlined version for all the rest?\n\nYes, there\u0027s a way. You can define your template inline as normal. Then you provide some extern specialization (in the .h and in the .cc) only for some types. We\u0027re doing this already for SerializeFixed in this file.\n\nWe need this only for std::string. I bet adding it for primitive types actually adds overhead.",
+      "parentUuid": "661fd707_ee1a8a4d",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 1
+      },
+      "revId": "2c097effbfb199e05ec736839cbb6ed1c0fa9344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
