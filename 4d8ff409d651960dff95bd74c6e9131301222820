@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "936b222b_c2368519",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-01T16:11:28Z",
+      "side": 1,
+      "message": "Good idea, will do in a follow up.",
+      "parentUuid": "f17d87df_6075d4e3",
+      "revId": "4d8ff409d651960dff95bd74c6e9131301222820",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "533d7b21_e9048f7b",
