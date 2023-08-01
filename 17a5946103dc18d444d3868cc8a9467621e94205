@@ -689,6 +689,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d219eef_3ec18427",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-01T10:07:52Z",
+      "side": 1,
+      "message": "This is done in PS #7.\n\nWhy not using producer-\u003eservice_endpoint()-\u003eshared_memory()-\u003euse_shmem_emulation()? It\u0027s because we decide to make SharedMemory() oblivious of use_shmem_emulation(). The arbiter isn\u0027t a good choice, either, because arbiter is used for the producer. Why not querying this from shmem_abi_? Because shmem_abi_ is also initialized in this class.\n\nI think it may be a good choice to pass |use_shmem_emulation| in HostImpl::ExposeService(), where we can get the value from the underlying socket and pass it to ipc::Service (through the friendship), much like how HostImpl passes the received FD to ipc::Service.",
+      "parentUuid": "907ff55c_a6497692",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b435f66c_b929edae",
         "filename": "src/tracing/ipc/shared_memory_emulated.h",
         "patchSetId": 5
@@ -771,6 +795,30 @@
       "side": 1,
       "message": "Updated in PS#6 that removes this property from class SharedMemory. The emulation mode is now the property of ABI and arbiter classes.",
       "parentUuid": "6ac74cc2_94b3c1d2",
+      "range": {
+        "startLine": 76,
+        "startChar": 7,
+        "endLine": 76,
+        "endChar": 26
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "107499dd_7eb07fca",
+        "filename": "src/tracing/ipc/shared_memory_emulated.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-01T10:07:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80c13edc_5c2c4053",
       "range": {
         "startLine": 76,
         "startChar": 7,
