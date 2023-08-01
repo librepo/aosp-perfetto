@@ -33,6 +33,24 @@
       "message": "nit: \u003e\u003d 3041002 maybe we should FATAL? It would be quicker to debug then if the issue comes back. (but this is fine)",
       "revId": "f54b2c450e0527d29ac087e9c419960d50d05bfc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c28f0a5_debc3647",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-01T16:28:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b473986d_80f14dfd",
+      "revId": "f54b2c450e0527d29ac087e9c419960d50d05bfc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
