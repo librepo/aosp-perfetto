@@ -16,6 +16,23 @@
       "message": "Hi Daniele, PTAL, hopefully I followed your instructions correctly from: ag/24231183.",
       "revId": "db93178b2567f9f71ca02f534e39bc21012c7920",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36805033_d67b734d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-01T16:32:30Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "db93178b2567f9f71ca02f534e39bc21012c7920",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
