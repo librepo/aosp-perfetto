@@ -39,6 +39,30 @@
       },
       "revId": "b41416fc8a613b494eb90b15be9fad6fd46fcfdc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608d08d0_bb8337ed",
+        "filename": "include/perfetto/ext/ipc/deferred.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-01T13:43:56Z",
+      "side": 1,
+      "message": "What we avoid by doing this is constructing a `std::function\u003cvoid(AsyncResult\u003cT\u003e)\u003e` for each `{T: subclass of ProtoMessage}`. Instead we will simply have only the `std::function\u003cvoid(AsyncResult\u003cProtoMessage\u003e)\u003e` class.",
+      "parentUuid": "0dcec30f_3bf36620",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 33
+      },
+      "revId": "b41416fc8a613b494eb90b15be9fad6fd46fcfdc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
