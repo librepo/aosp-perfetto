@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "f53d1fd57b7ad44dbd6814f90151bd23b5cadd69",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df417f0c_38d3ab4c",
+        "filename": "ui/src/assets/viz_page.scss",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-01T07:49:00Z",
+      "side": 1,
+      "message": "Typo?\n\n```suggestion\n.viz-page \u003e .pf-editor {\n```",
+      "revId": "f53d1fd57b7ad44dbd6814f90151bd23b5cadd69",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
