@@ -263,3 +263,20 @@ class Tables(TestSuite):
         "cpu_track",0
         "cpu_track",1
         """))
+  def test_thread_state_flattened_pivoted(self):
+    return DiffTestBlueprint(
+      trace=DataPath('android_monitor_contention_trace.atr'),
+      query="""
+      SELECT import('experimental.thread_state_flattened');
+      select * from experimental_thread_state_flattened_pivoted(11155, NULL);
+      """,
+      out=Path('thread_state_flattened_pivoted_csv.out'))
+  
+  def test_thread_state_flattened_raw(self):
+    return DiffTestBlueprint(
+      trace=DataPath('android_monitor_contention_trace.atr'),
+      query="""
+      SELECT import('experimental.thread_state_flattened');
+      select * from experimental_thread_state_flattened_raw(11155, NULL);
+      """,
+      out=Path('thread_state_flattened_raw_csv.out'))
