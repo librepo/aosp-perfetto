@@ -50,6 +50,24 @@
       "message": "Thanks for the reviews! Anything I need to do for the failing perfetto presubmits?",
       "revId": "db93178b2567f9f71ca02f534e39bc21012c7920",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3257b5_b3912c2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-01T16:37:09Z",
+      "side": 1,
+      "message": "Sorry, they\u0027re unrelated to your patch. We\u0027re fixing them with https://r.android.com/2686507. -1 from the perfetto presubmits doesn\u0027t prevent submtting, I would go ahead and submit.",
+      "parentUuid": "72add3c4_f6b32c7d",
+      "revId": "db93178b2567f9f71ca02f534e39bc21012c7920",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
