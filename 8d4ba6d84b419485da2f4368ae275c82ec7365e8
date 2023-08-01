@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe976b3e_8e7bd916",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-01T16:25:07Z",
+      "side": 1,
+      "message": "Anna: can I ask you to take a first pass at this?",
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
