@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54081991_09e4415d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T12:58:01Z",
+      "side": 1,
+      "message": "LG with one open question (not blocking, use your best judgement)",
+      "revId": "0bc0b17693be8676a5ec219bf3b2ff06034a8384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f54f7ae_22b47faa",
+        "filename": "include/perfetto/public/producer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T12:58:01Z",
+      "side": 1,
+      "message": "should we take the args itself as an argument (even if not used today)? It can be useful if one day you want to init pointers to the struct itself.\n\nTHe Linux kernel does it in various places, examples:\nhttps://docs.huihoo.com/doxygen/linux/kernel/3.7/init__task_8h_source.html",
+      "range": {
+        "startLine": 34,
+        "startChar": 41,
+        "endLine": 34,
+        "endChar": 42
+      },
+      "revId": "0bc0b17693be8676a5ec219bf3b2ff06034a8384",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
