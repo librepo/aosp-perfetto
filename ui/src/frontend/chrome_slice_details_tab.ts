@@ -23,6 +23,7 @@ import {runQuery} from '../common/queries';
 import {LONG, LONG_NULL, NUM, STR_NULL} from '../common/query_result';
 import {Duration, duration, Time, time} from '../common/time';
 import {ArgNode, convertArgsToTree, Key} from '../controller/args_parser';
+import {addDebugTrack} from '../tracks/debug/slice_track';
 
 import {Anchor} from './anchor';
 import {
@@ -59,6 +60,10 @@ interface ContextMenuItem {
 
 function getTidFromSlice(slice: SliceDetails): number|undefined {
   return slice.thread?.tid;
+}
+
+function getUtidFromSlice(slice: SliceDetails): number|undefined {
+  return slice.thread?.utid;
 }
 
 function getPidFromSlice(slice: SliceDetails): number|undefined {
@@ -180,6 +185,41 @@ const ITEMS: ContextMenuItem[] = [
         'Lock graph',
         ),
   },
+  {
+    name: 'Critical path',
+    shouldDisplay: (slice: SliceDetails) => hasTid(slice),
+    run: (slice: SliceDetails) => runQueryInNewTab(
+        `SELECT IMPORT('experimental.thread_executing_span');
+
+         SELECT * FROM experimental_thread_executing_span_critical_path(NULL, ${
+            getUtidFromSlice(slice)})`,
+        'Critical path',
+        ),
+  },
+  {
+    name: 'Critical path express',
+    shouldDisplay: (slice: SliceDetails) => hasTid(slice),
+    run: (slice: SliceDetails) => {
+      const engine = getEngine();
+      const sliceColumns = {ts: 'ts', dur: 'dur', name: 'thread_name'};
+
+      if (engine === undefined) return;
+      const trackName = slice.thread?.name === undefined ? 'critical_path' : slice.thread?.name;
+      runQuery(`SELECT IMPORT('experimental.thread_executing_span');`, engine)
+          .then(
+              () => addDebugTrack(
+                  engine,
+                  {
+                    sqlSource:
+                      `SELECT ts, dur, thread_name || ":" || process_name FROM experimental_thread_executing_span_critical_path(NULL, ${
+                            getUtidFromSlice(slice)})`,
+                    columns: ['ts', 'dur', 'thread_name']
+                  },
+                  trackName,
+                  sliceColumns,
+                  []));
+    }
+  }
 ];
 
 function getSliceContextMenuItems(slice: SliceDetails) {
