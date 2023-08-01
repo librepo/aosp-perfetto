@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11df10b_eea1bf30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 41
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "THanks so so so much. I feel now I can read the macros without getting high.\nFew comments left, none of them blocking. \nBelated +2\n\nSorry for being a pain here, but I feel we landed in a great spot eventually o/",
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ee45ed4_f19a78a7",
+        "filename": "include/perfetto/public/abi/track_event_hl_abi.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "a note: given that effectively we are bound, on the impl side to N arguments, isn\u0027t more efficient to pass an array pointer + size here? Iterating over linear memory is faster than chasing pointers.",
+      "range": {
+        "startLine": 189,
+        "startChar": 4,
+        "endLine": 189,
+        "endChar": 46
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243f9c1d_6faa4969",
+        "filename": "include/perfetto/public/te_macros.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be a no-op if !defined(cplusplus) ?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27cd6294_266293a7",
+        "filename": "src/shared_lib/intern_map.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 17
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791fd803_537f1bcb",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "technically this needs to be an aligned allocation.\nA new uint64_t[] would do (remember the +1 %n to round up).\nIn practice every allocator I know about will guarantee at least 8 bytes alignment, but technically speaking new char[] could return whatever alignment I think.",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7ccc10_9a6e3139",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "noexcept",
+      "range": {
+        "startLine": 88,
+        "startChar": 20,
+        "endLine": 88,
+        "endChar": 21
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d495761_f280ac1d",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "why other is not set to nullptr and size 0 ?",
+      "range": {
+        "startLine": 99,
+        "startChar": 10,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8336ea8_ca35ac06",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "just put it under the swithc? seems a bit odd readability wise to handle it here on the side after the switch",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 106,
+        "endChar": 56
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c81eed7_dc05d5fa",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "isn\u0027t this redundant if you hash the contents? Or are you worried about len\u003d0 cases? (But then just the hash of the type would cover enough, no?)",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 53
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a10a4c_d1c12011",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "should these have trailing with {} to default initialize?\nOtherwise to make it clear create a private Key ctor used only by the static methods above, and make all fields these const",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 18
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad75ce83_19a90038",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "wait, this needs to be stable across several calls of ComputeProcessUuid\n\nBefore it was working because it was initialized one-off in InitializeInstance.\n\nNow you want to make sure that several calls return the same value, so should probably go into a `static uint64_t random_once \u003d  static_cast\u003cuint64_t\u003e(base::Uuidv4().lsb());`",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 201,
+        "endChar": 53
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

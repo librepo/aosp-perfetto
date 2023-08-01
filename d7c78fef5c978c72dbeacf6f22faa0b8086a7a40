@@ -344,6 +344,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41e8063b_32ad011e",
+        "filename": "include/perfetto/public/abi/thread_utils_abi.h",
+        "patchSetId": 33
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-01T14:42:46Z",
+      "side": 1,
+      "message": "\u003e but to be honest the logic is complicated by a lot of ifdefs.\n\nIsn-t that one ifdef per platform? (We don\u0027t care about fuchsia and nacl)\ni mean seems pretty straightforward.\n\nAs you want, I don\u0027t feel super strongly on this. But I think one day somebody will file a bug going: \"why are you wasting cycles on this. bionic (And maybe even glibc) cache the thread id in a TLS and you are adding most of the cost behind an indirect PLT call\"\n\nAlso I\u0027d probably not repeat the mistake we did in C++, make everything decay into a uint64_t and then static_cast back when needed",
+      "parentUuid": "9ee18e85_391ea418",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "d7c78fef5c978c72dbeacf6f22faa0b8086a7a40",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9f0f2adc_93997fbf",
         "filename": "include/perfetto/public/abi/track_event_abi.h",
         "patchSetId": 33
