@@ -39,6 +39,30 @@
       },
       "revId": "079c0f95b5b501b09dd5d41929d734bbbd722a7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acf790f4_4e35c232",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-02T14:33:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71d8ed68_af07b777",
+      "range": {
+        "startLine": 286,
+        "startChar": 12,
+        "endLine": 286,
+        "endChar": 13
+      },
+      "revId": "079c0f95b5b501b09dd5d41929d734bbbd722a7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
