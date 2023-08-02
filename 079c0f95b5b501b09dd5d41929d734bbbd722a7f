@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b50aa813_3f763bfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-02T12:50:05Z",
+      "side": 1,
+      "message": "lgtm % nit",
+      "revId": "079c0f95b5b501b09dd5d41929d734bbbd722a7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d8ed68_af07b777",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-02T12:50:05Z",
+      "side": 1,
+      "message": "nit: Could we prefix all these with `Run query:` so here it would be like: `Run query: system_server incoming binder graph`",
+      "range": {
+        "startLine": 286,
+        "startChar": 12,
+        "endLine": 286,
+        "endChar": 13
+      },
+      "revId": "079c0f95b5b501b09dd5d41929d734bbbd722a7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
