@@ -66,6 +66,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8b7d2ba_5fdbd17f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-02T14:43:01Z",
+      "side": 1,
+      "message": "nit: slice_name",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 15
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6bde2f2_03fcb63e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-02T14:43:01Z",
+      "side": 1,
+      "message": "Can this also take a utid as input? That way an entire thread track matching a particular state can be easily visualized\n\nAlso, looks like the function names are now all lower case",
+      "range": {
+        "startLine": 67,
+        "startChar": 74,
+        "endLine": 67,
+        "endChar": 75
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "888f0ebb_9275a0f7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-02T14:43:01Z",
+      "side": 1,
+      "message": "nit: space before and after \u0027\u003d\u0027",
+      "range": {
+        "startLine": 93,
+        "startChar": 42,
+        "endLine": 93,
+        "endChar": 43
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4db8b2eb_dd1d39a9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-02T14:43:01Z",
+      "side": 1,
+      "message": "Can you please expose this raw data as well?\n\nAnd then add a new function like EXPERIMENTAL_THREAD_STATE_FLATTENED_AGGREGATE()\n\nThis way, the raw data can be easily visualized in a debug track",
+      "range": {
+        "startLine": 67,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 1
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a97ad23_09cfacb5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-02T14:43:01Z",
+      "side": 1,
+      "message": "nit: Caps and below other keywords. I usually use: https://googlesql-formatter.corp.google.com/ to format my sql",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d65aa1c0_c71dfc51",
         "filename": "test/trace_processor/diff_tests/tables/tests.py",
         "patchSetId": 1
