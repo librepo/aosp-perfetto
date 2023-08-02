@@ -158,7 +158,7 @@ def main():
   common_module = modules_dict.pop('common')
 
   with open(args.output, 'w') as f:
-    f.write("# SQL standard library\n"
+    f.write("# PerfettoSQL Standard Library\n"
             "To import any function, view_function, view or table simply run "
             "`SELECT IMPORT({import key});` in your SQL query.\n"
             "## Summary\n")
