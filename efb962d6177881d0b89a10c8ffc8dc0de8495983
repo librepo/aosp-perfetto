@@ -16,6 +16,24 @@
       "message": "This is failing on the CI but not locally. Try as I might, I cannot understand why this would not work. Any thoughts? If there\u0027s nothing easy, I may abandon this to avoid wasting time.",
       "revId": "efb962d6177881d0b89a10c8ffc8dc0de8495983",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2dbf70a_6ab66022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-02T14:57:32Z",
+      "side": 1,
+      "message": "I reproduced it by running in the CI docker container. I think there\u0027s a problem with the existing code, which just happens to be randomly exposed by this change.\n\nProposed fix here: https://r.android.com/2689766",
+      "parentUuid": "5b5c2a8a_35146667",
+      "revId": "efb962d6177881d0b89a10c8ffc8dc0de8495983",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
