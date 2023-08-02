@@ -16,6 +16,75 @@
       "message": "Anna: can I ask you to take a first pass at this?",
       "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd1d083_48292292",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-02T13:45:29Z",
+      "side": 1,
+      "message": "Please add a space underneath",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d19b7e_8367df19",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-02T13:45:29Z",
+      "side": 1,
+      "message": "Did it pass the presubmit? The name of view/table in this module has to start with `experimental_`",
+      "range": {
+        "startLine": 28,
+        "startChar": 20,
+        "endLine": 28,
+        "endChar": 35
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d65aa1c0_c71dfc51",
+        "filename": "test/trace_processor/diff_tests/tables/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-02T13:45:29Z",
+      "side": 1,
+      "message": "Please move it to a separate file. It\u0027s too long to be readable.",
+      "range": {
+        "startLine": 274,
+        "startChar": 0,
+        "endLine": 329,
+        "endChar": 11
+      },
+      "revId": "8d4ba6d84b419485da2f4368ae275c82ec7365e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
