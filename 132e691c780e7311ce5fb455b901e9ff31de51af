@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "057ebf81_b68da00f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-03T11:33:30Z",
+      "side": 1,
+      "message": "I have https://r.android.com/2691828, which also fixes the build file",
+      "revId": "132e691c780e7311ce5fb455b901e9ff31de51af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
