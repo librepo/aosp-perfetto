@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Disposable} from '../base/disposable';
+import {Hotkey} from '../base/hotkeys';
 import {EngineProxy} from '../common/engine';
 import {TrackControllerFactory} from '../controller/track_controller';
 import {Store} from '../frontend/store';
@@ -55,6 +56,8 @@ export interface Command {
   name: string;
   // Callback is called when the command is invoked.
   callback: (...args: any[]) => void;
+  // Default hotkey for this command.
+  defaultHotkey?: Hotkey;
 }
 
 export interface MetricVisualisation {
