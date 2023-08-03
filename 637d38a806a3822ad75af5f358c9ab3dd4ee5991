@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f98fe244_1fac09ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-03T12:20:48Z",
+      "side": 1,
+      "message": "Looks like this is now passing on the CI - PTAL 😊",
+      "revId": "637d38a806a3822ad75af5f358c9ab3dd4ee5991",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
