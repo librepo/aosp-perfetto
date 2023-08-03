@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd344820_d6fdc882",
+        "filename": "src/tracing/ipc/shared_memory_windows.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-08-03T21:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643399ba_5d6067ea",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "2a2c49c986616f2b00441bff5348ccd66db43de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47a2a440_1857cf78",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-03T20:05:00Z",
       "side": 1,
       "message": "can you make this an enum Flags { kNone\u003d0, kInheritableHandles} ?\nWe had some problems in the past with auto bool promotion and accidental merge conflict resolution (imagine passing size twice and magically the 2nd one  turns into a true).",
+      "range": {
+        "startLine": 44,
+        "startChar": 66,
+        "endLine": 44,
+        "endChar": 96
+      },
+      "revId": "2a2c49c986616f2b00441bff5348ccd66db43de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed52f8fc_9574339e",
+        "filename": "src/tracing/ipc/shared_memory_windows.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142148
+      },
+      "writtenOn": "2023-08-03T21:37:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47a2a440_1857cf78",
       "range": {
         "startLine": 44,
         "startChar": 66,
