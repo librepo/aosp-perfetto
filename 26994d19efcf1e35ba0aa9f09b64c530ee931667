@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56622758_910309a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:58:01Z",
+      "side": 1,
+      "message": "I\u0027m fine with the code itself, but can we have some global setting for the SDK which we set when initializing, whether internning should be implicit or not?\n\nI\u0027m still a bit nervous about interning until we resolve the ring buffer wrapping issues (which is a bigger deal and will take time)\n\nI\u0027d feel a bit more comfortable if:\n- we started with auto-interning disabled\n- then we gradually opt-in each android service and see what happens\n- if nothing explodes we can make it the default in a future version of the sdk (so the InitSdk() argument should be something like {default \u003d 0, auto_interning_on, auto_interning_off)",
+      "revId": "26994d19efcf1e35ba0aa9f09b64c530ee931667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a025877_28452c6e",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:58:01Z",
+      "side": 1,
+      "message": "out of curiosity why not using name here? if FindOrAssign takes a const void*, shouldn\u0027t a const char* work without casts?\nNot bothered but mainly intrigued to know the reason why you need this.",
+      "range": {
+        "startLine": 667,
+        "startChar": 20,
+        "endLine": 667,
+        "endChar": 23
+      },
+      "revId": "26994d19efcf1e35ba0aa9f09b64c530ee931667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
