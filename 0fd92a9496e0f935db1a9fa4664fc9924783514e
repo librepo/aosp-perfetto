@@ -39,6 +39,30 @@
       },
       "revId": "0fd92a9496e0f935db1a9fa4664fc9924783514e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6bc1dc28_7d505038",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3706,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T21:01:35Z",
+      "side": 1,
+      "message": "yeah but imho that\u0027s too complicated for little benefits.\nI\u0027d keep the complexity limited and just keep accumulating the new triggers after the snapshot.",
+      "parentUuid": "0042894f_d1fd23ee",
+      "range": {
+        "startLine": 3704,
+        "startChar": 72,
+        "endLine": 3706,
+        "endChar": 43
+      },
+      "revId": "0fd92a9496e0f935db1a9fa4664fc9924783514e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
