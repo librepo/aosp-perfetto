@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f62fd41_a9100bcc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-03T08:07:38Z",
+      "side": 1,
+      "message": "ptal!\n\nZim: I made an API so plugins can open queries in new tabs, and moved your commands out into a plugin you are an owner of.",
+      "revId": "1ec18fb468c272ab7a6255afa713e48b61d4ef84",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
