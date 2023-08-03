@@ -129,8 +129,11 @@ void ConsumerIPCService::Flush(const protos::gen::FlushRequest& req,
     if (weak_this)
       weak_this->OnFlushCallback(success, std::move(it));
   };
-  GetConsumerForCurrentRequest()->service_endpoint->Flush(req.timeout_ms(),
-                                                          std::move(callback));
+  FlushReason reason = req.flush_reason() < uint32_t(FlushReason::kMaxReason)
+                           ? static_cast<FlushReason>(req.flush_reason())
+                           : FlushReason::kUnknown;
+  GetConsumerForCurrentRequest()->service_endpoint->Flush(
+      req.timeout_ms(), std::move(callback), reason);
 }
 
 // Called by the IPC layer.

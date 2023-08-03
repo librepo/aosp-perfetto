@@ -100,6 +100,16 @@ constexpr uint32_t kDefaultFlushTimeoutMs = 5000;
 constexpr TracingSessionID kBugreportSessionId =
     static_cast<TracingSessionID>(-1);
 
+// NOTE: the values here are part of the tracing protocol ABI. Do not renumber.
+enum class FlushReason {
+  kUnknown = 0,
+  kPeriodic = 1,
+  kTraceStop = 2,
+  kConsumerInitiated = 3,
+  kCloneSession = 4,
+  kMaxReason
+};
+
 }  // namespace perfetto
 
 #endif  // INCLUDE_PERFETTO_EXT_TRACING_CORE_BASIC_TYPES_H_

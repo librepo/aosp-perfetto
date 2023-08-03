@@ -56,7 +56,8 @@ class MockConsumer : public Consumer {
   void DisableTracing();
   void FreeBuffers();
   void WaitForTracingDisabled(uint32_t timeout_ms = 3000);
-  FlushRequest Flush(uint32_t timeout_ms = 10000);
+  FlushRequest Flush(uint32_t timeout_ms = 10000,
+                     FlushReason flush_reason = FlushReason::kUnknown);
   std::vector<protos::gen::TracePacket> ReadBuffers();
   void GetTraceStats();
   TraceStats WaitForTraceStats(bool success);

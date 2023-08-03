@@ -98,10 +98,11 @@ class MockProducer : public Producer {
               (override));
   MOCK_METHOD(void, StopDataSource, (DataSourceInstanceID), (override));
   MOCK_METHOD(void, OnTracingSetup, (), (override));
-  MOCK_METHOD(void,
-              Flush,
-              (FlushRequestID, const DataSourceInstanceID*, size_t),
-              (override));
+  MOCK_METHOD(
+      void,
+      Flush,
+      (FlushRequestID, const DataSourceInstanceID*, size_t, FlushReason),
+      (override));
   MOCK_METHOD(void,
               ClearIncrementalState,
               (const DataSourceInstanceID*, size_t),

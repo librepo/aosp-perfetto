@@ -71,10 +71,11 @@ class MockProducer : public Producer {
               (override));
   MOCK_METHOD(void, StopDataSource, (DataSourceInstanceID), (override));
   MOCK_METHOD(void, OnTracingSetup, (), (override));
-  MOCK_METHOD(void,
-              Flush,
-              (FlushRequestID, const DataSourceInstanceID*, size_t),
-              (override));
+  MOCK_METHOD(
+      void,
+      Flush,
+      (FlushRequestID, const DataSourceInstanceID*, size_t, FlushReason),
+      (override));
   MOCK_METHOD(void,
               ClearIncrementalState,
               (const DataSourceInstanceID*, size_t),
@@ -525,15 +526,19 @@ TEST_F(TracingIntegrationTestWithSMBScrapingProducer, ScrapeOnFlush) {
   // Ask the service to flush, but don't flush our trace writer. This should
   // cause our uncommitted SMB chunk to be scraped.
   auto on_flush_complete = task_runner_->CreateCheckpoint("on_flush_complete");
-  consumer_endpoint_->Flush(5000, [on_flush_complete](bool success) {
-    EXPECT_TRUE(success);
-    on_flush_complete();
-  });
-  EXPECT_CALL(producer_, Flush(_, _, _))
-      .WillOnce(Invoke([this](FlushRequestID flush_req_id,
-                              const DataSourceInstanceID*, size_t) {
-        producer_endpoint_->NotifyFlushComplete(flush_req_id);
-      }));
+  consumer_endpoint_->Flush(
+      5000,
+      [on_flush_complete](bool success) {
+        EXPECT_TRUE(success);
+        on_flush_complete();
+      },
+      FlushReason::kConsumerInitiated);
+  EXPECT_CALL(producer_, Flush(_, _, _, FlushReason::kConsumerInitiated))
+      .WillOnce(
+          Invoke([this](FlushRequestID flush_req_id,
+                        const DataSourceInstanceID*, size_t, FlushReason) {
+            producer_endpoint_->NotifyFlushComplete(flush_req_id);
+          }));
   task_runner_->RunUntilCheckpoint("on_flush_complete");
 
   // Read the log buffer. We should only see the first two written trace

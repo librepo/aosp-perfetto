@@ -205,6 +205,10 @@ message FreeBuffersResponse {}
 // Arguments for rpc Flush().
 message FlushRequest {
   optional uint32 timeout_ms = 1;
+
+  // The reason why this flush was issued. Introduced in v38 / Android V.
+  // See enum FlushReason in include/perfetto/ext/tracing/core/basic_types.h.
+  optional uint32 flush_reason = 2;
 }
 
 message FlushResponse {}

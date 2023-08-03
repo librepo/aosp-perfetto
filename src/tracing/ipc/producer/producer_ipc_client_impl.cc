@@ -352,10 +352,15 @@ void ProducerIPCClientImpl::OnServiceRequest(
     const auto* data_source_ids = cmd.flush().data_source_ids().data();
     static_assert(sizeof(data_source_ids[0]) == sizeof(DataSourceInstanceID),
                   "data_source_ids should be 64-bit");
+
+    const uint32_t ipc_reason = cmd.flush().flush_reason();
+    FlushReason reason = ipc_reason < uint32_t(FlushReason::kMaxReason)
+                             ? static_cast<FlushReason>(ipc_reason)
+                             : FlushReason::kUnknown;
     producer_->Flush(
         cmd.flush().request_id(),
         reinterpret_cast<const DataSourceInstanceID*>(data_source_ids),
-        static_cast<size_t>(cmd.flush().data_source_ids().size()));
+        static_cast<size_t>(cmd.flush().data_source_ids().size()), reason);
     return;
   }
 

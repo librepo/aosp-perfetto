@@ -313,6 +313,10 @@ message GetAsyncCommandResponse {
     // expected to copy this value back into the CommitDataRequest, so the
     // service can tell when the data for this flush has been committed.
     optional uint64 request_id = 2;
+
+    // The reason why this flush was issued. Introduced in v38 / Android V.
+    // See enum FlushReason in include/perfetto/ext/tracing/core/basic_types.h.
+    optional uint32 flush_reason = 3;
   }
 
   // Instructs the given data sources to stop referring to any trace contents
