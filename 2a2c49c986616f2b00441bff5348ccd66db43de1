@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6a3540_379af36c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:05:00Z",
+      "side": 1,
+      "message": "Heya long time no see! 👋👋\nLGTM tiny comments",
+      "revId": "2a2c49c986616f2b00441bff5348ccd66db43de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643399ba_5d6067ea",
+        "filename": "src/tracing/ipc/shared_memory_windows.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:05:00Z",
+      "side": 1,
+      "message": "{} to zero-initialize?",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 42
+      },
+      "revId": "2a2c49c986616f2b00441bff5348ccd66db43de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a2a440_1857cf78",
+        "filename": "src/tracing/ipc/shared_memory_windows.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:05:00Z",
+      "side": 1,
+      "message": "can you make this an enum Flags { kNone\u003d0, kInheritableHandles} ?\nWe had some problems in the past with auto bool promotion and accidental merge conflict resolution (imagine passing size twice and magically the 2nd one  turns into a true).",
+      "range": {
+        "startLine": 44,
+        "startChar": 66,
+        "endLine": 44,
+        "endChar": 96
+      },
+      "revId": "2a2c49c986616f2b00441bff5348ccd66db43de1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
