@@ -17,6 +17,11 @@
 #ifndef SRC_BASE_VM_SOCKETS_H_
 #define SRC_BASE_VM_SOCKETS_H_
 
+#include "perfetto/base/build_config.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+
 #include <sys/socket.h>
 
 #ifdef AF_VSOCK
@@ -40,6 +45,7 @@ struct sockaddr_vm {
                          sizeof(unsigned int) - sizeof(uint8_t)];
 };
 
-#endif
+#endif  // AF_VSOCK
 
+#endif  // OS_LINUX || OS_ANDROID
 #endif  // SRC_BASE_VM_SOCKETS_H_
