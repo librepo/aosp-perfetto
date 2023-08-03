@@ -325,6 +325,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7782d100_8e64df91",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "Yep that\u0027s the way.",
+      "parentUuid": "ca089be6_dfc2deb8",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 230,
+        "endChar": 0
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2536df0_f1824dff",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "\u003e Probably make it in_process_shared_memory.h in the layer of src/tracing/core?\n\n^ This ;)",
+      "parentUuid": "ca089be6_dfc2deb8",
+      "range": {
+        "startLine": 228,
+        "startChar": 19,
+        "endLine": 230,
+        "endChar": 0
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "755f539d_1c73dd9c",
         "filename": "src/tracing/core/shared_memory_abi.cc",
         "patchSetId": 5
@@ -593,6 +641,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "658ac650_75394112",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4215,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "Ah okay you are right.\nAlso magically everything in the code makes more sense with the new names :)",
+      "parentUuid": "fb70cd8c_4b4e7a7f",
+      "range": {
+        "startLine": 4215,
+        "startChar": 24,
+        "endLine": 4215,
+        "endChar": 43
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3c1a9a3_b804c4b0",
@@ -701,6 +773,30 @@
       "side": 1,
       "message": "This is done in PS #7.\n\nWhy not using producer-\u003eservice_endpoint()-\u003eshared_memory()-\u003euse_shmem_emulation()? It\u0027s because we decide to make SharedMemory() oblivious of use_shmem_emulation(). The arbiter isn\u0027t a good choice, either, because arbiter is used for the producer. Why not querying this from shmem_abi_? Because shmem_abi_ is also initialized in this class.\n\nI think it may be a good choice to pass |use_shmem_emulation| in HostImpl::ExposeService(), where we can get the value from the underlying socket and pass it to ipc::Service (through the friendship), much like how HostImpl passes the received FD to ipc::Service.",
       "parentUuid": "907ff55c_a6497692",
+      "range": {
+        "startLine": 43,
+        "startChar": 44,
+        "endLine": 43,
+        "endChar": 63
+      },
+      "revId": "17a5946103dc18d444d3868cc8a9467621e94205",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "392c6ac3_f71de372",
+        "filename": "src/tracing/ipc/service/producer_ipc_service.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "Yes now makes sense to plumb this here",
+      "parentUuid": "2d219eef_3ec18427",
       "range": {
         "startLine": 43,
         "startChar": 44,

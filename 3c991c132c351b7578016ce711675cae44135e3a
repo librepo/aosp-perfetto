@@ -1,0 +1,383 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7100a222_81620be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "Okay I really like the shape of this.\nSome final comments and we are done.\n\nI cannot thank you enough for all the work here. This is great!",
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90137fcf_c70115d6",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "this is confusing. Just do the opposite. Return true when shmem is supported (which is only af_unix really, and unspec as a borderline case I guess)",
+      "range": {
+        "startLine": 94,
+        "startChar": 50,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3a96cd7_3ac1543e",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "this shoul be swapped given the semantic of the function name.\nShmem is supported when family is unix or unspec, not otherwise.",
+      "range": {
+        "startLine": 97,
+        "startChar": 59,
+        "endLine": 97,
+        "endChar": 61
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a523ed6d_6bbedd68",
+        "filename": "include/perfetto/ext/ipc/service.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "who sets this to true? coulnd\u0027t find a codepath that does this.",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38f9f61_f2dd7d07",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "nit: move this below to line 41, this group should be only system includes.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea70b5c_68fd4dc8",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "and then remember to flip this with a ! if you make SockShmemSUpported do what it says :)",
+      "range": {
+        "startLine": 128,
+        "startChar": 33,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff9759d5_b0261242",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "rather than setting here, can we set it when constructing the object (in service_ipc_host_impl.cc, in ServiceIPCHostImpl::DoStart.\n\nThere we have a handle to the ipc::Host (producer_ipc_port). ipc::host.h could expose a new virtual method use_shmem_emulation(), implemented in ipc/host_impl.cc which looks at the sock_ type.\n\nit\u0027s less error prone since we\u0027d have the right value since construction, rather than this changing a bit later. I can see bugs coming from th efact that we set this only later at ExposeService time rather than ctor time.",
+      "range": {
+        "startLine": 128,
+        "startChar": 11,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30a3f8e_1f98b306",
+        "filename": "src/tracing/core/in_process_shared_memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "can you plz outline all the virtual/override methods in the .cc file.\nInline virtual methods create extra inline vtables per translation unit which waste space where used.\n\nThe other non-virtual meethods are fine to inline",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "147e9899_8186ab61",
+        "filename": "src/tracing/core/in_process_shared_memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "why this is not just a\nstatic constexpr size_t kDefaultSize \u003d 128*1024 ?\n\nAlso given there is only one use of this, I\u0027d prefer if the default size is at the call site, not hidden here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2ac2aab_8046be0a",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "in shared_memory_abi.h add\n\n```\n    // Don\u0027t add extra fields, keep the move operator fast.\n    uint8_t* begin_ \u003d nullptr;\n    uint16_t size_ \u003d 0;\n    uint8_t chunk_idx_ \u003d 0;\n\n   ////////////////// THIS\n   public:\n    static constexpr size_t kMaxSize \u003d 1ULL \u003c\u003c sizeof(size_) * 8;\n  };\n```\n\nand use it here in the CHECK rather than baking uint16_t. So it\u0027s clear where this comes from and is future proof.",
+      "range": {
+        "startLine": 4145,
+        "startChar": 56,
+        "endLine": 4145,
+        "endChar": 64
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a33920e_beecd392",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "we shouldn\u0027t make the service crash if the producer is misbehaving because producers are untrusted.\n\nWhat\u0027d i\u0027d do here is:\n\n```\nif (data.size() \u003e Chunk::kMaxSize) {\n  PERFETTO_DFATAL(\"IPC data commit too large: %zu\", data.size());\n  continue;  // A malicious or buggy producer\n}",
+      "range": {
+        "startLine": 4145,
+        "startChar": 6,
+        "endLine": 4145,
+        "endChar": 20
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df231b8_c12bd547",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "out of curiosity why do we need this logic here? Isn\u0027t always the service to tell us to use emulation? Why do we need to also set this when creating the connection?\nIsn\u0027t this information coming from the service soon after (below in the code) on OnConnect?\n\nSeems a bit odd to see the logic that decides whether we should use shmem emulation in two places (one client-initiated, and one in response to the service).\n\nAlso the weird thing is that when the client connects to the relay service, this will be false for a little bit, and then flip to true soon after receiving OnConnect.\n\nJust leave the other logic and remove this? Unless there is some other reason why this is needed",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06b1d924_aece7c06",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "also a ! here to flip the logic to reflect name as per the other comment",
+      "range": {
+        "startLine": 130,
+        "startChar": 25,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58a138f_f49ac0c0",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "nit: no need for perfetto::, you are already in the perfetto namespace",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748462f6_728f5a13",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "there\u0027s an interesting question here on how big the shmem should be.\nGiven that we already have that logic in the service (determinig the shmem size) I think we should (in a separate CL):\n\n- Propagate the shmem size decision into the InitializeConnectionResponse\n- Use it here\n\nbut let\u0027s discuss this separately to avoid blocking this CL on too many small details. For now put an explicit kDefault + a TODO",
+      "range": {
+        "startLine": 348,
+        "startChar": 56,
+        "endLine": 348,
+        "endChar": 57
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da433fab_1919ef10",
+        "filename": "test/traced_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "nit: add a \\n after this",
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c74743f2_b0240170",
+        "filename": "test/traced_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T20:52:08Z",
+      "side": 1,
+      "message": "\"will be taken by another process so quickly before we reaching the code below",
+      "range": {
+        "startLine": 531,
+        "startChar": 74,
+        "endLine": 532,
+        "endChar": 32
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
