@@ -127,7 +127,7 @@ config("protobuf_config") {
   visibility = _buildtools_visibility
 
   # Apply the lighter supressions and macro definitions from above.
-  configs = [ "//gn:protobuf_gen_config" ]
+  configs = [ "//gn:protobuf_gen_lite_config" ]
 
   defines = [ "HAVE_PTHREAD=1" ]
   cflags = []
@@ -299,7 +299,7 @@ source_set("protobuf_lite") {
     configs -= [ "//gn/standalone:win32_lean_and_mean" ]
   }
   configs += [ ":protobuf_config" ]
-  public_configs = [ "//gn:protobuf_gen_config" ]
+  public_configs = [ "//gn:protobuf_gen_lite_config" ]
   deps = [ "//gn:default_deps" ]
 }
 
@@ -485,7 +485,7 @@ source_set("protobuf_full") {
   }
   configs += [ ":protobuf_config" ]
   public_configs = [
-    "//gn:protobuf_gen_config",
+    "//gn:protobuf_gen_lite_config",
     ":protobuf_full_public_config",
   ]
 }
@@ -684,7 +684,7 @@ source_set("protoc_lib") {
   }
   configs += [ ":protobuf_config" ]
   public_configs = [
-    "//gn:protobuf_gen_config",
+    "//gn:protobuf_gen_lite_config",
     ":protobuf_full_public_config",
   ]
 }
