@@ -224,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23773469_c664a32a",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T11:43:12Z",
+      "side": 1,
+      "message": "Are you not exposing this pointer outside of the class and let the user cast it to whatever class it originally wanted? Or is this purely treating it as an opaque payload without any cast?\n\nWhat confused me is to see a `void* ptr` pointing to a `char* owned_ptr_` and assuming that was some sort of type-erasing but you still wanted the \"pointer to something back\".",
+      "parentUuid": "6068d6fc_93d883f2",
+      "range": {
+        "startLine": 76,
+        "startChar": 25,
+        "endLine": 76,
+        "endChar": 33
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a7ccc10_9a6e3139",
@@ -449,6 +473,30 @@
       "side": 1,
       "message": "The Key constructor is already private, only used by the static methods above.\n\nI can\u0027t make the fields const, the move constructor would not be possible to write (and the static methods will be slightly more painful to write).",
       "parentUuid": "a3a10a4c_d1c12011",
+      "range": {
+        "startLine": 145,
+        "startChar": 17,
+        "endLine": 145,
+        "endChar": 18
+      },
+      "revId": "541b9aa84bf2bd35455db51938a3d3a90d85dda4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4004faa4_632bcc71",
+        "filename": "src/shared_lib/intern_map.h",
+        "patchSetId": 41
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-03T11:43:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9a66391b_76d46591",
       "range": {
         "startLine": 145,
         "startChar": 17,
