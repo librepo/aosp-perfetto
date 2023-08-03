@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4bb7d7_097d7cde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-03T11:55:04Z",
+      "side": 1,
+      "message": "The code has not been formatted correctly. Once depot_tools is on your path (see https://perfetto.dev/docs/contributing/getting-started#contributing), please run git cl format to format all the files.",
+      "revId": "b1dbab37d41df095b9dec935acd771ab591ff1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
