@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b634aa5_cc3606d1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-04T13:14:21Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 114,
+        "startChar": 73,
+        "endLine": 114,
+        "endChar": 75
+      },
+      "revId": "504ec5d7b5d56d1b71b80fce27e8551b65531e39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
