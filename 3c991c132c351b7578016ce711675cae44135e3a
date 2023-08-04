@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b96ade6_cc4ae72d",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Ah this is an error in refactoring.\nThis should be true only when sock_family \u003d\u003d SockFamily::kUnix. SockFamily::kUnspec should not return true.",
+      "parentUuid": "90137fcf_c70115d6",
+      "range": {
+        "startLine": 94,
+        "startChar": 50,
+        "endLine": 95,
+        "endChar": 14
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3a96cd7_3ac1543e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-03T20:52:08Z",
       "side": 1,
       "message": "this shoul be swapped given the semantic of the function name.\nShmem is supported when family is unix or unspec, not otherwise.",
+      "range": {
+        "startLine": 97,
+        "startChar": 59,
+        "endLine": 97,
+        "endChar": 61
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "accd25c1_a4d9430b",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a96cd7_3ac1543e",
       "range": {
         "startLine": 97,
         "startChar": 59,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75e7d258_e6885409",
+        "filename": "include/perfetto/ext/ipc/service.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "This is set through the friendship of HostImpl, similar to how received_fd_ is set. Will add a comment of this.",
+      "parentUuid": "a523ed6d_6bbedd68",
+      "range": {
+        "startLine": 72,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 27
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a38f9f61_f2dd7d07",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-08-03T20:52:08Z",
       "side": 1,
       "message": "nit: move this below to line 41, this group should be only system includes.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff34ef27_616eb37d",
+        "filename": "src/base/unix_socket_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "This was introduced in previous version and is no longer needed.",
+      "parentUuid": "a38f9f61_f2dd7d07",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -156,6 +252,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7342f00_0344cc6d",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea70b5c_68fd4dc8",
+      "range": {
+        "startLine": 128,
+        "startChar": 33,
+        "endLine": 128,
+        "endChar": 34
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63c03baf_851025a1",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "\u003e There we have a handle to the ipc::Host (producer_ipc_port). ipc::host.h could expose a new virtual method use_shmem_emulation(), implemented in ipc/host_impl.cc which looks at the sock_ type.\n\nIt\u0027s done in a previous version, but later I found that the friendship of HostImpl in ipc::Service is designed to pass info from the underlying socket into the service.\n\nFor timing, it\u0027s about the same time as on construction of an ProducerIPCService instance, ExposeService() is called right away:\n```\n    bool producer_service_exposed \u003d producer_ipc_port-\u003eExposeService(\n        std::unique_ptr\u003cipc::Service\u003e(new ProducerIPCService(svc_.get())));\n```\nand we consider that not passing an extra bool use_sheme_emulation to ProducerIPCService() a better design (it appears so because it only takes svc_.get() as the only arg of the ctor).",
+      "parentUuid": "ff9759d5_b0261242",
+      "range": {
+        "startLine": 128,
+        "startChar": 11,
+        "endLine": 128,
+        "endChar": 31
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a30a3f8e_1f98b306",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28ba6da9_052b48da",
+        "filename": "src/tracing/core/in_process_shared_memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30a3f8e_1f98b306",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 30
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "147e9899_8186ab61",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-08-03T20:52:08Z",
       "side": 1,
       "message": "why this is not just a\nstatic constexpr size_t kDefaultSize \u003d 128*1024 ?\n\nAlso given there is only one use of this, I\u0027d prefer if the default size is at the call site, not hidden here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 3
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6796b84a_e839975a",
+        "filename": "src/tracing/core/in_process_shared_memory.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "147e9899_8186ab61",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -248,6 +440,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdb139d_cb177854",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4145,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "c2ac2aab_8046be0a",
+      "range": {
+        "startLine": 4145,
+        "startChar": 56,
+        "endLine": 4145,
+        "endChar": 64
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "369929e1_132c2893",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 4145,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a33920e_beecd392",
+      "range": {
+        "startLine": 4145,
+        "startChar": 6,
+        "endLine": 4145,
+        "endChar": 20
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7df231b8_c12bd547",
@@ -294,6 +534,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac0c421_55395cfb",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "This is removed.",
+      "parentUuid": "06b1d924_aece7c06",
+      "range": {
+        "startLine": 130,
+        "startChar": 25,
+        "endLine": 130,
+        "endChar": 26
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2b89df6_0d84ca94",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Right, this should be removed if we designed to make the service decide to reject using shmem because a guest producer can connect using a unix socket that is relayed using vsock, not vice versa. The service will open a non-unix socket for guest producers. It\u0027s tracing service\u0027s decision and we don\u0027t need the client to decide.\n\nIn other cases where a producer is connected to the service using a non-unix socket (not sure if it has real use cases, the client sees the same socket family so it\u0027s still correct to let the tracing service decide).",
+      "parentUuid": "7df231b8_c12bd547",
+      "range": {
+        "startLine": 130,
+        "startChar": 4,
+        "endLine": 130,
+        "endChar": 24
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a58a138f_f49ac0c0",
@@ -307,6 +595,30 @@
       "writtenOn": "2023-08-03T20:52:08Z",
       "side": 1,
       "message": "nit: no need for perfetto::, you are already in the perfetto namespace",
+      "range": {
+        "startLine": 131,
+        "startChar": 8,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1e971f5_36abab60",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58a138f_f49ac0c0",
       "range": {
         "startLine": 131,
         "startChar": 8,
@@ -340,6 +652,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2daab6_fbb0cd2e",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "748462f6_728f5a13",
+      "range": {
+        "startLine": 348,
+        "startChar": 56,
+        "endLine": 348,
+        "endChar": 57
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da433fab_1919ef10",
@@ -357,6 +693,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2c942b7_ecd72d1e",
+        "filename": "test/traced_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da433fab_1919ef10",
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c74743f2_b0240170",
@@ -370,6 +724,30 @@
       "writtenOn": "2023-08-03T20:52:08Z",
       "side": 1,
       "message": "\"will be taken by another process so quickly before we reaching the code below",
+      "range": {
+        "startLine": 531,
+        "startChar": 74,
+        "endLine": 532,
+        "endChar": 32
+      },
+      "revId": "3c991c132c351b7578016ce711675cae44135e3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222146b1_550044d6",
+        "filename": "test/traced_integrationtest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-08-04T10:25:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c74743f2_b0240170",
       "range": {
         "startLine": 531,
         "startChar": 74,
