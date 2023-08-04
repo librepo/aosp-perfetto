@@ -81,6 +81,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf42f0f5_2d1e28d5",
+        "filename": "ui/src/base/hotkeys.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-04T09:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67e9eab3_53eedfa5",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "cf3aa7625c0f4f4bb0f9bad2c045a4f0235c44d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c778df9_26b0293f",
@@ -94,6 +118,24 @@
       "writtenOn": "2023-08-03T18:13:22Z",
       "side": 1,
       "message": "nit: here we could explain what the hot key format is briefly",
+      "revId": "cf3aa7625c0f4f4bb0f9bad2c045a4f0235c44d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3eb3f63_f53f24ff",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-04T09:31:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c778df9_26b0293f",
       "revId": "cf3aa7625c0f4f4bb0f9bad2c045a4f0235c44d8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
