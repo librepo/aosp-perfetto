@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a221fc_d4651662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-04T09:59:49Z",
+      "side": 1,
+      "message": "Discussed offline, I think the reason is that we augoten a kMax enum value after eCornerRadiusChanged \u003d -219.... (INT_MIN) and the kMax overflows\n\nLet\u0027s change the order in the SF proto?",
+      "revId": "81ce6ce16de99392d0a760d4b4cd31fcc56e9527",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
