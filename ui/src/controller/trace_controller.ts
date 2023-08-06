@@ -12,7 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {bool} from '../base/validators';
 import {BigintMath} from '../base/bigint_math';
+import {settings} from '../core/settings';
 import {assertExists, assertTrue} from '../base/logging';
 import {
   Actions,
@@ -149,15 +151,19 @@ const METRICS = [
   'android_trusty_workqueues',
 ];
 const FLAGGED_METRICS: Array<[Flag, string]> = METRICS.map((m) => {
-  const id = `forceMetric${m}`;
-  let name = m.split('_').join(' ');
-  name = name[0].toUpperCase() + name.slice(1);
-  name = 'Metric: ' + name;
-  const flag = featureFlags.register({
+  let parts = m.split('_');
+  parts = parts.map((p: string) => p[0].toUpperCase() + p.slice(1));
+
+  const id = `metric.forceMetric${parts.join('')}`;
+  const name = parts.join(' ');
+
+  const flag = settings.register({
     id,
+    type: 'boolean',
     name,
     description: `Overrides running the '${m}' metric at import time.`,
     defaultValue: true,
+    validator: bool(),
   });
   return [flag, m];
 });
@@ -196,9 +202,14 @@ const ANALYZE_TRACE_PROTO_CONTENT_FLAG = featureFlags.register({
   defaultValue: false,
 });
 
-// A local storage key where the indication that JSON warning has been shown is
-// stored.
-const SHOWN_JSON_WARNING_KEY = 'shownJsonWarning';
+export const dismissedJsonHint = settings.register({
+  id: 'hint.dismissedJsonHint',
+  type: 'boolean',
+  name: 'Hide JSON hint',
+  description: 'Hide the JSON trace format warning hint.',
+  defaultValue: false,
+  validator: bool(),
+});
 
 function showJsonWarning() {
   showModal({
@@ -453,23 +464,16 @@ export class TraceController extends Controller<States> {
       end,
     };
 
-    const shownJsonWarning =
-      window.localStorage.getItem(SHOWN_JSON_WARNING_KEY) !== null;
-
     // Show warning if the trace is in JSON format.
     const query = `select str_value from metadata where name = 'trace_type'`;
     const result = await assertExists(this.engine).query(query);
     const traceType = result.firstRow({str_value: STR}).str_value;
     const isJsonTrace = traceType == 'json';
-    if (!shownJsonWarning) {
-      // When in embedded mode, the host app will control which trace format
-      // it passes to Perfetto, so we don't need to show this warning.
-      if (isJsonTrace && !globals.embeddedMode) {
-        showJsonWarning();
-        // Save that the warning has been shown. Value is irrelevant since only
-        // the presence of key is going to be checked.
-        window.localStorage.setItem(SHOWN_JSON_WARNING_KEY, 'true');
-      }
+    // When in embedded mode, the host app will control which trace format
+    // it passes to Perfetto, so we don't need to show this warning.
+    if (isJsonTrace && !globals.embeddedMode && !dismissedJsonHint.get()) {
+      showJsonWarning();
+      dismissedJsonHint.set(true);
     }
 
     const emptyOmniboxState = {

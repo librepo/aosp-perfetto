@@ -14,6 +14,8 @@
 
 import m from 'mithril';
 
+import {bool} from '../base/validators';
+import {settings} from '../core/settings';
 import {raf} from '../core/raf_scheduler';
 import {VERSION} from '../gen/perfetto_version';
 
@@ -21,7 +23,14 @@ import {classNames} from './classnames';
 import {globals} from './globals';
 import {taskTracker} from './task_tracker';
 
-export const DISMISSED_PANNING_HINT_KEY = 'dismissedPanningHint';
+export const dismissedPanningHint = settings.register({
+  id: 'hint.dismissedPanningHint',
+  type: 'boolean',
+  name: 'Hide panning hint',
+  description: 'Hide the WASD panning hint.',
+  defaultValue: false,
+  validator: bool(),
+});
 
 class Progress implements m.ClassComponent {
   view(_vnode: m.Vnode): m.Children {
@@ -56,12 +65,11 @@ class NewVersionNotification implements m.ClassComponent {
 
 class HelpPanningNotification implements m.ClassComponent {
   view() {
-    const dismissed = localStorage.getItem(DISMISSED_PANNING_HINT_KEY);
-    // Do not show the help notification in embedded mode because local storage
-    // does not persist for iFrames. The host is responsible for communicating
-    // to users that they can press '?' for help.
-    if (globals.embeddedMode || dismissed === 'true' ||
-        !globals.frontendLocalState.showPanningHint) {
+    // Do not show the help notification in embedded mode because local
+    // storage does not persist for iFrames. The host is responsible for
+    // communicating to users that they can press '?' for help.
+    if (globals.embeddedMode || !globals.frontendLocalState.showPanningHint ||
+        dismissedPanningHint.get()) {
       return;
     }
     return m(
@@ -73,7 +81,7 @@ class HelpPanningNotification implements m.ClassComponent {
           {
             onclick: () => {
               globals.frontendLocalState.showPanningHint = false;
-              localStorage.setItem(DISMISSED_PANNING_HINT_KEY, 'true');
+              dismissedPanningHint.set(true);
               raf.scheduleFullRedraw();
             },
           },

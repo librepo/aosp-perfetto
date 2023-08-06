@@ -43,6 +43,7 @@ import {Portal} from './widgets/portal';
 import {FilterableSelect, Select} from './widgets/select';
 import {Spinner} from './widgets/spinner';
 import {Switch} from './widgets/switch';
+import {Tab, TabNav} from './widgets/tabs';
 import {TextInput} from './widgets/text_input';
 import {LazyTreeNode, Tree, TreeNode} from './widgets/tree';
 import {VegaView} from './widgets/vega_view';
@@ -971,6 +972,26 @@ export const WidgetsPage = createPage({
                 platform: new EnumOption('auto', ['auto', 'Mac', 'PC']),
               },
             }),
+          m(WidgetShowcase, {
+            label: 'TabNav',
+            renderWidget: () => m(TabNav,
+              m(Tab, {
+                label: 'Breakfast',
+              }),
+              m(Tab, {
+                label: 'Elevenses',
+                active: true,
+                rightIcon: 'star',
+              }),
+              m(Tab, {
+                label: 'Lunch',
+              }),
+              m(Tab, {
+                label: 'Dinner',
+                distributed: true,
+              }),
+            ),
+          }),
     );
   },
 });

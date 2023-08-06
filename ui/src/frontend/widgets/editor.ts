@@ -13,15 +13,26 @@
 // limitations under the License.
 
 import {indentWithTab} from '@codemirror/commands';
+import {json, jsonParseLinter} from '@codemirror/lang-json';
+import {linter, lintGutter} from '@codemirror/lint';
 import {Transaction} from '@codemirror/state';
-import {oneDarkTheme} from '@codemirror/theme-one-dark';
+import {oneDark} from '@codemirror/theme-one-dark';
 import {keymap} from '@codemirror/view';
 import {basicSetup, EditorView} from 'codemirror';
 import m from 'mithril';
 
+export enum Language {
+  NONE = 'none',
+  JSON = 'json',
+  SQL = 'sql',
+}
+
 export interface EditorAttrs {
   // Initial state for the editor.
   initialText?: string;
+
+  // Language
+  language?: Language;
 
   // Callback for the Ctrl/Cmd + Enter key binding.
   onExecute?: (text: string) => void;
@@ -69,13 +80,22 @@ export class Editor implements m.ClassComponent<EditorAttrs> {
       };
     }
 
+    const language = attrs.language ?? Language.NONE;
+    const extensions = [
+      keymap.of(keymaps),
+      basicSetup,
+      oneDark,
+    ];
+
+    if (language === Language.JSON) {
+      extensions.push(lintGutter());
+      extensions.push(json());
+      extensions.push(linter(jsonParseLinter()));
+    }
+
     this.editorView = new EditorView({
       doc: attrs.initialText ?? '',
-      extensions: [
-        keymap.of(keymaps),
-        oneDarkTheme,
-        basicSetup,
-      ],
+      extensions,
       parent: dom,
       dispatch,
     });
