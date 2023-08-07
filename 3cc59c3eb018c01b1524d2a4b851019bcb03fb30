@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "726fc90e_0c08cd92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-07T09:58:44Z",
+      "side": 1,
+      "message": "Primiano: I\u0027m now keeping one of the INTERNAL macro as it\u0027s used outside of the repo.",
+      "revId": "3cc59c3eb018c01b1524d2a4b851019bcb03fb30",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
