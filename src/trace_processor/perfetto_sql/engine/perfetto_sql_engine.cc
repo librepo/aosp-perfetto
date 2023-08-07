@@ -83,7 +83,7 @@ base::Status AddTracebackIfNeeded(base::Status status,
   if (status.GetPayload("perfetto.dev/has_traceback") == "true") {
     return status;
   }
-  std::string traceback = source.AsTraceback(std::nullopt);
+  std::string traceback = source.AsTraceback(0);
   status = base::ErrStatus("%s%s", traceback.c_str(), status.c_message());
   status.SetPayload("perfetto.dev/has_traceback", "true");
   return status;
