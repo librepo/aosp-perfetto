@@ -16,9 +16,55 @@ import m from 'mithril';
 
 import {channelChanged, getNextChannel, setChannel} from '../common/channels';
 
+import {Anchor} from './anchor';
 import {globals} from './globals';
 import {createPage} from './pages';
 
+const COMMAND_PALLETE_GIF =
+    'https://storage.googleapis.com/perfetto-misc/feature-command-palette.gif';
+const TIME_GIF =
+    'https://storage.googleapis.com/perfetto-misc/feature-time.gif';
+
+function commandHint() {
+  return [
+    m(`img[src=${COMMAND_PALLETE_GIF}]`),
+    m('.tagline',
+      'New! ',
+      m(Anchor,
+        {
+          href:
+              'https://perfetto.dev/docs/visualization/perfetto-ui#command-pallete',
+        },
+        'The command palette')),
+  ];
+}
+
+function timeHint() {
+  return [
+    m(`img[src=${TIME_GIF}]`),
+    m('.tagline',
+      'New! ',
+      m(Anchor,
+        {
+          href:
+              'https://perfetto.dev/docs/visualization/perfetto-ui#changing-the-time-format-and-offset',
+        },
+        'All the time you could want')),
+  ];
+}
+
+let HINT: undefined|(() => m.Children);
+const HINTS = [
+  commandHint,
+  timeHint,
+];
+function hintOfTheDay() {
+  if (HINT !== undefined) {
+    return HINT();
+  }
+  HINT = HINTS[Math.floor(Math.random() * HINTS.length)];
+  return HINT();
+}
 
 export const HomePage = createPage({
   view() {
@@ -26,11 +72,15 @@ export const HomePage = createPage({
         '.page.home-page',
         m(
             '.home-page-center',
-            m('.home-page-title', 'Perfetto'),
-            m(`img.logo[src=${globals.root}assets/logo-3d.png]`),
             m(
-                'div.channel-select',
-                m('div',
+                '.home-page-title',
+                m(`img.logo[src=${globals.root}assets/logo-3d.png]`),
+                'Perfetto',
+                ),
+            m('.home-page-features', hintOfTheDay()),
+            m(
+                '.channel-select',
+                m('',
                   'Feeling adventurous? Try our bleeding edge Canary version'),
                 m(
                     'fieldset',
