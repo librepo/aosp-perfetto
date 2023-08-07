@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b46584a2_7330558d",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-07T14:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbbe1e9e_859e56ec",
+      "range": {
+        "startLine": 86,
+        "startChar": 45,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "56056712bf03e48a1b79a696283172b4c24d5f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "825d44a3_fcb00d4c",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e122095_81b94b64",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-07T14:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "825d44a3_fcb00d4c",
+      "range": {
+        "startLine": 55,
+        "startChar": 52,
+        "endLine": 55,
+        "endChar": 55
+      },
+      "revId": "56056712bf03e48a1b79a696283172b4c24d5f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96f06255_5074e1e7",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-07T12:08:50Z",
       "side": 1,
       "message": "You have protected above",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 11
+      },
+      "revId": "56056712bf03e48a1b79a696283172b4c24d5f58",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056790ca_f5fd2531",
+        "filename": "src/trace_processor/sqlite/sqlite_tokenizer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-07T14:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f06255_5074e1e7",
       "range": {
         "startLine": 42,
         "startChar": 0,
