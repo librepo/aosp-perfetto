@@ -541,6 +541,10 @@ export class TraceController extends Controller<States> {
     if (pendingDeeplink !== undefined) {
       globals.dispatch(Actions.clearPendingDeeplink({}));
       await this.selectPendingDeeplink(pendingDeeplink);
+      if (pendingDeeplink.visStart !== undefined &&
+          pendingDeeplink.visEnd !== undefined) {
+        await this.zoomPendingDeeplink(pendingDeeplink);
+      }
       if (pendingDeeplink.query !== undefined) {
         runQueryInNewTab(pendingDeeplink.query, 'Deeplink Query');
       }
@@ -631,6 +635,7 @@ export class TraceController extends Controller<States> {
       from slice
       where ${conditions.join(' and ')}
     ;`;
+
 
     const result = await assertExists(this.engine).query(query);
     if (result.numRows() > 0) {
@@ -973,6 +978,26 @@ export class TraceController extends Controller<States> {
     globals.dispatch(Actions.updateStatus({
       msg,
       timestamp: Date.now() / 1000,
+    }));
+  }
+
+  private zoomPendingDeeplink(link: PendingDeeplinkState) {
+    const visualStart = Time.fromRaw(BigInt(String(link.visStart)));
+    const visualEnd = Time.fromRaw(BigInt(String(link.visEnd)));
+    const traceTime = globals.stateTraceTimeTP();
+
+    if (!(visualStart < visualEnd && traceTime.start <= visualStart &&
+          visualEnd <= traceTime.end)) {
+      return;
+    }
+
+    const res = visualEnd - visualStart;
+
+    globals.dispatch(Actions.setVisibleTraceTime({
+      start: Time.fromRaw(visualStart),
+      end: Time.fromRaw(visualEnd),
+      resolution: res,
+      lastUpdate: Date.now() / 1000,
     }));
   }
 }
