@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77109b80_e704031e",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-08T12:54:42Z",
+      "side": 1,
+      "message": "This context is totally unused",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 56
+      },
+      "revId": "5e669c0966b053c4168a109ed57955a009d5c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d34a9098_438809f8",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-08T12:54:42Z",
+      "side": 1,
+      "message": "You should set some field to be return value create rather than calling it every time.",
+      "range": {
+        "startLine": 154,
+        "startChar": 16,
+        "endLine": 154,
+        "endChar": 31
+      },
+      "revId": "5e669c0966b053c4168a109ed57955a009d5c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2241380_5ca896ed",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-08T12:54:42Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 50,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "5e669c0966b053c4168a109ed57955a009d5c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f463aeb8_b6983a3d",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-08T12:54:42Z",
+      "side": 1,
+      "message": "const std::string\u0026",
+      "range": {
+        "startLine": 51,
+        "startChar": 21,
+        "endLine": 51,
+        "endChar": 32
+      },
+      "revId": "5e669c0966b053c4168a109ed57955a009d5c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "751fd728_d948f7b4",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-08T12:54:42Z",
+      "side": 1,
+      "message": "runtime_create_fn_",
+      "range": {
+        "startLine": 172,
+        "startChar": 44,
+        "endLine": 172,
+        "endChar": 51
+      },
+      "revId": "5e669c0966b053c4168a109ed57955a009d5c271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
