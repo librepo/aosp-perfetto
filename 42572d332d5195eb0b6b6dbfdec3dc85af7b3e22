@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae68278_a0c03ef2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-08T02:40:54Z",
+      "side": 1,
+      "message": "Passing to Hector as I\u0027m going to be OOO for the next week or so.",
+      "revId": "42572d332d5195eb0b6b6dbfdec3dc85af7b3e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
