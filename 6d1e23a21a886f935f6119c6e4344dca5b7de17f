@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b872f6d1_8e4be543",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-08T17:31:38Z",
+      "side": 1,
+      "message": "Thanks a lot for this!",
+      "revId": "6d1e23a21a886f935f6119c6e4344dca5b7de17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c09dc9_ae241bc0",
+        "filename": "src/base/uuid.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-08T17:31:38Z",
+      "side": 1,
+      "message": "Why not just std::random_device? (which is standard c++ and we already use in perfetto?)",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "6d1e23a21a886f935f6119c6e4344dca5b7de17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b566d1e2_e1b8b837",
+        "filename": "src/base/uuid.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-08T17:31:38Z",
+      "side": 1,
+      "message": "Can we use std::uniform_int_distribution(0, std::numeric_limits\u003cuint32_t\u003e), which is a standard way of saying \"I want a uniformly distributed number between\"?\n\n(I\u0027m not sure it will work, but your test should catch problems!)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 0
+      },
+      "revId": "6d1e23a21a886f935f6119c6e4344dca5b7de17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695b6485_7fdcbb67",
+        "filename": "src/base/uuid_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-08T17:31:38Z",
+      "side": 1,
+      "message": "You\u0027re going to say that I\u0027m paranoid, but I don\u0027t like having a test in CI that\u0027s flaky by definition...\n\nCan we DISABLE_ it?\n\nI know, assuming perfect RNG, the chances of this failing is quite low (1-4.3e-200)^64 if my math is right (https://www.wolframalpha.com/input?i\u003dbinomial+probability+calculator\u0026assumption\u003d%7B%22F%22%2C+%22BinomialProbabilities%22%2C+%22x%22%7D+-%3E%2255000%22\u0026assumption\u003d%7B%22F%22%2C+%22BinomialProbabilities%22%2C+%22n%22%7D+-%3E%22100000%22\u0026assumption\u003d%7B%22F%22%2C+%22BinomialProbabilities%22%2C+%22p%22%7D+-%3E%221%2F2%22)\n\nUp to you",
+      "range": {
+        "startLine": 90,
+        "startChar": 15,
+        "endLine": 90,
+        "endChar": 36
+      },
+      "revId": "6d1e23a21a886f935f6119c6e4344dca5b7de17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc94bce_7fe32840",
+        "filename": "src/base/uuid_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-08T17:31:38Z",
+      "side": 1,
+      "message": "size_t (CI is complaining)",
+      "range": {
+        "startLine": 95,
+        "startChar": 9,
+        "endLine": 95,
+        "endChar": 17
+      },
+      "revId": "6d1e23a21a886f935f6119c6e4344dca5b7de17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
