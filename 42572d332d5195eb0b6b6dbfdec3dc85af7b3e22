@@ -51,6 +51,24 @@
       "parentUuid": "8376bbcf_5dca3000",
       "revId": "42572d332d5195eb0b6b6dbfdec3dc85af7b3e22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43361314_c4d40334",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1809745
+      },
+      "writtenOn": "2023-08-08T14:30:49Z",
+      "side": 1,
+      "message": "Oh sorry\nAfter adding \u0027samsung\u0027 on that, I did git cl format and git cl upload.\nThen git cl upload seems to go wrong.\n\nTo https://android.googlesource.com/platform/external/perfetto/\n * [new branch]          2e882c8c9d42b2b677bdd01dd872c01ef8da197e -\u003e refs/for/refs/heads/main%notify\u003dNONE,m\u003dadd_samsung_tracing%5Fmark%5Fwrite_ftrace_event",
+      "parentUuid": "dcd41feb_eb6c950a",
+      "revId": "42572d332d5195eb0b6b6dbfdec3dc85af7b3e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
