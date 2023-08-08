@@ -28,6 +28,7 @@ import {RECORDING_V2_FLAG} from '../common/feature_flags';
 import {flattenArgs, traceEvent} from '../common/metatracing';
 import {pluginManager, pluginRegistry} from '../common/plugins';
 import {State} from '../common/state';
+import {ViewerImpl} from '../common/viewer';
 import {initWasm} from '../common/wasm_engine_proxy';
 import {initController, runControllers} from '../controller';
 import {
@@ -284,6 +285,8 @@ function main() {
   if (globals.testing) {
     document.body.classList.add('testing');
   }
+
+  pluginManager.viewer = new ViewerImpl();
 
   // Initialize all plugins:
   for (const plugin of pluginRegistry.values()) {
