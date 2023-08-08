@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7474c0f_313ddf64",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-08-08T13:22:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb143d8_fd7125ab",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "504ec5d7b5d56d1b71b80fce27e8551b65531e39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b634aa5_cc3606d1",

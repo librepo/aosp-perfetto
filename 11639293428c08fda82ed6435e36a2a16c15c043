@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e9c661_a24c98ba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-08-08T13:22:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee5fefa_a6cb674d",
+      "range": {
+        "startLine": 28,
+        "startChar": 43,
+        "endLine": 29,
+        "endChar": 45
+      },
+      "revId": "11639293428c08fda82ed6435e36a2a16c15c043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b935063_39aa4b2d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-07T09:36:56Z",
       "side": 1,
       "message": "There is already a builtin table called experimental_flat_slice. How is this different and should one replace the other? Also why does this live here rather than in experimental.flat_slices module?",
+      "range": {
+        "startLine": 30,
+        "startChar": 12,
+        "endLine": 30,
+        "endChar": 36
+      },
+      "revId": "11639293428c08fda82ed6435e36a2a16c15c043",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "292945ef_e83b1338",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2023-08-08T13:22:47Z",
+      "side": 1,
+      "message": "Will create a CL to remove the cpp implementation of the flat slices.",
+      "parentUuid": "2b935063_39aa4b2d",
       "range": {
         "startLine": 30,
         "startChar": 12,
