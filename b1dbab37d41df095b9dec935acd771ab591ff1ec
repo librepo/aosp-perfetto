@@ -51,6 +51,24 @@
       "message": "As I mentioned previously, yes you need to run `git cl format` (`--js` will not really do anything in this case)",
       "revId": "b1dbab37d41df095b9dec935acd771ab591ff1ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "122e596f_3dde2dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1809745
+      },
+      "writtenOn": "2023-08-08T01:08:17Z",
+      "side": 1,
+      "message": "git cl format --js \nUsage: git cl format [options] [files or directories to diff]\n\ngit cl: error: no such option: --js \n\n-\u003e As --js doesn\u0027t seems to work, I did just git cl format then git cl upload",
+      "parentUuid": "d6311be2_f06f6de5",
+      "revId": "b1dbab37d41df095b9dec935acd771ab591ff1ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
