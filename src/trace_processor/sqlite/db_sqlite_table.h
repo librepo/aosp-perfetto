@@ -47,7 +47,8 @@ struct DbSqliteTableContext {
   const Table* static_table;
 
   // Only valid when computation == TableComputation::kRuntime.
-  std::unique_ptr<RuntimeTable> sql_table;
+  std::function<RuntimeTable*(std::string)> get_runtime_table;
+  std::function<void(std::string)> destroy_runtime_table;
 
   // Only valid when computation == TableComputation::kTableFunction.
   std::unique_ptr<StaticTableFunction> generator;
@@ -167,8 +168,9 @@ class DbSqliteTable final
   // Only valid when computation_ == TableComputation::kStatic.
   const Table* static_table_ = nullptr;
 
-  // Only valid when computation_ == TableComputation::kSql.
-  std::unique_ptr<RuntimeTable> sql_table_;
+  // Only valid when computation_ == TableComputation::kRuntime.
+  std::function<RuntimeTable*(std::string)> create_;
+  std::function<void(std::string)> destroy_;
 
   // Only valid when computation_ == TableComputation::kTableFunction.
   std::unique_ptr<StaticTableFunction> generator_;
