@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5decf74_331bef26",
+        "filename": "protos/perfetto/trace/ftrace/samsung.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-08T20:07:50Z",
+      "side": 1,
+      "message": "These should end up being called SamsungTracingMarkWriteFtraceEvent, you may have to delete them (here and in perfetto_trace.proto) and run the script again.",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "2e882c8c9d42b2b677bdd01dd872c01ef8da197e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
