@@ -16,6 +16,23 @@
       "message": "Passing to Hector as I\u0027m going to be OOO for the next week or so.",
       "revId": "42572d332d5195eb0b6b6dbfdec3dc85af7b3e22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8376bbcf_5dca3000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-08T14:13:44Z",
+      "side": 1,
+      "message": "Hi! Could you add `samsung` as a group here: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/tools/ftrace_proto_gen/ftrace_proto_gen.cc;l\u003d61?q\u003dftrace_proto_gen\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain\n\nand re-run the commands.\n\nCurrently I expect that your proto conflicts with this existing one: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d7624?q\u003dTracingMarkWrite\u0026sq\u003d\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain\n\nThe event should end up being named `SamsungTracingMarkWriteFtraceEvent`\n\nYou will also need to add code to trace_processor to read this event:\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc;l\u003d448?q\u003dtracing_mark_write%20f:trace_processor\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain\u0026start\u003d11\n\nHowever you can do this in a future CL if you wish.",
+      "revId": "42572d332d5195eb0b6b6dbfdec3dc85af7b3e22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
