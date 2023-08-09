@@ -16,6 +16,24 @@
       "message": "If you\u0027re doing this, can we also just change to a std::variant instead?",
       "revId": "6058c8aa23aa1615f6db53eeb050e8b3184977b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc5f77fd_71d89d37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-09T14:41:45Z",
+      "side": 1,
+      "message": "I was thinking about it, but I think that the usage of those attributes is quite different and it might further reduce clarity. Happy to chat about it though.",
+      "parentUuid": "f53debc3_e6bfbc4e",
+      "revId": "6058c8aa23aa1615f6db53eeb050e8b3184977b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
