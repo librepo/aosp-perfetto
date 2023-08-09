@@ -22,6 +22,30 @@
       },
       "revId": "2e882c8c9d42b2b677bdd01dd872c01ef8da197e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0605b0_4cc4d325",
+        "filename": "protos/perfetto/trace/ftrace/samsung.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1809745
+      },
+      "writtenOn": "2023-08-09T02:48:30Z",
+      "side": 1,
+      "message": "protos/perfetto/trace/ftrace/mdss.proto:42:message TracingMarkWriteFtraceEvent {\nprotos/perfetto/trace/ftrace/sde.proto:8:message SdeTracingMarkWriteFtraceEvent {\n\nI found the mdss already used the name, TracingMarkWriteFtraceEvent.\n and others have addition prefix on TracingMarkWriteFtraceEvent.\n\nI think you meant that I need to change in that way.",
+      "parentUuid": "b5decf74_331bef26",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "2e882c8c9d42b2b677bdd01dd872c01ef8da197e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
