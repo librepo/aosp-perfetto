@@ -46,10 +46,12 @@ struct DbSqliteTableContext {
         static_table(table) {}
 
   DbSqliteTableContext(QueryCache* query_cache,
-                       std::unique_ptr<RuntimeTable> table)
+                       std::function<RuntimeTable*(std::string)> get,
+                       std::function<void(std::string)> destroy)
       : cache(query_cache),
         computation(Computation::kRuntime),
-        sql_table(std::move(table)) {}
+        get_runtime_table(get),
+        destroy_runtime_table(destroy) {}
 
   DbSqliteTableContext(QueryCache* query_cache,
                        std::unique_ptr<StaticTableFunction> table)
@@ -66,7 +68,8 @@ struct DbSqliteTableContext {
   const Table* static_table = nullptr;
 
   // Only valid when computation == TableComputation::kRuntime.
-  std::unique_ptr<RuntimeTable> sql_table = nullptr;
+  std::function<RuntimeTable*(std::string)> get_runtime_table;
+  std::function<void(std::string)> destroy_runtime_table;
 
   // Only valid when computation == TableComputation::kTableFunction.
   std::unique_ptr<StaticTableFunction> generator = nullptr;
@@ -180,6 +183,7 @@ class DbSqliteTable final
 
   // Only valid after Init has completed.
   Table::Schema schema_;
+  RuntimeTable* runtime_table_;
 };
 
 }  // namespace trace_processor
