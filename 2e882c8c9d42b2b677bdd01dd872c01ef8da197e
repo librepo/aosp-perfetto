@@ -46,6 +46,30 @@
       },
       "revId": "2e882c8c9d42b2b677bdd01dd872c01ef8da197e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115619fe_5fadafac",
+        "filename": "protos/perfetto/trace/ftrace/samsung.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1809745
+      },
+      "writtenOn": "2023-08-09T07:10:30Z",
+      "side": 1,
+      "message": "I\u0027ve tried and resubmitted.\nSorry I tried to build locally but failed because of local build environment problems.",
+      "parentUuid": "8f0605b0_4cc4d325",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "2e882c8c9d42b2b677bdd01dd872c01ef8da197e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
