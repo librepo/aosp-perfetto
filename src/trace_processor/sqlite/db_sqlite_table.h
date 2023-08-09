@@ -28,37 +28,56 @@
 namespace perfetto {
 namespace trace_processor {
 
-enum class DbSqliteTableComputation {
-  // Table is statically defined.
-  kStatic,
-
-  // Table is defined as a function.
-  kTableFunction,
-
-  // Table is defined in runtime.
-  kRuntime
-};
-
 struct DbSqliteTableContext {
+  enum class Computation {
+    // Table is statically defined.
+    kStatic,
+
+    // Table is defined as a function.
+    kTableFunction,
+
+    // Table is defined in runtime.
+    kRuntime
+  };
+
+  DbSqliteTableContext(QueryCache* query_cache, const Table* table)
+      : cache(query_cache),
+        computation(Computation::kStatic),
+        static_table(table) {}
+
+  DbSqliteTableContext(QueryCache* query_cache,
+                       std::unique_ptr<RuntimeTable> table)
+      : cache(query_cache),
+        computation(Computation::kRuntime),
+        sql_table(std::move(table)) {}
+
+  DbSqliteTableContext(QueryCache* query_cache,
+                       std::unique_ptr<StaticTableFunction> table)
+      : cache(query_cache),
+        computation(Computation::kTableFunction),
+        generator(std::move(table)) {}
+
+  DbSqliteTableContext() = default;
+
   QueryCache* cache;
-  DbSqliteTableComputation computation;
+  Computation computation;
 
   // Only valid when computation == TableComputation::kStatic.
-  const Table* static_table;
+  const Table* static_table = nullptr;
 
   // Only valid when computation == TableComputation::kRuntime.
-  std::unique_ptr<RuntimeTable> sql_table;
+  std::unique_ptr<RuntimeTable> sql_table = nullptr;
 
   // Only valid when computation == TableComputation::kTableFunction.
-  std::unique_ptr<StaticTableFunction> generator;
+  std::unique_ptr<StaticTableFunction> generator = nullptr;
 };
 
 // Implements the SQLite table interface for db tables.
 class DbSqliteTable final
     : public TypedSqliteTable<DbSqliteTable, DbSqliteTableContext> {
  public:
-  using TableComputation = DbSqliteTableComputation;
   using Context = DbSqliteTableContext;
+  using TableComputation = Context::Computation;
 
   class Cursor final : public SqliteTable::BaseCursor {
    public:
@@ -157,21 +176,10 @@ class DbSqliteTable final
                                 const QueryConstraints& qc);
 
  private:
-  QueryCache* cache_ = nullptr;
-
-  TableComputation computation_ = TableComputation::kStatic;
+  DbSqliteTableContext context_;
 
   // Only valid after Init has completed.
   Table::Schema schema_;
-
-  // Only valid when computation_ == TableComputation::kStatic.
-  const Table* static_table_ = nullptr;
-
-  // Only valid when computation_ == TableComputation::kSql.
-  std::unique_ptr<RuntimeTable> sql_table_;
-
-  // Only valid when computation_ == TableComputation::kTableFunction.
-  std::unique_ptr<StaticTableFunction> generator_;
 };
 
 }  // namespace trace_processor
