@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8937e0af_c4de5c37",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-09T14:47:52Z",
+      "side": 1,
+      "message": "Can this be an internal table? I don\u0027t see any reason to really publish this",
+      "range": {
+        "startLine": 19,
+        "startChar": 21,
+        "endLine": 19,
+        "endChar": 52
+      },
+      "revId": "0530c817a5ccf99e50e38d04a22df8acc431ed62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccacc55b_b883742c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_state_flattened.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-09T14:47:52Z",
+      "side": 1,
+      "message": "This name makes me think of a table/view not a function. Can we change this to better reflect the function like nature? Open to suggestions",
+      "range": {
+        "startLine": 43,
+        "startChar": 25,
+        "endLine": 43,
+        "endChar": 60
+      },
+      "revId": "0530c817a5ccf99e50e38d04a22df8acc431ed62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
