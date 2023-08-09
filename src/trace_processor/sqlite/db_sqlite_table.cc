@@ -139,9 +139,15 @@ DbSqliteTable::DbSqliteTable(sqlite3*, Context context)
     : cache_(context.cache),
       computation_(context.computation),
       static_table_(context.static_table),
-      sql_table_(std::move(context.sql_table)),
+      get_runtime_table_(std::move(context.get_runtime_table)),
+      destroy_runtime_table_(std::move(context.destroy_runtime_table)),
       generator_(std::move(context.generator)) {}
-DbSqliteTable::~DbSqliteTable() = default;
+
+DbSqliteTable::~DbSqliteTable() {
+  if (computation_ == DbSqliteTableComputation::kRuntime) {
+    destroy_runtime_table_(name());
+  }
+}
 
 base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
   switch (computation_) {
@@ -149,8 +155,8 @@ base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
       schema_ = static_table_->ComputeSchema();
       break;
     case TableComputation::kRuntime:
-      PERFETTO_CHECK(!sql_table_->columns().empty());
-      schema_ = sql_table_->ComputeSchema();
+      PERFETTO_CHECK(!get_runtime_table_(name())->columns().empty());
+      schema_ = get_runtime_table_(name())->ComputeSchema();
       break;
     case TableComputation::kTableFunction:
       schema_ = generator_->CreateSchema();
@@ -188,7 +194,7 @@ int DbSqliteTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
       BestIndex(schema_, static_table_->row_count(), qc, info);
       break;
     case TableComputation::kRuntime:
-      BestIndex(schema_, sql_table_->row_count(), qc, info);
+      BestIndex(schema_, get_runtime_table_(name())->row_count(), qc, info);
       break;
     case TableComputation::kTableFunction:
       base::Status status = generator_->ValidateConstraints(qc);
@@ -498,7 +504,8 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       TryCacheCreateSortedTable(qc, history);
       break;
     case TableComputation::kRuntime:
-      upstream_table_ = db_sqlite_table_->sql_table_.get();
+      upstream_table_ =
+          db_sqlite_table_->get_runtime_table_(db_sqlite_table_->name());
 
       // Tries to create a sorted cached table which can be used to speed up
       // filters below.
