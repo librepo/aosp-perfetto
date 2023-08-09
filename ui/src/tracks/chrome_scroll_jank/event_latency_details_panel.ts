@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {exists} from '../../base/utils';
+import {NUM} from '../../common/query_result';
 import {
   BottomTab,
   bottomTabRegistry,
@@ -32,11 +33,21 @@ import {GridLayout, GridLayoutColumn} from '../../frontend/widgets/grid_layout';
 import {Section} from '../../frontend/widgets/section';
 import {Tree, TreeNode} from '../../frontend/widgets/tree';
 
+import {
+  getScrollJankSlices,
+  getSliceForTrack,
+  ScrollJankSlice,
+} from './scroll_jank_slice';
+import {ScrollJankV3Track} from './scroll_jank_v3_track';
+
 export class EventLatencySliceDetailsPanel extends
     BottomTab<GenericSliceDetailsTabConfig> {
   static readonly kind = 'dev.perfetto.EventLatencySliceDetailsPanel';
 
+  private loaded = false;
+
   private sliceDetails?: SliceDetails;
+  private jankySlice?: ScrollJankSlice;
 
   static create(args: NewBottomTabArgs): EventLatencySliceDetailsPanel {
     return new EventLatencySliceDetailsPanel(args);
@@ -45,13 +56,76 @@ export class EventLatencySliceDetailsPanel extends
   constructor(args: NewBottomTabArgs) {
     super(args);
 
-    // Start loading the slice details
-    this.loadSlice();
+    this.loadData();
+  }
+
+  async loadData() {
+    await this.loadSlice();
+    await this.loadJankSlice();
+    this.loaded = true;
   }
 
   async loadSlice() {
     this.sliceDetails =
         await getSlice(this.engine, asSliceSqlId(this.config.id));
+  }
+
+  async loadJankSlice() {
+    if (exists(this.sliceDetails)) {
+      // Get the id for the top-level EventLatency slicev (this or parent), as
+      // this id is used in the ScrollJankV3 track to identify the corresponding
+      // janky interval.
+      let eventLatencyId = -1;
+      if (this.sliceDetails.name == 'EventLatency') {
+        eventLatencyId = this.sliceDetails.id;
+      } else {
+        const queryResult = await this.engine.query(`
+          SELECT
+            id
+          FROM ancestor_slice(${this.sliceDetails.id})
+          WHERE name = 'EventLatency'
+        `);
+        const it = queryResult.iter({
+          id: NUM,
+        });
+        for (; it.valid(); it.next()) {
+          eventLatencyId = it.id;
+          break;
+        }
+      }
+
+      const possibleSlices =
+          await getScrollJankSlices(this.engine, eventLatencyId);
+      // We may not get any slices if the EventLatency doesn't indicate any
+      // jank occurred.
+      if (possibleSlices.length > 0) {
+        this.jankySlice = possibleSlices[0];
+      }
+    }
+  }
+
+  private getLinksSection(): m.Child {
+    return m(
+        Section,
+        {title: 'Quick links'},
+        m(
+            Tree,
+            m(TreeNode, {
+              left: exists(this.sliceDetails) ?
+                  sliceRef(this.sliceDetails, 'Original EventLatency') :
+                  'Original EventLatency',
+              right: exists(this.sliceDetails) ? '' : 'N/A',
+            }),
+            m(TreeNode, {
+              left: exists(this.jankySlice) ? getSliceForTrack(
+                                                  this.jankySlice,
+                                                  ScrollJankV3Track.kind,
+                                                  'Jank Interval') :
+                                              'Jank Interval',
+              right: exists(this.jankySlice) ? '' : 'N/A',
+            }),
+            ),
+    );
   }
 
   viewTab() {
@@ -73,20 +147,7 @@ export class EventLatencySliceDetailsPanel extends
                   GridLayoutColumn,
                   renderArguments(this.engine, slice),
                   ),
-              m(
-                  Section,
-                  {title: 'Quick links'},
-                  // TODO(hbolaria): add a link to the jank interval if this
-                  // slice is a janky latency.
-                  m(
-                      Tree,
-                      m(TreeNode, {
-                        left: sliceRef(
-                            this.sliceDetails, 'Original EventLatency'),
-                        right: '',
-                      }),
-                      ),
-                  ))),
+              this.getLinksSection())),
       );
     } else {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
@@ -94,7 +155,7 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   isLoading() {
-    return !exists(this.sliceDetails);
+    return !this.loaded;
   }
 
   getTitle(): string {
