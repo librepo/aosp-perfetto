@@ -34,6 +34,12 @@ import {Section} from '../../frontend/widgets/section';
 import {SqlRef} from '../../frontend/widgets/sql_ref';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {dictToTreeNodes, Tree, TreeNode} from '../../frontend/widgets/tree';
+import {
+  getScrollJankSlices,
+  getSliceForTrack,
+  ScrollJankSlice,
+} from './scroll_jank_slice';
+import {ScrollJankV3Track} from './scroll_jank_v3_track';
 
 interface Data {
   // Scroll ID.
@@ -62,6 +68,7 @@ export class ScrollDetailsPanel extends
   loaded = false;
   data: Data|undefined;
   metrics: Metrics = {};
+  maxJankSlice?: ScrollJankSlice;
 
   static create(args: NewBottomTabArgs): ScrollDetailsPanel {
     return new ScrollDetailsPanel(args);
@@ -167,6 +174,7 @@ export class ScrollDetailsPanel extends
     if (exists(this.data)) {
       const queryResult = await this.engine.query(`
         SELECT
+          event_latency_id AS eventLatencyId,
           IFNULL(MAX(dur), 0) AS maxDelayDur,
           IFNULL(delayed_frame_count, 0) AS maxDelayVsync
         FROM chrome_janky_frame_presentation_intervals s
@@ -175,6 +183,7 @@ export class ScrollDetailsPanel extends
       `);
 
       const iter = queryResult.firstRow({
+        eventLatencyId: NUM,
         maxDelayDur: LONG,
         maxDelayVsync: NUM,
       });
@@ -182,6 +191,10 @@ export class ScrollDetailsPanel extends
       if (iter.maxDelayDur > 0) {
         this.metrics.maxDelayDur = iter.maxDelayDur;
         this.metrics.maxDelayVsync = iter.maxDelayVsync;
+
+        const jankSlices =
+            await getScrollJankSlices(this.engine, iter.eventLatencyId);
+        this.maxJankSlice = jankSlices[0];
       }
     }
   }
@@ -201,10 +214,15 @@ export class ScrollDetailsPanel extends
     }
 
     if (this.metrics.maxDelayDur !== undefined &&
-        this.metrics.maxDelayVsync !== undefined) {
-      // TODO(b/278844325): replace this with a link to the actual scroll slice.
+        this.metrics.maxDelayVsync !== undefined &&
+        this.maxJankSlice !== undefined) {
       metrics['Max Frame Presentation Delay'] =
           m(Tree,
+            m(TreeNode, {
+              left: getSliceForTrack(
+                  this.maxJankSlice, ScrollJankV3Track.kind, 'Jank Interval'),
+              right: '',
+            }),
             m(TreeNode, {
               left: 'Duration',
               right: m(DurationWidget, {dur: this.metrics.maxDelayDur}),
