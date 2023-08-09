@@ -98,6 +98,18 @@ PerfettoSqlEngine::PerfettoSqlEngine(StringPool* pool)
   engine_->RegisterVirtualTableModule<RuntimeTableFunction>(
       "runtime_table_function", this, SqliteTable::TableType::kExplicitCreate,
       false);
+  DbSqliteTable::Context context{
+      query_cache_.get(),
+      DbSqliteTable::TableComputation::kRuntime,
+      nullptr,
+      [this](const std::string& name) {
+        return runtime_tables_.Find(name)->get();
+      },
+      [this](const std::string& name) { runtime_tables_.Erase(name); },
+      /*generator=*/nullptr};
+  engine_->RegisterVirtualTableModule<DbSqliteTable>(
+      "runtime_table", std::move(context),
+      SqliteTable::TableType::kExplicitCreate, false);
 }
 
 PerfettoSqlEngine::~PerfettoSqlEngine() {
@@ -109,9 +121,12 @@ PerfettoSqlEngine::~PerfettoSqlEngine() {
 
 void PerfettoSqlEngine::RegisterStaticTable(const Table& table,
                                             const std::string& table_name) {
-  DbSqliteTable::Context context{
-      query_cache_.get(), DbSqliteTable::TableComputation::kStatic, &table,
-      /*sql_table=*/nullptr, /*generator=*/nullptr};
+  DbSqliteTable::Context context{query_cache_.get(),
+                                 DbSqliteTable::TableComputation::kStatic,
+                                 &table,
+                                 {},
+                                 {},
+                                 /*generator=*/nullptr};
   engine_->RegisterVirtualTableModule<DbSqliteTable>(
       table_name, std::move(context), SqliteTable::kEponymousOnly, false);
 
@@ -133,8 +148,12 @@ void PerfettoSqlEngine::RegisterStaticTableFunction(
     std::unique_ptr<StaticTableFunction> fn) {
   std::string table_name = fn->TableName();
   DbSqliteTable::Context context{
-      query_cache_.get(), DbSqliteTable::TableComputation::kTableFunction,
-      /*static_table=*/nullptr, /*sql_table=*/nullptr, std::move(fn)};
+      query_cache_.get(),
+      DbSqliteTable::TableComputation::kTableFunction,
+      /*static_table=*/nullptr,
+      {},
+      {},
+      std::move(fn)};
   engine_->RegisterVirtualTableModule<DbSqliteTable>(
       table_name, std::move(context), SqliteTable::kEponymousOnly, false);
 }
@@ -359,11 +378,10 @@ base::Status PerfettoSqlEngine::RegisterRuntimeTable(std::string name,
   }
   RETURN_IF_ERROR(table->AddColumnsAndOverlays(rows));
 
-  DbSqliteTable::Context context{
-      query_cache_.get(), DbSqliteTable::TableComputation::kRuntime,
-      /*static_table=*/nullptr, std::move(table), /*generator=*/nullptr};
-  engine_->RegisterVirtualTableModule<DbSqliteTable>(
-      name, std::move(context), SqliteTable::kEponymousOnly, false);
+  runtime_tables_.Insert(name, std::move(table));
+  base::StackString<1024> create("CREATE VIRTUAL TABLE %s USING runtime_table",
+                                 name.c_str());
+  Execute(SqlSource::FromTraceProcessorImplementation(create.ToStdString()));
   return base::OkStatus();
 }
 
