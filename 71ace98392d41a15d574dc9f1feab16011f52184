@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f18da31f_db50d44c",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 2031305
+      },
+      "writtenOn": "2023-08-09T07:03:31Z",
+      "side": 1,
+      "message": "Didn\u0027t realize this. Fixed (:",
+      "parentUuid": "df3e3d0c_8b6f0ac0",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 495,
+        "endChar": 49
+      },
+      "revId": "71ace98392d41a15d574dc9f1feab16011f52184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7523a2e3_43e97233",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-07T21:47:25Z",
       "side": 1,
       "message": "nit: you should not need to await this since it is synchronous",
+      "range": {
+        "startLine": 546,
+        "startChar": 8,
+        "endLine": 546,
+        "endChar": 13
+      },
+      "revId": "71ace98392d41a15d574dc9f1feab16011f52184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4709777b_121b0aad",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 2031305
+      },
+      "writtenOn": "2023-08-09T07:03:31Z",
+      "side": 1,
+      "message": "Fixed. Forgot to remove this when I realized zoomPendingDeeplink wasn\u0027t async.",
+      "parentUuid": "7523a2e3_43e97233",
       "range": {
         "startLine": 546,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98f853f_042cc387",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 984,
+      "author": {
+        "id": 2031305
+      },
+      "writtenOn": "2023-08-09T07:03:31Z",
+      "side": 1,
+      "message": "Thanks. Implemented.",
+      "parentUuid": "58af291d_75d79c9c",
+      "range": {
+        "startLine": 984,
+        "startChar": 30,
+        "endLine": 984,
+        "endChar": 56
+      },
+      "revId": "71ace98392d41a15d574dc9f1feab16011f52184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "75ae09c6_3e74d140",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3ee0865_fd58b7d8",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 2031305
+      },
+      "writtenOn": "2023-08-09T07:03:31Z",
+      "side": 1,
+      "message": "Removed after changing function signature.",
+      "parentUuid": "75ae09c6_3e74d140",
+      "range": {
+        "startLine": 985,
+        "startChar": 44,
+        "endLine": 985,
+        "endChar": 50
+      },
+      "revId": "71ace98392d41a15d574dc9f1feab16011f52184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee317d2c_1061ab01",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-08-07T21:47:25Z",
       "side": 1,
       "message": "I think this should not be needed since you do this already above.",
+      "range": {
+        "startLine": 997,
+        "startChar": 13,
+        "endLine": 997,
+        "endChar": 26
+      },
+      "revId": "71ace98392d41a15d574dc9f1feab16011f52184",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5ea00b_4b927ca3",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 2031305
+      },
+      "writtenOn": "2023-08-09T07:03:31Z",
+      "side": 1,
+      "message": "Thanks! I missed this when I moved the Time.fromRaw() logic from this point, to the consts on line 984, 985.",
+      "parentUuid": "ee317d2c_1061ab01",
       "range": {
         "startLine": 997,
         "startChar": 13,
