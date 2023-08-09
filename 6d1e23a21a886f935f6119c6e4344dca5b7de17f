@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1365aef_c2fece9e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-09T10:18:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b872f6d1_8e4be543",
+      "revId": "6d1e23a21a886f935f6119c6e4344dca5b7de17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43c09dc9_ae241bc0",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "Oooh I never realized we were using std::random_device. That is really just a wrapper around /dev/urandom (+ some obscure fallback if it fails).\n\nAlthough in the other cases we have it seems to be mainly on the startup path of our binares.\n\nGiven that this ends up in random bits of the SDK (i.e. the first time somebody creates a track realistically) I\u0027m a bit recluctant of using it there.\n\nThe problem with /dev/urandom is that its performance is variable depending on the amount of entropy avilable in the pool. and if there is not enough entropy, that read(/dev/urandom) it becomes an annoyingly blocking syscall, which is something that people will not want in the middle of a TRACE_EVENT.\n\nThe alternative here could be:\n\n```\n- Having a `static void base::UUID::SetSeed(u32)`\n- Make Tracing::Initialize() invoke SetSeed(std::random_device)\n- In the UUID\u0027s  static ctor of the static minstd_rand\n  - Use the seed if avilable\n  - Fall back on this if not available\n```\n\nbut maybe it becomes too much compleixity? up to you. For sure I don\u0027t want to plumb a call to std::rand_device in the UUID ctor (even if it\u0027s one off) because that\u0027s too surprising. I got bitten by the past by /dev/urandom blocking for O(seconds).",
       "parentUuid": "43c09dc9_ae241bc0",
+      "range": {
+        "startLine": 47,
+        "startChar": 30,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "6d1e23a21a886f935f6119c6e4344dca5b7de17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23255365_c3018f0f",
+        "filename": "src/base/uuid.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-09T10:18:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dc1e8ade_bbc8d9ad",
       "range": {
         "startLine": 47,
         "startChar": 30,
