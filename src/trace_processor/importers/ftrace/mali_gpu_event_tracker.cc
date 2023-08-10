@@ -47,6 +47,10 @@ void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
                                             uint32_t pid) {
   using protos::pbzero::FtraceEvent;
 
+  if (ts != 0) {
+    return;
+  }
+
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
 
