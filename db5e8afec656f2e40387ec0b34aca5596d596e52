@@ -16,6 +16,70 @@
       "message": "Updated to fix bug for crashes when no janky interval occurs during a scroll.",
       "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab3d94b_12fe17ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-10T17:22:51Z",
+      "side": 1,
+      "message": "Ah thanks that was the issue I saw the other day 😄",
+      "parentUuid": "5d20f127_d5081d4c",
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f22869e_43d85fad",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-10T17:22:51Z",
+      "side": 1,
+      "message": "Can we say \"EventLatency in context of other Input events\"\n\nAnd then on the \"jankySlice\" rather than saying \"EventLatency\" we should say \"EventLatency in context of ScrollUpdates\"",
+      "range": {
+        "startLine": 115,
+        "startChar": 47,
+        "endLine": 115,
+        "endChar": 68
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df1758f5_90484fef",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-10T17:22:51Z",
+      "side": 1,
+      "message": "What happens if there are multiple?\n\nIt appears it just takes the first one: https://screenshot.googleplex.com/BXLZBisxSYxpYeu\n\nShould we make this link a list?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 62
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
