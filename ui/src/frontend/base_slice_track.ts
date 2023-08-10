@@ -289,7 +289,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     // whatever deals with that. Dunno the namespace of selection is weird. For
     // most cases in non-ambiguous (because most things are a 'slice'). But some
     // others (e.g. THREAD_SLICE) have their own ID namespace so we need this.
-    const supportedSelectionKinds: SelectionKind[] = ['SLICE', 'CHROME_SLICE'];
+    const supportedSelectionKinds: SelectionKind[] = ['SLICE', 'CHROME_SLICE', 'SCREENSHOT_SLICE'];
     return supportedSelectionKinds.includes(selection.kind);
   }
 
