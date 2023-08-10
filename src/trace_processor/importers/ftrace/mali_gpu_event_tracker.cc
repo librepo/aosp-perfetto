@@ -47,6 +47,15 @@ void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
                                             uint32_t pid) {
   using protos::pbzero::FtraceEvent;
 
+  // It seems like it is not correct to add at least some of these slices in
+  // the normal thread slice track since they are not guaranteed to be
+  // correctly nested with respect to atrace events.
+  // For now just disable all mali events by early returning here.
+  // TODO(294866695): Consider how to best visualise these events.
+  if (ts != 0) {
+    return;
+  }
+
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
 
