@@ -33,6 +33,29 @@
       "message": "I would prefer if we don\u0027t submit this in this form — I\u0027m worried about the fragility of the debug tracks, which are exposed to arbitrary information, which doesn\u0027t work particularly well with the special cases.\n\nI would actually recommend creating a custom track \u0026 details panel for the critical path, see what we do for Chrome scroll tracks as an example:\n\n[track] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_track.ts;l\u003d36;drc\u003d9505fe8a987ed96d26c680013528f3b4066bc4f5\n[details panel] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts;l\u003d59;drc\u003de8b56c0ff462f4b20e35c3d226f148f616d844a8\n\nThis requires a bit more plumbing, but we made it sufficiently non-painful, I think, and this gives a lot more flexibility to emit additional critical-path-specific information in the details panel if and when we want to.",
       "revId": "6e7e8941c1d2eeb473e925faba3f3ac9f970af43",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c1e5cd_b59eda61",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-10T13:30:17Z",
+      "side": 1,
+      "message": "Could we show a separate section for the critical path (where we could show the critical path components in a table) rather than dropping a random button?",
+      "range": {
+        "startLine": 281,
+        "startChar": 9,
+        "endLine": 301,
+        "endChar": 9
+      },
+      "revId": "6e7e8941c1d2eeb473e925faba3f3ac9f970af43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
