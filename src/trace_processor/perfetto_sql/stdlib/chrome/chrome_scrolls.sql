@@ -106,3 +106,155 @@ SELECT
   MAX(end_ts) - MIN(start_ts) AS dur
 FROM range_groups
 GROUP BY range_group;
+
+--
+-- Scrolling delta metrics
+--
+
+CREATE TABLE chrome_user_scroll_deltas AS
+WITH scroll_event_latency AS (
+  SELECT
+    slice_id,
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id') AS trace_id,
+    ts
+  FROM slice
+  WHERE name = "InputLatency::GestureScrollUpdate" AND
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.is_coalesced') = False),
+scaled_original_delta AS (
+  SELECT
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS trace_id,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.original_delta_y') AS scaled_original_delta_y,
+    False AS is_coalesced
+  FROM slices
+  WHERE name = "TranslateAndScaleWebInputEvent" AND
+    scaled_original_delta_y IS NOT NULL),
+coalesced_trace_ids AS (
+  SELECT
+    slice_id,
+    ts,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.coalesced_to_trace_id') AS coalesced_to_trace_id,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS trace_id
+  FROM slices
+  WHERE name = "WebCoalescedInputEvent::CoalesceWith" AND
+    coalesced_to_trace_id IS NOT NULL),
+scaled_coalesced_delta AS (
+  SELECT
+    slice_id,
+    coalesced_trace_ids.coalesced_to_trace_id AS trace_id,
+    ts,
+    scaled_original_delta.scaled_original_delta_y AS scaled_original_delta_y,
+    True AS is_coalesced
+  FROM coalesced_trace_ids LEFT JOIN scaled_original_delta USING(trace_id))
+SELECT
+  slice_id,
+  trace_id,
+  ts,
+  scaled_original_delta_y,
+  is_coalesced
+FROM scroll_event_latency
+INNER JOIN scaled_original_delta USING(trace_id)
+WHERE scaled_original_delta_y IS NOT NULL
+UNION
+SELECT
+  slice_id,
+  trace_id,
+  ts,
+  scaled_original_delta_y,
+  is_coalesced
+FROM scaled_coalesced_delta
+WHERE scaled_original_delta_y IS NOT NULL
+ORDER BY trace_id, ts;
+
+CREATE TABLE chrome_applied_scroll_deltas AS
+WITH scroll_event_latency AS (
+  SELECT
+    slice_id,
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id') AS trace_id,
+    ts,
+    ts + dur AS presentation_ts
+  FROM slice
+  WHERE name = "InputLatency::GestureScrollUpdate" AND
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.is_coalesced') = False),
+scaled_original_delta AS (
+  SELECT
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS trace_id,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.original_delta_y') AS scaled_original_delta_y
+  FROM slices
+  WHERE name = "TranslateAndScaleWebInputEvent"),
+coalesced_trace_ids AS (
+  SELECT
+    slice_id,
+    ts,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.coalesced_to_trace_id') AS coalesced_to_trace_id,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS trace_id
+  FROM slices
+  WHERE name = "WebCoalescedInputEvent::CoalesceWith" AND
+    coalesced_to_trace_id IS NOT NULL),
+scaled_coalesced_delta AS (
+  SELECT
+    slice_id,
+    coalesced_trace_ids.coalesced_to_trace_id AS trace_id,
+    ts,
+    scaled_original_delta.scaled_original_delta_y AS scaled_original_delta_y,
+    True AS is_coalesced
+  FROM coalesced_trace_ids LEFT JOIN scaled_original_delta USING(trace_id)),
+presented_frame_information AS (
+  SELECT
+    trace_id_args.trace_id,
+    trace_id_args.trace_ids,
+    EXTRACT_ARG(slices.arg_set_id, 'scroll_deltas.event_count_in_gpu_frame') AS event_count_in_gpu_frame,
+    EXTRACT_ARG(slices.arg_set_id, 'scroll_deltas.original_delta_in_gpu_frame_y') AS scaled_aggregated_original_delta_y_in_gpu_frame,
+    EXTRACT_ARG(slices.arg_set_id, 'scroll_deltas.predicted_delta_in_gpu_frame_y') AS scaled_aggregated_predicted_delta_y_in_gpu_frame,
+    segregated_original_deltas_args.segregated_original_deltas AS scaled_segregated_original_deltas_y_in_gpu_frame,
+    segregated_predicted_deltas_args.segregated_predicted_deltas AS scaled_segregated_predicted_deltas_y_in_gpu_frame
+  FROM slices
+  LEFT JOIN (
+    SELECT
+      arg_set_id,
+      int_value as trace_id,
+      group_concat(int_value, ', ') OVER (PARTITION BY arg_set_id) AS trace_ids
+    FROM args
+    WHERE flat_key LIKE "scroll_deltas.trace_ids_in_gpu_frame"
+  ) AS trace_id_args USING (arg_set_id)
+  LEFT JOIN (
+    SELECT
+      arg_set_id,
+      group_concat(real_value, ', ') AS segregated_original_deltas
+    FROM args
+    WHERE flat_key LIKE "scroll_deltas.segregated_original_deltas_in_gpu_frame_y"
+    GROUP BY arg_set_id
+  ) AS segregated_original_deltas_args USING (arg_set_id)
+  LEFT JOIN (
+    SELECT
+      arg_set_id,
+      group_concat(real_value, ', ') AS segregated_predicted_deltas
+    FROM args
+    WHERE flat_key LIKE "scroll_deltas.segregated_predicted_deltas_in_gpu_frame_y"
+    GROUP BY arg_set_id
+  ) AS segregated_predicted_deltas_args USING (arg_set_id)
+  WHERE slices.name = "PresentedFrameInformation"),
+scaled_applied_delta_result AS (
+  SELECT
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS trace_id,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.provided_to_compositor_delta_y') AS scaled_provided_to_compositor_delta_y,
+    EXTRACT_ARG(arg_set_id, 'scroll_deltas.visual_offset_y') AS scaled_visual_offset
+  FROM slices
+  WHERE name = "InputHandlerProxy::HandleGestureScrollUpdate_Result"),
+deltas AS (
+  SELECT
+    *,
+    scaled_visual_offset - LAG(scaled_visual_offset) OVER(ORDER BY scroll_event_latency.slice_id) AS scaled_applied_delta_y
+  FROM scroll_event_latency
+  LEFT JOIN scaled_original_delta USING(trace_id)
+  LEFT JOIN scaled_coalesced_delta USING(trace_id)
+  LEFT JOIN presented_frame_information USING(trace_id)
+  LEFT JOIN scaled_applied_delta_result USING(trace_id)
+  WHERE scaled_original_delta.scaled_original_delta_y IS NOT NULL)
+SELECT
+  trace_ids,
+  MAX(ts) as ts,
+  MAX(presentation_ts) as presentation_ts,
+  SUM(scaled_applied_delta_y) as applied_delta_y
+FROM deltas
+GROUP BY trace_ids
+ORDER BY ts;
