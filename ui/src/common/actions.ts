@@ -810,6 +810,19 @@ export const StateActions = {
         state.pendingScrollId = args.scroll ? args.id : undefined;
       },
 
+  selectScreenshotSlice(
+      state: StateDraft,
+      args: {id: number, trackId: string, table: string, scroll?: boolean}):
+      void {
+        state.currentSelection = {
+          kind: 'SCREENSHOT_SLICE',
+          id: args.id,
+          trackId: args.trackId,
+          table: args.table,
+        };
+        state.pendingScrollId = args.scroll ? args.id : undefined;
+      },
+
   selectGenericSlice(state: StateDraft, args: {
     id: number,
     sqlTableName: string,
