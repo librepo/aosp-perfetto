@@ -34,6 +34,11 @@ import {Section} from '../../frontend/widgets/section';
 import {SqlRef} from '../../frontend/widgets/sql_ref';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {dictToTreeNodes, Tree, TreeNode} from '../../frontend/widgets/tree';
+import {
+  buildScrollOffsetsGraph,
+  getAppliedScrollDeltas,
+  getUserScrollDeltas,
+} from './scroll_delta_graph';
 
 interface Data {
   // Scroll ID.
@@ -62,6 +67,8 @@ export class ScrollDetailsPanel extends
   loaded = false;
   data: Data|undefined;
   metrics: Metrics = {};
+  scrollDeltas: m.Child;
+
 
   static create(args: NewBottomTabArgs): ScrollDetailsPanel {
     return new ScrollDetailsPanel(args);
@@ -110,6 +117,7 @@ export class ScrollDetailsPanel extends
     await this.loadInputEventCount();
     await this.loadFrameStats();
     await this.loadMaxDelay();
+    await this.loadScrollOffsets();
   }
 
   private async loadInputEventCount() {
@@ -183,6 +191,18 @@ export class ScrollDetailsPanel extends
         this.metrics.maxDelayDur = iter.maxDelayDur;
         this.metrics.maxDelayVsync = iter.maxDelayVsync;
       }
+    }
+  }
+
+  private async loadScrollOffsets() {
+    if (exists(this.data)) {
+      const userDeltas =
+          await getUserScrollDeltas(this.engine, this.data.ts, this.data.dur);
+      const appliedDeltas = await getAppliedScrollDeltas(
+          this.engine, this.data.ts, this.data.dur);
+      this.scrollDeltas = buildScrollOffsetsGraph(userDeltas, appliedDeltas);
+
+      // TODO - same for other one...
     }
   }
 
@@ -275,7 +295,11 @@ export class ScrollDetailsPanel extends
                   {title: 'Description'},
                   m('.div', this.getDescriptionText()),
                   ),
-              // TODO: Add custom widgets (e.g. event latency table).
+              m(
+                  Section,
+                  {title: 'Scroll Offsets Plot'},
+                  this.scrollDeltas,
+                  ),
               )),
     );
   }
