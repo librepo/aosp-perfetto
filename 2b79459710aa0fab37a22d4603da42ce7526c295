@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d38f53fe_7442ad40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-10T10:55:33Z",
+      "side": 1,
+      "message": "Hmm:\n- IMHO the screencast is too distracting. Also you can\u0027t quite tell what\u0027s going on, it\u0027s not even clear that is a tip\n- (minor) the quality of the screencast is quite low especially the time one.\n\nWhat I would do is:\n\n1. Have on the homepage just a bullet list of the last ~5-10 new things. Something like:\n\n```\nLatest features:\n - Command palette, click CTRL+SHIFT+P to discover all perfetto feature\n - Toggle between {trace, boot,wall} time \n```\n\n2. The links themselves should point at the docs\n\n3. Optionally: if you really want to show the screencast, I would do that only when you hover on the link, but not by default. It pollutes too much the UI",
+      "revId": "2b79459710aa0fab37a22d4603da42ce7526c295",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
