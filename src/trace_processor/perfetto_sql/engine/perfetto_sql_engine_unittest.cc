@@ -60,15 +60,26 @@ TEST_F(PerfettoSqlEngineTest, CreatePerfettoFunctionError) {
 }
 
 TEST_F(PerfettoSqlEngineTest, CreatePerfettoTableSmoke) {
-  auto res = engine_.Execute(
-      SqlSource::FromExecuteQuery("CREATE PERFETTO TABLE foo AS SELECT 1"));
+  auto res = engine_.Execute(SqlSource::FromExecuteQuery(
+      "CREATE PERFETTO TABLE foo AS SELECT 42 AS bar"));
+  PERFETTO_ELOG("%s", res.status().c_message());
   ASSERT_TRUE(res.ok());
 }
 
 TEST_F(PerfettoSqlEngineTest, CreatePerfettoTableStringSmoke) {
-  auto res = engine_.Execute(
-      SqlSource::FromExecuteQuery("CREATE PERFETTO TABLE foo AS SELECT 'foo'"));
+  auto res = engine_.Execute(SqlSource::FromExecuteQuery(
+      "CREATE PERFETTO TABLE foo AS SELECT 'foo' AS bar"));
   ASSERT_TRUE(res.ok());
+}
+
+TEST_F(PerfettoSqlEngineTest, CreatePerfettoTableDrop) {
+  auto res_create = engine_.Execute(SqlSource::FromExecuteQuery(
+      "CREATE PERFETTO TABLE foo AS SELECT 'foo' AS bar"));
+  ASSERT_TRUE(res_create.ok());
+
+  auto res_drop =
+      engine_.Execute(SqlSource::FromExecuteQuery("DROP TABLE foo"));
+  ASSERT_TRUE(res_drop.ok());
 }
 
 TEST_F(PerfettoSqlEngineTest, CreateTableFunctionDupe) {
