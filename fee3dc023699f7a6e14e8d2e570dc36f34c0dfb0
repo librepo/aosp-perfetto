@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef81d890_f73a5417",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T10:10:47Z",
+      "side": 1,
+      "message": "Please add a check for `runtime_tables_` being empty as well.",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 55
+      },
+      "revId": "fee3dc023699f7a6e14e8d2e570dc36f34c0dfb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45fe2713_85f33ddd",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T10:10:47Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 43,
+        "endChar": 35
+      },
+      "revId": "fee3dc023699f7a6e14e8d2e570dc36f34c0dfb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
