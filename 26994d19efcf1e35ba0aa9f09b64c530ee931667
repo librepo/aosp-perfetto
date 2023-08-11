@@ -39,6 +39,30 @@
       },
       "revId": "26994d19efcf1e35ba0aa9f09b64c530ee931667",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80ada087_db7e62aa",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-11T18:00:12Z",
+      "side": 1,
+      "message": "I don\u0027t know why I had that. Changed, thanks!",
+      "parentUuid": "0a025877_28452c6e",
+      "range": {
+        "startLine": 667,
+        "startChar": 20,
+        "endLine": 667,
+        "endChar": 23
+      },
+      "revId": "26994d19efcf1e35ba0aa9f09b64c530ee931667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
