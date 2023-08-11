@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccc8ed0b_aa9035c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-11T17:35:33Z",
+      "side": 1,
+      "message": "Thank you very much!!!",
+      "revId": "be10bd36e5984c49033a7fb6139d71581ef4c866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa940c8_b9bff797",
+        "filename": "include/perfetto/tracing/core/flush_flags.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-11T17:35:33Z",
+      "side": 1,
+      "message": "Nit: Do we even need these?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "be10bd36e5984c49033a7fb6139d71581ef4c866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3fa455b_338dee88",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-11T17:35:33Z",
+      "side": 1,
+      "message": "Nit: Can we pass this to on_flush_callback as an argument instead?",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 35
+      },
+      "revId": "be10bd36e5984c49033a7fb6139d71581ef4c866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
