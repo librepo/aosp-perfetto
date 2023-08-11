@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "803ba04c_a5fca474",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-11T14:47:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa778231_95170dae",
+      "range": {
+        "startLine": 386,
+        "startChar": 37,
+        "endLine": 386,
+        "endChar": 47
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a59b804_cd0dfa2c",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d8458f3_0fca2d1b",
+        "filename": "tools/check_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-11T14:47:52Z",
+      "side": 1,
+      "message": "We can even have a table name, but why? I decided to add whole file, as in most of files there are multiple tables that can\u0027t be changed to perfetto table.",
+      "parentUuid": "9a59b804_cd0dfa2c",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 68
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fae8ad5_1582425b",
         "filename": "tools/check_sql_modules.py",
         "patchSetId": 2
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-11T14:42:45Z",
       "side": 1,
       "message": "This is the point I wonder if we should share the code between the two files. Can you look into moving this code into the `python` folder?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44eb589b_5f569d87",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-11T14:47:52Z",
+      "side": 1,
+      "message": "If we do this we should move most of check related logic to a separate library, no?",
+      "parentUuid": "9fae8ad5_1582425b",
       "range": {
         "startLine": 79,
         "startChar": 0,
