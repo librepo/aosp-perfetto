@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f3a68f8f_e84fa8ec",
+        "filename": "tools/check_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T15:01:35Z",
+      "side": 1,
+      "message": "Actually yeah let\u0027s have table names.\n\nIt\u0027s worth it just so we can keep track of this stuff. Yes we cannot change with an easy fix but in the future, we should be able to migrate even these edge cases.",
+      "parentUuid": "0d8458f3_0fca2d1b",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 68
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9fae8ad5_1582425b",
         "filename": "tools/check_sql_modules.py",
         "patchSetId": 2
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "If we do this we should move most of check related logic to a separate library, no?",
       "parentUuid": "9fae8ad5_1582425b",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c243c5f7_90140985",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T15:01:35Z",
+      "side": 1,
+      "message": "Yes that\u0027s exactly my suggestion.",
+      "parentUuid": "44eb589b_5f569d87",
       "range": {
         "startLine": 79,
         "startChar": 0,
