@@ -27,6 +27,13 @@ sys.path.append(os.path.join(ROOT_DIR))
 
 from python.generators.stdlib_docs.parse import ParsedFile, parse_file
 
+CREATE_TABLE_ALLOWLIST = [
+    '/src/trace_processor/perfetto_sql/stdlib/android/binder.sql',
+    '/src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql'
+    '/src/trace_processor/perfetto_sql/stdlib/android/process_metadata.sql',
+    '/src/trace_processor/perfetto_sql/stdlib/chrome/tasks.sql',
+]
+
 
 def main():
   parser = argparse.ArgumentParser()
@@ -51,6 +58,7 @@ def main():
   functions = set()
 
   for path, sql, parsed in modules:
+    filename = path.split(ROOT_DIR)[1]
     errors += parsed.errors
 
     lines = [l.strip() for l in sql.split('\n')]
@@ -69,6 +77,21 @@ def main():
         errors.append('CREATE_FUNCTION is deprecated in trace processor. '
                       'Prefer CREATE PERFETTO FUNCTION instead.')
         errors.append('Offending file: %s' % path)
+
+      filename = path.split(ROOT_DIR)[1]
+      if filename in CREATE_TABLE_ALLOWLIST:
+        continue
+
+      m = re.match(r'^CREATE TABLE (.*) AS.*', line)
+      if m is None:
+        continue
+
+      name = m.group(1)
+
+      errors.append(
+          f'"CREATE TABLE {name} AS" is deprecated in trace processor. '
+          'Prefer CREATE PERFETTO TABLE instead.')
+      errors.append('Offending file: %s\n' % path)
 
   sys.stderr.write("\n".join(errors))
   sys.stderr.write("\n")

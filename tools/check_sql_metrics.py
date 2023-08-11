@@ -26,10 +26,19 @@ import sys
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+CREATE_TABLE_ALLOWLIST = [
+    '/src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_metric.sql',
+    '/src/trace_processor/metrics/sql/android/jank/cujs.sql',
+    '/src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql',
+    '/src/trace_processor/metrics/sql/chrome/gesture_jank.sql',
+    '/src/trace_processor/metrics/sql/experimental/frame_times.sql',
+]
+
 
 def check(path):
   with open(path) as f:
     lines = [l.strip() for l in f.readlines()]
+  filename = path.split(ROOT_DIR)[1]
 
   # Check that CREATE VIEW/TABLE has a matching DROP VIEW/TABLE before it.
   errors = 0
@@ -71,6 +80,28 @@ def check(path):
                        'Prefer CREATE PERFETTO FUNCTION instead.\n')
       sys.stderr.write('Offending file: %s\n' % path)
       errors += 1
+
+  # Ban the use of CREATE TABLE.
+  if filename in CREATE_TABLE_ALLOWLIST:
+    return errors
+
+  for line in lines:
+    if line.startswith('--'):
+      continue
+
+    m = re.match(r'^CREATE TABLE (.*) AS.*', line)
+    if m is None:
+      continue
+
+    name = m.group(1)
+    if name in CREATE_TABLE_ALLOWLIST:
+      continue
+
+    sys.stderr.write(
+        f'"CREATE TABLE {name} AS" is deprecated in trace processor. '
+        'Prefer CREATE PERFETTO TABLE instead.\n')
+    sys.stderr.write('Offending file: %s\n' % path)
+    errors += 1
 
   return errors
 
