@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4467fa5_187e32f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-11T11:59:14Z",
+      "side": 1,
+      "message": "Thanks a lot for finding this!\n\nI\u0027m wondering why we don\u0027t do the same the original session, it appears that we only set `should_emit_stats \u003d true` after 5 seconds, which is not ideal, but that\u0027s another problem, I guess.",
+      "revId": "55020306c9fcfc49cee6c7a79cad39e78d188fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
