@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa778231_95170dae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T14:42:45Z",
+      "side": 1,
+      "message": "You need to change these as well.",
+      "range": {
+        "startLine": 386,
+        "startChar": 37,
+        "endLine": 386,
+        "endChar": 47
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a59b804_cd0dfa2c",
+        "filename": "tools/check_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T14:42:45Z",
+      "side": 1,
+      "message": "Can we also have the line number here?",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 68
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fae8ad5_1582425b",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T14:42:45Z",
+      "side": 1,
+      "message": "This is the point I wonder if we should share the code between the two files. Can you look into moving this code into the `python` folder?",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
