@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192da56e_31b0edb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1958155
+      },
+      "writtenOn": "2023-08-11T16:07:39Z",
+      "side": 1,
+      "message": "(Ensured with Primiano elsewhere that CR+2 still applies)",
+      "revId": "11cbee2ac1a661aa76661785fa49a4ccc4047609",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
