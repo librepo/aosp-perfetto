@@ -16,6 +16,24 @@
       "message": "Thanks a lot for finding this!\n\nI\u0027m wondering why we don\u0027t do the same the original session, it appears that we only set `should_emit_stats \u003d true` after 5 seconds, which is not ideal, but that\u0027s another problem, I guess.",
       "revId": "55020306c9fcfc49cee6c7a79cad39e78d188fb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d882e0d6_0b58d2c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-11T18:04:52Z",
+      "side": 1,
+      "message": "\u003e I\u0027m wondering why we don\u0027t do the same the original session, it appears that we only set should_emit_stats \u003d true after 5 seconds, which is not ideal, but that\u0027s another problem, I guess.\n\nNevermind. I bothered Primiano about this and we found that `PeriodicSnapshotTask` is called immediately: https://cs.android.com/android/platform/superproject/main/+/refs/heads/main:external/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d1220;drc\u003de01bffa6a7b3b9bd3cbc2a89d9a5605b6a181665\n\nI have no further concerns then.",
+      "parentUuid": "a4467fa5_187e32f2",
+      "revId": "55020306c9fcfc49cee6c7a79cad39e78d188fb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
