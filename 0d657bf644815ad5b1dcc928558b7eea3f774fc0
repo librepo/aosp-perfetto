@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2a3e7c_a94d400b",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-11T12:06:25Z",
+      "side": 1,
+      "message": "nit: please remove this in a followup",
+      "range": {
+        "startLine": 64,
+        "startChar": 56,
+        "endLine": 65,
+        "endChar": 48
+      },
+      "revId": "0d657bf644815ad5b1dcc928558b7eea3f774fc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
