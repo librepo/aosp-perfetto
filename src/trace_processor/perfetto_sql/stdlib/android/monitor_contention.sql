@@ -114,7 +114,7 @@ CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_blocked_src(
 RETURNS STRING AS
 SELECT STR_SPLIT(STR_SPLIT($slice_name, ")(", 2), ")", 0);
 
-CREATE TABLE internal_valid_android_monitor_contention AS
+CREATE PERFETTO TABLE internal_valid_android_monitor_contention AS
 SELECT slice.id AS id
 FROM slice
 LEFT JOIN slice child
