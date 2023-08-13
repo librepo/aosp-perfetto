@@ -55,6 +55,10 @@ class PolledFuture;
 class SpawnHandle {
  public:
   SpawnHandle(TaskRunner* task_runner, std::function<Future<FVoid>()> fn);
+
+  SpawnHandle(SpawnHandle&&) = default;
+  SpawnHandle& operator=(SpawnHandle&&) = default;
+
   ~SpawnHandle();
 
  private:
