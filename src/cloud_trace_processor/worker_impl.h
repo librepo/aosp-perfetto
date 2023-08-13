@@ -40,25 +40,19 @@ class WorkerImpl : public Worker {
  public:
   explicit WorkerImpl(CtpEnvironment*, base::ThreadPool*);
 
-  base::StatusOrFuture<protos::TracePoolShardCreateResponse>
-  TracePoolShardCreate(const protos::TracePoolShardCreateArgs&) override;
+  // Synchronize the state of the traces in the worker to the orchestrator.
+  base::StatusOrStream<protos::SyncTraceStateResponse> SyncTraceState(
+      const protos::SyncTraceStateArgs&) override;
 
-  base::StatusOrStream<protos::TracePoolShardSetTracesResponse>
-  TracePoolShardSetTraces(const protos::TracePoolShardSetTracesArgs&) override;
-
-  base::StatusOrStream<protos::TracePoolShardQueryResponse> TracePoolShardQuery(
-      const protos::TracePoolShardQueryArgs&) override;
-
-  base::StatusOrFuture<protos::TracePoolShardDestroyResponse>
-  TracePoolShardDestroy(const protos::TracePoolShardDestroyArgs&) override;
+  // Executes a SQL query on the specified trace.
+  base::StatusOrStream<protos::QueryTraceResponse> QueryTrace(
+      const protos::QueryTraceArgs&) override;
 
  private:
-  struct TracePoolShard {
-    std::vector<std::unique_ptr<TraceProcessorWrapper>> tps;
-  };
+  using Wrapper = TraceProcessorWrapper;
   CtpEnvironment* const environment_;
   base::ThreadPool* const thread_pool_;
-  base::FlatHashMap<std::string, TracePoolShard> shards_;
+  base::FlatHashMap<std::string, std::unique_ptr<Wrapper>> wrappers_;
 };
 
 }  // namespace cloud_trace_processor
