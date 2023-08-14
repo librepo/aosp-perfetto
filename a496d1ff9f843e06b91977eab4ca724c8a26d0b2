@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d66ecdbc_e429fe58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-14T05:54:28Z",
+      "side": 1,
+      "message": "Just updated the description - PTAL, thanks!",
+      "revId": "a496d1ff9f843e06b91977eab4ca724c8a26d0b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
