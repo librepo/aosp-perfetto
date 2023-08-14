@@ -48,8 +48,6 @@ def main():
       parsed = parse_file(path, sql)
       modules.append((path, sql, parsed))
 
-  functions = set()
-
   for path, sql, parsed in modules:
     errors += parsed.errors
 
