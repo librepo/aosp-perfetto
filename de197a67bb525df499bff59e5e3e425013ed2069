@@ -16,6 +16,207 @@
       "message": "Added tests.",
       "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "935fe0e4_4d846e3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "Looks very nice!\n\nTwo high-level comments:\n- In the stdlib we perform quite a few manipulations with data and it can be hard to follow and understand the substance of the manupulations. Could we consider adding more intermediate tables / views and/or adding comments describing the steps?\n\n- Graph looks very nice and this use case (plot a chart from the SQL data) seems quite useful — would be good to think (not necessarily in this patch) whether we can move the boilerplate into a widget or a helper, so we can add a plot in a few lines of code if we have the data.",
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c12dc6_5c2aa69e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "\"trace_id\" is too generic (all ids in a trace are trace ids :) ).\n\nscroll_update_id? (here and elsewhere)",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26018cf5_348d3d24",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "What does \"scaled\" and \"original\" mean here? Do the users need to know that here?\n\nCould it be just \"offset_y\"?",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f873379_833e6f80",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "Could we add some comments to each step, explaining what we are doing and why?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 30
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faad28f2_ee37322b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "We have added the id to EventLatency, so I wonder if it would be better to query \"EventLatency\" rather than \"InputLatency\" here?",
+      "range": {
+        "startLine": 130,
+        "startChar": 16,
+        "endLine": 130,
+        "endChar": 49
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc0c218a_63a6278c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "What does \"timestamp of the scroll event\" mean? (scroll event has quite a few different timestamps that can be associated with it)",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 71
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7ce066_d6142c11",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "We are doing a bunch of work here twice. Could we factor it out into a table or view?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0038c61d_574cadfd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "nit: format",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 100
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a01bf2_a074596c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-14T13:35:10Z",
+      "side": 1,
+      "message": "Could we just run it as a part of this query? IMPORT is a no-op if the module has already been imported.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
