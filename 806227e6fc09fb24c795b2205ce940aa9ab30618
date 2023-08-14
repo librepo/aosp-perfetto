@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711a90b2_83a049ee",
+        "filename": "protos/perfetto/cloud_trace_processor/worker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 25,
+        "startChar": 15,
+        "endLine": 25,
+        "endChar": 18
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9962a29_d98e9182",
+        "filename": "protos/perfetto/cloud_trace_processor/worker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "an",
+      "range": {
+        "startLine": 25,
+        "startChar": 29,
+        "endLine": 25,
+        "endChar": 30
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a622ebd2_5df8c7b4",
+        "filename": "protos/perfetto/cloud_trace_processor/worker.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 26,
+        "startChar": 40,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9568650_44f462bc",
+        "filename": "src/cloud_trace_processor/orchestrator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "Please, make a constant with a comment. We should try to avoid magic numbers.",
+      "range": {
+        "startLine": 72,
+        "startChar": 19,
+        "endLine": 72,
+        "endChar": 24
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc14e649_2403d599",
+        "filename": "src/cloud_trace_processor/orchestrator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "if (auto insert_id \u003d pools_.Insert(id, TracePool()).second; !insert_id.second)",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 32
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9a6546b_9827affa",
+        "filename": "src/cloud_trace_processor/orchestrator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "I often think whether we shouldn\u0027t use quotes (single or double) for added strings. `Pool \u0027cheese\u0027 already exist` seems more verbose than `Pool cheese already exist`, because in here I\u0027m not sure that the word cheese is supposed to signify the name",
+      "range": {
+        "startLine": 87,
+        "startChar": 30,
+        "endLine": 87,
+        "endChar": 32
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76acb41f_70a6d941",
+        "filename": "src/cloud_trace_processor/orchestrator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "Can you add a comment for this?",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 54
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52796542_568ae511",
+        "filename": "src/cloud_trace_processor/orchestrator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand this part. This is not changing in the loop, so why is it here and not outside? QueryTrace nulls it?",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 55
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b08d936_ee9f03b1",
+        "filename": "src/cloud_trace_processor/orchestrator_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "Do we need to do nested lambdas? Last time you mentioned that it was very much a mistake whenever you do it",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 5
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1564fb68_6944bc18",
+        "filename": "src/cloud_trace_processor/worker_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T07:45:21Z",
+      "side": 1,
+      "message": "if (auto* ptr \u003d wrappers_.Find(trace); ptr)",
+      "range": {
+        "startLine": 50,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 12
+      },
+      "revId": "806227e6fc09fb24c795b2205ce940aa9ab30618",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
