@@ -215,8 +215,7 @@ AND child.ts BETWEEN parent.ts AND parent.ts + parent.dur;
 
 -- Monitor contention slices that are neither blocking nor blocked by another monitor contention
 -- slice. They neither have |parent_id| nor |child_id| fields.
-CREATE TABLE internal_isolated
-AS
+CREATE TABLE internal_isolated AS
 WITH
   x AS (
     SELECT id FROM android_monitor_contention
@@ -251,8 +250,7 @@ SELECT * FROM android_monitor_contention JOIN x USING (id);
 -- @column binder_reply_ts Timestamp of binder reply slice if lock contention was part of a binder txn.
 -- @column binder_reply_tid Tid of binder reply slice if lock contention was part of a binder txn.
 -- @column child_id Id of monitor contention slice blocked by this contention.
-CREATE TABLE android_monitor_contention_chain
-  AS
+CREATE TABLE android_monitor_contention_chain AS
 SELECT NULL AS parent_id, *, NULL AS child_id FROM internal_isolated
 UNION ALL
 SELECT c.*, p.child_id FROM internal_children c
@@ -383,9 +381,9 @@ CREATE PERFETTO FUNCTION android_monitor_contention_graph(upid INT)
 RETURNS TABLE(pprof BYTES) AS
 WITH contention_chain AS (
 SELECT *,
-       IIF(blocked_thread_name LIKE 'binder:%', 'binder', blocked_thread_name)
+       IIF(blocked_thread_name GLOB 'binder:*', 'binder', blocked_thread_name)
         AS blocked_thread_name_norm,
-       IIF(blocking_thread_name LIKE 'binder:%', 'binder', blocking_thread_name)
+       IIF(blocking_thread_name GLOB 'binder:*', 'binder', blocking_thread_name)
         AS blocking_thread_name_norm
 FROM android_monitor_contention_chain WHERE upid = $upid
 GROUP BY id, parent_id

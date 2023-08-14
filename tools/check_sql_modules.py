@@ -27,6 +27,21 @@ sys.path.append(os.path.join(ROOT_DIR))
 
 from python.generators.stdlib_docs.parse import ParsedFile, parse_file
 
+CREATE_TABLE_ALLOWLIST = {
+    '/src/trace_processor/perfetto_sql/stdlib/android/binder.sql': [
+        'internal_oom_score', 'internal_async_binder_reply',
+        'internal_binder_async_txn_raw'
+    ],
+    '/src/trace_processor/perfetto_sql/stdlib/android/monitor_contention.sql': [
+        'internal_isolated',
+        'android_monitor_contention_chain',
+    ],
+    '/src/trace_processor/perfetto_sql/stdlib/chrome/tasks.sql': [
+        'internal_chrome_mojo_slices', 'internal_chrome_java_views',
+        'internal_chrome_scheduler_tasks', 'internal_chrome_tasks'
+    ],
+}
+
 
 def main():
   parser = argparse.ArgumentParser()
@@ -69,6 +84,22 @@ def main():
         errors.append('CREATE_FUNCTION is deprecated in trace processor. '
                       'Prefer CREATE PERFETTO FUNCTION instead.')
         errors.append('Offending file: %s' % path)
+
+      filename = path.split(ROOT_DIR)[1]
+      m = re.match(r'^CREATE TABLE (.*) AS.*', line)
+      if m is None:
+        continue
+
+      name = m.group(1)
+
+      if filename in CREATE_TABLE_ALLOWLIST and name in CREATE_TABLE_ALLOWLIST[
+          filename]:
+        continue
+
+      errors.append(
+          f'"CREATE TABLE {name} AS" is deprecated in trace processor. '
+          'Prefer CREATE PERFETTO TABLE instead.')
+      errors.append('Offending file: %s\n' % path)
 
   sys.stderr.write("\n".join(errors))
   sys.stderr.write("\n")

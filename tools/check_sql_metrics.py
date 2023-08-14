@@ -26,6 +26,26 @@ import sys
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+CREATE_TABLE_ALLOWLIST = {
+    '/src/trace_processor/metrics/sql/android/android_blocking_calls_cuj_metric.sql':
+        [
+            'android_cujs', 'relevant_binder_calls_with_names',
+            'android_blocking_calls_cuj_calls'
+        ],
+    '/src/trace_processor/metrics/sql/android/jank/cujs.sql': [
+        'android_jank_cuj'
+    ],
+    '/src/trace_processor/metrics/sql/chrome/gesture_flow_event.sql': [
+        '{{prefix}}_latency_info_flow_step_filtered'
+    ],
+    '/src/trace_processor/metrics/sql/chrome/gesture_jank.sql': [
+        '{{prefix}}_jank_maybe_null_prev_and_next_without_precompute'
+    ],
+    '/src/trace_processor/metrics/sql/experimental/frame_times.sql': [
+        'DisplayCompositorPresentationEvents'
+    ]
+}
+
 
 def check(path):
   with open(path) as f:
@@ -71,6 +91,27 @@ def check(path):
                        'Prefer CREATE PERFETTO FUNCTION instead.\n')
       sys.stderr.write('Offending file: %s\n' % path)
       errors += 1
+
+  # Ban the use of CREATE TABLE.
+  filename = path.split(ROOT_DIR)[1]
+  for line in lines:
+    if line.startswith('--'):
+      continue
+
+    m = re.match(r'^CREATE TABLE (.*) AS.*', line)
+    if m is None:
+      continue
+
+    name = m.group(1)
+    if filename in CREATE_TABLE_ALLOWLIST and name in CREATE_TABLE_ALLOWLIST[
+        filename]:
+      continue
+
+    sys.stderr.write(
+        f'"CREATE TABLE {name} AS" is deprecated in trace processor. '
+        'Prefer CREATE PERFETTO TABLE instead.\n')
+    sys.stderr.write('Offending file: %s\n' % path)
+    errors += 1
 
   return errors
 
