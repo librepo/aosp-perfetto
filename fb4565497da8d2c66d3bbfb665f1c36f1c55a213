@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fd67256_a5a15bda",
+        "filename": "ui/src/frontend/chrome_slice_args.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T14:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0df3b42_3d420c96",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 53
+      },
+      "revId": "fb4565497da8d2c66d3bbfb665f1c36f1c55a213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53f776c4_d03a1200",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-14T13:47:42Z",
       "side": 1,
       "message": "Could we add a brief comment for exported functions (here and elsewhere).",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 52
+      },
+      "revId": "fb4565497da8d2c66d3bbfb665f1c36f1c55a213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f4034a6_addc341c",
+        "filename": "ui/src/frontend/chrome_slice_details.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T14:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f776c4_d03a1200",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3671efc0_a82d432d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T14:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "69219127_d8568601",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 66
+      },
+      "revId": "fb4565497da8d2c66d3bbfb665f1c36f1c55a213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a320e9f3_58df4455",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "247405a8_4cdcd87f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T14:32:16Z",
+      "side": 1,
+      "message": "Weirdly this is how git cl format --js auto-formats this.",
+      "parentUuid": "a320e9f3_58df4455",
+      "range": {
+        "startLine": 67,
+        "startChar": 14,
+        "endLine": 68,
+        "endChar": 27
+      },
+      "revId": "fb4565497da8d2c66d3bbfb665f1c36f1c55a213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb5c5798_1886ebd3",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-08-14T13:47:42Z",
       "side": 1,
       "message": "Do we need nested GridLayoutColumns here?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 35
+      },
+      "revId": "fb4565497da8d2c66d3bbfb665f1c36f1c55a213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de7aa09_f3a419da",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T14:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb5c5798_1886ebd3",
       "range": {
         "startLine": 72,
         "startChar": 0,

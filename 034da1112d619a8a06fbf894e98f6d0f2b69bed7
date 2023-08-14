@@ -292,6 +292,30 @@
       },
       "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80929630_a15b3c7c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T14:32:16Z",
+      "side": 1,
+      "message": "Addressed in subsequent patch.",
+      "parentUuid": "9c160dd6_93361954",
+      "range": {
+        "startLine": 82,
+        "startChar": 55,
+        "endLine": 82,
+        "endChar": 76
+      },
+      "revId": "034da1112d619a8a06fbf894e98f6d0f2b69bed7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
