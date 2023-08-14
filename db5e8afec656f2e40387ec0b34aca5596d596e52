@@ -61,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95a7d415_5cbaa913",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T08:28:33Z",
+      "side": 1,
+      "message": "For Jank Interval - we aren\u0027t navigating to another EventLatency slice, rather the associated janky duration (ScrollJankV3Track slice); do you think it could be confusing to call it an EventLatency as well?\n\nRenamed Original EventLatency to EventLatency in context of other Input events accordingly.",
+      "parentUuid": "6f22869e_43d85fad",
+      "range": {
+        "startLine": 115,
+        "startChar": 47,
+        "endLine": 115,
+        "endChar": 68
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df1758f5_90484fef",
         "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
         "patchSetId": 3
@@ -72,6 +96,30 @@
       "writtenOn": "2023-08-10T17:22:51Z",
       "side": 1,
       "message": "What happens if there are multiple?\n\nIt appears it just takes the first one: https://screenshot.googleplex.com/BXLZBisxSYxpYeu\n\nShould we make this link a list?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 62
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28c6f894_430534fe",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-14T08:28:33Z",
+      "side": 1,
+      "message": "Can a jank interval be associated with multiple event latencies?",
+      "parentUuid": "df1758f5_90484fef",
       "range": {
         "startLine": 120,
         "startChar": 0,
