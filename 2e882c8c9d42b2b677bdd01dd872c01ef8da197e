@@ -70,6 +70,30 @@
       },
       "revId": "2e882c8c9d42b2b677bdd01dd872c01ef8da197e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d89f120_c0ba57a1",
+        "filename": "protos/perfetto/trace/ftrace/samsung.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-14T09:18:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "115619fe_5fadafac",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 35
+      },
+      "revId": "2e882c8c9d42b2b677bdd01dd872c01ef8da197e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
