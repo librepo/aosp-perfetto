@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f96136d_0710d79a",
+        "filename": "tools/check_sql_metrics.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-14T10:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3a68f8f_e84fa8ec",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 34,
+        "endChar": 68
+      },
+      "revId": "18050bae19d9324d9d3dd81aab165c9c24ce1812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fae8ad5_1582425b",
