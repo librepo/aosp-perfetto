@@ -142,18 +142,18 @@ class PERFETTO_EXPORT_COMPONENT SharedMemoryArbiter {
   // DataSourceDescriptor.will_notify_on_stop=true).
   virtual void SetBatchCommitsDuration(uint32_t batch_commits_duration_ms) = 0;
 
-  // Called to enable direct producer-side patching of chunks that have not yet
-  // been committed to the service. The return value indicates whether direct
-  // patching was successfully enabled. It will be true if
-  // SharedMemoryArbiter::SetDirectSMBPatchingSupportedByService has been called
-  // and false otherwise.
+  // DEPRECATED. This function does nothing. Direct patching is enabled
+  // unconditionally whenever it's supported by the service.
+  // TODO(khokhlov): Remove this function once its uses in Chrome have been
+  // deleted.
   virtual bool EnableDirectSMBPatching() = 0;
 
+  // Enables direct producer-side patching of chunks that have not yet been
+  // committed to the service.
   // When the producer and service live in separate processes, this method
   // should be called if the producer receives an
   // InitializeConnectionResponse.direct_smb_patching_supported set to true by
-  // the service (see producer_port.proto) .
-  //
+  // the service (see producer_port.proto).
   // In the in-process case, the service will always support direct SMB patching
   // and this method should always be called.
   virtual void SetDirectSMBPatchingSupportedByService() = 0;

@@ -300,11 +300,8 @@ class SharedMemoryArbiterImpl : public SharedMemoryArbiter {
   // See SharedMemoryArbiter::SetBatchCommitsDuration.
   uint32_t batch_commits_duration_ms_ = 0;
 
-  // See SharedMemoryArbiter::EnableDirectSMBPatching.
-  bool direct_patching_enabled_ = false;
-
   // See SharedMemoryArbiter::SetDirectSMBPatchingSupportedByService.
-  bool direct_patching_supported_by_service_ = false;
+  bool direct_patching_enabled_ = false;
 
   // Indicates whether we have already scheduled a delayed flush for the
   // purposes of batching. Set to true at the beginning of a batching period and
