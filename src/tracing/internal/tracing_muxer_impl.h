@@ -186,12 +186,6 @@ class TracingMuxerImpl : public TracingMuxer {
   void SetBatchCommitsDurationForTesting(uint32_t batch_commits_duration_ms,
                                          BackendType backend_type);
 
-  // Enables direct SMB patching on the backends with type |backend_type| (see
-  // SharedMemoryArbiter::EnableDirectSMBPatching). Returns true if the
-  // operation succeeded for all backends with type |backend_type|, false
-  // otherwise.
-  bool EnableDirectSMBPatchingForTesting(BackendType backend_type);
-
   void SetMaxProducerReconnectionsForTesting(uint32_t count);
 
  private:

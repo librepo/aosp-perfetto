@@ -6,7 +6,9 @@ Unreleased:
   UI:
     *
   SDK:
-    *
+    * Direct SMB patching is now enabled, if the tracing service supports that
+     (system service supports it starting from Android S). This improves
+     throughput and reduces IPC traffic with the service.
 
 
 v37.0 - 2023-08-10:

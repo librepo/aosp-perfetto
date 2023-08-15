@@ -3919,8 +3919,6 @@ TEST_P(PerfettoApiTest, WithBatching) {
   // Simulate the start of a batching cycle by first setting the batching period
   // to a very large value and then force-flushing when we are done writing
   // data.
-  ASSERT_TRUE(
-      perfetto::test::EnableDirectSMBPatching(/*BackendType=*/GetParam()));
   perfetto::test::SetBatchCommitsDuration(UINT32_MAX,
                                           /*BackendType=*/GetParam());
 

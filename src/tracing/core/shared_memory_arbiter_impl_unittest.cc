@@ -154,7 +154,6 @@ TEST_P(SharedMemoryArbiterImplTest, BatchCommits) {
   // batching duration to a very large value and call
   // FlushPendingCommitDataRequests to manually trigger the commit.
   arbiter_->SetDirectSMBPatchingSupportedByService();
-  ASSERT_TRUE(arbiter_->EnableDirectSMBPatching());
   arbiter_->SetBatchCommitsDuration(UINT32_MAX);
 
   // First chunk that will be batched. CommitData should not be called
@@ -241,7 +240,6 @@ TEST_P(SharedMemoryArbiterImplTest, UseShmemEmulation) {
 
   // Direct patching is supported in the emulation mode.
   arbiter_->SetDirectSMBPatchingSupportedByService();
-  ASSERT_TRUE(arbiter_->EnableDirectSMBPatching());
 
   chunk = arbiter_->GetNewChunk({}, BufferExhaustedPolicy::kDefault);
   std::tie(page_idx, chunk_idx) = abi->GetPageAndChunkIndex(chunk);
