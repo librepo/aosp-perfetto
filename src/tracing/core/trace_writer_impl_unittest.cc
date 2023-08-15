@@ -503,7 +503,6 @@ TEST_P(TraceWriterImplTest, FragmentingPacketWithProducerAndServicePatching) {
   // We will simulate a batching cycle by first setting the batching period to
   // a very large value and then force-flushing when we are done writing data.
   arbiter_->SetDirectSMBPatchingSupportedByService();
-  ASSERT_TRUE(arbiter_->EnableDirectSMBPatching());
   arbiter_->SetBatchCommitsDuration(UINT32_MAX);
 
   // Write a second packet that's guaranteed to span more than a single chunk.

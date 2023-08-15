@@ -468,16 +468,12 @@ void SharedMemoryArbiterImpl::SetBatchCommitsDuration(
 
 bool SharedMemoryArbiterImpl::EnableDirectSMBPatching() {
   std::lock_guard<std::mutex> scoped_lock(lock_);
-  if (!direct_patching_supported_by_service_) {
-    return false;
-  }
-
-  return direct_patching_enabled_ = true;
+  return direct_patching_enabled_;
 }
 
 void SharedMemoryArbiterImpl::SetDirectSMBPatchingSupportedByService() {
   std::lock_guard<std::mutex> scoped_lock(lock_);
-  direct_patching_supported_by_service_ = true;
+  direct_patching_enabled_ = true;
 }
 
 // This function is quite subtle. When making changes keep in mind these two
