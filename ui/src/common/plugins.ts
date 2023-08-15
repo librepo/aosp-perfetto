@@ -23,6 +23,8 @@ import {
   Command,
   EngineProxy,
   MetricVisualisation,
+  NonTraceCommands,
+  NoTraceViewer,
   PluginContext,
   PluginInfo,
   Store,
@@ -47,11 +49,22 @@ interface TracePluginContext {
 // plugins.
 export class PluginContextImpl implements PluginContext {
   readonly pluginId: string;
+
+  // Raw API for accessing the trace.
+  private readonly viewer: ViewerImpl;
+
+  // The (revocable) API we hand to the plugin for accessing the trace.
+  private noTraceViewer: ViewerProxy;
+
+  // Things the plugin may register.
   private tracePluginFactory?: TracePluginFactory<any>;
   private _tracePluginCtx?: TracePluginContext;
+  private nonTraceCommands?: NonTraceCommands;
 
-  constructor(pluginId: string) {
+  constructor(pluginId: string, viewer: ViewerImpl) {
     this.pluginId = pluginId;
+    this.viewer = viewer;
+    this.noTraceViewer = this.viewer.getProxy(this.pluginId);
   }
 
   // ==================================================================
@@ -67,6 +80,10 @@ export class PluginContextImpl implements PluginContext {
   registerTracePluginFactory<T>(pluginFactory: TracePluginFactory<T>): void {
     this.tracePluginFactory = pluginFactory;
   }
+
+  registerNonTraceCommands(factory: NonTraceCommands): void {
+    this.nonTraceCommands = factory;
+  }
   // ==================================================================
 
   // ==================================================================
@@ -80,14 +97,14 @@ export class PluginContextImpl implements PluginContext {
     }
   }
 
-  onTraceLoad(store: Store<State>, engine: Engine, viewer: ViewerImpl): void {
+  onTraceLoad(store: Store<State>, engine: Engine): void {
     const TracePluginClass = this.tracePluginFactory;
     if (TracePluginClass) {
       // Make an engine proxy for this plugin.
       const engineProxy: EngineProxy = engine.getProxy(this.pluginId);
 
       // Make a viewer for this plugin.
-      const viewerProxy: ViewerProxy = viewer.getProxy(this.pluginId);
+      const viewerProxy: ViewerProxy = this.viewer.getProxy(this.pluginId);
 
       // Extract the initial state and pass to the plugin factory for migration.
       const initialState = store.state.plugins[this.pluginId];
@@ -125,12 +142,27 @@ export class PluginContextImpl implements PluginContext {
     return this._tracePluginCtx?.plugin;
   }
 
+  commands(): Command[] {
+    let cmds: Command[] = [];
+    const nonTraceCommands = this.nonTraceCommands;
+    if (nonTraceCommands) {
+      cmds = cmds.concat(nonTraceCommands(this.noTraceViewer as NoTraceViewer));
+    }
+    const tracePlugin = this.tracePlugin;
+    if (tracePlugin && tracePlugin.commands) {
+      cmds = cmds.concat(tracePlugin.commands());
+    }
+
+    return cmds;
+  }
+
   // Unload the plugin. Ideally no plugin code runs after this point.
   // PluginContext should unregister everything.
   revoke() {
     // TODO(hjd): Remove from trackControllerRegistry, trackRegistry,
     // etc.
     // TODO(stevegolton): Dispose the trace plugin.
+    this.noTraceViewer.dispose();
   }
   // ==================================================================
 }
@@ -145,18 +177,30 @@ export class PluginRegistry extends Registry<PluginInfo> {
 export class PluginManager {
   private registry: PluginRegistry;
   private contexts: Map<string, PluginContextImpl>;
+  private _viewer?: ViewerImpl;
 
   constructor(registry: PluginRegistry) {
     this.registry = registry;
     this.contexts = new Map();
   }
 
+  set viewer(_viewer: ViewerImpl) {
+    this._viewer = _viewer;
+  }
+
   activatePlugin(pluginId: string): void {
     if (this.isActive(pluginId)) {
       return;
     }
+
+    const viewer = this._viewer;
+    if (viewer === undefined) {
+      throw new Error(
+          `NoTraceViewer must be set in order to activate a plugin.`);
+    }
+
     const pluginInfo = this.registry.get(pluginId);
-    const context = new PluginContextImpl(pluginId);
+    const context = new PluginContextImpl(pluginId, viewer);
     this.contexts.set(pluginId, context);
     pluginInfo.activate(context);
   }
@@ -188,9 +232,9 @@ export class PluginManager {
     return promises;
   }
 
-  onTraceLoad(store: Store<State>, engine: Engine, viewer: ViewerImpl): void {
+  onTraceLoad(store: Store<State>, engine: Engine): void {
     for (const context of this.contexts.values()) {
-      context.onTraceLoad(store, engine, viewer);
+      context.onTraceLoad(store, engine);
     }
   }
 
@@ -202,12 +246,7 @@ export class PluginManager {
 
   commands(): Command[] {
     return Array.from(this.contexts.values()).flatMap((ctx) => {
-      const tracePlugin = ctx.tracePlugin;
-      if (tracePlugin && tracePlugin.commands) {
-        return tracePlugin.commands();
-      } else {
-        return [];
-      }
+      return ctx.commands();
     });
   }
 

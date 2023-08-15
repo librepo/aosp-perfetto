@@ -15,6 +15,7 @@
 import {
   Command,
   EngineProxy,
+  NoTraceViewer,
   PluginContext,
   Store,
   TracePlugin,
@@ -105,19 +106,6 @@ class CoreCommands implements TracePlugin {
   commands(): Command[] {
     return [
       {
-        id: 'dev.perfetto.CoreCommands#ToggleLeftSidebar',
-        name: 'Toggle left sidebar',
-        callback: () => {
-          if (this.viewer.sidebar.isVisible()) {
-            this.viewer.sidebar.hide();
-          } else {
-            this.viewer.sidebar.show();
-          }
-        },
-        defaultHotkey: '!Mod+B',
-      },
-
-      {
         id: 'dev.perfetto.CoreCommands#RunQueryAllProcesses',
         name: 'Run query: all processes',
         callback: () => {
@@ -193,11 +181,25 @@ class CoreCommands implements TracePlugin {
   }
 }
 
-function activate(ctx: PluginContext) {
-  ctx.registerTracePluginFactory(CoreCommands);
+function nonTraceCommands(viewer: NoTraceViewer): Command[] {
+  return [{
+    id: 'dev.perfetto.CoreCommands#ToggleLeftSidebar',
+    name: 'Toggle left sidebar',
+    callback: () => {
+      if (viewer.sidebar.isVisible()) {
+        viewer.sidebar.hide();
+      } else {
+        viewer.sidebar.show();
+      }
+    },
+    defaultHotkey: '!Mod+B',
+  }];
 }
 
 export const plugin = {
   pluginId: 'dev.perfetto.CoreCommands',
-  activate,
+  activate(ctx: PluginContext) {
+    ctx.registerTracePluginFactory(CoreCommands);
+    ctx.registerNonTraceCommands(nonTraceCommands);
+  },
 };

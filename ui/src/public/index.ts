@@ -30,9 +30,10 @@ export {
 } from '../common/query_result';
 export {Store} from '../frontend/store';
 
-
-// An imperative API for plugins to change the UI.
-export interface Viewer {
+// An imperative API for plugins to control the UI.
+// This is the limited subset of Viewer which is does not need a trace
+// to be loaded.
+export interface NoTraceViewer {
   // Control of the sidebar.
   sidebar: {
     // Show the sidebar.
@@ -42,7 +43,10 @@ export interface Viewer {
     // Returns true if the sidebar is visble.
     isVisible(): boolean;
   }
+}
 
+// An imperative API for plugins to control the UI.
+export interface Viewer extends NoTraceViewer {
   // Tracks
   tracks: {
     pin(predicate: TrackPredicate): void;
@@ -198,6 +202,8 @@ export interface TrackTags {
   [key: string]: string|undefined;
 }
 
+export type NonTraceCommands = (viewer: NoTraceViewer) => Command[];
+
 // The public API plugins use to extend the UI. This is passed to each
 // plugin via the exposed 'activate' function.
 export interface PluginContext {
@@ -220,6 +226,10 @@ export interface PluginContext {
   // Register a new plugin factory for a plugin whose lifecycle in linked to
   // that of the trace.
   registerTracePluginFactory<T>(pluginFactory: TracePluginFactory<T>): void;
+
+  // Register commands that should be available even when there is no
+  // trace loaded.
+  registerNonTraceCommands(factory: NonTraceCommands): void;
 }
 
 export interface PluginInfo {
