@@ -260,6 +260,11 @@ void TracingMuxerImpl::ProducerImpl::OnTracingSetup() {
   did_setup_tracing_ = true;
   service_->MaybeSharedMemoryArbiter()->SetBatchCommitsDuration(
       shmem_batch_commits_duration_ms_);
+  if (!service_->MaybeSharedMemoryArbiter()->EnableDirectSMBPatching()) {
+    PERFETTO_ELOG(
+        "Failed to enable direct SMB patching: the service does not support "
+        "it.");
+  }
 }
 
 void TracingMuxerImpl::ProducerImpl::OnStartupTracingSetup() {
