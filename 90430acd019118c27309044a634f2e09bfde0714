@@ -33,6 +33,23 @@
       "message": "Nice! This appears to have a positive impact on microbenchmarks, especially when the packet size is similar to the chunk size.\n\nCould I ask you to add an entry to CHANGELOG, in the SDK section? Something like:\n\n```\n* Direct SMB patching is now enabled, if the tracing service supports that (it should, starting from android S). This improves throughput and reduces IPC traffic with the service.\n```",
       "revId": "90430acd019118c27309044a634f2e09bfde0714",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ec9d70_9b3be566",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-15T14:28:25Z",
+      "side": 1,
+      "message": "Primiano, do you know why this wasn\u0027t enabled everywhere originally?",
+      "revId": "90430acd019118c27309044a634f2e09bfde0714",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
