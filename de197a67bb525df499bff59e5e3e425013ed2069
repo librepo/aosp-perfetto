@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad59f56_7fab910a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3c12dc6_5c2aa69e",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 19
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26018cf5_348d3d24",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ba92ff_2dc1d179",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "I\u0027m not sure why these names were used as opposed to something like user_delta_y (the applied table uses applied_delta_y); this was just the name from the colab. Renamed accordingly.",
+      "parentUuid": "26018cf5_348d3d24",
+      "range": {
+        "startLine": 120,
+        "startChar": 11,
+        "endLine": 120,
+        "endChar": 34
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f873379_833e6f80",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-08-14T13:35:10Z",
       "side": 1,
       "message": "Could we add some comments to each step, explaining what we are doing and why?",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 30
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acec8252_71d7cb6d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f873379_833e6f80",
       "range": {
         "startLine": 124,
         "startChar": 0,
@@ -129,6 +201,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2362cb60_782f925c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "From a quick look at some example traces, I think the event_latency_id value for EventLatency slices is only recorded in 118, although the code is included in 117 [patch](https://chromium-review.googlesource.com/c/chromium/src/+/4687269). We\u0027re still getting a fair number of traces from 116 and 117, so I think we may want to keep this calculation as is for now.",
+      "parentUuid": "faad28f2_ee37322b",
+      "range": {
+        "startLine": 130,
+        "startChar": 16,
+        "endLine": 130,
+        "endChar": 49
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc0c218a_63a6278c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 4
@@ -140,6 +236,30 @@
       "writtenOn": "2023-08-14T13:35:10Z",
       "side": 1,
       "message": "What does \"timestamp of the scroll event\" mean? (scroll event has quite a few different timestamps that can be associated with it)",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 71
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ee0d2ab_eb8dea26",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc0c218a_63a6278c",
       "range": {
         "startLine": 183,
         "startChar": 0,
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54653584_039dbc21",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "Done. In the first upload I wanted it all written out so you and Stephen could confirm if the logic looks correct for delta calculations - do we want to have the same logic used for both user and applied?",
+      "parentUuid": "cb7ce066_d6142c11",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 0
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0038c61d_574cadfd",
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f983693c_33040940",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0038c61d_574cadfd",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 100
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4a01bf2_a074596c",
@@ -209,6 +377,30 @@
       "writtenOn": "2023-08-14T13:35:10Z",
       "side": 1,
       "message": "Could we just run it as a part of this query? IMPORT is a no-op if the module has already been imported.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 64
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb311b4b_b2e84339",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-15T15:20:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4a01bf2_a074596c",
       "range": {
         "startLine": 97,
         "startChar": 0,
