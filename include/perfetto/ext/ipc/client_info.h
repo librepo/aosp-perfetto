@@ -18,6 +18,7 @@
 #define INCLUDE_PERFETTO_EXT_IPC_CLIENT_INFO_H_
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/client_identities.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/ipc/basic_types.h"
 
@@ -29,10 +30,11 @@ class ClientInfo {
  public:
   ClientInfo() = default;
   ClientInfo(ClientID client_id, uid_t uid, pid_t pid)
-      : client_id_(client_id), uid_(uid), pid_(pid) {}
+      : client_id_(client_id), client_identities_(uid, pid) {}
 
   bool operator==(const ClientInfo& other) const {
-    return (client_id_ == other.client_id_ && uid_ == other.uid_);
+    return (client_id_ == other.client_id_ &&
+            client_identities() == other.client_identities());
   }
   bool operator!=(const ClientInfo& other) const { return !(*this == other); }
 
@@ -47,16 +49,20 @@ class ClientInfo {
   // A monotonic counter.
   ClientID client_id() const { return client_id_; }
 
+  const base::ClientIdentities& client_identities() const {
+    return client_identities_;
+  }
+
   // Posix User ID. Comes from the kernel, can be trusted.
-  uid_t uid() const { return uid_; }
+  uid_t uid() const { return client_identities_.uid(); }
 
   // Posix process ID. Comes from the kernel and can be trusted.
-  int32_t pid() const { return pid_; }
+  int32_t pid() const { return client_identities_.pid(); }
 
  private:
   ClientID client_id_ = 0;
-  uid_t uid_ = kInvalidUid;
-  pid_t pid_ = base::kInvalidPid;
+
+  base::ClientIdentities client_identities_;
 };
 
 }  // namespace ipc

@@ -48,8 +48,8 @@ std::unique_ptr<ProducerEndpoint> InProcessTracingBackend::ConnectProducer(
     const ConnectProducerArgs& args) {
   PERFETTO_DCHECK(args.task_runner->RunsTasksOnCurrentThread());
   return GetOrCreateService(args.task_runner)
-      ->ConnectProducer(args.producer, /*uid=*/0, /*pid=*/0, args.producer_name,
-                        args.shmem_size_hint_bytes,
+      ->ConnectProducer(args.producer, {/*uid=*/0, /*pid=*/0},
+                        args.producer_name, args.shmem_size_hint_bytes,
                         /*in_process=*/true,
                         TracingService::ProducerSMBScrapingMode::kEnabled,
                         args.shmem_page_size_hint_bytes);
