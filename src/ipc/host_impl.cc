@@ -285,6 +285,7 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
 
   auto peer_uid = client->GetPosixPeerUid();
   auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
+  // TODO Don't re-generate the hostname on each method invocation.
   service->client_info_ =
       ClientInfo(client->id, peer_uid, client->GetLinuxPeerPid());
   service->received_fd_ = &client->received_fd;
