@@ -25,8 +25,27 @@ export interface Color {
   a?: number;
 }
 
+export enum ColorMode {
+  RAW,
+  COLOR_TO_STRING,
+}
+
+export const RED_COLOR: Color = {
+  c: 'red',
+  h: 4,
+  s: 90,
+  l: 58,
+};
+
+export const DEEP_RED_COLOR: Color = {
+  c: '#880808',
+  h: 136,
+  s: 8,
+  l: 8,
+};
+
 const MD_PALETTE: Color[] = [
-  {c: 'red', h: 4, s: 90, l: 58},
+  RED_COLOR,
   {c: 'pink', h: 340, s: 82, l: 52},
   {c: 'purple', h: 291, s: 64, l: 42},
   {c: 'deep purple', h: 262, s: 52, l: 47},
@@ -66,7 +85,7 @@ export function hueForCpu(cpu: number): number {
   return (128 + (32 * cpu)) % 256;
 }
 
-const DESAT_RED: Color = {
+export const DESAT_RED: Color = {
   c: 'desat red',
   h: 3,
   s: 30,
@@ -189,4 +208,17 @@ export function colorToStr(color: Color) {
 
 export function colorCompare(x: Color, y: Color) {
   return (x.h - y.h) || (x.s - y.s) || (x.l - y.l);
+}
+
+export function getColorForChromeSlice(
+    sliceName: string, hasFocus: boolean|null): Color {
+  const name = sliceName.replace(/( )?\d+/g, '');
+  const [hue, saturation, lightness] = hslForSlice(name, hasFocus);
+
+  return {
+    c: cachedHsluvToHex(hue, saturation, lightness),
+    h: hue,
+    s: saturation,
+    l: lightness,
+  };
 }
