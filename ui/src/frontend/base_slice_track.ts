@@ -17,6 +17,7 @@ import {Actions} from '../common/actions';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
 import {
   colorCompare,
+  ColorMode,
   colorToStr,
   UNEXPECTED_PINK_COLOR,
 } from '../common/colorizer';
@@ -32,6 +33,7 @@ import {raf} from '../core/raf_scheduler';
 
 import {checkerboardExcept} from './checkerboard';
 import {globals} from './globals';
+import {cachedHsluvToHex} from './hsluv_cache';
 import {Slice} from './slice';
 import {DEFAULT_SLICE_LAYOUT, SliceLayout} from './slice_layout';
 import {constraintsToQuerySuffix} from './sql_utils';
@@ -178,6 +180,8 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
                                                    BaseSliceTrackTypes> extends
     Track<T['config']> {
   protected sliceLayout: SliceLayout = {...DEFAULT_SLICE_LAYOUT};
+
+  protected colorMode: ColorMode = ColorMode.COLOR_TO_STRING;
 
   // This is the over-skirted cached bounds:
   private slicesKey: CacheKey = CacheKey.zero();
@@ -401,7 +405,11 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
     for (const slice of vizSlicesByColor) {
       if (slice.color !== lastColor) {
         lastColor = slice.color;
-        ctx.fillStyle = colorToStr(slice.color);
+        if (this.colorMode == ColorMode.RAW) {
+          ctx.fillStyle = slice.color.c;
+        } else {
+          ctx.fillStyle = colorToStr(slice.color);
+        }
       }
       const y = padding + slice.depth * (sliceHeight + rowSpacing);
       if (slice.flags & SLICE_FLAGS_INSTANT) {
@@ -461,7 +469,12 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       const slice = this.selectedSlice;
       const color = slice.color;
       const y = padding + slice.depth * (sliceHeight + rowSpacing);
-      ctx.strokeStyle = `hsl(${color.h}, ${color.s}%, 30%)`;
+      if (this.colorMode == ColorMode.RAW) {
+        ctx.strokeStyle = cachedHsluvToHex(color.h, 100, 10);
+      } else {
+        ctx.strokeStyle = `hsl(${color.h}, ${color.s}%, 30%)`;
+      }
+
       ctx.beginPath();
       const THICKNESS = 3;
       ctx.lineWidth = THICKNESS;
