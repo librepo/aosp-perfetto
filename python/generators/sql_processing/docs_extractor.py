@@ -54,6 +54,7 @@ class DocsExtractor:
   def extract(self) -> List[Extract]:
     extracted = []
     extracted += self._extract_for_kind(ObjKind.table_view)
+    extracted += self._extract_for_kind(ObjKind.perfetto_table)
     extracted += self._extract_for_kind(ObjKind.function)
     extracted += self._extract_for_kind(ObjKind.view_function)
     return extracted

@@ -70,12 +70,14 @@ FUNCTION_RETURN_PATTERN = fr'^\s*({TYPE})\s+({ANY_WORDS})'
 
 class ObjKind(str, Enum):
   table_view = 'table_view'
+  perfetto_table = 'table'
   function = 'function'
   view_function = 'view_function'
 
 
 PATTERN_BY_KIND = {
     ObjKind.table_view: CREATE_TABLE_VIEW_PATTERN,
+    ObjKind.perfetto_table: CREATE_PERFETTO_TABLE_PATTERN,
     ObjKind.function: CREATE_FUNCTION_PATTERN,
     ObjKind.view_function: CREATE_VIEW_FUNCTION_PATTERN,
 }
