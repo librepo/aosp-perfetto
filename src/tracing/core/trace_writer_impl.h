@@ -66,7 +66,10 @@ class TraceWriterImpl : public TraceWriter,
     return protobuf_stream_writer_.written();
   }
 
-  void ResetChunkForTesting() { cur_chunk_ = SharedMemoryABI::Chunk(); }
+  void ResetChunkForTesting() {
+    cur_chunk_ = SharedMemoryABI::Chunk();
+    cur_chunk_packet_count_inflated_ = false;
+  }
   bool drop_packets_for_testing() const { return drop_packets_; }
 
  private:
@@ -76,6 +79,10 @@ class TraceWriterImpl : public TraceWriter,
   // ScatteredStreamWriter::Delegate implementation.
   protozero::ContiguousMemoryRange GetNewBuffer() override;
   uint8_t* AnnotatePatch(uint8_t*) override;
+
+  // Returns |cur_chunk_| (for which is_valid() must be true) to the
+  // |shmem_arbiter|.
+  void ReturnCompletedChunk();
 
   // The per-producer arbiter that coordinates access to the shared memory
   // buffer from several threads.
@@ -100,6 +107,11 @@ class TraceWriterImpl : public TraceWriter,
 
   // The chunk we are holding onto (if any).
   SharedMemoryABI::Chunk cur_chunk_;
+
+  // Set to true if `cur_chunk_` has a packet counter that's inflated by one.
+  // The count may be inflated to convince the tracing service scraping logic
+  // that the last packet has been completed.
+  bool cur_chunk_packet_count_inflated_ = false;
 
   // Passed to protozero message to write directly into |cur_chunk_|. It
   // keeps track of the write pointer. It calls us back (GetNewBuffer()) when

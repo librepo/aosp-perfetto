@@ -179,6 +179,28 @@ class TraceWriterImplTest : public AlignedBufferTest {
     return packets;
   }
 
+  struct ChunkInABI {
+    size_t page_idx;
+    uint32_t page_layout;
+    size_t chunk_idx;
+  };
+  std::optional<ChunkInABI> GetFirstChunkBeingWritten() {
+    SharedMemoryABI* abi = arbiter_->shmem_abi_for_testing();
+    for (size_t page_idx = 0; page_idx < abi->num_pages(); page_idx++) {
+      uint32_t page_layout = abi->GetPageLayout(page_idx);
+      size_t num_chunks = SharedMemoryABI::GetNumChunksForLayout(page_layout);
+      for (size_t chunk_idx = 0; chunk_idx < num_chunks; chunk_idx++) {
+        SharedMemoryABI::ChunkState chunk_state =
+            abi->GetChunkState(page_idx, chunk_idx);
+        if (chunk_state != SharedMemoryABI::kChunkBeingWritten) {
+          continue;
+        }
+        return ChunkInABI{page_idx, page_layout, chunk_idx};
+      }
+    }
+    return std::nullopt;
+  }
+
   SharedMemoryABI::PageLayout default_layout_;
   CommitDataRequest last_commit_;
   ProducerEndpoint::CommitDataCallback last_commit_callback_;
@@ -479,6 +501,87 @@ TEST_P(TraceWriterImplTest, MixManualTakeAndMessage) {
                       encoded_size + std::string(chunk_size, 'x'),
                   std::string("PACKET_3_") + std::string("\xFF\xFF\xFF\xFF") +
                       std::string(chunk_size, 'x')));
+}
+
+TEST_P(TraceWriterImplTest, MessageHandleDestroyedPacketScrapable) {
+  const BufferID kBufId = 42;
+
+  std::unique_ptr<TraceWriter> writer = arbiter_->CreateTraceWriter(kBufId);
+
+  auto packet = writer->NewTracePacket();
+  packet->set_for_testing()->set_str("packet1");
+
+  std::optional<ChunkInABI> chunk_in_abi = GetFirstChunkBeingWritten();
+  ASSERT_TRUE(chunk_in_abi.has_value());
+
+  auto* abi = arbiter_->shmem_abi_for_testing();
+  SharedMemoryABI::Chunk chunk =
+      abi->GetChunkUnchecked(chunk_in_abi->page_idx, chunk_in_abi->page_layout,
+                             chunk_in_abi->chunk_idx);
+  ASSERT_TRUE(chunk.is_valid());
+
+  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
+            SharedMemoryABI::ChunkState::kChunkBeingWritten);
+  packet = protozero::MessageHandle<protos::pbzero::TracePacket>();
+
+  // Without calling FinshTracePacket explicitly, the packet will not be visible
+  // to the scraper.
+  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
+            SharedMemoryABI::ChunkState::kChunkBeingWritten);
+
+  writer.reset();
+
+  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
+            SharedMemoryABI::ChunkState::kChunkComplete);
+}
+
+TEST_P(TraceWriterImplTest, FinishTracePacketScrapable) {
+  const BufferID kBufId = 42;
+
+  std::unique_ptr<TraceWriter> writer = arbiter_->CreateTraceWriter(kBufId);
+
+  {
+    protos::pbzero::TestEvent test_event;
+    protozero::MessageArena arena;
+    ScatteredStreamWriter* sw = writer->NewTracePacket().TakeStreamWriter();
+    uint8_t data[protozero::proto_utils::kMaxTagEncodedSize];
+    uint8_t* data_end = protozero::proto_utils::WriteVarInt(
+        protozero::proto_utils::MakeTagLengthDelimited(
+            protos::pbzero::TracePacket::kForTestingFieldNumber),
+        data);
+    sw->WriteBytes(data, static_cast<size_t>(data_end - data));
+    test_event.Reset(sw, &arena);
+    test_event.set_size_field(
+        sw->ReserveBytes(protozero::proto_utils::kMessageLengthFieldSize));
+    test_event.set_str("payload1");
+  }
+
+  std::optional<ChunkInABI> chunk_in_abi = GetFirstChunkBeingWritten();
+  ASSERT_TRUE(chunk_in_abi.has_value());
+
+  auto* abi = arbiter_->shmem_abi_for_testing();
+  SharedMemoryABI::Chunk chunk =
+      abi->GetChunkUnchecked(chunk_in_abi->page_idx, chunk_in_abi->page_layout,
+                             chunk_in_abi->chunk_idx);
+  ASSERT_TRUE(chunk.is_valid());
+
+  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
+            SharedMemoryABI::ChunkState::kChunkBeingWritten);
+  writer->FinishTracePacket();
+
+  EXPECT_EQ(chunk.header()->packets.load().count, 2);
+  EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
+            SharedMemoryABI::ChunkState::kChunkBeingWritten);
+
+  writer.reset();
+
+  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
+            SharedMemoryABI::ChunkState::kChunkComplete);
 }
 
 TEST_P(TraceWriterImplTest, FragmentingPacketWithProducerAndServicePatching) {

@@ -416,16 +416,25 @@ class SharedMemoryABI {
       return packets.count;
     }
 
-    // Increases |packets.count| to the given |packet_count|, but only if
-    // |packet_count| is larger than the current value of |packets.count|.
-    // Returns the new packet count. Same atomicity guarantees as
-    // IncrementPacketCount().
-    uint16_t IncreasePacketCountTo(uint16_t packet_count) {
+    // Decreases |packets.count| with release semantics. A trace writer can
+    // inflate the packet count in order to facilitate scraping: this method
+    // decrements the packet count so that it reflects the actual number of
+    // packets in the chunk (this is usually called before marking the chunk as
+    // kChunkComplete). Returns the new packet count. The increment is atomic
+    // but NOT race-free (i.e. no CAS). Only the Producer is supposed to perform
+    // this decrement, and it's supposed to do that in a thread-safe way
+    // (holding a lock). A Chunk cannot be shared by multiple Producer threads
+    // without locking. The packet count is cleared by TryAcquireChunk(), when
+    // passing the new header for the chunk.
+    uint16_t DecrementInflatedPacketCount() {
       ChunkHeader* chunk_header = header();
       auto packets = chunk_header->packets.load(std::memory_order_relaxed);
-      if (packets.count < packet_count)
-        packets.count = packet_count;
+      packets.count--;
       chunk_header->packets.store(packets, std::memory_order_release);
+      // TODO(ddiproietto): If scraping happens after this, the last packet will
+      // not be considered (until the chunk is marked as kChunkComplete, but
+      // that will happen later and it cannot happen atomically anyway). Add a
+      // flag so that the tracing service can understand this situation.
       return packets.count;
     }
 
