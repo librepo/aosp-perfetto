@@ -16,6 +16,24 @@
       "message": "Not sure why we need to separate CREATE PERFETTO TABLE from CREATE TABLE. Isn\u0027t it a matter of adding PERFETTO as an optional keyword?",
       "revId": "411792bc7c4ff3d75bf08abcffee00dd8261ee81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512b14e7_72a74258",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-16T20:17:17Z",
+      "side": 1,
+      "message": "It would work, sure, but I don\u0027t think it would be cleaner - this is not really a random key word and also with it it is always a TABLE and it\u0027s never USING. If you really think it would be worth it and not even messier then I\u0027d add it",
+      "parentUuid": "0d010664_8e9d33ea",
+      "revId": "411792bc7c4ff3d75bf08abcffee00dd8261ee81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
