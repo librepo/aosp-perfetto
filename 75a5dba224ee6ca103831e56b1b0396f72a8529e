@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ab689a4d_1b3c51cf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:31:22Z",
+      "side": 1,
+      "message": "Side side question @mekk don\u0027t we already have a metric to compute these? Should we be redefining it here and removing it from elsewhere? (I.E. porting it into the stdlib rather than reimplementing?)",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bf10bb8_19cce16a",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 6
