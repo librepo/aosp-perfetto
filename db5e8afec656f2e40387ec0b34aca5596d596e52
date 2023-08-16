@@ -85,6 +85,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "227609f7_66a24f1e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T09:53:13Z",
+      "side": 1,
+      "message": "Lets talk currently it says EventLatency on Janky Interval after switching from original EventLatency, and I don\u0027t think this is clear at all.\n\nSaying \"EventLatency in context of ScrollUpdates\" clearly tells you what you are going to see around it.\n\nWe could try to do something else but we should be descriptive.\n\n\"See ScrollLatency in context with other displayed scroll Latencies\" perhaps?",
+      "parentUuid": "95a7d415_5cbaa913",
+      "range": {
+        "startLine": 115,
+        "startChar": 47,
+        "endLine": 115,
+        "endChar": 68
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df1758f5_90484fef",
         "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
         "patchSetId": 3
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "Can a jank interval be associated with multiple event latencies?",
       "parentUuid": "df1758f5_90484fef",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 62
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1b60f2_f4f2dae5",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T09:53:13Z",
+      "side": 1,
+      "message": "No but the \"max delay\" is not unique per scroll (there could be two with the same delay, currently we just pick one).\n\nIf we want to continue to just pick one we could say \"sample jank interval\" to make it clear we\u0027re just going to one of the possible maximum delays?",
+      "parentUuid": "28c6f894_430534fe",
       "range": {
         "startLine": 120,
         "startChar": 0,
