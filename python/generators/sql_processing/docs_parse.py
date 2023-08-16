@@ -179,6 +179,7 @@ class TableOrView:
 
 class TableViewDocParser(AbstractDocParser):
   """Parses documentation for CREATE TABLE and CREATE VIEW statements."""
+  # TODO(/282729872): Remove after full migration to CREATE PERFETTO TABLE
 
   def __init__(self, path: str, module: str):
     super().__init__(path, module)
@@ -194,6 +195,28 @@ class TableViewDocParser(AbstractDocParser):
     return TableOrView(
         name=self._parse_name(),
         type=doc.obj_match[0],
+        desc=self._parse_desc_not_empty(doc.description),
+        cols=self._parse_columns(doc.annotations, ''),
+    )
+
+
+class TableDocParser(AbstractDocParser):
+  """Parses documentation for CREATE PERFETTO TABLE statements."""
+
+  def __init__(self, path: str, module: str):
+    super().__init__(path, module)
+
+  def parse(self, doc: DocsExtractor.Extract) -> Optional[TableOrView]:
+    assert doc.obj_kind == ObjKind.perfetto_table
+
+    self.name = doc.obj_match[0]
+    if is_internal(self.name):
+      return None
+
+    self._validate_only_contains_annotations(doc.annotations, {'@column'})
+    return TableOrView(
+        name=self._parse_name(),
+        type='TABLE',
         desc=self._parse_desc_not_empty(doc.description),
         cols=self._parse_columns(doc.annotations, ''),
     )
@@ -317,6 +340,12 @@ def parse_file(path: str, sql: str) -> ParsedFile:
   for doc in docs:
     if doc.obj_kind == ObjKind.table_view:
       parser = TableViewDocParser(path, module_name)
+      res = parser.parse(doc)
+      if res:
+        table_views.append(res)
+      errors += parser.errors
+    if doc.obj_kind == ObjKind.perfetto_table:
+      parser = TableDocParser(path, module_name)
       res = parser.parse(doc)
       if res:
         table_views.append(res)
