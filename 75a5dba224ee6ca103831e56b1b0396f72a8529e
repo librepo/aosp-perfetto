@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad4ee62_a1a0e53d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:28:19Z",
+      "side": 1,
+      "message": "A couple thoughts\n\n1)\nFeature request we should shade areas of the graph that have janks: https://screenshot.googleplex.com/5R8cUuMFgzMGE3X\n\nThis allows people to visually match the trace to the frames based on janks.\n\n\n2) \n\nFeature request on hover we should highlight/focus (the thick selected box) around the associated EventLatency: https://screenshot.googleplex.com/66Ncafe33rVf3vN\n\nAgain this allows people to visually match the trace to the frames even with janks.\n\n3)\nWhen they click on the frames it should jump to the EventLatency: https://screenshot.googleplex.com/66Ncafe33rVf3vN\n\n\n4)\nA little more description on this graph for new users:\nhttps://screenshot.googleplex.com/yWRbetp5S4iiVm8",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bf10bb8_19cce16a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:28:19Z",
+      "side": 1,
+      "message": "You also need to extract if it was displayed on the screen see other metrics as other metrics do to figure out if it is coalesced or not.",
+      "range": {
+        "startLine": 125,
+        "startChar": 52,
+        "endLine": 126,
+        "endChar": 70
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2ef032_8d8d090f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:28:19Z",
+      "side": 1,
+      "message": "Is this actually the data directly from the MotionEvent or is this after Chrome has computed the delta?\n\nI.E. is this actually the \"user offset\" or chrome\u0027s idea of the user offset?\n\n@mekk@google.com",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5305c886_552b5279",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:28:19Z",
+      "side": 1,
+      "message": "Why a Table and not a view?",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5540df6f_e2e17168",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:28:19Z",
+      "side": 1,
+      "message": "Why a table and not a view?",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 12
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62081607_99a9c319",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:28:19Z",
+      "side": 1,
+      "message": "Should this be a separate stdlib file?\n\nI.E.\n\nchrome_scroll_deltas? Or is the goal to have all tables related to scrolling in a single chrome_scrolls.sql",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 12
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

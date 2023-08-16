@@ -225,6 +225,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1aca7d11_c9b5cbfb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-16T10:28:19Z",
+      "side": 1,
+      "message": "117 has the event no? https://chromiumdash.appspot.com/commits?commit\u003deef087c8fa9d527d2110cf62552dd3af41ad7760\u0026platform\u003dAndroid\n\nAnd 117 just went to beta today so all new traces besides stable will have it.\n\nSince we don\u0027t really collect traces from other channels it is probably around now we can start migrating to.\n\nWe could also wait 4 more weeks for 117 to go to stable if we wanted to be fully sure, but I think we\u0027re probably fine.",
+      "parentUuid": "2362cb60_782f925c",
+      "range": {
+        "startLine": 130,
+        "startChar": 16,
+        "endLine": 130,
+        "endChar": 49
+      },
+      "revId": "de197a67bb525df499bff59e5e3e425013ed2069",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fc0c218a_63a6278c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 4
