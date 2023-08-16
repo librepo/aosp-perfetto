@@ -323,6 +323,10 @@ class SharedMemoryABI {
       // if the chunk is marked as kChunkComplete) that need to be patched
       // out-of-band before the chunk can be read.
       kChunkNeedsPatching = 1 << 2,
+
+      // This is only meaningful if the chunk is marked as kChunkBeingWritten.
+      // If set, the last packet in Packets::count can be considered complete.
+      kLastPacketComplete = 1 << 3,
     };
 
     struct Packets {
@@ -331,7 +335,7 @@ class SharedMemoryABI {
       // monotonically updated by the Producer with release store semantic when
       // the packet at position |count| is started. This last packet may not be
       // considered complete until |count| is incremented for the subsequent
-      // packet or the chunk is completed.
+      // packet or the chunk is completed or kLastPacketComplete is set.
       uint16_t count : 10;
       static constexpr size_t kMaxCount = (1 << 10) - 1;
 
@@ -414,6 +418,7 @@ class SharedMemoryABI {
       ChunkHeader* chunk_header = header();
       auto packets = chunk_header->packets.load(std::memory_order_relaxed);
       packets.count++;
+      packets.flags = packets.flags & ~ChunkHeader::Flags::kLastPacketComplete;
       chunk_header->packets.store(packets, std::memory_order_release);
       return packets.count;
     }
