@@ -24,6 +24,7 @@
 #include <vector>
 
 #include "perfetto/base/export.h"
+#include "perfetto/ext/base/client_identities.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/sys_types.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -347,8 +348,7 @@ class PERFETTO_EXPORT_COMPONENT TracingService {
   // connected.
   virtual std::unique_ptr<ProducerEndpoint> ConnectProducer(
       Producer*,
-      uid_t uid,
-      pid_t pid,
+      const base::ClientIdentities& client_identities,
       const std::string& name,
       size_t shared_memory_size_hint_bytes = 0,
       bool in_process = false,
