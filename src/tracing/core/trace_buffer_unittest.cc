@@ -793,24 +793,24 @@ TEST_F(TraceBufferTest, Fragments_PreserveUID) {
   TraceBuffer::PacketSequenceProperties sequence_properties;
   ASSERT_THAT(ReadPacket(&sequence_properties),
               ElementsAre(FakePacketFragment(10, 'a')));
-  ASSERT_EQ(11u, sequence_properties.producer_uid_trusted);
+  ASSERT_EQ(11u, sequence_properties.producer_uid_trusted());
 
   ASSERT_THAT(
       ReadPacket(&sequence_properties),
       ElementsAre(FakePacketFragment(10, 'b'), FakePacketFragment(10, 'e')));
-  ASSERT_EQ(11u, sequence_properties.producer_uid_trusted);
+  ASSERT_EQ(11u, sequence_properties.producer_uid_trusted());
 
   ASSERT_THAT(ReadPacket(&sequence_properties),
               ElementsAre(FakePacketFragment(10, 'f')));
-  ASSERT_EQ(11u, sequence_properties.producer_uid_trusted);
+  ASSERT_EQ(11u, sequence_properties.producer_uid_trusted());
 
   ASSERT_THAT(ReadPacket(&sequence_properties),
               ElementsAre(FakePacketFragment(10, 'c')));
-  ASSERT_EQ(22u, sequence_properties.producer_uid_trusted);
+  ASSERT_EQ(22u, sequence_properties.producer_uid_trusted());
 
   ASSERT_THAT(ReadPacket(&sequence_properties),
               ElementsAre(FakePacketFragment(10, 'd')));
-  ASSERT_EQ(22u, sequence_properties.producer_uid_trusted);
+  ASSERT_EQ(22u, sequence_properties.producer_uid_trusted());
 
   ASSERT_THAT(ReadPacket(), IsEmpty());
 }
@@ -993,7 +993,7 @@ TEST_F(TraceBufferTest, Malicious_ZeroSizedChunk) {
 
   uint8_t valid_ptr = 0;
   trace_buffer()->CopyChunkUntrusted(
-      ProducerID(1), uid_t(0), pid_t(0), WriterID(1), ChunkID(1),
+      ProducerID(1), {uid_t(0), pid_t(0)}, WriterID(1), ChunkID(1),
       1 /* num packets */, 0 /* flags */, true /* chunk_complete */, &valid_ptr,
       sizeof(valid_ptr));
 
@@ -1099,7 +1099,7 @@ TEST_F(TraceBufferTest, Malicious_VarintHeaderTooBig) {
   chunk.insert(chunk.end(), 128 - sizeof(ChunkRecord), 0xff);
   chunk.back() = 0x7f;
   trace_buffer()->CopyChunkUntrusted(
-      ProducerID(4), uid_t(0), pid_t(0), WriterID(1), ChunkID(1),
+      ProducerID(4), {uid_t(0), pid_t(0)}, WriterID(1), ChunkID(1),
       1 /* num packets */, 0 /* flags*/, true /* chunk_complete */,
       chunk.data(), chunk.size());
 
@@ -1125,7 +1125,7 @@ TEST_F(TraceBufferTest, Malicious_JumboVarint) {
   chunk.back() = 0x7f;
   for (int i = 0; i < 3; i++) {
     trace_buffer()->CopyChunkUntrusted(
-        ProducerID(1), uid_t(0), pid_t(0), WriterID(1), ChunkID(1),
+        ProducerID(1), {uid_t(0), pid_t(0)}, WriterID(1), ChunkID(1),
         1 /* num packets */, 0 /* flags */, true /* chunk_complete */,
         chunk.data(), chunk.size());
   }
