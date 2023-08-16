@@ -37,6 +37,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d1c50ad8_e4872b64",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-08-16T10:55:26Z",
+      "side": 1,
+      "message": "Yes, this is defined here, https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql;l\u003d28?q\u003dchrome_scroll_jank_v3.\n\nWe could probably re-use definitions.",
+      "parentUuid": "ab689a4d_1b3c51cf",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "880cc2de_8e83db4c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-08-16T10:55:26Z",
+      "side": 1,
+      "message": "This is already done here https://cs.android.com/android/platform/superproject/+/master:external/perfetto/src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql;l\u003d30?q\u003dchrome_scroll_jank_v3",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fe0fa47_b1d80bfe",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-08-16T10:55:26Z",
+      "side": 1,
+      "message": "Why is this called ```event_latency``` while it\u0027s in fact ```InputLatency```",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4bf10bb8_19cce16a",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 6
@@ -71,6 +135,30 @@
       "writtenOn": "2023-08-16T10:28:19Z",
       "side": 1,
       "message": "Is this actually the data directly from the MotionEvent or is this after Chrome has computed the delta?\n\nI.E. is this actually the \"user offset\" or chrome\u0027s idea of the user offset?\n\n@mekk@google.com",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6099db_933e2420",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-08-16T10:55:26Z",
+      "side": 1,
+      "message": "This is not an offset, this is a pure delta coming from ```scroll_deltas.original_delta_y```, to my knowledge, this is raw delta from a finger position perspective, but chrome does some calculations to get ```current - previous```",
+      "parentUuid": "1c2ef032_8d8d090f",
       "range": {
         "startLine": 157,
         "startChar": 0,
