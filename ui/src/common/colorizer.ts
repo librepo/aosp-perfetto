@@ -25,6 +25,25 @@ export interface Color {
   a?: number;
 }
 
+export enum ColorMode {
+  RAW,
+  COLOR_TO_STRING,
+}
+
+export const RED_COLOR: Color = {
+  c: '#C41E3A',
+  h: 196,
+  s: 30,
+  l: 58,
+};
+
+export const DEEP_RED_COLOR: Color = {
+  c: '#880808',
+  h: 136,
+  s: 8,
+  l: 8,
+};
+
 const MD_PALETTE: Color[] = [
   {c: 'red', h: 4, s: 90, l: 58},
   {c: 'pink', h: 340, s: 82, l: 52},
@@ -189,4 +208,17 @@ export function colorToStr(color: Color) {
 
 export function colorCompare(x: Color, y: Color) {
   return (x.h - y.h) || (x.s - y.s) || (x.l - y.l);
+}
+
+export function getColorForChromeSlice(
+    sliceName: string, hasFocus: boolean|null): Color {
+  const name = sliceName.replace(/( )?\d+/g, '');
+  const [hue, saturation, lightness] = hslForSlice(name, hasFocus);
+
+  return {
+    c: cachedHsluvToHex(hue, saturation, lightness),
+    h: hue,
+    s: saturation,
+    l: lightness,
+  };
 }
