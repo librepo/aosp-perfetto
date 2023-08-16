@@ -377,6 +377,10 @@ void TraceWriterImpl::FinishTracePacket() {
   cur_packet_->Reset(&protobuf_stream_writer_);
   cur_packet_->Finalize();  // To avoid the CHECK in NewTracePacket().
 
+  if (cur_chunk_.is_valid()) {
+    cur_chunk_.SetFlag(ChunkHeader::kLastPacketComplete);
+  }
+
   // Send any completed patches to the service to facilitate trace data
   // recovery by the service. This should only happen when we're completing
   // the first packet in a chunk which was a continuation from the previous
