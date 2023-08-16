@@ -39,6 +39,30 @@
       },
       "revId": "a0f14aa37985d296d9718a67cf7766f04c953345",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c928bc2e_e075ac0d",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-16T12:03:42Z",
+      "side": 1,
+      "message": "I think it makes sense to keep the name for now, since this function is deprecated.\n\nEnableDirectSMBPatching() was used from the producer to tell us that they wanted direct patching (if the service supported it). Now we assume that the producer always wants that.\n\nOnce we remove a call from chromium, we can remove the function all together (it is in ext/ after all).",
+      "parentUuid": "6b8fd826_0d30d733",
+      "range": {
+        "startLine": 471,
+        "startChar": 9,
+        "endLine": 471,
+        "endChar": 33
+      },
+      "revId": "a0f14aa37985d296d9718a67cf7766f04c953345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
