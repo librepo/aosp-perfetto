@@ -96,7 +96,7 @@ void BuiltinProducer::ConnectInProcess(TracingService* svc) {
   const pid_t cur_proc_id = base::GetProcessId();
 #endif
   endpoint_ = svc->ConnectProducer(
-      this, base::GetCurrentUserId(), cur_proc_id, "traced",
+      this, {base::GetCurrentUserId(), cur_proc_id}, "traced",
       /*shared_memory_size_hint_bytes=*/16 * 1024, /*in_process=*/true,
       TracingService::ProducerSMBScrapingMode::kDisabled,
       /*shared_memory_page_size_hint_bytes=*/4096);

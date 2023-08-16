@@ -32,6 +32,7 @@
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/circular_queue.h"
+#include "perfetto/ext/base/client_identities.h"
 #include "perfetto/ext/base/periodic_task.h"
 #include "perfetto/ext/base/uuid.h"
 #include "perfetto/ext/base/weak_ptr.h"
@@ -96,8 +97,7 @@ class TracingServiceImpl : public TracingService {
   class ProducerEndpointImpl : public TracingService::ProducerEndpoint {
    public:
     ProducerEndpointImpl(ProducerID,
-                         uid_t uid,
-                         pid_t pid,
+                         const base::ClientIdentities& client_identities,
                          TracingServiceImpl*,
                          base::TaskRunner*,
                          Producer*,
@@ -151,8 +151,11 @@ class TracingServiceImpl : public TracingService {
       return std::nullopt;
     }
 
-    uid_t uid() const { return uid_; }
-    pid_t pid() const { return pid_; }
+    uid_t uid() const { return client_identities_.uid(); }
+    pid_t pid() const { return client_identities_.pid(); }
+    const base::ClientIdentities& client_identities() const {
+      return client_identities_;
+    }
 
    private:
     friend class TracingServiceImpl;
@@ -162,8 +165,7 @@ class TracingServiceImpl : public TracingService {
     ProducerEndpointImpl& operator=(const ProducerEndpointImpl&) = delete;
 
     ProducerID const id_;
-    const uid_t uid_;
-    const pid_t pid_;
+    base::ClientIdentities client_identities_;
     TracingServiceImpl* const service_;
     base::TaskRunner* const task_runner_;
     Producer* producer_;
@@ -276,8 +278,7 @@ class TracingServiceImpl : public TracingService {
   void UpdateDataSource(ProducerID, const DataSourceDescriptor&);
   void UnregisterDataSource(ProducerID, const std::string& name);
   void CopyProducerPageIntoLogBuffer(ProducerID,
-                                     uid_t,
-                                     pid_t,
+                                     const base::ClientIdentities&,
                                      WriterID,
                                      ChunkID,
                                      BufferID,
@@ -338,8 +339,7 @@ class TracingServiceImpl : public TracingService {
   // Service implementation.
   std::unique_ptr<TracingService::ProducerEndpoint> ConnectProducer(
       Producer*,
-      uid_t uid,
-      pid_t pid,
+      const base::ClientIdentities& client_identities,
       const std::string& producer_name,
       size_t shared_memory_size_hint_bytes = 0,
       bool in_process = false,

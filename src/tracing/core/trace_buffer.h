@@ -26,6 +26,7 @@
 #include <tuple>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/client_identities.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/paged_memory.h"
 #include "perfetto/ext/base/thread_annotations.h"
@@ -159,9 +160,15 @@ class TraceBuffer {
   // Identifiers that are constant for a packet sequence.
   struct PacketSequenceProperties {
     ProducerID producer_id_trusted;
-    uid_t producer_uid_trusted;
-    pid_t producer_pid_trusted;
+    base::ClientIdentities client_identities_trusted;
     WriterID writer_id;
+
+    uid_t producer_uid_trusted() const {
+      return client_identities_trusted.uid();
+    }
+    pid_t producer_pid_trusted() const {
+      return client_identities_trusted.pid();
+    }
   };
 
   // Holds the "used chunk" stats for each <Producer, Writer> tuple.
@@ -203,16 +210,17 @@ class TraceBuffer {
   // |chunk_complete = true|, e.g. after a producer's commit.
   //
   // TODO(eseckler): Pass in a PacketStreamProperties instead of individual IDs.
-  void CopyChunkUntrusted(ProducerID producer_id_trusted,
-                          uid_t producer_uid_trusted,
-                          pid_t producer_pid_trusted,
-                          WriterID writer_id,
-                          ChunkID chunk_id,
-                          uint16_t num_fragments,
-                          uint8_t chunk_flags,
-                          bool chunk_complete,
-                          const uint8_t* src,
-                          size_t size);
+  void CopyChunkUntrusted(
+      ProducerID producer_id_trusted,
+      const base::ClientIdentities& client_identities_trusted,
+
+      WriterID writer_id,
+      ChunkID chunk_id,
+      uint16_t num_fragments,
+      uint8_t chunk_flags,
+      bool chunk_complete,
+      const uint8_t* src,
+      size_t size);
   // Applies a batch of |patches| to the given chunk, if the given chunk is
   // still in the buffer. Does nothing if the given ChunkID is gone.
   // Returns true if the chunk has been found and patched, false otherwise.
@@ -407,11 +415,9 @@ class TraceBuffer {
               uint16_t _num_fragments,
               bool complete,
               uint8_t _flags,
-              uid_t _trusted_uid,
-              pid_t _trusted_pid)
+              const base::ClientIdentities& client_identities)
         : record_off{_record_off},
-          trusted_uid{_trusted_uid},
-          trusted_pid(_trusted_pid),
+          client_identities_trusted(client_identities),
           flags{_flags},
           num_fragments{_num_fragments} {
       if (complete)
@@ -443,9 +449,7 @@ class TraceBuffer {
     }
 
     const uint32_t record_off;  // Offset of ChunkRecord within |data_|.
-    const uid_t trusted_uid;    // uid of the producer.
-    const pid_t trusted_pid;    // pid of the producer.
-
+    const base::ClientIdentities& client_identities_trusted;
     // Flags set by TraceBuffer to track the state of the chunk in the index.
     uint8_t index_flags = 0;
 
