@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "502ff6d3_882c9e77",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-16T13:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91c08efa_fd6274c3",
+      "range": {
+        "startLine": 109,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "78ccd31818f295e771c34daaa1d50e9351741d37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41121bbd_f5a5646e",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-16T10:44:44Z",
       "side": 1,
       "message": "Can we also override the jank cause slice? It should match the subcause (if it exists) and the cause if not: https://screenshot.googleplex.com/37PD62QYCS9XotL",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 72
+      },
+      "revId": "78ccd31818f295e771c34daaa1d50e9351741d37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58414eb_1d101cc0",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-16T13:48:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41121bbd_f5a5646e",
       "range": {
         "startLine": 112,
         "startChar": 2,
