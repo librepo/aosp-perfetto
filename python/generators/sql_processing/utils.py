@@ -17,6 +17,7 @@ import re
 from typing import Dict, List
 
 NAME = r'[a-zA-Z_\d\{\}]+'
+IMPORT_KEY = r'[a-z.]+'
 ANY_WORDS = r'[^\s].*'
 ANY_NON_QUOTE = r'[^\']*.*'
 TYPE = r'[A-Z]+'
