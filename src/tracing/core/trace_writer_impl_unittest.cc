@@ -530,15 +530,13 @@ TEST_P(TraceWriterImplTest, MessageHandleDestroyedPacketScrapable) {
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
   packet = protozero::MessageHandle<protos::pbzero::TracePacket>();
 
-  // Without calling FinshTracePacket explicitly, the packet will not be visible
-  // to the scraper.
-  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(chunk.header()->packets.load().count, 2);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
 
   writer.reset();
 
-  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(chunk.header()->packets.load().count, 2);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkComplete);
 }
@@ -612,13 +610,13 @@ TEST_P(TraceWriterImplTest, MessageHandleDestroyedPacketFullChunk) {
   EXPECT_EQ(chunk.header()->packets.load().count, 1);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
+  // Finish the TracePacket: since there's no space for an empty packet, the
+  // trace writer should immediately mark the chunk as completed.
   packet = protozero::MessageHandle<protos::pbzero::TracePacket>();
 
-  // Without calling FinshTracePacket explicitly, the packet will not be visible
-  // to the scraper.
   EXPECT_EQ(chunk.header()->packets.load().count, 1);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
-            SharedMemoryABI::ChunkState::kChunkBeingWritten);
+            SharedMemoryABI::ChunkState::kChunkComplete);
 
   writer.reset();
 
