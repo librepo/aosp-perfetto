@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "848eede4_f5a8ab65",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-17T19:46:42Z",
+      "side": 0,
+      "message": "Why are we removing this? We use this on SDK33+ to use the information the framework gives us to identify the startup type. If we are observing problems here, we *need* to fix the framework\u0027s classification as WW metrics will be broken if the framework is misclassifying.",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "revId": "029945afde0d4e9781174b207f248922c66d8213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
