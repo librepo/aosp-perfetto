@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3048f1_05cbf1b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-17T11:43:17Z",
+      "side": 1,
+      "message": "Will leave to Anna to review this as she looked at all these tables when building the stdlib.",
+      "revId": "675036f1fe3593abb1d2154c8fff87d244f880a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
