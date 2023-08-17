@@ -107,6 +107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c61a5bea_dc3ea839",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T15:51:33Z",
+      "side": 1,
+      "message": "Done - used EventLatency in context of ScrollUpdates as this clearly marks that the slice is still labelled EventLatency.",
+      "parentUuid": "227609f7_66a24f1e",
+      "range": {
+        "startLine": 115,
+        "startChar": 47,
+        "endLine": 115,
+        "endChar": 68
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df1758f5_90484fef",
@@ -168,6 +192,30 @@
       "side": 1,
       "message": "No but the \"max delay\" is not unique per scroll (there could be two with the same delay, currently we just pick one).\n\nIf we want to continue to just pick one we could say \"sample jank interval\" to make it clear we\u0027re just going to one of the possible maximum delays?",
       "parentUuid": "28c6f894_430534fe",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 62
+      },
+      "revId": "db5e8afec656f2e40387ec0b34aca5596d596e52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "922fc80f_31cd744f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T15:51:33Z",
+      "side": 1,
+      "message": "Listed all in a table accordingly, thanks!",
+      "parentUuid": "3e1b60f2_f4f2dae5",
       "range": {
         "startLine": 120,
         "startChar": 0,
