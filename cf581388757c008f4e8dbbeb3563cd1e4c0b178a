@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "952d6e66_085d5859",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T13:05:20Z",
+      "side": 1,
+      "message": "Adding Hector to verify if this implementation is reasonable? Thanks!",
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
