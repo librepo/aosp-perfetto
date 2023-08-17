@@ -6,7 +6,11 @@ Unreleased:
   UI:
     *
   SDK:
-    *
+    * Fixed a long standing bug that caused the last TracePacket for every
+      sequence to be lost during scraping, for data sources that do not support
+      flushing. The fix works with old versions of the tracing service, except
+      for a rare race condition, which is fixed only by new versions of the
+      tracing service.
 
 
 v37.0 - 2023-08-10:
