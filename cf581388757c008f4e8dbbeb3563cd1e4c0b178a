@@ -16,6 +16,69 @@
       "message": "Adding Hector to verify if this implementation is reasonable? Thanks!",
       "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c491e5_d8aaca5a",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-17T20:50:35Z",
+      "side": 1,
+      "message": "Could these live in the Chrome plugin/track files somewhere.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9287345_207b4e96",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-17T20:50:35Z",
+      "side": 1,
+      "message": "I do not understand the need for the mode.\nIs it possible to set\n```\nexport const RED_COLOR: Color \u003d {\n  c: \u0027#C41E3A\u0027,\n  h: 196,\n  s: 30,\n  l: 58,\n};\n```\n\nsuch that:\n\n```\nctx.fillStyle \u003d colorToStr(slice.color);\n```\n\nends up being the right color?\n\nMore generally I don\u0027t care about the current colors of tracksV2, if we need to change tracksV2 so that the colors are better that\u0027s fine, but I don\u0027t want to introduce a mode for the color if it ca possibly be avoided.",
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "922defa0_c6efd83a",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-17T20:50:35Z",
+      "side": 1,
+      "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 105,
+        "startChar": 22,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
