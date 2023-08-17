@@ -53,11 +53,6 @@ EventContext::~EventContext() {
 
   // Reset the message but keep one buffer allocated for future use.
   serialized_interned_data.Reset();
-
-  trace_packet_->Finalize();
-  // Make sure that the packet we just wrote is immediately visible in the
-  // shared memory buffer.
-  trace_writer_->FinishTracePacket();
 }
 
 protos::pbzero::DebugAnnotation* EventContext::AddDebugAnnotation(
