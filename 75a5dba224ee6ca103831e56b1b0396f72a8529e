@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3be24314_a850854f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T10:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1c50ad8_e4872b64",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "880cc2de_8e83db4c",
@@ -110,6 +128,54 @@
       "range": {
         "startLine": 118,
         "startChar": 28,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ed905df_80b671a5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T10:06:51Z",
+      "side": 1,
+      "message": "Misnomer from the colab, updated to utilize the predefined metric.",
+      "parentUuid": "8fe0fa47_b1d80bfe",
+      "range": {
+        "startLine": 118,
+        "startChar": 28,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfe52b83_e2a76fb0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T10:06:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "880cc2de_8e83db4c",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
         "endLine": 118,
         "endChar": 41
       },
@@ -210,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d190e00_3931fe7d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T10:06:51Z",
+      "side": 1,
+      "message": "Opted to make this a table for faster query performance.",
+      "parentUuid": "5305c886_552b5279",
+      "range": {
+        "startLine": 172,
+        "startChar": 7,
+        "endLine": 172,
+        "endChar": 12
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5540df6f_e2e17168",
@@ -233,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a74b89af_0ed993a4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T10:06:51Z",
+      "side": 1,
+      "message": "Opted to make this a table for faster query performance.",
+      "parentUuid": "5540df6f_e2e17168",
+      "range": {
+        "startLine": 204,
+        "startChar": 7,
+        "endLine": 204,
+        "endChar": 12
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "62081607_99a9c319",
@@ -246,6 +360,30 @@
       "writtenOn": "2023-08-16T10:28:19Z",
       "side": 1,
       "message": "Should this be a separate stdlib file?\n\nI.E.\n\nchrome_scroll_deltas? Or is the goal to have all tables related to scrolling in a single chrome_scrolls.sql",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 285,
+        "endChar": 12
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33772e61_b8f136e3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T10:06:51Z",
+      "side": 1,
+      "message": "moved to a separate file accordingly, chrome_scroll_deltas. I just didn\u0027t want to clutter up the stdlib/chrome directory.",
+      "parentUuid": "62081607_99a9c319",
       "range": {
         "startLine": 110,
         "startChar": 2,

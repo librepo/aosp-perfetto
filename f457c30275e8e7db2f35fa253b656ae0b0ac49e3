@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e74893_06100186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-17T10:06:51Z",
+      "side": 1,
+      "message": "Partially addressed review comments, graph fixes to be addressed in subsequent upload.",
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
