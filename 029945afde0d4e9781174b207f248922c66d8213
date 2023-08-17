@@ -46,6 +46,30 @@
       },
       "revId": "029945afde0d4e9781174b207f248922c66d8213",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91f5cc57_8f623a81",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-17T20:00:25Z",
+      "side": 0,
+      "message": "+Ioannis for thoughts. Do you have an example trace demonstrating this problem?",
+      "parentUuid": "b47c5bca_b685124d",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "revId": "029945afde0d4e9781174b207f248922c66d8213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
