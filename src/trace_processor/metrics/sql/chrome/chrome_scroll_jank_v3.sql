@@ -24,24 +24,24 @@ SELECT IMPORT("chrome.metadata");
 -- TODO(b/286198934) move this dependency to stdlib.
 SELECT RUN_METRIC('chrome/event_latency_scroll_jank_cause.sql');
 
+DROP VIEW IF EXISTS chrome_gesture_scrolls;
+CREATE VIEW chrome_gesture_scrolls AS
+  SELECT
+    ts AS start_ts,
+    ts + dur AS end_ts,
+    id,
+    -- TODO(b/250089570) Add trace_id to EventLatency and update this script to use it.
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id') AS scroll_update_id,
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.gesture_scroll_id') AS scroll_id,
+    EXTRACT_ARG(arg_set_id, 'chrome_latency_info.is_coalesced') AS is_coalesced
+  FROM slice
+  WHERE name = "InputLatency::GestureScrollUpdate" AND dur != -1;
 
 -- Grabs all gesture updates that were not coalesced with their
 -- respective scroll ids and start/end timestamps.
 DROP VIEW IF EXISTS chrome_presented_gesture_scrolls;
 CREATE VIEW chrome_presented_gesture_scrolls AS
 WITH
-  chrome_gesture_scrolls AS (
-    SELECT
-      ts AS start_ts,
-      ts + dur AS end_ts,
-      id,
-      -- TODO(b/250089570) Add trace_id to EventLatency and update this script to use it.
-      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id') AS scroll_update_id,
-      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.gesture_scroll_id') AS scroll_id,
-      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.is_coalesced') AS is_coalesced
-    FROM slice
-    WHERE name = "InputLatency::GestureScrollUpdate"
-          AND dur != -1),
   updates_with_coalesce_info AS (
     SELECT
       chrome_updates.*,

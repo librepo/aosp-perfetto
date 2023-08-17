@@ -82,7 +82,10 @@ export async function addTopLevelScrollTrack(engine: Engine):
     tracksToAdd: [],
   };
 
-  await engine.query(`SELECT IMPORT('chrome.chrome_scrolls')`);
+  await engine.query(`
+    SELECT IMPORT('chrome.chrome_scrolls');
+    SELECT IMPORT('chrome.chrome_scroll_deltas');
+  `);
 
   result.tracksToAdd.push({
     id: uuidv4(),

@@ -694,3 +694,50 @@ class ChromeScrollJank(TestSuite):
           }
         }
         """))
+
+  def test_chrome_user_scroll_deltas(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_input_with_frame_view.pftrace'),
+        query="""
+        SELECT IMPORT('chrome.chrome_scroll_deltas');
+
+        SELECT
+          slice_id,
+          scroll_update_id,
+          ts,
+          offset_y
+        FROM chrome_user_scroll_deltas
+        ORDER by slice_id
+        LIMIT 5;
+        """,
+        out=Csv("""
+        "slice_id","scroll_update_id","ts","offset_y"
+        4602,1187,174794727786797,-2.680026
+        4841,1189,174794733229797,-2.999908
+        4999,1189,174794741300797,-3.000069
+        5064,1193,174794743963797,-4.999901
+        5292,1193,174794753604797,-5.000061
+        """))
+
+  def test_chrome_applied_scroll_deltas(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_input_with_frame_view.pftrace'),
+        query="""
+        SELECT IMPORT('chrome.chrome_scroll_deltas');
+
+        SELECT
+          scroll_update_ids,
+          ts,
+          applied_delta_y
+        FROM chrome_applied_scroll_deltas
+        ORDER by ts
+        LIMIT 5;
+        """,
+        out=Csv("""
+        "scroll_update_ids","ts","applied_delta_y"
+        "1187, 1189",174794733229797,6
+        "1193",174794743963797,15
+        "1199",174794760003797,18
+        "1205",174794776168797,11
+        "1211",174794792252797,15
+        """))
