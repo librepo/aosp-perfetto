@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0fb1cbe3_81c78b05",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-17T09:28:03Z",
+      "side": 1,
+      "message": "Perhaps move it into stdlib?",
+      "parentUuid": "d1c50ad8_e4872b64",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "880cc2de_8e83db4c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 6
