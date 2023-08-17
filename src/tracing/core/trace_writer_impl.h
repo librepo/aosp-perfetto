@@ -42,8 +42,10 @@ class SharedMemoryArbiterImpl;
 // Otherwise if the shared memory buffer goes away (e.g. the Service crashes)
 // the TraceWriter will keep writing into unmapped memory.
 //
-class TraceWriterImpl : public TraceWriter,
-                        public protozero::ScatteredStreamWriter::Delegate {
+class TraceWriterImpl
+    : public TraceWriter,
+      public protozero::MessageHandleBase::FinalizationListener,
+      public protozero::ScatteredStreamWriter::Delegate {
  public:
   // TracePacketHandle is defined in trace_writer.h
   TraceWriterImpl(SharedMemoryArbiterImpl*,
@@ -76,6 +78,9 @@ class TraceWriterImpl : public TraceWriter,
   // ScatteredStreamWriter::Delegate implementation.
   protozero::ContiguousMemoryRange GetNewBuffer() override;
   uint8_t* AnnotatePatch(uint8_t*) override;
+
+  // MessageHandleBase::FinalizationListener implementation.
+  void OnMessageFinalized(protozero::Message*) override;
 
   // The per-producer arbiter that coordinates access to the shared memory
   // buffer from several threads.
