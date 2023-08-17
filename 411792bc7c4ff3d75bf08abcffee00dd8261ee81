@@ -34,6 +34,24 @@
       "parentUuid": "0d010664_8e9d33ea",
       "revId": "411792bc7c4ff3d75bf08abcffee00dd8261ee81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f682ecae_103eae62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-17T11:24:45Z",
+      "side": 1,
+      "message": "I don\u0027t see any reason to not keep PERFETTO TABLE in sync with TABLE/VIEW. The regex might be cleaner yes but it causes desync of the two of them when there is essentially no reason for them to be treated differently.",
+      "parentUuid": "512b14e7_72a74258",
+      "revId": "411792bc7c4ff3d75bf08abcffee00dd8261ee81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
