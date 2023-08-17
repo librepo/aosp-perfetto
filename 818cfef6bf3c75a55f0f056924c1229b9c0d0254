@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a21986_9ffa40d3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank/internal/query_base.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-17T13:43:42Z",
+      "side": 0,
+      "message": "More often than not you can\u0027t just move metrics file to stdlib. Stdlib supports only special naming, no drops, require special documentation and should be quite concise - definitely not all of the metrics tables should be in stdlib, only those that are heavily used and are not mostly an aggregation, the rest should be named with `internal`. Can you please take a look at the files you want to migrate and decide whether they are reasonable?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 48
+      },
+      "revId": "818cfef6bf3c75a55f0f056924c1229b9c0d0254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2196528f_8b431c7c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank/internal/query_base.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-17T13:43:42Z",
+      "side": 0,
+      "message": "Please, run presubmit. It will mention multiple issues with the new tables.",
+      "range": {
+        "startLine": 20,
+        "startChar": 13,
+        "endLine": 20,
+        "endChar": 39
+      },
+      "revId": "818cfef6bf3c75a55f0f056924c1229b9c0d0254",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

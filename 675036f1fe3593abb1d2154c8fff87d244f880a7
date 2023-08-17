@@ -16,6 +16,98 @@
       "message": "Will leave to Anna to review this as she looked at all these tables when building the stdlib.",
       "revId": "675036f1fe3593abb1d2154c8fff87d244f880a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3389b3b2_3736b2ef",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-17T13:43:42Z",
+      "side": 1,
+      "message": "Deps should be listed after sources",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 23
+      },
+      "revId": "675036f1fe3593abb1d2154c8fff87d244f880a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e3e8640_46314e26",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank/android_jank_cuj_lib.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-17T13:43:42Z",
+      "side": 1,
+      "message": "The name should be structured differently - as the import key already has the data about android and jank, those two should not be mentioned in the name. Lib also requires further discussion, as this is not a standard usage of stdlib",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "675036f1fe3593abb1d2154c8fff87d244f880a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919a3a6f_dbbcd7bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank/android_jank_cuj_lib.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-17T13:43:42Z",
+      "side": 1,
+      "message": "As I understand it, you would like to import multiple things with one import. This logic is not the direction we want to go with stdlib currently. I will implement support for `import sth.sth.*` and this should be a good replacement",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 1
+      },
+      "revId": "675036f1fe3593abb1d2154c8fff87d244f880a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ed1d871_f4036830",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/jank/internal/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-17T13:43:42Z",
+      "side": 1,
+      "message": "Having `internal` or `utils` folders in stdlib are generally a bad practice and are allowed only in special cases. Can you please take a look at my comment in `query_base`, resolve it and then we can decide whether there is a need for `internal` library?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 1
+      },
+      "revId": "675036f1fe3593abb1d2154c8fff87d244f880a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
