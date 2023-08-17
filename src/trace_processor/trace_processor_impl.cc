@@ -412,6 +412,7 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterFunction<Base64Encode>(&engine_, "BASE64_ENCODE", 1);
   RegisterFunction<Demangle>(&engine_, "DEMANGLE", 1);
   RegisterFunction<SourceGeq>(&engine_, "SOURCE_GEQ", -1);
+  RegisterFunction<Source>(&engine_, "_source", 2);
   RegisterFunction<ExportJson>(&engine_, "EXPORT_JSON", 1,
                                context_.storage.get(), false);
   RegisterFunction<ExtractArg>(&engine_, "EXTRACT_ARG", 2,

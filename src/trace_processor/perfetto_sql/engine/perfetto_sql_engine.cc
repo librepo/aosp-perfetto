@@ -91,6 +91,26 @@ base::Status AddTracebackIfNeeded(base::Status status,
   return status;
 }
 
+std::string WrapInSource(const SqliteEngine::PreparedStatement& stmt) {
+  std::vector<std::string> wrapped_cols;
+  for (uint32_t i = 0; i < stmt.columns().size(); ++i) {
+    base::StackString<1024> y("_source(%s, %d)", stmt.columns()[i].c_str(), i);
+    wrapped_cols.push_back(y.ToStdString());
+  }
+  std::string cols_part = base::Join(wrapped_cols, " AND ");
+  uint32_t size = static_cast<uint32_t>(base::StringView(stmt.sql()).size() +
+                                        wrapped_cols.size()) +
+                  100;
+  std::string res(size, '\0');
+  std::string sql = stmt.sql();
+  if (sql.back() == ';') {
+    sql.pop_back();
+  }
+  base::SprintfTrunc(res.data(), size, "SELECT * FROM (%s) WHERE %s;",
+                     sql.c_str(), cols_part.c_str());
+  return res;
+}
+
 }  // namespace
 
 PerfettoSqlEngine::PerfettoSqlEngine(StringPool* pool)
@@ -318,6 +338,13 @@ base::Status PerfettoSqlEngine::RegisterRuntimeTable(std::string name,
   auto stmt_or = engine_->PrepareStatement(sql);
   RETURN_IF_ERROR(stmt_or.status());
   SqliteEngine::PreparedStatement stmt = std::move(stmt_or);
+
+  std::string source_wrapped = WrapInSource(stmt);
+  SqlSource wrapped_sql = SqlSource::FromExecuteQuery(source_wrapped);
+  SqliteEngine::PreparedStatement wrapped_stmt =
+      engine_->PrepareStatement(wrapped_sql);
+  RETURN_IF_ERROR(wrapped_stmt.status());
+  PERFETTO_FATAL("%s", wrapped_stmt.sql());
 
   uint32_t columns =
       static_cast<uint32_t>(sqlite3_column_count(stmt.sqlite_stmt()));

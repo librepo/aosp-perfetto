@@ -177,7 +177,6 @@ SqliteTable::Schema DbSqliteTable::ComputeSchema(const Table::Schema& schema,
         "id column not found in %s. All tables need to contain an id column;",
         table_name);
   }
-
   std::vector<size_t> primary_keys;
   primary_keys.emplace_back(std::distance(schema.columns.begin(), it));
   return Schema(std::move(schema_cols), std::move(primary_keys));
@@ -211,6 +210,11 @@ void DbSqliteTable::BestIndex(const Table::Schema& schema,
 
   const auto& cs = qc.constraints();
   for (uint32_t i = 0; i < cs.size(); ++i) {
+    if (cs[i].op == kSourceCode) {
+      PERFETTO_ELOG("col: %u, col_id: %u", cs[i].column,
+                    cs[i].a_constraint_idx);
+      continue;
+    }
     // SqliteOpToFilterOp will return std::nullopt for any constraint which we
     // don't support filtering ourselves. Only omit filtering by SQLite when we
     // can handle filtering.
@@ -695,6 +699,17 @@ DbSqliteTableContext::DbSqliteTableContext(
     : cache(query_cache),
       computation(Computation::kTableFunction),
       generator(std::move(table)) {}
+
+int DbSqliteTable::FindFunction(const char* name, FindFunctionFn* fn, void**) {
+  if (base::CaseInsensitiveEqual(name, "_source")) {
+    *fn = [](sqlite3_context* ctx, int, sqlite3_value** argv) {
+      PERFETTO_ELOG("%u", sqlite3_value_subtype(argv[0]));
+      sqlite3_result_error(ctx, "Should not be called.", -1);
+    };
+    return kSourceCode;
+  }
+  return 0;
+}
 
 }  // namespace trace_processor
 }  // namespace perfetto

@@ -84,6 +84,8 @@ std::string OpToDebugString(int op) {
       return "offset";
     case SqliteTable::CustomFilterOpcode::kSourceGeqOpCode:
       return "source_geq";
+    case SqliteTable::CustomFilterOpcode::kSourceCode:
+      return "_source";
     default:
       PERFETTO_FATAL("Operator to string conversion not impemented for %d", op);
   }

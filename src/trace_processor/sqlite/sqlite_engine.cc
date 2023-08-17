@@ -22,6 +22,7 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/scoped_db.h"
@@ -148,7 +149,16 @@ SqliteEngine::PreparedStatement SqliteEngine::PrepareStatement(SqlSource sql) {
   }
   if (!raw_stmt) {
     statement.status_ = base::ErrStatus("No SQL to execute");
+    return statement;
   }
+  uint32_t columns =
+      static_cast<uint32_t>(sqlite3_column_count(statement.sqlite_stmt()));
+  std::vector<std::string> column_names;
+  for (uint32_t i = 0; i < columns; ++i) {
+    column_names.push_back(
+        sqlite3_column_name(statement.sqlite_stmt(), static_cast<int>(i)));
+  }
+  statement.column_names_ = std::move(column_names);
   return statement;
 }
 

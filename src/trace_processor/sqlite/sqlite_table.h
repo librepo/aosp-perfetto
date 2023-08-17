@@ -41,7 +41,7 @@ class SqliteEngine;
 class TypedSqliteTableBase;
 
 // Abstract base class representing a SQLite virtual table. Implements the
-// common bookeeping required across all tables and allows subclasses to
+// common bookkeeping required across all tables and allows subclasses to
 // implement a friendlier API than that required by SQLite.
 class SqliteTable : public sqlite3_vtab {
  public:
@@ -50,6 +50,7 @@ class SqliteTable : public sqlite3_vtab {
   // between different sub-classes.
   enum CustomFilterOpcode {
     kSourceGeqOpCode = SQLITE_INDEX_CONSTRAINT_FUNCTION + 1,
+    kSourceCode = SQLITE_INDEX_CONSTRAINT_FUNCTION + 2
   };
   // Describes a column of this table.
   class Column {

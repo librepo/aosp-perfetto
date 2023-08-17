@@ -24,6 +24,7 @@
 #include <optional>
 #include <string>
 #include <type_traits>
+#include <vector>
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
@@ -63,6 +64,7 @@ class SqliteEngine {
 
     const base::Status& status() const { return status_; }
     sqlite3_stmt* sqlite_stmt() const { return stmt_.get(); }
+    const std::vector<std::string>& columns() const { return column_names_; }
 
    private:
     friend class SqliteEngine;
@@ -72,6 +74,7 @@ class SqliteEngine {
     ScopedStmt stmt_;
     SqlSource sql_source_;
     ScopedSqliteString expanded_sql_;
+    std::vector<std::string> column_names_;
     base::Status status_ = base::OkStatus();
   };
 

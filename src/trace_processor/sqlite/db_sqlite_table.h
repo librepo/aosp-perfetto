@@ -152,6 +152,7 @@ class DbSqliteTable final
   std::unique_ptr<SqliteTable::BaseCursor> CreateCursor() final;
   base::Status ModifyConstraints(QueryConstraints*) final;
   int BestIndex(const QueryConstraints&, BestIndexInfo*) final;
+  int FindFunction(const char* name, FindFunctionFn* fn, void** args) final;
 
   // These static functions are useful to allow other callers to make use
   // of them.

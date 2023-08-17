@@ -347,6 +347,17 @@ struct SourceGeq : public SqlFunction {
   }
 };
 
+struct Source : public SqlFunction {
+  static base::Status Run(void*,
+                          size_t,
+                          sqlite3_value**,
+                          SqlValue& out,
+                          Destructors&) {
+    out = SqlValue::Long(1);
+    return base::OkStatus();
+  }
+};
+
 struct Glob : public SqlFunction {
   static base::Status Run(void*,
                           size_t,
