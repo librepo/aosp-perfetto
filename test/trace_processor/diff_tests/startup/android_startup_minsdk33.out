@@ -34,7 +34,6 @@ android_startup {
   startup {
     startup_id: 2
     package_name: "com.google.android.calendar"
-    process_name: "com.google.android.calendar"
     zygote_new_process: false
     to_first_frame {
       dur_ns: 10
@@ -49,22 +48,7 @@ android_startup {
       other_processes_spawned_count: 0
       dur_ms: 1e-05
     }
-    activity_hosting_process_count: 1
-    process {
-      name: "com.google.android.calendar"
-      uid: 10001
-      package {
-        package_name: "com.google.android.calendar"
-        apk_version_code: 123
-        debuggable: true
-      }
-      packages_for_uid {
-        package_name: "com.google.android.calendar"
-        apk_version_code: 123
-        debuggable: true
-      }
-      pid: 3
-    }
+    activity_hosting_process_count: 0
     event_timestamps {
       intent_received: 220
       first_frame: 230
@@ -77,7 +61,6 @@ android_startup {
       installd_dur_ns: 0
       dex2oat_dur_ns: 0
     }
-    startup_type: "hot"
     slow_start_reason: "App in debuggable mode"
   }
 }

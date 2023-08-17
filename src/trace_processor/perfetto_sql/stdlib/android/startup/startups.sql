@@ -105,8 +105,6 @@ WITH startup_with_type AS MATERIALIZED (
     startup_id,
     upid,
     CASE
-      -- type parsed from platform event takes precedence if available
-      WHEN startup_type IS NOT NULL THEN startup_type
       WHEN bind_app > 0 AND a_start > 0 AND a_resume > 0 THEN 'cold'
       WHEN a_start > 0 AND a_resume > 0 THEN 'warm'
       WHEN a_resume > 0 THEN 'hot'
