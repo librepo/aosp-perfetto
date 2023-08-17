@@ -1,5 +1,52 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fce2d7_031f8730",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-17T02:52:48Z",
+      "side": 1,
+      "message": "Please do not depend on RUN_METRIC apis. They are not stable: anything you want from there should be migrated to the stdlib first before depending on it here.",
+      "range": {
+        "startLine": 45,
+        "startChar": 13,
+        "endLine": 47,
+        "endChar": 70
+      },
+      "revId": "c6f5b769d565d0a51964bf83bafb45ffd3fff6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e6e1032_0fc9428a",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-17T02:52:48Z",
+      "side": 1,
+      "message": "To me, all of this SQL seems like an ideal candidate for an stdlib table here. The code here would just deal with the formatting of these tables to the UI tracks.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 46
+      },
+      "revId": "c6f5b769d565d0a51964bf83bafb45ffd3fff6ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
