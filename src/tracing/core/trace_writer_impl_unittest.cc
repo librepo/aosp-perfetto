@@ -527,9 +527,7 @@ TEST_P(TraceWriterImplTest, MessageHandleDestroyedPacketScrapable) {
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
   packet = protozero::MessageHandle<protos::pbzero::TracePacket>();
 
-  // Without calling FinshTracePacket explicitly, the packet will not be visible
-  // to the scraper.
-  EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_EQ(chunk.header()->packets.load().count, 2);
   EXPECT_FALSE(chunk.header()->packets.load().flags &
                SharedMemoryABI::ChunkHeader::Flags::kLastPacketComplete);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
