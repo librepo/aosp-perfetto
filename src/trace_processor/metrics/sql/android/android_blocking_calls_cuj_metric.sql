@@ -17,7 +17,7 @@
 -- found in the trace.
 -- This script will use the `android_jank_cuj_main_thread_cuj_boundary`,
 -- containing bounds of jank CUJs.
-SELECT RUN_METRIC('android/android_jank_cuj.sql');
+SELECT IMPORT('android.jank.android_jank_cuj_lib');
 
 SELECT IMPORT('android.slices');
 SELECT IMPORT('android.binder');

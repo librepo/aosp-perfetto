@@ -1885,18 +1885,9 @@ perfetto_filegroup(
         "src/trace_processor/metrics/sql/android/g2d_duration.sql",
         "src/trace_processor/metrics/sql/android/global_counter_span_view.sql",
         "src/trace_processor/metrics/sql/android/gpu_counter_span_view.sql",
-        "src/trace_processor/metrics/sql/android/jank/cujs.sql",
-        "src/trace_processor/metrics/sql/android/jank/cujs_boundaries.sql",
-        "src/trace_processor/metrics/sql/android/jank/frames.sql",
-        "src/trace_processor/metrics/sql/android/jank/internal/counters.sql",
         "src/trace_processor/metrics/sql/android/jank/internal/derived_events.sql",
-        "src/trace_processor/metrics/sql/android/jank/internal/query_base.sql",
         "src/trace_processor/metrics/sql/android/jank/internal/query_frame_slice.sql",
-        "src/trace_processor/metrics/sql/android/jank/params.sql",
         "src/trace_processor/metrics/sql/android/jank/query_functions.sql",
-        "src/trace_processor/metrics/sql/android/jank/relevant_slices.sql",
-        "src/trace_processor/metrics/sql/android/jank/relevant_threads.sql",
-        "src/trace_processor/metrics/sql/android/jank/slices.sql",
         "src/trace_processor/metrics/sql/android/java_heap_histogram.sql",
         "src/trace_processor/metrics/sql/android/java_heap_stats.sql",
         "src/trace_processor/metrics/sql/android/mem_stats_priority_breakdown.sql",
@@ -2236,6 +2227,30 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/perfetto_sql/stdlib/android/jank/internal:internal
+perfetto_filegroup(
+    name = "src_trace_processor_perfetto_sql_stdlib_android_jank_internal_internal",
+    srcs = [
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/internal/counters.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/internal/query_base.sql",
+    ],
+)
+
+# GN target: //src/trace_processor/perfetto_sql/stdlib/android/jank:jank
+perfetto_filegroup(
+    name = "src_trace_processor_perfetto_sql_stdlib_android_jank_jank",
+    srcs = [
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/android_jank_cuj_lib.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/cujs.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/cujs_boundaries.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/frames.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/params.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/relevant_slices.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/relevant_threads.sql",
+        "src/trace_processor/perfetto_sql/stdlib/android/jank/slices.sql",
+    ],
+)
+
 # GN target: //src/trace_processor/perfetto_sql/stdlib/android/startup:startup
 perfetto_filegroup(
     name = "src_trace_processor_perfetto_sql_stdlib_android_startup_startup",
@@ -2317,6 +2332,8 @@ perfetto_cc_amalgamated_sql(
     name = "src_trace_processor_perfetto_sql_stdlib_stdlib",
     deps = [
         ":src_trace_processor_perfetto_sql_stdlib_android_android",
+        ":src_trace_processor_perfetto_sql_stdlib_android_jank_internal_internal",
+        ":src_trace_processor_perfetto_sql_stdlib_android_jank_jank",
         ":src_trace_processor_perfetto_sql_stdlib_android_startup_startup",
         ":src_trace_processor_perfetto_sql_stdlib_chrome_chrome_sql",
         ":src_trace_processor_perfetto_sql_stdlib_common_common",

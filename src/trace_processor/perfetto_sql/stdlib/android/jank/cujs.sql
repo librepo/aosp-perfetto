@@ -13,6 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+-- TODO(b/296349525): Move this in the stdlib
 SELECT RUN_METRIC('android/process_metadata.sql');
 
 -- Stores information about the CUJs (important UI transitions) in the trace.
