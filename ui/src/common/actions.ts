@@ -287,6 +287,7 @@ export const StateActions = {
       args: {
         engineId: string; name: string; id: string; summaryTrackId: string;
         collapsed: boolean;
+        parent?: string;
       }): void {
     state.trackGroups[args.id] = {
       engineId: args.engineId,
@@ -294,6 +295,7 @@ export const StateActions = {
       id: args.id,
       collapsed: args.collapsed,
       tracks: [args.summaryTrackId],
+      parent: args.parent,
     };
   },
 

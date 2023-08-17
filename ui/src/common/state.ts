@@ -117,7 +117,8 @@ export const MAX_TIME = 180;
 // 35. Add force to OmniboxState
 // 36. Remove metrics
 // 37. Add additional pendingDeeplink fields (visStart, visEnd).
-export const STATE_VERSION = 37;
+// 38. Deep nesting tracks
+export const STATE_VERSION = 38;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -261,6 +262,7 @@ export interface TrackGroupState {
   name: string;
   collapsed: boolean;
   tracks: string[];  // Child track ids.
+  parent?: string;
 }
 
 export interface EngineConfig {

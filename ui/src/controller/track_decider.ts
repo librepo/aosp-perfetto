@@ -122,7 +122,9 @@ const TEMPERATURE_GROUP = 'Temperature';
 const IRQ_GROUP = 'IRQs';
 const IRQ_REGEX = new RegExp('^Irq Cpu.*');
 const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
+const CHROME_SCROLL_TRACK_REGEX = new RegExp('^Chrome Scroll.*');
 const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
+const CHROME_SCROLL_TRACK_GROUP = 'Chrome Scroll Tracks';
 const MISC_GROUP = 'Misc Global Tracks';
 
 // Sets the default 'scale' for counter tracks. If the regex matches
@@ -859,6 +861,84 @@ class TrackDecider {
         collapsed: true,
       });
       this.addTrackGroupActions.push(addGroup);
+    }
+  }
+
+  async groupChromeGlobalTracks(): Promise<void> {
+    const chromeGlobalTracks = [];
+    const chromeScrollTracks = [];
+    let chromeTracksUuid = undefined;
+    let chromeScrollTracksUuid = undefined;
+
+    for (const track of this.tracksToAdd) {
+      if (!CHROME_TRACK_REGEX.test(track.name)) {
+        continue;
+      }
+      if (track.trackGroup !== undefined &&
+          track.trackGroup !== SCROLLING_TRACK_GROUP) {
+        continue;
+      }
+      if (track.kind === NULL_TRACK_KIND) {
+        continue;
+      }
+
+      if (chromeTracksUuid === undefined) {
+        chromeTracksUuid = uuidv4();
+      }
+
+      if (CHROME_SCROLL_TRACK_REGEX.test(track.name)) {
+        if (chromeScrollTracksUuid === undefined) {
+          chromeScrollTracksUuid = uuidv4();
+        }
+        chromeScrollTracks.push(track);
+        track.trackGroup = chromeScrollTracksUuid;
+      } else {
+        chromeGlobalTracks.push(track);
+        track.trackGroup = chromeTracksUuid;
+      }
+    }
+
+    if (chromeTracksUuid !== undefined) {
+      const summaryTrackId = uuidv4();
+      this.tracksToAdd.push({
+        id: summaryTrackId,
+        engineId: this.engineId,
+        kind: NULL_TRACK_KIND,
+        trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+        name: CHROME_TRACK_GROUP,
+        trackGroup: undefined,
+        config: {},
+      });
+
+      this.addTrackGroupActions.push(Actions.addTrackGroup({
+        engineId: this.engineId,
+        summaryTrackId,
+        name: CHROME_TRACK_GROUP,
+        id: chromeTracksUuid,
+        collapsed: true,
+      }));
+
+      if (chromeScrollTracksUuid !== undefined) {
+        const scrollSummaryTrackId = uuidv4();
+        this.tracksToAdd.push({
+          id: scrollSummaryTrackId,
+          engineId: this.engineId,
+          kind: NULL_TRACK_KIND,
+          trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+          name: CHROME_SCROLL_TRACK_GROUP,
+          trackGroup: undefined,
+          config: {},
+        });
+
+        this.addTrackGroupActions.push(Actions.addTrackGroup({
+          engineId: this.engineId,
+          summaryTrackId: scrollSummaryTrackId,
+          name: CHROME_SCROLL_TRACK_GROUP,
+          id: chromeScrollTracksUuid,
+          collapsed: true,
+          parent: chromeTracksUuid,
+        }));
+      }
     }
   }
 
@@ -1983,7 +2063,7 @@ class TrackDecider {
     await this.groupTracksByRegex(POWER_RAILS_REGEX, POWER_RAILS_GROUP);
     await this.groupTracksByRegex(TEMPERATURE_REGEX, TEMPERATURE_GROUP);
     await this.groupTracksByRegex(IRQ_REGEX, IRQ_GROUP);
-    await this.groupTracksByRegex(CHROME_TRACK_REGEX, CHROME_TRACK_GROUP);
+    await this.groupChromeGlobalTracks();
     await this.groupMiscNonAllowlistedTracks(MISC_GROUP);
 
     // Pre-group all kernel "threads" (actually processes) if this is a linux
