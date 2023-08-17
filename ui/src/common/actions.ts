@@ -287,14 +287,26 @@ export const StateActions = {
       args: {
         engineId: string; name: string; id: string; summaryTrackId: string;
         collapsed: boolean;
+        parent?: string;
       }): void {
-    state.trackGroups[args.id] = {
+    const parent = args.parent ?? SCROLLING_TRACK_GROUP;
+    const id = args.id;
+    state.trackGroups[id] = {
       engineId: args.engineId,
       name: args.name,
-      id: args.id,
+      id,
       collapsed: args.collapsed,
       tracks: [args.summaryTrackId],
+      parent,
     };
+    if (parent === SCROLLING_TRACK_GROUP) {
+      state.scrollingTracks.push(id);
+    } else {
+      const group = state.trackGroups[parent];
+      if (group !== undefined) {
+        group.tracks.push(id);
+      }
+    }
   },
 
   addDebugTrack(
