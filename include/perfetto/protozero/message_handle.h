@@ -40,6 +40,12 @@ class Message;
 
 class PERFETTO_EXPORT_COMPONENT MessageHandleBase {
  public:
+  class FinalizationListener {
+   public:
+    virtual ~FinalizationListener();
+    virtual void OnMessageFinalized(Message* message) = 0;
+  };
+
   ~MessageHandleBase() {
     if (message_) {
 #if PERFETTO_DCHECK_IS_ON()
@@ -71,6 +77,10 @@ class PERFETTO_EXPORT_COMPONENT MessageHandleBase {
     return !!message_;
   }
 
+  void set_finalization_listener(FinalizationListener* listener) {
+    listener_ = listener;
+  }
+
   // Returns a (non-owned, it should not be deleted) pointer to the
   // ScatteredStreamWriter used to write the message data. The Message becomes
   // unusable after this point.
@@ -82,6 +92,7 @@ class PERFETTO_EXPORT_COMPONENT MessageHandleBase {
     message_->set_handle(nullptr);
 #endif
     message_ = nullptr;
+    listener_ = nullptr;
     return stream_writer;
   }
 
@@ -111,6 +122,7 @@ class PERFETTO_EXPORT_COMPONENT MessageHandleBase {
     // This is called by Message::Finalize().
     PERFETTO_DCHECK(message_->is_finalized());
     message_ = nullptr;
+    listener_ = nullptr;
   }
 
   void Move(MessageHandleBase&& other) {
@@ -124,9 +136,18 @@ class PERFETTO_EXPORT_COMPONENT MessageHandleBase {
 #endif
   }
 
-  void FinalizeMessage() { message_->Finalize(); }
+  void FinalizeMessage() {
+    // |message_| and |listener_| may be cleared by reset_message() during
+    // Message::Finalize().
+    auto* listener = listener_;
+    auto* message = message_;
+    message->Finalize();
+    if (listener)
+      listener->OnMessageFinalized(message);
+  }
 
   Message* message_;
+  FinalizationListener* listener_ = nullptr;
 #if PERFETTO_DCHECK_IS_ON()
   uint32_t generation_;
 #endif
