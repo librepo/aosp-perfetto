@@ -261,6 +261,8 @@ export interface TrackGroupState {
   name: string;
   collapsed: boolean;
   tracks: string[];  // Child track ids.
+  trackGroups: TrackGroupState[]; // Child track groups
+  depth: 0; // ????
 }
 
 export interface EngineConfig {

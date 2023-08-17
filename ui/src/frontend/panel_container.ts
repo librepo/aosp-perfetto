@@ -257,7 +257,9 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
               `${path}-header`,
               node.attrs.collapsed ? '' : '.sticky'),
           ...node.attrs.childTracks.map(
-              (child, index) => this.renderTree(child, `${path}-${index}`)));
+              (child, index) => this.renderTree(child, `${path}-${index}`)),
+          ...node.attrs.childTrackGroups.map((child, index) => this.renderTree(child, `${path}-${index}`)),
+      );
     }
     return this.renderPanel(node, assertExists(node.key) as string);
   }

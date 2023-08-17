@@ -34,6 +34,7 @@ import {TimeSelectionPanel} from './time_selection_panel';
 import {DISMISSED_PANNING_HINT_KEY} from './topbar';
 import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel} from './track_panel';
+import {TrackGroupState} from '../common/state';
 
 const SIDEBAR_WIDTH = 256;
 
@@ -73,6 +74,7 @@ export interface TrackGroupAttrs {
   header: AnyAttrsVnode;
   collapsed: boolean;
   childTracks: AnyAttrsVnode[];
+  childTrackGroups: AnyAttrsVnode[];
 }
 
 export class TrackGroup implements m.ClassComponent<TrackGroupAttrs> {
@@ -229,18 +231,15 @@ class TraceViewer implements m.ClassComponent {
     if (this.zoomContent) this.zoomContent.dispose();
   }
 
-  view() {
-    const scrollingPanels: AnyAttrsVnode[] = globals.state.scrollingTracks.map(
-        (id) => m(TrackPanel, {key: id, id, selectable: true}));
-
-    for (const group of Object.values(globals.state.trackGroups)) {
-      const headerPanel = m(TrackGroupPanel, {
+  private collectTrackGroupPanels(group: TrackGroupState) : AnyAttrsVnode {
+    const headerPanel = m(TrackGroupPanel, {
         trackGroupId: group.id,
         key: `trackgroup-${group.id}`,
         selectable: true,
       });
 
       const childTracks: AnyAttrsVnode[] = [];
+      const childTrackGroups: AnyAttrsVnode[] = [];
       // The first track is the summary track, and is displayed as part of the
       // group panel, we don't want to display it twice so we start from 1.
       if (!group.collapsed) {
@@ -252,12 +251,31 @@ class TraceViewer implements m.ClassComponent {
             selectable: true,
           }));
         }
+
+        for (const childGroup of group.trackGroups) {
+          // a Track Group
+          const childScrollingPanel = this.collectTrackGroupPanels(childGroup);
+          childTrackGroups.push(childScrollingPanel);
+        }
       }
-      scrollingPanels.push(m(TrackGroup, {
+      return (m(TrackGroup, {
         header: headerPanel,
         collapsed: group.collapsed,
         childTracks,
+        childTrackGroups,
       } as TrackGroupAttrs));
+  }
+
+  view() {
+    const scrollingPanels: AnyAttrsVnode[] = globals.state.scrollingTracks.map(
+        (id) => m(TrackPanel, {key: id, id, selectable: true}));
+
+    // TODO - trackGroups vs topleveltrackgroups? trackGroup knows its depth?
+    for (const group of Object.values(globals.state.trackGroups)) {
+      if (group.depth != 0) {
+        continue;
+      }
+      scrollingPanels.push(this.collectTrackGroupPanels(group));
     }
 
     const overviewPanel = [];

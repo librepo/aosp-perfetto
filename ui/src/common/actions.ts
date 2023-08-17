@@ -294,6 +294,8 @@ export const StateActions = {
       id: args.id,
       collapsed: args.collapsed,
       tracks: [args.summaryTrackId],
+      trackGroups: [],
+      depth: 0,
     };
   },
 
