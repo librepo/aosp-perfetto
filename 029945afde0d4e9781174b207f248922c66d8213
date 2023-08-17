@@ -22,6 +22,30 @@
       },
       "revId": "029945afde0d4e9781174b207f248922c66d8213",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b47c5bca_b685124d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-08-17T19:55:37Z",
+      "side": 0,
+      "message": "Some processes with the same package name are not startup processes, they need to be set as NULL. Can we change \"WHEN startup_type IS NOT NULL THEN startup_type\" to:\n\"WHEN a_resume \u003e 0 AND startup_type IS NOT NULL THEN startup_type\" to make sure using the startup type only for startup processes?",
+      "parentUuid": "848eede4_f5a8ab65",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "revId": "029945afde0d4e9781174b207f248922c66d8213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
