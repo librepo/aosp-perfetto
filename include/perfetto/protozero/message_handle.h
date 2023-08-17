@@ -128,6 +128,8 @@ class PERFETTO_EXPORT_COMPONENT MessageHandleBase {
   void Move(MessageHandleBase&& other) {
     message_ = other.message_;
     other.message_ = nullptr;
+    listener_ = other.listener_;
+    other.listener_ = nullptr;
 #if PERFETTO_DCHECK_IS_ON()
     if (message_) {
       generation_ = message_->generation_;
