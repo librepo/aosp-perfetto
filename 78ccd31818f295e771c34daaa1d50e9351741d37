@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c14309_64342e46",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-17T09:32:19Z",
+      "side": 1,
+      "message": "Perfect thanks.",
+      "parentUuid": "502ff6d3_882c9e77",
+      "range": {
+        "startLine": 109,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "78ccd31818f295e771c34daaa1d50e9351741d37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41121bbd_f5a5646e",
