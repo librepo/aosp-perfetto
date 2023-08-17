@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75460aa_fecc5102",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidCujs/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-17T02:53:20Z",
+      "side": 1,
+      "message": "As before, this SQL should probably live in the stdlib not here.",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 143,
+        "endChar": 42
+      },
+      "revId": "e312a474c35ae49cb4e70e442e75b27a71beff95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
