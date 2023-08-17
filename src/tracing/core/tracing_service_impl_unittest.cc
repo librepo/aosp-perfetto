@@ -3789,13 +3789,13 @@ TEST_F(TracingServiceImplScrapingWithSmbTest, ScrapeAfterDeflating) {
 
   packets = FlushAndRead();
   ASSERT_TRUE(packets.has_value());
-  // Race window: if the scrape happens after the count has been deflated, but
-  // before the chunk has been marked as complete, the service will not see the
-  // packet. TODO(ddiproietto): Fix this.
+  // We should see the packet, even after the count has been deflated, thanks to
+  // the kLastPacketComplete flag. Note: this works only when the producer have
+  // been updated and support the flag.
   EXPECT_THAT(*packets,
-              Not(Contains(Property(
+              Contains(Property(
                   &protos::gen::TracePacket::for_testing,
-                  Property(&protos::gen::TestEvent::str, Eq("payload1"))))));
+                  Property(&protos::gen::TestEvent::str, Eq("payload1")))));
 
   arbiter_->ReturnCompletedChunk(std::move(chunk),
                                  tracing_session()->buffers_index[0],
@@ -3803,11 +3803,11 @@ TEST_F(TracingServiceImplScrapingWithSmbTest, ScrapeAfterDeflating) {
 
   packets = FlushAndRead();
   ASSERT_TRUE(packets.has_value());
-  // We see the packet for the first time.
+  // The past scraping has already seen the packet.
   EXPECT_THAT(*packets,
-              Contains(Property(
+              Not(Contains(Property(
                   &protos::gen::TracePacket::for_testing,
-                  Property(&protos::gen::TestEvent::str, Eq("payload1")))));
+                  Property(&protos::gen::TestEvent::str, Eq("payload1"))))));
 }
 
 TEST_F(TracingServiceImplScrapingWithSmbTest, ScrapeAfterCompleteChunk) {

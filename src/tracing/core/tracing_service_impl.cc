@@ -1960,8 +1960,11 @@ void TracingServiceImpl::ScrapeSharedMemoryBuffers(
 
       // It only makes sense to copy an incomplete chunk if there's at least
       // one full packet available. (The producer may not have completed the
-      // last packet in it yet, so we need at least 2.)
-      if (!chunk_complete && packet_count < 2)
+      // last packet in it yet, so we need at least 2. If kLastPacketComplete is
+      // set though, 1 is enough).
+      if (!chunk_complete &&
+          (packet_count <
+           (flags & SharedMemoryABI::ChunkHeader::kLastPacketComplete ? 1 : 2)))
         continue;
 
       // At this point, it is safe to access the remaining header fields of

@@ -521,6 +521,8 @@ TEST_P(TraceWriterImplTest, MessageHandleDestroyedPacketScrapable) {
   ASSERT_TRUE(chunk.is_valid());
 
   EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_FALSE(chunk.header()->packets.load().flags &
+               SharedMemoryABI::ChunkHeader::Flags::kLastPacketComplete);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
   packet = protozero::MessageHandle<protos::pbzero::TracePacket>();
@@ -528,12 +530,16 @@ TEST_P(TraceWriterImplTest, MessageHandleDestroyedPacketScrapable) {
   // Without calling FinshTracePacket explicitly, the packet will not be visible
   // to the scraper.
   EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_FALSE(chunk.header()->packets.load().flags &
+               SharedMemoryABI::ChunkHeader::Flags::kLastPacketComplete);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
 
   writer.reset();
 
   EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  // When ChunkState is kChunkComplete, Flags::kLastPacketComplete doesn't
+  // matter.
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkComplete);
 }
@@ -569,17 +575,23 @@ TEST_P(TraceWriterImplTest, FinishTracePacketScrapable) {
   ASSERT_TRUE(chunk.is_valid());
 
   EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  EXPECT_FALSE(chunk.header()->packets.load().flags &
+               SharedMemoryABI::ChunkHeader::Flags::kLastPacketComplete);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
   writer->FinishTracePacket();
 
   EXPECT_EQ(chunk.header()->packets.load().count, 2);
+  EXPECT_FALSE(chunk.header()->packets.load().flags &
+               SharedMemoryABI::ChunkHeader::Flags::kLastPacketComplete);
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkBeingWritten);
 
   writer.reset();
 
   EXPECT_EQ(chunk.header()->packets.load().count, 1);
+  // When ChunkState is kChunkComplete, Flags::kLastPacketComplete doesn't
+  // matter.
   EXPECT_EQ(abi->GetChunkState(chunk_in_abi->page_idx, chunk_in_abi->chunk_idx),
             SharedMemoryABI::ChunkState::kChunkComplete);
 }

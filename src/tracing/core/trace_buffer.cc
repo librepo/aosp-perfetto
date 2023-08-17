@@ -40,6 +40,8 @@ constexpr uint8_t kLastPacketContinuesOnNextChunk =
     SharedMemoryABI::ChunkHeader::kLastPacketContinuesOnNextChunk;
 constexpr uint8_t kChunkNeedsPatching =
     SharedMemoryABI::ChunkHeader::kChunkNeedsPatching;
+constexpr uint8_t kLastPacketComplete =
+    SharedMemoryABI::ChunkHeader::kLastPacketComplete;
 }  // namespace.
 
 const size_t TraceBuffer::InlineChunkHeaderSize = sizeof(ChunkRecord);
@@ -117,7 +119,8 @@ void TraceBuffer::CopyChunkUntrusted(ProducerID producer_id_trusted,
   // If the chunk hasn't been completed, we should only consider the first
   // |num_fragments - 1| packets complete. For simplicity, we simply disregard
   // the last one when we copy the chunk.
-  if (PERFETTO_UNLIKELY(!chunk_complete)) {
+  if (PERFETTO_UNLIKELY(!chunk_complete &&
+                        !(chunk_flags & kLastPacketComplete))) {
     if (num_fragments > 0) {
       num_fragments--;
       // These flags should only affect the last packet in the chunk. We clear
