@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82cb75d6_6ab96e61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-17T19:31:22Z",
+      "side": 1,
+      "message": "s",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab689a4d_1b3c51cf",
@@ -208,6 +225,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e571f61e_2318df0f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-17T19:31:22Z",
+      "side": 1,
+      "message": "nit: just `internal_coalesced_scroll_updates`? (similar reasoning as above)",
+      "range": {
+        "startLine": 141,
+        "startChar": 44,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30fb7dc_7c401b4a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-17T19:31:22Z",
+      "side": 1,
+      "message": "coalesced_to_scroll_update_id?",
+      "range": {
+        "startLine": 145,
+        "startChar": 68,
+        "endLine": 145,
+        "endChar": 89
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1c2ef032_8d8d090f",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 6
@@ -295,6 +358,29 @@
         "startChar": 7,
         "endLine": 172,
         "endChar": 12
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665fa861_6444eeed",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-17T19:31:22Z",
+      "side": 1,
+      "message": "chrome_scroll_input_offsets?\n\n(\"user\" can mean many things, \"input\" is a bit clearer that it refers to the offsets recorded for the input events)",
+      "range": {
+        "startLine": 172,
+        "startChar": 13,
+        "endLine": 172,
+        "endChar": 38
       },
       "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
