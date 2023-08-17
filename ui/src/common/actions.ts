@@ -28,6 +28,7 @@ import {
   tableColumnEquals,
   toggleEnabled,
 } from '../frontend/pivot_table_types';
+import {TrackTags} from '../public/index';
 import {DebugTrackV2Config} from '../tracks/debug/slice_track';
 
 import {randomColor} from './colorizer';
@@ -88,6 +89,7 @@ export interface AddTrackArgs {
   trackSortKey: TrackSortKey;
   trackGroup?: string;
   config: {};
+  tags?: TrackTags;
 }
 
 export interface PostedTrace {
@@ -263,14 +265,17 @@ export const StateActions = {
     trackGroup?: string; config: {}; trackSortKey: TrackSortKey;
   }): void {
     const id = args.id !== undefined ? args.id : generateNextId(state);
+    const name = args.name;
+    const tags = args.tags ?? {name};
     state.tracks[id] = {
       id,
       engineId: args.engineId,
       kind: args.kind,
-      name: args.name,
+      name,
       trackSortKey: args.trackSortKey,
       trackGroup: args.trackGroup,
       config: args.config,
+      tags,
     };
     this.fillUiTrackIdByTraceTrackId(state, state.tracks[id], id);
     if (args.trackGroup === SCROLLING_TRACK_GROUP) {
