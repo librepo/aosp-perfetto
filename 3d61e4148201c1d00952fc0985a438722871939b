@@ -34,6 +34,24 @@
       "parentUuid": "24f322b9_d38c52ea",
       "revId": "3d61e4148201c1d00952fc0985a438722871939b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3c5230c_ce7e964f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988800
+      },
+      "writtenOn": "2023-08-18T14:17:25Z",
+      "side": 1,
+      "message": "Cronnet is using SDK 10 so it shouldn\u0027t be an issue.",
+      "parentUuid": "e1a2900d_dde6522d",
+      "revId": "3d61e4148201c1d00952fc0985a438722871939b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
