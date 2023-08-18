@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50d72870_f756dd84",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-18T14:49:24Z",
+      "side": 1,
+      "message": "Done. In a subsequent patch we can customize the description based on the stage of EventLatency as well.",
+      "parentUuid": "45191a99_0f12f0ed",
+      "revId": "48b8f788d74ee336e0923110e322577d33c2dad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b9ffbf_e68283a7",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-08-18T10:02:55Z",
       "side": 1,
       "message": "Input EventLatency in context of ScrollUpdates",
+      "range": {
+        "startLine": 279,
+        "startChar": 15,
+        "endLine": 279,
+        "endChar": 27
+      },
+      "revId": "48b8f788d74ee336e0923110e322577d33c2dad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66b6d652_75e19289",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-18T14:49:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9b9ffbf_e68283a7",
       "range": {
         "startLine": 279,
         "startChar": 15,
