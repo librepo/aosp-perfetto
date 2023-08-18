@@ -16,6 +16,98 @@
       "message": "PTAL, thanks.",
       "revId": "60b3cf47c15c8ade60a2f7b2d61abebe25b12d9d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dc9fad4_bcf43d31",
+        "filename": "ui/src/plugins/dev.perfetto.CoreCommands/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-18T18:36:12Z",
+      "side": 1,
+      "message": "I don\u0027t think that it\u0027s particularly useful to show all slices as a debug track (and it can be really expensive), so not sure if we should add such a command.\n\nMaybe into an example plugin which is disabled-by-default, but probably into core ones.",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 205,
+        "endChar": 8
+      },
+      "revId": "60b3cf47c15c8ade60a2f7b2d61abebe25b12d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90f8b055_fa8e9fbe",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-18T18:36:12Z",
+      "side": 1,
+      "message": "I\u0027m not sure that we should import these interfaces directly, given that the plugins can\u0027t import them.\n\nIt might be better to define a simpler interface here and go from there:\n\n```\nexport interface AddDebugTrackParams {\n  // Title of the track.\n  title: string;\n  // SQL expression, whose last statement will be used as a source of data for the debug track.\n  sql: string;\n  // Name of the column that will be used as slice timestamp. `ts` by default.  \n  ts?: string;\n  // Name of the column that will be used as slice duration. `dur` by default.\n  dur?: string.\n  // Name of the column that will be used as slice name. `name` by default.\n  name?: string;\n  // List of additional columns from `sql` to show as a arguments in the details panel. If empty, all columns will be shown.\n  args?: {[name: string]: {}};\n```\n\n(I want `args` to be a dictionary to be able to support additional parameters, in particularly \u0027displayType\u0027, e.g. being able to tell this logic than a given column is a timestamp or a duration or something similar).",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 72
+      },
+      "revId": "60b3cf47c15c8ade60a2f7b2d61abebe25b12d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "115b4858_13c849c1",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-18T18:36:12Z",
+      "side": 1,
+      "message": "SqlDataSource (and associated `addDebugTrack` function) have an assumption that the data will be well-formed (i.e. that it will be a single `select` statement) with the correct list of columns, otherwise it will crash with a pretty obscure message.\n\n(the current implementation avoids this by showing the menu only after we have successfully run a given query [1]).\n\nFor this API, we want something different:\na) we don\u0027t want to force the user to specify the list of columns\nb) we want to support sql expressions with multiple statements (i.e. `select import(\u0027foo\u0027); select * from foo`).\n\nSo I think we need to do something similar here:\n- Take the SQL statement and try to run it.\n- Construct SqlDataSource from the result of the query.\n- profit.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/query_result_tab.ts;l\u003d142;drc\u003d1d61fca6eb5411c16f8e50e1a397b59ab5473227",
+      "range": {
+        "startLine": 52,
+        "startChar": 29,
+        "endLine": 52,
+        "endChar": 48
+      },
+      "revId": "60b3cf47c15c8ade60a2f7b2d61abebe25b12d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b1663d1_da810054",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-18T18:36:12Z",
+      "side": 1,
+      "message": "Do we really need to pass `engine` here? \n\nWe don\u0027t pass it in `openQuery` below, which is similar.",
+      "range": {
+        "startLine": 52,
+        "startChar": 8,
+        "endLine": 52,
+        "endChar": 27
+      },
+      "revId": "60b3cf47c15c8ade60a2f7b2d61abebe25b12d9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
