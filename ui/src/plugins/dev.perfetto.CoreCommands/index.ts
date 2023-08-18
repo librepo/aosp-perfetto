@@ -92,11 +92,8 @@ class CoreCommands implements TracePlugin {
     return {};
   }
 
-  private viewer: Viewer;
-
-  constructor(_store: Store<{}>, _engine: EngineProxy, viewer: Viewer) {
-    this.viewer = viewer;
-  }
+  constructor(
+      _store: Store<{}>, private engine: EngineProxy, private viewer: Viewer) {}
 
   dispose(): void {
     // No-op
@@ -186,6 +183,24 @@ class CoreCommands implements TracePlugin {
           this.viewer.tracks.unpin((_) => {
             return true;
           });
+        },
+      },
+
+      {
+        id: 'dev.perfetto.CoreCommands#AddExampleDebugTrack',
+        name: 'Add Example Debug Track for Slices',
+        callback: () => {
+          const sliceColumns = {ts: 'ts', dur: 'dur', name: 'name'};
+          this.viewer.tracks.addDebugTrack(
+              this.engine,
+              {
+                sqlSource: 'SELECT ts, dur, name FROM slice',
+                columns: ['ts', 'dur', 'name'],
+              },
+              'Slices',
+              sliceColumns,
+              [],
+          );
         },
       },
 
