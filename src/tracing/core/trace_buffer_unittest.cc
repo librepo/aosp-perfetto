@@ -994,9 +994,9 @@ TEST_F(TraceBufferTest, Malicious_ZeroSizedChunk) {
 
   uint8_t valid_ptr = 0;
   trace_buffer()->CopyChunkUntrusted(
-      ProducerID(1), {uid_t(0), pid_t(0)}, WriterID(1), ChunkID(1),
-      1 /* num packets */, 0 /* flags */, true /* chunk_complete */, &valid_ptr,
-      sizeof(valid_ptr));
+      ProducerID(1), {uid_t(0), pid_t(0), base::kDefaultMachineID}, WriterID(1),
+      ChunkID(1), 1 /* num packets */, 0 /* flags */, true /* chunk_complete */,
+      &valid_ptr, sizeof(valid_ptr));
 
   CreateChunk(ProducerID(1), WriterID(1), ChunkID(2))
       .AddPacket(32, 'b')
@@ -1100,8 +1100,8 @@ TEST_F(TraceBufferTest, Malicious_VarintHeaderTooBig) {
   chunk.insert(chunk.end(), 128 - sizeof(ChunkRecord), 0xff);
   chunk.back() = 0x7f;
   trace_buffer()->CopyChunkUntrusted(
-      ProducerID(4), {uid_t(0), pid_t(0)}, WriterID(1), ChunkID(1),
-      1 /* num packets */, 0 /* flags*/, true /* chunk_complete */,
+      ProducerID(4), {uid_t(0), pid_t(0), base::kDefaultMachineID}, WriterID(1),
+      ChunkID(1), 1 /* num packets */, 0 /* flags*/, true /* chunk_complete */,
       chunk.data(), chunk.size());
 
   // Add a valid chunk.
@@ -1126,9 +1126,9 @@ TEST_F(TraceBufferTest, Malicious_JumboVarint) {
   chunk.back() = 0x7f;
   for (int i = 0; i < 3; i++) {
     trace_buffer()->CopyChunkUntrusted(
-        ProducerID(1), {uid_t(0), pid_t(0)}, WriterID(1), ChunkID(1),
-        1 /* num packets */, 0 /* flags */, true /* chunk_complete */,
-        chunk.data(), chunk.size());
+        ProducerID(1), {uid_t(0), pid_t(0), base::kDefaultMachineID},
+        WriterID(1), ChunkID(1), 1 /* num packets */, 0 /* flags */,
+        true /* chunk_complete */, chunk.data(), chunk.size());
   }
 
   trace_buffer()->BeginRead();
