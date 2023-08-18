@@ -70,6 +70,30 @@
       },
       "revId": "029945afde0d4e9781174b207f248922c66d8213",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a69a02_7fba9bb2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-08-18T09:39:47Z",
+      "side": 0,
+      "message": "Sorry it is unclear what the intent is here. What processes are you referring to, what do you think should be set as null?\n\nIn 33+ the framework emits the startup type when a startup happens and we should always use it.",
+      "parentUuid": "91f5cc57_8f623a81",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "revId": "029945afde0d4e9781174b207f248922c66d8213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
