@@ -76,7 +76,7 @@ void MockProducer::Connect(TracingService* svc,
                            std::unique_ptr<SharedMemory> shm) {
   producer_name_ = producer_name;
   service_endpoint_ = svc->ConnectProducer(
-      this, ClientIdentity(uid, pid), producer_name,
+      this, ClientIdentity(uid, pid, base::kDefaultMachineID), producer_name,
       shared_memory_size_hint_bytes,
       /*in_process=*/true, TracingService::ProducerSMBScrapingMode::kDefault,
       shared_memory_page_size_hint_bytes, std::move(shm));

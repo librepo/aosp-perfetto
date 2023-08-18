@@ -1593,7 +1593,8 @@ TEST_F(TracingServiceImplTest, LockdownMode) {
   std::unique_ptr<MockProducer> producer_otheruid = CreateMockProducer();
   auto x = svc->ConnectProducer(
       producer_otheruid.get(),
-      ClientIdentity(base::GetCurrentUserId() + 1, base::GetProcessId()),
+      ClientIdentity(base::GetCurrentUserId() + 1, base::GetProcessId(),
+                     base::kDefaultMachineID),
       "mock_producer_ouid");
   EXPECT_CALL(*producer_otheruid, OnConnect()).Times(0);
   task_runner.RunUntilIdle();
