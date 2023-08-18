@@ -25,20 +25,25 @@ namespace perfetto {
 namespace base {
 
 using MachineID = uint32_t;
+constexpr MachineID kDefaultMachineID = 0;
 
 class ClientIdentities {
  public:
   ClientIdentities() = default;
-  ClientIdentities(uid_t uid, pid_t pid) : uid_(uid), pid_(pid) {}
+  ClientIdentities(uid_t uid, pid_t pid, MachineID machine_id)
+      : uid_(uid), pid_(pid), machine_id_(machine_id) {}
 
   bool has_uid() const { return uid_ != kInvalidUid; }
   uid_t uid() const { return uid_; }
   bool has_pid() const { return pid_ != kInvalidPid; }
   pid_t pid() const { return pid_; }
+  bool has_machine_id() const { return machine_id_ != kDefaultMachineID; }
+  MachineID machine_id() const { return machine_id_; }
 
  private:
   uid_t uid_ = kInvalidUid;
-  pid_t pid_ = base::kInvalidPid;
+  pid_t pid_ = kInvalidPid;
+  MachineID machine_id_ = kDefaultMachineID;
 };
 
 }  // namespace base

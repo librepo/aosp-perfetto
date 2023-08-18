@@ -18,6 +18,7 @@
 
 #include <string.h>
 
+#include "perfetto/ext/base/client_identities.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/temp_file.h"
@@ -1587,10 +1588,10 @@ TEST_F(TracingServiceImplTest, LockdownMode) {
   producer->WaitForDataSourceStart("data_source");
 
   std::unique_ptr<MockProducer> producer_otheruid = CreateMockProducer();
-  auto x =
-      svc->ConnectProducer(producer_otheruid.get(),
-                           {base::GetCurrentUserId() + 1, base::GetProcessId()},
-                           "mock_producer_ouid");
+  auto x = svc->ConnectProducer(producer_otheruid.get(),
+                                {base::GetCurrentUserId() + 1,
+                                 base::GetProcessId(), base::kDefaultMachineID},
+                                "mock_producer_ouid");
   EXPECT_CALL(*producer_otheruid, OnConnect()).Times(0);
   task_runner.RunUntilIdle();
   Mock::VerifyAndClearExpectations(producer_otheruid.get());
