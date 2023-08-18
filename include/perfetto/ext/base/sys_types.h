@@ -21,6 +21,7 @@
 // missing on Windows.
 
 #include <sys/types.h>
+#include <cstdint>
 
 #include "perfetto/base/build_config.h"
 
@@ -42,6 +43,10 @@ using ssize_t = long;
 
 namespace perfetto {
 namespace base {
+
+// The monotonic ID of a machine in multi-machine traces.
+using MachineID = uint32_t;
+constexpr MachineID kDefaultMachineID = 0;
 
 constexpr uid_t kInvalidUid = static_cast<uid_t>(-1);
 constexpr pid_t kInvalidPid = static_cast<pid_t>(-1);
