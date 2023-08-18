@@ -1,0 +1,14 @@
+diff a/include/perfetto/ext/tracing/core/client_identity.h b/include/perfetto/ext/tracing/core/client_identity.h	(rejected hunks)
+@@ -21,12 +21,11 @@
+ 
+ namespace perfetto {
+ 
+ // This class groups data fields of a connected client and gets passed in the
+ // tracing core to be emitted to trace packets.
+ class ClientIdentity {
+  public:
+   ClientIdentity() = default;
+-  ClientIdentity(uid_t uid, pid_t pid) : uid_(uid), pid_(pid) {}
+ 
+   bool has_uid() const { return uid_ != base::kInvalidUid; }
+   uid_t uid() const { return uid_; }

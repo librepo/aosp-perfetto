@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <unordered_map>
 #include <utility>
 
 #include "perfetto/base/build_config.h"
@@ -25,6 +26,7 @@
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/crash_keys.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/sys_types.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
@@ -44,6 +46,25 @@ constexpr base::SockFamily kHostSockFamily =
     kUseTCPSocket ? base::SockFamily::kInet : base::SockFamily::kUnix;
 
 base::CrashKey g_crash_key_uid("ipc_uid");
+
+base::MachineID GetMachineID(base::UnixSocket* sock) {
+  if (!sock->is_connected() || sock->family() == base::SockFamily::kUnix)
+    return base::kDefaultMachineID;
+
+  auto hostname = sock->GetSockHostname();
+  static base::MachineID last_machine_id = 0;
+  static base::NoDestructor<std::unordered_map<std::string, base::MachineID>>
+      machine_ids;
+  auto itr = machine_ids.ref().find(hostname);
+
+  if (itr != machine_ids.ref().end())
+    return itr->second;
+
+  machine_ids.ref().insert(std::make_pair<std::string, base::MachineID>(
+      std::move(hostname), std::move(++last_machine_id)));
+  return last_machine_id;
+}
+
 }  // namespace
 
 uid_t HostImpl::ClientConnection::GetPosixPeerUid() const {
@@ -286,7 +307,8 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
   auto peer_uid = client->GetPosixPeerUid();
   auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
   service->client_info_ =
-      ClientInfo(client->id, peer_uid, client->GetLinuxPeerPid());
+      ClientInfo(client->id, peer_uid, client->GetLinuxPeerPid(),
+                 GetMachineID(client->sock.get()));
   service->received_fd_ = &client->received_fd;
   method.invoker(service, *decoded_req_args, std::move(deferred_reply));
   service->received_fd_ = nullptr;
@@ -375,7 +397,7 @@ void HostImpl::OnDisconnect(base::UnixSocket* sock) {
   ClientID client_id = client->id;
 
   ClientInfo client_info(client_id, client->GetPosixPeerUid(),
-                         client->GetLinuxPeerPid());
+                         client->GetLinuxPeerPid(), GetMachineID(sock));
   clients_by_socket_.erase(it);
   PERFETTO_DCHECK(clients_.count(client_id));
   clients_.erase(client_id);
