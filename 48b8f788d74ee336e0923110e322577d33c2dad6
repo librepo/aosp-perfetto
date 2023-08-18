@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "145cd314_8b5e9577",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-18T08:32:14Z",
+      "side": 1,
+      "message": "Friendly ping to see if this patch looks okay? Thanks!",
+      "revId": "48b8f788d74ee336e0923110e322577d33c2dad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
