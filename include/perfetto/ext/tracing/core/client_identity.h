@@ -26,7 +26,10 @@ namespace perfetto {
 class ClientIdentity {
  public:
   ClientIdentity() = default;
-  ClientIdentity(uid_t uid, pid_t pid) : uid_(uid), pid_(pid) {}
+  ClientIdentity(uid_t uid,
+                 pid_t pid,
+                 base::RawMachineID raw_machine_id = base::kDefaultRawMachineID)
+      : uid_(uid), pid_(pid), raw_machine_id_(raw_machine_id) {}
 
   bool has_uid() const { return uid_ != base::kInvalidUid; }
   uid_t uid() const { return uid_; }
@@ -34,9 +37,15 @@ class ClientIdentity {
   bool has_pid() const { return pid_ != base::kInvalidPid; }
   pid_t pid() const { return pid_; }
 
+  bool has_raw_machine_id() const {
+    return raw_machine_id_ != base::kDefaultRawMachineID;
+  }
+  base::RawMachineID raw_machine_id() const { return raw_machine_id_; }
+
  private:
   uid_t uid_ = base::kInvalidUid;
   pid_t pid_ = base::kInvalidPid;
+  base::RawMachineID raw_machine_id_ = base::kDefaultRawMachineID;
 };
 }  // namespace perfetto
 

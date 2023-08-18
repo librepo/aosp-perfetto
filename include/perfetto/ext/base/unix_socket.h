@@ -91,6 +91,9 @@ enum class SockPeerCredMode {
 // - vsock://-1:3000 : for VM sockets.
 SockFamily GetSockFamily(const char* addr);
 
+// Gets the hostname part from the socket address.
+std::string GetSockHostname(const std::string& sockaddr);
+
 // Returns whether inter-process shared memory is supported for the socket.
 inline bool SockShmemSupported(SockFamily sock_family) {
   return sock_family == SockFamily::kUnix;
@@ -343,7 +346,6 @@ class PERFETTO_EXPORT_COMPONENT UnixSocket {
   }
 
   std::string GetSockAddr() const { return sock_raw_.GetSockAddr(); }
-
   // Returns true is the message was queued, false if there was no space in the
   // output buffer, in which case the client should retry or give up.
   // If any other error happens the socket will be shutdown and

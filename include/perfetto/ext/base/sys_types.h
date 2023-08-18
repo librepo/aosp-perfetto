@@ -21,6 +21,7 @@
 // missing on Windows.
 
 #include <sys/types.h>
+#include <cstdint>
 
 #include "perfetto/base/build_config.h"
 
@@ -42,6 +43,12 @@ using ssize_t = long;
 
 namespace perfetto {
 namespace base {
+
+// The machine ID used in the tracing core. Will be mapped to monotonic
+// perfetto::MachineID in trace packets.
+using RawMachineID = uint64_t;
+// The default value reserved host trace.
+constexpr uint64_t kDefaultRawMachineID = 0;
 
 constexpr uid_t kInvalidUid = static_cast<uid_t>(-1);
 constexpr pid_t kInvalidPid = static_cast<pid_t>(-1);
