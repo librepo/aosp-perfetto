@@ -16,6 +16,24 @@
       "message": "Cool, thanks!",
       "revId": "3d61e4148201c1d00952fc0985a438722871939b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1a2900d_dde6522d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-08-18T08:21:13Z",
+      "side": 1,
+      "message": "(I\u0027m not sure if the cronet issue will resurface, but I\u0027m happy to try landing this. If it does resurface, we can try to find an alternative workaround like checking for the SDK version to define the PERFETTO_THREAD_LOCAL macro or similar.)",
+      "parentUuid": "24f322b9_d38c52ea",
+      "revId": "3d61e4148201c1d00952fc0985a438722871939b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
