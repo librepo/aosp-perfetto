@@ -18,11 +18,8 @@ SELECT IMPORT('common.slices');
 
 -- Hardware info is useful when using sql metrics for analysis
 -- in BTP.
-SELECT IMPORT("chrome.metadata");
-
--- TODO(b/286198401) move this whole script to stdlib.
--- TODO(b/286198934) move this dependency to stdlib.
-SELECT RUN_METRIC('chrome/event_latency_scroll_jank_cause.sql');
+SELECT IMPORT('chrome.metadata');
+SELECT IMPORT('chrome.event_latency_scroll_jank_cause');
 
 
 -- Grabs all gesture updates that were not coalesced with their

@@ -48,7 +48,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('event_latency_with_args.perfetto-trace'),
         query="""
-        SELECT RUN_METRIC('chrome/event_latency_to_breakdowns.sql');
+        SELECT IMPORT('chrome.event_latency_to_breakdowns');
 
         SELECT
           event_latency_ts,
@@ -69,7 +69,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_input_with_frame_view.pftrace'),
         query="""
-        SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
+        SELECT IMPORT('chrome.chrome_scroll_jank_v3');
 
         SELECT
           cause_of_jank,
@@ -84,7 +84,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_input_with_frame_view.pftrace'),
         query="""
-        SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
+        SELECT IMPORT('chrome.chrome_scroll_jank_v3');
 
         SELECT
           delayed_frame_percentage
@@ -96,7 +96,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('event_latency_with_args.perfetto-trace'),
         query="""
-        SELECT RUN_METRIC('chrome/event_latency_scroll_jank.sql');
+        SELECT IMPORT('chrome.event_latency_scroll_jank');
 
         SELECT
           jank,
@@ -121,7 +121,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('event_latency_with_args.perfetto-trace'),
         query="""
-        SELECT RUN_METRIC('chrome/event_latency_scroll_jank_cause.sql');
+        SELECT IMPORT('chrome.event_latency_scroll_jank_cause');
 
         SELECT
           dur,

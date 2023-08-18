@@ -22,7 +22,7 @@
 --          notice.
 
 
-SELECT RUN_METRIC('chrome/event_latency_scroll_jank.sql');
+SELECT IMPORT('chrome.event_latency_scroll_jank');
 
 -- Calculating the jank delta for EventLatency events which are janky relatevly to its next EventLatency event.
 -- For breakdowns that exist in the current EventLatency but not the next EventLatency
