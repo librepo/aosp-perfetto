@@ -72,9 +72,11 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
     // should only rely on the peer identity obtained from the socket.
     uid_t uid_override = base::kInvalidUid;
     pid_t pid_override = base::kInvalidPid;
+    std::optional<std::string> machine_id_hint;
 
     pid_t GetLinuxPeerPid() const;
     uid_t GetPosixPeerUid() const;
+    base::MachineID GetMachineID() const;
   };
   struct ExposedService {
     ExposedService(ServiceID, const std::string&, std::unique_ptr<Service>);

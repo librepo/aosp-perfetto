@@ -18,6 +18,7 @@
 
 #include <algorithm>
 #include <cinttypes>
+#include <unordered_map>
 #include <utility>
 
 #include "perfetto/base/build_config.h"
@@ -25,6 +26,7 @@
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/crash_keys.h"
+#include "perfetto/ext/base/no_destructor.h"
 #include "perfetto/ext/base/sys_types.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
@@ -44,7 +46,30 @@ constexpr base::SockFamily kHostSockFamily =
     kUseTCPSocket ? base::SockFamily::kInet : base::SockFamily::kUnix;
 
 base::CrashKey g_crash_key_uid("ipc_uid");
+
 }  // namespace
+
+base::MachineID HostImpl::ClientConnection::GetMachineID() const {
+  if (!sock->is_connected() || sock->family() == base::SockFamily::kUnix)
+    return base::kDefaultMachineID;
+
+  // Use the hint from the client, or fallback to hostname if the client
+  // doesn't provide a hint.
+  auto machine_id_key =
+      machine_id_hint ? *machine_id_hint : sock->GetSockHostname();
+
+  static base::MachineID last_machine_id = 0;
+  static base::NoDestructor<std::unordered_map<std::string, base::MachineID>>
+      machine_ids;
+  auto itr = machine_ids.ref().find(machine_id_key);
+
+  if (itr != machine_ids.ref().end())
+    return itr->second;
+
+  machine_ids.ref().insert(std::make_pair<std::string, base::MachineID>(
+      std::move(machine_id_key), std::move(++last_machine_id)));
+  return last_machine_id;
+}
 
 uid_t HostImpl::ClientConnection::GetPosixPeerUid() const {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
@@ -285,8 +310,8 @@ void HostImpl::OnInvokeMethod(ClientConnection* client,
 
   auto peer_uid = client->GetPosixPeerUid();
   auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
-  service->client_info_ =
-      ClientInfo(client->id, peer_uid, client->GetLinuxPeerPid());
+  service->client_info_ = ClientInfo(
+      client->id, peer_uid, client->GetLinuxPeerPid(), client->GetMachineID());
   service->received_fd_ = &client->received_fd;
   method.invoker(service, *decoded_req_args, std::move(deferred_reply));
   service->received_fd_ = nullptr;
@@ -307,9 +332,11 @@ void HostImpl::OnSetPeerIdentity(ClientConnection* client,
     return;
   }
 
-  client->pid_override = req_frame.set_peer_identity().pid();
-  client->uid_override =
-      static_cast<uid_t>(req_frame.set_peer_identity().uid());
+  const auto& set_peer_identity = req_frame.set_peer_identity();
+  client->pid_override = set_peer_identity.pid();
+  client->uid_override = static_cast<uid_t>(set_peer_identity.uid());
+  if (set_peer_identity.has_machine_id_hint())
+    client->machine_id_hint = set_peer_identity.machine_id_hint();
 }
 
 void HostImpl::ReplyToMethodInvocation(ClientID client_id,
@@ -375,7 +402,7 @@ void HostImpl::OnDisconnect(base::UnixSocket* sock) {
   ClientID client_id = client->id;
 
   ClientInfo client_info(client_id, client->GetPosixPeerUid(),
-                         client->GetLinuxPeerPid());
+                         client->GetLinuxPeerPid(), client->GetMachineID());
   clients_by_socket_.erase(it);
   PERFETTO_DCHECK(clients_.count(client_id));
   clients_.erase(client_id);
