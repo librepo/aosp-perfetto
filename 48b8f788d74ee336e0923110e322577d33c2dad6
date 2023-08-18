@@ -16,6 +16,46 @@
       "message": "Friendly ping to see if this patch looks okay? Thanks!",
       "revId": "48b8f788d74ee336e0923110e322577d33c2dad6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45191a99_0f12f0ed",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-18T10:02:55Z",
+      "side": 1,
+      "message": "Can we add a description section for EventLatency? \n\nI.E.\n\n```\nEventLatency tracks the latency of handling a given input event (Scrolls, Touchs, Taps, etc). Ideally from when the input was read by the hardware to when it was reflected on the screen.\n\nNote however the concept of coalescing or terminating early. This occurs when we receive multiple events or handle them quickly by converting them into a different event. Such as a TOUCH_MOVE being converted into a GESTURE_SCROLL_UPDATE type, or a multiple GESTURE_SCROLL_UPDATE events being formed into a single frame at the end of the RendererCompositorQueuingDelay.\n\n*Important:* On some platforms (MacOS) we do not get feedback on when something is presented on the screen so the timings are only accurate for what we know on a given platform.\n```",
+      "revId": "48b8f788d74ee336e0923110e322577d33c2dad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9b9ffbf_e68283a7",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_details_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-18T10:02:55Z",
+      "side": 1,
+      "message": "Input EventLatency in context of ScrollUpdates",
+      "range": {
+        "startLine": 279,
+        "startChar": 15,
+        "endLine": 279,
+        "endChar": 27
+      },
+      "revId": "48b8f788d74ee336e0923110e322577d33c2dad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
