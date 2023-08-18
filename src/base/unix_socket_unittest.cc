@@ -1180,6 +1180,18 @@ TEST_F(UnixSocketTest, ShmemSupported) {
 #endif
 }
 
+TEST_F(UnixSocketTest, GetSocketHostname) {
+  ASSERT_EQ(GetSockHostname(""), "");
+  ASSERT_EQ(GetSockHostname("/path/to/sock"), "/path/to/sock");
+  ASSERT_EQ(GetSockHostname("local_dir_sock"), "local_dir_sock");
+  ASSERT_EQ(GetSockHostname("@abstract"), "@abstract");
+  ASSERT_EQ(GetSockHostname("0.0.0.0:80"), "0.0.0.0");
+  ASSERT_EQ(GetSockHostname("127.0.0.1:80"), "127.0.0.1");
+  ASSERT_EQ(GetSockHostname("[effe::acca]:1234"), "effe::acca");
+  ASSERT_EQ(GetSockHostname("[::1]:123456"), "::1");
+  ASSERT_EQ(GetSockHostname("vsock://-1:10000"), "-1");
+}
+
 }  // namespace
 }  // namespace base
 }  // namespace perfetto
