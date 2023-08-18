@@ -60,6 +60,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd6a2b67_62cb1946",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-08-18T13:47:44Z",
+      "side": 1,
+      "message": "+1, I would prefer fixing the tracksV2 colours as well (current colours of debug tracks are a bit strange and some of them are hard to read) rather than hardcoding the special case for this usecase.",
+      "parentUuid": "f9287345_207b4e96",
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "922defa0_c6efd83a",
         "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
         "patchSetId": 4
