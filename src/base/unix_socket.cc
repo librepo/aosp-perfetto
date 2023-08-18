@@ -736,6 +736,34 @@ std::string UnixSocketRaw::GetSockAddr() const {
   PERFETTO_FATAL("GetSockAddr() unsupported on family %d", stg.ss_family);
 }
 
+std::string GetSockHostname(const std::string& sockaddr) {
+  auto family = GetSockFamily(sockaddr.c_str());
+  auto hostname = sockaddr;
+  switch (family) {
+    case SockFamily::kInet:
+      // Strip the port number.
+      hostname.resize(hostname.rfind(":"));
+      return hostname;
+    case SockFamily::kInet6:
+      // Strip the left bracket.
+      hostname = base::StripPrefix(hostname, "[");
+      // Strip the right bracket and the port number.
+      hostname.resize(hostname.rfind("]:"));
+      return hostname;
+    case SockFamily::kVsock:
+      // Strip the address family prefix.
+      hostname = base::StripPrefix(hostname, kVsockNamePrefix);
+      // Strip the port number.
+      hostname.resize(hostname.rfind(":"));
+      return hostname;
+    case SockFamily::kUnix:
+      return hostname;
+    case SockFamily::kUnspec:
+      break;
+  }
+  return "";
+}
+
 #if defined(__GNUC__) && !PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #pragma GCC diagnostic pop
 #endif

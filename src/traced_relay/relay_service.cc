@@ -15,22 +15,35 @@
  */
 
 #include "src/traced_relay/relay_service.h"
-#include <memory>
 
+#include <memory>
+#include <optional>
+
+#include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/ext/base/file_utils.h"
+#include "perfetto/ext/base/hash.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
 #include "src/ipc/buffered_frame_deserializer.h"
 #include "src/traced_relay/socket_relay_handler.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+#include <sys/utsname.h>
+#include <utmpx.h>
+#endif
+
 using ::perfetto::protos::gen::IPCFrame;
 
 namespace perfetto {
 
 RelayService::RelayService(base::TaskRunner* task_runner)
-    : task_runner_(task_runner) {}
+    : task_runner_(task_runner), machine_id_hint_(GetMachineIdHint()) {}
 
 void RelayService::Start(const char* listening_socket_name,
                          const char* client_socket_name) {
@@ -77,6 +90,9 @@ void RelayService::OnNewIncomingConnection(
   set_peer_identity->set_uid(
       static_cast<int32_t>(server_conn->peer_uid_posix()));
 
+  if (machine_id_hint_)
+    set_peer_identity->set_machine_id_hint(*machine_id_hint_);
+
   // Buffer the SetPeerIdentity request.
   auto req = ipc::BufferedFrameDeserializer::Serialize(ipc_frame);
   SocketWithBuffer server, client;
@@ -121,6 +137,52 @@ void RelayService::OnDisconnect(base::UnixSocket*) {
 
 void RelayService::OnDataAvailable(base::UnixSocket*) {
   PERFETTO_DFATAL("Should be unreachable.");
+}
+
+std::optional<std::string> RelayService::GetMachineIdHint(
+    bool use_pseudo_boot_id) {
+  // Gets kernel boot ID if possible.
+  std::string boot_id;
+  if (!use_pseudo_boot_id &&
+      base::ReadFile("/proc/sys/kernel/random/boot_id", &boot_id))
+    return base::StripSuffix(boot_id, "\n");
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+  auto get_pseudo_boot_id = []() -> std::optional<std::string> {
+    // Generate a pseudo-unique identifier for the current machine.
+    // Source 1: system boot timestamp from utmpx(5).
+    utmpx search_req{};
+    search_req.ut_type = BOOT_TIME;
+
+    utmpx* search_result = getutxid(&search_req);
+    if (!search_result)
+      return std::nullopt;
+
+    auto bootup_time = search_result->ut_tv;
+
+    // Source 2: uname(2).
+    utsname kernel_info;
+    if (uname(&kernel_info) == -1)
+      return std::nullopt;
+
+    // Create a non-cryptographic digest of bootup timestamp and everything in
+    // utsname.
+    std::string kernel_info_string(reinterpret_cast<const char*>(&kernel_info),
+                                   sizeof(kernel_info));
+    uint64_t digest = base::Hasher::Combine(
+        bootup_time.tv_sec, bootup_time.tv_usec, kernel_info_string);
+    return base::Uint64ToHexStringNoPrefix(digest);
+  };
+
+  auto pseudo_boot_id = get_pseudo_boot_id();
+  if (pseudo_boot_id)
+    return *pseudo_boot_id;
+#endif
+
+  // If all above failed, return nothing.
+  return std::nullopt;
 }
 
 }  // namespace perfetto

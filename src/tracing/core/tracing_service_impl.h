@@ -32,7 +32,9 @@
 #include "perfetto/base/status.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/circular_queue.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/periodic_task.h"
+#include "perfetto/ext/base/sys_types.h"
 #include "perfetto/ext/base/uuid.h"
 #include "perfetto/ext/base/weak_ptr.h"
 #include "perfetto/ext/tracing/core/basic_types.h"
@@ -465,9 +467,10 @@ class TracingServiceImpl : public TracingService {
       return timeout_ms ? timeout_ms : kDataSourceStopTimeoutMs;
     }
 
-    PacketSequenceID GetPacketSequenceID(ProducerID producer_id,
+    PacketSequenceID GetPacketSequenceID(base::MachineID machine_id,
+                                         ProducerID producer_id,
                                          WriterID writer_id) {
-      auto key = std::make_pair(producer_id, writer_id);
+      auto key = std::make_tuple(machine_id, producer_id, writer_id);
       auto it = packet_sequence_ids.find(key);
       if (it != packet_sequence_ids.end())
         return it->second;
@@ -551,7 +554,8 @@ class TracingServiceImpl : public TracingService {
     // many entries as |config.buffers_size()|.
     std::vector<BufferID> buffers_index;
 
-    std::map<std::pair<ProducerID, WriterID>, PacketSequenceID>
+    std::map<std::tuple<base::MachineID, ProducerID, WriterID>,
+             PacketSequenceID>
         packet_sequence_ids;
     PacketSequenceID last_packet_sequence_id = kServicePacketSequenceID;
 
@@ -776,6 +780,7 @@ class TracingServiceImpl : public TracingService {
                                              uint64_t trigger_name_hash);
   static void StopOnDurationMsExpiry(base::WeakPtr<TracingServiceImpl>,
                                      TracingSessionID);
+  base::MachineID GetMachineID(base::MachineIDHash machine_id_hash);
 
   base::TaskRunner* const task_runner_;
   const InitOpts init_opts_;
@@ -817,6 +822,10 @@ class TracingServiceImpl : public TracingService {
   // Stats.
   uint64_t chunks_discarded_ = 0;
   uint64_t patches_discarded_ = 0;
+
+  // Tracking multiple-machine traces.
+  base::MachineID last_machine_id_ = 0;
+  base::FlatHashMap<base::MachineIDHash, base::MachineID> machine_id_map_;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 
