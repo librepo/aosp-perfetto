@@ -136,6 +136,7 @@ class UnixSocketRaw {
   void DcheckIsBlocking(bool expected) const;  // No-op on release and Win.
   void SetRetainOnExec(bool retain);
   std::string GetSockAddr() const;
+  std::string GetSockHostname() const;
   SockType type() const { return type_; }
   SockFamily family() const { return family_; }
   SocketHandle fd() const { return *fd_; }
@@ -343,7 +344,7 @@ class PERFETTO_EXPORT_COMPONENT UnixSocket {
   }
 
   std::string GetSockAddr() const { return sock_raw_.GetSockAddr(); }
-
+  std::string GetSockHostname() const { return sock_raw_.GetSockHostname(); }
   // Returns true is the message was queued, false if there was no space in the
   // output buffer, in which case the client should retry or give up.
   // If any other error happens the socket will be shutdown and
