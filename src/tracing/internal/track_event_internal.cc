@@ -579,5 +579,36 @@ protos::pbzero::DebugAnnotation* TrackEventInternal::AddDebugAnnotation(
   return annotation;
 }
 
+// static
+TrackEventTlsStateUserData* TrackEventInternal::GetTlsUserData(
+    EventContext* ctx,
+    const void* key) {
+  PERFETTO_CHECK(ctx->tls_state_);
+  PERFETTO_CHECK(key);
+  // FIXME: EventContext's Tls State is const....
+  internal::TrackEventTlsState& tls_state =
+      const_cast<internal::TrackEventTlsState&>(*ctx->tls_state_);
+  if (key == tls_state.user_data_key) {
+    return tls_state.user_data.get();
+  }
+  return nullptr;
+}
+
+// static
+void TrackEventInternal::SetTlsUserData(
+    EventContext* ctx,
+    const void* key,
+    std::unique_ptr<TrackEventTlsStateUserData> data) {
+  PERFETTO_CHECK(ctx->tls_state_);
+  PERFETTO_CHECK(key);
+  // FIXME: EventContext's Tls State is const....
+  internal::TrackEventTlsState& tls_state =
+      const_cast<internal::TrackEventTlsState&>(*ctx->tls_state_);
+  PERFETTO_CHECK(tls_state.user_data_key == key ||
+                 tls_state.user_data_key == nullptr);
+  tls_state.user_data_key = key;
+  tls_state.user_data = std::move(data);
+}
+
 }  // namespace internal
 }  // namespace perfetto

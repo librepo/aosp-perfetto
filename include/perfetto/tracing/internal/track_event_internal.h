@@ -83,6 +83,18 @@ class PERFETTO_EXPORT_COMPONENT TrackEventSessionObserver {
       const DataSourceBase::ClearIncrementalStateArgs&);
 };
 
+// A class that the embedder can store arbitrary data user data per thread.
+class PERFETTO_EXPORT_COMPONENT TrackEventTlsStateUserData {
+ public:
+  TrackEventTlsStateUserData() = default;
+  // Not clonable.
+  TrackEventTlsStateUserData(const TrackEventTlsStateUserData&) = delete;
+  TrackEventTlsStateUserData& operator=(const TrackEventTlsStateUserData&) =
+      delete;
+
+  virtual ~TrackEventTlsStateUserData() = default;
+};
+
 namespace internal {
 class TrackEventCategoryRegistry;
 
@@ -104,6 +116,11 @@ struct TrackEventTlsState {
   bool filter_dynamic_event_names = false;
   uint64_t timestamp_unit_multiplier = 1;
   uint32_t default_clock;
+
+  // Only store one user data object. There isn't a need for multiple
+  // keys yet, but this could become a map in the future.
+  const void* user_data_key = nullptr;
+  std::unique_ptr<TrackEventTlsStateUserData> user_data;
 };
 
 struct TrackEventIncrementalState {
@@ -287,6 +304,17 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
 
   // Represents the default track for the calling thread.
   static const Track kDefaultTrack;
+
+  // Read arbitrary user data that is associated with the thread state of the
+  // track event.
+  static TrackEventTlsStateUserData* GetTlsUserData(EventContext* ctx,
+                                                    const void* key);
+
+  // Set arbitrary user data that is associated with the thread state of the
+  // track event.
+  static void SetTlsUserData(EventContext* ctx,
+                             const void* key,
+                             std::unique_ptr<TrackEventTlsStateUserData> data);
 
  private:
   static void ResetIncrementalState(TraceWriterBase* trace_writer,
