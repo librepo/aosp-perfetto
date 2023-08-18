@@ -24,13 +24,18 @@
 namespace perfetto {
 namespace base {
 
+using MachineID = uint32_t;
+constexpr MachineID kDefaultMachineID = 0;
+
 class ClientIdentities {
  public:
   ClientIdentities() = default;
-  ClientIdentities(uid_t uid, pid_t pid) : uid_(uid), pid_(pid) {}
+  ClientIdentities(uid_t uid, pid_t pid, MachineID machine_id)
+      : uid_(uid), pid_(pid), machine_id_(machine_id) {}
 
   bool operator==(const ClientIdentities& other) const {
-    return uid() == other.uid() && pid() == other.pid();
+    return uid() == other.uid() && pid() == other.pid() &&
+           machine_id() == other.machine_id();
   }
   bool operator!=(const ClientIdentities& other) const {
     return !(*this == other);
@@ -40,10 +45,13 @@ class ClientIdentities {
   uid_t uid() const { return uid_; }
   bool has_pid() const { return pid_ != kInvalidPid; }
   pid_t pid() const { return pid_; }
+  bool has_machine_id() const { return machine_id_ != kDefaultMachineID; }
+  MachineID machine_id() const { return machine_id_; }
 
  private:
   uid_t uid_ = kInvalidUid;
   pid_t pid_ = kInvalidPid;
+  MachineID machine_id_ = kDefaultMachineID;
 };
 
 }  // namespace base
