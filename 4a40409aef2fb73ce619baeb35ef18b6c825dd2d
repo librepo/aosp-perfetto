@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48c7739a_db34da7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988800
+      },
+      "writtenOn": "2023-08-18T20:40:56Z",
+      "side": 1,
+      "message": "This is just a WIP to gather feedback. See the FIXME (the tls data is const). (I modelled this more like SupportsUserData in chromium with an arbitrary key). If you really want a GetOrCreate with a function I can do that, but I thought the Set allowed the clearing of it by the client which was better.",
+      "revId": "4a40409aef2fb73ce619baeb35ef18b6c825dd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
