@@ -33,6 +33,8 @@ import {EventLatencySliceDetailsPanel} from './event_latency_details_panel';
 import {ScrollJankTracks as DecideTracksResult} from './index';
 import {ScrollJankPluginState} from './index';
 
+export const JANKY_LATENCY_NAME = 'Janky EventLatency';
+
 export interface EventLatencyTrackTypes extends NamedSliceTrackTypes {
   config: {baseTable: string;}
 }
@@ -133,7 +135,7 @@ export async function addLatencyTracks(engine: Engine):
       CASE
         WHEN id IN (
           SELECT id FROM chrome_janky_event_latencies_v3)
-        THEN 'Janky EventLatency'
+        THEN '${JANKY_LATENCY_NAME}'
         ELSE name
       END
       AS name,

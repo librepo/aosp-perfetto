@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {exists} from '../../base/utils';
-import {NUM} from '../../common/query_result';
+import {NUM, STR} from '../../common/query_result';
 import {raf} from '../../core/raf_scheduler';
 import {
   BottomTab,
@@ -34,6 +34,7 @@ import {GridLayout, GridLayoutColumn} from '../../frontend/widgets/grid_layout';
 import {Section} from '../../frontend/widgets/section';
 import {Tree, TreeNode} from '../../frontend/widgets/tree';
 
+import {ScrollJankCauseLinker} from './scroll_jank_cause_linker';
 import {
   getScrollJankSlices,
   getSliceForTrack,
@@ -46,6 +47,8 @@ export class EventLatencySliceDetailsPanel extends
   static readonly kind = 'dev.perfetto.EventLatencySliceDetailsPanel';
 
   private loaded = false;
+  private name = '';
+  private causeLinker: ScrollJankCauseLinker;
 
   private sliceDetails?: SliceDetails;
   private jankySlice?: ScrollJankSlice;
@@ -61,6 +64,21 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   async loadData() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        name
+      FROM ${this.config.sqlTableName}
+      WHERE id = ${this.config.id}
+      `);
+
+    const iter = queryResult.firstRow({
+      name: STR,
+    });
+
+    this.name = iter.name;
+
+    this.causeLinker = await ScrollJankCauseLinker.createScrollJankCauseLinker(
+        this.name, this.config.id, this.config.sqlTableName, this.engine);
     await this.loadSlice();
     await this.loadJankSlice();
     this.loaded = true;
@@ -74,7 +92,7 @@ export class EventLatencySliceDetailsPanel extends
 
   async loadJankSlice() {
     if (exists(this.sliceDetails)) {
-      // Get the id for the top-level EventLatency slicev (this or parent), as
+      // Get the id for the top-level EventLatency slice (this or parent), as
       // this id is used in the ScrollJankV3 track to identify the corresponding
       // janky interval.
       let eventLatencyId = -1;
@@ -106,6 +124,13 @@ export class EventLatencySliceDetailsPanel extends
     }
   }
 
+  private renderScrollJankInfo(): m.Child {
+    return m(
+        Section,
+        {title: 'Scroll Jank Details'},
+        this.causeLinker.buildCauseWidget());
+  }
+
   private getLinksSection(): m.Child {
     return m(
         Section,
@@ -135,20 +160,27 @@ export class EventLatencySliceDetailsPanel extends
   viewTab() {
     if (exists(this.sliceDetails)) {
       const slice = this.sliceDetails;
+
+      const rightSideWidgets: m.Child[] = [];
+      // TODO: add slice description
+      if (this.causeLinker.isJankyLatency()) {
+        rightSideWidgets.push(this.renderScrollJankInfo());
+      }
+      rightSideWidgets.push(this.getLinksSection());
+
       return m(
           DetailsShell,
           {
             title: 'Slice',
-            description: slice.name,
+            description: this.name,
           },
           m(GridLayout,
             m(
                 GridLayoutColumn,
                 renderDetails(slice),
+                renderArguments(this.engine, slice),
                 ),
-            m(GridLayoutColumn,
-              renderArguments(this.engine, slice),
-              this.getLinksSection())),
+            m(GridLayoutColumn, rightSideWidgets)),
       );
     } else {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
