@@ -37,6 +37,7 @@ using Statement = PerfettoSqlParser::Statement;
 enum class State {
   kStmtStart,
   kCreate,
+  kImport,
   kCreateOr,
   kCreateOrReplace,
   kCreateOrReplacePerfetto,
@@ -104,8 +105,19 @@ bool PerfettoSqlParser::Next() {
       case State::kPassthrough:
         break;
       case State::kStmtStart:
-        state = TokenIsSqliteKeyword("create", token) ? State::kCreate
-                                                      : State::kPassthrough;
+        if (TokenIsSqliteKeyword("create", token)) {
+          state = State::kCreate;
+        } else if (TokenIsCustomKeyword("import", token)) {
+          state = State::kImport;
+        } else {
+          state = State::kPassthrough;
+        }
+        break;
+      case State::kImport:
+        if (TokenIsCustomKeyword("perfetto", token)) {
+          return ParseImportPerfetto();
+        }
+        state = State::kPassthrough;
         break;
       case State::kCreate:
         if (TokenIsSqliteKeyword("trigger", token)) {
@@ -148,6 +160,23 @@ bool PerfettoSqlParser::Next() {
         return ErrorAtToken(token, err.c_str());
     }
   }
+}
+
+bool PerfettoSqlParser::ParseImportPerfetto() {
+  Token import_key = tokenizer_.NextNonWhitespace();
+  if (import_key.token_type != SqliteTokenType::TK_ID) {
+    base::StackString<1024> err("Invalid import key '%s'",
+                                import_key.str.data());
+    return ErrorAtToken(import_key, err.c_str());
+  }
+  if (!import_key.IsTerminal()) {
+    base::StackString<1024> err(
+        "There should be no characters after the import key '%s'",
+        import_key.str.data());
+    return ErrorAtToken(import_key, err.c_str());
+  }
+  statement_ = Import{import_key.str.data()};
+  return true;
 }
 
 bool PerfettoSqlParser::ParseCreatePerfettoTable() {

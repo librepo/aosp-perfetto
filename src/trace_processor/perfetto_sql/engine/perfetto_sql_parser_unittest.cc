@@ -32,6 +32,7 @@ using Result = PerfettoSqlParser::Statement;
 using SqliteSql = PerfettoSqlParser::SqliteSql;
 using CreateFn = PerfettoSqlParser::CreateFunction;
 using CreateTable = PerfettoSqlParser::CreateTable;
+using ImportFn = PerfettoSqlParser::Import;
 
 inline bool operator==(const SqlSource& a, const SqlSource& b) {
   return a.sql() == b.sql();
@@ -48,6 +49,10 @@ inline bool operator==(const CreateFn& a, const CreateFn& b) {
 
 inline bool operator==(const CreateTable& a, const CreateTable& b) {
   return std::tie(a.name, a.sql) == std::tie(b.name, b.sql);
+}
+
+inline bool operator==(const ImportFn& a, const ImportFn& b) {
+  return std::tie(a.key) == std::tie(b.key);
 }
 
 namespace {
@@ -80,7 +85,7 @@ TEST_F(PerfettoSqlParserTest, Empty) {
 }
 
 TEST_F(PerfettoSqlParserTest, SemiColonTerminatedStatement) {
-  auto res = SqlSource::FromExecuteQuery("SELECT * FROM slice;");
+  SqlSource res = SqlSource::FromExecuteQuery("SELECT * FROM slice;");
   ASSERT_THAT(
       *Parse(res),
       testing::ElementsAre(SqliteSql{FindSubstr(res, "SELECT * FROM slice")}));
@@ -144,6 +149,11 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoFunctionAndOther) {
               testing::ElementsAre(CreateFn{false, "foo()", "INT",
                                             FindSubstr(res, "select 1"), false},
                                    SqliteSql{FindSubstr(res, "select foo()")}));
+}
+
+TEST_F(PerfettoSqlParserTest, ImportPerfettoTrivial) {
+  auto res = SqlSource::FromExecuteQuery("import perfetto cheese");
+  ASSERT_THAT(*Parse(res), testing::ElementsAre(ImportFn{"cheese"}));
 }
 
 }  // namespace
