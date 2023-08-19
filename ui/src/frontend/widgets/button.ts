@@ -60,6 +60,9 @@ interface LabelButtonAttrs extends CommonAttrs {
 export type ButtonAttrs = LabelButtonAttrs|IconButtonAttrs;
 
 export class Button implements m.ClassComponent<ButtonAttrs> {
+  constructor() {
+    console.log('Constructing a button - ooh yeah baby!');
+  }
   view({attrs}: m.CVnode<ButtonAttrs>) {
     const {
       label,

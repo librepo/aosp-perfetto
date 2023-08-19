@@ -14,11 +14,9 @@
 
 import {
   Command,
-  EngineProxy,
+  Plugin,
   PluginContext,
-  Store,
-  TracePlugin,
-  Viewer,
+  PluginInfo,
 } from '../../public';
 
 interface State {
@@ -27,7 +25,7 @@ interface State {
 
 // This example plugin shows using state that is persisted in the
 // permalink.
-class ExampleState implements TracePlugin {
+class ExampleState implements Plugin<State> {
   static migrate(_initialState: unknown): State {
     // TODO(hjd): Show validation example.
 
@@ -36,26 +34,15 @@ class ExampleState implements TracePlugin {
     };
   }
 
-  private store: Store<State>;
-  private viewer: Viewer;
-
-  constructor(store: Store<State>, _engine: EngineProxy, viewer: Viewer) {
-    this.store = store;
-    this.viewer = viewer;
-  }
-
-  dispose(): void {
-    // No-op
-  }
-
-  commands(): Command[] {
+  commands(ctx: PluginContext<State>): Command[] {
+    const {viewer, store} = ctx;
     return [
       {
         id: 'dev.perfetto.ExampleState#ShowCounter',
         name: 'Show ExampleState counter',
         callback: () => {
-          const counter = this.store.state.counter;
-          this.viewer.tabs.openQuery(
+          const counter = store.state.counter;
+          viewer.tabs.openQuery(
               `SELECT ${counter} as counter;`, `Show counter ${counter}`);
         },
       },
@@ -63,9 +50,7 @@ class ExampleState implements TracePlugin {
   }
 }
 
-export const plugin = {
+export const plugin: PluginInfo = {
   pluginId: 'dev.perfetto.ExampleState',
-  activate(ctx: PluginContext) {
-    ctx.registerTracePluginFactory(ExampleState);
-  },
+  plugin: ExampleState,
 };
