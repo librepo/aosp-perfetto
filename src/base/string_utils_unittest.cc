@@ -153,6 +153,21 @@ TEST(StringUtilsTest, StringToDouble) {
   EXPECT_EQ(StringToDouble(" - 42"), std::nullopt);
 }
 
+TEST(StringUtilsTest, StringToLongDouble) {
+  EXPECT_EQ(StringToLongDouble("1.692108548132154500e+15").value(),
+            1.692108548132154500e+15l);
+  EXPECT_EQ(StringToLongDouble("1.692108548132154501e+15").value(),
+            1.692108548132154501e+15l);
+  EXPECT_EQ(StringToLongDouble("1.692108548132154502e+15").value(),
+            1.692108548132154502e+15l);
+  EXPECT_EQ(StringToLongDouble("1.692108548132154503e+15").value(),
+            1.692108548132154503e+15l);
+  EXPECT_EQ(StringToLongDouble("1.692108548132154504e+15").value(),
+            1.692108548132154504e+15l);
+  EXPECT_EQ(StringToLongDouble("1.692108548132154505e+15").value(),
+            1.692108548132154505e+15l);
+}
+
 TEST(StringUtilsTest, StartsWith) {
   EXPECT_TRUE(StartsWith("", ""));
   EXPECT_TRUE(StartsWith("abc", ""));

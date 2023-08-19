@@ -52,6 +52,31 @@ TEST(JsonTraceUtilsTest, CoerceToTs) {
   ASSERT_EQ(CoerceToTs(Json::Value("42.0")).value_or(-1), 42000);
   ASSERT_EQ(CoerceToTs(Json::Value("0.2")).value_or(-1), 200);
   ASSERT_EQ(CoerceToTs(Json::Value("0.2e-1")).value_or(-1), 20);
+  ASSERT_EQ(CoerceToTs(Json::Value("1.2e-1")).value_or(-1), 120);
+  ASSERT_EQ(CoerceToTs(Json::Value("1.692108548132154500e+15")).value_or(-1),
+            1'692'108'548'132'154'500);
+  ASSERT_EQ(CoerceToTs(Json::Value("1692108548132154.500")).value_or(-1),
+            1'692'108'548'132'154'500);
+  ASSERT_EQ(CoerceToTs(Json::Value("1.692108548132154501e+15")).value_or(-1),
+            1'692'108'548'132'154'501);
+  ASSERT_EQ(CoerceToTs(Json::Value("1692108548132154.501")).value_or(-1),
+            1'692'108'548'132'154'501);
+  ASSERT_EQ(CoerceToTs(Json::Value("1.692108548132154502e+15")).value_or(-1),
+            1'692'108'548'132'154'502);
+  ASSERT_EQ(CoerceToTs(Json::Value("1692108548132154.502")).value_or(-1),
+            1'692'108'548'132'154'502);
+  ASSERT_EQ(CoerceToTs(Json::Value("1.692108548132154503e+15")).value_or(-1),
+            1'692'108'548'132'154'503);
+  ASSERT_EQ(CoerceToTs(Json::Value("1692108548132154.503")).value_or(-1),
+            1'692'108'548'132'154'503);
+  ASSERT_EQ(CoerceToTs(Json::Value("1.692108548132154504e+15")).value_or(-1),
+            1'692'108'548'132'154'504);
+  ASSERT_EQ(CoerceToTs(Json::Value("1692108548132154.504")).value_or(-1),
+            1'692'108'548'132'154'504);
+  ASSERT_EQ(CoerceToTs(Json::Value("1.692108548132154505e+15")).value_or(-1),
+            1'692'108'548'132'154'505);
+  ASSERT_EQ(CoerceToTs(Json::Value("1692108548132154.505")).value_or(-1),
+            1'692'108'548'132'154'505);
   ASSERT_EQ(CoerceToTs(Json::Value(".")).value_or(-1), 0);
   ASSERT_FALSE(CoerceToTs(Json::Value("1234!")).has_value());
 }

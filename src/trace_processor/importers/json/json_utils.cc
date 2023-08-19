@@ -62,6 +62,13 @@ std::optional<int64_t> CoerceToTs(const std::string& s) {
   PERFETTO_DCHECK(IsJsonSupported());
 
 #if PERFETTO_BUILDFLAG(PERFETTO_TP_JSON)
+  if (s.find_first_of("eE") != std::string::npos) {
+    std::optional<long double> sci = base::StringToLongDouble(s);
+    if (!sci.has_value()) {
+      return std::nullopt;
+    }
+    return static_cast<int64_t>(*sci * 1000.0l);
+  }
   size_t lhs_end = std::min<size_t>(s.find('.'), s.size());
   size_t rhs_start = std::min<size_t>(lhs_end + 1, s.size());
   std::optional<int64_t> lhs = base::StringToInt64(s.substr(0, lhs_end));

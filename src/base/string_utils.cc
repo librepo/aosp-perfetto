@@ -46,6 +46,18 @@ double StrToD(const char* nptr, char** endptr) {
 #endif
 }
 
+// Locale-independant as possible version of strtold.
+long double StrToLD(const char* nptr, char** endptr) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+  static auto c_locale = newlocale(LC_ALL, "C", nullptr);
+  return strtold_l(nptr, endptr, c_locale);
+#else
+  return strtold(nptr, endptr);
+#endif
+}
+
 bool StartsWith(const std::string& str, const std::string& prefix) {
   return str.compare(0, prefix.length(), prefix) == 0;
 }

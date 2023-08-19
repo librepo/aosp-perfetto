@@ -75,6 +75,17 @@ inline std::optional<double> CStringToDouble(const char* s) {
   return result;
 }
 
+long double StrToLD(const char* nptr, char** endptr);
+
+inline std::optional<long double> CStringToLongDouble(const char* s) {
+  char* endptr = nullptr;
+  long double value = StrToLD(s, &endptr);
+  std::optional<long double> result(std::nullopt);
+  if (*s != '\0' && *endptr == '\0')
+    result = value;
+  return result;
+}
+
 inline std::optional<uint32_t> StringToUInt32(const std::string& s,
                                               int base = 10) {
   return CStringToUInt32(s.c_str(), base);
@@ -97,6 +108,10 @@ inline std::optional<int64_t> StringToInt64(const std::string& s,
 
 inline std::optional<double> StringToDouble(const std::string& s) {
   return CStringToDouble(s.c_str());
+}
+
+inline std::optional<long double> StringToLongDouble(const std::string& s) {
+  return CStringToLongDouble(s.c_str());
 }
 
 bool StartsWith(const std::string& str, const std::string& prefix);
