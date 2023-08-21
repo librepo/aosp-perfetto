@@ -68,6 +68,24 @@
       "parentUuid": "4b138278_b11a3aa6",
       "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a882dcd9_0d4d7a51",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2037585
+      },
+      "writtenOn": "2023-08-21T20:52:45Z",
+      "side": 1,
+      "message": "Hi Lalit,\n\nI have a tentative fix for each (Patchset 4), and the fix for the test is complicated.\n\n1)  Updated code to explicitly choose the correct template types for \u0027std::max\u0027.  Should be good for any platform.\n\n2)  I believe the test has garbage expected results, caused by input values which are 1000x larger than probably intended, and push integer precision past the 2^63 barrier.\n- the expected output \u0027ts\u0027 value is a very large negative number.  That alone is suspicious.\n- the expected output \u0027ts\u0027 value is paired with a \u0027dur\u0027 field, and this presumably is supposed to describe the input \u0027B\u0027/\u0027E\u0027 data pairs, as if it were a \u0027X\u0027 \"complete event\".\n- the input values, when treated as micro-seconds and multiplied by 1000x to get nano-seconds, will create values which take 70.4 bit to represent, overflowing any \u0027int64_t\u0027 register used.\n- the input values, if reduced by 1000x, are legitimate Unix epoch times, on August 10th 2020.\n- when I shrink the input values by 1000x, change the expected \u0027ts\u0027 to be the first input \u0027ts\u0027 value multiplied by 1000, and change the expected \u0027dur\u0027 to be 1000x smaller:\n-- the original version of \u0027CoerceToTs\u0027 passes this test.\n-- the modified version of \u0027CoerceToTs\u0027 passes this test.\n- a puzzle is \"with the original version of the test, why was the output \u0027dur\u0027 field correct in the original version of the code, but not in the modified version?\"  I don\u0027t have a good answer, and I\u0027m unsure it\u0027s worth trying to understand Undefined Behavior.\n\nWhat do you think?",
+      "parentUuid": "85cd8d27_42161a26",
+      "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
