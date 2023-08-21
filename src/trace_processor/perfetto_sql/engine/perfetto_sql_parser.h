@@ -59,7 +59,13 @@ class PerfettoSqlParser {
     std::string name;
     SqlSource sql;
   };
-  using Statement = std::variant<SqliteSql, CreateFunction, CreateTable>;
+  // Indicates that the specified SQL was a INCLUDE PERFETTO MODULE statement
+  // with the following parameter.
+  struct Include {
+    std::string key;
+  };
+  using Statement =
+      std::variant<SqliteSql, CreateFunction, CreateTable, Include>;
 
   // Creates a new SQL parser with the a block of PerfettoSQL statements.
   // Concretely, the passed string can contain >1 statement.
@@ -92,6 +98,8 @@ class PerfettoSqlParser {
   bool ParseCreatePerfettoFunction(bool replace);
 
   bool ParseCreatePerfettoTable();
+
+  bool ParseIncludePerfettoModule();
 
   bool ParseArgumentDefinitions(std::string*);
 
