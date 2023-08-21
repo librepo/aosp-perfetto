@@ -628,5 +628,7 @@ message FtraceEvent {
     ThermalExynosAcpmBulkFtraceEvent thermal_exynos_acpm_bulk = 506;
     ThermalExynosAcpmHighOverheadFtraceEvent thermal_exynos_acpm_high_overhead =
         507;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 508;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 509;
   }
 }
