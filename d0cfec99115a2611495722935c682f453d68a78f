@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c966ec_f5a03e92",
+        "filename": "test/trace_processor/diff_tests/chrome/tests_scroll_jank.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-21T10:35:37Z",
+      "side": 1,
+      "message": "Note that parsing proto output seems to fail when importing from stdlib. Hence, the full output is tested in raw form (the equivalent of chrome_scroll_jank_v3_intermediate/chrome_scroll_jank_v3_output views).",
+      "range": {
+        "startLine": 665,
+        "startChar": 8,
+        "endLine": 665,
+        "endChar": 17
+      },
+      "revId": "d0cfec99115a2611495722935c682f453d68a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
