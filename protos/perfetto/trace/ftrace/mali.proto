@@ -63,3 +63,10 @@ message MaliMaliCSFINTERRUPTENDFtraceEvent {
   optional uint32 kctx_id = 2;
   optional uint64 info_val = 3;
 }
+message MaliMaliPmMcuStateFtraceEvent {
+  optional uint32 from = 1;
+  optional uint32 to = 2;
+}
+message MaliMaliProtectedModeFtraceEvent {
+  optional uint32 protm = 1;
+}

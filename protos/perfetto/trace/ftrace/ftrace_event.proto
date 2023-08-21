@@ -607,5 +607,7 @@ message FtraceEvent {
     GpuWorkPeriodFtraceEvent gpu_work_period = 488;
     RpmStatusFtraceEvent rpm_status = 489;
     PanelWriteGenericFtraceEvent panel_write_generic = 490;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 491;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 492;
   }
 }
