@@ -16,6 +16,40 @@
       "message": "ptal, thanks!",
       "revId": "e64eec89dda3f4e2eb4a08252ed7e861dcb16d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a446ac6d_70547b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-21T11:52:31Z",
+      "side": 1,
+      "message": "Looks good to me % 1 comment",
+      "revId": "e64eec89dda3f4e2eb4a08252ed7e861dcb16d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61dbc48d_ca715881",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-21T11:52:31Z",
+      "side": 1,
+      "message": "Could this have `...args: any[]` as well?",
+      "revId": "e64eec89dda3f4e2eb4a08252ed7e861dcb16d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
