@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc4fdb7_f30bd7cd",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-21T10:19:24Z",
+      "side": 1,
+      "message": "+1 the sub stages definitely should have their own descriptions.",
+      "parentUuid": "50d72870_f756dd84",
+      "revId": "48b8f788d74ee336e0923110e322577d33c2dad6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9b9ffbf_e68283a7",
