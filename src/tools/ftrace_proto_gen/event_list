@@ -485,3 +485,5 @@ perf_trace_counters/sched_switch_with_ctrs
 power/gpu_work_period
 rpm/rpm_status
 panel/panel_write_generic
+mali/mali_pm_mcu_state
+mali/mali_protected_mode
