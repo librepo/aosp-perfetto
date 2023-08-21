@@ -1,4 +1,4 @@
-SELECT IMPORT('chrome.speedometer');
+IMPORT PERFETTO chrome.speedometer;
 
 SELECT
   iteration,

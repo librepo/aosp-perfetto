@@ -14,7 +14,7 @@
 -- limitations under the License.
 --
 
-SELECT IMPORT("common.slices");
+IMPORT PERFETTO common.slices;
 
 -- Returns the mojo ipc hash for a given task, looking it up from the
 -- argument of descendant ScopedSetIpcHash slice.
