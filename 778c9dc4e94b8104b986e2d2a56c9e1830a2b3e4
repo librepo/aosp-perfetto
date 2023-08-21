@@ -1,5 +1,92 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab09c662_3a8211c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-21T20:58:24Z",
+      "side": 1,
+      "message": "great! Some small comment changes I spotted while reading over",
+      "revId": "778c9dc4e94b8104b986e2d2a56c9e1830a2b3e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09884585_703e3d47",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-21T20:58:24Z",
+      "side": 1,
+      "message": "nit: talking about the lifetime might be more useful, or maybe just remove this one, the type is fairly clear.",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 74
+      },
+      "revId": "778c9dc4e94b8104b986e2d2a56c9e1830a2b3e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad4c6ba_4d6f7578",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-21T20:58:24Z",
+      "side": 1,
+      "message": "I guess this is resolved now?",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 54
+      },
+      "revId": "778c9dc4e94b8104b986e2d2a56c9e1830a2b3e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89eb431b_5cee6855",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-21T20:58:24Z",
+      "side": 1,
+      "message": "Are these legacy?",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 56
+      },
+      "revId": "778c9dc4e94b8104b986e2d2a56c9e1830a2b3e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
