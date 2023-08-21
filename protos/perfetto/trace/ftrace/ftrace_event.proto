@@ -618,5 +618,7 @@ message FtraceEvent {
     FastrpcDmaAllocFtraceEvent fastrpc_dma_alloc = 499;
     FastrpcDmaUnmapFtraceEvent fastrpc_dma_unmap = 500;
     FastrpcDmaMapFtraceEvent fastrpc_dma_map = 501;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 502;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 503;
   }
 }

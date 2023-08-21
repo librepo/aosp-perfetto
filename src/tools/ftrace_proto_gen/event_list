@@ -496,3 +496,5 @@ fastrpc/fastrpc_dma_free
 fastrpc/fastrpc_dma_alloc
 fastrpc/fastrpc_dma_unmap
 fastrpc/fastrpc_dma_map
+mali/mali_pm_mcu_state
+mali/mali_protected_mode
