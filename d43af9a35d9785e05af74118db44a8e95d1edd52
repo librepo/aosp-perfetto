@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93fffc0c_d88a752f",
+        "filename": "python/perfetto/experimental/slice_breakdown/breakdown.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:47:55Z",
+      "side": 1,
+      "message": "Seems to still be import?",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "d43af9a35d9785e05af74118db44a8e95d1edd52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb30ce51_2c1563bc",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:47:55Z",
+      "side": 1,
+      "message": "RETURN_IF_ERROR?",
+      "range": {
+        "startLine": 207,
+        "startChar": 42,
+        "endLine": 208,
+        "endChar": 31
+      },
+      "revId": "d43af9a35d9785e05af74118db44a8e95d1edd52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabe7909_a674d086",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:47:55Z",
+      "side": 1,
+      "message": "Why passthrough? Surely we should just throw an error here?",
+      "range": {
+        "startLine": 120,
+        "startChar": 16,
+        "endLine": 121,
+        "endChar": 38
+      },
+      "revId": "d43af9a35d9785e05af74118db44a8e95d1edd52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3076e49_73a129db",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:47:55Z",
+      "side": 1,
+      "message": "As above?",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 36
+      },
+      "revId": "d43af9a35d9785e05af74118db44a8e95d1edd52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85152fda_085269b0",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:47:55Z",
+      "side": 1,
+      "message": "This is just `std::find_if(key.begin(), key.end(), std::isspace);`. But instead of checking for whitepsace, I\u0027d actually properly the structure of the module identifier here.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "d43af9a35d9785e05af74118db44a8e95d1edd52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7920dd18_467ad23c",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:47:55Z",
+      "side": 1,
+      "message": "nit: include",
+      "range": {
+        "startLine": 536,
+        "startChar": 27,
+        "endLine": 537,
+        "endChar": 28
+      },
+      "revId": "d43af9a35d9785e05af74118db44a8e95d1edd52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
