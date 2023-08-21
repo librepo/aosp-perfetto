@@ -23,9 +23,9 @@
 --          active development and the values & meaning might change without
 --          notice.
 
-SELECT RUN_METRIC('chrome/jank_utilities.sql');
-SELECT RUN_METRIC('chrome/event_latency_to_breakdowns.sql');
-SELECT RUN_METRIC('chrome/vsync_intervals.sql');
+SELECT IMPORT('chrome.jank_utilities');
+SELECT IMPORT('chrome.event_latency_to_breakdowns');
+SELECT IMPORT('chrome.vsync_intervals');
 
 -- Creates table view where each EventLatency event has its upid.
 DROP VIEW IF EXISTS event_latency_with_track;
