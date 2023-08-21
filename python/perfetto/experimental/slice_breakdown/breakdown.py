@@ -48,7 +48,7 @@ def compute_breakdown(tp: TraceProcessor,
   """)
 
   tp.query("""
-    SELECT IMPORT('android.slices');
+    IMPORT PERFETTO android.slices;
     CREATE VIEW modded_names AS
     SELECT
       slice.id,

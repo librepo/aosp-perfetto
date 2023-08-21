@@ -37,6 +37,8 @@ using Statement = PerfettoSqlParser::Statement;
 enum class State {
   kStmtStart,
   kCreate,
+  kInclude,
+  kIncludePerfetto,
   kCreateOr,
   kCreateOrReplace,
   kCreateOrReplacePerfetto,
@@ -104,8 +106,26 @@ bool PerfettoSqlParser::Next() {
       case State::kPassthrough:
         break;
       case State::kStmtStart:
-        state = TokenIsSqliteKeyword("create", token) ? State::kCreate
-                                                      : State::kPassthrough;
+        if (TokenIsSqliteKeyword("create", token)) {
+          state = State::kCreate;
+        } else if (TokenIsCustomKeyword("include", token)) {
+          state = State::kInclude;
+        } else {
+          state = State::kPassthrough;
+        }
+        break;
+      case State::kInclude:
+        if (TokenIsCustomKeyword("perfetto", token)) {
+          state = State::kIncludePerfetto;
+        } else {
+          state = State::kPassthrough;
+        }
+        break;
+      case State::kIncludePerfetto:
+        if (TokenIsCustomKeyword("module", token)) {
+          return ParseIncludePerfettoModule();
+        }
+        state = State::kPassthrough;
         break;
       case State::kCreate:
         if (TokenIsSqliteKeyword("trigger", token)) {
@@ -148,6 +168,22 @@ bool PerfettoSqlParser::Next() {
         return ErrorAtToken(token, err.c_str());
     }
   }
+}
+
+bool PerfettoSqlParser::ParseIncludePerfettoModule() {
+  auto tok = tokenizer_.NextNonWhitespace();
+  std::string key = tokenizer_.Substr(tok, tokenizer_.NextTerminal()).sql();
+
+  for (const auto& c : key) {
+    if (std::isspace(c)) {
+      base::StackString<1024> err(
+          "Whitespaces not allowed in include keys: %s ", key.c_str());
+      return ErrorAtToken(tok, err.c_str());
+    }
+  }
+
+  statement_ = Include{key};
+  return true;
 }
 
 bool PerfettoSqlParser::ParseCreatePerfettoTable() {
