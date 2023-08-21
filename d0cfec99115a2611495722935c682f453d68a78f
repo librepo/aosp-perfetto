@@ -1,6 +1,121 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7106dfd5_a1eb4b6a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T11:42:51Z",
+      "side": 1,
+      "message": "Would this file make sense in a new subdirectory called scroll_jank? Then you could import it as `chrome.scroll_jank.scroll_jank_v3`.\n\nAlso you don\u0027t need the chrome prefix anymore here.",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "d0cfec99115a2611495722935c682f453d68a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6a518d_ed3b2f87",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_janks.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T11:42:51Z",
+      "side": 1,
+      "message": "I think this can just be `chrome.scroll_jank.scroll_jank`. There is also a discrepency of jank vs janks I think we should sort out now.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "d0cfec99115a2611495722935c682f453d68a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cc2f83_91ed0187",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_scroll_jank.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T11:42:51Z",
+      "side": 1,
+      "message": "chrome.scroll_jank.event_latency",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "d0cfec99115a2611495722935c682f453d68a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b37dbf_930f35f0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T11:42:51Z",
+      "side": 1,
+      "message": "chrome.scroll_jank.event_latency_jank_cause",
+      "range": {
+        "startLine": 1,
+        "startChar": 2,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "d0cfec99115a2611495722935c682f453d68a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e0557ac_89c21984",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_scroll_jank_cause.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T11:42:51Z",
+      "side": 1,
+      "message": "These views will not pass presubmit checks because they need to have a `internal_` prefix.",
+      "range": {
+        "startLine": 32,
+        "startChar": 20,
+        "endLine": 32,
+        "endChar": 68
+      },
+      "revId": "d0cfec99115a2611495722935c682f453d68a78f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "97c966ec_f5a03e92",
