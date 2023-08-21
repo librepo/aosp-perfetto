@@ -13,9 +13,9 @@
 -- limitations under the License.
 
 -- TODO(b/286187288): Move this dependency to stdlib.
-SELECT IMPORT('chrome.chrome_scrolls');
+IMPORT PERFETTO chrome.chrome_scrolls;
 SELECT RUN_METRIC('chrome/chrome_scroll_jank_v3.sql');
-SELECT IMPORT('common.slices');
+IMPORT PERFETTO common.slices;
 
 -- Selects EventLatency slices that correspond with janks in a scroll. This is
 -- based on the V3 version of scroll jank metrics.

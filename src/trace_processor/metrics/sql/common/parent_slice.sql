@@ -14,4 +14,4 @@
 -- limitations under the License.
 --
 
-SELECT IMPORT('common.slices');
+IMPORT PERFETTO common.slices;

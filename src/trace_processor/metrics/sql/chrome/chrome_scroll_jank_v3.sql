@@ -14,11 +14,11 @@
 -- limitations under the License.
 --
 
-SELECT IMPORT('common.slices');
+IMPORT PERFETTO common.slices;
 
 -- Hardware info is useful when using sql metrics for analysis
 -- in BTP.
-SELECT IMPORT("chrome.metadata");
+IMPORT PERFETTO chrome.metadata;
 
 -- TODO(b/286198401) move this whole script to stdlib.
 -- TODO(b/286198934) move this dependency to stdlib.

@@ -14,7 +14,7 @@
 -- limitations under the License.
 --
 
-SELECT IMPORT('common.timestamps');
+IMPORT PERFETTO common.timestamps;
 
 -- Count Binder transactions per process.
 --
