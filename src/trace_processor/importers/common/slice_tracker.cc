@@ -177,11 +177,16 @@ std::optional<SliceId> SliceTracker::StartSlice(
 
   SliceId id = inserter();
   tables::SliceTable::RowReference ref = *slices->FindById(id);
+
+  auto name = context_->storage->GetString(ref.name().value_or(kNullStringId));
+  if (name == "fragment") {
+    PERFETTO_ELOG("Current slice: %s", name.c_str());
+    assert(false);
+  }
+
   if (depth >= std::numeric_limits<uint8_t>::max()) {
     auto parent_name = context_->storage->GetString(
         parent_ref->name().value_or(kNullStringId));
-    auto name =
-        context_->storage->GetString(ref.name().value_or(kNullStringId));
     PERFETTO_DLOG("Last slice: %s", parent_name.c_str());
     PERFETTO_DLOG("Current slice: %s", name.c_str());
     PERFETTO_DFATAL("Slices with too large depth found.");

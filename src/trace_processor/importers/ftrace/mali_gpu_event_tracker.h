@@ -36,6 +36,10 @@ class MaliGpuEventTracker {
   void ParseMaliGpuCsgEvent(int64_t timestamp,
                             uint32_t field_id,
                             protozero::ConstBytes blob);
+  void ParseMaliPmMcuStateUpdated(int64_t timestamp,
+                                  protozero::ConstBytes blob);
+  void ParseMaliProtectedModeUpdated(int64_t timestamp,
+                                     protozero::ConstBytes blob);
 
  private:
   TraceProcessorContext* context_;
@@ -64,6 +68,7 @@ class MaliGpuEventTracker {
                                    protozero::ConstBytes blob);
 
   void UpdateCsgSlice(int64_t timestamp, int csg_nr, bool occupied);
+  void UpdateMcuStateSlice(int64_t timestamp);
   bool AllocateSlotInfoIfNeeded(int csg_nr);
 
   struct CsgSlotInfo {
@@ -73,10 +78,14 @@ class MaliGpuEventTracker {
   };
 
   StringId GetCsgDisplayName(const CsgSlotInfo& slot_info);
+  StringId GetMcuStateDisplayName();
 
   // We know CSG numbers are small positive integers, so the info structs
   // can be stored in a vector instead of map.
   std::vector<CsgSlotInfo> csg_slots_;
+  int current_mcu_state;
+  bool in_protected_mode;
+  bool mcu_state_open;
 };
 
 }  // namespace trace_processor
