@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "1bcf5dc3a79a7a9dfed7405b9c4db7d9e13b840d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe64e40_3fcc0b74",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-21T12:52:29Z",
+      "side": 1,
+      "message": "I\u0027m confused by this, is `onInit` not called till the trace is loaded?\nBefore then we don\u0027t have the permalink state to migrate.\n\nIf so how will we add behaviour prior to the traced being loaded? (Recording page, commands, etc)",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 25
+      },
+      "revId": "1bcf5dc3a79a7a9dfed7405b9c4db7d9e13b840d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
