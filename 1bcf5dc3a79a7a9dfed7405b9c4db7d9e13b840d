@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd5b7687_cd6cb704",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-21T15:48:56Z",
+      "side": 1,
+      "message": "I think that was everything.\n\nI renamed tracks() to findPotentialTracks() to fit with the existing naming convention.\n\nI also added a `traceCommands(ctx: TracePluginContext\u003cT\u003e)` hook which lives alongside `commands(ctx: TracePlugin)` as you need a `TracePluginContext` to access the store, which is required for exactly one example plugin right now, and I didn\u0027t want to just remove it. I think this model fairly closely matches the way it\u0027s going to work with the two contexts anyway (I.e. each plugin has some normal commands and some trace commands).",
+      "parentUuid": "a54fe7a7_49760257",
+      "revId": "1bcf5dc3a79a7a9dfed7405b9c4db7d9e13b840d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbe64e40_3fcc0b74",
