@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44a23ee6_c7d92ee8",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v2.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:44:01Z",
+      "side": 1,
+      "message": "Here and for v3 below: do we need the chrome_ prefix to the file? Feels a bit redundant",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "0a851f3275847aacbc5cf74c39971f07a0e961bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01159b21_e3fb36a9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/event_latency_scroll_jank.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:44:01Z",
+      "side": 1,
+      "message": "Here and below: DROP VIEW/TABLE should *not* be included in stdlib because IMPORT only runs files once.",
+      "range": {
+        "startLine": 30,
+        "startChar": 65,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "0a851f3275847aacbc5cf74c39971f07a0e961bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45d9408c_764dc142",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/jank_utilities.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:44:01Z",
+      "side": 1,
+      "message": "Can we just call this file utils?",
+      "revId": "0a851f3275847aacbc5cf74c39971f07a0e961bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
