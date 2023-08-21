@@ -33,6 +33,23 @@
       "message": "LGTM thanks for the quick, high quality contruibution! Very much appreciated 😊",
       "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b138278_b11a3aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T17:16:26Z",
+      "side": 1,
+      "message": "Looks like there are a couple of failures:\n1) A compile failure on Clang 32-bit: https://ci.perfetto.dev/#!/logs/20230821163447--cls-2718613-3--linux-clang-x86-asan_lsan\n2) A diff test failure on for display_time_unit test: https://ci.perfetto.dev/#!/logs/20230821163447--cls-2718613-3--linux-gcc7-x86_64-release\n\nCan you please take a look? Thanks!",
+      "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
