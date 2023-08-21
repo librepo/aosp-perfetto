@@ -37,6 +37,7 @@ using Statement = PerfettoSqlParser::Statement;
 enum class State {
   kStmtStart,
   kCreate,
+  kImport,
   kCreateOr,
   kCreateOrReplace,
   kCreateOrReplacePerfetto,
@@ -104,8 +105,19 @@ bool PerfettoSqlParser::Next() {
       case State::kPassthrough:
         break;
       case State::kStmtStart:
-        state = TokenIsSqliteKeyword("create", token) ? State::kCreate
-                                                      : State::kPassthrough;
+        if (TokenIsSqliteKeyword("create", token)) {
+          state = State::kCreate;
+        } else if (TokenIsCustomKeyword("import", token)) {
+          state = State::kImport;
+        } else {
+          state = State::kPassthrough;
+        }
+        break;
+      case State::kImport:
+        if (TokenIsCustomKeyword("perfetto", token)) {
+          return ParseImportPerfetto();
+        }
+        state = State::kPassthrough;
         break;
       case State::kCreate:
         if (TokenIsSqliteKeyword("trigger", token)) {
@@ -148,6 +160,14 @@ bool PerfettoSqlParser::Next() {
         return ErrorAtToken(token, err.c_str());
     }
   }
+}
+
+bool PerfettoSqlParser::ParseImportPerfetto() {
+  auto tok = tokenizer_.NextNonWhitespace();
+  std::string import_key =
+      tokenizer_.Substr(tok, tokenizer_.NextTerminal()).sql();
+  statement_ = Import{import_key};
+  return true;
 }
 
 bool PerfettoSqlParser::ParseCreatePerfettoTable() {
