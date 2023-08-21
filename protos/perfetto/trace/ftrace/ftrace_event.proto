@@ -601,6 +601,8 @@ message FtraceEvent {
     MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 484;
     MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 485;
     MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 486;
-    SamsungTracingMarkWriteFtraceEvent samsung_tracing_mark_write = 487;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 487;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
+    SamsungTracingMarkWriteFtraceEvent samsung_tracing_mark_write = 489;
   }
 }
