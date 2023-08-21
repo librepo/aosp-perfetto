@@ -489,3 +489,5 @@ sched/sched_migrate_task
 dpu/dsi_cmd_fifo_status
 dpu/dsi_rx
 dpu/dsi_tx
+mali/mali_pm_mcu_state
+mali/mali_protected_mode

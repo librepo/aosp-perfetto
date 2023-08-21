@@ -611,5 +611,7 @@ message FtraceEvent {
     DpuDsiCmdFifoStatusFtraceEvent dpu_dsi_cmd_fifo_status = 492;
     DpuDsiRxFtraceEvent dpu_dsi_rx = 493;
     DpuDsiTxFtraceEvent dpu_dsi_tx = 494;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 495;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 496;
   }
 }
