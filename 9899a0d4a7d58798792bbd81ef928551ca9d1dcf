@@ -16,6 +16,23 @@
       "message": "Addressed feedback of Lalit\u0027s first review comments",
       "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6b42cab_82803968",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-21T16:34:38Z",
+      "side": 1,
+      "message": "LGTM thanks for the quick, high quality contruibution! Very much appreciated 😊",
+      "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
