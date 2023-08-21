@@ -23,8 +23,6 @@ source_set("functions") {
     "create_function.h",
     "create_view_function.cc",
     "create_view_function.h",
-    "import.cc",
-    "import.h",
     "layout_functions.cc",
     "layout_functions.h",
     "math.cc",

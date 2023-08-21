@@ -53,7 +53,6 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/clock_functions.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/create_function.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/create_view_function.h"
-#include "src/trace_processor/perfetto_sql/intrinsics/functions/import.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/math.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.h"
@@ -429,9 +428,6 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
                                        &engine_);
   RegisterFunction<ExperimentalMemoize>(&engine_, "EXPERIMENTAL_MEMOIZE", 1,
                                         &engine_);
-  RegisterFunction<Import>(&engine_, "IMPORT", 1,
-                           std::unique_ptr<Import::Context>(
-                               new Import::Context{&engine_, &sql_modules_}));
   RegisterFunction<ToFtrace>(
       &engine_, "TO_FTRACE", 1,
       std::unique_ptr<ToFtrace::Context>(new ToFtrace::Context{
@@ -760,7 +756,7 @@ bool TraceProcessorImpl::IsRootMetricField(const std::string& metric_name) {
 base::Status TraceProcessorImpl::RegisterSqlModule(SqlModule sql_module) {
   sql_modules::RegisteredModule new_module;
   std::string name = sql_module.name;
-  if (sql_modules_.Find(name) && !sql_module.allow_module_override) {
+  if (engine_.FindModule(name) && !sql_module.allow_module_override) {
     return base::ErrStatus(
         "Module '%s' is already registered. Choose a different name.\n"
         "If you want to replace the existing module using trace processor "
@@ -778,7 +774,7 @@ base::Status TraceProcessorImpl::RegisterSqlModule(SqlModule sql_module) {
     new_module.import_key_to_file.Insert(name_and_sql.first,
                                          {name_and_sql.second, false});
   }
-  sql_modules_.Insert(name, std::move(new_module));
+  engine_.RegisterModule(name, std::move(new_module));
   return base::OkStatus();
 }
 

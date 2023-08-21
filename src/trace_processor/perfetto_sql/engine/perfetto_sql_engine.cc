@@ -203,6 +203,12 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
       // dummy statement.
       source = cst->sql.FullRewrite(
           SqlSource::FromTraceProcessorImplementation("SELECT 0 WHERE 0"));
+    } else if (auto* import = std::get_if<PerfettoSqlParser::Import>(
+                   &parser.statement())) {
+      ExecuteImport(*import);
+      // Since the rest of the code requires a statement, just use a no-value
+      // dummy statement.
+      source = SqlSource::FromTraceProcessorImplementation("SELECT 0 WHERE 0");
     } else {
       // If none of the above matched, this must just be an SQL statement
       // directly executable by SQLite.
@@ -397,6 +403,36 @@ base::Status PerfettoSqlEngine::EnableSqlFunctionMemoization(
         "EXPERIMENTAL_MEMOIZE: Function %s(INT) does not exist", name.c_str());
   }
   return CreatedFunction::EnableMemoization(ctx);
+}
+
+base::Status PerfettoSqlEngine::ExecuteImport(
+    const PerfettoSqlParser::Import& import) {
+  std::string import_key = import.key;
+  PERFETTO_TP_TRACE(
+      metatrace::Category::TOPLEVEL, "Import",
+      [import_key](metatrace::Record* r) { r->AddArg("Import", import_key); });
+  std::string module_name = sql_modules::GetModuleName(import_key);
+  auto module = FindModule(module_name);
+  if (!module)
+    return base::ErrStatus("IMPORT: Unknown module name provided - %s",
+                           import_key.c_str());
+
+  auto module_file = module->import_key_to_file.Find(import_key);
+  if (!module_file) {
+    return base::ErrStatus("IMPORT: Unknown filename provided - %s",
+                           import_key.c_str());
+  }
+  // IMPORT is noop for already imported files.
+  if (module_file->imported) {
+    return base::OkStatus();
+  }
+
+  auto it = Execute(SqlSource::FromModuleImport(module_file->sql, import_key));
+  RETURN_IF_ERROR(it.status());
+  if (it->statement_count_with_output > 0)
+    return base::ErrStatus("IMPORT: Imported file returning values.");
+  module_file->imported = true;
+  return base::OkStatus();
 }
 
 base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
