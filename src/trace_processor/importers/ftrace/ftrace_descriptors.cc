@@ -25,7 +25,7 @@ namespace trace_processor {
 namespace {
 
 std::array<FtraceMessageDescriptor,
-  485> descriptors{{{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"print", 2, {{},{"ip", ProtoSchemaType::kUint64},{"buf", ProtoSchemaType::kString},},
+  489> descriptors{{{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"print", 2, {{},{"ip", ProtoSchemaType::kUint64},{"buf", ProtoSchemaType::kString},},
 },{"sched_switch", 7, {{},{"prev_comm", ProtoSchemaType::kString},{"prev_pid", ProtoSchemaType::kInt32},{"prev_prio", ProtoSchemaType::kInt32},{"prev_state", ProtoSchemaType::kInt64},{"next_comm", ProtoSchemaType::kString},{"next_pid", ProtoSchemaType::kInt32},{"next_prio", ProtoSchemaType::kInt32},},
 },{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{nullptr, 0, {}},{"cpu_frequency", 2, {{},{"state", ProtoSchemaType::kUint32},{"cpu_id", ProtoSchemaType::kUint32},},
 },{"cpu_frequency_limits", 3, {{},{"min_freq", ProtoSchemaType::kUint32},{"max_freq", ProtoSchemaType::kUint32},{"cpu_id", ProtoSchemaType::kUint32},},
@@ -487,6 +487,10 @@ std::array<FtraceMessageDescriptor,
 },{"suspend_resume_minimal", 1, {{},{"start", ProtoSchemaType::kUint32},},
 },{"mali_mali_CSF_INTERRUPT_START", 3, {{},{"kctx_tgid", ProtoSchemaType::kInt32},{"kctx_id", ProtoSchemaType::kUint32},{"info_val", ProtoSchemaType::kUint64},},
 },{"mali_mali_CSF_INTERRUPT_END", 3, {{},{"kctx_tgid", ProtoSchemaType::kInt32},{"kctx_id", ProtoSchemaType::kUint32},{"info_val", ProtoSchemaType::kUint64},},
+},{"mali_mali_CSG_SLOT_CLEANED", 7, {{},{"info_val", ProtoSchemaType::kUint64},{"kctx_tgid", ProtoSchemaType::kInt32},{"kctx_id", ProtoSchemaType::kUint32},{"group_handle", ProtoSchemaType::kUint32},{"csg_nr", ProtoSchemaType::kInt32},{"slot_prio", ProtoSchemaType::kUint32},{"csi_index", ProtoSchemaType::kInt32},},
+},{"mali_mali_CSG_SLOT_PRIO_UPDATE", 7, {{},{"info_val", ProtoSchemaType::kUint64},{"kctx_tgid", ProtoSchemaType::kInt32},{"kctx_id", ProtoSchemaType::kUint32},{"group_handle", ProtoSchemaType::kUint32},{"csg_nr", ProtoSchemaType::kInt32},{"slot_prio", ProtoSchemaType::kUint32},{"csi_index", ProtoSchemaType::kInt32},},
+},{"mali_mali_CSG_SLOT_START_REQ", 7, {{},{"info_val", ProtoSchemaType::kUint64},{"kctx_tgid", ProtoSchemaType::kInt32},{"kctx_id", ProtoSchemaType::kUint32},{"group_handle", ProtoSchemaType::kUint32},{"csg_nr", ProtoSchemaType::kInt32},{"slot_prio", ProtoSchemaType::kUint32},{"csi_index", ProtoSchemaType::kInt32},},
+},{"mali_mali_pm_mcu_state", 2, {{},{"from", ProtoSchemaType::kUint32},{"to", ProtoSchemaType::kUint32},},
 },{"samsung_tracing_mark_write", 5, {{},{"pid", ProtoSchemaType::kInt32},{"trace_name", ProtoSchemaType::kString},{"trace_begin", ProtoSchemaType::kUint32},{"trace_type", ProtoSchemaType::kUint32},{"value", ProtoSchemaType::kInt32},},
 },}};
 

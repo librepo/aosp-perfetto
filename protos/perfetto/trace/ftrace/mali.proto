@@ -90,3 +90,7 @@ message MaliMaliCSGSLOTSTARTREQFtraceEvent {
   optional uint32 slot_prio = 6;
   optional int32 csi_index = 7;
 }
+message MaliMaliPmMcuStateFtraceEvent {
+  optional uint32 from = 1;
+  optional uint32 to = 2;
+}
