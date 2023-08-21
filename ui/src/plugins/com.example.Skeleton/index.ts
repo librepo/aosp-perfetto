@@ -13,29 +13,56 @@
 // limitations under the License.
 
 import {
-  EngineProxy,
+  Command,
+  MetricVisualisation,
+  Plugin,
   PluginContext,
-  Store,
-  TracePlugin,
+  PluginInfo,
+  TracePluginContext,
+  TrackInfo,
 } from '../../public';
 
-interface State {}
-
-// SKELETON: Rename this class to match your plugin.
-class Skeleton implements TracePlugin {
-  static migrate(_initialState: unknown): State {
-    return {};
-  }
-
-  constructor(_store: Store<State>, _engine: EngineProxy) {}
-
-  dispose(): void {}
+interface State {
+  foo: string;
 }
 
-export const plugin = {
+// SKELETON: Rename this class to match your plugin.
+class Skeleton implements Plugin<State> {
+  migrate(_initialState: unknown): State {
+    return {foo: 'bar'};
+  }
+
+  onActivate(_: PluginContext<State>): void {
+    //
+  }
+
+  async onTraceLoad(_: TracePluginContext<State>): Promise<void> {
+    //
+  }
+
+  async onTraceUnload(_: TracePluginContext<State>): Promise<void> {
+    //
+  }
+
+  onDeactivate(_: PluginContext<State>): void {
+    //
+  }
+
+  commands(_: TracePluginContext<State>): Command[] {
+    return [];
+  }
+
+  async tracks(_: TracePluginContext<State>): Promise<TrackInfo[]> {
+    return [];
+  }
+
+  metricVisualisations(_: TracePluginContext<State>): MetricVisualisation[] {
+    return [];
+  }
+}
+
+export const plugin: PluginInfo<State> = {
   // SKELETON: Update pluginId to match the directory of the plugin.
   pluginId: 'com.example.Skeleton',
-  activate: (ctx: PluginContext) => {
-    ctx.registerTracePluginFactory(Skeleton);
-  },
+  plugin: Skeleton,
 };
