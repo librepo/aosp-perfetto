@@ -604,5 +604,7 @@ message FtraceEvent {
     BinderReturnFtraceEvent binder_return = 486;
     SchedSwitchWithCtrsFtraceEvent sched_switch_with_ctrs = 487;
     GpuWorkPeriodFtraceEvent gpu_work_period = 488;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 489;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 490;
   }
 }

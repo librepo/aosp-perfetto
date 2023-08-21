@@ -1051,6 +1051,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
                                                      fld_bytes);
         break;
       }
+      case FtraceEvent::kMaliMaliPmMcuStateFieldNumber: {
+        mali_gpu_event_tracker_.ParseMaliPmMcuStateUpdated(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMaliMaliProtectedModeFieldNumber: {
+        mali_gpu_event_tracker_.ParseMaliProtectedModeUpdated(ts, fld_bytes);
+        break;
+      }
       case FtraceEvent::kTracingMarkWriteFieldNumber: {
         ParseMdssTracingMarkWrite(ts, pid, fld_bytes);
         break;

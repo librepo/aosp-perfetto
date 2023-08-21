@@ -40,7 +40,10 @@ MaliGpuEventTracker::MaliGpuEventTracker(TraceProcessorContext* context)
       mali_CSF_INTERRUPT_id_(
           context->storage->InternString("mali_CSF_INTERRUPT")),
       mali_CSF_INTERRUPT_info_val_id_(
-          context->storage->InternString("info_val")) {}
+          context->storage->InternString("info_val")),
+      current_mcu_state(-1),
+      in_protected_mode(false),
+      mcu_state_open(false) {}
 
 void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
                                             uint32_t field_id,
@@ -186,6 +189,106 @@ void MaliGpuEventTracker::ParseMaliCSFInterruptEnd(int64_t timestamp,
 
   context_->slice_tracker->End(timestamp, track_id, kNullStringId,
                                mali_CSF_INTERRUPT_id_, args_inserter);
+}
+
+void MaliGpuEventTracker::ParseMaliPmMcuStateUpdated(
+    int64_t timestamp,
+    protozero::ConstBytes blob) {
+  protos::pbzero::MaliMaliPmMcuStateFtraceEvent::Decoder evt(blob.data,
+                                                             blob.size);
+
+  current_mcu_state = static_cast<int>(evt.to());
+  UpdateMcuStateSlice(timestamp);
+}
+
+void MaliGpuEventTracker::ParseMaliProtectedModeUpdated(
+    int64_t timestamp,
+    protozero::ConstBytes blob) {
+  protos::pbzero::MaliMaliProtectedModeFtraceEvent::Decoder evt(blob.data,
+                                                                blob.size);
+
+  in_protected_mode = evt.protm() != 0;
+  UpdateMcuStateSlice(timestamp);
+}
+
+void MaliGpuEventTracker::UpdateMcuStateSlice(int64_t timestamp) {
+  base::StackString<255> track_name("Mali MCU state");
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
+  TrackId track_id = context_->track_tracker->InternCpuTrack(track_name_id, 0);
+
+  if (mcu_state_open) {
+    context_->slice_tracker->End(timestamp, track_id, kNullStringId,
+                                 kNullStringId);
+  }
+
+  mcu_state_open = true;
+  context_->slice_tracker->Begin(timestamp, track_id, kNullStringId,
+                                 GetMcuStateDisplayName());
+}
+
+static const char* GetMcuStateName(int mcu_state) {
+  switch (mcu_state) {
+    // state is -1 before we get an ftrace event, assume GPU is on since that
+    // is the most likely scenario.
+    case -1:
+      return "ON";
+    case 0:
+      return "OFF";
+    case 1:
+      return "PEND_ON_RELOAD";
+    case 2:
+      return "ON_GLB_REINIT_PEND";
+    case 3:
+      return "ON_HWCNT_ENABLE";
+    case 4:
+      return "ON";
+    case 5:
+      return "ON_CORE_ATTR_UPDATE_PEND";
+    case 6:
+      return "ON_HWCNT_DISABLE";
+    case 7:
+      return "ON_HALT";
+    case 8:
+      return "ON_PEND_HALT";
+    case 9:
+      return "POWER_DOWN";
+    case 10:
+      return "PEND_OFF";
+    case 11:
+      return "RESET_WAIT";
+    case 12:
+      return "HCTL_SHADERS_PEND_ON";
+    case 13:
+      return "HCTL_CORES_NOTIFY_PEND";
+    case 14:
+      return "HCTL_MCU_ON_RECHECK";
+    case 15:
+      return "HCTL_SHADERS_READY_OFF";
+    case 16:
+      return "HCTL_SHADERS_PEND_OFF";
+    case 17:
+      return "HCTL_CORES_DOWN_SCALE_NOTIFY_PEND";
+    case 18:
+      return "HCTL_CORE_INACTIVE_PEND";
+    case 19:
+      return "HCTL_SHADERS_CORE_OFF_PEND";
+    case 20:
+      return "ON_SLEEP_INITIATE";
+    case 21:
+      return "ON_PEND_SLEEP";
+    case 22:
+      return "IN_SLEEP";
+    default:
+      return "INVALID";
+  }
+}
+
+StringId MaliGpuEventTracker::GetMcuStateDisplayName() {
+  base::StackString<255> name("%s%s", in_protected_mode ? "[PROT] " : "",
+                              GetMcuStateName(current_mcu_state));
+
+  return context_->storage->InternString(name.string_view());
 }
 }  // namespace trace_processor
 }  // namespace perfetto
