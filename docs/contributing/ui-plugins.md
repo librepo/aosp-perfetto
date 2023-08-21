@@ -63,13 +63,14 @@ They can be accessed via the omnibox.
 
 Follow the [create a plugin](#create-a-plugin) to get an initial
 skeleton for your plugin.
-To add your first command edit the command method.
+To add your first command edit either the `commands` or the `traceCommands`
+method.
 
 ```typescript
-class MyPlugin implements TracePlugin {
+class MyPlugin implements Plugin {
   // ...
 
-  commands(): Command[] {
+  commands(ctx: PluginContext): Command[] {
     return [
        {
          id: 'dev.perfetto.ExampleSimpleCommand#LogHelloWorld',
@@ -78,8 +79,22 @@ class MyPlugin implements TracePlugin {
        },
     ];
   }
+
+  traceCommands(ctx: TracePluginContext): Command[] {
+    return [
+       {
+         id: 'dev.perfetto.ExampleSimpleTraceCommand#LogHelloWorld',
+         name: 'Log hello world',
+         callback: () => console.log('Hello, world!'),
+       },
+    ];
+  }
 }
 ```
+
+`commands()` is called every time the command list needs to be updated
+regardless of whether a trace is currently loaded. `traceCommands()` is called
+in addition to `commands()` when a trace is loaded.
 
 Here `id` is a unique string which identifies this command.
 The `id` should be prefixed with the plugin id followed by a `#`.
@@ -153,34 +168,38 @@ interface MyState {
 }
 ```
 
-This interface will be used as type parameter in two methods on your
-`TracePlugin`.
+This interface will be used as type parameter to the `Plugin` and
+`PluginContext` interfaces.
 ```typescript
-class MyPlugin implements TracePlugin {
+class MyPlugin implements Plugin<MyState> {
 
-  static migrate(initialState: unknown): MyState {
+  migrate(initialState: unknown): MyState {
     // ...
   }
 
-  constructor(store: Store<MyState>, [...]) {
-    // ...
+  async onTraceLoad(ctx: TracePluginContext<MyState>): Promise<void> {
+    // You can access the store on ctx.store
+  }
+
+  async onTraceUnload(ctx: TracePluginContext<MyState>): Promise<void> {
+    // You can access the store on ctx.store
   }
 
   // ...
 }
 ```
 
-`migrate()` is called after trace load but before construction of
-`TracePlugin`. There are two cases to consider:
+`migrate()` is called after `onActivate()` just before `onTraceLoad()`. There
+are two cases to consider:
 - Loading a new trace
 - Loading from a permalink
 
 In case of a new trace `migrate()` is called with `undefined`. In this
 case you should return a default version of `MyState`:
-```
-class MyPlugin implements TracePlugin {
+```typescript
+class MyPlugin implements Plugin<MyState> {
 
-  static migrate(initialState: unknown): MyState {
+  migrate(initialState: unknown): MyState {
     if (initialState === undefined) {
       return {
         favouriteSlices: [];
