@@ -7267,8 +7267,10 @@ message DrmSchedProcessJobFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/hyp.proto
 
-message HypEnterFtraceEvent {}
-message HypExitFtraceEvent {}
+message HypEnterFtraceEvent {
+}
+message HypExitFtraceEvent {
+}
 message HostHcallFtraceEvent {
   optional uint32 id = 1;
   optional uint32 invalid = 2;
@@ -7888,6 +7890,13 @@ message MaliMaliCSFINTERRUPTENDFtraceEvent {
   optional uint32 kctx_id = 2;
   optional uint64 info_val = 3;
 }
+message MaliMaliPmMcuStateFtraceEvent {
+  optional uint32 from = 1;
+  optional uint32 to = 2;
+}
+message MaliMaliProtectedModeFtraceEvent {
+  optional uint32 protm = 1;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -8343,7 +8352,8 @@ message ScmCallStartFtraceEvent {
   optional uint64 x0 = 2;
   optional uint64 x5 = 3;
 }
-message ScmCallEndFtraceEvent {}
+message ScmCallEndFtraceEvent {
+}
 
 // End of protos/perfetto/trace/ftrace/scm.proto
 
@@ -9407,6 +9417,8 @@ message FtraceEvent {
     SamsungTracingMarkWriteFtraceEvent samsung_tracing_mark_write = 484;
     BinderCommandFtraceEvent binder_command = 485;
     BinderReturnFtraceEvent binder_return = 486;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 487;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
   }
 }
 

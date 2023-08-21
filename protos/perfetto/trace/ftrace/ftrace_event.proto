@@ -601,5 +601,7 @@ message FtraceEvent {
     SamsungTracingMarkWriteFtraceEvent samsung_tracing_mark_write = 484;
     BinderCommandFtraceEvent binder_command = 485;
     BinderReturnFtraceEvent binder_return = 486;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 487;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
   }
 }
