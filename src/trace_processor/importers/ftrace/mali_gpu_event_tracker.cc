@@ -40,7 +40,8 @@ MaliGpuEventTracker::MaliGpuEventTracker(TraceProcessorContext* context)
       mali_CSF_INTERRUPT_id_(
           context->storage->InternString("mali_CSF_INTERRUPT")),
       mali_CSF_INTERRUPT_info_val_id_(
-          context->storage->InternString("info_val")) {}
+          context->storage->InternString("info_val")),
+      mcu_state_open(false) {}
 
 void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
                                             uint32_t field_id,
@@ -200,6 +201,24 @@ void MaliGpuEventTracker::ParseMaliCSFInterruptEnd(int64_t timestamp,
                                mali_CSF_INTERRUPT_id_, args_inserter);
 }
 
+void MaliGpuEventTracker::ParseMaliPmMcuStateUpdated(int64_t timestamp, protozero::ConstBytes blob) {
+  protos::pbzero::MaliMaliPmMcuStateFtraceEvent::Decoder evt(blob.data,
+                                                             blob.size);
+
+  base::StackString<255> track_name("Mali MCU state");
+  StringId track_name_id =
+      context_->storage->InternString(track_name.string_view());
+  TrackId track_id =
+      context_->track_tracker->InternCpuTrack(track_name_id, 0);
+
+  if (mcu_state_open) {
+    context_->slice_tracker->End(timestamp, track_id, kNullStringId, kNullStringId);
+  }
+
+  mcu_state_open = true;
+  context_->slice_tracker->Begin(timestamp, track_id, kNullStringId, GetMcuStateDisplayName(evt.to()));
+}
+
 void MaliGpuEventTracker::ParseMaliCsgSlotProgrammed(
     int64_t timestamp,
     protozero::ConstBytes blob) {
@@ -320,6 +339,35 @@ StringId MaliGpuEventTracker::GetCsgDisplayName(const CsgSlotInfo& slot_info) {
       context_->storage->string_pool().Get(slot_info.process_name_id).c_str(),
       slot_info.prio);
   return context_->storage->InternString(display_name.string_view());
+}
+
+StringId MaliGpuEventTracker::GetMcuStateDisplayName(uint32_t mcu_state) {
+  switch (mcu_state) {
+    case 0: return context_->storage->InternString("OFF");
+    case 1: return context_->storage->InternString("PEND_ON_RELOAD");
+    case 2: return context_->storage->InternString("ON_GLB_REINIT_PEND");
+    case 3: return context_->storage->InternString("ON_HWCNT_ENABLE");
+    case 4: return context_->storage->InternString("ON");
+    case 5: return context_->storage->InternString("ON_CORE_ATTR_UPDATE_PEND");
+    case 6: return context_->storage->InternString("ON_HWCNT_DISABLE");
+    case 7: return context_->storage->InternString("ON_HALT");
+    case 8: return context_->storage->InternString("ON_PEND_HALT");
+    case 9: return context_->storage->InternString("POWER_DOWN");
+    case 10: return context_->storage->InternString("PEND_OFF");
+    case 11: return context_->storage->InternString("RESET_WAIT");
+    case 12: return context_->storage->InternString("HCTL_SHADERS_PEND_ON");
+    case 13: return context_->storage->InternString("HCTL_CORES_NOTIFY_PEND");
+    case 14: return context_->storage->InternString("HCTL_MCU_ON_RECHECK");
+    case 15: return context_->storage->InternString("HCTL_SHADERS_READY_OFF");
+    case 16: return context_->storage->InternString("HCTL_SHADERS_PEND_OFF");
+    case 17: return context_->storage->InternString("HCTL_CORES_DOWN_SCALE_NOTIFY_PEND");
+    case 18: return context_->storage->InternString("HCTL_CORE_INACTIVE_PEND");
+    case 19: return context_->storage->InternString("HCTL_SHADERS_CORE_OFF_PEND");
+    case 20: return context_->storage->InternString("ON_SLEEP_INITIATE");
+    case 21: return context_->storage->InternString("ON_PEND_SLEEP");
+    case 22: return context_->storage->InternString("IN_SLEEP");
+    default: return context_->storage->InternString("INVALID");
+  }
 }
 }  // namespace trace_processor
 }  // namespace perfetto

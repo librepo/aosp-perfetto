@@ -600,5 +600,6 @@ message FtraceEvent {
     MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 484;
     MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 485;
     MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 486;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 487;
   }
 }
