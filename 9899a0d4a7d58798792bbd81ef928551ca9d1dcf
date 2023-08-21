@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94287793_6affdb3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2037585
+      },
+      "writtenOn": "2023-08-21T15:27:50Z",
+      "side": 1,
+      "message": "Addressed feedback of Lalit\u0027s first review comments",
+      "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

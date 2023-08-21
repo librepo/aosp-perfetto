@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1acc67cc_621b4bc1",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 2037585
+      },
+      "writtenOn": "2023-08-21T15:27:50Z",
+      "side": 1,
+      "message": "I commented this, and other parts of this function, (at the risk of making it a bit verbose.)  Also, I detected incorrectly named variables, and fixed those.",
+      "parentUuid": "f4dc898d_175bc0ef",
+      "range": {
+        "startLine": 66,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "cee22a8c4dba031d7a1cecbfd23913d1944a4227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cde09ea3_7d5a9390",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-21T11:48:51Z",
       "side": 1,
       "message": "nit: this is just `return base::StringToInt64(s_as_ns);`",
+      "range": {
+        "startLine": 85,
+        "startChar": 37,
+        "endLine": 90,
+        "endChar": 13
+      },
+      "revId": "cee22a8c4dba031d7a1cecbfd23913d1944a4227",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "187de608_21529f0a",
+        "filename": "src/trace_processor/importers/json/json_utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 2037585
+      },
+      "writtenOn": "2023-08-21T15:27:50Z",
+      "side": 1,
+      "message": "Oy, that\u0027s much better",
+      "parentUuid": "cde09ea3_7d5a9390",
       "range": {
         "startLine": 85,
         "startChar": 37,
