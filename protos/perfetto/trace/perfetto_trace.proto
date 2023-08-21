@@ -8583,8 +8583,10 @@ message DrmSchedProcessJobFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/hyp.proto
 
-message HypEnterFtraceEvent {}
-message HypExitFtraceEvent {}
+message HypEnterFtraceEvent {
+}
+message HypExitFtraceEvent {
+}
 message HostHcallFtraceEvent {
   optional uint32 id = 1;
   optional uint32 invalid = 2;
@@ -9204,6 +9206,13 @@ message MaliMaliCSFINTERRUPTENDFtraceEvent {
   optional uint32 kctx_id = 2;
   optional uint64 info_val = 3;
 }
+message MaliMaliPmMcuStateFtraceEvent {
+  optional uint32 from = 1;
+  optional uint32 to = 2;
+}
+message MaliMaliProtectedModeFtraceEvent {
+  optional uint32 protm = 1;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -9439,12 +9448,10 @@ message DsiTxFtraceEvent {
   optional uint32 type = 3;
 }
 message PanelWriteGenericFtraceEvent {
-  optional int32 pid = 1;
-  optional string trace_name = 2;
-  optional uint32 trace_begin = 3;
-  optional string name = 4;
-  optional uint32 type = 5;
-  optional int32 value = 6;
+  optional uint32 type = 1;
+  optional int32 pid = 2;
+  optional string name = 3;
+  optional int32 value = 4;
 }
 
 // End of protos/perfetto/trace/ftrace/panel.proto
@@ -9728,7 +9735,8 @@ message ScmCallStartFtraceEvent {
   optional uint64 x0 = 2;
   optional uint64 x5 = 3;
 }
-message ScmCallEndFtraceEvent {}
+message ScmCallEndFtraceEvent {
+}
 
 // End of protos/perfetto/trace/ftrace/scm.proto
 
@@ -10811,6 +10819,8 @@ message FtraceEvent {
     GoogleIrmEventFtraceEvent google_irm_event = 503;
     DevicePmCallbackStartFtraceEvent device_pm_callback_start = 504;
     DevicePmCallbackEndFtraceEvent device_pm_callback_end = 505;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 506;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 507;
   }
 }
 

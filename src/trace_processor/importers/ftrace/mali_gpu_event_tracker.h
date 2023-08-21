@@ -34,6 +34,11 @@ class MaliGpuEventTracker {
                             uint32_t cpu,
                             protozero::ConstBytes blob);
 
+  void ParseMaliPmMcuStateUpdated(int64_t timestamp,
+                                  protozero::ConstBytes blob);
+  void ParseMaliProtectedModeUpdated(int64_t timestamp,
+                                     protozero::ConstBytes blob);
+
  private:
   TraceProcessorContext* context_;
   StringId mali_KCPU_CQS_SET_id_;
@@ -54,6 +59,13 @@ class MaliGpuEventTracker {
   void ParseMaliCSFInterruptEnd(int64_t timestamp,
                                 TrackId track_id,
                                 protozero::ConstBytes blob);
+
+  void UpdateMcuStateSlice(int64_t timestamp);
+  StringId GetMcuStateDisplayName();
+
+  int current_mcu_state;
+  bool in_protected_mode;
+  bool mcu_state_open;
 };
 
 }  // namespace trace_processor

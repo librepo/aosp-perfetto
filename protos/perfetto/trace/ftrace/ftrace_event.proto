@@ -624,5 +624,7 @@ message FtraceEvent {
     GoogleIrmEventFtraceEvent google_irm_event = 503;
     DevicePmCallbackStartFtraceEvent device_pm_callback_start = 504;
     DevicePmCallbackEndFtraceEvent device_pm_callback_end = 505;
+    MaliMaliPmMcuStateFtraceEvent mali_mali_pm_mcu_state = 506;
+    MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 507;
   }
 }

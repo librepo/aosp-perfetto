@@ -500,3 +500,5 @@ google_icc_trace/google_icc_event
 google_irm_trace/google_irm_event
 power/device_pm_callback_start
 power/device_pm_callback_end
+mali/mali_pm_mcu_state
+mali/mali_protected_mode
