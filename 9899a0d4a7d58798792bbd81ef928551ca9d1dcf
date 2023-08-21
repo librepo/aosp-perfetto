@@ -50,6 +50,24 @@
       "message": "Looks like there are a couple of failures:\n1) A compile failure on Clang 32-bit: https://ci.perfetto.dev/#!/logs/20230821163447--cls-2718613-3--linux-clang-x86-asan_lsan\n2) A diff test failure on for display_time_unit test: https://ci.perfetto.dev/#!/logs/20230821163447--cls-2718613-3--linux-gcc7-x86_64-release\n\nCan you please take a look? Thanks!",
       "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85cd8d27_42161a26",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2037585
+      },
+      "writtenOn": "2023-08-21T18:54:18Z",
+      "side": 1,
+      "message": "Hi Lalit, and apologies for the newbie questions.\n\n1) I have a guess for the build fix, but how would I reproduce this failure on my Dev machine?  (Linux, x86_64)  I don\u0027t see an 32-bit target in my `./out/*\u0027 listing.\n\n2) I missed the [Trace Processor diff tests](https://perfetto.dev/docs/contributing/testing#trace-processor-diff-tests).  I just ran, and reproduced this failure.  I believe I found the test-point in [test/trace_processor/diff_tests/parsing/tests.py](https://github.com/google/perfetto/blob/master/test/trace_processor/diff_tests/parsing/tests.py#L819), but I\u0027m struggling to understand what\u0027s being tested.  On L853 I see what appears to be the expected output.  I see that \u0027dur\u0027 is the delta between the two input \u0027ts\u0027 fields on L836 and L843, converted from us to ns.  But... what does the expected \u0027ts\u0027 represent?  I\u0027m guessing it\u0027s in ns also, but don\u0027t initially see how it relates to the input \u0027ts\u0027 values.  (\u0027-7 794 778 920\u0027 as UTC seconds is way in the past, the year 1722, so that\u0027s probably not it.)\n\nPlease advise,\nCharles",
+      "parentUuid": "4b138278_b11a3aa6",
+      "revId": "9899a0d4a7d58798792bbd81ef928551ca9d1dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
