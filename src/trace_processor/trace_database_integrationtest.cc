@@ -536,7 +536,7 @@ TEST_F(TraceProcessorIntegrationTest, ErrorMessageModule) {
   File "stdin" line 1 col 1
     include perfetto module foo.bar;
     ^
-  Module import "foo.bar" line 1 col 8
+  Module include "foo.bar" line 1 col 8
     select t from slice
            ^
 no such column: t)");
