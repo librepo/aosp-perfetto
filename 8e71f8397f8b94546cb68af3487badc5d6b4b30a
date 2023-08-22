@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1720e27_cd681470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-22T15:58:42Z",
+      "side": 1,
+      "message": "Fixes the problem, nice!",
+      "revId": "8e71f8397f8b94546cb68af3487badc5d6b4b30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52d4cad6_3bfa7ad1",
+        "filename": "ui/src/frontend/base_slice_track_unittest.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-22T15:58:42Z",
+      "side": 1,
+      "message": "Nit: Really doesn\u0027t make a difference but this is more technically correct.\n\n```suggestion\n  const durNsQ \u003d Duration.fromRaw(BigInt(duration));\n```",
+      "revId": "8e71f8397f8b94546cb68af3487badc5d6b4b30a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
