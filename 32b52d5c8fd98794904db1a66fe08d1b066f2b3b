@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f15b0b1c_c26f8bfb",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-22T07:34:43Z",
+      "side": 1,
+      "message": "It defaults to unknown. It\u0027s a bit messy right now, as you can have !unknown state in the template and also omit the migrate function which should be forbidden lest you end up with mis-typed state, but I\u0027m going to tweak this in another CL.",
+      "parentUuid": "d57e3cd6_3447345b",
+      "range": {
+        "startLine": 70,
+        "startChar": 26,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "32b52d5c8fd98794904db1a66fe08d1b066f2b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2533275_0e74380c",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb1893b_7f439f6b",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-22T07:34:43Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "b2533275_0e74380c",
+      "range": {
+        "startLine": 83,
+        "startChar": 21,
+        "endLine": 83,
+        "endChar": 39
+      },
+      "revId": "32b52d5c8fd98794904db1a66fe08d1b066f2b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "156503e0_fdaf637e",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-08-21T20:49:31Z",
       "side": 1,
       "message": "TracePluginContext",
+      "range": {
+        "startLine": 181,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 14
+      },
+      "revId": "32b52d5c8fd98794904db1a66fe08d1b066f2b3b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f44700_2663409b",
+        "filename": "docs/contributing/ui-plugins.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-22T07:34:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156503e0_fdaf637e",
       "range": {
         "startLine": 181,
         "startChar": 1,
