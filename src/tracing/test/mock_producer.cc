@@ -209,12 +209,15 @@ void MockProducer::ExpectFlush(std::vector<TraceWriter*> writers_to_flush,
       Invoke([this, writers_to_flush, reply, expected_flags](
                  FlushRequestID flush_req_id, const DataSourceInstanceID*,
                  size_t, FlushFlags actual_flags) {
-        if (expected_flags.flags())
+        if (expected_flags.flags()) {
           EXPECT_EQ(actual_flags, expected_flags);
-        for (auto* writer : writers_to_flush)
+        }
+        for (auto* writer : writers_to_flush) {
           writer->Flush();
-        if (reply)
+        }
+        if (reply) {
           service_endpoint_->NotifyFlushComplete(flush_req_id);
+        }
       }));
 }
 

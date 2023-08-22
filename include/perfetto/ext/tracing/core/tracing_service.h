@@ -203,13 +203,16 @@ class PERFETTO_EXPORT_COMPONENT ConsumerEndpoint {
   // If |timeout_ms| is 0 the TraceConfig's flush_timeout_ms is used, or,
   // if that one is not set (or is set to 0), kDefaultFlushTimeoutMs (5s) is
   // used.
-  // TODO(primiano): remove FlushFlags default arg once arctraceservice moves
-  // away from this interface. arctraceservice lives in the internal repo and
-  // today changes to this interface require multi-side patches.
   using FlushCallback = std::function<void(bool /*success*/)>;
-  virtual void Flush(uint32_t timeout_ms,
-                     FlushCallback,
-                     FlushFlags = FlushFlags(0)) = 0;
+  virtual void Flush(uint32_t timeout_ms, FlushCallback callback, FlushFlags);
+
+  // The only caller of this method is arctraceservice's PerfettoClient.
+  // Everything else in the codebase uses the 3-arg Flush() above.
+  // TODO(primiano): remove the overload without FlushFlags once
+  // arctraceservice moves away from this interface. arctraceservice lives in
+  // the internal repo and changes to this interface require multi-side patches.
+  // Inernally this calls Flush(timeout, callback, FlushFlags(0)).
+  virtual void Flush(uint32_t timeout_ms, FlushCallback callback);
 
   // Tracing data will be delivered invoking Consumer::OnTraceData().
   virtual void ReadBuffers() = 0;
