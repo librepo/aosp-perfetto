@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112734a7_52ee7f3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T08:37:38Z",
+      "side": 1,
+      "message": "Plugin is re-enabled + addressed remaining comments.",
+      "revId": "ab14daf9aeec79681248ac0ef2a70bf8033a1b82",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
