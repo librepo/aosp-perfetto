@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c78271_df5f5ff0",
+        "filename": "include/perfetto/tracing/core/flush_flags.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-22T14:57:57Z",
+      "side": 1,
+      "message": "apparently not :)",
+      "parentUuid": "3aa940c8_b9bff797",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 0
+      },
+      "revId": "be10bd36e5984c49033a7fb6139d71581ef4c866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3fa455b_338dee88",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-11T17:35:33Z",
       "side": 1,
       "message": "Nit: Can we pass this to on_flush_callback as an argument instead?",
+      "range": {
+        "startLine": 288,
+        "startChar": 2,
+        "endLine": 288,
+        "endChar": 35
+      },
+      "revId": "be10bd36e5984c49033a7fb6139d71581ef4c866",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88fbea67_686e5d5a",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-22T14:57:57Z",
+      "side": 1,
+      "message": "I wish I had a good reason why I didn\u0027t do like this in the first place.\nI think I assumed there would be hundreds of places to update, instead there were just two 😊. Done",
+      "parentUuid": "a3fa455b_338dee88",
       "range": {
         "startLine": 288,
         "startChar": 2,
