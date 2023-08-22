@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d0a08b2_39c46150",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2037585
+      },
+      "writtenOn": "2023-08-22T14:21:11Z",
+      "side": 1,
+      "message": "The build and test failures from the first CLS passed with my changes on the second run.\n\nThanks for shepherding this, Lalit!",
+      "revId": "4227a6ba7d548f170f7bcbda7af5297beee0ae44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
