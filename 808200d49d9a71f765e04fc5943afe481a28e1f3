@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e2a7d6d_e093ec58",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-22T17:29:28Z",
+      "side": 1,
+      "message": "Thiis is not right. We should not be getting rid of the context of the SQL include line",
+      "range": {
+        "startLine": 534,
+        "startChar": 34,
+        "endLine": 536,
+        "endChar": 23
+      },
+      "revId": "808200d49d9a71f765e04fc5943afe481a28e1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
