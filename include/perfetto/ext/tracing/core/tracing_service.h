@@ -30,6 +30,7 @@
 #include "perfetto/ext/tracing/core/shared_memory.h"
 #include "perfetto/ext/tracing/core/trace_packet.h"
 #include "perfetto/tracing/buffer_exhausted_policy.h"
+#include "perfetto/tracing/core/flush_flags.h"
 #include "perfetto/tracing/core/forward_decls.h"
 
 namespace perfetto {
@@ -202,8 +203,13 @@ class PERFETTO_EXPORT_COMPONENT ConsumerEndpoint {
   // If |timeout_ms| is 0 the TraceConfig's flush_timeout_ms is used, or,
   // if that one is not set (or is set to 0), kDefaultFlushTimeoutMs (5s) is
   // used.
+  // TODO(primiano): remove FlushFlags default arg once arctraceservice moves
+  // away from this interface. arctraceservice lives in the internal repo and
+  // today changes to this interface require multi-side patches.
   using FlushCallback = std::function<void(bool /*success*/)>;
-  virtual void Flush(uint32_t timeout_ms, FlushCallback) = 0;
+  virtual void Flush(uint32_t timeout_ms,
+                     FlushCallback,
+                     FlushFlags = FlushFlags(0)) = 0;
 
   // Tracing data will be delivered invoking Consumer::OnTraceData().
   virtual void ReadBuffers() = 0;
