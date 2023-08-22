@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6546f573_29920364",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-22T12:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2c85ada_20f56859",
+      "range": {
+        "startLine": 141,
+        "startChar": 3,
+        "endLine": 143,
+        "endChar": 65
+      },
+      "revId": "4d6550c5753d89a493cb8710729130c51a8efc33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8411f8d1_a6275456",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-08-22T12:01:37Z",
       "side": 1,
       "message": "Tis doesn\u0027t seem to need stackstring",
+      "range": {
+        "startLine": 135,
+        "startChar": 16,
+        "endLine": 137,
+        "endChar": 62
+      },
+      "revId": "4d6550c5753d89a493cb8710729130c51a8efc33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe62fc4_7ea593ec",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-22T12:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8411f8d1_a6275456",
       "range": {
         "startLine": 135,
         "startChar": 16,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c42340fd_9505843a",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-22T12:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "307aab16_c7feef94",
+      "range": {
+        "startLine": 144,
+        "startChar": 16,
+        "endLine": 146,
+        "endChar": 62
+      },
+      "revId": "4d6550c5753d89a493cb8710729130c51a8efc33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "417e7a0e_e23e97db",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-08-22T12:01:37Z",
       "side": 1,
       "message": "Please execute the statement `INCLUDE PERFETTO MODULE \u003c\u003e` not call into the engine directly. The way the engine executes SQL is an implementation detail",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 51
+      },
+      "revId": "4d6550c5753d89a493cb8710729130c51a8efc33",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2310766_f4f37cb8",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/import.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-22T12:29:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "417e7a0e_e23e97db",
       "range": {
         "startLine": 61,
         "startChar": 0,
