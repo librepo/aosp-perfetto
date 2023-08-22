@@ -285,6 +285,7 @@ struct TestDataSourceHandle {
   std::function<void()> on_flush_callback;
   std::function<void()> async_stop_closure;
   std::function<void()> async_flush_closure;
+  perfetto::FlushFlags flush_flags;  // Only valid within `on_flush_callback`.
 };
 
 class MockDataSource : public perfetto::DataSource<MockDataSource> {
@@ -949,8 +950,11 @@ void MockDataSource::OnFlush(const FlushArgs& args) {
   EXPECT_NE(handle_, nullptr);
   if (handle_->handle_flush_asynchronously)
     handle_->async_flush_closure = args.HandleFlushAsynchronously();
-  if (handle_->on_flush_callback)
+  if (handle_->on_flush_callback) {
+    handle_->flush_flags = args.flush_flags;
     handle_->on_flush_callback();
+    handle_->flush_flags = perfetto::FlushFlags();
+  }
   handle_->on_flush.Notify();
 }
 
@@ -4226,6 +4230,10 @@ TEST_P(PerfettoApiTest, OnFlush) {
 
   data_source->on_flush_callback = [&] {
     EXPECT_FALSE(consumer_flush_done.notified());
+    EXPECT_EQ(data_source->flush_flags.initiator(),
+              perfetto::FlushFlags::Initiator::kConsumerSdk);
+    EXPECT_EQ(data_source->flush_flags.reason(),
+              perfetto::FlushFlags::Reason::kExplicit);
     producer_on_flush.Notify();
     MockDataSource::Trace([](MockDataSource::TraceContext ctx) {
       ctx.NewTracePacket()->set_for_testing()->set_str("on-flush");
