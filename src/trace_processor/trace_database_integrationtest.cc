@@ -532,11 +532,7 @@ TEST_F(TraceProcessorIntegrationTest, ErrorMessageModule) {
   ASSERT_FALSE(it.Status().ok());
 
   ASSERT_EQ(it.Status().message(),
-            R"(Traceback (most recent call last):
-  File "stdin" line 1 col 1
-    include perfetto module foo.bar;
-    ^
-  Module import "foo.bar" line 1 col 8
+            R"(  Module include "foo.bar" line 1 col 8
     select t from slice
            ^
 no such column: t)");
