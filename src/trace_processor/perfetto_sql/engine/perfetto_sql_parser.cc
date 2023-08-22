@@ -37,6 +37,8 @@ using Statement = PerfettoSqlParser::Statement;
 enum class State {
   kStmtStart,
   kCreate,
+  kInclude,
+  kIncludePerfetto,
   kCreateOr,
   kCreateOrReplace,
   kCreateOrReplacePerfetto,
@@ -58,6 +60,21 @@ bool TokenIsSqliteKeyword(std::string_view keyword, SqliteTokenizer::Token t) {
 
 bool TokenIsCustomKeyword(std::string_view keyword, SqliteTokenizer::Token t) {
   return t.token_type == SqliteTokenType::TK_ID && KeywordEqual(keyword, t.str);
+}
+
+bool InvalidModuleWord(const std::string& word) {
+  for (const char& c : word) {
+    if (!std::isalpha(c) & (c != '_') & !std::islower(c)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+bool ValidateModuleName(const std::string& name) {
+  std::vector<std::string> packages = base::SplitString(name, ".");
+  return std::find_if(packages.begin(), packages.end(), InvalidModuleWord) ==
+         packages.end();
 }
 
 }  // namespace
@@ -104,9 +121,31 @@ bool PerfettoSqlParser::Next() {
       case State::kPassthrough:
         break;
       case State::kStmtStart:
-        state = TokenIsSqliteKeyword("create", token) ? State::kCreate
-                                                      : State::kPassthrough;
+        if (TokenIsSqliteKeyword("create", token)) {
+          state = State::kCreate;
+        } else if (TokenIsCustomKeyword("include", token)) {
+          state = State::kInclude;
+        } else {
+          state = State::kPassthrough;
+        }
         break;
+      case State::kInclude:
+        if (TokenIsCustomKeyword("perfetto", token)) {
+          state = State::kIncludePerfetto;
+        } else {
+          base::StackString<1024> err(
+              "Use 'INCLUDE PERFETTO MODULE {include_key}'.");
+          return ErrorAtToken(token, err.c_str());
+        }
+        break;
+      case State::kIncludePerfetto:
+        if (TokenIsCustomKeyword("module", token)) {
+          return ParseIncludePerfettoModule();
+        } else {
+          base::StackString<1024> err(
+              "Use 'INCLUDE PERFETTO MODULE {include_key}'.");
+          return ErrorAtToken(token, err.c_str());
+        }
       case State::kCreate:
         if (TokenIsSqliteKeyword("trigger", token)) {
           // TODO(lalitm): add this to the "errors" documentation page
@@ -148,6 +187,20 @@ bool PerfettoSqlParser::Next() {
         return ErrorAtToken(token, err.c_str());
     }
   }
+}
+
+bool PerfettoSqlParser::ParseIncludePerfettoModule() {
+  auto tok = tokenizer_.NextNonWhitespace();
+  std::string key = tokenizer_.Substr(tok, tokenizer_.NextTerminal()).sql();
+
+  if (!ValidateModuleName(key)) {
+    base::StackString<1024> err("Whitespaces not allowed in include keys: %s ",
+                                key.c_str());
+    return ErrorAtToken(tok, err.c_str());
+  }
+
+  statement_ = Include{key};
+  return true;
 }
 
 bool PerfettoSqlParser::ParseCreatePerfettoTable() {
