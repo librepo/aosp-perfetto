@@ -13,6 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
+SELECT IMPORT('common.slices');
 
 -- A 'thread_executing_span' is thread_state span starting with a runnable slice
 -- until the next runnable slice that's woken up by a process (as opposed
@@ -647,3 +648,114 @@ RETURNS TABLE(
     leaf_blocked_function
   FROM experimental_thread_executing_span_ancestors($thread_executing_span_id, $leaf_utid),
     trace_bounds;
+
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_thread_states(leaf_utid INT, ts LONG, dur LONG)
+RETURNS TABLE(
+  ts LONG,
+  dur LONG,
+  tid INT,
+  pid INT,
+  utid INT,
+  upid INT,
+  leaf_utid INT,
+  thread_name STRING,
+  process_name STRING,
+  height INT,
+  state STRING,
+  blocked_function STRING,
+  id INT
+) AS
+WITH
+  x AS (
+    SELECT
+      MAX(t.ts, s.ts) AS ts,
+      s.ts + s.dur AS s_end_ts,
+      t.ts + t.dur AS t_end_ts,
+      s.tid,
+      s.pid,
+      s.utid,
+      s.upid,
+      s.leaf_utid,
+      s.thread_name,
+      s.process_name,
+      s.height,
+      IIF(t.state = 'R+', 'R', t.state) AS state,
+      t.blocked_function,
+      t.id
+    FROM experimental_thread_executing_span_critical_path(NULL, $leaf_utid) s
+    JOIN thread_state t
+      ON
+        t.utid = s.utid
+        AND ((t.ts BETWEEN s.ts AND s.ts + s.dur) OR (s.ts BETWEEN t.ts AND t.ts + t.dur))
+    WHERE s.ts BETWEEN $ts AND $ts + $dur
+  )
+SELECT
+  ts,
+  min(s_end_ts, t_end_ts) - ts AS dur,
+  tid,
+  pid,
+  utid,
+  upid,
+  leaf_utid,
+  thread_name,
+  process_name,
+  height,
+  state,
+  blocked_function,
+  id
+FROM x
+WHERE min(s_end_ts, t_end_ts) - ts > 0;
+
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_slices(leaf_utid INT, ts LONG, dur LONG)
+RETURNS TABLE(
+  ts LONG,
+  dur LONG,
+  tid INT,
+  pid INT,
+  utid INT,
+  upid INT,
+  leaf_utid INT,
+  thread_name STRING,
+  process_name STRING,
+  height INT,
+  name STRING,
+  id INT
+) AS
+WITH
+  x AS (
+    SELECT
+      MAX(t.ts, s.ts) AS ts,
+      s.ts + s.dur AS s_end_ts,
+      t.ts + t.dur AS t_end_ts,
+      s.tid,
+      s.pid,
+      s.utid,
+      s.upid,
+      s.leaf_utid,
+      s.thread_name,
+      s.process_name,
+      s.height,
+      t.name,
+      t.id
+    FROM experimental_thread_executing_span_critical_path(NULL, $leaf_utid) s
+    JOIN thread_slice t
+      ON
+        t.utid = s.utid
+        AND ((t.ts BETWEEN s.ts AND s.ts + s.dur) OR (s.ts BETWEEN t.ts AND t.ts + t.dur))
+    WHERE s.ts BETWEEN $ts AND $ts + $dur
+  )
+SELECT
+  ts,
+  min(s_end_ts, t_end_ts) - ts AS dur,
+  tid,
+  pid,
+  utid,
+  upid,
+  leaf_utid,
+  thread_name,
+  process_name,
+  height,
+  name,
+  id
+FROM x
+WHERE min(s_end_ts, t_end_ts) - ts > 0;
