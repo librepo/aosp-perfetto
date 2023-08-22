@@ -118,6 +118,30 @@
       },
       "revId": "029945afde0d4e9781174b207f248922c66d8213",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d666f3_8a9fe30f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-08-22T10:03:22Z",
+      "side": 0,
+      "message": "I think your original patch is not solving the issue you\u0027re observing - the issue is that we are casting too wide a net when trying to identify the startup process (join with android_process_metadata).\n\nI think your proposal for a_resume \u003e 0 AND startup_type is not null makes sense, but I\u0027d just move the a_resume \u003e 0 filter to the end of the statement with the appropriate comment clarifying why. Also please add a test",
+      "parentUuid": "f25e6487_e46eaa41",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 109,
+        "endChar": 53
+      },
+      "revId": "029945afde0d4e9781174b207f248922c66d8213",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
