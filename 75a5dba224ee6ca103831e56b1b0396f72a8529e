@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7cb9766_0ca9e8fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T17:05:43Z",
+      "side": 1,
+      "message": "Points 1 has been implemented fully, and point 4 is mostly implemented excluding the x-axis markings. As this is an embedded vega-lite graph, I don\u0027t think we\u0027ll be able to have the graph interact with the UI too much, so have opted to skip 2 and 3.\n\nWill mark as resolved once I fix the bottom axis.",
+      "parentUuid": "5ad4ee62_a1a0e53d",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab689a4d_1b3c51cf",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
         "patchSetId": 6
