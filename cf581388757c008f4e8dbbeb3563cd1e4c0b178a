@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f3bea7_b8369df1",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T10:11:02Z",
+      "side": 1,
+      "message": "Since they are only used in scroll jank, I\u0027ve moved them there accordingly, thanks!",
+      "parentUuid": "05c491e5_d8aaca5a",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9287345_207b4e96",
@@ -76,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d4198e_40d4c691",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T10:11:02Z",
+      "side": 1,
+      "message": "Done - made everything compatible with the Chrome implementation to keep things consistent; this generally makes debug tracks colors less \"primary\" as well.\n\nI\u0027m not sure if this red is needed outside of jank so I\u0027ve opted to move it to the plugin code instead.",
+      "parentUuid": "bd6a2b67_62cb1946",
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "922defa0_c6efd83a",
@@ -89,6 +131,30 @@
       "writtenOn": "2023-08-17T20:50:35Z",
       "side": 1,
       "message": "nit: \u003d\u003d\u003d",
+      "range": {
+        "startLine": 105,
+        "startChar": 22,
+        "endLine": 105,
+        "endChar": 24
+      },
+      "revId": "cf581388757c008f4e8dbbeb3563cd1e4c0b178a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e4fb2e2_264ead99",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T10:11:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "922defa0_c6efd83a",
       "range": {
         "startLine": 105,
         "startChar": 22,
