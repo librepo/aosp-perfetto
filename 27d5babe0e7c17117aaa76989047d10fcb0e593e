@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23eefb81_9b744a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Current implementation is a rebase + addresses the comments pertaining to SQL. In the next upload I will address Stephen\u0027s comments on the graph formatting/data.",
+      "revId": "27d5babe0e7c17117aaa76989047d10fcb0e593e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

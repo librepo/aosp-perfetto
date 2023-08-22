@@ -246,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b39d1742_6f321ee5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e571f61e_2318df0f",
+      "range": {
+        "startLine": 141,
+        "startChar": 44,
+        "endLine": 141,
+        "endChar": 48
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a30fb7dc_7c401b4a",
@@ -259,6 +283,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "coalesced_to_scroll_update_id?",
+      "range": {
+        "startLine": 145,
+        "startChar": 68,
+        "endLine": 145,
+        "endChar": 89
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbd89bc0_25c0af97",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a30fb7dc_7c401b4a",
       "range": {
         "startLine": 145,
         "startChar": 68,
@@ -306,6 +354,30 @@
       "side": 1,
       "message": "This is not an offset, this is a pure delta coming from ```scroll_deltas.original_delta_y```, to my knowledge, this is raw delta from a finger position perspective, but chrome does some calculations to get ```current - previous```",
       "parentUuid": "1c2ef032_8d8d090f",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 54
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684c4182_d0c8dfdf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Marking as resolved, as I don\u0027t believe there are any changes required.",
+      "parentUuid": "6e6099db_933e2420",
       "range": {
         "startLine": 157,
         "startChar": 0,
@@ -376,6 +448,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "chrome_scroll_input_offsets?\n\n(\"user\" can mean many things, \"input\" is a bit clearer that it refers to the offsets recorded for the input events)",
+      "range": {
+        "startLine": 172,
+        "startChar": 13,
+        "endLine": 172,
+        "endChar": 38
+      },
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ce7d1b5_d5a687ea",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scrolls.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665fa861_6444eeed",
       "range": {
         "startLine": 172,
         "startChar": 13,

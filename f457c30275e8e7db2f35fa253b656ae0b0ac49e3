@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5f5038_57fc70b4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done - also moved to the scroll_jank subdirectory, which was added per aosp/2717633",
+      "parentUuid": "09696971_96fbefc8",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b3d5cf1_f5b021bd",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "nit (here and below): Let\u0027s drop the initial verbs in the comments and focus on what the data means (e.g. think about the documentation in go/perfetto-stdlib: the users are interested in what the data is, rather than how it was obtained).",
+      "range": {
+        "startLine": 25,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf0620e_8eaab2e6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b3d5cf1_f5b021bd",
       "range": {
         "startLine": 25,
         "startChar": 3,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e7a630e_0e0a276d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "I took the names from the colab, and I\u0027m assuming this is because the slice name is \"TranslateAndScaleWebInputEvent\", and in Chrome these input events are explicitly scaled. In Chrome, unless the event was filtered, I believe it\u0027s always scaled, so we can remove it here.",
+      "parentUuid": "017fbe45_6c04b0b2",
+      "range": {
+        "startLine": 28,
+        "startChar": 12,
+        "endLine": 28,
+        "endChar": 42
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7329c587_18846c3c",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "nit (here and below): slice",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 11
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f0a234_e6e53f9c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7329c587_18846c3c",
       "range": {
         "startLine": 33,
         "startChar": 5,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a04c0d5c_b10ecd5a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a39aa2ca_e27de29b",
+      "range": {
+        "startLine": 37,
+        "startChar": 62,
+        "endLine": 37,
+        "endChar": 68
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a27b0bd_2d3e25dd",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "nit: just `internal_coalesced_scroll_updates`? (similar reasoning as above)",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 48
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61c6314b_738516dc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a27b0bd_2d3e25dd",
       "range": {
         "startLine": 38,
         "startChar": 12,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eac50276_24017f5b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51383fac_b3d0f159",
+      "range": {
+        "startLine": 42,
+        "startChar": 68,
+        "endLine": 42,
+        "endChar": 89
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a44e472e_3c11ae89",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "nit: Scrolling offsets for all user input events, which were converted to a scroll event. This includes both scroll events which were ultimately presented, as well as scroll events which were coalesced.",
+      "range": {
+        "startLine": 60,
+        "startChar": 3,
+        "endLine": 61,
+        "endChar": 78
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecd5ebe_ae27c0a4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44e472e_3c11ae89",
       "range": {
         "startLine": 60,
         "startChar": 3,
@@ -225,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "272db379_bc977ece",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "680c7135_b7afbc39",
+      "range": {
+        "startLine": 65,
+        "startChar": 65,
+        "endLine": 65,
+        "endChar": 70
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb1f1f6_8275ebc7",
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ddb34e_3c8fbd81",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb1f1f6_8275ebc7",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 38
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b83b5658_2e07c1cc",
@@ -261,6 +501,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "Could you help me understand why we want to coalesce different scroll_update_ids, both here and in general?\n\nFor stdlib, I would have expected us to have a table which covers all scroll events, and then if someone whats to coalesce it further, they can do so.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 0
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36fcd56_30a599cc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "This is because multiple trace ids/scroll update ids may be shown together in a single frame.",
+      "parentUuid": "b83b5658_2e07c1cc",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -317,6 +581,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5baf9b58_53e1dea8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Updated comment to reflect true value of the column",
+      "parentUuid": "ecd206a6_d4cda07e",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ccdcfc1_93d30b4c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bac4d6af_70171280",
+      "range": {
+        "startLine": 96,
+        "startChar": 11,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36324997_aa81ab90",
@@ -340,6 +652,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "800c5bba_e5220e3f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36324997_aa81ab90",
+      "range": {
+        "startLine": 97,
+        "startChar": 13,
+        "endLine": 97,
+        "endChar": 41
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a7a31e_68879118",
@@ -353,6 +689,30 @@
       "writtenOn": "2023-08-17T19:31:22Z",
       "side": 1,
       "message": "Out of curiosity, why do we need this conversion here?",
+      "range": {
+        "startLine": 184,
+        "startChar": 26,
+        "endLine": 184,
+        "endChar": 35
+      },
+      "revId": "f457c30275e8e7db2f35fa253b656ae0b0ac49e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66dfc92d_9f19b83f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-22T14:34:26Z",
+      "side": 1,
+      "message": "Not needed, thanks for catching",
+      "parentUuid": "d5a7a31e_68879118",
       "range": {
         "startLine": 184,
         "startChar": 26,
