@@ -687,3 +687,50 @@ class ChromeScrollJank(TestSuite):
         291,3,16.368000,105,2,1.904762,6.126222,"RendererCompositorFinishedToBeginImplFrame",100.274000
         291,3,16.368000,84,1,1.190476,2.040811,"RendererCompositorQueueingDelay",33.404000
         """))
+
+  # def test_chrome_scroll_input_offsets(self):
+  #   return DiffTestBlueprint(
+  #       trace=DataPath('chrome_input_with_frame_view.pftrace'),
+  #       query="""
+  #       SELECT IMPORT('chrome.scroll_jank.scroll_offsets');
+  #
+  #       SELECT
+  #         slice_id,
+  #         scroll_update_id,
+  #         ts,
+  #         offset_y
+  #       FROM chrome_scroll_input_offsets
+  #       ORDER by slice_id
+  #       LIMIT 5;
+  #       """,
+  #       out=Csv("""
+  #       "slice_id","scroll_update_id","ts","offset_y"
+  #       4602,1187,174794727786797,-2.680026
+  #       4841,1189,174794733229797,-2.999908
+  #       4999,1189,174794741300797,-3.000069
+  #       5064,1193,174794743963797,-4.999901
+  #       5292,1193,174794753604797,-5.000061
+  #       """))
+  #
+  # def test_chrome_presented_scroll_offsets(self):
+  #   return DiffTestBlueprint(
+  #       trace=DataPath('chrome_input_with_frame_view.pftrace'),
+  #       query="""
+  #       SELECT IMPORT('chrome.scroll_jank.scroll_offsets');
+  #
+  #       SELECT
+  #         scroll_update_ids,
+  #         ts,
+  #         applied_offset_y
+  #       FROM chrome_presented_scroll_offsets
+  #       ORDER by ts
+  #       LIMIT 5;
+  #       """,
+  #       out=Csv("""
+  #       "scroll_update_ids","ts","applied_offset_y"
+  #       "1187, 1189",174794733229797,6
+  #       "1193",174794743963797,15
+  #       "1199",174794760003797,18
+  #       "1205",174794776168797,11
+  #       "1211",174794792252797,15
+  #       """))

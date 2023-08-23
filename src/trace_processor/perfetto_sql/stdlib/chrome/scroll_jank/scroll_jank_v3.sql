@@ -21,6 +21,27 @@ SELECT IMPORT('common.slices');
 SELECT IMPORT('chrome.metadata');
 SELECT IMPORT('chrome.scroll_jank.event_latency_scroll_jank_cause');
 
+-- Grabs all gesture updates with respective scroll ids and start/end
+-- timestamps, regardless of being coalesced.
+--
+-- @column start_ts                 The start timestamp of the scroll.
+-- @column end_ts                   The end timestamp of the scroll.
+-- @column id                       Slice id for the scroll.
+-- @column scroll_update_id         The id of the scroll update event.
+-- @column scroll_id                The id of the scroll.
+-- @column is_coalesced             Whether this input event was coalesced.
+CREATE VIEW chrome_gesture_scrolls AS
+SELECT
+  ts AS start_ts,
+  ts + dur AS end_ts,
+  id,
+  -- TODO(b/250089570) Add trace_id to EventLatency and update this script to use it.
+  EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id') AS scroll_update_id,
+  EXTRACT_ARG(arg_set_id, 'chrome_latency_info.gesture_scroll_id') AS scroll_id,
+  EXTRACT_ARG(arg_set_id, 'chrome_latency_info.is_coalesced') AS is_coalesced
+FROM slice
+WHERE name = "InputLatency::GestureScrollUpdate" AND dur != -1;
+
 -- Grabs all gesture updates that were not coalesced with their
 -- respective scroll ids and start/end timestamps.
 --
@@ -32,18 +53,6 @@ SELECT IMPORT('chrome.scroll_jank.event_latency_scroll_jank_cause');
 -- @column scroll_id                The id of the scroll.
 CREATE VIEW chrome_presented_gesture_scrolls AS
 WITH
-  chrome_gesture_scrolls AS (
-    SELECT
-      ts AS start_ts,
-      ts + dur AS end_ts,
-      id,
-      -- TODO(b/250089570) Add trace_id to EventLatency and update this script to use it.
-      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.trace_id') AS scroll_update_id,
-      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.gesture_scroll_id') AS scroll_id,
-      EXTRACT_ARG(arg_set_id, 'chrome_latency_info.is_coalesced') AS is_coalesced
-    FROM slice
-    WHERE name = "InputLatency::GestureScrollUpdate"
-          AND dur != -1),
   updates_with_coalesce_info AS (
     SELECT
       chrome_updates.*,
