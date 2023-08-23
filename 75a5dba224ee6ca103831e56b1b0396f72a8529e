@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a287134_6f3211f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-23T09:42:52Z",
+      "side": 1,
+      "message": "Marking as resolved, as the legend has been added. The x axis includes raw values as embedding the Perfetto time format is non-trivial, as is applying custom label values. Vega-lite allows basic D3 formatting and some custom formatting of values, but not label marks.",
+      "parentUuid": "f7cb9766_0ca9e8fe",
+      "revId": "75a5dba224ee6ca103831e56b1b0396f72a8529e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab689a4d_1b3c51cf",
