@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d89557c0_2f8b684a",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-23T12:55:07Z",
+      "side": 1,
+      "message": "Can we use `reserved 3;`?\n\nhttps://protobuf.dev/programming-guides/proto2/#reserved",
+      "revId": "9cf0a853186c0a396c6d1ff983b256103f46a434",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
