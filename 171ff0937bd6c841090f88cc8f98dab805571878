@@ -16,6 +16,23 @@
       "message": "thanks!",
       "revId": "171ff0937bd6c841090f88cc8f98dab805571878",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a9eebd_6394d413",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-24T12:26:05Z",
+      "side": 1,
+      "message": "It looks like there is a CI failure here with the sdk33 test. PTAL.",
+      "revId": "171ff0937bd6c841090f88cc8f98dab805571878",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
