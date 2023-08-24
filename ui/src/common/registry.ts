@@ -16,6 +16,21 @@ import {Disposable} from '../base/disposable';
 
 export interface HasKind { kind: string; }
 
+export class RegistryError extends Error {
+  constructor(message?: string) {
+    super(message);
+    this.name = this.constructor.name;
+
+    // Ensure the stack trace is maintained correctly for where our error was
+    // thrown
+    if (typeof Error.captureStackTrace === 'function') {
+      Error.captureStackTrace(this, this.constructor);
+    } else {
+      this.stack = (new Error(message)).stack;
+    }
+  }
+}
+
 export class Registry<T> {
   private key: (t: T) => string;
   protected registry: Map<string, T>;
@@ -48,7 +63,7 @@ export class Registry<T> {
   get(kind: string): T {
     const registrant = this.registry.get(kind);
     if (registrant === undefined) {
-      throw new Error(`${kind} has not been registered.`);
+      throw new RegistryError(`${kind} has not been registered.`);
     }
     return registrant;
   }
