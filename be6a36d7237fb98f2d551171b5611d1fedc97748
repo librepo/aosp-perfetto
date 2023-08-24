@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29d8d9de_35c822e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-24T10:13:12Z",
+      "side": 1,
+      "message": "Had some quick initial pass, some notes below.\nMy overall comment is that I think the relay service is a very good use case for Lalitm\u0027 streams, as it allows easily to apply backpressure without having to handle removing/readding the socket from the taskrunner watch yourself.\n\nLalit/Ching-lin can you have a chat and figure out if that\u0027s the case or am I missing something?",
+      "revId": "be6a36d7237fb98f2d551171b5611d1fedc97748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e874b9_59b996f3",
+        "filename": "protos/perfetto/ipc/wire_protocol.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-24T10:13:12Z",
+      "side": 1,
+      "message": "as discussed offline there are two distinct use cases for this\n\n1) WIthin the same system for b/187322832, this must use SCM_CREDENTIAL and should not trust the numbers in here.\n2) Across VMs, here we need to trust the numbers in here, but only if they come from a vsock (i.e. the trust model rely on the fact that the OS security policy won\u0027t allow random things to access the vsock)",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 25
+      },
+      "revId": "be6a36d7237fb98f2d551171b5611d1fedc97748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed2ed31_41110d59",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-24T10:13:12Z",
+      "side": 1,
+      "message": "so there\u0027s something to be careful here. If you refuse to read() from a socket flagged by eventfd, you\u0027ll start spinlooping here, because as you return the event loop will be woken up immediately and OnDataAvailable will be called again and again.\nI think this is a very good use case for base/threading/streams.h. Lalitm@ know how they work, but essentially they are designed to buffer one message internally and removing temporarily the socket from the taskrunner watch, until you consume it.",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 10
+      },
+      "revId": "be6a36d7237fb98f2d551171b5611d1fedc97748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
