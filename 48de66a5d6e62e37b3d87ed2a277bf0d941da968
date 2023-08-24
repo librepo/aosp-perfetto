@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74dac5b3_0bc50b8f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-08-24T07:07:41Z",
+      "side": 1,
+      "message": "Sorry, couldn\u0027t resist :)\n\n(The docs spelling was already correct.)",
+      "revId": "48de66a5d6e62e37b3d87ed2a277bf0d941da968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
