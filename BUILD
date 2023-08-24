@@ -442,6 +442,7 @@ perfetto_cc_library(
         ":src_protozero_filtering_message_filter",
         ":src_protozero_filtering_string_filter",
         ":src_protozero_proto_ring_buffer",
+        ":src_traced_common_common",
         ":src_traced_probes_android_game_intervention_list_android_game_intervention_list",
         ":src_traced_probes_android_log_android_log",
         ":src_traced_probes_android_system_property_android_system_property",
@@ -2740,6 +2741,15 @@ perfetto_filegroup(
     srcs = [
         "src/traceconv/utils.cc",
         "src/traceconv/utils.h",
+    ],
+)
+
+# GN target: //src/traced/common:common
+perfetto_filegroup(
+    name = "src_traced_common_common",
+    srcs = [
+        "src/traced/common/socket_perms.cc",
+        "src/traced/common/socket_perms.h",
     ],
 )
 
