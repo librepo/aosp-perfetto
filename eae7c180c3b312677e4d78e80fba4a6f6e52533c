@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518c74fa_a5586f86",
+        "filename": "src/trace_processor/metrics/sql/android/anr/anrs.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-24T18:04:06Z",
+      "side": 1,
+      "message": "This feels perfect for being an stdlib module rather than a metric so it\u0027s queriable standalone.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "eae7c180c3b312677e4d78e80fba4a6f6e52533c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
