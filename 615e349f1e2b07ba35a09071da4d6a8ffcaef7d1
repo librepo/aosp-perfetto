@@ -16,6 +16,155 @@
       "message": "A few tweaks and fixes - PTAnotherL, thanks!",
       "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0899cab7_fa980000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-24T16:30:08Z",
+      "side": 1,
+      "message": "Amazing 😊 this is great, a couple tiny things but lgtm",
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a05a10c_43ac38d0",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-24T16:30:08Z",
+      "side": 1,
+      "message": "tiny nit: could we make this a field like ctx, engine, store I find it a bit confusing when there is a mix of the constructor field definitions and the classic ones.",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa843bbb_0630b68a",
+        "filename": "ui/src/common/registry.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-24T16:30:08Z",
+      "side": 1,
+      "message": "I\u0027m confused about this.\n\nI thought it must somehow be about rethrowing an error and maintaining the original stack but:\n- That seems to just work: https://www.typescriptlang.org/play?target\u003d6#code/MYGwhgzhAECyCeBRATsg9s6BTAHgFywDsATGFdTAbwChppg1CI9kBXYPDACgFssowAcywB+AFzRmyAJaFBASmg06dCKwAOWZL34QhWeQG5a0AL7Vz1AGatCHaY2gAjMAC8ui5dDwALdAHdoQixAhHJuACIACSwQEDQAGmh-DBBiAEIIowtqa1t7RxdtTxMXd2zLGzs8B0JoKzQ0DyVSsGLjSvyaxx4wWWavFngWlXrGj2M6U3owPGAfaC4DEZVfAOxJsxzqXv6jIA\n- `RegistryError` is the one error we *don\u0027t* rethrow\n\nSo maybe it\u0027s for something else?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 5
+      },
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d2a6264_c1b3fe49",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-24T16:30:08Z",
+      "side": 1,
+      "message": "`track_group_panel` also has some code like this. We need to replace it at some point although not necessarily in this CL.\n\nhttps://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/ui/src/frontend/track_group_panel.ts;l\u003d48?q\u003dtrack_group\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20branch:main%20f:external%2Fperfetto",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 37
+      },
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a0e48ae_187abc08",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-24T16:30:08Z",
+      "side": 1,
+      "message": "Potentially could push this down to `pluginManager` so this was `pluginManager.createTrack(trackState.id)` or something (could even return a NullTrack if no such plugin exists to make the code in this class less conditional in future).",
+      "range": {
+        "startLine": 512,
+        "startChar": 0,
+        "endLine": 513,
+        "endChar": 47
+      },
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f5359b_ad57b056",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-24T16:30:08Z",
+      "side": 1,
+      "message": "This is amazing 😊 I\u0027m so happy we\u0027re going to be able to fix all this.",
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed219d64_7259ed50",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-24T16:30:08Z",
+      "side": 1,
+      "message": "I wonder if this should go in frontend or common if we don\u0027t want new plugins to use it (and instead only the things that live in tracks/** should use this). That would keep public/ more or less just interfaces which is a nice property.",
+      "range": {
+        "startLine": 320,
+        "startChar": 22,
+        "endLine": 320,
+        "endChar": 34
+      },
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
