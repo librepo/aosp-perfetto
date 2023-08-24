@@ -30,6 +30,7 @@ import {
   PluginClass,
   PluginContext,
   PluginInfo,
+  PluginTrackInfo,
   StatefulPlugin,
   Store,
   TracePluginContext,
@@ -81,7 +82,9 @@ class TracePluginContextImpl<T> implements TracePluginContext<T>, Disposable {
   readonly store: Store<T>;
   private trash = new Trash();
 
-  constructor(ctx: PluginContext, store: Store<T>, engine: EngineProxy) {
+  constructor(
+      ctx: PluginContext, store: Store<T>, engine: EngineProxy,
+      private trackRegistry: Map<string, PluginTrackInfo>) {
     this.ctx = ctx;
 
     this.engine = engine;
@@ -101,6 +104,19 @@ class TracePluginContextImpl<T> implements TracePluginContext<T>, Disposable {
 
   get viewer(): Viewer {
     return this.ctx.viewer;
+  }
+
+  // Register a new track within a trace.
+  // All tracks registered through this interface are removed when the trace is
+  // un-loaded.
+  addTrack(trackDetails: PluginTrackInfo): void {
+    const {uri} = trackDetails;
+    this.trackRegistry.set(uri, trackDetails);
+    this.trash.add({
+      dispose: () => {
+        this.trackRegistry.delete(uri);
+      },
+    });
   }
 
   dispose(): void {
@@ -146,6 +162,7 @@ export class PluginManager {
   private registry: PluginRegistry;
   private plugins: Map<string, PluginDetails<unknown>>;
   private engine?: Engine;
+  readonly trackRegistry = new Map<string, PluginTrackInfo>();
 
   constructor(registry: PluginRegistry) {
     this.registry = registry;
@@ -173,7 +190,7 @@ export class PluginManager {
     // If a trace is already loaded when plugin is activated, make sure to
     // call onTraceLoad().
     if (this.engine) {
-      doPluginTraceLoad(pluginDetails, this.engine, id);
+      this.doPluginTraceLoad(pluginDetails, this.engine, id);
     }
 
     this.plugins.set(id, pluginDetails);
@@ -216,7 +233,7 @@ export class PluginManager {
   onTraceLoad(engine: Engine): void {
     this.engine = engine;
     for (const [id, pluginDetails] of this.plugins) {
-      doPluginTraceLoad(pluginDetails, engine, id);
+      this.doPluginTraceLoad(pluginDetails, engine, id);
     }
   }
 
@@ -254,47 +271,47 @@ export class PluginManager {
       }
     });
   }
+
+  private doPluginTraceLoad<T>(
+      pluginDetails: PluginDetails<T>, engine: Engine, pluginId: string): void {
+    const {plugin, context} = pluginDetails;
+
+    const engineProxy = engine.getProxy(pluginId);
+
+    // Migrate state & write back to store.
+    if (isStatefulPlugin(plugin)) {
+      const initialState = globals.store.state.plugins[pluginId];
+      const migratedState = plugin.migrate(initialState);
+      globals.store.edit((draft) => {
+        draft.plugins[pluginId] = migratedState;
+      });
+
+      const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
+      const traceCtx = new TracePluginContextImpl(
+          context, proxyStore, engineProxy, this.trackRegistry);
+      pluginDetails.traceContext = traceCtx;
+
+      // TODO(stevegolton): Await onTraceLoad.
+      plugin.onTraceLoad && plugin.onTraceLoad(traceCtx);
+    } else {
+      // Stateless plugin i.e. the plugin's state type is undefined.
+      // Just provide a store proxy over this plugin's state, the plugin can
+      // work the state out for itself if it wants to, but we're not going to
+      // help it out by calling migrate().
+      const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
+      const traceCtx = new TracePluginContextImpl(
+          context, proxyStore, engineProxy, this.trackRegistry);
+      pluginDetails.traceContext = traceCtx;
+
+      // TODO(stevegolton): Await onTraceLoad.
+      plugin.onTraceLoad && plugin.onTraceLoad(traceCtx);
+    }
+  }
 }
 
 function isStatefulPlugin<T>(plugin: BasePlugin<T>|
                              StatefulPlugin<T>): plugin is StatefulPlugin<T> {
   return 'migrate' in plugin;
-}
-
-function doPluginTraceLoad<T>(
-    pluginDetails: PluginDetails<T>, engine: Engine, pluginId: string): void {
-  const {plugin, context} = pluginDetails;
-
-  const engineProxy = engine.getProxy(pluginId);
-
-  // Migrate state & write back to store.
-  if (isStatefulPlugin(plugin)) {
-    const initialState = globals.store.state.plugins[pluginId];
-    const migratedState = plugin.migrate(initialState);
-    globals.store.edit((draft) => {
-      draft.plugins[pluginId] = migratedState;
-    });
-
-    const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
-    const traceCtx =
-        new TracePluginContextImpl(context, proxyStore, engineProxy);
-    pluginDetails.traceContext = traceCtx;
-
-    // TODO(stevegolton): Await onTraceLoad.
-    plugin.onTraceLoad && plugin.onTraceLoad(traceCtx);
-  } else {
-    // Stateless plugin i.e. the plugin's state type is undefined.
-    // Just provide a store proxy over this plugin's state, the plugin can work
-    // the state out for itself if it wants to, but we're not going to help it
-    // out by calling migrate().
-    const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
-    const traceCtx =
-        new TracePluginContextImpl(context, proxyStore, engineProxy);
-    pluginDetails.traceContext = traceCtx;
-
-    // TODO(stevegolton): Await onTraceLoad.
-    plugin.onTraceLoad && plugin.onTraceLoad(traceCtx);
-  }
 }
 
 function maybeDoPluginTraceUnload(pluginDetails: PluginDetails<unknown>): void {
