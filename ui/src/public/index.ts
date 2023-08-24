@@ -17,6 +17,7 @@ import {EngineProxy} from '../common/engine';
 import {TrackControllerFactory} from '../controller/track_controller';
 import {Store} from '../frontend/store';
 import {TrackCreator} from '../frontend/track';
+import {SliceColumns, SqlDataSource} from '../tracks/debug/slice_track';
 
 export {EngineProxy} from '../common/engine';
 export {
@@ -46,6 +47,9 @@ export interface Viewer {
   tracks: {
     pin(predicate: TrackPredicate): void;
     unpin(predicate: TrackPredicate): void;
+    addDebugTrack(
+        engine: EngineProxy, data: SqlDataSource, trackName: string,
+        sliceColumns: SliceColumns, argColumns: string[]): void;
   }
 
   // Control over the bottom details pane.

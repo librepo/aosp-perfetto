@@ -17,6 +17,7 @@ import {
   Plugin,
   PluginContext,
   PluginInfo,
+  TracePluginContext,
 } from '../../public';
 
 const SQL_STATS = `
@@ -170,6 +171,28 @@ const coreCommands: Plugin = {
           viewer.tracks.unpin((_) => {
             return true;
           });
+        },
+      },
+    ];
+  },
+
+  traceCommands: function({viewer, engine}: TracePluginContext) {
+    return [
+      {
+        id: 'dev.perfetto.CoreCommands#AddExampleDebugTrack',
+        name: 'Add Example Debug Track for Slices',
+        callback: () => {
+          const sliceColumns = {ts: 'ts', dur: 'dur', name: 'name'};
+          viewer.tracks.addDebugTrack(
+              engine,
+              {
+                sqlSource: 'SELECT ts, dur, name FROM slice',
+                columns: ['ts', 'dur', 'name'],
+              },
+              'Slices',
+              sliceColumns,
+              [],
+          );
         },
       },
 

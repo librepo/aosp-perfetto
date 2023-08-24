@@ -15,7 +15,12 @@
 import {Disposable} from '../base/disposable';
 import {globals} from '../frontend/globals';
 import {runQueryInNewTab} from '../frontend/query_result_tab';
-import {TrackPredicate, Viewer} from '../public';
+import {EngineProxy, TrackPredicate, Viewer} from '../public';
+import {
+  addDebugTrack,
+  SliceColumns,
+  SqlDataSource,
+} from '../tracks/debug/slice_track';
 
 import {Actions} from './actions';
 
@@ -62,6 +67,13 @@ export class ViewerImpl implements Viewer {
               }));
             }
           }
+        },
+    addDebugTrack:
+        function(
+            engine: EngineProxy, data: SqlDataSource, trackName: string,
+            sliceColumns: SliceColumns, argColumns: string[]) {
+          console.log(`Add Debug Track... ${data.sqlSource}`);
+          addDebugTrack(engine, data, trackName, sliceColumns, argColumns);
         },
   };
 
@@ -129,6 +141,8 @@ export class ViewerProxy implements Viewer, Disposable {
     this.tracks = {
       pin: wrapVoid(allow, parent.tracks.pin.bind(parent.tracks)),
       unpin: wrapVoid(allow, parent.tracks.unpin.bind(parent.tracks)),
+      addDebugTrack:
+          wrapVoid(allow, parent.tracks.addDebugTrack.bind(parent.tracks)),
     };
 
     this.tabs = {
