@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56dfae33_2024ea16",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-24T15:29:20Z",
+      "side": 1,
+      "message": "You are losing the state here. Now that the execution happens inline, you need to instead do a FullRewrite of the SQL from ExecuteUntilLastStatement",
+      "range": {
+        "startLine": 429,
+        "startChar": 20,
+        "endLine": 429,
+        "endChar": 71
+      },
+      "revId": "808200d49d9a71f765e04fc5943afe481a28e1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c67301_8c79b4b1",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-24T15:29:20Z",
+      "side": 1,
+      "message": "It\u0027s more customary to do this the other way round (i.e. IsValidModuleName) and invert the function.",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "808200d49d9a71f765e04fc5943afe481a28e1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e2a7d6d_e093ec58",
         "filename": "src/trace_processor/trace_database_integrationtest.cc",
         "patchSetId": 12
