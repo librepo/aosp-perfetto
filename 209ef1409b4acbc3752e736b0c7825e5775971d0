@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254907aa_99765878",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-25T13:15:03Z",
+      "side": 1,
+      "message": "I believe you will need to add:\n\n```\n#include \"protos/perfetto/trace/ftrace/samsung.pbzero.h\"\n```\n\nhere.",
+      "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
