@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b44ebb_88836ecb",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-08-25T10:16:06Z",
+      "side": 1,
+      "message": "that\u0027s fine so long as it\u0027s consistent within a class 👍\n(I dislike parameter properties but not for any particularly good reason so I won\u0027t force my opinion on others :P)",
+      "parentUuid": "3d590d2b_f3a9af91",
+      "range": {
+        "startLine": 87,
+        "startChar": 6,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "615e349f1e2b07ba35a09071da4d6a8ffcaef7d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa843bbb_0630b68a",
