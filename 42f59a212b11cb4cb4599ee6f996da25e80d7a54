@@ -1,0 +1,220 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0cc4fdb_52293773",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "As in the comments - I personally think this whole thing should go into a plugin \u0026 custom track (rather than being a debug track), but the API just isn\u0027t ready yet so this is fine for now.\n\nYou\u0027ve missed a few trailing commas (I\u0027ve left a few comments) - I think the formatter should warn about it when uploading a CL?\n\nSee what you think about the rest of my comments but as it stands I\u0027m happy to merge pretty much as-is.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "043d0a72_499d02fe",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.\n```suggestion\n      \u0027table_name\u0027,\n```",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e390823c_ac72bbb5",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5204688_eada3b12",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a62a91f_9468477e",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a2c29a2_18b956d3",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "defba9cf_b71b0b4d",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74078e65_ac8e7e48",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77972703_87df7613",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1675bb_0cd693d2",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eead4916_d5c5e476",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "Similar to Alexander\u0027s comments these buttons could probably go in their own section but it doesn\u0027t necessarily have to be in this CL.\n\nE.g.\n```\nm(Section, {title: \u0027Critical Path\u0027}, ...buttons);\n```\n\nNit: The buttons could also use some spacing between them. Happy to help with this.",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 365,
+        "endChar": 7
+      },
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "961f30a2_43822b8b",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-08-25T21:56:37Z",
+      "side": 1,
+      "message": "I\u0027m not really sure what to suggest here. Perhaps we could have some special reserved column names like `associated_slice_id` and `associated_thread_state_id` which are used when available without checking `ts` and `dur`. I feel like that might be slightly neater, but honestly there\u0027s not much in it.\n\nI think this functionality ultimately would probably be better off in a plugin that defines a new custom track. Once we have the necessary building blocks in place, this should be really straight forward to get working in a plugin (currently it would involve a lot more boiler plate).\n\nAll this stuff, however, is future stuff and for another CL.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
