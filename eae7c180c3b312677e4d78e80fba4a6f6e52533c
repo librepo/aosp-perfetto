@@ -22,6 +22,29 @@
       },
       "revId": "eae7c180c3b312677e4d78e80fba4a6f6e52533c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e26986b_fff17f9c",
+        "filename": "src/trace_processor/metrics/sql/android/anr/anrs.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-25T10:58:35Z",
+      "side": 1,
+      "message": "This is now banned. Please, try to run presubmit (git cl presubmit) or run `git cl upload`, it would catch this.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "eae7c180c3b312677e4d78e80fba4a6f6e52533c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
