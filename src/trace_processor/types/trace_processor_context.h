@@ -36,6 +36,7 @@ enum TraceType {
   kCtraceTraceType,
   kNinjaLogTraceType,
   kAndroidBugreportTraceType,
+  kPerfDataTraceType,
 };
 
 class ArgsTracker;
@@ -131,6 +132,7 @@ class TraceProcessorContext {
   std::unique_ptr<ChunkedTraceReader> android_bugreport_parser;
   std::unique_ptr<ChunkedTraceReader> systrace_trace_parser;
   std::unique_ptr<ChunkedTraceReader> gzip_trace_parser;
+  std::unique_ptr<ChunkedTraceReader> perf_data_trace_parser;
 
   // These fields are trace parsers which will be called by |forwarding_parser|
   // once the format of the trace is discovered. They are placed here as they
