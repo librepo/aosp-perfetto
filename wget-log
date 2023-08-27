@@ -1,0 +1,6 @@
+--2023-08-31 16:07:26--  https://storage.googleapis.com/android-build/builds/git_main-linux-raven-trunk_staging-userdebug/10736766/4207ee78ce0e049d72247119fd03ba63d06e6d1f2020408e4747da72140bd5ca/invocations/I71800010192548968/git_main/10736766/stub/inv_4653614584797619269/BootTimeTest.BootTimeTest_19_1029445542764972106.perfetto-trace_13135895752260734341.perfetto-trace?GoogleAccessId=gcs-sign@android-builds-project.google.com.iam.gserviceaccount.com
+Resolving storage.googleapis.com (storage.googleapis.com)... 2a00:1450:4009:826::2010, 2a00:1450:4009:827::2010, 2a00:1450:4009:817::2010, ...
+Connecting to storage.googleapis.com (storage.googleapis.com)|2a00:1450:4009:826::2010|:443... connected.
+HTTP request sent, awaiting response... 403 Forbidden
+2023-08-31 16:07:27 ERROR 403: Forbidden.
+
