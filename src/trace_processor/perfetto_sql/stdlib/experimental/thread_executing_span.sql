@@ -13,7 +13,9 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
+
 INCLUDE PERFETTO MODULE common.slices;
+INCLUDE PERFETTO MODULE experimental.flat_slices;
 
 -- A 'thread_executing_span' is thread_state span starting with a runnable slice
 -- until the next runnable slice that's woken up by a process (as opposed
@@ -219,7 +221,7 @@ JOIN internal_wakeup child
 
 --
 -- Finds the roots of the |internal_wakeup_chain|.
-CREATE VIEW internal_wakeup_root
+CREATE PERFETTO TABLE internal_wakeup_root
 AS
 WITH
   internal_wakeup_root_id AS (
@@ -246,7 +248,7 @@ JOIN internal_wakeup_leaf_id
 
 --
 -- Merges the roots and the rest of the chain.
-CREATE PERFETTO TABLE internal_wakeup_graph
+CREATE TABLE internal_wakeup_graph
 AS
 SELECT internal_wakeup_chain.*, 0 AS is_root, (internal_wakeup_leaf.start_id IS NOT NULL) AS is_leaf
 FROM internal_wakeup_chain
@@ -261,6 +263,7 @@ SELECT *, 1 AS is_root, 0 AS is_leaf FROM internal_wakeup_root;
 -- @column id                 Id of the first (runnable) thread state in thread_executing_span.
 -- @column ts                 Timestamp of first thread_state in thread_executing_span.
 -- @column dur                Duration of thread_executing_span.
+
 -- @column tid                Tid of thread with thread_state.
 -- @column pid                Pid of process with thread_state.
 -- @column utid               Utid of thread with thread_state.
@@ -277,121 +280,46 @@ SELECT *, 1 AS is_root, 0 AS is_leaf FROM internal_wakeup_root;
 -- @column blocked_state      Thread state ('D' or 'S') of blocked thread_state before waking up.
 -- @column blocked_function   Kernel blocking function of thread state before waking up.
 CREATE TABLE experimental_thread_executing_span_graph AS
+WITH roots AS (
 SELECT
-  graph.parent_id,
-  graph.start_id AS id,
-  graph.start_ts AS ts,
-  graph.end_ts - graph.start_ts AS dur,
-  thread.tid,
-  process.pid,
-  graph.utid,
-  process.upid,
-  thread.name AS thread_name,
-  process.name AS process_name,
-  waker_thread.tid AS waker_tid,
-  waker_process.pid AS waker_pid,
-  graph.waker_utid,
-  waker_process.upid AS waker_upid,
-  waker_thread.name AS waker_thread_name,
-  waker_process.name AS waker_process_name,
-  graph.prev_end_dur AS blocked_dur,
-  graph.prev_end_state AS blocked_state,
-  graph.prev_blocked_function AS blocked_function,
-  graph.is_root,
-  graph.is_leaf
-FROM internal_wakeup_graph graph
-JOIN thread
-  ON thread.utid = graph.utid
-LEFT JOIN process
-  ON process.upid = thread.upid
-LEFT JOIN thread waker_thread
-  ON waker_thread.utid = graph.waker_utid
-LEFT JOIN process waker_process
-  ON waker_process.upid = waker_thread.upid;
-
-CREATE
-  INDEX experimental_thread_executing_span_graph_id_idx
-  ON experimental_thread_executing_span_graph(id);
-
-CREATE
-  INDEX experimental_thread_executing_span_graph_parent_id_idx
-ON experimental_thread_executing_span_graph(parent_id);
-
-
--- All thread_executing_spans that were recursively woken by |root_id|, all thread_executing_spans
--- in trace.
--- if root_id IS NULL, empty results if no matching thread_state id found.
---
--- @arg root_id INT           Thread state id to start recursion
---
--- @column parent_id          Id of thread_executing_span that directly woke |start_id|
--- @column id                 Id of the first (runnable) thread state in thread_executing_span.
--- @column ts                 Timestamp of first thread_state in thread_executing_span.
--- @column dur                Duration of thread_executing_span.
--- @column tid                Tid of thread with thread_state.
--- @column pid                Pid of process with thread_state.
--- @column utid               Utid of thread with thread_state.
--- @column upid               Upid of process with thread_state.
--- @column thread_name        Name of thread with thread_state.
--- @column process_name       Name of process with thread_state.
--- @column waker_tid          Tid of thread that woke the first thread_state in thread_executing_span.
--- @column waker_pid          Pid of process that woke the first thread_state in thread_executing_span.
--- @column waker_utid         Utid of thread that woke the first thread_state in thread_executing_span.
--- @column waker_upid         Upid of process that woke the first thread_state in thread_executing_span.
--- @column waker_thread_name  Name of thread that woke the first thread_state in thread_executing_span.
--- @column waker_process_name Name of process that woke the first thread_state in thread_executing_span.
--- @column blocked_dur        Duration of blocking thread state before waking up.
--- @column blocked_state      Thread state ('D' or 'S') of blocked thread_state before waking up.
--- @column blocked_function   Kernel blocking function of thread state before waking up.
--- @column is_root            Whether this span is the root in the slice tree.
--- @column is_leaf            Whether this span is the leaf in the slice tree.
--- @column depth              Tree depth from |root_id|
--- @column root_id            Thread state id used to start the recursion. Helpful for SQL JOINs
-SELECT CREATE_VIEW_FUNCTION(
-'EXPERIMENTAL_THREAD_EXECUTING_SPAN_DESCENDANTS(root_id INT)',
-'
-  parent_id LONG,
-  id LONG,
-  ts LONG,
-  dur LONG,
-  tid INT,
-  pid INT,
-  utid INT,
-  upid INT,
-  thread_name STRING,
-  process_name STRING,
-  waker_tid INT,
-  waker_pid INT,
-  waker_utid INT,
-  waker_upid INT,
-  waker_thread_name STRING,
-  waker_process_name STRING,
-  blocked_dur LONG,
-  blocked_state STRING,
-  blocked_function STRING,
-  is_root INT,
-  is_leaf INT,
-  depth INT,
-  root_id INT
-',
-'
-WITH chain AS (
-  SELECT
-    *,
-    0 AS depth,
-    id AS root_id
-  FROM experimental_thread_executing_span_graph
-  WHERE ($root_id IS NOT NULL AND id = $root_id) OR ($root_id IS NULL AND is_root)
+  start_id AS root_id,
+  parent_id,
+  start_id AS id,
+  start_ts AS ts,
+  end_ts - start_ts AS dur,
+  utid,
+  waker_utid,
+  prev_end_dur AS blocked_dur,
+  prev_end_state AS blocked_state,
+  prev_blocked_function AS blocked_function,
+  1 AS is_root,
+  0 AS depth
+FROM internal_wakeup_root
+), chain AS (
+  SELECT * FROM roots
   UNION ALL
   SELECT
-    graph.*,
-    chain.depth + 1 AS depth,
-    chain.root_id
-  FROM experimental_thread_executing_span_graph graph
+    chain.root_id,
+    graph.parent_id,
+    graph.start_id AS id,
+    graph.start_ts AS ts,
+    graph.end_ts - graph.start_ts AS dur,
+    graph.utid,
+    graph.waker_utid,
+    graph.prev_end_dur AS blocked_dur,
+    graph.prev_end_state AS blocked_state,
+    graph.prev_blocked_function AS blocked_function,
+    0 AS is_root,
+    chain.depth + 1 AS depth
+  FROM internal_wakeup_graph graph
   JOIN chain ON chain.id = graph.parent_id
-)
-SELECT * FROM chain
-');
+) SELECT chain.*, thread.upid FROM chain LEFT JOIN thread USING(utid);
+
+-- It finds the MAX between the start of the critical span and the start
+-- of the blocked region. This ensures that the critical path doesn't overlap
+-- the preceding thread_executing_span before the blocked region.
+CREATE PERFETTO FUNCTION internal_critical_path_start_ts(ts LONG, leaf_blocked_ts LONG)
+RETURNS LONG AS SELECT MAX($ts, IFNULL($leaf_blocked_ts, $ts));
 
 -- All thread_executing_spans that are ancestors of |leaf_id|.
 --
@@ -419,233 +347,58 @@ SELECT * FROM chain
 -- @column blocked_function        Kernel blocking function of thread state before waking up.
 -- @column is_root                 Whether this span is the root in the slice tree.
 -- @column is_leaf                 Whether this span is the leaf in the slice tree.
--- @column height                  Tree height from |leaf_id|.
--- @column leaf_id                 Thread state id used to start the recursion. Helpful for SQL JOINs.
--- @column leaf_ts                 Thread state timestamp of the |leaf_id|.
--- @column leaf_utid               Thread Utid of the |leaf_id|.
--- @column leaf_blocked_dur        Thread state duration blocked of the |leaf_id|.
--- @column leaf_blocked_state      Thread state of the |leaf_id|.
--- @column leaf_blocked_function   Thread state blocked_function of the |leaf_id|.
-SELECT CREATE_VIEW_FUNCTION(
-'EXPERIMENTAL_THREAD_EXECUTING_SPAN_ANCESTORS(leaf_id INT, leaf_utid INT)',
-'
-  parent_id LONG,
-  id LONG,
-  ts LONG,
-  dur LONG,
-  tid INT,
-  pid INT,
-  utid INT,
-  upid INT,
-  thread_name STRING,
-  process_name STRING,
-  waker_tid INT,
-  waker_pid INT,
-  waker_utid INT,
-  waker_upid INT,
-  waker_thread_name STRING,
-  waker_process_name STRING,
-  blocked_dur LONG,
-  blocked_state STRING,
-  blocked_function STRING,
-  is_root INT,
-  is_leaf INT,
-  height INT,
-  leaf_id INT,
-  leaf_ts LONG,
-  leaf_utid INT,
-  leaf_blocked_dur LONG,
-  leaf_blocked_state STRING,
-  leaf_blocked_function STRING
-',
-'
-WITH
-chain AS (
+-- @column depth                  Tree height from |leaf_id|.
+CREATE TABLE experimental_thread_executing_span_critical_path
+AS
+WITH chain AS (
   SELECT
-    *,
-    0 AS height,
-    id AS leaf_id,
-    ts AS leaf_ts,
-    utid AS leaf_utid,
-    blocked_dur AS leaf_blocked_dur,
-    blocked_state AS leaf_blocked_state,
-    blocked_function AS leaf_blocked_function
-  FROM experimental_thread_executing_span_graph
-  WHERE (($leaf_id IS NOT NULL AND id = $leaf_id) OR ($leaf_id IS NULL))
-    AND (($leaf_utid IS NOT NULL AND utid = $leaf_utid) OR ($leaf_utid IS NULL))
-  UNION ALL
-  SELECT
-    graph.*,
-    chain.height + 1 AS height,
-    chain.leaf_id,
-    chain.leaf_ts,
-    chain.leaf_utid,
-    chain.leaf_blocked_dur,
-    chain.leaf_blocked_state,
-    chain.leaf_blocked_function
-  FROM experimental_thread_executing_span_graph graph
-  JOIN chain ON chain.parent_id = graph.id AND chain.ts >= (leaf_ts - leaf_blocked_dur)
-)
-SELECT * FROM chain
-');
-
--- Gets the thread_executing_span id a thread_state belongs to. Returns NULL if thread state is
--- sleeping and not blocked on an interrupt.
---
--- @arg thread_state_id INT   Id of the thread_state to get the thread_executing_span id for
--- @ret INT                   thread_executing_span id
-CREATE PERFETTO FUNCTION
-experimental_thread_executing_span_id_from_thread_state_id(thread_state_id INT)
-RETURNS INT AS
-WITH executing AS (
-  SELECT
-    ts,
-    utid
-  FROM thread_state
-  WHERE
-    id = $thread_state_id
-)
-SELECT
-  MAX(start_id) AS thread_executing_span_id
-FROM internal_wakeup wakeup, executing
-WHERE executing.utid = wakeup.utid AND executing.ts >= wakeup.start_ts AND executing.ts < wakeup.end_ts;
-
--- Gets the next thread_executing_span id after a sleeping state. Returns NULL if there is no
--- thread_executing_span after the |thread_state_id|.
---
--- @arg thread_state_id INT   Id of the thread_state to get the next thread_executing_span id for
--- @ret INT                   thread_executing_span id
-CREATE PERFETTO FUNCTION
-experimental_thread_executing_span_following_thread_state_id(thread_state_id INT)
-RETURNS INT AS
-WITH
-  sleeping AS (
-  SELECT
-    ts,
-    utid
-  FROM thread_state
-  WHERE
-    id = $thread_state_id AND (state = 'S' OR state = 'D' OR state = 'I')
-  )
-SELECT MIN(start_id) AS thread_executing_span_id
-FROM internal_wakeup wakeup, sleeping
-WHERE sleeping.utid = wakeup.utid AND sleeping.ts < wakeup.start_ts;
-
--- Computes the start of each thread_executing_span in the critical path.
-
--- It finds the MAX between the start of the critical span and the start
--- of the blocked region. This ensures that the critical path doesn't overlap
--- the preceding thread_executing_span before the blocked region.
-CREATE PERFETTO FUNCTION internal_critical_path_start_ts(ts LONG, leaf_ts LONG, leaf_blocked_dur LONG)
-RETURNS LONG AS SELECT MAX($ts, IFNULL($leaf_ts - $leaf_blocked_dur, $ts));
-
--- Critical path of thread_executing_spans blocking the thread_executing_span with id,
--- |thread_executing_span_id|. For a given thread state span, its duration in the critical path
--- is the range between the start of the thread_executing_span and the start of the next span in the
--- critical path.
---
--- @arg thread_executing_span_id INT        Id of blocked thread_executing_span.
--- @arg utid INT                            Thread utid to pre-filter critical paths for.
---
--- @column parent_id                        Id of thread_executing_span that directly woke |id|.
--- @column id                               Id of the first (runnable) thread state in thread_executing_span.
--- @column ts                               Timestamp of first thread_state in thread_executing_span.
--- @column dur                              Duration of thread_executing_span within the critical path.
--- @column tid                              Tid of thread with thread_state.
--- @column pid                              Pid of process with thread_state.
--- @column utid                             Utid of thread with thread_state.
--- @column upid                             Upid of process with thread_state.
--- @column thread_name                      Name of thread with thread_state.
--- @column process_name                     Name of process with thread_state.
--- @column waker_tid                        Tid of thread that woke the first thread_state in thread_executing_span.
--- @column waker_pid                        Pid of process that woke the first thread_state in thread_executing_span.
--- @column waker_utid                       Utid of thread that woke the first thread_state in thread_executing_span.
--- @column waker_upid                       Upid of process that woke the first thread_state in thread_executing_span.
--- @column waker_thread_name                Name of thread that woke the first thread_state in thread_executing_span.
--- @column waker_process_name               Name of process that woke the first thread_state in thread_executing_span.
--- @column blocked_dur                      Duration of blocking thread state before waking up.
--- @column blocked_state                    Thread state ('D' or 'S') of blocked thread_state before waking up.
--- @column blocked_function                 Kernel blocking function of thread state before waking up.
--- @column is_root                          Whether this span is the root in the slice tree.
--- @column is_leaf                          Whether this span is the leaf in the slice tree.
--- @column height                           Tree height from |leaf_id|.
--- @column leaf_id                          Thread state id used to start the recursion. Helpful for SQL JOINs.
--- @column leaf_ts                          Thread state timestamp of the |leaf_id|.
--- @column leaf_utid                        Thread Utid of the |leaf_id|. Helpful for post-filtering the critical path to those originating from a thread.
--- @column leaf_blocked_dur                 Thread state duration blocked of the |leaf_id|.
--- @column leaf_blocked_state               Thread state of the |leaf_id|.
--- @column leaf_blocked_function            Thread state blocked_function of the |leaf_id|.
-CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path(thread_executing_span_id INT, leaf_utid INT)
-RETURNS TABLE(
-  parent_id LONG,
-  id LONG,
-  ts LONG,
-  dur LONG,
-  tid INT,
-  pid INT,
-  utid INT,
-  upid INT,
-  thread_name STRING,
-  process_name STRING,
-  waker_tid INT,
-  waker_pid INT,
-  waker_utid INT,
-  waker_upid INT,
-  waker_thread_name STRING,
-  waker_process_name STRING,
-  blocked_dur LONG,
-  blocked_state STRING,
-  blocked_function STRING,
-  is_root INT,
-  is_leaf INT,
-  height INT,
-  leaf_id INT,
-  leaf_ts LONG,
-  leaf_utid INT,
-  leaf_blocked_dur LONG,
-  leaf_blocked_state STRING,
-  leaf_blocked_function STRING
-) AS
- SELECT
     parent_id,
     id,
-    -- Here we compute the real ts and dur of a span in the critical_path.
-    -- For the ts, we simply use the internal_critical_path_start_ts helper function.
-    internal_critical_path_start_ts(ts, leaf_ts, leaf_blocked_dur) AS ts,
-    -- For the dur, it is the MIN between the end of the current span and the start of
-    -- the next span in the critical path. This ensures that the critical paths don't overlap.
-    -- We are simply doing a MIN(real_ts + dur, lead(ts) - ts). It's written inline here for
-    -- performance reasons. Note that we don't need the real_ts in the lead() because the real_ts
-    -- is really only needed for the first ts in the critical path.
-    MIN(internal_critical_path_start_ts(ts, leaf_ts, leaf_blocked_dur) + dur,
-        IFNULL(LEAD(ts) OVER (PARTITION BY leaf_id ORDER BY height DESC), trace_bounds.end_ts))
-    - internal_critical_path_start_ts(ts, leaf_ts, leaf_blocked_dur) AS dur,
-    tid,
-    pid,
     utid,
-    upid,
-    thread_name,
-    process_name,
-    waker_tid,
-    waker_pid,
-    waker_utid,
-    waker_upid,
-    waker_thread_name,
-    waker_process_name,
-    blocked_dur,
-    blocked_state,
-    blocked_function,
-    is_root,
-    is_leaf,
-    height,
-    leaf_id,
-    leaf_ts,
-    leaf_utid,
-    leaf_blocked_dur,
-    leaf_blocked_state,
-    leaf_blocked_function
-  FROM experimental_thread_executing_span_ancestors($thread_executing_span_id, $leaf_utid),
-    trace_bounds;
+    depth,
+    ts,
+    dur,
+    id AS leaf_id,
+    ts - blocked_dur AS leaf_blocked_ts,
+    blocked_dur AS leaf_blocked_dur,
+    blocked_state AS leaf_blocked_state,
+    blocked_function AS leaf_blocked_function,
+    utid AS leaf_utid,
+    upid AS leaf_upid
+  FROM experimental_thread_executing_span_graph graph
+  UNION ALL
+  SELECT
+    graph.parent_id,
+    graph.id,
+    graph.utid,
+    graph.depth,
+    internal_critical_path_start_ts(graph.ts, chain.leaf_blocked_ts) AS ts,
+    MIN(internal_critical_path_start_ts(graph.ts, chain.leaf_blocked_ts) + graph.dur, chain.ts)
+      - internal_critical_path_start_ts(graph.ts, chain.leaf_blocked_ts) AS dur,
+    chain.leaf_id,
+    chain.leaf_blocked_ts,
+    chain.leaf_blocked_dur,
+    chain.leaf_blocked_state,
+    chain.leaf_blocked_function,
+    chain.leaf_utid,
+    chain.leaf_upid
+  FROM experimental_thread_executing_span_graph graph
+  JOIN chain ON (chain.parent_id = graph.id AND (chain.ts > chain.leaf_blocked_ts))
+) SELECT * FROM chain;
+
+CREATE VIEW internal_thread_state_view
+AS SELECT id AS thread_state_id, ts, dur, utid, state FROM thread_state;
+
+CREATE VIRTUAL TABLE experimental_thread_executing_span_graph_thread_states_view
+USING
+  SPAN_JOIN(experimental_thread_executing_span_graph PARTITIONED utid, internal_thread_state_view PARTITIONED utid);
+
+CREATE VIEW internal_slice_view
+AS SELECT slice_id, depth AS slice_depth, name AS slice_name, ts, dur, utid FROM experimental_slice_flattened;
+
+CREATE VIRTUAL TABLE experimental_thread_executing_span_graph_slice_view
+USING
+  SPAN_JOIN(experimental_thread_executing_span_graph_thread_states_view PARTITIONED utid, internal_slice_view PARTITIONED utid);
 
 -- Critical path of thread_executing_spans 'span joined' with their thread states.
 -- See |experimental_thread_executing_span_critical_path|.
@@ -664,65 +417,61 @@ RETURNS TABLE(
 -- @column process_name                     Name of process with thread_state.
 -- @column state                            Thread state of thread in the critical path.
 -- @column blocked_function                 Blocked function of thread in the critical path.
--- @column height                           Tree height of thread_executing_span thread_state belongs to.
+-- @column depth                            Tree depth of thread_executing_span thread_state belongs to.
 -- @column leaf_utid                        Thread Utid the critical path was filtered to.
-CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_thread_states(leaf_utid INT)
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_thread_states(leaf_upid INT, leaf_utid INT)
 RETURNS TABLE(
   id INT,
   thread_state_id INT,
   ts LONG,
   dur LONG,
-  tid INT,
-  pid INT,
   utid INT,
-  upid INT,
-  thread_name STRING,
-  process_name STRING,
   state STRING,
   blocked_function STRING,
-  height INT,
-  leaf_utid INT
+  depth INT,
+  leaf_blocked_dur LONG,
+  leaf_blocked_state STRING,
+  leaf_blocked_function STRING,
+  leaf_utid INT,
+  leaf_upid INT
 ) AS
 WITH
   span_starts AS (
     SELECT
       span.id,
-      thread_state.id AS thread_state_id,
+      thread_state_id,
       MAX(thread_state.ts, span.ts) AS ts,
       span.ts + span.dur AS span_end_ts,
       thread_state.ts + thread_state.dur AS thread_state_end_ts,
-      span.tid,
-      span.pid,
       span.utid,
-      span.upid,
-      span.thread_name,
-      span.process_name,
       thread_state.state,
       thread_state.blocked_function,
-      span.height,
-      span.leaf_utid
-    FROM experimental_thread_executing_span_critical_path(NULL, $leaf_utid) span
-    JOIN thread_state
-      ON
-        thread_state.utid = span.utid
-        AND ((thread_state.ts BETWEEN span.ts AND span.ts + span.dur)
-             OR (span.ts BETWEEN thread_state.ts AND thread_state.ts + thread_state.dur))
+      span.depth,
+      span.leaf_blocked_dur,
+      span.leaf_blocked_state,
+      span.leaf_blocked_function,
+      span.leaf_utid,
+      span.leaf_upid
+    FROM experimental_thread_executing_span_critical_path span
+    JOIN experimental_thread_executing_span_graph_thread_states_view thread_state
+        USING(id)
+    WHERE (($leaf_utid IS NOT NULL AND span.leaf_utid = $leaf_utid) OR ($leaf_utid IS NULL))
+      AND (($leaf_upid IS NOT NULL AND span.leaf_upid = $leaf_upid) OR ($leaf_upid IS NULL))
   )
 SELECT
   id,
   thread_state_id,
   ts,
   MIN(span_end_ts, thread_state_end_ts) - ts AS dur,
-  tid,
-  pid,
   utid,
-  upid,
-  thread_name,
-  process_name,
   state,
   blocked_function,
-  height,
-  leaf_utid
+  depth,
+  leaf_blocked_dur,
+  leaf_blocked_state,
+  leaf_blocked_function,
+  leaf_utid,
+  leaf_upid
 FROM span_starts
 WHERE MIN(span_end_ts, thread_state_end_ts) - ts > 0;
 
@@ -743,64 +492,172 @@ WHERE MIN(span_end_ts, thread_state_end_ts) - ts > 0;
 -- @column process_name                     Name of process that emitted the slice.
 -- @column slice_name                       Name of slice in the critical path.
 -- @column slice_depth                      Depth of slice in its slice stack in the critical path.
--- @column height                           Tree height of thread_executing_span the slice belongs to.
+-- @column depth                            Tree depth of thread_executing_span the slice belongs to.
 -- @column leaf_utid                        Thread Utid the critical path was filtered to.
-CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_slices(leaf_utid INT)
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_slices(leaf_upid INT, leaf_utid INT)
 RETURNS TABLE(
   id INT,
+  thread_state_id INT,
   slice_id INT,
   ts LONG,
   dur LONG,
-  tid INT,
-  pid INT,
   utid INT,
-  upid INT,
-  thread_name STRING,
-  process_name STRING,
   slice_name STRING,
   slice_depth INT,
-  height INT,
-  leaf_utid INT
+  state STRING,
+  blocked_function STRING,
+  depth INT,
+  leaf_blocked_dur LONG,
+  leaf_blocked_state STRING,
+  leaf_blocked_function STRING,
+  leaf_utid INT,
+  leaf_upid INT
 ) AS
 WITH
   span_start AS (
     SELECT
       span.id,
-      slice.id AS slice_id,
+      thread_state_id,
+      slice_id,
       MAX(slice.ts, span.ts) AS ts,
       span.ts + span.dur AS span_end_ts,
       slice.ts + slice.dur AS slice_end_ts,
-      span.tid,
-      span.pid,
       span.utid,
-      span.upid,
-      span.thread_name,
-      span.process_name,
-      slice.name AS slice_name,
-      slice.depth AS slice_depth,
-      span.height,
-      span.leaf_utid
-    FROM experimental_thread_executing_span_critical_path(NULL, $leaf_utid) span
-    JOIN thread_slice slice
-      ON
-        slice.utid = span.utid
-        AND ((slice.ts BETWEEN span.ts AND span.ts + span.dur)
-             OR (span.ts BETWEEN slice.ts AND slice.ts + slice.dur))
+      slice_name,
+      slice_depth,
+      span.depth,
+      slice.state,
+      slice.blocked_function,
+      span.leaf_blocked_dur,
+      span.leaf_blocked_state,
+      span.leaf_blocked_function,
+      span.leaf_utid,
+      span.leaf_upid
+    FROM experimental_thread_executing_span_critical_path span
+    JOIN experimental_thread_executing_span_graph_slice_view slice
+        USING(id)
+    WHERE (($leaf_utid IS NOT NULL AND span.leaf_utid = $leaf_utid) OR ($leaf_utid IS NULL))
+      AND (($leaf_upid IS NOT NULL AND span.leaf_upid = $leaf_upid) OR ($leaf_upid IS NULL))
   )
 SELECT
   id,
+  thread_state_id,
   slice_id,
   ts,
   MIN(span_end_ts, slice_end_ts) - ts AS dur,
-  tid,
-  pid,
   utid,
-  upid,
-  thread_name,
-  process_name,
   slice_name,
   slice_depth,
-  height,
-  leaf_utid
+  state,
+  blocked_function,
+  depth,
+  leaf_blocked_dur,
+  leaf_blocked_state,
+  leaf_blocked_function,
+  leaf_utid,
+  leaf_upid
 FROM span_start
 WHERE MIN(span_end_ts, slice_end_ts) - ts > 0;
+
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_slice_ancestors(leaf_upid INT, leaf_utid INT)
+RETURNS TABLE(
+  id INT,
+  thread_state_id INT,
+  slice_id INT,
+  ts LONG,
+  dur LONG,
+  utid INT,
+  slice_name STRING,
+  slice_depth INT,
+  state STRING,
+  blocked_function STRING,
+  depth INT,
+  leaf_blocked_dur LONG,
+  leaf_blocked_state STRING,
+  leaf_blocked_function STRING,
+  leaf_utid INT,
+  leaf_upid INT
+) AS
+SELECT
+  slice.id,
+  slice.thread_state_id,
+  anc.id AS slice_id,
+  slice.ts,
+  slice.dur,
+  slice.utid,
+  anc.name AS slice_name,
+  anc.depth AS slice_depth,
+  slice.state,
+  slice.blocked_function,
+  slice.depth,
+  slice.leaf_blocked_dur,
+  slice.leaf_blocked_state,
+  slice.leaf_blocked_function,
+  slice.leaf_utid,
+  slice.leaf_upid
+FROM experimental_thread_executing_span_critical_path_slices($leaf_upid, $leaf_utid) slice
+JOIN ancestor_slice(slice_id) anc;
+
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_debug_track(leaf_upid INT, leaf_utid INT)
+RETURNS TABLE(
+  id INT,
+  utid INT,
+  ts LONG,
+  dur LONG,
+  depth INT,
+  stack_depth INT,
+  leaf_utid INT,
+  leaf_upid INT,
+  name STRING,
+  table_name STRING
+) AS
+SELECT thread_state_id AS id, thread.utid, ts, dur, depth, -3 AS stack_depth, leaf_utid, leaf_upid, process.name, 'thread_state' AS table_name
+FROM experimental_thread_executing_span_critical_path_thread_states($leaf_upid, $leaf_utid)
+LEFT JOIN thread USING(utid)
+LEFT JOIN process USING(upid)
+UNION ALL
+SELECT thread_state_id AS id, thread.utid, ts, dur, depth, -2 AS stack_depth, leaf_utid, leaf_upid, thread.name, 'thread_state' AS table_name
+FROM experimental_thread_executing_span_critical_path_thread_states($leaf_upid, $leaf_utid)
+JOIN thread USING(utid)
+JOIN process USING(upid)
+UNION ALL
+SELECT thread_state_id AS id, utid, ts, dur, depth, -1 AS stack_depth, leaf_utid, leaf_upid, IIF(state = 'R+', 'R', state) AS name, 'thread_state' AS table_name
+FROM experimental_thread_executing_span_critical_path_thread_states($leaf_upid, $leaf_utid)
+UNION ALL
+SELECT slice_id AS id, utid, ts, dur, depth, slice_depth AS stack_depth, leaf_utid, leaf_upid, slice_name AS name, 'slice' AS table_name
+FROM experimental_thread_executing_span_critical_path_slice_ancestors($leaf_upid, $leaf_utid)
+UNION ALL
+SELECT slice_id AS id, utid, ts, dur, depth, slice_depth AS stack_depth, leaf_utid, leaf_upid, slice_name AS name, 'slice' AS table_name
+FROM experimental_thread_executing_span_critical_path_slices($leaf_upid, $leaf_utid);
+
+CREATE PERFETTO FUNCTION experimental_thread_executing_span_critical_path_graph(leaf_upid INT, leaf_utid INT, ts INT, dur INT)
+RETURNS TABLE(pprof BYTES)
+AS
+WITH debug_track_starts AS (
+SELECT MAX(ts, $ts) AS ts, MIN(ts + dur, $ts + $dur) AS end_ts, name, leaf_utid, stack_depth
+FROM experimental_thread_executing_span_critical_path_debug_track($leaf_upid, $leaf_utid)
+WHERE (ts BETWEEN $ts AND $ts + $dur) OR ($ts BETWEEN ts AND ts + dur)
+), debug_track AS MATERIALIZED (
+SELECT ts, end_ts - ts AS dur, name, leaf_utid, stack_depth FROM debug_track_starts
+), parent AS (
+    SELECT cr.ts, cr.dur, cr.name, cr.leaf_utid, cr.stack_depth, CAT_STACKS(cr.name) AS stack
+    FROM debug_track cr
+    WHERE stack_depth = -3
+    UNION ALL
+    SELECT
+      child.ts,
+      child.dur,
+      child.name,
+      child.leaf_utid,
+      child.stack_depth,
+      CAT_STACKS(stack, child.name) AS stack
+    FROM debug_track child
+    JOIN parent
+      ON
+        parent.leaf_utid = child.leaf_utid
+        AND parent.ts = child.ts
+        AND child.stack_depth = parent.stack_depth + 1
+  ), stacks AS (
+    SELECT dur, stack FROM parent
+  )
+  SELECT EXPERIMENTAL_PROFILE(stack, 'duration', 'ns', dur) AS pprof FROM stacks;
