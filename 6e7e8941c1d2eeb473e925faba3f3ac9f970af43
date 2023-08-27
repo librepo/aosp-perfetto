@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b62b377_eeed79a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Filed b/297751513 to track the follow up work",
+      "parentUuid": "e884b315_8c69e1c6",
+      "revId": "6e7e8941c1d2eeb473e925faba3f3ac9f970af43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6c1e5cd_b59eda61",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "I\u0027d still argue that the full track has more utility for a lot of the work I\u0027m doing. Happy to fold this request for a table into the above. I do think seeing a table is a lot harder to decipher though.",
       "parentUuid": "d6c1e5cd_b59eda61",
+      "range": {
+        "startLine": 281,
+        "startChar": 9,
+        "endLine": 301,
+        "endChar": 9
+      },
+      "revId": "6e7e8941c1d2eeb473e925faba3f3ac9f970af43",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa3b561_ca088737",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "I think this can be collapsed into some of Steve\u0027s comments to rewrite some of the infra here, see b/297751513",
+      "parentUuid": "23e95a48_69cc7dcf",
       "range": {
         "startLine": 281,
         "startChar": 9,

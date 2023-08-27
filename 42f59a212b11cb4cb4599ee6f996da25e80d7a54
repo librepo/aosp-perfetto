@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e6d682_81c2fb4c",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "043d0a72_499d02fe",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e390823c_ac72bbb5",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-08-25T21:56:37Z",
       "side": 1,
       "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35633d4_6d93b3df",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e390823c_ac72bbb5",
       "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +105,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a9c161_e25b566f",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5204688_eada3b12",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a62a91f_9468477e",
@@ -82,6 +136,24 @@
       "writtenOn": "2023-08-25T21:56:37Z",
       "side": 1,
       "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d708500a_7c943ffd",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a62a91f_9468477e",
       "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -103,6 +175,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80a5a91_d6ad1069",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a2c29a2_18b956d3",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "defba9cf_b71b0b4d",
@@ -116,6 +206,24 @@
       "writtenOn": "2023-08-25T21:56:37Z",
       "side": 1,
       "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e151545b_b38e3aeb",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "defba9cf_b71b0b4d",
       "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -137,6 +245,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b7efa6_360b3a9a",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74078e65_ac8e7e48",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77972703_87df7613",
@@ -150,6 +276,24 @@
       "writtenOn": "2023-08-25T21:56:37Z",
       "side": 1,
       "message": "Nit: Missing trailing comma.",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ab0eec9_70d2805e",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77972703_87df7613",
       "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -194,6 +338,48 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69aefc53_78cac718",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "I\u0027d appreciate some help/pointers to fixing the spacing and refactoring to sections in a follow up",
+      "parentUuid": "eead4916_d5c5e476",
+      "range": {
+        "startLine": 308,
+        "startChar": 9,
+        "endLine": 365,
+        "endChar": 7
+      },
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83250370_b8bc8a7c",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e1675bb_0cd693d2",
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "961f30a2_43822b8b",
@@ -207,6 +393,30 @@
       "writtenOn": "2023-08-25T21:56:37Z",
       "side": 1,
       "message": "I\u0027m not really sure what to suggest here. Perhaps we could have some special reserved column names like `associated_slice_id` and `associated_thread_state_id` which are used when available without checking `ts` and `dur`. I feel like that might be slightly neater, but honestly there\u0027s not much in it.\n\nI think this functionality ultimately would probably be better off in a plugin that defines a new custom track. Once we have the necessary building blocks in place, this should be really straight forward to get working in a plugin (currently it would involve a lot more boiler plate).\n\nAll this stuff, however, is future stuff and for another CL.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 3
+      },
+      "revId": "42f59a212b11cb4cb4599ee6f996da25e80d7a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "449c3bd9_f7c46e96",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-08-27T18:00:25Z",
+      "side": 1,
+      "message": "Filed b/297751513 to track the follow up work",
+      "parentUuid": "961f30a2_43822b8b",
       "range": {
         "startLine": 135,
         "startChar": 0,
