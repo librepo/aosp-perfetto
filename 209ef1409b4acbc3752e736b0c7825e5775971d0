@@ -80,6 +80,30 @@
       },
       "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65bdcefb_d2618fb7",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-28T13:04:05Z",
+      "side": 1,
+      "message": "Adding a new ftrace event is split into two pieces.\n\nThe first piece is aosp/2692206 which adds the proto definitions and the rules from converting to the ftrace binary format to Perfetto. All of this code is \"on-device\" code which takes the data from the system and writes it to the Perfetto trace format which is efficient to write and in size.\n\nThe trace format is *not* however in a format which is efficient to query. The Perfetto UI and all similar tooling need a queryable system and they need it to be fast. Exposing the trace format as a queryable system is the job of trace processor and another CL is required for the Samsung ftrace event to do precisely this. You should be able to use aosp/1608099 as a template for the changes which need to be made.",
+      "parentUuid": "4740e465_66150816",
+      "range": {
+        "startLine": 473,
+        "startChar": 11,
+        "endLine": 474,
+        "endChar": 59
+      },
+      "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
