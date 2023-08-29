@@ -62,6 +62,10 @@ using UniquePid = uint32_t;
 // be reused.
 using UniqueTid = uint32_t;
 
+// MachineId is a monotonically-increasing ID emitted from the tracing service
+// for trace packets from producers running in remote machines.
+using MachineId = uint32_t;
+
 // StringId is an offset into |string_pool_|.
 using StringId = StringPool::Id;
 static const StringId kNullStringId = StringId::Null();
