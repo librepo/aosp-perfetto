@@ -45,33 +45,39 @@ class FtraceParser {
 
   void ParseFtraceStats(protozero::ConstBytes, uint32_t packet_sequence_id);
 
-  util::Status ParseFtraceEvent(uint32_t cpu,
+  util::Status ParseFtraceEvent(UniqueCpu ucpu,
                                 int64_t ts,
                                 const TracePacketData& data);
-  util::Status ParseInlineSchedSwitch(uint32_t cpu,
+  util::Status ParseInlineSchedSwitch(UniqueCpu ucpu,
                                       int64_t ts,
                                       const InlineSchedSwitch& data);
-  util::Status ParseInlineSchedWaking(uint32_t cpu,
+  util::Status ParseInlineSchedWaking(UniqueCpu ucpu,
                                       int64_t ts,
                                       const InlineSchedWaking& data);
 
  private:
   void ParseGenericFtrace(int64_t timestamp,
-                          uint32_t cpu,
+                          UniqueCpu ucpu,
                           uint32_t pid,
                           protozero::ConstBytes);
   void ParseTypedFtraceToRaw(uint32_t ftrace_id,
                              int64_t timestamp,
-                             uint32_t cpu,
+                             UniqueCpu ucpu,
                              uint32_t pid,
                              protozero::ConstBytes,
                              PacketSequenceStateGeneration*);
-  void ParseSchedSwitch(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
+  void ParseSchedSwitch(UniqueCpu ucpu,
+                        int64_t timestamp,
+                        protozero::ConstBytes);
   void ParseSchedWaking(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseSchedProcessFree(int64_t timestamp, protozero::ConstBytes);
-  void ParseCpuFreq(int64_t timestamp, protozero::ConstBytes);
+  void ParseCpuFreq(uint32_t machine_id,
+                    int64_t timestamp,
+                    protozero::ConstBytes);
   void ParseGpuFreq(int64_t timestamp, protozero::ConstBytes);
-  void ParseCpuIdle(int64_t timestamp, protozero::ConstBytes);
+  void ParseCpuIdle(uint32_t machine_id,
+                    int64_t timestamp,
+                    protozero::ConstBytes);
   void ParsePrint(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseZero(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseMdssTracingMarkWrite(int64_t timestamp,
@@ -179,7 +185,7 @@ class FtraceParser {
   void ParseShrinkSlabEnd(int64_t timestamp,
                           uint32_t pid,
                           protozero::ConstBytes);
-  void ParseWorkqueueExecuteStart(uint32_t cpu,
+  void ParseWorkqueueExecuteStart(UniqueCpu ucpu,
                                   int64_t timestamp,
                                   uint32_t pid,
                                   protozero::ConstBytes,
@@ -187,16 +193,18 @@ class FtraceParser {
   void ParseWorkqueueExecuteEnd(int64_t timestamp,
                                 uint32_t pid,
                                 protozero::ConstBytes);
-  void ParseIrqHandlerEntry(uint32_t cpu,
+  void ParseIrqHandlerEntry(UniqueCpu ucpu,
                             int64_t timestamp,
                             protozero::ConstBytes);
-  void ParseIrqHandlerExit(uint32_t cpu,
+  void ParseIrqHandlerExit(UniqueCpu ucpu,
                            int64_t timestamp,
                            protozero::ConstBytes);
-  void ParseSoftIrqEntry(uint32_t cpu,
+  void ParseSoftIrqEntry(UniqueCpu ucpu,
                          int64_t timestamp,
                          protozero::ConstBytes);
-  void ParseSoftIrqExit(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
+  void ParseSoftIrqExit(UniqueCpu ucpu,
+                        int64_t timestamp,
+                        protozero::ConstBytes);
   void ParseGpuMemTotal(int64_t timestamp, protozero::ConstBytes);
   void ParseThermalTemperature(int64_t timestamp, protozero::ConstBytes);
   void ParseCdevUpdate(int64_t timestamp, protozero::ConstBytes);
@@ -206,21 +214,25 @@ class FtraceParser {
                            uint32_t pid,
                            protozero::ConstBytes);
   void ParseCpuhpPause(int64_t, uint32_t, protozero::ConstBytes);
-  void ParseNetifReceiveSkb(uint32_t cpu,
+  void ParseNetifReceiveSkb(UniqueCpu ucpu,
                             int64_t timestamp,
                             protozero::ConstBytes);
-  void ParseNetDevXmit(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
+  void ParseNetDevXmit(UniqueCpu ucpu,
+                       int64_t timestamp,
+                       protozero::ConstBytes);
   void ParseInetSockSetState(int64_t timestamp,
                              uint32_t pid,
                              protozero::ConstBytes);
   void ParseTcpRetransmitSkb(int64_t timestamp, protozero::ConstBytes);
-  void ParseNapiGroReceiveEntry(uint32_t cpu,
+  void ParseNapiGroReceiveEntry(UniqueCpu ucpu,
                                 int64_t timestamp,
                                 protozero::ConstBytes);
-  void ParseNapiGroReceiveExit(uint32_t cpu,
+  void ParseNapiGroReceiveExit(UniqueCpu ucpu,
                                int64_t timestamp,
                                protozero::ConstBytes);
-  void ParseCpuFrequencyLimits(int64_t timestamp, protozero::ConstBytes);
+  void ParseCpuFrequencyLimits(uint32_t machine_id,
+                               int64_t timestamp,
+                               protozero::ConstBytes);
   void ParseKfreeSkb(int64_t timestamp, protozero::ConstBytes);
   void ParseUfshcdCommand(int64_t timestamp, protozero::ConstBytes);
   void ParseUfshcdClkGating(int64_t timestamp, protozero::ConstBytes);
@@ -231,7 +243,9 @@ class FtraceParser {
   void ParseWakeSourceDeactivate(int64_t timestamp, protozero::ConstBytes);
   void ParseSuspendResume(int64_t timestamp, protozero::ConstBytes);
   void ParseSuspendResumeMinimal(int64_t timestamp, protozero::ConstBytes);
-  void ParseSchedCpuUtilCfs(int64_t timestap, protozero::ConstBytes);
+  void ParseSchedCpuUtilCfs(uint32_t machine_id,
+                            int64_t timestap,
+                            protozero::ConstBytes);
 
   void ParseFuncgraphEntry(int64_t timestamp,
                            uint32_t pid,

@@ -112,7 +112,7 @@ class MockSchedEventTracker : public SchedEventTracker {
 
   MOCK_METHOD(void,
               PushSchedSwitch,
-              (uint32_t cpu,
+              (UniqueCpu ucpu,
                int64_t timestamp,
                uint32_t prev_pid,
                base::StringView prev_comm,
@@ -132,7 +132,7 @@ class MockEventTracker : public EventTracker {
 
   MOCK_METHOD(void,
               PushSchedSwitch,
-              (uint32_t cpu,
+              (UniqueCpu ucpu,
                int64_t timestamp,
                uint32_t prev_pid,
                base::StringView prev_comm,
@@ -346,9 +346,10 @@ TEST_F(ProtoTraceParserTest, LoadSingleEvent) {
   sched_switch->set_next_pid(100);
   sched_switch->set_next_prio(1024);
 
-  EXPECT_CALL(*sched_,
-              PushSchedSwitch(10, 1000, 10, base::StringView(kProc2Name), 256,
-                              32, 100, base::StringView(kProc1Name), 1024));
+  EXPECT_CALL(
+      *sched_,
+      PushSchedSwitch(UniqueCpu(10, 0), 1000, 10, base::StringView(kProc2Name),
+                      256, 32, 100, base::StringView(kProc1Name), 1024));
   Tokenize();
   context_.sorter->ExtractEventsForced();
 }
@@ -492,13 +493,14 @@ TEST_F(ProtoTraceParserTest, LoadMultipleEvents) {
   sched_switch->set_next_pid(10);
   sched_switch->set_next_prio(512);
 
-  EXPECT_CALL(*sched_,
-              PushSchedSwitch(10, 1000, 10, base::StringView(kProcName2), 256,
-                              32, 100, base::StringView(kProcName1), 1024));
+  EXPECT_CALL(
+      *sched_,
+      PushSchedSwitch(UniqueCpu(10, 0), 1000, 10, base::StringView(kProcName2),
+                      256, 32, 100, base::StringView(kProcName1), 1024));
 
-  EXPECT_CALL(*sched_,
-              PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
-                              32, 10, base::StringView(kProcName2), 512));
+  EXPECT_CALL(*sched_, PushSchedSwitch(UniqueCpu(10, 0), 1001, 100,
+                                       base::StringView(kProcName1), 256, 32,
+                                       10, base::StringView(kProcName2), 512));
 
   Tokenize();
   context_.sorter->ExtractEventsForced();
@@ -539,13 +541,14 @@ TEST_F(ProtoTraceParserTest, LoadMultiplePackets) {
   sched_switch->set_next_pid(10);
   sched_switch->set_next_prio(512);
 
-  EXPECT_CALL(*sched_,
-              PushSchedSwitch(10, 1000, 10, base::StringView(kProcName2), 256,
-                              32, 100, base::StringView(kProcName1), 1024));
+  EXPECT_CALL(
+      *sched_,
+      PushSchedSwitch(UniqueCpu(10, 0), 1000, 10, base::StringView(kProcName2),
+                      256, 32, 100, base::StringView(kProcName1), 1024));
 
-  EXPECT_CALL(*sched_,
-              PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
-                              32, 10, base::StringView(kProcName2), 512));
+  EXPECT_CALL(*sched_, PushSchedSwitch(UniqueCpu(10, 0), 1001, 100,
+                                       base::StringView(kProcName1), 256, 32,
+                                       10, base::StringView(kProcName2), 512));
   Tokenize();
   context_.sorter->ExtractEventsForced();
 }
@@ -566,9 +569,10 @@ TEST_F(ProtoTraceParserTest, RepeatedLoadSinglePacket) {
   sched_switch->set_next_comm(kProcName1);
   sched_switch->set_next_pid(100);
   sched_switch->set_next_prio(1024);
-  EXPECT_CALL(*sched_,
-              PushSchedSwitch(10, 1000, 10, base::StringView(kProcName2), 256,
-                              32, 100, base::StringView(kProcName1), 1024));
+  EXPECT_CALL(
+      *sched_,
+      PushSchedSwitch(UniqueCpu(10, 0), 1000, 10, base::StringView(kProcName2),
+                      256, 32, 100, base::StringView(kProcName1), 1024));
   Tokenize();
   context_.sorter->ExtractEventsForced();
 
@@ -586,9 +590,9 @@ TEST_F(ProtoTraceParserTest, RepeatedLoadSinglePacket) {
   sched_switch->set_next_pid(10);
   sched_switch->set_next_prio(512);
 
-  EXPECT_CALL(*sched_,
-              PushSchedSwitch(10, 1001, 100, base::StringView(kProcName1), 256,
-                              32, 10, base::StringView(kProcName2), 512));
+  EXPECT_CALL(*sched_, PushSchedSwitch(UniqueCpu(10, 0), 1001, 100,
+                                       base::StringView(kProcName1), 256, 32,
+                                       10, base::StringView(kProcName2), 512));
   Tokenize();
   context_.sorter->ExtractEventsForced();
 }
