@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6981ba0b_1083e1eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T14:03:20Z",
+      "side": 1,
+      "message": "I see, thanks for explaining. I understand a little bit better now.\n\n\u003e The approach here was detailed by Eric, granted I made it look like SupportsUserData in chromium. Yes we only support one key (see the comments in the CL that we can support many with using a map). The code checks the key ptr and asserts it is the same, otherwise it would raise a CHECK.\n\nAh, I understand what `key` does now. We can switch to a map that supports multiple users without changing the user visible API, that solves my concerns about multiple users.\nI see why don\u0027t want to use incremental data, it does get cleared too often.\n\n\u003e * There is a single pointer for the whole data source, not one per instance. Why can\u0027t we just use a simple thread local pointer for this?\n\nI was wrong about this, there is one pointer per instance, so I understand why this is different than just using a thread local variable.\n\n\u003e that was cleared when tracing was done\n\nMinor detail: the chromium implementation might add something smart I don\u0027t know about, but in perfetto this does not get cleared right away. Its deletion is postponed until we hit a trace point on the same thread on the next tracing session (or the thread is deleted)\n\nThe idea LGTM then, thanks!",
+      "parentUuid": "b02c0802_9376127b",
+      "revId": "4a40409aef2fb73ce619baeb35ef18b6c825dd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c7b81b9_e0b62d15",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 1

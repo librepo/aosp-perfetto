@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9cfc0c2_f2be2f3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T14:03:20Z",
+      "side": 1,
+      "message": "I suppose we should add a test in `src/tracing/test/api_integrationtests.cc`\n\nThanks!",
+      "revId": "ef33e874d253c78a3150f4aa67370e748b0ff1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1f516a_33d9b6fe",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T14:03:20Z",
+      "side": 1,
+      "message": "Can you explain that this refers to thread-local **per instance** state?\n\nCan you explain what\u0027s the meaning and how to use the `key` argument?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "ef33e874d253c78a3150f4aa67370e748b0ff1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e746b429_20e2f507",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T14:03:20Z",
+      "side": 1,
+      "message": "I\u0027d argue this has to become a map now. We\u0027re exposing this API, we have no control over the callers (there could be multiple callers right away). WDYT?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "ef33e874d253c78a3150f4aa67370e748b0ff1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
