@@ -86,6 +86,30 @@
       },
       "revId": "be6a36d7237fb98f2d551171b5611d1fedc97748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da85bfe_9a854552",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-08-29T15:18:21Z",
+      "side": 1,
+      "message": "We had a discussion offline. I think the best way to approach this unfortunately is to:\n- Use UnixSocketRaw rather than UnixSocket\n- NOT use taskrunner\n- Do manually the epoll() loop, so you can decide when to read/write on the sockets and handle backpressure properly.\n\nUnfortunately the current taskrunner design doesn\u0027t help you to handle backpressure, and you need it.\n\nThe deal is essentially the following:\n- for each producer connection (A,B,C) you have two sockets: an AF_UNIX within the guest (say A_ux, B_ux, C_ux), an AF_VSOCK across relay and traced (say A_vm, B_vm, C_vm).\n- IIUC What you want to do in the realy service loop is conceptually\n```\nfor (X in A,B,C,) {\n   // Relay UX-\u003eVM \n   buf \u003d read(X_ux);\n   write(X_vm, buf);\n\n   // Relay VM-\u003eUX\n   buf \u003d read(X_vm);\n   write(X_ux, buf);   \n}\n```\n\nNow the problem is that conceptually each read/write operation can block if:\n- There isn\u0027t enough data in the read end\n- The write-end socket buffer is full\n\nYou can solve it in two ways:\n\n1) Create 2xN threads for each connection (please don\u0027t do this :D)\n2) Use an epoll loop with socket in NONBLOCK mode where you handle the EAGAIN yourself\n\n\nI think the resulting code will be even nicer to read compared to the one with taskrunner TBH.",
+      "parentUuid": "b5a8b650_5c73e515",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 10
+      },
+      "revId": "be6a36d7237fb98f2d551171b5611d1fedc97748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
