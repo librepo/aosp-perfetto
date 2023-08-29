@@ -790,15 +790,16 @@ export class TraceController extends Controller<States> {
       // Sched overview.
       const schedResult = await engine.query(
           `select cast(sum(dur) as float)/${
-              stepSize} as load, cpu from sched ` +
+              stepSize} as load, cpu, machine from sched ` +
           `where ts >= ${start} and ts < ${end} and utid != 0 ` +
-          'group by cpu order by cpu');
+          'group by machine, cpu order by machine, cpu');
       const schedData: {[key: string]: QuantizedLoad} = {};
-      const it = schedResult.iter({load: NUM, cpu: NUM});
+      const it = schedResult.iter({load: NUM, cpu: NUM, machine: NUM});
       for (; it.valid(); it.next()) {
         const load = it.load;
         const cpu = it.cpu;
-        schedData[cpu] = {start, end, load};
+        const machine = it.machine;
+        schedData[[cpu, machine].toString()] = {start, end, load};
         hasSchedOverview = true;
       }
       publishOverviewData(schedData);

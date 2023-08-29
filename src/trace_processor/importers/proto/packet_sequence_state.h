@@ -94,6 +94,8 @@ class PacketSequenceState {
     track_event_thread_instruction_count_ = thread_instruction_count;
   }
 
+  void SetMachineID(base::MachineID machine_id) { machine_id_ = machine_id; }
+
   void OnPacketLoss() {
     packet_loss_ = true;
     track_event_timestamps_valid_ = false;
@@ -126,6 +128,8 @@ class PacketSequenceState {
   int32_t pid() const { return pid_; }
   int32_t tid() const { return tid_; }
 
+  base::MachineID machine_id() const { return machine_id_; }
+
   TraceProcessorContext* context() const { return context_; }
 
  private:
@@ -151,6 +155,8 @@ class PacketSequenceState {
   // pid/tid override. Only valid after |pid_and_tid_valid_| is set to true.
   int32_t pid_ = 0;
   int32_t tid_ = 0;
+
+  base::MachineID machine_id_ = base::kDefaultMachineID;
 
   // Current wall/thread timestamps/counters used as reference for the next
   // TrackEvent delta timestamp.

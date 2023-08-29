@@ -49,15 +49,15 @@ class ProtoTraceParser : public TraceParser {
   void ParseTrackEvent(int64_t ts, TrackEventData data) override;
   void ParseTracePacket(int64_t ts, TracePacketData data) override;
 
-  void ParseFtraceEvent(uint32_t cpu,
+  void ParseFtraceEvent(UniqueCpu ucpu,
                         int64_t /*ts*/,
                         TracePacketData data) override;
 
-  void ParseInlineSchedSwitch(uint32_t cpu,
+  void ParseInlineSchedSwitch(UniqueCpu ucpu,
                               int64_t /*ts*/,
                               InlineSchedSwitch data) override;
 
-  void ParseInlineSchedWaking(uint32_t cpu,
+  void ParseInlineSchedWaking(UniqueCpu ucpu,
                               int64_t /*ts*/,
                               InlineSchedWaking data) override;
 
