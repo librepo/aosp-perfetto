@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae511215_71ffcdd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T09:21:12Z",
+      "side": 1,
+      "message": "Thanks for this! I have a couple of questions/comments (maybe just because I\u0027m missing some context on the problem that we\u0027re trying to solve):\n\n* We currently support only one userdata pointer. In a single process we might have different TrackEvent users who might not know anything about each other. How do we make sure that only one uses this new userdata pointer? I think if we want to properly support that we will end up building an API that\u0027s a lot like pthread_getspecific (see point below)\n\n* There is a single pointer for the whole data source, not one per instance. Why can\u0027t we just use a simple thread local pointer for this?\n\n* If it turns out that we need a pointer per track event instance, maybe we can use (abuse?) incremental data to store thread local info?\n\nI\u0027d like to understand a little bit more about the design, if possible.\n\nThanks!",
+      "parentUuid": "8d674d88_4ad4ba65",
+      "revId": "4a40409aef2fb73ce619baeb35ef18b6c825dd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c7b81b9_e0b62d15",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 1
