@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cddc6a8e_3a56a1b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988800
+      },
+      "writtenOn": "2023-08-29T19:51:10Z",
+      "side": 1,
+      "message": "Done. Hopefully I did this right. They weren\u0027t a target inside build_with_chromium but I hacked up my BUILD.gn files locally to get it to build the target and it passed.",
+      "parentUuid": "a9cfc0c2_f2be2f3d",
+      "revId": "ef33e874d253c78a3150f4aa67370e748b0ff1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e1f516a_33d9b6fe",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3ec84c_495a6394",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1988800
+      },
+      "writtenOn": "2023-08-29T19:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e1f516a_33d9b6fe",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 0
+      },
+      "revId": "ef33e874d253c78a3150f4aa67370e748b0ff1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e746b429_20e2f507",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-08-29T14:03:20Z",
       "side": 1,
       "message": "I\u0027d argue this has to become a map now. We\u0027re exposing this API, we have no control over the callers (there could be multiple callers right away). WDYT?",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 0
+      },
+      "revId": "ef33e874d253c78a3150f4aa67370e748b0ff1b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5d9afc4_215a7313",
+        "filename": "include/perfetto/tracing/internal/track_event_internal.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1988800
+      },
+      "writtenOn": "2023-08-29T19:51:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e746b429_20e2f507",
       "range": {
         "startLine": 120,
         "startChar": 0,
