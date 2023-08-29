@@ -19,6 +19,7 @@
 #include <utility>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/ext/base/utils.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
@@ -44,9 +45,12 @@ TraceSorter::~TraceSorter() {
   // If trace processor encountered a fatal error, it's possible for some events
   // to have been pushed without evicting them by pushing to the next stage. Do
   // that now.
-  for (auto& queue : queues_) {
-    for (const auto& event : queue.events_) {
-      ExtractAndDiscardTokenizedObject(event);
+  for (auto it = queues_.GetIterator(); it; ++it) {
+    auto& queues = it.value();
+    for (auto& queue : queues) {
+      for (const auto& event : queue.events_) {
+        ExtractAndDiscardTokenizedObject(event);
+      }
     }
   }
 }
@@ -97,81 +101,92 @@ void TraceSorter::Queue::Sort() {
 void TraceSorter::SortAndExtractEventsUntilAllocId(
     BumpAllocator::AllocId limit_alloc_id) {
   constexpr int64_t kTsMax = std::numeric_limits<int64_t>::max();
-  for (;;) {
-    size_t min_queue_idx = 0;  // The index of the queue with the min(ts).
+  for (auto it = queues_.GetIterator(); it; ++it) {
+    // Set the current machine ID for the called methods.
+    auto saved_machine_id = context_->current_machine_id;
+    context_->current_machine_id = it.key();
+    auto reset_machine_id = base::OnScopeExit(
+        [&]() { context_->current_machine_id = saved_machine_id; });
 
-    // The top-2 min(ts) among all queues.
-    // queues_[min_queue_idx].events.timestamp == min_queue_ts[0].
-    int64_t min_queue_ts[2]{kTsMax, kTsMax};
+    // Soft the ncpu+1 queues of the current machine.
+    auto& queues_of_machine = it.value();
+    for (;;) {
+      size_t min_queue_idx = 0;  // The index of the queue with the min(ts).
 
-    // This loop identifies the queue which starts with the earliest event and
-    // also remembers the earliest event of the 2nd queue (in min_queue_ts[1]).
-    bool all_queues_empty = true;
-    for (size_t i = 0; i < queues_.size(); i++) {
-      auto& queue = queues_[i];
-      if (queue.events_.empty())
-        continue;
-      all_queues_empty = false;
+      // The top-2 min(ts) among all queues.
+      // queues_[min_queue_idx].events.timestamp == min_queue_ts[0].
+      int64_t min_queue_ts[2]{kTsMax, kTsMax};
 
-      PERFETTO_DCHECK(queue.max_ts_ <= append_max_ts_);
-      if (queue.min_ts_ < min_queue_ts[0]) {
-        min_queue_ts[1] = min_queue_ts[0];
-        min_queue_ts[0] = queue.min_ts_;
-        min_queue_idx = i;
-      } else if (queue.min_ts_ < min_queue_ts[1]) {
-        min_queue_ts[1] = queue.min_ts_;
+      // This loop identifies the queue which starts with the earliest event and
+      // also remembers the earliest event of the 2nd queue (in
+      // min_queue_ts[1]).
+      bool all_queues_empty = true;
+      for (size_t i = 0; i < queues_of_machine.size(); i++) {
+        auto& queue = queues_of_machine[i];
+        if (queue.events_.empty())
+          continue;
+        all_queues_empty = false;
+
+        PERFETTO_DCHECK(queue.max_ts_ <= append_max_ts_);
+        if (queue.min_ts_ < min_queue_ts[0]) {
+          min_queue_ts[1] = min_queue_ts[0];
+          min_queue_ts[0] = queue.min_ts_;
+          min_queue_idx = i;
+        } else if (queue.min_ts_ < min_queue_ts[1]) {
+          min_queue_ts[1] = queue.min_ts_;
+        }
       }
-    }
-    if (all_queues_empty)
-      break;
-
-    Queue& queue = queues_[min_queue_idx];
-    auto& events = queue.events_;
-    if (queue.needs_sorting())
-      queue.Sort();
-    PERFETTO_DCHECK(queue.min_ts_ == events.front().ts);
-
-    // Now that we identified the min-queue, extract all events from it until
-    // we hit either: (1) the min-ts of the 2nd queue or (2) the packet index
-    // limit, whichever comes first.
-    size_t num_extracted = 0;
-    for (auto& event : events) {
-      if (event.alloc_id() >= limit_alloc_id) {
+      if (all_queues_empty)
         break;
-      }
 
-      if (event.ts > min_queue_ts[1]) {
-        // We should never hit this condition on the first extraction as by
-        // the algorithm above (event.ts =) min_queue_ts[0] <= min_queue[1].
-        PERFETTO_DCHECK(num_extracted > 0);
+      Queue& queue = queues_of_machine[min_queue_idx];
+      auto& events = queue.events_;
+      if (queue.needs_sorting())
+        queue.Sort();
+      PERFETTO_DCHECK(queue.min_ts_ == events.front().ts);
+
+      // Now that we identified the min-queue, extract all events from it until
+      // we hit either: (1) the min-ts of the 2nd queue or (2) the packet index
+      // limit, whichever comes first.
+      size_t num_extracted = 0;
+      for (auto& event : events) {
+        if (event.alloc_id() >= limit_alloc_id) {
+          break;
+        }
+
+        if (event.ts > min_queue_ts[1]) {
+          // We should never hit this condition on the first extraction as by
+          // the algorithm above (event.ts =) min_queue_ts[0] <= min_queue[1].
+          PERFETTO_DCHECK(num_extracted > 0);
+          break;
+        }
+
+        ++num_extracted;
+        MaybeExtractEvent(min_queue_idx, event);
+      }  // for (event: events)
+
+      // The earliest event cannot be extracted without going past the limit.
+      if (!num_extracted)
         break;
+
+      // Now remove the entries from the event buffer and update the queue-local
+      // and global time bounds.
+      events.erase_front(num_extracted);
+      events.shrink_to_fit();
+
+      // Since we likely just removed a bunch of items try to reduce the memory
+      // usage of the token buffer.
+      token_buffer_.FreeMemory();
+
+      // Update the queue timestamps to reflect the bounds after extraction.
+      if (events.empty()) {
+        queue.min_ts_ = kTsMax;
+        queue.max_ts_ = 0;
+      } else {
+        queue.min_ts_ = queue.events_.front().ts;
       }
-
-      ++num_extracted;
-      MaybeExtractEvent(min_queue_idx, event);
-    }  // for (event: events)
-
-    // The earliest event cannot be extracted without going past the limit.
-    if (!num_extracted)
-      break;
-
-    // Now remove the entries from the event buffer and update the queue-local
-    // and global time bounds.
-    events.erase_front(num_extracted);
-    events.shrink_to_fit();
-
-    // Since we likely just removed a bunch of items try to reduce the memory
-    // usage of the token buffer.
-    token_buffer_.FreeMemory();
-
-    // Update the queue timestamps to reflect the bounds after extraction.
-    if (events.empty()) {
-      queue.min_ts_ = kTsMax;
-      queue.max_ts_ = 0;
-    } else {
-      queue.min_ts_ = queue.events_.front().ts;
-    }
-  }  // for(;;)
+    }  // for(;;)
+  }    // for all queues.
 }
 
 void TraceSorter::ParseTracePacket(const TimestampedEvent& event) {

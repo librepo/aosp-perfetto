@@ -71,6 +71,7 @@ class FtraceModuleImpl : public FtraceModule {
  private:
   FtraceTokenizer tokenizer_;
   FtraceParser parser_;
+  TraceProcessorContext* context_;
 };
 
 }  // namespace trace_processor

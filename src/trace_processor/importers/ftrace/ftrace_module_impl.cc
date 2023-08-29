@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/ftrace/ftrace_module_impl.h"
 #include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
 #include "src/trace_processor/importers/ftrace/ftrace_tokenizer.h"
@@ -28,7 +29,7 @@ namespace trace_processor {
 using perfetto::protos::pbzero::TracePacket;
 
 FtraceModuleImpl::FtraceModuleImpl(TraceProcessorContext* context)
-    : tokenizer_(context), parser_(context) {
+    : tokenizer_(context), parser_(context), context_(context) {
   RegisterForField(TracePacket::kFtraceEventsFieldNumber, context);
   RegisterForField(TracePacket::kFtraceStatsFieldNumber, context);
 }
@@ -39,6 +40,10 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
     int64_t /*packet_timestamp*/,
     PacketSequenceState* seq_state,
     uint32_t field_id) {
+  auto saved_machine_id = context_->current_machine_id;
+  context_->current_machine_id = decoder.machine_id();
+  auto reset_machine_id = base::OnScopeExit(
+      [&]() { context_->current_machine_id = saved_machine_id; });
   switch (field_id) {
     case TracePacket::kFtraceEventsFieldNumber: {
       auto ftrace_field = decoder.ftrace_events();

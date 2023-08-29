@@ -157,6 +157,11 @@ class TraceProcessorContext {
   // 4KB of the trace.
   bool uuid_found_in_trace = false;
 
+  // The machine ID of the current trace packet. Allows the parser to see
+  // through the layers of code to know which machine the trace data is from
+  // without argument passing.
+  uint32_t current_machine_id = 0;
+
   TraceType trace_type = kUnknownTraceType;
 };
 

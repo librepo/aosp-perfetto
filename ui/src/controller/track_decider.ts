@@ -170,9 +170,11 @@ class TrackDecider {
     const cpus = await this.engine.getCpus();
     const cpuToSize = await this.guessCpuSizes();
 
-    for (const cpu of cpus) {
+    for (const [cpu, machine] of cpus) {
       const size = cpuToSize.get(cpu);
-      const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
+      const machineStr = machine > 0 ? `, guest ${machine}` : '';
+      const name = size === undefined ? `Cpu ${cpu}${machineStr}` :
+                                        `Cpu ${cpu}${machineStr} (${size})`;
       this.tracksToAdd.push({
         engineId: this.engineId,
         kind: PLUGIN_TRACK_KIND,
@@ -180,7 +182,7 @@ class TrackDecider {
         name,
         trackGroup: SCROLLING_TRACK_GROUP,
         config: {},
-        uri: `perfetto.CpuSlices#cpu${cpu}`,
+        uri: `perfetto.CpuSlices#cpu${cpu},${machine}`,
       });
     }
   }
@@ -188,7 +190,7 @@ class TrackDecider {
   async addCpuFreqTracks(engine: EngineProxy): Promise<void> {
     const cpus = await this.engine.getCpus();
 
-    for (const cpu of cpus) {
+    for (const [cpu, machine] of cpus) {
       // Only add a cpu freq track if we have
       // cpu freq data.
       // TODO(hjd): Find a way to display cpu idle
@@ -200,23 +202,24 @@ class TrackDecider {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and cpu = ${cpu} and machine = ${machine}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and cpu = ${cpu} and machine = ${machine}
         limit 1;
       `);
 
       if (cpuFreqIdleResult.numRows() > 0) {
+        const machineStr = machine > 0 ? `, guest ${machine} ` : '';
         this.tracksToAdd.push({
           engineId: this.engineId,
           kind: PLUGIN_TRACK_KIND,
           trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-          name: `Cpu ${cpu} Frequency`,
+          name: `Cpu ${cpu}${machineStr} Frequency`,
           trackGroup: SCROLLING_TRACK_GROUP,
           config: {},
-          uri: `perfetto.CpuFreq#${cpu}`,
+          uri: `perfetto.CpuFreq#${cpu},${machine}`,
         });
       }
     }
@@ -741,10 +744,10 @@ class TrackDecider {
   }
 
   async addFtraceTrack(engine: EngineProxy): Promise<void> {
-    const query = 'select distinct cpu from ftrace_event';
+    const query = 'select distinct cpu, machine from ftrace_event';
 
     const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+    const it = result.iter({cpu: NUM, machine: NUM});
 
     let groupUuid = undefined;
     let summaryTrackId = undefined;
@@ -764,14 +767,15 @@ class TrackDecider {
           id: summaryTrackId,
         });
       }
+      const machineStr = it.machine > 0 ? `, guest ${it.machine}` : '';
       this.tracksToAdd.push({
         engineId: this.engineId,
         kind: PLUGIN_TRACK_KIND,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-        name: `Ftrace Events Cpu ${it.cpu}`,
+        name: `Ftrace Events Cpu ${it.cpu}${machineStr}`,
         trackGroup: groupUuid,
         config: {},
-        uri: `perfetto.FtraceRaw#cpu${it.cpu}`,
+        uri: `perfetto.FtraceRaw#cpu${it.cpu},${it.machine}`,
       });
     }
 
