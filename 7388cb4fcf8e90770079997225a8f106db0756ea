@@ -50,6 +50,23 @@
       "message": "Primiano, are you ok with this approach?",
       "revId": "7388cb4fcf8e90770079997225a8f106db0756ea",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59900e72_a2889233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-08-29T12:53:50Z",
+      "side": 1,
+      "message": "Friendly ping.",
+      "revId": "7388cb4fcf8e90770079997225a8f106db0756ea",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
