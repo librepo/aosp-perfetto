@@ -19,6 +19,7 @@
 
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
@@ -39,20 +40,20 @@ class FtraceTokenizer {
                                     uint32_t packet_sequence_id);
 
  private:
-  void TokenizeFtraceEvent(uint32_t cpu,
+  void TokenizeFtraceEvent(UniqueCpu ucpu,
                            ClockTracker::ClockId,
                            TraceBlobView event,
                            PacketSequenceState* state);
-  void TokenizeFtraceCompactSched(uint32_t cpu,
+  void TokenizeFtraceCompactSched(UniqueCpu ucpu,
                                   ClockTracker::ClockId,
                                   protozero::ConstBytes);
   void TokenizeFtraceCompactSchedSwitch(
-      uint32_t cpu,
+      UniqueCpu ucpu,
       ClockTracker::ClockId,
       const protos::pbzero::FtraceEventBundle::CompactSched::Decoder& compact,
       const std::vector<StringId>& string_table);
   void TokenizeFtraceCompactSchedWaking(
-      uint32_t cpu,
+      UniqueCpu ucpu,
       ClockTracker::ClockId,
       const protos::pbzero::FtraceEventBundle::CompactSched::Decoder& compact,
       const std::vector<StringId>& string_table);

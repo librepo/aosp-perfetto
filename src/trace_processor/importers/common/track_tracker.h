@@ -19,6 +19,7 @@
 
 #include <optional>
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
@@ -61,7 +62,7 @@ class TrackTracker {
                                   int64_t correlation_id);
 
   // Interns a global track keyed by CPU + name into the storage.
-  TrackId InternCpuTrack(StringId name, uint32_t cpu);
+  TrackId InternCpuTrack(StringId name, UniqueCpu ucpu);
 
   // Interns a given GPU track into the storage.
   TrackId InternGpuTrack(const tables::GpuTrackTable::Row& row);
@@ -92,7 +93,7 @@ class TrackTracker {
                                    StringId description = kNullStringId);
 
   // Interns a counter track associated with a cpu into the storage.
-  TrackId InternCpuCounterTrack(StringId name, uint32_t cpu);
+  TrackId InternCpuCounterTrack(StringId name, UniqueCpu ucpu);
 
   // Interns a counter track associated with a thread into the storage.
   TrackId InternThreadCounterTrack(StringId name, UniqueTid utid);
@@ -136,6 +137,7 @@ class TrackTracker {
 
   // Creates a counter track for values within perf samples.
   // The tracks themselves are managed by PerfSampleTracker.
+  // TODO(chinglinyu): Support machien ID.
   TrackId CreatePerfCounterTrack(StringId name,
                                  uint32_t perf_session_id,
                                  uint32_t cpu,
@@ -157,6 +159,7 @@ class TrackTracker {
     StringId track_name;
     StringId scope;
     int64_t context_id;
+    // TODO(chinglinyu): Add machine ID.
 
     friend bool operator<(const GpuTrackTuple& l, const GpuTrackTuple& r) {
       return std::tie(l.track_name, l.scope, l.context_id) <
@@ -185,14 +188,14 @@ class TrackTracker {
   std::map<UniquePid, TrackId> process_tracks_;
   std::map<int64_t /* correlation_id */, TrackId> fuchsia_async_tracks_;
 
-  std::map<std::pair<StringId, uint32_t /* cpu */>, TrackId> cpu_tracks_;
+  std::map<std::pair<StringId, UniqueCpu /* cpu */>, TrackId> cpu_tracks_;
 
   std::map<GpuTrackTuple, TrackId> gpu_tracks_;
   std::map<ChromeTrackTuple, TrackId> chrome_tracks_;
   std::map<UniquePid, TrackId> chrome_process_instant_tracks_;
 
   std::map<StringId, TrackId> global_counter_tracks_by_name_;
-  std::map<std::pair<StringId, uint32_t>, TrackId> cpu_counter_tracks_;
+  std::map<std::pair<StringId, UniqueCpu>, TrackId> cpu_counter_tracks_;
   std::map<std::pair<StringId, UniqueTid>, TrackId> utid_counter_tracks_;
   std::map<std::pair<StringId, UniquePid>, TrackId> upid_counter_tracks_;
   std::map<std::pair<StringId, int32_t>, TrackId> irq_counter_tracks_;

@@ -109,6 +109,7 @@ CPU_TRACK_TABLE = Table(
     sql_name='cpu_track',
     columns=[
         C('cpu', CppUint32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     parent=TRACK_TABLE,
     tabledoc=TableDoc(
@@ -206,6 +207,7 @@ CPU_COUNTER_TRACK_TABLE = Table(
     sql_name='cpu_counter_track',
     columns=[
         C('cpu', CppUint32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     parent=COUNTER_TRACK_TABLE,
     tabledoc=TableDoc(
@@ -260,6 +262,7 @@ PERF_COUNTER_TRACK_TABLE = Table(
         C('perf_session_id', CppUint32()),
         C('cpu', CppUint32()),
         C('is_timebase', CppUint32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     parent=COUNTER_TRACK_TABLE,
     tabledoc=TableDoc(
