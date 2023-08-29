@@ -72,7 +72,7 @@ export class ProcessSchedulingTrackController extends
 
     // A process scheduling track should only exist in a trace that has cpus.
     assertTrue(cpus.length > 0);
-    this.maxCpu = Math.max(...cpus) + 1;
+    this.maxCpu = Math.max(...cpus[0]) + 1;
 
     const result = (await this.query(`
       select ifnull(max(dur), 0) as maxDur, count(1) as count

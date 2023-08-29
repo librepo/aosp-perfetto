@@ -45,12 +45,12 @@ class MockTraceParser : public ProtoTraceParser {
   MOCK_METHOD(
       void,
       MOCK_ParseFtracePacket,
-      (uint32_t cpu, int64_t timestamp, const uint8_t* data, size_t length));
+      (UniqueCpu ucpu, int64_t timestamp, const uint8_t* data, size_t length));
 
-  void ParseFtraceEvent(uint32_t cpu,
+  void ParseFtraceEvent(UniqueCpu ucpu,
                         int64_t timestamp,
                         TracePacketData data) override {
-    MOCK_ParseFtracePacket(cpu, timestamp, data.packet.data(),
+    MOCK_ParseFtracePacket(ucpu, timestamp, data.packet.data(),
                            data.packet.length());
   }
 
@@ -100,8 +100,9 @@ class TraceSorterTest : public ::testing::Test {
 TEST_F(TraceSorterTest, TestFtrace) {
   PacketSequenceState state(&context_);
   TraceBlobView view = test_buffer_.slice_off(0, 1);
-  EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(0, 1000, view.data(), 1));
-  context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
+  EXPECT_CALL(*parser_,
+              MOCK_ParseFtracePacket(UniqueCpu{0, 0}, 1000, view.data(), 1));
+  context_.sorter->PushFtraceEvent({0, 0} /*cpu*/, 1000 /*timestamp*/,
                                    std::move(view), state.current_generation());
   context_.sorter->ExtractEventsForced();
 }
@@ -124,19 +125,21 @@ TEST_F(TraceSorterTest, Ordering) {
 
   InSequence s;
 
-  EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(0, 1000, view_1.data(), 1));
+  EXPECT_CALL(*parser_,
+              MOCK_ParseFtracePacket(UniqueCpu{0, 0}, 1000, view_1.data(), 1));
   EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1001, view_2.data(), 2));
   EXPECT_CALL(*parser_, MOCK_ParseTracePacket(1100, view_3.data(), 3));
-  EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(2, 1200, view_4.data(), 4));
+  EXPECT_CALL(*parser_,
+              MOCK_ParseFtracePacket(UniqueCpu{2, 0}, 1200, view_4.data(), 4));
 
-  context_.sorter->PushFtraceEvent(2 /*cpu*/, 1200 /*timestamp*/,
+  context_.sorter->PushFtraceEvent({2, 0} /*cpu*/, 1200 /*timestamp*/,
                                    std::move(view_4),
                                    state.current_generation());
   context_.sorter->PushTracePacket(1001, state.current_generation(),
                                    std::move(view_2));
   context_.sorter->PushTracePacket(1100, state.current_generation(),
                                    std::move(view_3));
-  context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
+  context_.sorter->PushFtraceEvent({0, 0} /*cpu*/, 1000 /*timestamp*/,
                                    std::move(view_1),
                                    state.current_generation());
   context_.sorter->ExtractEventsForced();
@@ -281,13 +284,13 @@ TEST_F(TraceSorterTest, MultiQueueSorting) {
   std::map<int64_t /*ts*/, std::vector<uint32_t /*cpu*/>> expectations;
 
   EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(_, _, _, _))
-      .WillRepeatedly(Invoke([&expectations](uint32_t cpu, int64_t timestamp,
+      .WillRepeatedly(Invoke([&expectations](UniqueCpu ucpu, int64_t timestamp,
                                              const uint8_t*, size_t) {
         EXPECT_EQ(expectations.begin()->first, timestamp);
         auto& cpus = expectations.begin()->second;
         bool cpu_found = false;
         for (auto it = cpus.begin(); it < cpus.end(); it++) {
-          if (*it != cpu)
+          if (*it != ucpu.cpu)
             continue;
           cpu_found = true;
           cpus.erase(it);
@@ -309,7 +312,7 @@ TEST_F(TraceSorterTest, MultiQueueSorting) {
     for (uint8_t j = 0; j < num_cpus; j++) {
       uint32_t cpu = static_cast<uint32_t>(rnd_engine() % 32);
       expectations[ts].push_back(cpu);
-      context_.sorter->PushFtraceEvent(cpu, ts, tbv.slice_off(i, 1),
+      context_.sorter->PushFtraceEvent({cpu, 0}, ts, tbv.slice_off(i, 1),
                                        state.current_generation());
     }
   }

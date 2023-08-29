@@ -505,7 +505,7 @@ class CpuFreq implements Plugin {
     `);
     const maxCpuFreq = maxCpuFreqResult.firstRow({freq: NUM}).freq;
 
-    for (const cpu of cpus) {
+    for (const [cpu, machine] of cpus) {
       // Only add a cpu freq track if we have
       // cpu freq data.
       // TODO(hjd): Find a way to display cpu idle
@@ -517,11 +517,11 @@ class CpuFreq implements Plugin {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and cpu = ${cpu} and machine = ${machine}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and cpu = ${cpu} and machine = ${machine}
         limit 1;
       `);
 
@@ -532,10 +532,11 @@ class CpuFreq implements Plugin {
         });
         const freqTrackId = row.cpuFreqId;
         const idleTrackId = row.cpuIdleId === null ? undefined : row.cpuIdleId;
+        const machineStr = machine > 0 ? `, guest ${machine} ` : '';
 
         ctx.registerStaticTrack({
-          uri: `perfetto.CpuFreq#${cpu}`,
-          displayName: `Cpu ${cpu} Frequency`,
+          uri: `perfetto.CpuFreq#${cpu},${machine}`,
+          displayName: `Cpu ${cpu}${machineStr} Frequency`,
           kind: CPU_FREQ_TRACK_KIND,
           cpu,
           track: ({trackKey}) => {
