@@ -42,13 +42,17 @@ void TraceParser::ParseTrackEvent(int64_t, TrackEventData) {
 void TraceParser::ParseSystraceLine(int64_t, SystraceLine) {
   PERFETTO_FATAL("Wrong parser type");
 }
-void TraceParser::ParseFtraceEvent(uint32_t, int64_t, TracePacketData) {
+void TraceParser::ParseFtraceEvent(UniqueCpu, int64_t, TracePacketData) {
   PERFETTO_FATAL("Wrong parser type");
 }
-void TraceParser::ParseInlineSchedSwitch(uint32_t, int64_t, InlineSchedSwitch) {
+void TraceParser::ParseInlineSchedSwitch(UniqueCpu,
+                                         int64_t,
+                                         InlineSchedSwitch) {
   PERFETTO_FATAL("Wrong parser type");
 }
-void TraceParser::ParseInlineSchedWaking(uint32_t, int64_t, InlineSchedWaking) {
+void TraceParser::ParseInlineSchedWaking(UniqueCpu,
+                                         int64_t,
+                                         InlineSchedWaking) {
   PERFETTO_FATAL("Wrong parser type");
 }
 
