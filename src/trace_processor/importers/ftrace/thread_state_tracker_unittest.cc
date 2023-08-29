@@ -92,7 +92,7 @@ class ThreadStateTrackerUnittest : public testing::Test {
 };
 
 TEST_F(ThreadStateTrackerUnittest, BasicPushSchedSwitchEvent) {
-  tracker_->PushSchedSwitchEvent(10, CPU_A, THREAD_A, StringIdOf("S"),
+  tracker_->PushSchedSwitchEvent(10, {CPU_A, 0}, THREAD_A, StringIdOf("S"),
                                  THREAD_B);
 
   ASSERT_EQ(context_.storage->thread_state_table().row_count(), 2ul);
@@ -107,7 +107,7 @@ TEST_F(ThreadStateTrackerUnittest, StartWithWakingEvent) {
 }
 
 TEST_F(ThreadStateTrackerUnittest, BasicWakingEvent) {
-  tracker_->PushSchedSwitchEvent(10, CPU_A, THREAD_A, StringIdOf("S"),
+  tracker_->PushSchedSwitchEvent(10, {CPU_A, 0}, THREAD_A, StringIdOf("S"),
                                  THREAD_B);
   tracker_->PushWakingEvent(20, THREAD_A, THREAD_C);
 
@@ -120,7 +120,7 @@ TEST_F(ThreadStateTrackerUnittest, BasicWakingEvent) {
 }
 
 TEST_F(ThreadStateTrackerUnittest, BasicPushBlockedReason) {
-  tracker_->PushSchedSwitchEvent(10, CPU_A, THREAD_A, StringIdOf("S"),
+  tracker_->PushSchedSwitchEvent(10, {CPU_A, 0}, THREAD_A, StringIdOf("S"),
                                  THREAD_B);
   tracker_->PushBlockedReason(THREAD_A, true, StringIdOf(kBlockedFunction));
 
@@ -131,11 +131,11 @@ TEST_F(ThreadStateTrackerUnittest, BasicPushBlockedReason) {
 
 TEST_F(ThreadStateTrackerUnittest, CloseState) {
   // Add a new runnable state of THREAD_A at ts=10.
-  tracker_->PushSchedSwitchEvent(10, CPU_A, THREAD_A, StringIdOf(kRunnable),
-                                 THREAD_B);
+  tracker_->PushSchedSwitchEvent(10, {CPU_A, 0}, THREAD_A,
+                                 StringIdOf(kRunnable), THREAD_B);
 
   // Close the runnable state of THREAD_A at ts=20 and make it run on the CPU.
-  tracker_->PushSchedSwitchEvent(20, CPU_A, THREAD_B, StringIdOf("S"),
+  tracker_->PushSchedSwitchEvent(20, {CPU_A, 0}, THREAD_B, StringIdOf("S"),
                                  THREAD_A);
 
   auto rows_it = ThreadStateIterator();
@@ -144,8 +144,8 @@ TEST_F(ThreadStateTrackerUnittest, CloseState) {
 }
 
 TEST_F(ThreadStateTrackerUnittest, PushIdleThread) {
-  tracker_->PushSchedSwitchEvent(10, CPU_A, IDLE_THREAD, StringIdOf(kRunnable),
-                                 THREAD_A);
+  tracker_->PushSchedSwitchEvent(10, {CPU_A, 0}, IDLE_THREAD,
+                                 StringIdOf(kRunnable), THREAD_A);
   auto rows_it = ThreadStateIterator();
 
   // The opening of idle_thred should be discarded so the first row will be
@@ -154,14 +154,14 @@ TEST_F(ThreadStateTrackerUnittest, PushIdleThread) {
 }
 
 TEST_F(ThreadStateTrackerUnittest, SchedBlockedReasonWithIdleThread) {
-  tracker_->PushSchedSwitchEvent(1, CPU_A, IDLE_THREAD, StringIdOf("D"),
+  tracker_->PushSchedSwitchEvent(1, {CPU_A, 0}, IDLE_THREAD, StringIdOf("D"),
                                  THREAD_A);
-  tracker_->PushSchedSwitchEvent(2, CPU_A, THREAD_A, StringIdOf("D"),
+  tracker_->PushSchedSwitchEvent(2, {CPU_A, 0}, THREAD_A, StringIdOf("D"),
                                  IDLE_THREAD);
   tracker_->PushBlockedReason(THREAD_A, IDLE_THREAD, std::nullopt);
-  tracker_->PushSchedSwitchEvent(3, CPU_A, IDLE_THREAD, StringIdOf("D"),
+  tracker_->PushSchedSwitchEvent(3, {CPU_A, 0}, IDLE_THREAD, StringIdOf("D"),
                                  THREAD_B);
-  tracker_->PushSchedSwitchEvent(4, CPU_A, THREAD_B, StringIdOf("D"),
+  tracker_->PushSchedSwitchEvent(4, {CPU_A, 0}, THREAD_B, StringIdOf("D"),
                                  IDLE_THREAD);
   tracker_->PushBlockedReason(THREAD_B, 1, std::nullopt);
 
@@ -174,8 +174,10 @@ TEST_F(ThreadStateTrackerUnittest, SchedBlockedReasonWithIdleThread) {
 }
 
 TEST_F(ThreadStateTrackerUnittest, SchedSwitchForcedMigration) {
-  tracker_->PushSchedSwitchEvent(1, CPU_A, THREAD_A, StringIdOf("S"), THREAD_B);
-  tracker_->PushSchedSwitchEvent(2, CPU_A, THREAD_A, StringIdOf("S"), THREAD_B);
+  tracker_->PushSchedSwitchEvent(1, {CPU_A, 0}, THREAD_A, StringIdOf("S"),
+                                 THREAD_B);
+  tracker_->PushSchedSwitchEvent(2, {CPU_A, 0}, THREAD_A, StringIdOf("S"),
+                                 THREAD_B);
 
   auto rows_it = ThreadStateIterator();
   VerifyThreadState(rows_it, 1, std::nullopt, THREAD_A, "S");
@@ -184,13 +186,13 @@ TEST_F(ThreadStateTrackerUnittest, SchedSwitchForcedMigration) {
 
 TEST_F(ThreadStateTrackerUnittest, SchedWakingBigTest) {
   tracker_->PushWakingEvent(1, 8, 11);
-  tracker_->PushSchedSwitchEvent(2, CPU_A, 0, StringIdOf(kRunnable), 8);
-  tracker_->PushSchedSwitchEvent(2, CPU_A, 11, StringIdOf("S"), 0);
-  tracker_->PushSchedSwitchEvent(3, CPU_A, 8, StringIdOf("S"), 0);
-  tracker_->PushSchedSwitchEvent(4, CPU_A, 17771, StringIdOf("S"), 17772);
-  tracker_->PushSchedSwitchEvent(5, CPU_A, 17772, StringIdOf("S"), 0);
+  tracker_->PushSchedSwitchEvent(2, {CPU_A, 0}, 0, StringIdOf(kRunnable), 8);
+  tracker_->PushSchedSwitchEvent(2, {CPU_A, 0}, 11, StringIdOf("S"), 0);
+  tracker_->PushSchedSwitchEvent(3, {CPU_A, 0}, 8, StringIdOf("S"), 0);
+  tracker_->PushSchedSwitchEvent(4, {CPU_A, 0}, 17771, StringIdOf("S"), 17772);
+  tracker_->PushSchedSwitchEvent(5, {CPU_A, 0}, 17772, StringIdOf("S"), 0);
   tracker_->PushWakingEvent(6, 18, 0);
-  tracker_->PushSchedSwitchEvent(7, CPU_A, 0, StringIdOf(kRunnable), 18);
+  tracker_->PushSchedSwitchEvent(7, {CPU_A, 0}, 0, StringIdOf(kRunnable), 18);
 
   auto rows_it = ThreadStateIterator();
   VerifyThreadState(rows_it, 1, 2, 8, kRunnable, std::nullopt, std::nullopt,
@@ -208,8 +210,10 @@ TEST_F(ThreadStateTrackerUnittest, SchedWakingBigTest) {
 
 TEST_F(ThreadStateTrackerUnittest, RunningOnMultipleCPUsForcedMigration) {
   // Thread A was running on multiple CPUs
-  tracker_->PushSchedSwitchEvent(1, CPU_A, THREAD_C, StringIdOf("S"), THREAD_A);
-  tracker_->PushSchedSwitchEvent(2, CPU_B, THREAD_B, StringIdOf("S"), THREAD_A);
+  tracker_->PushSchedSwitchEvent(1, {CPU_A, 0}, THREAD_C, StringIdOf("S"),
+                                 THREAD_A);
+  tracker_->PushSchedSwitchEvent(2, {CPU_B, 0}, THREAD_B, StringIdOf("S"),
+                                 THREAD_A);
 
   auto rows_it = ThreadStateIterator();
   VerifyThreadState(rows_it, 1, std::nullopt, THREAD_C, "S");

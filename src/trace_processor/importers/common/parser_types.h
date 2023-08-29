@@ -26,6 +26,18 @@
 namespace perfetto {
 namespace trace_processor {
 
+struct UniqueCpu {
+  UniqueCpu(uint32_t _cpu, uint32_t _machine) : cpu(_cpu), machine(_machine) {}
+  bool operator==(const UniqueCpu& other) const {
+    return std::tie(cpu, machine) == std::tie(other.cpu, other.machine);
+  }
+  bool operator<(const UniqueCpu& other) const {
+    return std::tie(cpu, machine) < std::tie(other.cpu, other.machine);
+  }
+  uint32_t cpu = 0;
+  base::MachineID machine = base::kDefaultMachineID;
+};
+
 struct alignas(8) InlineSchedSwitch {
   int64_t prev_state;
   int32_t next_pid;

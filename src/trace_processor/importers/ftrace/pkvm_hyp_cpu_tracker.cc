@@ -49,26 +49,27 @@ bool PkvmHypervisorCpuTracker::IsPkvmHypervisorEvent(uint32_t event_id) {
   }
 }
 
-void PkvmHypervisorCpuTracker::ParseHypEvent(uint32_t cpu,
+// TODO(chinglinyu): Consider supporting Machien ID here (use UniqueCpu).
+void PkvmHypervisorCpuTracker::ParseHypEvent(UniqueCpu ucpu,
                                              int64_t timestamp,
                                              uint32_t event_id,
                                              protozero::ConstBytes blob) {
   using protos::pbzero::FtraceEvent;
   switch (event_id) {
     case FtraceEvent::kHypEnterFieldNumber:
-      ParseHypEnter(cpu, timestamp);
+      ParseHypEnter(ucpu, timestamp);
       break;
     case FtraceEvent::kHypExitFieldNumber:
-      ParseHypExit(cpu, timestamp);
+      ParseHypExit(ucpu, timestamp);
       break;
     case FtraceEvent::kHostHcallFieldNumber:
-      ParseHostHcall(cpu, blob);
+      ParseHostHcall(ucpu, blob);
       break;
     case FtraceEvent::kHostMemAbortFieldNumber:
-      ParseHostMemAbort(cpu, blob);
+      ParseHostMemAbort(ucpu, blob);
       break;
     case FtraceEvent::kHostSmcFieldNumber:
-      ParseHostSmc(cpu, blob);
+      ParseHostSmc(ucpu, blob);
       break;
     // TODO(b/249050813): add remaining hypervisor events
     default:
@@ -76,23 +77,24 @@ void PkvmHypervisorCpuTracker::ParseHypEvent(uint32_t cpu,
   }
 }
 
-void PkvmHypervisorCpuTracker::ParseHypEnter(uint32_t cpu, int64_t timestamp) {
+void PkvmHypervisorCpuTracker::ParseHypEnter(UniqueCpu ucpu,
+                                             int64_t timestamp) {
   // TODO(b/249050813): handle bad events (e.g. 2 hyp_enter in a row)
 
-  TrackId track_id = GetHypCpuTrackId(cpu);
+  TrackId track_id = GetHypCpuTrackId(ucpu);
   context_->slice_tracker->Begin(timestamp, track_id, category_, slice_name_);
 }
 
-void PkvmHypervisorCpuTracker::ParseHypExit(uint32_t cpu, int64_t timestamp) {
+void PkvmHypervisorCpuTracker::ParseHypExit(UniqueCpu ucpu, int64_t timestamp) {
   // TODO(b/249050813): handle bad events (e.g. 2 hyp_exit in a row)
-  TrackId track_id = GetHypCpuTrackId(cpu);
+  TrackId track_id = GetHypCpuTrackId(ucpu);
   context_->slice_tracker->End(timestamp, track_id);
 }
 
-void PkvmHypervisorCpuTracker::ParseHostHcall(uint32_t cpu,
+void PkvmHypervisorCpuTracker::ParseHostHcall(UniqueCpu ucpu,
                                               protozero::ConstBytes blob) {
   protos::pbzero::HostHcallFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = GetHypCpuTrackId(cpu);
+  TrackId track_id = GetHypCpuTrackId(ucpu);
 
   auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
     StringId host_hcall = context_->storage->InternString("host_hcall");
@@ -106,10 +108,10 @@ void PkvmHypervisorCpuTracker::ParseHostHcall(uint32_t cpu,
                                    args_inserter);
 }
 
-void PkvmHypervisorCpuTracker::ParseHostSmc(uint32_t cpu,
+void PkvmHypervisorCpuTracker::ParseHostSmc(UniqueCpu ucpu,
                                             protozero::ConstBytes blob) {
   protos::pbzero::HostSmcFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = GetHypCpuTrackId(cpu);
+  TrackId track_id = GetHypCpuTrackId(ucpu);
 
   auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
     StringId host_smc = context_->storage->InternString("host_smc");
@@ -123,10 +125,10 @@ void PkvmHypervisorCpuTracker::ParseHostSmc(uint32_t cpu,
                                    args_inserter);
 }
 
-void PkvmHypervisorCpuTracker::ParseHostMemAbort(uint32_t cpu,
+void PkvmHypervisorCpuTracker::ParseHostMemAbort(UniqueCpu ucpu,
                                                  protozero::ConstBytes blob) {
   protos::pbzero::HostMemAbortFtraceEvent::Decoder evt(blob.data, blob.size);
-  TrackId track_id = GetHypCpuTrackId(cpu);
+  TrackId track_id = GetHypCpuTrackId(ucpu);
 
   auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
     StringId host_mem_abort = context_->storage->InternString("host_mem_abort");
@@ -140,10 +142,10 @@ void PkvmHypervisorCpuTracker::ParseHostMemAbort(uint32_t cpu,
                                    args_inserter);
 }
 
-TrackId PkvmHypervisorCpuTracker::GetHypCpuTrackId(uint32_t cpu) {
-  base::StackString<255> track_name("pkVM Hypervisor CPU %d", cpu);
+TrackId PkvmHypervisorCpuTracker::GetHypCpuTrackId(UniqueCpu ucpu) {
+  base::StackString<255> track_name("pkVM Hypervisor CPU %d", ucpu.cpu);
   StringId track = context_->storage->InternString(track_name.string_view());
-  return context_->track_tracker->InternCpuTrack(track, cpu);
+  return context_->track_tracker->InternCpuTrack(track, ucpu);
 }
 
 }  // namespace trace_processor
