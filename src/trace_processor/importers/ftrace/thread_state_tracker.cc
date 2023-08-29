@@ -15,6 +15,7 @@
  */
 #include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
 #include <optional>
+#include "src/trace_processor/importers/common/parser_types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -25,7 +26,7 @@ ThreadStateTracker::ThreadStateTracker(TraceStorage* storage)
 ThreadStateTracker::~ThreadStateTracker() = default;
 
 void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
-                                              uint32_t cpu,
+                                              UniqueCpu ucpu,
                                               UniqueTid prev_utid,
                                               StringId prev_state,
                                               UniqueTid next_utid) {
@@ -46,7 +47,7 @@ void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
   // check whether previous state is running/runnable. See b/186509316 for
   // details and an example on when this happens.
   ClosePendingState(event_ts, next_utid, false);
-  AddOpenState(event_ts, next_utid, running_string_id_, cpu);
+  AddOpenState(event_ts, next_utid, running_string_id_, ucpu);
 }
 
 void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
@@ -120,7 +121,7 @@ void ThreadStateTracker::PushBlockedReason(
 void ThreadStateTracker::AddOpenState(int64_t ts,
                                       UniqueTid utid,
                                       StringId state,
-                                      std::optional<uint16_t> cpu,
+                                      std::optional<UniqueCpu> ucpu,
                                       std::optional<UniqueTid> waker_utid,
                                       std::optional<uint16_t> common_flags) {
   // Ignore utid 0 because it corresponds to the swapper thread which doesn't
@@ -131,11 +132,12 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
   // Insert row with unfinished state
   tables::ThreadStateTable::Row row;
   row.ts = ts;
-  row.cpu = cpu;
+  row.cpu = ucpu ? ucpu->cpu : std::optional<uint32_t>();
   row.waker_utid = waker_utid;
   row.dur = -1;
   row.utid = utid;
   row.state = state;
+  // TODO(chinglinyu): Add machine ID here.
   if (common_flags.has_value()) {
     row.irq_context = CommonFlagsToIrqContext(*common_flags);
   }
