@@ -102,7 +102,8 @@ TEST_F(TraceSorterTest, TestFtrace) {
   TraceBlobView view = test_buffer_.slice_off(0, 1);
   EXPECT_CALL(*parser_, MOCK_ParseFtracePacket(0, 1000, view.data(), 1));
   context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
-                                   std::move(view), state.current_generation());
+                                   std::move(view), state.current_generation(),
+                                   0);
   context_.sorter->ExtractEventsForced();
 }
 
@@ -131,14 +132,14 @@ TEST_F(TraceSorterTest, Ordering) {
 
   context_.sorter->PushFtraceEvent(2 /*cpu*/, 1200 /*timestamp*/,
                                    std::move(view_4),
-                                   state.current_generation());
+                                   state.current_generation(), 0);
   context_.sorter->PushTracePacket(1001, state.current_generation(),
                                    std::move(view_2));
   context_.sorter->PushTracePacket(1100, state.current_generation(),
                                    std::move(view_3));
   context_.sorter->PushFtraceEvent(0 /*cpu*/, 1000 /*timestamp*/,
                                    std::move(view_1),
-                                   state.current_generation());
+                                   state.current_generation(), 0);
   context_.sorter->ExtractEventsForced();
 }
 
@@ -310,7 +311,7 @@ TEST_F(TraceSorterTest, MultiQueueSorting) {
       uint32_t cpu = static_cast<uint32_t>(rnd_engine() % 32);
       expectations[ts].push_back(cpu);
       context_.sorter->PushFtraceEvent(cpu, ts, tbv.slice_off(i, 1),
-                                       state.current_generation());
+                                       state.current_generation(), 0);
     }
   }
 

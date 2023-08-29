@@ -160,7 +160,8 @@ void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
     return;
   }
   context_->sorter->PushFtraceEvent(cpu, *timestamp, std::move(event),
-                                    state->current_generation());
+                                    state->current_generation(),
+                                    context_->current_machine_id);
 }
 
 PERFETTO_ALWAYS_INLINE
@@ -220,7 +221,8 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
       DlogWithLimit(timestamp.status());
       return;
     }
-    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
+    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event,
+                                            context_->current_machine_id);
   }
 
   // Check that all packed buffers were decoded correctly, and fully.
@@ -276,7 +278,8 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
       DlogWithLimit(timestamp.status());
       return;
     }
-    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
+    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event,
+                                            context_->current_machine_id);
   }
 
   // Check that all packed buffers were decoded correctly, and fully.

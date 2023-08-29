@@ -57,6 +57,7 @@ export interface Data extends TrackData {
 
 export interface Config {
   cpu: number;
+  machine: number;
 }
 
 class CpuSliceTrackController extends TrackControllerAdapter<Config, Data> {
@@ -74,7 +75,8 @@ class CpuSliceTrackController extends TrackControllerAdapter<Config, Data> {
         id,
         dur = -1 as isIncomplete
       from sched
-      where cpu = ${this.config.cpu} and utid != 0
+      where cpu = ${this.config.cpu} and machine = ${
+        this.config.machine} and utid != 0
     `);
 
     const queryRes = await this.query(`
@@ -475,11 +477,11 @@ class CpuSlices implements Plugin {
     const cpus = await ctx.engine.getCpus();
     const cpuToSize = await this.guessCpuSizes(ctx.engine);
 
-    for (const cpu of cpus) {
+    for (const [cpu, machine] of cpus) {
       const size = cpuToSize.get(cpu);
-      const uri = `perfetto.CpuSlices#cpu${cpu}`;
+      const uri = `perfetto.CpuSlices#cpu${cpu},${machine}`;
       const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
-      const config: Config = {cpu};
+      const config: Config = {cpu, machine};
       ctx.addTrack({
         uri,
         displayName: name,

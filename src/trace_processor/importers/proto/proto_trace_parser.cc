@@ -22,10 +22,12 @@
 #include <string>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/client_identities.h"
 #include "perfetto/ext/base/metatrace_events.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/string_writer.h"
+#include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/uuid.h"
 
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -70,6 +72,13 @@ ProtoTraceParser::~ProtoTraceParser() = default;
 void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
   const TraceBlobView& blob = data.packet;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
+  // Propagate machine_id to the track tracker.
+  auto saved_machine_id = context_->current_machine_id;
+  context_->current_machine_id = packet.machine_id();
+  auto reset_machine_id = base::OnScopeExit(
+      [&] { context_->current_machine_id = saved_machine_id; });
+
   // TODO(eseckler): Propagate statuses from modules.
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
