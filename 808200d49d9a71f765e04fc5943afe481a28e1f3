@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f4e723_e63ee0fd",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-29T16:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56dfae33_2024ea16",
+      "range": {
+        "startLine": 429,
+        "startChar": 20,
+        "endLine": 429,
+        "endChar": 71
+      },
+      "revId": "808200d49d9a71f765e04fc5943afe481a28e1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40c67301_8c79b4b1",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54db65f2_33f0b923",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-29T16:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c67301_8c79b4b1",
+      "range": {
+        "startLine": 65,
+        "startChar": 5,
+        "endLine": 65,
+        "endChar": 22
+      },
+      "revId": "808200d49d9a71f765e04fc5943afe481a28e1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e2a7d6d_e093ec58",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-08-22T17:29:28Z",
       "side": 1,
       "message": "Thiis is not right. We should not be getting rid of the context of the SQL include line",
+      "range": {
+        "startLine": 534,
+        "startChar": 34,
+        "endLine": 536,
+        "endChar": 23
+      },
+      "revId": "808200d49d9a71f765e04fc5943afe481a28e1f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc22c48a_90776327",
+        "filename": "src/trace_processor/trace_database_integrationtest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-29T16:27:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e2a7d6d_e093ec58",
       "range": {
         "startLine": 534,
         "startChar": 34,
