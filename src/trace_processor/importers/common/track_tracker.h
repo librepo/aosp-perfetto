@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_TRACKER_H_
 
 #include <optional>
+#include "perfetto/ext/base/client_identities.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -152,6 +153,12 @@ class TrackTracker {
                                   UniquePid upid,
                                   StringId source);
 
+  // For the proto trace parser to set the machine_id of the current trace
+  // packet in interning the tracks.
+  void SetCurrentMachineId(MachineId machine_id) {
+    current_machine_id_ = machine_id;
+  }
+
  private:
   struct GpuTrackTuple {
     StringId track_name;
@@ -181,30 +188,44 @@ class TrackTracker {
 
   std::array<std::optional<TrackId>, kGroupCount> group_track_ids_;
 
-  std::map<UniqueTid, TrackId> thread_tracks_;
-  std::map<UniquePid, TrackId> process_tracks_;
+  std::map<MachineId, std::map<UniqueTid, TrackId>> thread_tracks_;
+  std::map<MachineId, std::map<UniquePid, TrackId>> process_tracks_;
   std::map<int64_t /* correlation_id */, TrackId> fuchsia_async_tracks_;
 
-  std::map<std::pair<StringId, uint32_t /* cpu */>, TrackId> cpu_tracks_;
+  std::map<MachineId,
+           std::map<std::pair<StringId, uint32_t /* cpu */>, TrackId>>
+      cpu_tracks_;
 
-  std::map<GpuTrackTuple, TrackId> gpu_tracks_;
-  std::map<ChromeTrackTuple, TrackId> chrome_tracks_;
-  std::map<UniquePid, TrackId> chrome_process_instant_tracks_;
+  std::map<MachineId, std::map<GpuTrackTuple, TrackId>> gpu_tracks_;
+  std::map<MachineId, std::map<ChromeTrackTuple, TrackId>> chrome_tracks_;
+  std::map<MachineId, std::map<UniquePid, TrackId>>
+      chrome_process_instant_tracks_;
 
-  std::map<StringId, TrackId> global_counter_tracks_by_name_;
-  std::map<std::pair<StringId, uint32_t>, TrackId> cpu_counter_tracks_;
-  std::map<std::pair<StringId, UniqueTid>, TrackId> utid_counter_tracks_;
-  std::map<std::pair<StringId, UniquePid>, TrackId> upid_counter_tracks_;
-  std::map<std::pair<StringId, int32_t>, TrackId> irq_counter_tracks_;
-  std::map<std::pair<StringId, int32_t>, TrackId> softirq_counter_tracks_;
-  std::map<std::pair<StringId, uint32_t>, TrackId> gpu_counter_tracks_;
-  std::map<std::pair<StringId, int32_t>, TrackId> energy_counter_tracks_;
-  std::map<std::pair<StringId, int32_t>, TrackId> uid_counter_tracks_;
-  std::map<std::pair<StringId, int32_t>, TrackId>
+  std::map<MachineId, std::map<StringId, TrackId>>
+      global_counter_tracks_by_name_;
+  std::map<MachineId, std::map<std::pair<StringId, uint32_t>, TrackId>>
+      cpu_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, UniqueTid>, TrackId>>
+      utid_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, UniquePid>, TrackId>>
+      upid_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, int32_t>, TrackId>>
+      irq_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, int32_t>, TrackId>>
+      softirq_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, uint32_t>, TrackId>>
+      gpu_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, int32_t>, TrackId>>
+      energy_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, int32_t>, TrackId>>
+      uid_counter_tracks_;
+  std::map<MachineId, std::map<std::pair<StringId, int32_t>, TrackId>>
       energy_per_uid_counter_tracks_;
 
   std::optional<TrackId> chrome_global_instant_track_id_;
   std::optional<TrackId> trigger_track_id_;
+
+  MachineId current_machine_id_ = base::kDefaultMachineID;
 
   const StringId source_key_ = kNullStringId;
   const StringId source_id_key_ = kNullStringId;
@@ -214,6 +235,7 @@ class TrackTracker {
 
   const StringId fuchsia_source_ = kNullStringId;
   const StringId chrome_source_ = kNullStringId;
+  const StringId machine_id_key_ = kNullStringId;
 
   TraceProcessorContext* const context_;
 };
