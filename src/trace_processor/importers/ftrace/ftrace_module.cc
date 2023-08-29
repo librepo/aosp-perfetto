@@ -21,15 +21,15 @@
 namespace perfetto {
 namespace trace_processor {
 
-void FtraceModule::ParseFtraceEventData(uint32_t /*cpu*/,
+void FtraceModule::ParseFtraceEventData(UniqueCpu /*ucpu*/,
                                         int64_t /*ts*/,
                                         const TracePacketData&) {}
 
-void FtraceModule::ParseInlineSchedSwitch(uint32_t /*cpu*/,
+void FtraceModule::ParseInlineSchedSwitch(UniqueCpu /*ucpu*/,
                                           int64_t /*ts*/,
                                           const InlineSchedSwitch&) {}
 
-void FtraceModule::ParseInlineSchedWaking(uint32_t /*cpu*/,
+void FtraceModule::ParseInlineSchedWaking(UniqueCpu /*ucpu*/,
                                           int64_t /*ts*/,
                                           const InlineSchedWaking&) {}
 
