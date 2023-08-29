@@ -41,28 +41,28 @@ class FtraceModuleImpl : public FtraceModule {
       PacketSequenceState* state,
       uint32_t field_id) override;
 
-  void ParseFtraceEventData(uint32_t cpu,
+  void ParseFtraceEventData(UniqueCpu ucpu,
                             int64_t ts,
                             const TracePacketData& data) override {
-    util::Status res = parser_.ParseFtraceEvent(cpu, ts, data);
+    util::Status res = parser_.ParseFtraceEvent(ucpu, ts, data);
     if (!res.ok()) {
       PERFETTO_ELOG("%s", res.message().c_str());
     }
   }
 
-  void ParseInlineSchedSwitch(uint32_t cpu,
+  void ParseInlineSchedSwitch(UniqueCpu ucpu,
                               int64_t ts,
                               const InlineSchedSwitch& data) override {
-    util::Status res = parser_.ParseInlineSchedSwitch(cpu, ts, data);
+    util::Status res = parser_.ParseInlineSchedSwitch(ucpu, ts, data);
     if (!res.ok()) {
       PERFETTO_ELOG("%s", res.message().c_str());
     }
   }
 
-  void ParseInlineSchedWaking(uint32_t cpu,
+  void ParseInlineSchedWaking(UniqueCpu ucpu,
                               int64_t ts,
                               const InlineSchedWaking& data) override {
-    util::Status res = parser_.ParseInlineSchedWaking(cpu, ts, data);
+    util::Status res = parser_.ParseInlineSchedWaking(ucpu, ts, data);
     if (!res.ok()) {
       PERFETTO_ELOG("%s", res.message().c_str());
     }
@@ -71,6 +71,7 @@ class FtraceModuleImpl : public FtraceModule {
  private:
   FtraceTokenizer tokenizer_;
   FtraceParser parser_;
+  TraceProcessorContext* context_;
 };
 
 }  // namespace trace_processor

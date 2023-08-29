@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_MALI_GPU_EVENT_TRACKER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_MALI_GPU_EVENT_TRACKER_H_
 
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/util/descriptors.h"
 
@@ -31,7 +32,7 @@ class MaliGpuEventTracker {
   void ParseMaliGpuEvent(int64_t timestamp, uint32_t field_id, uint32_t pid);
   void ParseMaliGpuIrqEvent(int64_t timestamp,
                             uint32_t field_id,
-                            uint32_t cpu,
+                            UniqueCpu ucpu,
                             protozero::ConstBytes blob);
 
  private:

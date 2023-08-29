@@ -19,6 +19,7 @@
 #include <optional>
 
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
@@ -95,16 +96,17 @@ TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
                                       StringId());
 }
 
-TrackId TrackTracker::InternCpuTrack(StringId name, uint32_t cpu) {
-  auto it = cpu_tracks_.find(std::make_pair(name, cpu));
+TrackId TrackTracker::InternCpuTrack(StringId name, UniqueCpu ucpu) {
+  auto it = cpu_tracks_.find(std::make_pair(name, ucpu));
   if (it != cpu_tracks_.end()) {
     return it->second;
   }
 
   tables::CpuTrackTable::Row row(name);
-  row.cpu = cpu;
+  row.cpu = ucpu.cpu;
+  row.machine = ucpu.machine;
   auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
-  cpu_tracks_[std::make_pair(name, cpu)] = id;
+  cpu_tracks_[std::make_pair(name, ucpu)] = id;
 
   return id;
 }
@@ -248,18 +250,19 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
   return track;
 }
 
-TrackId TrackTracker::InternCpuCounterTrack(StringId name, uint32_t cpu) {
-  auto it = cpu_counter_tracks_.find(std::make_pair(name, cpu));
+TrackId TrackTracker::InternCpuCounterTrack(StringId name, UniqueCpu ucpu) {
+  auto it = cpu_counter_tracks_.find(std::make_pair(name, ucpu));
   if (it != cpu_counter_tracks_.end()) {
     return it->second;
   }
 
   tables::CpuCounterTrackTable::Row row(name);
-  row.cpu = cpu;
+  row.cpu = ucpu.cpu;
+  row.machine = ucpu.machine;
 
   TrackId track =
       context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
-  cpu_counter_tracks_[std::make_pair(name, cpu)] = track;
+  cpu_counter_tracks_[std::make_pair(name, ucpu)] = track;
   return track;
 }
 
