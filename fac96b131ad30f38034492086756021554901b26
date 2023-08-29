@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35997b4_ceb5f265",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-29T10:54:18Z",
+      "side": 1,
+      "message": "Added metrics in details panel for start/end pixel offsets + total pixels scrolled.\n\nStill investigating the ASAN failure for next upload.",
+      "revId": "fac96b131ad30f38034492086756021554901b26",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
