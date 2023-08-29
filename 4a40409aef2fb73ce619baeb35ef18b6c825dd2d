@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b02c0802_9376127b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988800
+      },
+      "writtenOn": "2023-08-29T12:58:59Z",
+      "side": 1,
+      "message": "So the module cache is stored in incremental state data today in Chromium. And it gets cleared pretty often. So we wanted to bind data to a structure that was cleared when tracing was done. My initial attempt was all in chromium using sequenced bound data see: https://chromium-review.googlesource.com/c/chromium/src/+/4785492\n\nThe approach here was detailed by Eric, granted I made it look like SupportsUserData in chromium. Yes we only support one key (see the comments in the CL that we can support many with using a map). The code checks the key ptr and asserts it is the same, otherwise it would raise a CHECK.\n\nFrom my understanding the EventContext points at the thread incremental state which is TLS data, so there is one per thread.",
+      "parentUuid": "ae511215_71ffcdd5",
+      "revId": "4a40409aef2fb73ce619baeb35ef18b6c825dd2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c7b81b9_e0b62d15",
         "filename": "include/perfetto/tracing/internal/track_event_internal.h",
         "patchSetId": 1
