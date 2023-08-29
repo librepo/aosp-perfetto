@@ -14,15 +14,29 @@
 
 import m from 'mithril';
 
+import {exists} from '../../base/utils';
+import {Actions} from '../../common/actions';
+import {randomColor} from '../../common/colorizer';
 import {EngineProxy} from '../../common/engine';
 import {LONG, NUM, STR} from '../../common/query_result';
 import {duration, Time, time} from '../../common/time';
+import {Anchor} from '../../frontend/anchor';
+import {globals} from '../../frontend/globals';
+import {
+  focusHorizontalRange,
+  verticalScrollToTrack,
+} from '../../frontend/scroll_helper';
+import {Icons} from '../../frontend/semantic_icons';
 import {Section} from '../../frontend/widgets/section';
 import {Tree, TreeNode} from '../../frontend/widgets/tree';
 
 import {JANKY_LATENCY_NAME} from './event_latency_track';
 import {getRenderThreadCauseLink} from './renderer_process_cause';
-import {CauseProcess, EVENT_LATENCY_CAUSE_MAP} from './scroll_jank_cause_map';
+import {
+  CauseProcess,
+  CauseThread,
+  EVENT_LATENCY_CAUSE_MAP,
+} from './scroll_jank_cause_map';
 
 const EVENT_LATENCY_NAME = 'EventLatency';
 const UNKNOWN_NAME = 'Unknown';
@@ -158,21 +172,26 @@ export class ScrollJankCauseLinker {
 
     const causeLinks: m.Child[] = [];
     for (const cause of causeDetails.jankCauses) {
+      let widget: m.Child = '';
       switch (cause.process) {
         case CauseProcess.RENDERER:
-          const widget = await getRenderThreadCauseLink(
+          widget = await getRenderThreadCauseLink(
               this.engine,
               this.eventLatencySliceId,
               cause.thread,
               this.ts,
               this.dur);
-          causeLinks.push(m(TreeNode, {left: widget, right: ''}));
           break;
         case CauseProcess.BROWSER:
         case CauseProcess.GPU:
+          const trackId = await getTrackFromThread(this.engine, cause.thread);
+          widget = getCauseLink(trackId, this.ts, this.dur, cause.thread);
+          break;
         case CauseProcess.UNKNOWN:
           break;
       }
+
+      causeLinks.push(m(TreeNode, {left: widget, right: cause.description}));
     }
 
     if (causeLinks.length > 0) {
@@ -200,4 +219,67 @@ export class ScrollJankCauseLinker {
     }
     return '';
   }
+}
+
+export function getCauseLink(
+    trackId: number,
+    ts: time|undefined,
+    dur: duration|undefined,
+    threadName: CauseThread): m.Child {
+  const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
+  if (uiTrackId === undefined) {
+    return `Could not locate track ${trackId} for thread ${
+        threadName} in the global state`;
+  }
+  return m(
+      Anchor,
+      {
+        icon: Icons.UpdateSelection,
+        onclick: () => {
+          verticalScrollToTrack(uiTrackId, true);
+          if (exists(ts) && exists(dur)) {
+            focusHorizontalRange(ts, Time.fromRaw(ts + dur));
+            globals.frontendLocalState.selectArea(
+                ts, Time.fromRaw(ts + dur), [uiTrackId]);
+            globals.dispatch(Actions.selectArea({
+              area: {
+                start: ts,
+                end: Time.fromRaw(ts + dur),
+                tracks: [uiTrackId],
+              },
+            }));
+            const color = randomColor();
+            globals.dispatch(
+                Actions.markCurrentArea({color, persistent: true}));
+          }
+        },
+      },
+      threadName);
+}
+
+async function getTrackFromThread(
+    engine: EngineProxy,
+    thread: CauseThread,
+    ): Promise<number> {
+  const queryResult = await engine.query(`
+    SELECT
+      s.track_id AS trackId
+    FROM slice s
+      JOIN thread_track tt ON s.track_id = tt.id
+      JOIN thread t USING(utid)
+    WHERE
+      t.name = '${thread}'
+  `);
+
+  const it = queryResult.iter({
+    trackId: NUM,
+  });
+
+  let trackId = -1;
+  for (; it.valid(); it.next()) {
+    trackId = it.trackId;
+    break;
+  }
+
+  return trackId;
 }

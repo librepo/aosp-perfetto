@@ -48,8 +48,17 @@ export interface ScrollJankCauseDictionary {
 // TODO(b/278844325): use a common source of truth (e.g. JSON from chromium)
 // to populate this global value.
 export const EVENT_LATENCY_CAUSE_MAP: ScrollJankCauseDictionary = {
-  'GenerationToBrowserMain':
-      {description: '', jankCauses: [] as ScrollJankCause[]},
+  'GenerationToBrowserMain': {
+    description: '',
+    jankCauses: [
+      // TODO: add Android OS.
+      {
+        description: '',
+        process: CauseProcess.BROWSER,
+        thread: CauseThread.BROWSER_MAIN,
+      },
+    ],
+  },
   'GenerationToRendererCompositor':
       {description: '', jankCauses: [] as ScrollJankCause[]},
   'BrowserMainToRendererCompositor': {
@@ -106,8 +115,14 @@ export const EVENT_LATENCY_CAUSE_MAP: ScrollJankCauseDictionary = {
       {description: '', jankCauses: [] as ScrollJankCause[]},
   'RendererMainStartedToTermination':
       {description: '', jankCauses: [] as ScrollJankCause[]},
-  'RendererCompositorFinishedToBeginImplFrame':
-      {description: '', jankCauses: [] as ScrollJankCause[]},
+  'RendererCompositorFinishedToBeginImplFrame': {
+    description: '',
+    jankCauses: [{
+      description: '',
+      process: CauseProcess.GPU,
+      thread: CauseThread.VIZ_COMPOSITOR,
+    }],
+  },
   'RendererCompositorFinishedToCommit':
       {description: '', jankCauses: [] as ScrollJankCause[]},
   'RendererCompositorFinishedToEndCommit':
@@ -152,10 +167,22 @@ export const EVENT_LATENCY_CAUSE_MAP: ScrollJankCauseDictionary = {
       },
     ],
   },
-  'BeginImplFrameToSendBeginMainFrame':
-      {description: '', jankCauses: [] as ScrollJankCause[]},
-  'RendererCompositorFinishedToSendBeginMainFrame':
-      {description: '', jankCauses: [] as ScrollJankCause[]},
+  'BeginImplFrameToSendBeginMainFrame': {
+    description: '',
+    jankCauses: [{
+      description: '',
+      process: CauseProcess.GPU,
+      thread: CauseThread.VIZ_COMPOSITOR,
+    }],
+  },
+  'RendererCompositorFinishedToSendBeginMainFrame': {
+    description: '',
+    jankCauses: [{
+      description: '',
+      process: CauseProcess.GPU,
+      thread: CauseThread.VIZ_COMPOSITOR,
+    }],
+  },
   'SendBeginMainFrameToCommit': {
     description: '',
     jankCauses: [{

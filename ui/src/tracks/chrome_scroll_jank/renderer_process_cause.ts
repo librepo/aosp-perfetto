@@ -14,19 +14,12 @@
 
 import m from 'mithril';
 
-import {exists} from '../../base/utils';
-import {Actions} from '../../common/actions';
-import {randomColor} from '../../common/colorizer';
 import {EngineProxy} from '../../common/engine';
 import {NUM} from '../../common/query_result';
-import {duration, Time, time} from '../../common/time';
-import {Anchor} from '../../frontend/anchor';
+import {duration, time} from '../../common/time';
 import {globals} from '../../frontend/globals';
-import {
-  focusHorizontalRange,
-  verticalScrollToTrack,
-} from '../../frontend/scroll_helper';
-import {Icons} from '../../frontend/semantic_icons';
+
+import {getCauseLink} from './scroll_jank_cause_linker';
 import {CauseThread} from './scroll_jank_cause_map';
 
 export async function getRenderThreadCauseLink(
@@ -55,30 +48,7 @@ export async function getRenderThreadCauseLink(
         threadName} with id ${threadId} in the global state.`;
   }
 
-  return m(
-      Anchor,
-      {
-        icon: Icons.UpdateSelection,
-        onclick: () => {
-          verticalScrollToTrack(uiTrackId, true);
-          if (exists(ts) && exists(dur)) {
-            globals.frontendLocalState.selectArea(
-                ts, Time.fromRaw(ts + dur), [uiTrackId]);
-            globals.dispatch(Actions.selectArea({
-              area: {
-                start: ts,
-                end: Time.fromRaw(ts + dur),
-                tracks: [uiTrackId],
-              },
-            }));
-            const color = randomColor();
-            globals.dispatch(
-                Actions.markCurrentArea({color, persistent: true}));
-            focusHorizontalRange(ts, Time.fromRaw(ts + dur));
-          }
-        },
-      },
-      threadName);
+  return getCauseLink(trackId, ts, dur, threadName);
 }
 
 async function getRendererThreadId(
