@@ -59,7 +59,8 @@ interface Metrics {
   missedVsyncs?: number;
   maxDelayDur?: duration;
   maxDelayVsync?: number;
-  // TODO(b/279581028): add pixels scrolled.
+  startOffset?: number;
+  endOffset?: number;
 }
 
 export class ScrollDetailsPanel extends
@@ -205,6 +206,12 @@ export class ScrollDetailsPanel extends
           await getJankIntervals(this.engine, this.data.ts, this.data.dur);
       this.scrollDeltas =
           buildScrollOffsetsGraph(userDeltas, appliedDeltas, jankIntervals);
+
+      if (appliedDeltas.length > 0) {
+        this.metrics.startOffset = appliedDeltas[0].scrollOffset;
+        this.metrics.endOffset =
+            appliedDeltas[appliedDeltas.length - 1].scrollOffset;
+      }
     }
   }
 
@@ -237,6 +244,20 @@ export class ScrollDetailsPanel extends
             }));
     } else {
       metrics['Max Frame Presentation Delay'] = sqlValueToString('None');
+    }
+
+    if (this.metrics.startOffset != undefined) {
+      metrics['Starting Offset'] = this.metrics.startOffset;
+    }
+
+    if (this.metrics.endOffset != undefined) {
+      metrics['Ending Offset'] = this.metrics.endOffset;
+    }
+
+    if (this.metrics.startOffset != undefined &&
+        this.metrics.endOffset != undefined) {
+      metrics['Net Pixels Scrolled'] =
+          this.metrics.endOffset - this.metrics.startOffset;
     }
 
     return dictToTreeNodes(metrics);
