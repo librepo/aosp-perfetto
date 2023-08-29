@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f9fa2f_0953c899",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-29T10:28:28Z",
+      "side": 1,
+      "message": "Didn\u0027t get time to do a full review but initial thoughts thanks for the refactor!",
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "954e195f_b1cd98f1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/renderer_process_cause.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-29T10:28:28Z",
+      "side": 1,
+      "message": "There is no restriction on Renderer, so this is really just getThreadId no? (will work for viz thread as well).",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53be3291_83992731",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-29T10:28:28Z",
+      "side": 1,
+      "message": "You might want this to be an enum as well. Also we should have a description per cause",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3af4b680_a0b9f784",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-29T10:28:28Z",
+      "side": 1,
+      "message": "A comment of what this key is.",
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
