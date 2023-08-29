@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c6b08d2a_e7dc5e97",
+        "filename": "ui/src/tracks/chrome_scroll_jank/renderer_process_cause.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-29T13:42:50Z",
+      "side": 1,
+      "message": "For EventLatency slices, I thought the track_id is how we associate the slice with its process, specifically the Renderer process (as there may be multiple). I haven\u0027t seen this map to a VizCompositor thread since it lives on a different process, but perhaps we still expect to see it?",
+      "parentUuid": "954e195f_b1cd98f1",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53be3291_83992731",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2023-08-29T10:28:28Z",
       "side": 1,
       "message": "You might want this to be an enum as well. Also we should have a description per cause",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e6e102_32e03e21",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-29T13:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53be3291_83992731",
       "range": {
         "startLine": 24,
         "startChar": 33,
@@ -77,6 +125,24 @@
       "writtenOn": "2023-08-29T10:28:28Z",
       "side": 1,
       "message": "A comment of what this key is.",
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f984b1_582046a8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-29T13:42:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3af4b680_a0b9f784",
       "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
