@@ -241,7 +241,9 @@ void SystemProbesParser::ParseDiskStats(int64_t ts, ConstBytes blob) {
   prev_flush_time = cur_flush_time;
 }
 
-void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
+void SystemProbesParser::ParseSysStats(uint32_t machine_id,
+                                       int64_t ts,
+                                       ConstBytes blob) {
   protos::pbzero::SysStats::Decoder sys_stats(blob.data, blob.size);
 
   for (auto it = sys_stats.meminfo(); it; ++it) {
@@ -253,6 +255,7 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
       continue;
     }
     // /proc/meminfo counters are in kB, convert to bytes
+    // TODO(chinglinyu): Intern global counter track using machine ID.
     TrackId track = context_->track_tracker->InternGlobalCounterTrack(
         TrackTracker::Group::kMemory, meminfo_strs_id_[key]);
     context_->event_tracker->PushCounter(
@@ -277,8 +280,8 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
 
   uint32_t c = 0;
   for (auto it = sys_stats.cpufreq_khz(); it; ++it, ++c) {
-    TrackId track =
-        context_->track_tracker->InternCpuCounterTrack(cpu_freq_id_, c);
+    TrackId track = context_->track_tracker->InternCpuCounterTrack(
+        cpu_freq_id_, {c, machine_id});
     context_->event_tracker->PushCounter(ts, static_cast<double>(*it), track);
   }
 
@@ -305,37 +308,37 @@ void SystemProbesParser::ParseSysStats(int64_t ts, ConstBytes blob) {
     }
 
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        cpu_times_user_ns_id_, ct.cpu_id());
+        cpu_times_user_ns_id_, {ct.cpu_id(), machine_id});
     context_->event_tracker->PushCounter(ts, static_cast<double>(ct.user_ns()),
                                          track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        cpu_times_user_nice_ns_id_, ct.cpu_id());
+        cpu_times_user_nice_ns_id_, {ct.cpu_id(), machine_id});
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.user_nice_ns()), track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        cpu_times_system_mode_ns_id_, ct.cpu_id());
+        cpu_times_system_mode_ns_id_, {ct.cpu_id(), machine_id});
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.system_mode_ns()), track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        cpu_times_idle_ns_id_, ct.cpu_id());
+        cpu_times_idle_ns_id_, {ct.cpu_id(), machine_id});
     context_->event_tracker->PushCounter(ts, static_cast<double>(ct.idle_ns()),
                                          track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        cpu_times_io_wait_ns_id_, ct.cpu_id());
+        cpu_times_io_wait_ns_id_, {ct.cpu_id(), machine_id});
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.io_wait_ns()), track);
 
-    track = context_->track_tracker->InternCpuCounterTrack(cpu_times_irq_ns_id_,
-                                                           ct.cpu_id());
+    track = context_->track_tracker->InternCpuCounterTrack(
+        cpu_times_irq_ns_id_, {ct.cpu_id(), machine_id});
     context_->event_tracker->PushCounter(ts, static_cast<double>(ct.irq_ns()),
                                          track);
 
     track = context_->track_tracker->InternCpuCounterTrack(
-        cpu_times_softirq_ns_id_, ct.cpu_id());
+        cpu_times_softirq_ns_id_, {ct.cpu_id(), machine_id});
     context_->event_tracker->PushCounter(
         ts, static_cast<double>(ct.softirq_ns()), track);
   }

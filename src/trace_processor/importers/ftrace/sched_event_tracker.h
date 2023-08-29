@@ -19,9 +19,11 @@
 
 #include <array>
 #include <limits>
+#include <unordered_map>
 
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -48,7 +50,7 @@ class SchedEventTracker : public Destructible {
 
   // This method is called when a sched_switch event is seen in the trace.
   // Virtual for testing.
-  virtual void PushSchedSwitch(uint32_t cpu,
+  virtual void PushSchedSwitch(UniqueCpu ucpu,
                                int64_t timestamp,
                                uint32_t prev_pid,
                                base::StringView prev_comm,
@@ -60,7 +62,7 @@ class SchedEventTracker : public Destructible {
 
   // This method is called when parsing a sched_switch encoded in the compact
   // format.
-  void PushSchedSwitchCompact(uint32_t cpu,
+  void PushSchedSwitchCompact(UniqueCpu ucpu,
                               int64_t ts,
                               int64_t prev_state,
                               uint32_t next_pid,
@@ -70,7 +72,7 @@ class SchedEventTracker : public Destructible {
   // This method is called when parsing a sched_waking encoded in the compact
   // format. Note that the default encoding is handled by
   // |EventTracker::PushInstant|.
-  void PushSchedWakingCompact(uint32_t cpu,
+  void PushSchedWakingCompact(UniqueCpu ucpu,
                               int64_t ts,
                               uint32_t wakee_pid,
                               uint16_t target_cpu,
@@ -93,7 +95,7 @@ class SchedEventTracker : public Destructible {
     int32_t last_prio = std::numeric_limits<int32_t>::max();
   };
 
-  uint32_t AddRawEventAndStartSlice(uint32_t cpu,
+  uint32_t AddRawEventAndStartSlice(UniqueCpu ucpu,
                                     int64_t ts,
                                     UniqueTid prev_utid,
                                     uint32_t prev_pid,
@@ -110,14 +112,16 @@ class SchedEventTracker : public Destructible {
   void ClosePendingSlice(uint32_t slice_idx, int64_t ts, StringId prev_state);
 
   // Information retained from the preceding sched_switch seen on a given cpu.
-  std::vector<PendingSchedInfo> pending_sched_per_cpu_;
+  std::unordered_map<base::MachineID, std::vector<PendingSchedInfo>>
+      pending_sched_per_cpu_;
 
   // Get the sched info for the given CPU, resizing the vector if necessary.
-  PendingSchedInfo* PendingSchedByCPU(uint32_t cpu) {
-    if (PERFETTO_UNLIKELY(cpu >= pending_sched_per_cpu_.size())) {
-      pending_sched_per_cpu_.resize(cpu + 1);
+  PendingSchedInfo* PendingSchedByCPU(UniqueCpu ucpu) {
+    auto& pending_sched = pending_sched_per_cpu_[ucpu.machine];
+    if (PERFETTO_UNLIKELY(ucpu.cpu >= pending_sched.size())) {
+      pending_sched.resize(ucpu.cpu + 1);
     }
-    return &pending_sched_per_cpu_[cpu];
+    return &pending_sched[ucpu.cpu];
   }
 
   static constexpr uint8_t kSchedSwitchMaxFieldId = 7;

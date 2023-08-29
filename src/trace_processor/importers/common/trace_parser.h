@@ -31,6 +31,7 @@ struct SystraceLine;
 struct InlineSchedWaking;
 struct TracePacketData;
 struct TrackEventData;
+struct UniqueCpu;
 
 class TraceParser {
  public:
@@ -43,9 +44,9 @@ class TraceParser {
   virtual void ParseTrackEvent(int64_t, TrackEventData);
   virtual void ParseSystraceLine(int64_t, SystraceLine);
 
-  virtual void ParseFtraceEvent(uint32_t, int64_t, TracePacketData);
-  virtual void ParseInlineSchedSwitch(uint32_t, int64_t, InlineSchedSwitch);
-  virtual void ParseInlineSchedWaking(uint32_t, int64_t, InlineSchedWaking);
+  virtual void ParseFtraceEvent(UniqueCpu, int64_t, TracePacketData);
+  virtual void ParseInlineSchedSwitch(UniqueCpu, int64_t, InlineSchedSwitch);
+  virtual void ParseInlineSchedWaking(UniqueCpu, int64_t, InlineSchedWaking);
 };
 
 }  // namespace trace_processor
