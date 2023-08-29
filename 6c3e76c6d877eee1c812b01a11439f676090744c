@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d57982c2_95f50f0f",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T15:54:51Z",
+      "side": 1,
+      "message": "I originally thought I had to use 4 bytes as well, but it turns out it\u0027s just the current behavior of the producer.\n\nThe service uses 4 bytes as the maximum varint length, but it accepts shorter sizes:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/tracing/core/trace_buffer.cc;l\u003d832-840;drc\u003df342257e38b318456d75aeec6f063ed61a5ff415\n\nIt turns out that this code has been like this since 2018.\n\nThe shared_memory_abi header mentions that the varint size can be up to 4 bytes:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/ext/tracing/core/shared_memory_abi.h;l\u003d257;drc\u003dc51f3b483db447a703f0addfe59bf3f4916fad68\n\nThere\u0027s one mention of the header, being exactly 4 bytes and I\u0027m changing it in this commit.\n\nThat said I could easily write 4 bytes instead, it\u0027s an easy enough change.\n\nUp to you",
+      "parentUuid": "63a01578_84354e9b",
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4806cea_37f123dc",
         "filename": "src/tracing/core/trace_writer_impl.cc",
         "patchSetId": 2
@@ -48,6 +66,30 @@
       "writtenOn": "2023-08-25T08:09:58Z",
       "side": 1,
       "message": "How do we get here with already inflated count? It seems that we should avoid that -- otherwise it would suggest that the cur_packet_ we finalized above was already \"ready\" to be scraped by the service before finalization.\n\nOr is this because we can call FinishTracePacket() multiple times for the same packet? If so, should we guard against that more explicitly (e.g. early out if cur_packet_ isn\u0027t valid)?",
+      "range": {
+        "startLine": 408,
+        "startChar": 31,
+        "endLine": 408,
+        "endChar": 64
+      },
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48ea9cf_01e85575",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T15:54:51Z",
+      "side": 1,
+      "message": "\u003e Or is this because we can call FinishTracePacket() multiple times for the same packet?\n\nRight, I\u0027m trying to protect against users that call FinishTracePacket() multiple times.\n\n\u003e If so, should we guard against that more explicitly (e.g. early out if cur_packet_ isn\u0027t valid)?\n\ncur_packet_ is always !\u003d nullptr, I don\u0027t think we need any other changes to this code (but please let me know if you see any problems with this).\n\nAnyway, I changed the tests to cover multiple FinishTracePacket() calls.",
+      "parentUuid": "b4806cea_37f123dc",
       "range": {
         "startLine": 408,
         "startChar": 31,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f3e279_92e8f9be",
+        "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T15:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6533494a_b92ad098",
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f2d6775_72424299",
@@ -88,6 +148,24 @@
       "writtenOn": "2023-08-25T08:09:58Z",
       "side": 1,
       "message": "Should we check here that the second packet is a \"valid\" empty packet?",
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b6ece04_68bbd827",
+        "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-08-29T15:54:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2d6775_72424299",
       "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
