@@ -26,6 +26,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/string_writer.h"
+#include "perfetto/ext/base/utils.h"
 #include "perfetto/ext/base/uuid.h"
 
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -70,6 +71,7 @@ ProtoTraceParser::~ProtoTraceParser() = default;
 void ProtoTraceParser::ParseTracePacket(int64_t ts, TracePacketData data) {
   const TraceBlobView& blob = data.packet;
   protos::pbzero::TracePacket::Decoder packet(blob.data(), blob.length());
+
   // TODO(eseckler): Propagate statuses from modules.
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
@@ -111,11 +113,11 @@ void ProtoTraceParser::ParseTrackEvent(int64_t ts, TrackEventData data) {
   context_->args_tracker->Flush();
 }
 
-void ProtoTraceParser::ParseFtraceEvent(uint32_t cpu,
+void ProtoTraceParser::ParseFtraceEvent(UniqueCpu ucpu,
                                         int64_t ts,
                                         TracePacketData data) {
   PERFETTO_DCHECK(context_->ftrace_module);
-  context_->ftrace_module->ParseFtraceEventData(cpu, ts, data);
+  context_->ftrace_module->ParseFtraceEventData(ucpu, ts, data);
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so
@@ -123,11 +125,11 @@ void ProtoTraceParser::ParseFtraceEvent(uint32_t cpu,
   context_->args_tracker->Flush();
 }
 
-void ProtoTraceParser::ParseInlineSchedSwitch(uint32_t cpu,
+void ProtoTraceParser::ParseInlineSchedSwitch(UniqueCpu ucpu,
                                               int64_t ts,
                                               InlineSchedSwitch data) {
   PERFETTO_DCHECK(context_->ftrace_module);
-  context_->ftrace_module->ParseInlineSchedSwitch(cpu, ts, data);
+  context_->ftrace_module->ParseInlineSchedSwitch(ucpu, ts, data);
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so
@@ -135,11 +137,11 @@ void ProtoTraceParser::ParseInlineSchedSwitch(uint32_t cpu,
   context_->args_tracker->Flush();
 }
 
-void ProtoTraceParser::ParseInlineSchedWaking(uint32_t cpu,
+void ProtoTraceParser::ParseInlineSchedWaking(UniqueCpu ucpu,
                                               int64_t ts,
                                               InlineSchedWaking data) {
   PERFETTO_DCHECK(context_->ftrace_module);
-  context_->ftrace_module->ParseInlineSchedWaking(cpu, ts, data);
+  context_->ftrace_module->ParseInlineSchedWaking(ucpu, ts, data);
 
   // TODO(lalitm): maybe move this to the flush method in the trace processor
   // once we have it. This may reduce performance in the ArgsTracker though so

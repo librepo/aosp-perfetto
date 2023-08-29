@@ -19,6 +19,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
 #include "src/trace_processor/storage/stats.h"
@@ -77,6 +78,7 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(
         "of trace corruption",
         cpu, kMaxCpuCount);
   }
+  UniqueCpu ucpu(cpu, state->machine_id());
 
   ClockTracker::ClockId clock_id;
   switch (decoder.ftrace_clock()) {
@@ -104,18 +106,18 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(
   }
 
   if (decoder.has_compact_sched()) {
-    TokenizeFtraceCompactSched(cpu, clock_id, decoder.compact_sched());
+    TokenizeFtraceCompactSched(ucpu, clock_id, decoder.compact_sched());
   }
 
   for (auto it = decoder.event(); it; ++it) {
-    TokenizeFtraceEvent(cpu, clock_id, bundle.slice(it->data(), it->size()),
+    TokenizeFtraceEvent(ucpu, clock_id, bundle.slice(it->data(), it->size()),
                         state);
   }
   return base::OkStatus();
 }
 
 PERFETTO_ALWAYS_INLINE
-void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
+void FtraceTokenizer::TokenizeFtraceEvent(UniqueCpu ucpu,
                                           ClockTracker::ClockId clock_id,
                                           TraceBlobView event,
                                           PacketSequenceState* state) {
@@ -159,12 +161,12 @@ void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
     DlogWithLimit(timestamp.status());
     return;
   }
-  context_->sorter->PushFtraceEvent(cpu, *timestamp, std::move(event),
+  context_->sorter->PushFtraceEvent(ucpu, *timestamp, std::move(event),
                                     state->current_generation());
 }
 
 PERFETTO_ALWAYS_INLINE
-void FtraceTokenizer::TokenizeFtraceCompactSched(uint32_t cpu,
+void FtraceTokenizer::TokenizeFtraceCompactSched(UniqueCpu ucpu,
                                                  ClockTracker::ClockId clock_id,
                                                  protozero::ConstBytes packet) {
   FtraceEventBundle::CompactSched::Decoder compact_sched(packet);
@@ -177,12 +179,12 @@ void FtraceTokenizer::TokenizeFtraceCompactSched(uint32_t cpu,
     string_table.push_back(value);
   }
 
-  TokenizeFtraceCompactSchedSwitch(cpu, clock_id, compact_sched, string_table);
-  TokenizeFtraceCompactSchedWaking(cpu, clock_id, compact_sched, string_table);
+  TokenizeFtraceCompactSchedSwitch(ucpu, clock_id, compact_sched, string_table);
+  TokenizeFtraceCompactSchedWaking(ucpu, clock_id, compact_sched, string_table);
 }
 
 void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
-    uint32_t cpu,
+    UniqueCpu ucpu,
     ClockTracker::ClockId clock_id,
     const FtraceEventBundle::CompactSched::Decoder& compact,
     const std::vector<StringId>& string_table) {
@@ -220,7 +222,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
       DlogWithLimit(timestamp.status());
       return;
     }
-    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
+    context_->sorter->PushInlineFtraceEvent(ucpu, *timestamp, event);
   }
 
   // Check that all packed buffers were decoded correctly, and fully.
@@ -231,7 +233,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedSwitch(
 }
 
 void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
-    uint32_t cpu,
+    UniqueCpu ucpu,
     ClockTracker::ClockId clock_id,
     const FtraceEventBundle::CompactSched::Decoder& compact,
     const std::vector<StringId>& string_table) {
@@ -276,7 +278,7 @@ void FtraceTokenizer::TokenizeFtraceCompactSchedWaking(
       DlogWithLimit(timestamp.status());
       return;
     }
-    context_->sorter->PushInlineFtraceEvent(cpu, *timestamp, event);
+    context_->sorter->PushInlineFtraceEvent(ucpu, *timestamp, event);
   }
 
   // Check that all packed buffers were decoded correctly, and fully.

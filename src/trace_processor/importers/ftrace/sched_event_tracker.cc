@@ -63,12 +63,13 @@ SchedEventTracker::SchedEventTracker(TraceProcessorContext* context)
 
   // Pre-allocate space for 128 CPUs, which should be enough for most hosts.
   // It's OK if this number is too small, the vector will be grown on-demand.
-  pending_sched_per_cpu_.reserve(128);
+  // It's done for the default machine.
+  pending_sched_per_cpu_[base::kDefaultMachineID].reserve(128);
 }
 
 SchedEventTracker::~SchedEventTracker() = default;
 
-void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
+void SchedEventTracker::PushSchedSwitch(UniqueCpu ucpu,
                                         int64_t ts,
                                         uint32_t prev_pid,
                                         base::StringView prev_comm,
@@ -94,7 +95,7 @@ void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
 
   // First use this data to close the previous slice.
   bool prev_pid_match_prev_next_pid = false;
-  auto* pending_sched = PendingSchedByCPU(cpu);
+  auto* pending_sched = PendingSchedByCPU(ucpu);
   uint32_t pending_slice_idx = pending_sched->pending_slice_storage_idx;
   StringId prev_state_string_id = TaskStateToStringId(prev_state);
   if (prev_state_string_id == kNullStringId) {
@@ -118,7 +119,7 @@ void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
       prev_pid, prev_comm_id, ThreadNamePriority::kFtrace);
 
   auto new_slice_idx = AddRawEventAndStartSlice(
-      cpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
+      ucpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
       next_utid, next_pid, next_comm_id, next_prio);
 
   // Finally, update the info for the next sched switch on this CPU.
@@ -129,10 +130,10 @@ void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
 
   // Update the ThreadState table.
   ThreadStateTracker::GetOrCreate(context_)->PushSchedSwitchEvent(
-      ts, cpu, prev_utid, prev_state_string_id, next_utid);
+      ts, ucpu, prev_utid, prev_state_string_id, next_utid);
 }
 
-void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
+void SchedEventTracker::PushSchedSwitchCompact(UniqueCpu ucpu,
                                                int64_t ts,
                                                int64_t prev_state,
                                                uint32_t next_pid,
@@ -152,7 +153,7 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
   UniqueTid next_utid = context_->process_tracker->UpdateThreadName(
       next_pid, next_comm_id, ThreadNamePriority::kFtrace);
 
-  auto* pending_sched = PendingSchedByCPU(cpu);
+  auto* pending_sched = PendingSchedByCPU(ucpu);
 
   // If we're processing the first compact event for this cpu, don't start a
   // slice since we're missing the "prev_*" fields. The successive events will
@@ -193,7 +194,7 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
           kNullStringId);
 
   auto new_slice_idx = AddRawEventAndStartSlice(
-      cpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
+      ucpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
       next_utid, next_pid, next_comm_id, next_prio);
 
   // Finally, update the info for the next sched switch on this CPU.
@@ -204,12 +205,12 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
 
   // Update the ThreadState table.
   ThreadStateTracker::GetOrCreate(context_)->PushSchedSwitchEvent(
-      ts, cpu, prev_utid, prev_state_string_id, next_utid);
+      ts, ucpu, prev_utid, prev_state_string_id, next_utid);
 }
 
 // Processes a sched_waking that was decoded from a compact representation,
 // adding to the raw and instants tables.
-void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
+void SchedEventTracker::PushSchedWakingCompact(UniqueCpu ucpu,
                                                int64_t ts,
                                                uint32_t wakee_pid,
                                                uint16_t target_cpu,
@@ -232,7 +233,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
   // events for this cpu yet.
   // Note that if sched_switch wasn't enabled, we will have to skip all
   // compact waking events.
-  auto* pending_sched = PendingSchedByCPU(cpu);
+  auto* pending_sched = PendingSchedByCPU(ucpu);
   if (pending_sched->last_utid == std::numeric_limits<UniqueTid>::max()) {
     context_->storage->IncrementStats(stats::compact_sched_waking_skipped);
     return;
@@ -243,9 +244,10 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
     tables::FtraceEventTable::Row row;
     row.ts = ts;
     row.name = sched_waking_id_;
-    row.cpu = cpu;
+    row.cpu = ucpu.cpu;
     row.utid = curr_utid;
     row.common_flags = common_flags;
+    row.machine = ucpu.machine;
 
     // Add an entry to the raw table.
     RawId id = context_->storage->mutable_ftrace_event_table()->Insert(row).id;
@@ -269,7 +271,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
 }
 
 PERFETTO_ALWAYS_INLINE
-uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
+uint32_t SchedEventTracker::AddRawEventAndStartSlice(UniqueCpu ucpu,
                                                      int64_t ts,
                                                      UniqueTid prev_utid,
                                                      uint32_t prev_pid,
@@ -284,7 +286,13 @@ uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
     // Push the raw event - this is done as the raw ftrace event codepath does
     // not insert sched_switch.
     RawId id = context_->storage->mutable_ftrace_event_table()
-                   ->Insert({ts, sched_switch_id_, cpu, prev_utid})
+                   ->Insert({ts,
+                             sched_switch_id_,
+                             ucpu.cpu,
+                             prev_utid,
+                             {},
+                             {},
+                             ucpu.machine})
                    .id;
 
     // Note: this ordering is important. The events should be pushed in the same
@@ -310,8 +318,8 @@ uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
   // just switched to. Set the duration to -1, to indicate that the event is not
   // finished. Duration will be updated later after event finish.
   auto* sched = context_->storage->mutable_sched_slice_table();
-  auto row_and_id = sched->Insert(
-      {ts, /* duration */ -1, cpu, next_utid, kNullStringId, next_prio});
+  auto row_and_id = sched->Insert({ts, /* duration */ -1, ucpu.cpu, next_utid,
+                                   kNullStringId, next_prio, ucpu.machine});
   SchedId sched_id = row_and_id.id;
   return *sched->id().IndexOf(sched_id);
 }

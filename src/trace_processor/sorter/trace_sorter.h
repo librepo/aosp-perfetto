@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "perfetto/ext/base/circular_queue.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
@@ -127,18 +128,19 @@ class TraceSorter {
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTrackEvent, id);
   }
 
-  inline void PushFtraceEvent(uint32_t cpu,
+  inline void PushFtraceEvent(UniqueCpu ucpu,
                               int64_t timestamp,
                               TraceBlobView tbv,
                               RefPtr<PacketSequenceStateGeneration> state) {
+    // TODO(chinglinyu): remove the default value of machine_id.
     TraceTokenBuffer::Id id =
         token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
-    auto* queue = GetQueue(cpu + 1);
+    auto* queue = GetQueue(ucpu.machine, ucpu.cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kFtraceEvent, id);
     UpdateAppendMaxTs(queue);
   }
 
-  inline void PushInlineFtraceEvent(uint32_t cpu,
+  inline void PushInlineFtraceEvent(UniqueCpu ucpu,
                                     int64_t timestamp,
                                     InlineSchedSwitch inline_sched_switch) {
     // TODO(rsavitski): if a trace has a mix of normal & "compact" events
@@ -150,17 +152,17 @@ class TraceSorter {
     // // instead.
     TraceTokenBuffer::Id id =
         token_buffer_.Append(std::move(inline_sched_switch));
-    auto* queue = GetQueue(cpu + 1);
+    auto* queue = GetQueue(ucpu.machine, ucpu.cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kInlineSchedSwitch, id);
     UpdateAppendMaxTs(queue);
   }
 
-  inline void PushInlineFtraceEvent(uint32_t cpu,
+  inline void PushInlineFtraceEvent(UniqueCpu ucpu,
                                     int64_t timestamp,
                                     InlineSchedWaking inline_sched_waking) {
     TraceTokenBuffer::Id id =
         token_buffer_.Append(std::move(inline_sched_waking));
-    auto* queue = GetQueue(cpu + 1);
+    auto* queue = GetQueue(ucpu.machine, ucpu.cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kInlineSchedWaking, id);
     UpdateAppendMaxTs(queue);
   }
@@ -168,10 +170,13 @@ class TraceSorter {
   void ExtractEventsForced() {
     BumpAllocator::AllocId end_id = token_buffer_.PastTheEndAllocId();
     SortAndExtractEventsUntilAllocId(end_id);
-    for (const auto& queue : queues_) {
-      PERFETTO_DCHECK(queue.events_.empty());
+    for (auto it = queues_.GetIterator(); it; ++it) {
+      auto& queues = it.value();
+      for (const auto& queue : queues) {
+        PERFETTO_DCHECK(queue.events_.empty());
+      }
+      queues.clear();
     }
-    queues_.clear();
 
     alloc_id_for_extraction_ = end_id;
     flushes_since_extraction_ = 0;
@@ -297,16 +302,19 @@ class TraceSorter {
 
   void SortAndExtractEventsUntilAllocId(BumpAllocator::AllocId alloc_id);
 
-  inline Queue* GetQueue(size_t index) {
-    if (PERFETTO_UNLIKELY(index >= queues_.size()))
-      queues_.resize(index + 1);
-    return &queues_[index];
+  inline Queue* GetQueue(uint32_t machine_id, size_t index) {
+    auto& queues = queues_[machine_id];
+    if (PERFETTO_UNLIKELY(index >= queues.size()))
+      queues.resize(index + 1);
+    return &queues[index];
   }
 
   inline void AppendNonFtraceEvent(int64_t ts,
                                    TimestampedEvent::Type event_type,
-                                   TraceTokenBuffer::Id id) {
-    Queue* queue = GetQueue(0);
+                                   TraceTokenBuffer::Id id,
+                                   uint32_t machine_id = 0) {
+    // TODO(chinglinyu): remove the default machine ID value.
+    Queue* queue = GetQueue(machine_id, 0);
     queue->Append(ts, event_type, id);
     UpdateAppendMaxTs(queue);
   }
@@ -316,9 +324,11 @@ class TraceSorter {
   }
 
   void ParseTracePacket(const TimestampedEvent&);
-  void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
+  void ParseFtracePacket(UniqueCpu ucpu, const TimestampedEvent&);
 
-  void MaybeExtractEvent(size_t queue_idx, const TimestampedEvent&);
+  void MaybeExtractEvent(base::MachineID machine_id,
+                         size_t queue_idx,
+                         const TimestampedEvent&);
   void ExtractAndDiscardTokenizedObject(const TimestampedEvent& event);
 
   TraceTokenBuffer::Id GetTokenBufferId(const TimestampedEvent& event) {
@@ -345,10 +355,14 @@ class TraceSorter {
   // extraction.
   uint32_t flushes_since_extraction_ = 0;
 
-  // queues_[0] is the general (non-ftrace) queue.
-  // queues_[1] is the ftrace queue for CPU(0).
-  // queues_[x] is the ftrace queue for CPU(x - 1).
-  std::vector<Queue> queues_;
+  // queues_ is a map keyed by machine ID (0 the default as the host).
+  // queues_[0][0] is the general (non-ftrace) queue of the host.
+  // queues_[0][1] is the ftrace queue for CPU(0) of the host.
+  // queues_[0][x] is the ftrace queue for CPU(x - 1) of the host.
+  // queues_[1][0] is the general (non-ftrace) queue of guest 1.
+  // queues_[1][1] is the ftrace queue for CPU(0) of guest 1.
+  // queues_[1][x] is the ftrace queue for CPU(x - 1) of guest 1.
+  base::FlatHashMap<uint32_t, std::vector<Queue>> queues_;
 
   // max(e.ts for e appended to the sorter)
   int64_t append_max_ts_ = 0;
