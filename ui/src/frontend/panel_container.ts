@@ -91,6 +91,8 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
   private ctx?: CanvasRenderingContext2D;
 
+  private glCanvas?: HTMLCanvasElement;
+
   private trash: Trash;
 
   get canvasOverdrawFactor() {
@@ -184,6 +186,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       perfDisplay.removeContainer(this);
     });
   }
+  private gl?: WebGL2RenderingContext;
 
   oncreate({dom}: m.CVnodeDOM<Attrs>) {
     // Save the canvas context in the state.
@@ -193,6 +196,21 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       throw Error('Cannot create canvas context');
     }
     this.ctx = ctx;
+
+    const webglCanvas = document.createElement('canvas');
+    this.glCanvas = webglCanvas;
+
+    // DO_NOT_SUBMIT: WebGL rendering is experimental.
+    this.gl = webglCanvas.getContext('webgl2') ?? undefined;
+
+    if (this.gl) {
+      const gl = this.gl;
+
+      gl.enable(gl.BLEND);
+      gl.blendEquation(gl.FUNC_ADD);
+      gl.blendFuncSeparate(
+          gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    }
 
     this.readParentSizeFromDom(dom);
     this.readPanelHeightsFromDom(dom);
@@ -314,6 +332,14 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     ctx.canvas.width = this.parentWidth * dpr;
     ctx.canvas.height = this.canvasHeight * dpr;
     ctx.scale(dpr, dpr);
+
+    const glCanvas = assertExists(this.glCanvas);
+    glCanvas.width = this.parentWidth * dpr;
+    glCanvas.height = this.canvasHeight * dpr;
+
+    if (this.gl) {
+      this.gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
   }
 
   private repositionCanvas() {
@@ -375,12 +401,19 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
   private redrawCanvas() {
     const redrawStart = debugNow();
+
     if (!this.ctx) return;
     this.ctx.clearRect(0, 0, this.parentWidth, this.canvasHeight);
     const canvasYStart =
         Math.floor(this.scrollTop - this.getCanvasOverdrawHeightPerSide());
 
     this.handleAreaSelection();
+
+    if (this.gl) {
+      const gl = this.gl;
+      gl.clearColor(0.0, 0.0, 0.0, 0.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
 
     let panelYStart = 0;
     let totalOnCanvas = 0;
@@ -411,11 +444,16 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       clipRect.rect(0, 0, size.width, size.height);
       this.ctx.clip(clipRect);
       const beforeRender = debugNow();
-      panel.state.renderCanvas(this.ctx, size, panel);
+      const offset = {x: 0, y: yStartOnCanvas};
+      panel.state.renderCanvas(this.ctx, this.gl, size, offset, panel);
       this.updatePanelStats(
           i, panel.state, debugNow() - beforeRender, this.ctx, size);
       this.ctx.restore();
       panelYStart += panelHeight;
+    }
+
+    if (this.glCanvas && this.gl) {
+      this.ctx.drawImage(this.glCanvas, 0, 0);
     }
 
     this.drawTopLayerOnCanvas();
