@@ -16,6 +16,23 @@
       "message": "Will verify that this passes the presubmits, and submit once https://chromium-review.googlesource.com/c/chromium/src/+/4824108 is landed.",
       "revId": "3a53b3d241a6cd95f92e3135194d70402c5b0a0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75f2182_e483e791",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-30T13:21:24Z",
+      "side": 1,
+      "message": "Isn\u0027t the source of truth for this file also in chromium?",
+      "revId": "3a53b3d241a6cd95f92e3135194d70402c5b0a0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
