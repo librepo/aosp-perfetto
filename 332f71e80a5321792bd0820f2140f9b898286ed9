@@ -22,6 +22,30 @@
       },
       "revId": "332f71e80a5321792bd0820f2140f9b898286ed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3448cbe1_f1bd6f3f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/anrs.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1898965
+      },
+      "writtenOn": "2023-08-30T15:31:59Z",
+      "side": 1,
+      "message": "These are parsed directly out of the counter -- it\u0027s not",
+      "parentUuid": "881bfa87_a2ea7605",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "332f71e80a5321792bd0820f2140f9b898286ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
