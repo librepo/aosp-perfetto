@@ -22,6 +22,30 @@
       },
       "revId": "7ab6e878a4191d22c202251fb7e79949dbb91dd0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c766e6b8_64b6e9fa",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-30T11:40:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b186c725_5425fd4c",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "7ab6e878a4191d22c202251fb7e79949dbb91dd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
