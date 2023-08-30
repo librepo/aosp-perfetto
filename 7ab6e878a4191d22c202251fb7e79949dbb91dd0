@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b186c725_5425fd4c",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-30T10:57:09Z",
+      "side": 1,
+      "message": "[00:00:17] SELECT IMPORT is deprecated in trace processor. Use INCLUDE PERFETTO MODULE instead.\n[00:00:17] Offending file: /ci/ramdisk/src/src/trace_processor/metrics/sql/chrome/chrome_scroll_jank_v3.sql",
+      "range": {
+        "startLine": 16,
+        "startChar": 7,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "7ab6e878a4191d22c202251fb7e79949dbb91dd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
