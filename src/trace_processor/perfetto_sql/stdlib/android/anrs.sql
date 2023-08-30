@@ -1,5 +1,5 @@
 --
--- Copyright 2022 The Android Open Source Project
+-- Copyright 2023 The Android Open Source Project
 --
 -- Licensed under the Apache License, Version 2.0 (the "License");
 -- you may not use this file except in compliance with the License.
@@ -12,10 +12,16 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
+--
 
--- One row per ANR that occurred in the trace.
-DROP TABLE IF EXISTS android_anr_anrs;
-CREATE PERFETTO TABLE android_anr_anrs AS
+-- List of all ANRs that occurred in the trace (one row per ANR).
+--
+-- @column process_name  Name of the process that triggered the ANR.
+-- @column pid           PID of the process that triggered the ANR.
+-- @column error_id      UUID of the ANR (generated on the platform).
+-- @column ts            Timestamp of the ANR.
+-- @column subject       Subject line of the ANR.
+CREATE VIEW android_anrs AS
 -- Process and PID that ANRed.
 WITH anr_process AS (
   SELECT
@@ -24,6 +30,7 @@ WITH anr_process AS (
     -- v2: "ErrorId:<process_name> <pid>#<UUID>"
     STR_SPLIT(SUBSTR(STR_SPLIT(process_counter_track.name, '#', 0), 9), ' ', 0) AS process_name,
     CAST(STR_SPLIT(SUBSTR(STR_SPLIT(process_counter_track.name, '#', 0), 9), ' ', 1) AS INT32) AS pid,
+    upid,
     STR_SPLIT(process_counter_track.name, '#', 1) AS error_id,
     counter.ts
   FROM process_counter_track
@@ -45,6 +52,12 @@ anr_subject AS (
   WHERE process_counter_track.name GLOB 'Subject(for ErrorId *'
   AND process.name = 'system_server'
 )
-SELECT *
+SELECT
+    process_name,
+    pid,
+    upid,
+    error_id,
+    ts,
+    subject
 FROM anr_process
 LEFT JOIN anr_subject USING (error_id);
