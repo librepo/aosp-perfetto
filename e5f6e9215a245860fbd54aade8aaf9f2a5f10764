@@ -16,6 +16,24 @@
       "message": "Hi team, I believe I\u0027ll need to move the sql changes to Chromium as the source of truth for stdlib/chrome, so will make the revisions here and update accordingly, thanks!",
       "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa816245_2399d50a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-30T11:01:48Z",
+      "side": 1,
+      "message": "It might make sense to try and think of this as two things.\n\nWhat is stdlib worthy (as in other people will want to use it)\n\nAnd what is UI related. And perhaps add a stdlib/ui/chrome section? I don\u0027t think it makes sense for scripts that just exist for the UI to have to go through chromium.\n\nHowever scripts like the deltas might be useful even outside of the UI for example and those make sense in the chrome stdlib.",
+      "parentUuid": "28e4cb3a_83cfca77",
+      "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
