@@ -94,6 +94,30 @@
       },
       "revId": "332f71e80a5321792bd0820f2140f9b898286ed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25fb90f9_88c1f222",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/anrs.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-08-30T16:00:52Z",
+      "side": 1,
+      "message": "\u003e Will the process table always be guaranteed to contain all processes that were running on device for the duration of the trace?\n\nNo (it will on reasonably configured traces, but always is a much stronger guarantee). It really boils down to how you expect this to be consumed (should I be picking this process name vs the one from the process table? or it doesn\u0027t matter?). Up to you",
+      "parentUuid": "3d8d57fb_4f9d230e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "332f71e80a5321792bd0820f2140f9b898286ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
