@@ -70,6 +70,30 @@
       },
       "revId": "332f71e80a5321792bd0820f2140f9b898286ed9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c328c398_96fbcb35",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/anrs.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1898965
+      },
+      "writtenOn": "2023-08-30T16:00:32Z",
+      "side": 1,
+      "message": "Also ANRs from T do not contain the pid in the counter. If we don\u0027t include these columns information about ANRs will be lost.",
+      "parentUuid": "3d8d57fb_4f9d230e",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "332f71e80a5321792bd0820f2140f9b898286ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
