@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "881bfa87_a2ea7605",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/anrs.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-08-30T15:01:26Z",
+      "side": 1,
+      "message": "I am not sure we should be adding these here - instead users should be JOINing with process using upid?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 67
+      },
+      "revId": "332f71e80a5321792bd0820f2140f9b898286ed9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
