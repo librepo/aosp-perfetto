@@ -33,6 +33,24 @@
       "message": "Additionally I have opted to remove the tests, as these keep failing on ASAN - I\u0027m unsure why, perhaps the input trace is too large?\n\nSee error:\n\n \u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\n[00:06:20] \u003d\u003d11439\u003d\u003dERROR: AddressSanitizer: out of memory: allocator is trying to allocate 0x800 bytes\n[00:06:20] \u003d\u003d11439\u003d\u003dFATAL: AddressSanitizer: internal allocator is out of memory trying to allocate 0x5b bytes\n[00:06:20] Command line:\n[00:06:20] out/dist/trace_processor_shell --analyze-trace-proto-content --crop-track-events -q /tmp/tmps_hdy9_3 --perf-file /tmp/tmp9jggmb71 /ci/ramdisk/src/test/data/chrome_input_with_frame_view.pftrace",
       "revId": "4dbfd45e959b62f8929f2d29b88a4999494f08a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3ccace_5af520eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-30T13:58:19Z",
+      "side": 1,
+      "message": "Uploaded a smaller trace with minimum categories enabled, duration of 2 seconds, to verify if the failure is due to the trace size being too large.\n\nSQL changes + tests are now implemented in Chromium at this patch:\nhttps://chromium-review.googlesource.com/c/chromium/src/+/4827222",
+      "parentUuid": "daf47dd6_d8d6d883",
+      "revId": "4dbfd45e959b62f8929f2d29b88a4999494f08a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -52,6 +52,24 @@
       "parentUuid": "aa816245_2399d50a",
       "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c519ac3_5237cd93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-30T13:58:19Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/chromium/src/+/4827222 as the Chromium patch for this.",
+      "parentUuid": "c440aba0_d204a896",
+      "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
