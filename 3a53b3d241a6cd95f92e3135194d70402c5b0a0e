@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be8e416_31a7fec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-30T11:41:09Z",
+      "side": 1,
+      "message": "Will verify that this passes the presubmits, and submit once https://chromium-review.googlesource.com/c/chromium/src/+/4824108 is landed.",
+      "revId": "3a53b3d241a6cd95f92e3135194d70402c5b0a0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
