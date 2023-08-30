@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e4cb3a_83cfca77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-08-30T07:54:56Z",
+      "side": 1,
+      "message": "Hi team, I believe I\u0027ll need to move the sql changes to Chromium as the source of truth for stdlib/chrome, so will make the revisions here and update accordingly, thanks!",
+      "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
