@@ -139,6 +139,9 @@ TraceWriterImpl::TracePacketHandle TraceWriterImpl::NewTracePacket() {
   uint8_t* header = protobuf_stream_writer_.ReserveBytes(kPacketHeaderSize);
   memset(header, 0, kPacketHeaderSize);
   cur_packet_->set_size_field(header);
+  static_assert(sizeof(cur_chunk_.header()->packets) == sizeof(uint16_t), "");
+  cur_packet_->set_chunk_flag(
+      reinterpret_cast<std::atomic<uint16_t>*>(&cur_chunk_.header()->packets));
   last_packet_size_field_ = header;
 
   TracePacketHandle handle(cur_packet_.get());
@@ -226,8 +229,9 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
                            cur_packet_->size_field());
 
       // Reset the size field, since we should not write the current packet's
-      // size anymore after this.
+      // size anymore after this, nor flag it as complete.
       cur_packet_->set_size_field(nullptr);
+      cur_packet_->set_chunk_flag(nullptr);
 
       // We don't set kLastPacketContinuesOnNextChunk or kChunkNeedsPatching on
       // the last chunk, because its last fragment will be discarded anyway.
@@ -251,6 +255,9 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
 
         if (size_field_points_within_chunk)
           nested_msg->set_size_field(nullptr);
+
+        // Only the root message should have the chunk flag set.
+        PERFETTO_DCHECK(nested_msg->chunk_flag() == nullptr);
       }
     } else if (!drop_packets_ && last_packet_size_field_) {
       // If we weren't dropping packets before, we should indicate to the
@@ -352,6 +359,8 @@ protozero::ContiguousMemoryRange TraceWriterImpl::GetNewBuffer() {
   uint8_t* payload_begin = cur_chunk_.payload_begin();
   if (fragmenting_packet_) {
     cur_packet_->set_size_field(payload_begin);
+    cur_packet_->set_chunk_flag(reinterpret_cast<std::atomic<uint16_t>*>(
+        &cur_chunk_.header()->packets));
     last_packet_size_field_ = payload_begin;
     memset(payload_begin, 0, kPacketHeaderSize);
     payload_begin += kPacketHeaderSize;

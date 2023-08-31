@@ -57,6 +57,7 @@ void Message::Reset(ScatteredStreamWriter* stream_writer, MessageArena* arena) {
   arena_ = arena;
   size_ = 0;
   size_field_ = nullptr;
+  chunk_flag_ = nullptr;
   size_already_written_ = 0;
   nested_message_ = nullptr;
   finalized_ = false;
@@ -136,6 +137,9 @@ uint32_t Message::Finalize() {
     handle_->reset_message();
 #endif
 
+  if (chunk_flag_) {
+    chunk_flag_->fetch_or(kChunkFlagOnFinalization, std::memory_order_acq_rel);
+  }
   return size_;
 }
 

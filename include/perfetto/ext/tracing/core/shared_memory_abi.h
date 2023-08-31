@@ -321,6 +321,11 @@ class SharedMemoryABI {
       // if the chunk is marked as kChunkComplete) that need to be patched
       // out-of-band before the chunk can be read.
       kChunkNeedsPatching = 1 << 2,
+
+      // Introduced in v38. This flag is cleared when starting a new packet
+      // (i.e. atomically while |count| is incremented), and set upon
+      // finalization of the protozero message.
+      kLastPacketIsFinalized = 1 << 3,
     };
 
     struct Packets {
@@ -412,6 +417,7 @@ class SharedMemoryABI {
       ChunkHeader* chunk_header = header();
       auto packets = chunk_header->packets.load(std::memory_order_relaxed);
       packets.count++;
+      packets.flags &= ~ChunkHeader::kLastPacketIsFinalized;
       chunk_header->packets.store(packets, std::memory_order_release);
       return packets.count;
     }

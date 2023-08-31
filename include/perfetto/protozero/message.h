@@ -50,6 +50,10 @@ class PERFETTO_EXPORT_COMPONENT Message {
  public:
   friend class MessageHandleBase;
 
+  // See comments in `chunk_flag_`. This is really SharedMemoryAbi's
+  // ChunkHeader::kLastPacketIsFinalized.
+  static constexpr uint16_t kChunkFlagOnFinalization = 1 << (10 + 3);
+
   // The ctor is deliberately a no-op to avoid forwarding args from all
   // subclasses. The real initialization is performed by Reset().
   // Nested messages are allocated via placement new by MessageArena and
@@ -74,6 +78,11 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // message.
   uint8_t* size_field() const { return size_field_; }
   void set_size_field(uint8_t* size_field) { size_field_ = size_field; }
+
+  // Optional. If is_valid() == true, the flag word is OR-ed with
+  // kChunkFlagOnFinalization when finalizing the message.
+  std::atomic<uint16_t>* chunk_flag() const { return chunk_flag_; }
+  void set_chunk_flag(std::atomic<uint16_t>* cf) { chunk_flag_ = cf; }
 
   // This is to deal with case of backfilling the size of a root (non-nested)
   // message which is split into multiple chunks. Upon finalization only the
@@ -225,6 +234,13 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // kMessageLengthFieldSize bytes. When set, the Finalize() method will write
   // the size of proto-encoded message in the pointed memory region.
   uint8_t* size_field_;
+
+  // [optional] Pointer to an aligned 16-bit word. When set, the Finalize()
+  // method will set the 13th bit of the word, which correponds to
+  // SharedMemoryABI::ChunkHeader::kLastPacketIsFinalized.
+  // TODO(primiano): this should probably be moved to RootMessage, as we don't
+  // need this in nested submessages.
+  std::atomic<uint16_t>* chunk_flag_;
 
   // Keeps track of the size of the current message.
   uint32_t size_;
