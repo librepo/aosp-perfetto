@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b504258_68ef0afc",
+        "filename": "src/trace_processor/metrics/sql/android/anr/anrs.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1898965
+      },
+      "writtenOn": "2023-08-31T10:16:04Z",
+      "side": 1,
+      "message": "Extracted to stdlib module in aosp/2733633",
+      "parentUuid": "518c74fa_a5586f86",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 46
+      },
+      "revId": "eae7c180c3b312677e4d78e80fba4a6f6e52533c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e26986b_fff17f9c",
@@ -61,6 +85,30 @@
       "side": 1,
       "message": "If the build / CI does not catch it, it\u0027ll be extremely unlikely this will be consistently followed.",
       "parentUuid": "6e26986b_fff17f9c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "eae7c180c3b312677e4d78e80fba4a6f6e52533c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa4778a_e1c4bc9a",
+        "filename": "src/trace_processor/metrics/sql/android/anr/anrs.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1898965
+      },
+      "writtenOn": "2023-08-31T10:16:04Z",
+      "side": 1,
+      "message": "Removed in aosp/2733633",
+      "parentUuid": "47f0ac94_674923b0",
       "range": {
         "startLine": 18,
         "startChar": 0,
