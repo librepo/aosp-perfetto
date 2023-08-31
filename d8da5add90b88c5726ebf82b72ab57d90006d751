@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "d8da5add90b88c5726ebf82b72ab57d90006d751",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b156ce91_d92924ca",
+        "filename": "include/perfetto/ext/base/threading/util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-31T13:32:53Z",
+      "side": 1,
+      "message": "I\u0027d argue that the name doesn\u0027t work with the returning value. It\u0027s very non obvious why this function would return true or false. It is the most obvious in the usage below in the unittest. \n\nThis is only aesthetic, so feel free to ignore.",
+      "range": {
+        "startLine": 45,
+        "startChar": 12,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "d8da5add90b88c5726ebf82b72ab57d90006d751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c18ebb5d_b93fceae",
+        "filename": "include/perfetto/ext/base/threading/util.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-08-31T13:32:53Z",
+      "side": 1,
+      "message": "worker",
+      "range": {
+        "startLine": 124,
+        "startChar": 70,
+        "endLine": 124,
+        "endChar": 74
+      },
+      "revId": "d8da5add90b88c5726ebf82b72ab57d90006d751",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
