@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63500101_a6a6aa14",
+        "filename": "ui/src/tracks/chrome_scroll_jank/renderer_process_cause.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-08-31T14:59:16Z",
+      "side": 1,
+      "message": "I see because you are using s.trace_id \u003d pt.id makes sense. However There can be multiple VizCompositor threads as well though (if there are multiple chrome instances in the trace) Or if the GPU process died mid trace.Joining will be harder because we won\u0027t have a slice inside that process to use directly.",
+      "parentUuid": "c6b08d2a_e7dc5e97",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53be3291_83992731",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
         "patchSetId": 8
