@@ -128,6 +128,30 @@
       },
       "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b9ecdd_7e826dd9",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-08-31T15:01:07Z",
+      "side": 1,
+      "message": "1)\nYou need to run `tools/gen_all \u003cout directory\u003e` like you did before.\n\n2) It\u0027s fine if your ftrace event does not have trace_begin. You can leave your previous CL as-is. Including a field which does not exist does not cause any problems.",
+      "parentUuid": "0f8540cd_2ab65f7b",
+      "range": {
+        "startLine": 473,
+        "startChar": 11,
+        "endLine": 474,
+        "endChar": 59
+      },
+      "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
