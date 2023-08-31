@@ -104,6 +104,30 @@
       },
       "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f8540cd_2ab65f7b",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1809745
+      },
+      "writtenOn": "2023-08-31T14:56:51Z",
+      "side": 1,
+      "message": "I\u0027ve tried to change but sorry, help me again please\n\n0)\nchanged like your guide, and referred to other sde, mali tracing_mark_write.\n\n1)\ngit cl upload failed like this\n\n$ git cl upload\nThis repo has been enrolled in the stacked changes dogfood.\n`git cl upload` now uploads the current branch and all upstream branches that have un-uploaded updates.\nPatches can now be reapplied with --force:\n`git cl patch --reapply --force`.\nGooglers may visit go/stacked-changes-dogfood for more information.\n\nDepot Tools no longer sets new uploads to \"WIP\". Please update the\n\"Set new changes to \"work in progress\" by default\" checkbox at\nhttps://\u003chost\u003e-review.googlesource.com/settings/\n\nTo opt-out use `export DOGFOOD_STACKED_CHANGES\u003d0`.\nTo hide this message use `export DOGFOOD_STACKED_CHANGES\u003d1`.\nFile bugs at https://bit.ly/3Y6opoI\n\nFound change with 1 commit...\nRunning Python 3 presubmit upload checks ...\nCheckPatchFormatted took \u003e0.5s (0.93s)\nError: protoc not found specific (--protoc PROTOC_PATH)\n** Presubmit ERRORS: 1 **\nPlease run tools/gen_binary_descriptors to update binary descriptors.\n\nPresubmit checks took 2.2s to calculate.\nThere were Python 3 presubmit errors.\n\n\n2) \nAfter changed on 0)\nI\u0027ve also found my ftrace format doesn\u0027t have trace_begin.\nThat is only in sde tracing_mark_write I referred.\nDo I have to remove trace_begin out of the previously merged my commit?\n\naosp/2692206",
+      "parentUuid": "65bdcefb_d2618fb7",
+      "range": {
+        "startLine": 473,
+        "startChar": 11,
+        "endLine": 474,
+        "endChar": 59
+      },
+      "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
