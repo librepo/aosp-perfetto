@@ -90,7 +90,7 @@ SqlSource SqlSource::FromTraceProcessorImplementation(std::string sql) {
 }
 
 std::string SqlSource::AsTraceback(uint32_t offset) const {
-  return root_.AsTraceback(offset);
+  return root_.AsTraceback(offset, /* is_root_node */ true);
 }
 
 std::string SqlSource::AsTracebackForSqliteOffset(
@@ -106,7 +106,7 @@ std::string SqlSource::AsTracebackForSqliteOffset(
 #else
   PERFETTO_CHECK(offset <= sql_.size());
 #endif
-  return root_.AsTraceback(offset);
+  return AsTraceback(offset);
 }
 
 SqlSource SqlSource::Substr(uint32_t offset, uint32_t len) const {
@@ -155,7 +155,8 @@ SqlSource SqlSource::Rewriter::Build() && {
   return orig_;
 }
 
-std::string SqlSource::Node::AsTraceback(uint32_t offset) const {
+std::string SqlSource::Node::AsTraceback(uint32_t offset,
+                                         bool is_root_node) const {
   uint32_t rewritten_skipped = 0;
   uint32_t original_skipped = 0;
   for (const auto& rewrite : rewrites) {
@@ -167,15 +168,19 @@ std::string SqlSource::Node::AsTraceback(uint32_t offset) const {
     if (rewrite.rewritten_start > offset) {
       break;
     }
-    std::string res = SelfTraceback(rewrite.rewritten_start -
-                                    rewritten_skipped + original_skipped);
-    res.append(rewrite.node.AsTraceback(offset - rewrite.rewritten_start));
+    std::string res = SelfTraceback(
+        rewrite.rewritten_start - rewritten_skipped + original_skipped,
+        is_root_node);
+    res.append(
+        rewrite.node.AsTraceback(offset - rewrite.rewritten_start, false));
     return res;
   }
-  return SelfTraceback(offset - rewritten_skipped + original_skipped);
+  return SelfTraceback(offset - rewritten_skipped + original_skipped,
+                       is_root_node);
 }
 
-std::string SqlSource::Node::SelfTraceback(uint32_t offset) const {
+std::string SqlSource::Node::SelfTraceback(uint32_t offset,
+                                           bool is_root_node) const {
   size_t start_idx = offset - std::min<size_t>(128ul, offset);
   if (offset > 0) {
     size_t prev_nl = sql.rfind('\n', offset - 1);
@@ -192,7 +197,7 @@ std::string SqlSource::Node::SelfTraceback(uint32_t offset) const {
   size_t caret_pos = offset - start_idx;
 
   std::string header;
-  if (include_traceback_header) {
+  if (include_traceback_header && is_root_node) {
     header = "Traceback (most recent call last):\n";
   }
 
