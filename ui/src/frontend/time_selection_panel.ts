@@ -136,7 +136,9 @@ export class TimeSelectionPanel extends Panel {
     return m('.time-selection-panel');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, _ctxGl: WebGL2RenderingContext,
+      size: PanelSize) {
     ctx.fillStyle = '#999';
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
 

@@ -22,7 +22,7 @@ import {globals} from '../frontend/globals';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {NewTrackArgs, SliceRect} from '../frontend/track';
 import {TrackButtonAttrs} from '../frontend/track_panel';
-import {TrackLike} from '../public';
+import {TrackContext, TrackLike} from '../public';
 
 export {EngineProxy} from '../common/engine';
 export {
@@ -99,12 +99,13 @@ export class TrackWithControllerAdapter<Config, Data> implements TrackLike {
     this.track.onFullRedraw();
   }
 
-  render(ctx: CanvasRenderingContext2D): void {
+  render(ctx: TrackContext): void {
+    const {ctx2d} = ctx;
     if (this.shouldLoadNewData()) {
-      this.loadData(ctx);
+      this.loadData(ctx2d);
     }
 
-    this.track.renderCanvas(ctx);
+    this.track.renderCanvas(ctx2d);
   }
 
   private loadData(ctx: CanvasRenderingContext2D): void {

@@ -32,7 +32,9 @@ export class TickmarkPanel extends Panel {
     return m('.tickbar');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, _ctxGL: WebGL2RenderingContext,
+      size: PanelSize) {
     const {visibleTimeScale} = globals.frontendLocalState;
 
     ctx.fillStyle = '#999';
