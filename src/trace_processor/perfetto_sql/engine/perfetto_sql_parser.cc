@@ -19,11 +19,14 @@
 #include <algorithm>
 #include <functional>
 #include <optional>
+#include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_tokenizer.h"
 #include "src/trace_processor/util/status_macros.h"
@@ -80,13 +83,21 @@ bool ValidateModuleName(const std::string& name) {
 
 }  // namespace
 
-PerfettoSqlParser::PerfettoSqlParser(SqlSource sql)
-    : tokenizer_(std::move(sql)) {}
+PerfettoSqlParser::PerfettoSqlParser(SqlSource source)
+    : preprocessor_(std::move(source)),
+      tokenizer_(SqlSource::FromTraceProcessorImplementation("")) {}
 
 bool PerfettoSqlParser::Next() {
-  PERFETTO_DCHECK(status_.ok());
+  PERFETTO_CHECK(status_.ok());
+
+  if (!preprocessor_.NextStatement()) {
+    status_ = preprocessor_.status();
+    return false;
+  }
+  tokenizer_.Reset(preprocessor_.statement());
 
   State state = State::kStmtStart;
+<<<<<<< HEAD
   std::optional<Token> first_non_space_token;
   for (Token token = tokenizer_.Next();; token = tokenizer_.Next()) {
     // Space should always be completely ignored by any logic below as it will
@@ -118,10 +129,16 @@ bool PerfettoSqlParser::Next() {
       first_non_space_token = token;
     }
 
+=======
+  for (Token tok = tokenizer_.NextNonWhitespace();;
+       tok = tokenizer_.NextNonWhitespace()) {
+>>>>>>> 848ffa8885 ([DNS] PerfettoSQL macros)
     switch (state) {
       case State::kPassthrough:
-        break;
+        output_statement_ = SqliteSql{preprocessor_.statement()};
+        return true;
       case State::kStmtStart:
+<<<<<<< HEAD
         if (TokenIsSqliteKeyword("create", token)) {
           state = State::kCreate;
         } else if (TokenIsCustomKeyword("include", token)) {
@@ -129,6 +146,10 @@ bool PerfettoSqlParser::Next() {
         } else {
           state = State::kPassthrough;
         }
+=======
+        state = TokenIsSqliteKeyword("create", tok) ? State::kCreate
+                                                    : State::kPassthrough;
+>>>>>>> 848ffa8885 ([DNS] PerfettoSQL macros)
         break;
       case State::kInclude:
         if (TokenIsCustomKeyword("perfetto", token)) {
@@ -146,44 +167,57 @@ bool PerfettoSqlParser::Next() {
                               "Use 'INCLUDE PERFETTO MODULE {include_key}'.");
         }
       case State::kCreate:
-        if (TokenIsSqliteKeyword("trigger", token)) {
+        if (TokenIsSqliteKeyword("trigger", tok)) {
           // TODO(lalitm): add this to the "errors" documentation page
           // explaining why this is the case.
           base::StackString<1024> err(
               "Creating triggers are not supported by trace processor.");
-          return ErrorAtToken(token, err.c_str());
+          return ErrorAtToken(tok, err.c_str());
         }
-        if (TokenIsCustomKeyword("perfetto", token)) {
+        if (TokenIsCustomKeyword("perfetto", tok)) {
           state = State::kCreatePerfetto;
-        } else if (TokenIsSqliteKeyword("or", token)) {
+        } else if (TokenIsSqliteKeyword("or", tok)) {
           state = State::kCreateOr;
         } else {
           state = State::kPassthrough;
         }
         break;
       case State::kCreateOr:
-        state = TokenIsSqliteKeyword("replace", token) ? State::kCreateOrReplace
-                                                       : State::kPassthrough;
+        state = TokenIsSqliteKeyword("replace", tok) ? State::kCreateOrReplace
+                                                     : State::kPassthrough;
         break;
       case State::kCreateOrReplace:
-        state = TokenIsCustomKeyword("perfetto", token)
+        state = TokenIsCustomKeyword("perfetto", tok)
                     ? State::kCreateOrReplacePerfetto
                     : State::kPassthrough;
         break;
       case State::kCreateOrReplacePerfetto:
       case State::kCreatePerfetto:
+<<<<<<< HEAD
         if (TokenIsCustomKeyword("function", token)) {
           return ParseCreatePerfettoFunction(
               state == State::kCreateOrReplacePerfetto, *first_non_space_token);
         }
         if (TokenIsSqliteKeyword("table", token)) {
           return ParseCreatePerfettoTable(*first_non_space_token);
+=======
+        if (TokenIsCustomKeyword("function", tok)) {
+          return ParseCreatePerfettoFunction(state ==
+                                             State::kCreateOrReplacePerfetto);
+        }
+        if (TokenIsSqliteKeyword("table", tok)) {
+          return ParseCreatePerfettoTable();
+>>>>>>> 848ffa8885 ([DNS] PerfettoSQL macros)
+        }
+        if (TokenIsCustomKeyword("macro", tok)) {
+          return ParseCreatePerfettoMacro(state ==
+                                          State::kCreateOrReplacePerfetto);
         }
         base::StackString<1024> err(
-            "Expected 'FUNCTION' or 'TABLE' after 'CREATE PERFETTO', received "
-            "'%*s'.",
-            static_cast<int>(token.str.size()), token.str.data());
-        return ErrorAtToken(token, err.c_str());
+            "Expected 'FUNCTION', 'TABLE' or 'MACRO' after 'CREATE PERFETTO', "
+            "received '%*s'.",
+            static_cast<int>(tok.str.size()), tok.str.data());
+        return ErrorAtToken(tok, err.c_str());
     }
   }
 }
@@ -227,9 +261,14 @@ bool PerfettoSqlParser::ParseCreatePerfettoTable(Token first_non_space_token) {
   }
 
   Token first = tokenizer_.NextNonWhitespace();
+<<<<<<< HEAD
   Token terminal = tokenizer_.NextTerminal();
   statement_ = CreateTable{std::move(name), tokenizer_.Substr(first, terminal)};
   statement_sql_ = tokenizer_.Substr(first_non_space_token, terminal);
+=======
+  output_statement_ = CreateTable{
+      std::move(name), tokenizer_.Substr(first, tokenizer_.NextTerminal())};
+>>>>>>> 848ffa8885 ([DNS] PerfettoSQL macros)
   return true;
 }
 
@@ -294,10 +333,71 @@ bool PerfettoSqlParser::ParseCreatePerfettoFunction(
   }
 
   Token first = tokenizer_.NextNonWhitespace();
+<<<<<<< HEAD
   Token terminal = tokenizer_.NextTerminal();
   statement_ = CreateFunction{replace, std::move(prototype), std::move(ret),
                               tokenizer_.Substr(first, terminal), table_return};
   statement_sql_ = tokenizer_.Substr(first_non_space_token, terminal);
+=======
+  output_statement_ = CreateFunction{
+      replace, std::move(prototype), std::move(ret),
+      tokenizer_.Substr(first, tokenizer_.NextTerminal()), table_return};
+>>>>>>> 848ffa8885 ([DNS] PerfettoSQL macros)
+  return true;
+}
+
+bool PerfettoSqlParser::ParseCreatePerfettoMacro(bool replace) {
+  Token name = tokenizer_.NextNonWhitespace();
+  if (name.token_type != SqliteTokenType::TK_ID) {
+    // TODO(lalitm): add a link to create macro documentation.
+    base::StackString<1024> err("Invalid macro name %.*s",
+                                static_cast<int>(name.str.size()),
+                                name.str.data());
+    return ErrorAtToken(name, err.c_str());
+  }
+
+  // TK_LP == '(' (i.e. left parenthesis).
+  if (Token lp = tokenizer_.NextNonWhitespace();
+      lp.token_type != SqliteTokenType::TK_LP) {
+    // TODO(lalitm): add a link to create macro documentation.
+    return ErrorAtToken(lp, "Malformed macro prototype: '(' expected");
+  }
+
+  SqliteTokenType expectation = SqliteTokenType::TK_ID;
+  std::vector<std::string> args;
+  for (Token tok = tokenizer_.Next();; tok = tokenizer_.Next()) {
+    if (tok.token_type == SqliteTokenType::TK_RP) {
+      break;
+    }
+    if (tok.token_type == SqliteTokenType::TK_SPACE) {
+      continue;
+    }
+    if (tok.token_type != expectation) {
+      // TODO(lalitm): add a link to create macro documentation.
+      return ErrorAtToken(
+          tok,
+          "Malformed macro prototype: only arguments and commas are allowed");
+    }
+    if (tok.token_type == SqliteTokenType::TK_COMMA) {
+      expectation = SqliteTokenType::TK_ID;
+      continue;
+    }
+    PERFETTO_CHECK(tok.token_type == SqliteTokenType::TK_ID);
+    args.emplace_back(tok.str);
+    expectation = SqliteTokenType::TK_COMMA;
+  }
+
+  if (Token as_token = tokenizer_.NextNonWhitespace();
+      !TokenIsSqliteKeyword("as", as_token)) {
+    // TODO(lalitm): add a link to create macro documentation.
+    return ErrorAtToken(as_token, "Expected keyword 'as'");
+  }
+
+  Token first = tokenizer_.NextNonWhitespace();
+  Token tok = tokenizer_.NextTerminal();
+  output_statement_ =
+      CreateMacro{replace, tokenizer_.SubstrToken(name), std::move(args),
+                  tokenizer_.Substr(first, tok)};
   return true;
 }
 

@@ -20,8 +20,11 @@
 #include <optional>
 #include <string_view>
 #include <variant>
+#include <vector>
 
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_tokenizer.h"
 
@@ -58,6 +61,7 @@ class PerfettoSqlParser {
     std::string name;
     SqlSource sql;
   };
+<<<<<<< HEAD
   // Indicates that the specified SQL was a INCLUDE PERFETTO MODULE statement
   // with the following parameter.
   struct Include {
@@ -65,6 +69,13 @@ class PerfettoSqlParser {
   };
   using Statement =
       std::variant<SqliteSql, CreateFunction, CreateTable, Include>;
+=======
+  // Indicates that the specified SQL was a CREATE PERFETTO MACRO statement
+  // with the following parameters.
+  using CreateMacro = PerfettoSqlPreprocessor::Macro;
+  using Statement =
+      std::variant<SqliteSql, CreateFunction, CreateTable, CreateMacro>;
+>>>>>>> 848ffa8885 ([DNS] PerfettoSQL macros)
 
   // Creates a new SQL parser with the a block of PerfettoSQL statements.
   // Concretely, the passed string can contain >1 statement.
@@ -81,8 +92,8 @@ class PerfettoSqlParser {
   // Returns the current statement which was parsed. This function *must not* be
   // called unless |Next()| returned true.
   Statement& statement() {
-    PERFETTO_DCHECK(statement_.has_value());
-    return statement_.value();
+    PERFETTO_DCHECK(output_statement_.has_value());
+    return output_statement_.value();
   }
 
   // Returns the full statement which was parsed. This should return
@@ -94,11 +105,15 @@ class PerfettoSqlParser {
   }
 
   // Returns the error status for the parser. This will be |base::OkStatus()|
-  // until
+  // until an unrecoverable error is encountered.
   const base::Status& status() const { return status_; }
 
+  // Returns the pre-processor backing this parser.
+  PerfettoSqlPreprocessor& preprocessor() { return preprocessor_; }
+
  private:
-  // This cannot be moved because we keep pointers into |sql_| in |tokenizer_|.
+  // This cannot be moved because we keep pointers into |sql_| in
+  // |global_tokenizer_|.
   PerfettoSqlParser(PerfettoSqlParser&&) = delete;
   PerfettoSqlParser& operator=(PerfettoSqlParser&&) = delete;
 
@@ -110,14 +125,23 @@ class PerfettoSqlParser {
 
   bool ParseIncludePerfettoModule(SqliteTokenizer::Token first_non_space_token);
 
+  bool ParseCreatePerfettoMacro(bool replace);
+
   bool ParseArgumentDefinitions(std::string*);
 
   bool ErrorAtToken(const SqliteTokenizer::Token&, const char* error);
 
+  PerfettoSqlPreprocessor preprocessor_;
   SqliteTokenizer tokenizer_;
+
+  std::optional<Statement> output_statement_;
   base::Status status_;
+<<<<<<< HEAD
   std::optional<SqlSource> statement_sql_;
   std::optional<Statement> statement_;
+=======
+  base::FlatHashMap<std::string, CreateMacro> macros_;
+>>>>>>> 848ffa8885 ([DNS] PerfettoSQL macros)
 };
 
 }  // namespace trace_processor
