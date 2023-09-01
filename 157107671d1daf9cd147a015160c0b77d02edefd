@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121fb050_81ef6f7f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-01T14:38:53Z",
+      "side": 1,
+      "message": "I think this function takes a trace_begin parameter here? You should just be able to pass \"false\" here (similar to ParseDpuTracingMarkWrite) below.",
+      "range": {
+        "startLine": 1395,
+        "startChar": 58,
+        "endLine": 1395,
+        "endChar": 59
+      },
+      "revId": "157107671d1daf9cd147a015160c0b77d02edefd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
