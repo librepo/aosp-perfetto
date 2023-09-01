@@ -471,6 +471,19 @@ void ArgsSerializer::SerializeArgs() {
     writer_->AppendString("|");
     WriteValueForField(TMW::kValueFieldNumber, DVW());
     return;
+  } else if (event_name_ == "samsung_tracing_mark_write") {
+    using TMW = protos::pbzero::SamsungTracingMarkWriteFtraceEvent;
+    WriteValueForField(TMW::kTypeFieldNumber, [this](const Variadic& value) {
+      PERFETTO_DCHECK(value.type == Variadic::Type::kUint);
+      writer_->AppendChar(static_cast<char>(value.uint_value));
+    });
+    writer_->AppendString("|");
+    WriteValueForField(TMW::kPidFieldNumber, DVW());
+    writer_->AppendString("|");
+    WriteValueForField(TMW::kNameFieldNumber, DVW());
+    writer_->AppendString("|");
+    WriteValueForField(TMW::kValueFieldNumber, DVW());
+    return;
   } else if (event_name_ == "cgroup_attach_task") {
     using CAT = protos::pbzero::CgroupAttachTaskFtraceEvent;
     WriteArgForField(CAT::kDstRootFieldNumber, DVW());
