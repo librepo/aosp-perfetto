@@ -60,9 +60,18 @@ GROUP BY 1, 2, 3, 4;
 -- of time spent in that state by the main thread of the process being started up.
 CREATE PERFETTO FUNCTION main_thread_time_for_launch_and_state(startup_id INT, state STRING)
 RETURNS INT AS
-SELECT SUM(dur)
-FROM launch_thread_state_dur_sum l
-WHERE l.startup_id = $startup_id AND state GLOB $state AND is_main_thread;
+SELECT
+  CASE
+  -- Return -1 if the state duration is greater than the launch duration(b/295207690)
+  -- to indicate error.
+  WHEN (state_dur > (SELECT dur FROM android_startups s WHERE s.startup_id = $startup_id))
+    THEN -1
+  ELSE state_dur
+  END
+FROM (
+  SELECT SUM(dur) AS state_dur
+  FROM launch_thread_state_dur_sum l
+  WHERE l.startup_id = $startup_id AND state GLOB $state AND is_main_thread);
 
 -- Given a launch id, returns the aggregate sum of time spent in runnable state
 -- by the main thread of the process being started up.
