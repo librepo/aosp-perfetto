@@ -16,6 +16,23 @@
       "message": "Sorry the last patch was completely borked. Should be fixed as you suggested now.",
       "revId": "0d6f6bc3eae669b6bf248284c2405722000386bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaab5140_62c5a9a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-04T18:42:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0d6f6bc3eae669b6bf248284c2405722000386bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
