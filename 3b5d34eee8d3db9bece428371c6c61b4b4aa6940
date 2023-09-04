@@ -87,6 +87,30 @@
       },
       "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f22871a_05b1e9fb",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-04T16:24:57Z",
+      "side": 1,
+      "message": "Significantly more robust, I mean.",
+      "parentUuid": "f1caeadb_9df73233",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
