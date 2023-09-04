@@ -114,7 +114,9 @@ export class NotesPanel extends Panel {
             '');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, _ctxGL: WebGL2RenderingContext,
+      size: PanelSize) {
     let aNoteIsHovered = false;
 
     ctx.fillStyle = '#999';

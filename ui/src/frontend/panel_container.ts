@@ -91,6 +91,8 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
   private ctx?: CanvasRenderingContext2D;
 
+  private glCanvas?: HTMLCanvasElement;
+
   private trash: Trash;
 
   get canvasOverdrawFactor() {
@@ -184,6 +186,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       perfDisplay.removeContainer(this);
     });
   }
+  private gl?: WebGL2RenderingContext;
 
   oncreate({dom}: m.CVnodeDOM<Attrs>) {
     // Save the canvas context in the state.
@@ -192,7 +195,23 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     if (!ctx) {
       throw Error('Cannot create canvas context');
     }
+    ctx.imageSmoothingEnabled = false;
     this.ctx = ctx;
+
+    const webglCanvas = document.createElement('canvas');
+    this.glCanvas = webglCanvas;
+
+    // DO_NOT_SUBMIT: WebGL rendering is experimental.
+    this.gl = webglCanvas.getContext('webgl2') ?? undefined;
+
+    if (this.gl) {
+      const gl = this.gl;
+
+      gl.enable(gl.BLEND);
+      gl.blendEquation(gl.FUNC_ADD);
+      gl.blendFuncSeparate(
+          gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    }
 
     this.readParentSizeFromDom(dom);
     this.readPanelHeightsFromDom(dom);
@@ -314,6 +333,14 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     ctx.canvas.width = this.parentWidth * dpr;
     ctx.canvas.height = this.canvasHeight * dpr;
     ctx.scale(dpr, dpr);
+
+    const glCanvas = assertExists(this.glCanvas);
+    glCanvas.width = this.parentWidth * dpr;
+    glCanvas.height = this.canvasHeight * dpr;
+
+    if (this.gl) {
+      this.gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
   }
 
   private repositionCanvas() {
@@ -375,12 +402,19 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
   private redrawCanvas() {
     const redrawStart = debugNow();
+
     if (!this.ctx) return;
     this.ctx.clearRect(0, 0, this.parentWidth, this.canvasHeight);
     const canvasYStart =
         Math.floor(this.scrollTop - this.getCanvasOverdrawHeightPerSide());
 
     this.handleAreaSelection();
+
+    if (this.gl) {
+      const gl = this.gl;
+      gl.clearColor(0.0, 0.0, 0.0, 0.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
 
     let panelYStart = 0;
     let totalOnCanvas = 0;
@@ -411,9 +445,42 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       clipRect.rect(0, 0, size.width, size.height);
       this.ctx.clip(clipRect);
       const beforeRender = debugNow();
-      panel.state.renderCanvas(this.ctx, size, panel);
-      this.updatePanelStats(
-          i, panel.state, debugNow() - beforeRender, this.ctx, size);
+      const offset = {x: 0, y: yStartOnCanvas};
+      panel.state.renderCanvas(this.ctx, this.gl, size, offset, panel);
+      this.updatePanelStats(panel.state, debugNow() - beforeRender);
+      this.ctx.restore();
+      panelYStart += panelHeight;
+    }
+
+    if (this.glCanvas && this.gl) {
+      this.ctx.save();
+      this.ctx.scale(.5, .5);
+      this.ctx.drawImage(this.glCanvas, 0, 0);
+      this.ctx.restore();
+    }
+
+    panelYStart = 0;
+    for (let i = 0; i < this.panelInfos.length; i++) {
+      const panel = this.panelInfos[i].vnode;
+      const panelHeight = this.panelInfos[i].height;
+      const yStartOnCanvas = panelYStart - canvasYStart;
+
+      if (!isPanelVNode(panel)) {
+        throw new Error('Vnode passed to panel container is not a panel');
+      }
+
+      if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
+        panelYStart += panelHeight;
+        continue;
+      }
+
+      this.ctx.save();
+      this.ctx.translate(0, yStartOnCanvas);
+      const clipRect = new Path2D();
+      const size = {width: this.parentWidth, height: panelHeight};
+      clipRect.rect(0, 0, size.width, size.height);
+      this.ctx.clip(clipRect);
+      this.renderPanelStats(i, panel.state, this.ctx, size);
       this.ctx.restore();
       panelYStart += panelHeight;
     }
@@ -477,9 +544,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     this.ctx.restore();
   }
 
-  private updatePanelStats(
-      panelIndex: number, panel: Panel, renderTime: number,
-      ctx: CanvasRenderingContext2D, size: PanelSize) {
+  private updatePanelStats(panel: Panel, renderTime: number) {
     if (!perfDebug()) return;
     let renderStats = this.panelPerfStats.get(panel);
     if (renderStats === undefined) {
@@ -487,6 +552,13 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       this.panelPerfStats.set(panel, renderStats);
     }
     renderStats.addValue(renderTime);
+  }
+
+  private renderPanelStats(
+      panelIndex: number, panel: Panel, ctx: CanvasRenderingContext2D,
+      size: PanelSize): void {
+    const renderStats = this.panelPerfStats.get(panel);
+    if (renderStats === undefined) return;
 
     const statW = 300;
     ctx.fillStyle = 'hsl(97, 100%, 96%)';
