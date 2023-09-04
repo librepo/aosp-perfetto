@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a52958d1_9aa85780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-09-04T18:40:55Z",
+      "side": 1,
+      "message": "Sorry the last patch was completely borked. Should be fixed as you suggested now.",
+      "revId": "0d6f6bc3eae669b6bf248284c2405722000386bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
