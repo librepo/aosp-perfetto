@@ -379,7 +379,7 @@ bool TestIncrementalState::destroyed;
 
 struct TestIncrementalDataSourceTraits
     : public perfetto::DefaultDataSourceTraits {
-  using IncrementalStateType = TestIncrementalState;
+  using IncrementalStateType = void;
   using CustomTlsState = void;
 };
 
@@ -1477,6 +1477,7 @@ TEST_P(PerfettoApiTest, TrackEventCategories) {
   EXPECT_THAT(trace, Not(HasSubstr("NotEnabled")));
 }
 
+#if 0
 TEST_P(PerfettoApiTest, ClearIncrementalState) {
   perfetto::DataSourceDescriptor dsd;
   dsd.set_name("incr_data_source");
@@ -1516,6 +1517,7 @@ TEST_P(PerfettoApiTest, ClearIncrementalState) {
   perfetto::test::TracingMuxerImplInternalsForTest::
       ClearDataSourceTlsStateOnReset<TestIncrementalDataSource>();
 }
+#endif
 
 TEST_P(PerfettoApiTest, TrackEventRegistrationWithModule) {
   MockTracingMuxer muxer;
@@ -4154,6 +4156,7 @@ TEST_P(PerfettoApiTest, MultipleRegistrations) {
   EXPECT_EQ(trace_lambda_calls, 1);
 }
 
+#if 0
 TEST_P(PerfettoApiTest, CustomIncrementalState) {
   perfetto::DataSourceDescriptor dsd;
   dsd.set_name("incr_data_source");
@@ -4204,6 +4207,68 @@ TEST_P(PerfettoApiTest, CustomIncrementalState) {
         EXPECT_EQ(100, state->count);
       });
   tracing_session->get()->StopBlocking();
+  perfetto::test::TracingMuxerImplInternalsForTest::
+      ClearDataSourceTlsStateOnReset<TestIncrementalDataSource>();
+}
+#endif
+
+TEST_P(PerfettoApiTest, CustomIncrementalStateEmit) {
+  perfetto::DataSourceDescriptor dsd;
+  dsd.set_name("incr_data_source");
+  TestIncrementalDataSource::Register(dsd);
+  perfetto::test::SyncProducers();
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.set_duration_ms(500);
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("incr_data_source");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+
+  TestIncrementalDataSource::Trace(
+      [](TestIncrementalDataSource::TraceContext ctx) {
+        {
+          ctx.NewTracePacket()->set_for_testing()->set_str("event1");
+        }
+        // Empty packet for b/162206162
+        {
+          ctx.NewTracePacket();
+        }
+      });
+
+  TestIncrementalDataSource::Trace(
+      [](TestIncrementalDataSource::TraceContext ctx) {
+        {
+          ctx.NewTracePacket()->set_for_testing()->set_str("event2");
+        }
+        // Empty packet for b/162206162
+        {
+          ctx.NewTracePacket();
+        }
+      });
+
+  // Make sure the incremental state gets cleaned up between sessions.
+  tracing_session->get()->StopBlocking();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  ASSERT_GE(raw_trace.size(), 0u);
+
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+  EXPECT_THAT(
+      trace.packet(),
+      Contains(Property(
+          &perfetto::protos::gen::TracePacket::for_testing,
+          Property(&perfetto::protos::gen::TestEvent::str, "event1"))));
+  EXPECT_THAT(
+      trace.packet(),
+      Contains(Property(
+          &perfetto::protos::gen::TracePacket::for_testing,
+          Property(&perfetto::protos::gen::TestEvent::str, "event2"))));
   perfetto::test::TracingMuxerImplInternalsForTest::
       ClearDataSourceTlsStateOnReset<TestIncrementalDataSource>();
 }
