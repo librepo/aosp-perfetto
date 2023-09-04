@@ -111,6 +111,30 @@
       },
       "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf1394b8_18dfb947",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-09-04T17:07:58Z",
+      "side": 1,
+      "message": "Ah sorry I think I just understood what you meant before about `makeSelection()`. Please see the latest patch.",
+      "parentUuid": "7f22871a_05b1e9fb",
+      "range": {
+        "startLine": 92,
+        "startChar": 4,
+        "endLine": 92,
+        "endChar": 20
+      },
+      "revId": "3b5d34eee8d3db9bece428371c6c61b4b4aa6940",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
