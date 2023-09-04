@@ -22,6 +22,30 @@
       },
       "revId": "157107671d1daf9cd147a015160c0b77d02edefd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1123642b_e376b4e1",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1395,
+      "author": {
+        "id": 1809745
+      },
+      "writtenOn": "2023-09-04T06:22:05Z",
+      "side": 1,
+      "message": "Sorry and yes correct, I looked the build error and added\nfalse /*trace_begin*/,",
+      "parentUuid": "121fb050_81ef6f7f",
+      "range": {
+        "startLine": 1395,
+        "startChar": 58,
+        "endLine": 1395,
+        "endChar": 59
+      },
+      "revId": "157107671d1daf9cd147a015160c0b77d02edefd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
