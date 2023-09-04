@@ -206,7 +206,9 @@ export class TrackGroupPanel extends Panel<Attrs> {
     }
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, _ctxGl: WebGL2RenderingContext,
+      size: PanelSize) {
     const collapsed = this.trackGroupState.collapsed;
 
     ctx.fillStyle = this.backgroundColor;
@@ -224,7 +226,7 @@ export class TrackGroupPanel extends Panel<Attrs> {
     ctx.save();
     ctx.translate(this.shellWidth, 0);
     if (this.summaryTrack) {
-      this.summaryTrack.render(ctx);
+      this.summaryTrack.render({ctx2d: ctx});
     }
     ctx.restore();
 
