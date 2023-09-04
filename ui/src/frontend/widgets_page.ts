@@ -45,6 +45,7 @@ import {Spinner} from './widgets/spinner';
 import {Switch} from './widgets/switch';
 import {TextInput} from './widgets/text_input';
 import {LazyTreeNode, Tree, TreeNode} from './widgets/tree';
+import {TreeTable, TreeTableAttrs} from './widgets/treetable';
 import {VegaView} from './widgets/vega_view';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
@@ -233,7 +234,6 @@ function getExampleData(example: DataExample) {
       throw new Error(`Unhandled case: ${exhaustiveCheck}`);
   }
 }
-
 
 const options: {[key: string]: boolean} = {
   foobar: false,
@@ -474,6 +474,72 @@ class WidgetShowcase implements m.ClassComponent<WidgetShowcaseAttrs> {
         optionElements);
   }
 }
+
+interface File {
+  name: string;
+  size: string;
+  date: string;
+  children?: File[];
+}
+
+const files: File[] = [
+  {
+    name: 'foo',
+    size: '10MB',
+    date: '2023-04-02',
+  },
+  {
+    name: 'bar',
+    size: '123KB',
+    date: '2023-04-08',
+    children: [
+      {
+        name: 'baz',
+        size: '4KB',
+        date: '2023-05-07',
+      },
+      {
+        name: 'qux',
+        size: '18KB',
+        date: '2023-05-28',
+        children: [
+          {
+            name: 'quux',
+            size: '4KB',
+            date: '2023-05-07',
+          },
+          {
+            name: 'corge',
+            size: '18KB',
+            date: '2023-05-28',
+            children: [
+              {
+                name: 'grault',
+                size: '4KB',
+                date: '2023-05-07',
+              },
+              {
+                name: 'garply',
+                size: '18KB',
+                date: '2023-05-28',
+              },
+              {
+                name: 'waldo',
+                size: '87KB',
+                date: '2023-05-02',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: 'fred',
+    size: '8KB',
+    date: '2022-12-27',
+  },
+];
 
 export const WidgetsPage = createPage({
   view() {
@@ -797,6 +863,8 @@ export const WidgetsPage = createPage({
         }),
         m(WidgetShowcase, {
           label: 'Tree',
+          description: `Hierarchical tree with left and right values aligned to
+          a grid.`,
           renderWidget: (opts) => m(
             Tree,
             opts,
@@ -970,6 +1038,22 @@ export const WidgetsPage = createPage({
                 platform: new EnumOption('auto', ['auto', 'Mac', 'PC']),
               },
             }),
+        m(
+          WidgetShowcase, {
+            label: 'TreeTable',
+            description: `Hierarchical tree with multiple columns`,
+            renderWidget: () => {
+              const attrs: TreeTableAttrs<File> = {
+                rows: files,
+                getChildren: (file) => file.children,
+                columns: [
+                  {name: 'Name', getData: (file) => file.name},
+                  {name: 'Size', getData: (file) => file.size},
+                  {name: 'Date', getData: (file) => file.date},
+                ]};
+              return m(TreeTable<File>, attrs);
+            },
+          }),
     );
   },
 });
