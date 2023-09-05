@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fb06e64_1c01d158",
+        "filename": "ui/src/tracks/chrome_scroll_jank/renderer_process_cause.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-05T13:49:40Z",
+      "side": 1,
+      "message": "From discussions off line this should be updated to a stdlib function that\n\n1) Takes an EventLatency id\n2) Returns the associated Processes (Browser, Renderer(s), GPU) (upid + name)\n\nThen we can call this stdlib function and using the process upid join to get threads and return the renderer thread.",
+      "parentUuid": "63500101_a6a6aa14",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53be3291_83992731",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
         "patchSetId": 8
