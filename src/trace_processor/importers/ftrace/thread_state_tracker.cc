@@ -117,47 +117,12 @@ void ThreadStateTracker::PushBlockedReason(
   }
 }
 
-void ThreadStateTracker::AddOpenState(int64_t ts,
-                                      UniqueTid utid,
-                                      StringId state,
-                                      std::optional<uint16_t> cpu,
-                                      std::optional<UniqueTid> waker_utid,
-                                      std::optional<uint16_t> common_flags) {
-  // Ignore utid 0 because it corresponds to the swapper thread which doesn't
-  // make sense to insert.
-  if (utid == 0)
-    return;
-
-  // Insert row with unfinished state
-  tables::ThreadStateTable::Row row;
-  row.ts = ts;
-  row.cpu = cpu;
-  row.waker_utid = waker_utid;
-  row.dur = -1;
-  row.utid = utid;
-  row.state = state;
-  if (common_flags.has_value()) {
-    row.irq_context = CommonFlagsToIrqContext(*common_flags);
-  }
-
-  auto row_num = storage_->mutable_thread_state_table()->Insert(row).row_number;
-
-  if (utid >= prev_row_numbers_for_thread_.size()) {
-    prev_row_numbers_for_thread_.resize(utid + 1);
-  }
-
-  if (!prev_row_numbers_for_thread_[utid].has_value()) {
-    prev_row_numbers_for_thread_[utid] = RelatedRows{std::nullopt, row_num};
-  }
-
-  if (IsRunning(state)) {
-    prev_row_numbers_for_thread_[utid] = RelatedRows{std::nullopt, row_num};
-  } else if (IsBlocked(state)) {
-    prev_row_numbers_for_thread_[utid] = RelatedRows{row_num, row_num};
-  } else /* if (IsRunnable(state)) */ {
-    prev_row_numbers_for_thread_[utid]->last_row = row_num;
-  }
-}
+void ThreadStateTracker::AddOpenState(int64_t,
+                                      UniqueTid,
+                                      StringId,
+                                      std::optional<uint16_t>,
+                                      std::optional<UniqueTid>,
+                                      std::optional<uint16_t>) {}
 
 uint32_t ThreadStateTracker::CommonFlagsToIrqContext(uint32_t common_flags) {
   // If common_flags contains TRACE_FLAG_HARDIRQ | TRACE_FLAG_SOFTIRQ, wakeup
