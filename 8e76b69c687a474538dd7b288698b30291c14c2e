@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "727dd055_200dc14a",
+        "filename": "ui/src/tracks/chrome_scroll_jank/renderer_process_cause.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-05T15:58:43Z",
+      "side": 1,
+      "message": "To start with, I\u0027ve created https://chromium-review.googlesource.com/c/chromium/src/+/4843169 as a means to putting everything in stdlib.\n\nIt includes only the renderer process functionality in the function so I can immediately use it here, but I can amend as needed.",
+      "parentUuid": "9fb06e64_1c01d158",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "53be3291_83992731",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
         "patchSetId": 8
