@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f72989a_7a82016d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-09-05T06:47:46Z",
+      "side": 1,
+      "message": "Just updated the screenshot, if you wouldn\u0027t mind re-stamping? Thanks!",
+      "revId": "ce35e58c6f25da2ab2949fe2f7cc262f23090ab9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
