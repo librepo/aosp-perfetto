@@ -50,6 +50,24 @@
       "message": "Could this have `...args: any[]` as well?",
       "revId": "e64eec89dda3f4e2eb4a08252ed7e861dcb16d2a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc08c7dd_0a79cb61",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-05T14:32:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61dbc48d_ca715881",
+      "revId": "e64eec89dda3f4e2eb4a08252ed7e861dcb16d2a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
