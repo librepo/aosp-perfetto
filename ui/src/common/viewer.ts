@@ -112,6 +112,13 @@ export class ViewerProxy implements Viewer, Disposable {
   tracks: Viewer['tracks'];
   tabs: Viewer['tabs'];
 
+  // Deliberately not exposed here:
+  // - raf.scheduleFullRedraw()
+  // - raf.scheduleRedraw()
+  // plugins (and their authors) should not have to understand when is
+  // the correct time to call schedule{Full}Redraw. Instead we should
+  // do that for them automatically when appropriate.
+
   // ViewerProxy:
   constructor(parent: ViewerImpl, pluginId: string) {
     this.parent = parent;
