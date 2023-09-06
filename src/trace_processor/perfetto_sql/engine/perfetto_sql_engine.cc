@@ -21,6 +21,7 @@
 #include <string>
 #include <variant>
 
+#include "perfetto/base/compiler.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -323,73 +324,9 @@ base::Status PerfettoSqlEngine::RegisterSqlFunction(bool replace,
 
 base::Status PerfettoSqlEngine::RegisterRuntimeTable(std::string name,
                                                      SqlSource sql) {
-  auto stmt_or = engine_->PrepareStatement(sql);
-  RETURN_IF_ERROR(stmt_or.status());
-  SqliteEngine::PreparedStatement stmt = std::move(stmt_or);
-
-  uint32_t columns =
-      static_cast<uint32_t>(sqlite3_column_count(stmt.sqlite_stmt()));
-  std::vector<std::string> column_names;
-  for (uint32_t i = 0; i < columns; ++i) {
-    std::string col_name =
-        sqlite3_column_name(stmt.sqlite_stmt(), static_cast<int>(i));
-    if (col_name.empty()) {
-      return base::ErrStatus(
-          "CREATE PERFETTO TABLE: column name must not be empty");
-    }
-    if (!std::isalpha(col_name.front()) ||
-        !sql_argument::IsValidName(base::StringView(col_name))) {
-      return base::ErrStatus(
-          "Column name %s has to start with a letter and can only consists "
-          "of alphanumeric characters and underscores.",
-          col_name.c_str());
-    }
-    column_names.push_back(col_name);
-  }
-
-  size_t column_count = column_names.size();
-  auto table = std::make_unique<RuntimeTable>(pool_, std::move(column_names));
-  uint32_t rows = 0;
-  int res;
-  for (res = sqlite3_step(stmt.sqlite_stmt()); res == SQLITE_ROW;
-       ++rows, res = sqlite3_step(stmt.sqlite_stmt())) {
-    for (uint32_t i = 0; i < column_count; ++i) {
-      int int_i = static_cast<int>(i);
-      switch (sqlite3_column_type(stmt.sqlite_stmt(), int_i)) {
-        case SQLITE_NULL:
-          RETURN_IF_ERROR(table->AddNull(i));
-          break;
-        case SQLITE_INTEGER:
-          RETURN_IF_ERROR(table->AddInteger(
-              i, sqlite3_column_int64(stmt.sqlite_stmt(), int_i)));
-          break;
-        case SQLITE_FLOAT:
-          RETURN_IF_ERROR(table->AddFloat(
-              i, sqlite3_column_double(stmt.sqlite_stmt(), int_i)));
-          break;
-        case SQLITE_TEXT: {
-          RETURN_IF_ERROR(table->AddText(
-              i, reinterpret_cast<const char*>(
-                     sqlite3_column_text(stmt.sqlite_stmt(), int_i))));
-          break;
-        }
-        case SQLITE_BLOB:
-          return base::ErrStatus(
-              "CREATE PERFETTO TABLE on column '%s' in table '%s': bytes "
-              "columns are not supported",
-              sqlite3_column_name(stmt.sqlite_stmt(), int_i), name.c_str());
-      }
-    }
-  }
-  if (res != SQLITE_DONE) {
-    return base::ErrStatus("%s: SQLite error while creating table body: %s",
-                           name.c_str(), sqlite3_errmsg(engine_->db()));
-  }
-  RETURN_IF_ERROR(table->AddColumnsAndOverlays(rows));
-
-  runtime_tables_.Insert(name, std::move(table));
-  base::StackString<1024> create("CREATE VIRTUAL TABLE %s USING runtime_table",
-                                 name.c_str());
+  base::ignore_result(pool_);
+  base::StackString<4096> create("CREATE TABLE %s AS %s;", name.c_str(),
+                                 sql.sql().c_str());
   return Execute(
              SqlSource::FromTraceProcessorImplementation(create.ToStdString()))
       .status();
