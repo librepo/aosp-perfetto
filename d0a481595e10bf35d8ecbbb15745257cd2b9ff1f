@@ -140,6 +140,30 @@
       },
       "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6ef4e6_e15ddbba",
+        "filename": "test/trace_processor/diff_tests/startup/android_startup_attribution_slow.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-07T07:15:41Z",
+      "side": 1,
+      "message": "I feel it would be more correct to just exclude those slices entirely? It really depends on what is the intent behind why we are adding this field.",
+      "parentUuid": "8028d6f9_2925287c",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

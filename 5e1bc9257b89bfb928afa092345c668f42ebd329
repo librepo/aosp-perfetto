@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1e9b909_02427b75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-07T07:15:41Z",
+      "side": 1,
+      "message": "+Ioannis to also look as I\u0027m going to be out for the next week and half.",
+      "revId": "5e1bc9257b89bfb928afa092345c668f42ebd329",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
