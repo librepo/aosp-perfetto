@@ -164,6 +164,30 @@
       },
       "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e085454b_5ff3be47",
+        "filename": "test/trace_processor/diff_tests/startup/android_startup_attribution_slow.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2023-09-07T23:02:41Z",
+      "side": 1,
+      "message": "If we see slices start before the launch start time, would those be in hot or warm start cases where the same process was backgrounded and restarted?\n\nIf so then I think it would probably be okay to ignore those - the goal here is  basically to capture the delay between \"the system knew the app should start, so the startup metric began\" and \"the app actually got to start working\". In that case, I think it\u0027s reasonable to totally ignore any other previous work done by the app before this particular startup.",
+      "parentUuid": "ee6ef4e6_e15ddbba",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
