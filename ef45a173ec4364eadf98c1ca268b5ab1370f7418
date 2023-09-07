@@ -16,6 +16,75 @@
       "message": "Friendly ping to see if this is okay to submit? Thanks!",
       "revId": "ef45a173ec4364eadf98c1ca268b5ab1370f7418",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa36d3cc_e534e550",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-07T12:18:07Z",
+      "side": 1,
+      "message": "Is it just \"toplevel slice\"?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "ef45a173ec4364eadf98c1ca268b5ab1370f7418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a602cd7_d903dba0",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-07T12:18:07Z",
+      "side": 1,
+      "message": "Could we add a new widget for that?",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 41
+      },
+      "revId": "ef45a173ec4364eadf98c1ca268b5ab1370f7418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef279a3_2e8f9047",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-07T12:18:07Z",
+      "side": 1,
+      "message": "Instead of showing just the max frame presentation delay, might be better to show all of janks for this scroll in a table, sorted (desc) by the delay.",
+      "range": {
+        "startLine": 336,
+        "startChar": 10,
+        "endLine": 340,
+        "endChar": 19
+      },
+      "revId": "ef45a173ec4364eadf98c1ca268b5ab1370f7418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
