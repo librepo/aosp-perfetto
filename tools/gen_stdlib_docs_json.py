@@ -65,6 +65,9 @@ def main():
       sql_outputs[relpath] = f.read()
 
   modules = defaultdict(list)
+  count_imports = 0
+  count_functions = 0
+  count_view_functions = 0
   # Add documentation from each file
   for path, sql in sql_outputs.items():
     module_name = path.split("/")[0]
@@ -99,11 +102,17 @@ def main():
             'cols': function.cols,
         } for function in docs.table_functions],
     }
+    count_imports += len(file_dict['imports'])
+    count_functions += len(file_dict['functions'])
+    count_view_functions += len(file_dict['view_functions'])
     modules[module_name].append(file_dict)
 
   with open(args.json_out, 'w+') as f:
     json.dump(modules, f, indent=4)
 
+  print(f"Imports: {count_imports}, functions: {count_functions}, view functions: {count_view_functions}")
+  print(f"Modules: {len(sql_files)}")
+  
   return 0
 
 
