@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "737b394e_b4de39cd",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-07T00:49:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0373a8bd_164fba1b",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 91,
+        "endChar": 0
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbbc7009_dc78bfd0",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "430179f7_5ca438c9",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-07T00:49:42Z",
+      "side": 1,
+      "message": "android_slices_for_all_startups only includes slices that start after startup ts:\nhttps://source.corp.google.com/h/chrome-internal/codesearch/chrome/src/+/refs/branch-heads/5868:third_party/perfetto/src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql;l\u003d185?q\u003d%20android_thread_slices_for_all_startups",
+      "parentUuid": "bbbc7009_dc78bfd0",
+      "range": {
+        "startLine": 215,
+        "startChar": 3,
+        "endLine": 221,
+        "endChar": 66
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b17b47b9_f46c5525",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-06-29T11:29:44Z",
       "side": 1,
       "message": "There seems to be something wrong here, this should never be a negative number.",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8028d6f9_2925287c",
+        "filename": "test/trace_processor/diff_tests/startup/android_startup_attribution_slow.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-07T00:49:42Z",
+      "side": 1,
+      "message": "Some slices do start before the launch start time, we can set it to zero if the value is negative? \nhttps://source.corp.google.com/h/chrome-internal/codesearch/chrome/src/+/refs/branch-heads/5719:third_party/perfetto/test/trace_processor/diff_tests/startup/android_startup_attribution.py;l\u003d83?q\u003d%22OpenDex%20slice%20outside%20the%20startup%22",
+      "parentUuid": "b17b47b9_f46c5525",
       "range": {
         "startLine": 52,
         "startChar": 31,
