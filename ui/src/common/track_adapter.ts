@@ -20,6 +20,7 @@ import {EngineProxy} from '../common/engine';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {NewTrackArgs, SliceRect} from '../frontend/track';
 import {TrackButtonAttrs} from '../frontend/track_panel';
+import {TrackContext} from '../public';
 
 import {BasicAsyncTrack} from './basic_async_track';
 
@@ -101,8 +102,9 @@ export class TrackWithControllerAdapter<Config, Data> extends
     return this.controller.onBoundsChange(start, end, resolution);
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D): void {
-    this.track.renderCanvas(ctx);
+  renderCanvas(ctx: TrackContext): void {
+    const {ctx2d} = ctx;
+    this.track.renderCanvas(ctx2d);
   }
 }
 

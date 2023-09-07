@@ -25,6 +25,10 @@ export class TimeScale {
   readonly pxSpan: PxSpan;
   private _nanosPerPx = 0;
 
+  get nanosPerPx(): number {
+    return this._nanosPerPx;
+  }
+
   static fromHPTimeSpan(span: Span<HighPrecisionTime>, pxSpan: PxSpan) {
     return new TimeScale(span.start, span.duration.nanos, pxSpan);
   }

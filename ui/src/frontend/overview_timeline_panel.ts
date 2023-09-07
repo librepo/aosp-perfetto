@@ -92,7 +92,9 @@ export class OverviewTimelinePanel extends Panel {
     return m('.overview-timeline');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, _ctxGL: WebGL2RenderingContext,
+      size: PanelSize) {
     if (this.width === undefined) return;
     if (this.traceTime === undefined) return;
     if (this.timeScale === undefined) return;

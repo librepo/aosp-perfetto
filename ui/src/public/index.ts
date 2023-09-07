@@ -18,6 +18,7 @@ import {Hotkey} from '../base/hotkeys';
 import {duration, Span, time} from '../base/time';
 import {EngineProxy} from '../common/engine';
 import {TrackControllerFactory} from '../controller/track_controller';
+import {PanelOffset} from '../frontend/panel';
 import {Store} from '../frontend/store';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {SliceRect, TrackCreator} from '../frontend/track';
@@ -167,10 +168,17 @@ export interface PluginContext {
   registerTrack(track: TrackCreator): void;
 }
 
+export interface TrackContext {
+  ctx2d: CanvasRenderingContext2D;
+  ctxGl?: WebGL2RenderingContext;
+  offset?: PanelOffset;
+}
+
 // TODO(stevegolton): Rename `Track` to `BaseTrack` (or similar) and rename this
 // interface to `Track`.
 export interface TrackLike {
-  render(ctx: CanvasRenderingContext2D): void;
+  render(ctx: TrackContext): void;
+  onCreate?(ctx: TrackContext): void;
   onFullRedraw(): void;
   getSliceRect(
       visibleTimeScale: TimeScale, visibleWindow: Span<time, duration>,
@@ -182,7 +190,7 @@ export interface TrackLike {
   onMouseMove(_position: {x: number, y: number}): void;
   onMouseClick(_position: {x: number, y: number}): boolean;
   onMouseOut(): void;
-  onDestroy(): void;
+  onDestroy(): void;  // TODO(stevegolton): Should also take a TrackContext.
 }
 
 export interface PluginTrackInfo {

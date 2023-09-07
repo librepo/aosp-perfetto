@@ -15,11 +15,12 @@
 import m from 'mithril';
 
 import {duration, Span, Time, time} from '../base/time';
+import {raf} from '../core/raf_scheduler';
 import {globals} from '../frontend/globals';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {SliceRect} from '../frontend/track';
 import {TrackButtonAttrs} from '../frontend/track_panel';
-import {TrackLike} from '../public';
+import {TrackContext, TrackLike} from '../public';
 
 import {TrackData} from './track_data';
 
@@ -85,17 +86,17 @@ export abstract class BasicAsyncTrack<Data> implements TrackLike {
   abstract onBoundsChange(start: time, end: time, resolution: duration):
       Promise<Data>;
 
-  abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
+  abstract renderCanvas(ctx: TrackContext): void;
 
-  render(ctx: CanvasRenderingContext2D): void {
+  render(ctx: TrackContext): void {
     if (this.shouldLoadNewData()) {
-      this.loadData(ctx);
+      this.loadData();
     }
 
     this.renderCanvas(ctx);
   }
 
-  private loadData(ctx: CanvasRenderingContext2D): void {
+  private loadData(): void {
     if (this.requestingData) {
       this.queuedRequest = true;
       return;
@@ -120,9 +121,9 @@ export abstract class BasicAsyncTrack<Data> implements TrackLike {
 
       if (this.queuedRequest) {
         this.queuedRequest = false;
-        this.loadData(ctx);
+        this.loadData();
       } else {
-        this.renderCanvas(ctx);
+        raf.scheduleRedraw();
       }
     });
 
