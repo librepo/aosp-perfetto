@@ -814,11 +814,14 @@ class Functions(TestSuite):
           EXP("asd") AS d,
           EXP(NULL) AS e,
           LN("as") AS f,
-          LN(NULL) AS g
+          LN(NULL) AS g,
+          CAST(SQRT(4) AS INTEGER) AS h,
+          SQRT("asd") AS i,
+          SQRT(NULL) AS j
         """,
         out=Csv("""
-        "a","b","c","d","e","f","g"
-        2718,0,1000,"[NULL]","[NULL]","[NULL]","[NULL]"
+        "a","b","c","d","e","f","g","h","i","j"
+        2718,0,1000,"[NULL]","[NULL]","[NULL]","[NULL]",2,"[NULL]","[NULL]"
         """))
 
   def test_table_function_drop_partial(self):
