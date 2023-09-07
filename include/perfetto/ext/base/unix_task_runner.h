@@ -68,6 +68,8 @@ class UnixTaskRunner : public TaskRunner {
   // Checks whether there are any pending immediate tasks to run. Note that
   // delayed tasks don't count even if they are due to run.
   bool IsIdleForTesting();
+  // Same as IsIdleForTesting(), but can be used in non-testing code.
+  bool HasPendingTasks();
 
   // TaskRunner implementation:
   void PostTask(std::function<void()>) override;

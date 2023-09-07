@@ -104,6 +104,11 @@ bool UnixTaskRunner::QuitCalled() {
 }
 
 bool UnixTaskRunner::IsIdleForTesting() {
+  // TODO Should we remove this and use HasPendingTasks() only?
+  return HasPendingTasks();
+}
+
+bool UnixTaskRunner::HasPendingTasks() {
   std::lock_guard<std::mutex> lock(lock_);
   return immediate_tasks_.empty();
 }
