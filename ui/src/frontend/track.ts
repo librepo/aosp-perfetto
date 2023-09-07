@@ -19,7 +19,7 @@ import {duration, Span, time} from '../base/time';
 import {EngineProxy} from '../common/engine';
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
-import {TrackLike} from '../public';
+import {TrackContext, TrackLike} from '../public';
 
 import {checkerboard} from './checkerboard';
 import {globals} from './globals';
@@ -131,7 +131,8 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData>
 
   onFullRedraw(): void {}
 
-  render(ctx: CanvasRenderingContext2D) {
+  render(ctx: TrackContext) {
+    const {ctx2d} = ctx;
     globals.frontendLocalState.addVisibleTrack(this.trackState.id);
     if (this.data() === undefined && !this.frontendOnly) {
       const {visibleWindowTime, visibleTimeScale} = globals.frontendLocalState;
@@ -139,9 +140,9 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData>
           Math.floor(visibleTimeScale.hpTimeToPx(visibleWindowTime.start));
       const endPx =
           Math.ceil(visibleTimeScale.hpTimeToPx(visibleWindowTime.end));
-      checkerboard(ctx, this.getHeight(), startPx, endPx);
+      checkerboard(ctx2d, this.getHeight(), startPx, endPx);
     } else {
-      this.renderCanvas(ctx);
+      this.renderCanvas(ctx2d);
     }
   }
 

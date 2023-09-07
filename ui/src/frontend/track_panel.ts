@@ -28,7 +28,7 @@ import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {PerfettoMouseEvent} from './events';
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
-import {Panel, PanelSize} from './panel';
+import {Panel, PanelOffset, PanelSize} from './panel';
 import {verticalScrollToTrack} from './scroll_helper';
 import {PxSpan, TimeScale} from './time_scale';
 import {SliceRect} from './track';
@@ -347,6 +347,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
   constructor(vnode: m.CVnode<TrackPanelAttrs>) {
     super();
+
     const trackId = vnode.attrs.id;
     const trackState = globals.state.tracks[trackId];
 
@@ -402,7 +403,9 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     }
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, ctxGl: WebGL2RenderingContext,
+      size: PanelSize, offset: PanelOffset) {
     ctx.save();
 
     drawGridLines(
@@ -412,7 +415,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
     ctx.translate(TRACK_SHELL_WIDTH, 0);
     if (this.track !== undefined) {
-      this.track.render(ctx);
+      this.track.render({ctx2d: ctx, ctxGl, offset});
     }
     ctx.restore();
 

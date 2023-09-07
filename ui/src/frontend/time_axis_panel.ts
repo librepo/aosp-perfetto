@@ -36,7 +36,9 @@ export class TimeAxisPanel extends Panel {
     return m('.time-axis-panel');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas(
+      ctx: CanvasRenderingContext2D, _ctxGl: WebGL2RenderingContext,
+      size: PanelSize) {
     ctx.fillStyle = '#999';
     ctx.textAlign = 'left';
     ctx.font = '11px Roboto Condensed';
