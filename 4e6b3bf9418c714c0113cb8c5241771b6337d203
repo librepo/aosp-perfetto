@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "30843bd9_7a177a35",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-07T15:08:17Z",
+      "side": 1,
+      "message": "Could we add a trace event here?",
+      "range": {
+        "startLine": 368,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 65
+      },
+      "revId": "4e6b3bf9418c714c0113cb8c5241771b6337d203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb883bc_bc2eae29",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-07T15:08:17Z",
+      "side": 1,
+      "message": "Could we add a trace event here, emitting both original and rewritten statement?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 0
+      },
+      "revId": "4e6b3bf9418c714c0113cb8c5241771b6337d203",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cbc68d7f_c5cbfd57",
         "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
         "patchSetId": 15
