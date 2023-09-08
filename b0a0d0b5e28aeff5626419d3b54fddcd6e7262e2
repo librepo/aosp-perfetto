@@ -22,6 +22,30 @@
       },
       "revId": "b0a0d0b5e28aeff5626419d3b54fddcd6e7262e2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19315f54_63715ce7",
+        "filename": "test/trace_processor/diff_tests/functions/tests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 825,
+      "author": {
+        "id": 1533581
+      },
+      "writtenOn": "2023-09-08T18:00:13Z",
+      "side": 1,
+      "message": "Sure thing. I broke it into 4, one for each math function and one doing a combination of math functions to preserve the existing test.",
+      "parentUuid": "d44c2514_669e87f9",
+      "range": {
+        "startLine": 807,
+        "startChar": 0,
+        "endLine": 825,
+        "endChar": 13
+      },
+      "revId": "b0a0d0b5e28aeff5626419d3b54fddcd6e7262e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
