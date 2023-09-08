@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d8fad0_9e45b7e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2023-09-08T15:40:38Z",
+      "side": 1,
+      "message": "Can you can help me submit the CL? \n\nIt appears to be passing CI, but i believe as an external contributor i don\u0027t have permission to submit the CL on my own.",
+      "revId": "5d157cfb932c65c7803da78b9ab5c9d7931776f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
