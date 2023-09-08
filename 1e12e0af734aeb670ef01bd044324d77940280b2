@@ -16,6 +16,351 @@
       "message": "PTAL thanks!",
       "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3a3b353_366f0b4a",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "I think you should simplify this sentence. Remember, you are also aiming at non-english speakers",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a41a50_0a10402a",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 60
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c109724_dc580d77",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "I don\u0027t think this part adds any clarity",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "813537ec_e5b98fad",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "b/",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2071c044_68f91359",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "Example",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f068f7d_87ca586f",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "Is it really adding anything here, apart from confusion for non-googlers?",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32b77edf_337a1c16",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "Postgresql",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa2a0fec_fde11f01",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "I would mention what are the possible return types",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1278b1ba_0d75e768",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "perfetto",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16dcc37_eb000119",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "I would mention somewhere that this is not 1:1 of create table. More limited syntax, columns must have names and perfetto tables are immutable",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fe6c48_5379477d",
+        "filename": "docs/toc.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "Are you sure about the change? It sounds worse to me",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9ce6f32_1613653f",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "is a",
+      "range": {
+        "startLine": 167,
+        "startChar": 36,
+        "endLine": 167,
+        "endChar": 46
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3dbe81b_ac31142f",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "paste",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60c703c_4e9c1fc2",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 177,
+        "startChar": 40,
+        "endLine": 177,
+        "endChar": 59
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c483cbbe_8a5a2868",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-08T16:02:59Z",
+      "side": 1,
+      "message": "I would also add an information about how to contribute - link to docs?\nAnd the fact that experimental module can\u0027t be dependant on.",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
