@@ -148,61 +148,8 @@ function parseTableDef(tableDefName, tableDef) {
   return tableDesc;
 }
 
-
-function parseTablesInCppFile(filePath) {
-  const hdr = fs.readFileSync(filePath, 'UTF8');
-  const regex = /^\s*PERFETTO_TP_TABLE\((\w+)\)/mg;
-  let match = regex.exec(hdr);
-  const tables = [];
-  while (match != null) {
-    const tableDefName = match[1];
-    match = regex.exec(hdr);
-
-    // Now let's extract the table definition, that looks like this:
-    // // Some
-    // // Multiline
-    // // Comment
-    // #define PERFETTO_TP_STACK_PROFILE_FRAME_DEF(NAME, PARENT, C) \
-    // NAME(StackProfileFrameTable, "stack_profile_frame")        \
-    // PERFETTO_TP_ROOT_TABLE(PARENT, C)                          \
-    // C(StringPool::Id, name)                                    \
-    // C(StackProfileMappingTable::Id, mapping)                   \
-    // C(int64_t, rel_pc)                                         \
-    // C(std::optional<uint32_t>, symbol_set_id)
-    //
-    // Where PERFETTO_TP_STACK_PROFILE_FRAME_DEF is |tableDefName|.
-    let pattern = `(^[ ]*//.*\n)*`;
-    pattern += `^\s*#define\\s+${tableDefName}\\s*\\(`;
-    pattern += `(.*\\\\\\s*\n)+`;
-    pattern += `.+`;
-    const r = new RegExp(pattern, 'mi');
-    const tabMatch = r.exec(hdr);
-    if (!tabMatch) {
-      console.error(`could not find table ${tableDefName}`);
-      continue;
-    }
-    tables.push(parseTableDef(tableDefName, tabMatch[0]));
-  }
-  return tables;
-}
-
 function parseTablesInJson(filePath) {
   return JSON.parse(fs.readFileSync(filePath, 'UTF8'));
-}
-
-function overrideCppTablesWithJsonTables(cpp, json) {
-  const out = [];
-  const jsonAdded = new Set();
-  for (const table of json) {
-    out.push(table);
-    jsonAdded.add(table.name);
-  }
-  for (const table of cpp) {
-    if (!jsonAdded.has(table.name)) {
-      out.push(table);
-    }
-  }
-  return out;
 }
 
 function genLink(table) {
@@ -239,31 +186,24 @@ function tableToMarkdown(table) {
 }
 
 function main() {
-  const inFile = argv['i'];
   const outFile = argv['o'];
   const jsonFile = argv['j'];
-  if (!inFile) {
-    console.error('Usage: -i hdr1.h -i hdr2.h -j tbls.json -[-o out.md]');
+  if (!jsonFile) {
+    console.error('Usage: -j tbls.json -[-o out.md]');
     process.exit(1);
   }
-
-  // Can be either a string (-i single) or an array (-i one -i two).
-  const inFiles = (inFile instanceof Array) ? inFile : [inFile];
-  const cppTables =
-      Array.prototype.concat(...inFiles.map(parseTablesInCppFile));
 
   // Can be either a string (-j single) or an array (-j one -j two).
   const jsonFiles = (jsonFile instanceof Array) ? jsonFile : [jsonFile];
   const jsonTables =
       Array.prototype.concat(...jsonFiles.map(parseTablesInJson));
-  const tables = overrideCppTablesWithJsonTables(cppTables, jsonTables)
 
   // Resolve parents.
   const tablesIndex = {};    // 'TP_SCHED_SLICE_TABLE_DEF' -> table
   const tablesByGroup = {};  // 'profilers' => [table1, table2]
   const tablesCppName = {};  // 'StackProfileMappingTable' => table
   const tablesByName = {};   // 'profile_mapping' => table
-  for (const table of tables) {
+  for (const table of jsonTables) {
     tablesIndex[table.defMacro] = table;
     if (tablesByGroup[table.tablegroup] === undefined) {
       tablesByGroup[table.tablegroup] = [];
@@ -279,7 +219,7 @@ function main() {
     return a.localeCompare(b);
   });
 
-  for (const table of tables) {
+  for (const table of jsonTables) {
     if (table.parentDefName) {
       table.parent = tablesIndex[table.parentDefName];
     }
@@ -325,7 +265,7 @@ function main() {
     graph += '\n```\n';
   }
 
-  let title = '# PerfettoSQL Tables\n'
+  let title = '# PerfettoSQL Prelude\n'
   let md = title + graph;
   for (const tableGroup of tableGroups) {
     md += `## ${tableGroup}\n`
