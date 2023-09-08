@@ -200,8 +200,7 @@ export abstract class TrackController<
 
     // This constant decides how many resolution levels down from our outermost
     // bucket computation we want to be able to use the cached table.
-    // We've chosen 7 as it seems to be empircally seems to be a good fit for
-    // trace data.
+    // We've chosen 7 as it empirically seems to be a good fit for trace data.
     const resolutionLevelsCovered = 7n;
 
     // If we've got less resolution levels in the trace than the number of
