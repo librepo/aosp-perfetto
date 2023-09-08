@@ -158,6 +158,30 @@
       },
       "revId": "be6a36d7237fb98f2d551171b5611d1fedc97748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ad1dfc6_8bf5c16a",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-08T10:14:36Z",
+      "side": 1,
+      "message": "Updated in PS#13:\n\nDelegate socket read/write to class SocketRelayHandler, which runs on a dedicated thread that we can perform epoll_wait() on.\n\nHow it works now:\n1. RelayService handles server and client sockets using base::UnixSocket callbacks.\n2. On an incoming connection: release the socket to shut down the read callbacks. Also create a client connection.\n3. On a client connection: release the socket to the connection cache (preallocated connections), or pair with a connection in 2. The sockets are released and handed over to class SocketRelayHandler.\n4. SocketRelayHandler multiplexes socket IO using epoll (class EpollPoller).\n\nBack pressure is handled in SocketRelayHandler:\n\nIf send() would block: turn on EPOLLOUT of the socket. recv() can still happen until the buffer (size \u003d\u003d IPCBufferSize \u003d\u003d 128 KiB) is full. Then we turn off EPOLLIN of the receiving socket.\n\nOnce send() is unblocked, we flush the buffer. EPOLLOUT is turned off if we didn\u0027t see EAGAIN during the flush.",
+      "parentUuid": "58d60ee6_451b443b",
+      "range": {
+        "startLine": 149,
+        "startChar": 4,
+        "endLine": 149,
+        "endChar": 10
+      },
+      "revId": "be6a36d7237fb98f2d551171b5611d1fedc97748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
