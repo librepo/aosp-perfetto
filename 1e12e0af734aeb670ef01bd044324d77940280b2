@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ccaa03_315a79c8",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "I think this sentence is quite simple enough?",
+      "parentUuid": "e3a3b353_366f0b4a",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80a41a50_0a10402a",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-08T16:02:59Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 12,
+        "startChar": 51,
+        "endLine": 12,
+        "endChar": 60
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280d9472_8822fd5a",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80a41a50_0a10402a",
       "range": {
         "startLine": 12,
         "startChar": 51,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6347ea60_0abe1b7c",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c109724_dc580d77",
+      "range": {
+        "startLine": 17,
+        "startChar": 48,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "813537ec_e5b98fad",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afe5f56_d0c01097",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "813537ec_e5b98fad",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2071c044_68f91359",
@@ -123,6 +219,30 @@
       "writtenOn": "2023-09-08T16:02:59Z",
       "side": 1,
       "message": "Example",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3bfd29_fc72bdfb",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2071c044_68f91359",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -179,6 +299,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff926135_22f0ddd0",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f068f7d_87ca586f",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc5c29b_840fe9ca",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32b77edf_337a1c16",
+      "range": {
+        "startLine": 48,
+        "startChar": 25,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa2a0fec_fde11f01",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-09-08T16:02:59Z",
       "side": 1,
       "message": "I would mention what are the possible return types",
+      "range": {
+        "startLine": 53,
+        "startChar": 47,
+        "endLine": 53,
+        "endChar": 50
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3fe5fdc_dac4c06e",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Maybe eventually, for now I\u0027m leaving a todo.",
+      "parentUuid": "aa2a0fec_fde11f01",
       "range": {
         "startLine": 53,
         "startChar": 47,
@@ -248,6 +440,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac04832_977ebcae",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f16dcc37_eb000119",
+      "range": {
+        "startLine": 77,
+        "startChar": 32,
+        "endLine": 77,
+        "endChar": 44
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f51e951_d911d125",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1278b1ba_0d75e768",
+      "range": {
+        "startLine": 77,
+        "startChar": 8,
+        "endLine": 77,
+        "endChar": 15
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7fe6c48_5379477d",
@@ -261,6 +501,30 @@
       "writtenOn": "2023-09-08T16:02:59Z",
       "side": 1,
       "message": "Are you sure about the change? It sounds worse to me",
+      "range": {
+        "startLine": 17,
+        "startChar": 5,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cfc1fc5_2875ad6d",
+        "filename": "docs/toc.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Yes I want the -ing suffix for consistency.",
+      "parentUuid": "c7fe6c48_5379477d",
       "range": {
         "startLine": 17,
         "startChar": 5,
@@ -294,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8abede9d_92692fec",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9ce6f32_1613653f",
+      "range": {
+        "startLine": 167,
+        "startChar": 36,
+        "endLine": 167,
+        "endChar": 46
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3dbe81b_ac31142f",
@@ -307,6 +595,30 @@
       "writtenOn": "2023-09-08T16:02:59Z",
       "side": 1,
       "message": "paste",
+      "range": {
+        "startLine": 174,
+        "startChar": 8,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a621580c_648f8db7",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3dbe81b_ac31142f",
       "range": {
         "startLine": 174,
         "startChar": 8,
@@ -340,6 +652,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a82ca3cb_7867a967",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60c703c_4e9c1fc2",
+      "range": {
+        "startLine": 177,
+        "startChar": 40,
+        "endLine": 177,
+        "endChar": 59
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c483cbbe_8a5a2868",
@@ -353,6 +689,30 @@
       "writtenOn": "2023-09-08T16:02:59Z",
       "side": 1,
       "message": "I would also add an information about how to contribute - link to docs?\nAnd the fact that experimental module can\u0027t be dependant on.",
+      "range": {
+        "startLine": 192,
+        "startChar": 20,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f81ec37_9fc3d1bd",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-09T10:06:36Z",
+      "side": 1,
+      "message": "For now I think this is fine. Adding a todo for the future.",
+      "parentUuid": "c483cbbe_8a5a2868",
       "range": {
         "startLine": 192,
         "startChar": 20,
