@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a9912bb_eb466b45",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-11T09:48:41Z",
+      "side": 1,
+      "message": "I\u0027m talking about the use of words like barebones in official documentation. This is not a B1/B2 word.",
+      "parentUuid": "62ccaa03_315a79c8",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 75
+      },
+      "revId": "1e12e0af734aeb670ef01bd044324d77940280b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "80a41a50_0a10402a",
         "filename": "docs/analysis/perfetto-sql-syntax.md",
         "patchSetId": 3
