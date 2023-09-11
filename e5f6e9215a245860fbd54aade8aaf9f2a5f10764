@@ -87,6 +87,24 @@
       "message": "Something is broken in how we compute the timestamps for the input events: https://screenshot.googleplex.com/6TNjDUhNKoKpukT\n\nI looks like we\u0027re using termination time not the OS timestamp.",
       "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb443b9_35f32ed2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-11T09:19:37Z",
+      "side": 1,
+      "message": "I think we\u0027re taking the ts from the Translate event: https://screenshot.googleplex.com/BvFR9xgt4q363oq\n\nRather than the Generation timestamp.",
+      "parentUuid": "853a6ddb_b323ffb6",
+      "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
