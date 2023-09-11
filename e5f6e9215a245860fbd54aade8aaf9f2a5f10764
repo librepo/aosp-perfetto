@@ -70,6 +70,23 @@
       "parentUuid": "c440aba0_d204a896",
       "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "853a6ddb_b323ffb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-11T09:08:56Z",
+      "side": 1,
+      "message": "Something is broken in how we compute the timestamps for the input events: https://screenshot.googleplex.com/6TNjDUhNKoKpukT\n\nI looks like we\u0027re using termination time not the OS timestamp.",
+      "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
