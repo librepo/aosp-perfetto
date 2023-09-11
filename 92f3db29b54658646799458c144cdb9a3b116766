@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b570df60_b2d021b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-11T17:19:37Z",
+      "side": 1,
+      "message": "Heya, WDYT of something like this? We wanted to start generating some downstream protozero headers (first in libchrome) and this was the first thing we ran into.\n\nAlso makes me wonder if we should have some kind of standalone header generator binary since it\u0027s kind of a pain to set up the full toolchain. Ideally it would spit out the `.pbzero.h` plus the binary descriptor.",
+      "revId": "92f3db29b54658646799458c144cdb9a3b116766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
