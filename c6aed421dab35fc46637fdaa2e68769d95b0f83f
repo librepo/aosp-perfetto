@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "167910d7_8fc3a780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-11T18:59:00Z",
+      "side": 1,
+      "message": "lgtm! Though not sure if Primiano wants to look before we land this. It\u0027s producer-side only so as safe as it can get, I guess? 😊",
+      "revId": "c6aed421dab35fc46637fdaa2e68769d95b0f83f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

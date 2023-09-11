@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fdf4a17_ab22f113",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-11T18:59:00Z",
+      "side": 1,
+      "message": "SGTM, if it\u0027s supported, it\u0027s fine with me. 😊",
+      "parentUuid": "d57982c2_95f50f0f",
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4806cea_37f123dc",
@@ -90,6 +108,30 @@
       "side": 1,
       "message": "\u003e Or is this because we can call FinishTracePacket() multiple times for the same packet?\n\nRight, I\u0027m trying to protect against users that call FinishTracePacket() multiple times.\n\n\u003e If so, should we guard against that more explicitly (e.g. early out if cur_packet_ isn\u0027t valid)?\n\ncur_packet_ is always !\u003d nullptr, I don\u0027t think we need any other changes to this code (but please let me know if you see any problems with this).\n\nAnyway, I changed the tests to cover multiple FinishTracePacket() calls.",
       "parentUuid": "b4806cea_37f123dc",
+      "range": {
+        "startLine": 408,
+        "startChar": 31,
+        "endLine": 408,
+        "endChar": 64
+      },
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df1e07a_25002d67",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-11T18:59:00Z",
+      "side": 1,
+      "message": "\u003e cur_packet_ is always !\u003d nullptr\n\nI guess maybe we could check that it has a non-zero size.. but also not sure if that\u0027s much better 😊\n\n\u003e Anyway, I changed the tests to cover multiple FinishTracePacket() calls.\n\nAlright. Maybe add a comment that this guards against multiple FinishTracePacket() calls for the same packet if we can\u0027t make this more explicit in the code.",
+      "parentUuid": "b48ea9cf_01e85575",
       "range": {
         "startLine": 408,
         "startChar": 31,
