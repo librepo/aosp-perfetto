@@ -226,8 +226,8 @@ void SocketRelayHandler::OnFdReadable(base::PlatformHandle fd) {
   // Buffer some bytes.
   auto peer_fd = write_sock.sock.fd();
   while (read_sock.is_writable()) {
-    auto rsize = read_sock.sock.Receive(read_sock.write_begin(),
-                                        read_sock.write_size());
+    auto rsize =
+        read_sock.sock.Receive(read_sock.write_begin(), read_sock.write_size());
     if (rsize > 0) {
       read_sock.OnBufferWrite(static_cast<size_t>(rsize));
       continue;
