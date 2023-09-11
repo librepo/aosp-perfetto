@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40903738_c4afef6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-11T17:21:29Z",
+      "side": 1,
+      "message": "Just a little defensive programming after a half-a-day time spent decoding protos by hand 😂",
+      "revId": "48e61fed787a204999163ec0bbc813bcd8757aa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
