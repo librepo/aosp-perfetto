@@ -29,14 +29,14 @@ import {
   TickType,
   timeScaleForVisibleWindow,
 } from './gridline_helper';
-import {Panel, PanelSize} from './panel';
+import {Panel, PanelRenderContext, PanelSize} from './panel';
 
 export class TimeAxisPanel extends Panel {
   view() {
     return m('.time-axis-panel');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas({ctx}: PanelRenderContext, size: PanelSize) {
     ctx.fillStyle = '#999';
     ctx.textAlign = 'left';
     ctx.font = '11px Roboto Condensed';

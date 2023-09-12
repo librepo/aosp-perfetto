@@ -18,26 +18,30 @@ import {searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {duration, time, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
+import {drawTrackHoverTooltip} from '../../common/canvas_utils';
+import {
+  TrackAdapter,
+  TrackControllerAdapter,
+  TrackWithControllerAdapter,
+} from '../../common/track_adapter';
 import {TrackData} from '../../common/track_data';
-import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {NewTrackArgs, Track} from '../../frontend/track';
+import {NewTrackArgs} from '../../frontend/track';
 import {
+  EngineProxy,
   LONG,
   LONG_NULL,
   NUM,
   Plugin,
   PluginContext,
   PluginInfo,
+  PrimaryTrackSortKey,
   STR,
   TracePluginContext,
-  TrackInfo,
 } from '../../public';
 import {Button} from '../../widgets/button';
 import {MenuItem, PopupMenu2} from '../../widgets/menu';
-
-export const COUNTER_TRACK_KIND = 'CounterTrack';
 
 // TODO(hjd): Convert to enum.
 export type CounterScaleOptions =
@@ -65,13 +69,38 @@ export interface Config {
   minimumValue?: number;
   startTs?: time;
   endTs?: time;
-  namespace: string;
+  namespace?: string;
   trackId: number;
   scale?: CounterScaleOptions;
 }
 
-class CounterTrackController extends TrackController<Config, Data> {
-  static readonly kind = COUNTER_TRACK_KIND;
+const NETWORK_TRACK_REGEX = new RegExp('^.* (Received|Transmitted)( KB)?$');
+const ENTITY_RESIDENCY_REGEX = new RegExp('^Entity residency:');
+
+// Sets the default 'scale' for counter tracks. If the regex matches
+// then the paired mode is used. Entries are in priority order so the
+// first match wins.
+const COUNTER_REGEX: [RegExp, CounterScaleOptions][] = [
+  // Power counters make more sense in rate mode since you're typically
+  // interested in the slope of the graph rather than the absolute
+  // value.
+  [new RegExp('^power\..*$'), 'RATE'],
+  // Same for network counters.
+  [NETWORK_TRACK_REGEX, 'RATE'],
+  // Entity residency
+  [ENTITY_RESIDENCY_REGEX, 'RATE'],
+];
+
+function getCounterScale(name: string): CounterScaleOptions|undefined {
+  for (const [re, scale] of COUNTER_REGEX) {
+    if (name.match(re)) {
+      return scale;
+    }
+  }
+  return undefined;
+}
+
+class CounterTrackController extends TrackControllerAdapter<Config, Data> {
   private setup = false;
   private maximumValueSeen = 0;
   private minimumValueSeen = 0;
@@ -225,8 +254,7 @@ class CounterTrackController extends TrackController<Config, Data> {
 const MARGIN_TOP = 3.5;
 const RECT_HEIGHT = 24.5;
 
-class CounterTrack extends Track<Config, Data> {
-  static readonly kind = COUNTER_TRACK_KIND;
+class CounterTrack extends TrackAdapter<Config, Data> {
   static create(args: NewTrackArgs): CounterTrack {
     return new CounterTrack(args);
   }
@@ -259,7 +287,7 @@ class CounterTrack extends Track<Config, Data> {
         onclick: () => {
           this.config.scale = scale.name;
           Actions.updateTrackConfig({
-            id: this.trackState.id,
+            id: this.id,
             config: this.config,
           });
         },
@@ -447,7 +475,7 @@ class CounterTrack extends Track<Config, Data> {
       ctx.stroke();
 
       // Draw the tooltip.
-      this.drawTrackHoverTooltip(ctx, this.mousePos, text);
+      drawTrackHoverTooltip(ctx, this.mousePos, this.getHeight(), text);
     }
 
     // Write the Y scale on the top left corner.
@@ -526,21 +554,53 @@ class CounterTrack extends Track<Config, Data> {
         leftTs: Time.fromRaw(data.timestamps[left]),
         rightTs: Time.fromRaw(right !== -1 ? data.timestamps[right] : -1n),
         id: counterId,
-        trackId: this.trackState.id,
+        trackId: this.id,
       }));
       return true;
     }
   }
 }
 
+interface CounterInfo {
+  name: string;
+  id: number;
+}
+
 class CounterPlugin implements Plugin {
-  onActivate(ctx: PluginContext): void {
-    ctx.registerTrackController(CounterTrackController);
-    ctx.registerTrack(CounterTrack);
+  onActivate(_ctx: PluginContext): void {}
+
+  async onTraceLoad(ctx: TracePluginContext): Promise<void> {
+    await this.addCounterTracks(ctx);
+    await this.addGpuFrequencyTracks(ctx);
+    await this.addCpuFreqLimitCounterTracks(ctx);
+    await this.addCpuPerfCounterTracks(ctx);
+    await this.addThreadCounterTracks(ctx);
+    await this.addProcessCounterTracks(ctx);
   }
 
-  async findPotentialTracks({engine}: TracePluginContext):
-      Promise<TrackInfo[]> {
+  private async addCounterTracks(ctx: TracePluginContext) {
+    const counters = await this.getCounterNames(ctx.engine);
+    for (const {id, name} of counters) {
+      const config = {name, trackId: id, scale: getCounterScale(name)};
+      const uri = `perfetto/counters/${id}`;
+      ctx.addTrack({
+        uri,
+        displayName: name,
+        tags: {type: 'counter', trackId: `${id}`},
+        trackFactory: ({trackInstanceId}) => {
+          return new TrackWithControllerAdapter<Config, Data>(
+              ctx.engine,
+              trackInstanceId,
+              config,
+              CounterTrack,
+              CounterTrackController);
+        },
+      });
+      ctx.suggestTrack({uri, name, sortKey: PrimaryTrackSortKey.COUNTER_TRACK});
+    }
+  }
+
+  private async getCounterNames(engine: EngineProxy): Promise<CounterInfo[]> {
     const result = await engine.query(`
     select name, id
     from (
@@ -561,20 +621,206 @@ class CounterPlugin implements Plugin {
       id: NUM,
     });
 
-    const tracks: TrackInfo[] = [];
+    const tracks: CounterInfo[] = [];
     for (; it.valid(); it.next()) {
-      const name = it.name;
-      const trackId = it.id;
       tracks.push({
-        trackKind: COUNTER_TRACK_KIND,
-        name,
-        config: {
-          name,
-          trackId,
-        },
+        id: it.id,
+        name: it.name,
       });
     }
     return tracks;
+  }
+
+  private async addGpuFrequencyTracks(ctx: TracePluginContext) {
+    const engine = ctx.engine;
+    const numGpus = await engine.getNumberOfGpus();
+    const maxGpuFreqResult = await engine.query(`
+      select ifnull(max(value), 0) as maximumValue
+      from counter c
+      inner join gpu_counter_track t on c.track_id = t.id
+      where name = 'gpufreq';
+    `);
+    const maximumValue =
+        maxGpuFreqResult.firstRow({maximumValue: NUM}).maximumValue;
+
+    for (let gpu = 0; gpu < numGpus; gpu++) {
+      // Only add a gpu freq track if we have
+      // gpu freq data.
+      const freqExistsResult = await engine.query(`
+      select id
+      from gpu_counter_track
+      where name = 'gpufreq' and gpu_id = ${gpu}
+      limit 1;
+    `);
+      if (freqExistsResult.numRows() > 0) {
+        const trackId = freqExistsResult.firstRow({id: NUM}).id;
+        const uri = `perfetto/gpu/${gpu}/frequency`;
+        const name = `Gpu ${gpu} Frequency`;
+        ctx.addTrack({
+          uri,
+          displayName: name,
+          tags: {type: 'counter', trackId: `${trackId}`},
+          trackFactory: ({trackInstanceId}) => {
+            return new TrackWithControllerAdapter<Config, Data>(
+                ctx.engine,
+                trackInstanceId,
+                {name, trackId, maximumValue, scale: getCounterScale(name)},
+                CounterTrack,
+                CounterTrackController);
+          },
+        });
+      }
+    }
+  }
+
+  async addCpuFreqLimitCounterTracks(ctx: TracePluginContext): Promise<void> {
+    const cpuFreqLimitCounterTracksSql = `
+      select name, id
+      from cpu_counter_track
+      where name glob "Cpu * Freq Limit"
+      order by name asc
+    `;
+
+    this.addCpuCounterTracks(ctx, cpuFreqLimitCounterTracksSql);
+  }
+
+  async addCpuPerfCounterTracks(ctx: TracePluginContext): Promise<void> {
+    // Perf counter tracks are bound to CPUs, follow the scheduling and
+    // frequency track naming convention ("Cpu N ...").
+    // Note: we might not have a track for a given cpu if no data was seen from
+    // it. This might look surprising in the UI, but placeholder tracks are
+    // wasteful as there's no way of collapsing global counter tracks at the
+    // moment.
+    const addCpuPerfCounterTracksSql = `
+      select printf("Cpu %u %s", cpu, name) as name, id
+      from perf_counter_track as pct
+      order by perf_session_id asc, pct.name asc, cpu asc
+    `;
+    this.addCpuCounterTracks(ctx, addCpuPerfCounterTracksSql);
+  }
+
+  async addCpuCounterTracks(ctx: TracePluginContext, sql: string):
+      Promise<void> {
+    const result = await ctx.engine.query(sql);
+
+    const it = result.iter({
+      name: STR,
+      id: NUM,
+    });
+
+    for (; it.valid(); it.next()) {
+      const name = it.name;
+      const trackId = it.id;
+      ctx.addTrack({
+        uri: `perfetto/counters/${trackId}`,
+        displayName: name,
+        tags: {type: 'counter', trackId: `${trackId}`},
+        trackFactory: ({trackInstanceId}) => {
+          return new TrackWithControllerAdapter<Config, Data>(
+              ctx.engine,
+              trackInstanceId,
+              {name, trackId, scale: getCounterScale(name)},
+              CounterTrack,
+              CounterTrackController);
+        },
+      });
+    }
+  }
+
+  async addThreadCounterTracks(ctx: TracePluginContext): Promise<void> {
+    const result = await ctx.engine.query(`
+    select
+      thread_counter_track.id as trackId,
+      thread.start_ts as startTs,
+      thread.end_ts as endTs
+    from thread_counter_track
+    join thread using(utid)
+    where thread_counter_track.name != 'thread_time'
+  `);
+
+    const it = result.iter({
+      startTs: LONG_NULL,
+      trackId: NUM,
+      endTs: LONG_NULL,
+    });
+    for (; it.valid(); it.next()) {
+      const trackId = it.trackId;
+      const startTs = it.startTs === null ? undefined : it.startTs;
+      const endTs = it.endTs === null ? undefined : it.endTs;
+      // TODO: Work out how to get a better name for this guy!
+      // const name = TrackDecider.getTrackName(
+      //     {name: trackName, utid, tid, kind, threadName, threadTrack: true});
+      const name = `Counter ${trackId}`;
+      const config: Config = {
+        name,
+        trackId,
+        startTs: Time.fromRaw(startTs),
+        endTs: Time.fromRaw(endTs),
+        scale: getCounterScale(name),
+      };
+      ctx.addTrack({
+        uri: `perfetto/counters/${trackId}`,
+        displayName: name,
+        tags: {type: 'counter', trackId: `${trackId}`},
+        trackFactory: ({trackInstanceId}) => {
+          return new TrackWithControllerAdapter<Config, Data>(
+              ctx.engine,
+              trackInstanceId,
+              config,
+              CounterTrack,
+              CounterTrackController);
+        },
+      });
+    }
+  }
+
+  async addProcessCounterTracks(ctx: TracePluginContext): Promise<void> {
+    const result = await ctx.engine.query(`
+    select
+      process_counter_track.id as trackId,
+      process_counter_track.name as trackName,
+      upid,
+      process.pid,
+      process.name as processName,
+      process.start_ts as startTs,
+      process.end_ts as endTs
+    from process_counter_track
+    join process using(upid);
+  `);
+    const it = result.iter({
+      trackId: NUM,
+      upid: NUM,
+      startTs: LONG_NULL,
+      endTs: LONG_NULL,
+    });
+    for (let i = 0; it.valid(); ++i, it.next()) {
+      const trackId = it.trackId;
+      const startTs = it.startTs === null ? undefined : it.startTs;
+      const endTs = it.endTs === null ? undefined : it.endTs;
+      // const name = TrackDecider.getTrackName(
+      //     {name: trackName, upid, pid, kind, processName});
+      const name = `Counter ${trackId}`;
+      const config: Config = {
+        name,
+        trackId,
+        startTs: Time.fromRaw(startTs),
+        endTs: Time.fromRaw(endTs),
+        scale: getCounterScale(name),
+      };
+      ctx.addTrack({
+        uri: `perfetto/counters/${trackId}`,
+        displayName: name,
+        tags: {type: 'counter', trackId: `${trackId}`},
+        trackFactory: ({trackInstanceId}) => {
+          return new TrackWithControllerAdapter<Config, Data>(
+              ctx.engine,
+              trackInstanceId,
+              config,
+              CounterTrack,
+              CounterTrackController);
+        },
+      });
+    }
   }
 }
 

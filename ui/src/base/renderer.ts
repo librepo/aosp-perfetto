@@ -1,0 +1,539 @@
+import {assertExists} from './logging';
+
+export interface Vector2D {
+  x: number;
+  y: number;
+}
+
+export interface Object2D {
+  position: Vector2D;
+  scale: Vector2D;
+  readonly children: Object2D[];
+  addChild(object: Object2D): void;
+  removeChild(object: Object2D): void;
+  clear(): void;
+  draw(ctx: RenderContext): void;
+}
+
+export interface RenderContext {
+  offset?: Vector2D;
+  scale?: Vector2D;
+
+  ctx2d: CanvasRenderingContext2D;
+  gl?: WebGL2RenderingContext;
+}
+
+interface GLThings {
+  shaderProgram: WebGLProgram;
+  vertexBuffer: WebGLBuffer;
+  colorBuffer: WebGLBuffer;
+  diamondTex: WebGLTexture;
+}
+
+// Vertex shader program
+const vsSource = `
+  attribute float aVert;
+  attribute vec3 aColor;
+  varying vec3 vColor;
+  uniform mat4 uScreenSpaceTF;
+  uniform mat4 uTF;
+  uniform float uPointSize;
+  void main(void) {
+    gl_Position = uScreenSpaceTF * uTF * vec4(aVert, .0, .0, 1.0);
+    gl_PointSize = uPointSize;
+    vColor = aColor;
+  }
+`;
+
+// Fragment shader program
+const fsSource = `
+  precision mediump float;  // Set precision
+  varying vec3 vColor;
+  uniform sampler2D u_texture;
+  void main(void) {
+    // gl_FragColor = vec4(vColor, 1.0);
+    vec4 texColor = texture2D(u_texture, gl_PointCoord);
+    
+    // Multiply the RGB channels of the texture color with the tint color
+    gl_FragColor = vec4(vColor, texColor.a);
+  }
+`;
+
+function identity(): number[] {
+  return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+}
+
+function makeScreenSpaceTransform(gl: WebGL2RenderingContext): number[] {
+  const matrix = identity();
+
+  // Scale by half the width and height
+  matrix[0] /= gl.canvas.width / 2;
+  matrix[5] /= -gl.canvas.height / 2;  // Invert Y
+
+  const dpr = window.devicePixelRatio;
+  matrix[0] *= dpr;
+  matrix[5] *= dpr;
+
+  // Translate
+  matrix[12] -= 1.0;
+  matrix[13] += 1.0;
+
+  return matrix;
+}
+
+// This transform goes from [time, 0] -> [px, px]
+function makeTransform(
+    obj: Object2D,
+    offset: Vector2D = {
+      x: 0,
+      y: 0,
+    },
+    scale: Vector2D = {
+      x: 1,
+      y: 1,
+    },
+    ): number[] {
+  const matrix = identity();
+
+  // Calc the new composite offset & scale
+  const position = {
+    x: offset.x + scale.x * obj.position.x,
+    y: offset.y + scale.y * obj.position.y,
+  };
+
+  const newScale = {
+    x: scale.x * obj.scale.x,
+    y: scale.y * obj.scale.y,
+  };
+
+  matrix[0] = newScale.x;
+  matrix[5] = newScale.y;
+
+  // Translate in pixels
+  matrix[12] = position.x;
+  matrix[13] = position.y;
+
+  return matrix;
+}
+
+function compileShader(
+    gl: WebGL2RenderingContext, source: string, type: number): WebGLShader|
+    undefined {
+  const shader = gl.createShader(type);
+  if (shader) {
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+      console.error(
+          'An error occurred compiling the shaders:',
+          gl.getShaderInfoLog(shader));
+      gl.deleteShader(shader);
+      return undefined;
+    }
+
+    return shader;
+  } else {
+    return undefined;
+  }
+}
+
+function createDiamondTexture(size: number) {
+  const canvasTexture = document.createElement('canvas');
+  const dpr = window.devicePixelRatio;
+  canvasTexture.width = size * dpr;
+  canvasTexture.height = size * dpr;
+  const ctx = assertExists(canvasTexture.getContext('2d'));
+  ctx.scale(dpr, dpr);
+  ctx.beginPath();
+  ctx.moveTo(size / 2, 0);
+  ctx.lineTo(size, size / 2);
+  ctx.lineTo(size / 2, size);
+  ctx.lineTo(0, size / 2);
+  ctx.lineTo(size / 2, 0);
+  ctx.closePath();
+  ctx.fill();
+
+  return canvasTexture;
+}
+
+export class DiamondArray implements Object2D {
+  position: Vector2D = {x: 0, y: 0};
+  scale: Vector2D = {x: 1.0, y: 1.0};
+  diamondSize: number = 16;
+  positions = new Float32Array();
+  colors = new Uint8Array();
+  needsUpdate: boolean = true;
+
+  private initialized = false;
+  private glThings?: GLThings;
+
+  private initializeGLStuff(gl: WebGL2RenderingContext): GLThings {
+    console.log('Initializing GL stuff');
+
+    // Initialize program
+    const vertexShader =
+        assertExists(compileShader(gl, vsSource, gl.VERTEX_SHADER));
+    const fragmentShader =
+        assertExists(compileShader(gl, fsSource, gl.FRAGMENT_SHADER));
+    const shaderProgram = assertExists(gl.createProgram());
+
+    gl.attachShader(shaderProgram, vertexShader);
+    gl.attachShader(shaderProgram, fragmentShader);
+    gl.linkProgram(shaderProgram);
+
+    if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+      console.error(
+          'Unable to initialize the shader program:',
+          gl.getProgramInfoLog(shaderProgram));
+    }
+
+    // Bind buffer
+    const vertexBuffer = assertExists(gl.createBuffer());
+    const colorBuffer = assertExists(gl.createBuffer());
+
+    // TODO(stevegolton): Will need to be recreated if the diamondSize changes
+    const canvasTexture = createDiamondTexture(this.diamondSize);
+    const diamondTex = assertExists(gl.createTexture());
+
+    gl.bindTexture(gl.TEXTURE_2D, diamondTex);
+    gl.texImage2D(
+        gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, canvasTexture);
+
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+
+    return {
+      vertexBuffer,
+      shaderProgram,
+      colorBuffer,
+      diamondTex,
+    };
+  }
+
+  get children(): Object2D[] {
+    throw new Error('Not supported');
+  }
+
+  addChild(_object: Object2D): void {
+    throw new Error('Not supported');
+  }
+
+  removeChild(_object: Object2D): void {
+    throw new Error('Not supported');
+  }
+
+  clear(): void {}
+
+  draw(ctx: RenderContext): void {
+    const {gl, offset, scale} = ctx;
+    if (!gl) return;
+
+    if (!this.initialized) {
+      this.glThings = this.initializeGLStuff(gl);
+      this.initialized = true;
+    }
+
+    if (!this.glThings) return;
+
+    if (this.needsUpdate) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.glThings.vertexBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, this.positions, gl.DYNAMIC_DRAW);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.glThings.colorBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, this.colors, gl.DYNAMIC_DRAW);
+
+      this.needsUpdate = false;
+    }
+
+    const {
+      shaderProgram,
+      colorBuffer,
+      diamondTex,
+      vertexBuffer,
+    } = this.glThings;
+
+    gl.useProgram(shaderProgram);
+
+    // Create the screen space transform matrix
+    const tfSS = makeScreenSpaceTransform(gl);
+    const tfSSLoc = gl.getUniformLocation(shaderProgram, 'uScreenSpaceTF');
+    gl.uniformMatrix4fv(tfSSLoc, false, tfSS);
+
+    const pointSize = window.devicePixelRatio * this.diamondSize;
+    const pointSizeLoc = gl.getUniformLocation(shaderProgram, 'uPointSize');
+    gl.uniform1f(pointSizeLoc, pointSize);
+
+    // Create the transform between time, 0 and screen space coords in pixels
+    const tf = makeTransform(this, offset, scale);
+    const tfLoc = gl.getUniformLocation(shaderProgram, 'uTF');
+    gl.uniformMatrix4fv(tfLoc, false, tf);
+
+    const timeAttribLoc = gl.getAttribLocation(shaderProgram, 'aVert');
+    gl.enableVertexAttribArray(timeAttribLoc);
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+    gl.vertexAttribPointer(timeAttribLoc, 1, gl.FLOAT, false, 0, 0);
+    gl.vertexAttribDivisor(timeAttribLoc, 0);
+
+    const colorLocation = gl.getAttribLocation(shaderProgram, 'aColor');
+    gl.enableVertexAttribArray(colorLocation);
+    gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+    gl.vertexAttribPointer(colorLocation, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+    gl.vertexAttribDivisor(colorLocation, 0);
+
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, diamondTex);
+    gl.uniform1i(gl.getUniformLocation(shaderProgram, 'u_texture'), 0);
+
+    gl.drawArrays(gl.POINTS, 0, this.positions.length);
+  }
+}
+
+export class Group2D implements Object2D {
+  private _children: Object2D[] = [];
+  position: Vector2D = {x: 0, y: 0};
+  scale: Vector2D = {x: 1.0, y: 1.0};
+
+  addChild(object: Object2D): void {
+    this._children.push(object);
+  }
+
+  removeChild(_object: Object2D): void {
+    throw new Error('Not implemented');
+  }
+
+  clear(): void {
+    this._children = [];
+  }
+
+  get children(): Object2D[] {
+    return this._children;
+  }
+
+  draw(ctx: RenderContext): void {
+    const {
+      offset = {x: 0, y: 0},
+      scale = {x: 1, y: 1},
+    } = ctx;
+
+    // Calc the new composite offset
+    const newOffset = {
+      x: offset.x + scale.x * this.position.x,
+      y: offset.y + scale.y * this.position.y,
+    };
+
+    const newScale = {
+      x: scale.x * this.scale.x,
+      y: scale.y * this.scale.y,
+    };
+
+    // Draw all children
+    for (const child of this.children) {
+      child.draw({...ctx, offset: newOffset, scale: newScale});
+    }
+  }
+}
+
+interface SliceGLThings {
+  shaderProgram: WebGLProgram;
+  vertexBuffer: WebGLBuffer;
+  colorBuffer: WebGLBuffer;
+  offsetBuffer: WebGLBuffer;
+  scaleBuffer: WebGLBuffer;
+}
+
+export class SliceMatrix implements Object2D {
+  position: Vector2D = {x: 0, y: 0};
+  scale: Vector2D = {x: 1.0, y: 1.0};
+
+  private initialized = false;
+  colorsNeedUpdate = true;
+  offsetsAndScaleNeedUpdate = true;
+
+  // Vertex shader program
+  private vsSource = `
+    attribute vec2 aUnitSqVert;
+    attribute vec2 aOffset;
+    attribute vec2 aScale;
+    attribute vec3 aColor;
+
+    varying vec3 vColor;
+
+    uniform mat4 uScreenSpaceTF;
+    uniform mat4 uTF;
+
+    void main(void) {
+      vec2 v = vec2(aUnitSqVert.x * aScale.x, aUnitSqVert.y * aScale.y) + aOffset;
+      gl_Position = uScreenSpaceTF * uTF * vec4(v, 0.0, 1.0);
+      vColor = aColor;
+    }
+  `;
+
+  // Fragment shader program
+  private fsSource = `
+    precision mediump float;  // Set precision
+    varying vec3 vColor;
+    void main(void) {
+      gl_FragColor = vec4(vColor, 1.0);
+    }
+  `;
+
+  // 6 vertices of a unit square using two triangles
+  private unitSquareVerts = new Float32Array([
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    1,
+    1,
+    1,
+  ]);
+
+  private initializeGLStuff(gl: WebGL2RenderingContext): SliceGLThings {
+    console.log('Initializing GL stuff');
+    // Initialize program
+    const vertexShader =
+        assertExists(compileShader(gl, this.vsSource, gl.VERTEX_SHADER));
+    const fragmentShader =
+        assertExists(compileShader(gl, this.fsSource, gl.FRAGMENT_SHADER));
+    const shaderProgram = assertExists(gl.createProgram());
+
+    gl.attachShader(shaderProgram, vertexShader);
+    gl.attachShader(shaderProgram, fragmentShader);
+    gl.linkProgram(shaderProgram);
+
+    if (!gl.getProgramParameter(shaderProgram, gl.LINK_STATUS)) {
+      console.error(
+          'Unable to initialize the shader program:',
+          gl.getProgramInfoLog(shaderProgram));
+    }
+
+    // Bind buffer
+    const vertexBuffer = assertExists(gl.createBuffer());
+    const colorBuffer = assertExists(gl.createBuffer());
+    const offsetBuffer = assertExists(gl.createBuffer());
+    const scaleBuffer = assertExists(gl.createBuffer());
+
+    return {
+      vertexBuffer,
+      shaderProgram,
+      colorBuffer,
+      offsetBuffer,
+      scaleBuffer,
+    };
+  }
+
+  offsets = new Float32Array();
+  scales = new Float32Array();
+  colors = new Uint8Array();
+  private glThings?: SliceGLThings;
+
+  clear(): void {
+    throw new Error('Not supported');
+  }
+
+  get children(): Object2D[] {
+    throw new Error('Not supported');
+  }
+
+  addChild(_object: Object2D): void {
+    throw new Error('Not supported');
+  }
+
+  removeChild(_object: Object2D): void {
+    throw new Error('Not supported');
+  }
+
+  draw(ctx: RenderContext): void {
+    const {gl, offset, scale} = ctx;
+    if (!gl) return;
+
+    if (!this.initialized) {
+      this.glThings = this.initializeGLStuff(gl);
+      this.initialized = true;
+    }
+
+    if (!this.glThings) return;
+
+    if (this.colorsNeedUpdate) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.glThings.colorBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, this.colors, gl.DYNAMIC_DRAW);
+      this.colorsNeedUpdate = false;
+    }
+
+    if (this.offsetsAndScaleNeedUpdate) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.glThings.offsetBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, this.offsets, gl.DYNAMIC_DRAW);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.glThings.scaleBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, this.scales, gl.DYNAMIC_DRAW);
+
+      gl.bindBuffer(gl.ARRAY_BUFFER, this.glThings.vertexBuffer);
+      gl.bufferData(gl.ARRAY_BUFFER, this.unitSquareVerts, gl.STATIC_DRAW);
+
+      this.offsetsAndScaleNeedUpdate = false;
+    }
+
+    const {
+      shaderProgram,
+      colorBuffer,
+      vertexBuffer,
+      offsetBuffer,
+      scaleBuffer,
+    } = this.glThings;
+
+    const uScreenSpaceTF =
+        gl.getUniformLocation(shaderProgram, 'uScreenSpaceTF');
+    const uTF = gl.getUniformLocation(shaderProgram, 'uTF');
+    const aColor = gl.getAttribLocation(shaderProgram, 'aColor');
+    const aUnitSqVert = gl.getAttribLocation(shaderProgram, 'aUnitSqVert');
+    const aOffset = gl.getAttribLocation(shaderProgram, 'aOffset');
+    const aScale = gl.getAttribLocation(shaderProgram, 'aScale');
+
+    gl.useProgram(shaderProgram);
+
+    // Bind unit square vertices
+    gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+    gl.enableVertexAttribArray(aUnitSqVert);
+    gl.vertexAttribPointer(aUnitSqVert, 2, gl.FLOAT, false, 0, 0);
+
+    // Bind colors
+    gl.bindBuffer(gl.ARRAY_BUFFER, colorBuffer);
+    gl.enableVertexAttribArray(aColor);
+    gl.vertexAttribPointer(aColor, 3, gl.UNSIGNED_BYTE, true, 0, 0);
+    // this line says this attribute only changes for each 1 instance
+    gl.vertexAttribDivisor(aColor, 1);
+
+    // Bind offsets and scales
+    gl.bindBuffer(gl.ARRAY_BUFFER, offsetBuffer);
+    gl.enableVertexAttribArray(aOffset);
+    gl.vertexAttribPointer(aOffset, 2, gl.FLOAT, false, 0, 0);
+    gl.vertexAttribDivisor(aOffset, 1);
+
+    gl.bindBuffer(gl.ARRAY_BUFFER, scaleBuffer);
+    gl.enableVertexAttribArray(aScale);
+    gl.vertexAttribPointer(aScale, 2, gl.FLOAT, false, 0, 0);
+    gl.vertexAttribDivisor(aScale, 1);
+
+    // Create the screen space transform matrix
+    const tfSS = makeScreenSpaceTransform(gl);
+    gl.uniformMatrix4fv(uScreenSpaceTF, false, tfSS);
+
+    // Create the transform between time, 0 and screen space coords in pixels
+    const tf = makeTransform(this, offset, scale);
+    gl.uniformMatrix4fv(uTF, false, tf);
+
+    gl.drawArraysInstanced(
+        gl.TRIANGLES,
+        0,                        // offset
+        6,                        // num vertices per instance
+        this.offsets.length / 2,  // num instances
+    );
+  }
+}

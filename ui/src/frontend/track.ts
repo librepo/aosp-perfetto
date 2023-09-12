@@ -19,7 +19,7 @@ import {duration, Span, time} from '../base/time';
 import {EngineProxy} from '../common/engine';
 import {TrackState} from '../common/state';
 import {TrackData} from '../common/track_data';
-import {TrackLike} from '../public';
+import {TrackLike, TrackRenderContext} from '../public';
 
 import {checkerboard} from './checkerboard';
 import {globals} from './globals';
@@ -74,6 +74,8 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData>
     this.engine = args.engine;
     this.lastTrackState = assertExists(globals.state.tracks[this.trackId]);
   }
+
+  async onCreate(): Promise<void> {}
 
   // Last call the track will receive. Called just before the last reference to
   // this object is removed.
@@ -131,7 +133,8 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData>
 
   onFullRedraw(): void {}
 
-  render(ctx: CanvasRenderingContext2D) {
+  render(ctx: TrackRenderContext) {
+    const {ctx2d} = ctx;
     globals.frontendLocalState.addVisibleTrack(this.trackState.id);
     if (this.data() === undefined && !this.frontendOnly) {
       const {visibleWindowTime, visibleTimeScale} = globals.frontendLocalState;
@@ -139,71 +142,9 @@ export abstract class Track<Config = {}, Data extends TrackData = TrackData>
           Math.floor(visibleTimeScale.hpTimeToPx(visibleWindowTime.start));
       const endPx =
           Math.ceil(visibleTimeScale.hpTimeToPx(visibleWindowTime.end));
-      checkerboard(ctx, this.getHeight(), startPx, endPx);
+      checkerboard(ctx2d, this.getHeight(), startPx, endPx);
     } else {
-      this.renderCanvas(ctx);
-    }
-  }
-
-  drawTrackHoverTooltip(
-      ctx: CanvasRenderingContext2D, pos: {x: number, y: number}, text: string,
-      text2?: string) {
-    ctx.font = '10px Roboto Condensed';
-    ctx.textBaseline = 'middle';
-    ctx.textAlign = 'left';
-
-    // TODO(hjd): Avoid measuring text all the time (just use monospace?)
-    const textMetrics = ctx.measureText(text);
-    const text2Metrics = ctx.measureText(text2 || '');
-
-    // Padding on each side of the box containing the tooltip:
-    const paddingPx = 4;
-
-    // Figure out the width of the tool tip box:
-    let width = Math.max(textMetrics.width, text2Metrics.width);
-    width += paddingPx * 2;
-
-    // and the height:
-    let height = 0;
-    height += textMetrics.fontBoundingBoxAscent;
-    height += textMetrics.fontBoundingBoxDescent;
-    if (text2 !== undefined) {
-      height += text2Metrics.fontBoundingBoxAscent;
-      height += text2Metrics.fontBoundingBoxDescent;
-    }
-    height += paddingPx * 2;
-
-    let x = pos.x;
-    let y = pos.y;
-
-    // Move box to the top right of the mouse:
-    x += 10;
-    y -= 10;
-
-    // Ensure the box is on screen:
-    const endPx = globals.frontendLocalState.visibleTimeScale.pxSpan.end;
-    if (x + width > endPx) {
-      x -= x + width - endPx;
-    }
-    if (y < 0) {
-      y = 0;
-    }
-    if (y + height > this.getHeight()) {
-      y -= y + height - this.getHeight();
-    }
-
-    // Draw everything:
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.9)';
-    ctx.fillRect(x, y, width, height);
-
-    ctx.fillStyle = 'hsl(200, 50%, 40%)';
-    ctx.fillText(
-        text, x + paddingPx, y + paddingPx + textMetrics.fontBoundingBoxAscent);
-    if (text2 !== undefined) {
-      const yOffsetPx = textMetrics.fontBoundingBoxAscent +
-          textMetrics.fontBoundingBoxDescent +
-          text2Metrics.fontBoundingBoxAscent;
-      ctx.fillText(text2, x + paddingPx, y + paddingPx + yOffsetPx);
+      this.renderCanvas(ctx2d);
     }
   }
 

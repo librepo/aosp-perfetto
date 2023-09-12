@@ -24,7 +24,7 @@ import {
   TickType,
   timeScaleForVisibleWindow,
 } from './gridline_helper';
-import {Panel, PanelSize} from './panel';
+import {Panel, PanelRenderContext, PanelSize} from './panel';
 
 // This is used to display the summary of search results.
 export class TickmarkPanel extends Panel {
@@ -32,7 +32,7 @@ export class TickmarkPanel extends Panel {
     return m('.tickbar');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas({ctx}: PanelRenderContext, size: PanelSize) {
     const {visibleTimeScale} = globals.frontendLocalState;
 
     ctx.fillStyle = '#999';
