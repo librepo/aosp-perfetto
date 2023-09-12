@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {Object2D} from 'src/base/renderer';
 
 import {Hotkey} from '../base/hotkeys';
 import {duration, Span, time} from '../base/time';
@@ -167,10 +168,21 @@ export interface PluginContext {
   registerTrack(track: TrackCreator): void;
 }
 
+export interface TrackContext {
+  // A unique ID for the instance of this track.
+  trackInstanceId: string;
+}
+
+export interface TrackRenderContext {
+  ctx2d: CanvasRenderingContext2D;
+  scene?: Object2D;  // Somewhere to place abstract objects to be rendered
+}
+
 // TODO(stevegolton): Rename `Track` to `BaseTrack` (or similar) and rename this
 // interface to `Track`.
 export interface TrackLike {
-  render(ctx: CanvasRenderingContext2D): void;
+  onCreate(): Promise<void>;
+  render(ctx: TrackRenderContext): void;
   onFullRedraw(): void;
   getSliceRect(
       visibleTimeScale: TimeScale, visibleWindow: Span<time, duration>,
@@ -179,8 +191,8 @@ export interface TrackLike {
   getHeight(): number;
   getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>>;
   getContextMenu(): m.Vnode<any>|null;
-  onMouseMove(_position: {x: number, y: number}): void;
-  onMouseClick(_position: {x: number, y: number}): boolean;
+  onMouseMove(position: {x: number, y: number}): void;
+  onMouseClick(position: {x: number, y: number}): boolean;
   onMouseOut(): void;
   onDestroy(): void;
 }
@@ -194,7 +206,40 @@ export interface PluginTrackInfo {
   displayName: string;
 
   // A factory function returning the track object.
-  trackFactory: () => TrackLike;
+  trackFactory: (ctx: TrackContext) => TrackLike;
+
+  // A list of tags used for sorting and grouping.
+  tags?: TrackTags;
+}
+
+// Tracks within track groups (usually corresponding to processes) are sorted.
+// As we want to group all tracks related to a given thread together, we use
+// two keys:
+// - Primary key corresponds to a priority of a track block (all tracks related
+//   to a given thread or a single track if it's not thread-associated).
+// - Secondary key corresponds to a priority of a given thread-associated track
+//   within its thread track block.
+// Each track will have a sort key, which either a primary sort key
+// (for non-thread tracks) or a tid and secondary sort key (mapping of tid to
+// primary sort key is done independently).
+export enum PrimaryTrackSortKey {
+  DEBUG_SLICE_TRACK,
+  NULL_TRACK,
+  PROCESS_SCHEDULING_TRACK,
+  PROCESS_SUMMARY_TRACK,
+  EXPECTED_FRAMES_SLICE_TRACK,
+  ACTUAL_FRAMES_SLICE_TRACK,
+  PERF_SAMPLES_PROFILE_TRACK,
+  HEAP_PROFILE_TRACK,
+  MAIN_THREAD,
+  RENDER_THREAD,
+  GPU_COMPLETION_THREAD,
+  CHROME_IO_THREAD,
+  CHROME_COMPOSITOR_THREAD,
+  ORDINARY_THREAD,
+  COUNTER_TRACK,
+  ASYNC_SLICE_TRACK,
+  ORDINARY_TRACK,
 }
 
 // Similar to PluginContext but with additional properties to operate on the
@@ -207,6 +252,11 @@ export interface TracePluginContext<T = undefined> extends PluginContext {
   // Add a new track from this plugin. The track is just made available here,
   // it's not automatically shown until it's added to a workspace.
   addTrack(trackDetails: PluginTrackInfo): void;
+
+  // Suggest a track be added to the workspace on a fresh trace load.
+  // Supersedes `findPotentialTracks()` which has been removed.
+  // Note: sortKey will be deprecated soon in favour of tags.
+  suggestTrack(trackInfo: TrackInfo): void;
 }
 
 export interface BasePlugin<State> {
@@ -220,7 +270,6 @@ export interface BasePlugin<State> {
   commands?(ctx: PluginContext): Command[];
   traceCommands?(ctx: TracePluginContext<State>): Command[];
   metricVisualisations?(ctx: PluginContext): MetricVisualisation[];
-  findPotentialTracks?(ctx: TracePluginContext<State>): Promise<TrackInfo[]>;
 }
 
 export interface StatefulPlugin<State> extends BasePlugin<State> {
@@ -250,16 +299,13 @@ export interface PluginClass<T> {
 }
 
 export interface TrackInfo {
-  // The id of this 'type' of track. This id is used to select the
-  // correct |TrackCreator| to construct the track.
-  trackKind: string;
-
   // A human readable name for this specific track. It will normally be
   // displayed on the left-hand-side of the track.
   name: string;
 
-  // An opaque config for the track.
-  config: {};
+  uri: string;
+
+  sortKey: PrimaryTrackSortKey;
 }
 
 // A predicate for selecting a groups of tracks.
@@ -290,3 +336,8 @@ export interface PluginInfo<T = undefined> {
   // an actual plugin implementation, it's just used as-is.
   plugin: PluginFactory<T>;
 }
+
+// Special kind reserved for plugin tracks.
+// There is no significance to this value, it simply something that's unlikely
+// to be used as a key in the trackRegistry.
+export const PLUGIN_TRACK_KIND = 'PLUGIN_TRACK';

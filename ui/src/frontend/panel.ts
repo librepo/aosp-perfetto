@@ -14,15 +14,21 @@
 
 import m from 'mithril';
 
+import {Object2D} from '../base/renderer';
+
 export interface PanelSize {
   width: number;
   height: number;
 }
 
+export interface PanelRenderContext {
+  ctx: CanvasRenderingContext2D;
+  scene?: Object2D;
+}
+
 export abstract class Panel<Attrs = {}> implements m.ClassComponent<Attrs> {
   abstract renderCanvas(
-      ctx: CanvasRenderingContext2D, size: PanelSize,
-      vnode: PanelVNode<Attrs>): void;
+      ctx: PanelRenderContext, size: PanelSize, vnode: PanelVNode<Attrs>): void;
   abstract view(vnode: m.CVnode<Attrs>): m.Children|null|void;
 }
 

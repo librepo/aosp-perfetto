@@ -16,6 +16,7 @@ import m from 'mithril';
 
 import {Trash} from '../base/disposable';
 import {assertExists, assertFalse} from '../base/logging';
+import {Group2D, Object2D} from '../base/renderer';
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {
   debugNow,
@@ -60,6 +61,7 @@ interface PanelInfo {
   width: number;
   x: number;
   y: number;
+  scene: Object2D;
 }
 
 export class PanelContainer implements m.ClassComponent<Attrs>,
@@ -92,6 +94,10 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private ctx?: CanvasRenderingContext2D;
 
   private trash: Trash;
+
+
+  private glCanvas?: HTMLCanvasElement;
+  private gl?: WebGL2RenderingContext;
 
   get canvasOverdrawFactor() {
     return this.attrs.doesScroll ? SCROLLING_CANVAS_OVERDRAW_FACTOR : 1;
@@ -192,7 +198,23 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     if (!ctx) {
       throw Error('Cannot create canvas context');
     }
+    ctx.imageSmoothingEnabled = false;
     this.ctx = ctx;
+
+    const webglCanvas = document.createElement('canvas');
+    this.glCanvas = webglCanvas;
+
+    // DO_NOT_SUBMIT: WebGL rendering is experimental.
+    this.gl = webglCanvas.getContext('webgl2') ?? undefined;
+
+    if (this.gl) {
+      const gl = this.gl;
+
+      gl.enable(gl.BLEND);
+      gl.blendEquation(gl.FUNC_ADD);
+      gl.blendFuncSeparate(
+          gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    }
 
     this.readParentSizeFromDom(dom);
     this.readPanelHeightsFromDom(dom);
@@ -314,6 +336,14 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     ctx.canvas.width = this.parentWidth * dpr;
     ctx.canvas.height = this.canvasHeight * dpr;
     ctx.scale(dpr, dpr);
+
+    const glCanvas = assertExists(this.glCanvas);
+    glCanvas.width = this.parentWidth * dpr;
+    glCanvas.height = this.canvasHeight * dpr;
+
+    if (this.gl) {
+      this.gl.viewport(0, 0, glCanvas.width, glCanvas.height);
+    }
   }
 
   private repositionCanvas() {
@@ -362,6 +392,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
         x: rect.x,
         y: rect.y,
         vnode,
+        scene: new Group2D(),
       });
       this.totalPanelHeight += rect.height;
     });
@@ -382,6 +413,12 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
     this.handleAreaSelection();
 
+    if (this.gl) {
+      const gl = this.gl;
+      gl.clearColor(0.0, 0.0, 0.0, 0.0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    }
+
     let panelYStart = 0;
     let totalOnCanvas = 0;
     const flowEventsRendererArgs =
@@ -390,6 +427,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       const panel = this.panelInfos[i].vnode;
       const panelHeight = this.panelInfos[i].height;
       const yStartOnCanvas = panelYStart - canvasYStart;
+      const scene = panel.state.scene as Object2D | undefined;
 
       if (!isPanelVNode(panel)) {
         throw new Error('Vnode passed to panel container is not a panel');
@@ -411,11 +449,30 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       clipRect.rect(0, 0, size.width, size.height);
       this.ctx.clip(clipRect);
       const beforeRender = debugNow();
-      panel.state.renderCanvas(this.ctx, size, panel);
+
+      panel.state.renderCanvas({ctx: this.ctx, scene}, size, panel);
       this.updatePanelStats(
           i, panel.state, debugNow() - beforeRender, this.ctx, size);
       this.ctx.restore();
+
+      if (scene) {
+        scene.position.x = TRACK_SHELL_WIDTH;
+        scene.position.y = yStartOnCanvas;
+        scene.draw({
+          ctx2d: this.ctx,
+          gl: this.gl,
+        });
+      }
+
       panelYStart += panelHeight;
+    }
+
+    if (this.glCanvas && this.gl) {
+      this.ctx.save();
+      // Reset transform
+      this.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      this.ctx.drawImage(this.glCanvas, 0, 0);
+      this.ctx.restore();
     }
 
     this.drawTopLayerOnCanvas();

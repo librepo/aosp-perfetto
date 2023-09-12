@@ -29,7 +29,7 @@ import {
   tableColumnEquals,
   toggleEnabled,
 } from '../frontend/pivot_table_types';
-import {TrackTags} from '../public/index';
+import {PrimaryTrackSortKey, TrackTags} from '../public/index';
 import {DebugTrackV2Config} from '../tracks/debug/slice_track';
 
 import {randomColor} from './colorizer';
@@ -61,7 +61,6 @@ import {
   Pagination,
   PendingDeeplinkState,
   PivotTableResult,
-  PrimaryTrackSortKey,
   ProfileType,
   RecordingTarget,
   SCROLLING_TRACK_GROUP,
@@ -90,6 +89,7 @@ export interface AddTrackArgs {
   trackGroup?: string;
   config: {};
   tags?: TrackTags;
+  uri?: string;  // Only used for new PLUGIN_TRACK tracks
 }
 
 export interface PostedTrace {
@@ -253,6 +253,7 @@ export const StateActions = {
         tags,
         config: track.config,
         labels: track.labels,
+        uri: track.uri,
       };
       this.fillUiTrackIdByTraceTrackId(state, track as TrackState, id);
       if (track.trackGroup === SCROLLING_TRACK_GROUP) {

@@ -13,6 +13,8 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {TrackRenderContext} from 'src/public';
+import {v4 as uuidv4} from 'uuid';
 
 import {assertExists} from '../base/logging';
 import {duration, Span, time} from '../base/time';
@@ -36,18 +38,18 @@ export {Store} from '../frontend/store';
 
 // This is an adapter to convert old style controller based tracks to new style
 // tracks.
-export class TrackWithControllerAdapter<Config, Data> extends
-    BasicAsyncTrack<Data> {
+export class TrackWithControllerAdapter<Config, Data> extends BasicAsyncTrack {
   private track: TrackAdapter<Config, Data>;
   private controller: TrackControllerAdapter<Config, Data>;
+  private data?: Data;
 
   constructor(
-      engine: EngineProxy, id: string, config: Config,
+      engine: EngineProxy, trackInstanceId: string, config: Config,
       Track: TrackAdapterClass<Config, Data>,
       Controller: TrackControllerAdapterClass<Config, Data>) {
     super();
     const args: NewTrackArgs = {
-      trackId: id,
+      trackId: trackInstanceId,
       engine,
     };
     this.track = new Track(args);
@@ -56,8 +58,14 @@ export class TrackWithControllerAdapter<Config, Data> extends
     this.controller = new Controller(config, engine);
   }
 
+  async onCreate(): Promise<void> {
+    this.controller.onSetup();
+    super.onCreate();
+  }
+
   onDestroy(): void {
     this.track.onDestroy();
+    this.controller.onDestroy();
     super.onDestroy();
   }
 
@@ -97,12 +105,15 @@ export class TrackWithControllerAdapter<Config, Data> extends
     this.track.onFullRedraw();
   }
 
-  onBoundsChange(start: time, end: time, resolution: duration): Promise<Data> {
-    return this.controller.onBoundsChange(start, end, resolution);
+  async onBoundsChange(
+      _ctx: TrackRenderContext, start: time, end: time,
+      resolution: duration): Promise<void> {
+    this.data = await this.controller.onBoundsChange(start, end, resolution);
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D): void {
-    this.track.renderCanvas(ctx);
+  renderCanvas(ctx: TrackRenderContext): void {
+    const {ctx2d} = ctx;
+    this.track.renderCanvas(ctx2d);
   }
 }
 
@@ -111,6 +122,7 @@ export class TrackWithControllerAdapter<Config, Data> extends
 export abstract class TrackAdapter<Config, Data> {
   private _config?: Config;
   private dataSource?: () => Data | undefined;
+  protected id: string;
 
   get config(): Config {
     return assertExists(this._config);
@@ -129,7 +141,9 @@ export abstract class TrackAdapter<Config, Data> {
     this.dataSource = dataSource;
   }
 
-  constructor(_args: NewTrackArgs) {}
+  constructor(args: NewTrackArgs) {
+    this.id = args.trackId;
+  }
 
   abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
 
@@ -171,10 +185,21 @@ type TrackAdapterClass<Config, Data> = {
   new (args: NewTrackArgs): TrackAdapter<Config, Data>
 }
 
+function hasNamespace(config: unknown): config is {
+  namespace: string
+} {
+  return !!config && typeof config === 'object' && 'namespace' in config;
+}
+
 // Extend from this class instead of `TrackController` to use existing track
 // controller implementations with `TrackWithControllerAdapter`.
 export abstract class TrackControllerAdapter<Config, Data> {
-  constructor(protected config: Config, private engine: EngineProxy) {}
+  // This unique ID is just used to create the table names.
+  // In the future we should probably use the track instance ID, but for now we
+  // don't have access to it.
+  private uuid = uuidv4();
+
+  constructor(protected config: Config, protected engine: EngineProxy) {}
 
   protected async query(query: string) {
     const result = await this.engine.query(query);
@@ -183,6 +208,26 @@ export abstract class TrackControllerAdapter<Config, Data> {
 
   abstract onBoundsChange(start: time, end: time, resolution: duration):
       Promise<Data>;
+
+  onSetup(): void {}
+  onDestroy(): void {}
+
+  // Returns a valid SQL table name with the given prefix that should be unique
+  // for each track.
+  tableName(prefix: string) {
+    // Derive table name from, since that is unique for each track.
+    // Track ID can be UUID but '-' is not valid for sql table name.
+    const idSuffix = this.uuid.split('-').join('_');
+    return `${prefix}_${idSuffix}`;
+  }
+
+  namespaceTable(tableName: string): string {
+    if (hasNamespace(this.config)) {
+      return this.config.namespace + '_' + tableName;
+    } else {
+      return tableName;
+    }
+  }
 }
 
 type TrackControllerAdapterClass<Config, Data> = {
