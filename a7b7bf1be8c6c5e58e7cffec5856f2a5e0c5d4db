@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6a85a1d_2fb67f93",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-12T16:30:28Z",
+      "side": 1,
+      "message": "PTAL. I don\u0027t *think* this causes any corruption with our current use, but it does break things for an optimization I\u0027m working on.",
+      "revId": "a7b7bf1be8c6c5e58e7cffec5856f2a5e0c5d4db",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
