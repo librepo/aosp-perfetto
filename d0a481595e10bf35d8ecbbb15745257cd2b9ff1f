@@ -188,6 +188,30 @@
       },
       "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c47b731_4089c55a",
+        "filename": "test/trace_processor/diff_tests/startup/android_startup_attribution_slow.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-12T07:50:44Z",
+      "side": 1,
+      "message": "Skip the time_to_first_slice message instead of just the slices before launch start time so that no misleading info. is reported.",
+      "parentUuid": "e085454b_5ff3be47",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
