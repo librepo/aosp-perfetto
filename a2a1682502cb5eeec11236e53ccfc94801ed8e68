@@ -46,6 +46,30 @@
       },
       "revId": "a2a1682502cb5eeec11236e53ccfc94801ed8e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a5c70e_5ca59422",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2023-09-12T17:08:15Z",
+      "side": 1,
+      "message": "we have FG/sysUI task can run in little if they fits the capacity and power efficiency is good. I think the policy is tied to power more or less.",
+      "parentUuid": "adcb1c78_50267e99",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "a2a1682502cb5eeec11236e53ccfc94801ed8e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
