@@ -22,6 +22,30 @@
       },
       "revId": "a2a1682502cb5eeec11236e53ccfc94801ed8e68",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adcb1c78_50267e99",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T16:36:20Z",
+      "side": 1,
+      "message": "For now I don\u0027t want to be too aggressive. \nIIUC this pragmatically means \"pin to little cores only\".\nLittle cores for us are fine... as long as we get cpu banwidth. \nIs there anything critical running on little cores? I thought it would be preferrable to have the tracing system taking over stuff on little cores, rather than FG apps or sysui and the like on big cores.",
+      "parentUuid": "6f7b1480_b0849de1",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "a2a1682502cb5eeec11236e53ccfc94801ed8e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
