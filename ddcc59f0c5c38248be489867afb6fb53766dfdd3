@@ -1,0 +1,791 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e7d117_826793f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "Some comments. Overall I like where this is going but there are still some oddities in the implementation.\nThe main thing that I don\u0027t like is seeing the mixture of poll and taskrunner in the RelayHandler. Imho that should be a plain std::thread, without any use of TaskRunner, where you use only poll().",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "325320b3_0afdb647",
+        "filename": "include/perfetto/ext/traced/traced.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "we don\u0027t need this. \nThis was done only to reduce binary size and share code for different binaries in various .so on android.\nRelay service: (1) won\u0027t ship on android; (2) has really no/little code in common.\n\nSo IMHO treat it as a standalone executable and don\u0027t reuse this pattern. This is really for code that is shipped on Android and shares most of the IPC and tracewriter code",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f63877_19ffa23e",
+        "filename": "protos/perfetto/ipc/wire_protocol.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "can you add: This is accepted only on AF_VSOCK and AF_TCP sockets, where we cannot validate the endpoont of the connection. for AF_UNIX sockets, this is ignored and traced uses instead the SO_PEERCRED",
+      "range": {
+        "startLine": 70,
+        "startChar": 70,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc599c9a_068341ec",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "can you add a DLOG here?",
+      "range": {
+        "startLine": 298,
+        "startChar": 3,
+        "endLine": 298,
+        "endChar": 11
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a8ec39e_8ffcb14a",
+        "filename": "src/ipc/host_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "can we call this {uid,pid}_override or untrusted_uid/pid to avoid creating confusion in the case of AF_UNIX. Also make it clera in the comment this is used only for non-AF_UNIX cases.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d953d2a8_3a767178",
+        "filename": "src/traced/common/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "having a dedicated target and .cc file for this is overkill.\n\nCan we just move this to file_utils.h/cc and call this setFilePermission (there\u0027s nothing specific about socket in it)",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb6aa537_d68565b8",
+        "filename": "src/traced/common/socket_perms.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "mode_bits",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ebc10a2_180cd917",
+        "filename": "src/traced/relay/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "you don\u0027t need this if you follow the other comment and ignore the XxxMain in the shared .so",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0299cc78_c193d206",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "this function is used only in one place and is short, why not inlining it?",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "951fcc0d_cead111f",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "return false?\nBut honestly here I\u0027d just PERFETTO_FATAL and crash. You can\u0027t do much more",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94ab020_da60675a",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "for now I\u0027d just shut down the other end and give up, rather than keep trying.",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 11
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a6676b_54e5e127",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "unused, but you need vector here",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfe1a99_279dfc46",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "unnecessary",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0f68b0_295dc6d6",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "unnecessary?",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ba8d56_92125cd9",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "not needed (See other comment, just make it the main)",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa61c281_3c44ea80",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "as discussed offline, this is unnecessary complexity, get rid of this and just create the connections on demand. makes also traced easier to debug.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 51
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a5feb38_f542c9cc",
+        "filename": "src/traced/relay/relay_service_main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "jsut checking, in this context is \"producer_socket\" the one you are listening on the VM side or the one you are connecting to on the host side?\nIMHO we need a differnet name because technically both ends are producer socket.\nMaybe \"listening_socket\" and \"forwarding_socket\" is a bit less ambiguous?",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01d79336_0c62a3d5",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "can we use just poll()? epoll is not supported on MacOS and would be nice to build and test this also on macos",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db63d866_400a7848",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "i\u0027ve never used epoll (only poll) but I thogut you only need a single for loop, where you iterate through all the poll fds and check if theere is data to read/write. Can we simplify it?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "973cc191_8cebeb8a",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "imho using epoll_ctl to watch/unwatch makes the code even harder to reason about. If I look at the unix_task_runner.cc implementation, seems way easier to follow with poll.",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29eeea26_5ba409c6",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "Why the posttask? Imho this should only add stuff to a mutex-protected structure and then notify the epoll loop.",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97fdd6d6_f1afac19",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "i\u0027m confused by the use of both ThreadTaskRunner and epoll together.\nYou should pick one. How can both work? It\u0027s very odd to mix both.",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 51
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2699633_4af9d0f1",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "hmm hold on, I\u0027m confused by seeing this called read_sock/write_sock.\nIf I understand correctly here you have a pair of sockets, typically one AF_UNIX and one AF_VSOCK.\nYou need to exchange data bidirectionally, i.e. you can\u0027t just read on one and write on the other, you have to also do the opposite.\nIn practice each socket of the pair has two pipes (TX and RX), so you have 4 pipes in total, and you need to do always:\n\nREAD(1RX) -\u003e WRITE(2TX)\nREAD(2TX) -\u003e WRITE(1TX)\n\nno?",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1731165_323188a9",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "out of curiosity why this intermediate interface and not passing directly the SocketRelayHandler? Is this for testing or what?\nFeels like there are too many layers here, even though there is a single use of this virtual interface",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0ee1b45_0ddfd6b5",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "this should be a pointer (and same in the member field).\nIs very weird to pass and store a reference.",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0f5b52f_27ce6978",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "`*` (pointer)",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24d7f000_563901e3",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "if base::FlatHashMap works here, I\u0027d use that. It\u0027s more compact and way faster",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f45f551_8c1d74ec",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "what\u0027s this? can you add a comment?",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fe6753a_a18662d5",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "why this is a nested class and not a class defined in the header?\nImho a nested class makes it harder to read the code due to indentation.",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2849f1_19c951ac",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "as discussed offline, always use the buffer from the beginning, and when written, memmove it, so it always starts at 0.\nOtherwise wrapping gets awkward",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 69
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff0c3f0_4d637ab6",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "using OnRead/OnWrite is a bit ambiguous because a socket is read/written in both ends. \nI\u0027d just call this Enqueue and Dequeue or AppendData / ExtractData to be more explicit",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8566ba33_ccd74ccf",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "just `std::vector\u003cuint8_t\u003e buf_{kBuffSize}`",
+      "range": {
+        "startLine": 131,
+        "startChar": 25,
+        "endLine": 131,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba536369_0467e201",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "just use one size_ here",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 45
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf7ed888_9a674ddb",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "add a comment saying that this will be called from another thread",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 62
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c11d5eb_762fa5f2",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-12T12:33:37Z",
+      "side": 1,
+      "message": "why this uses a tuple and not a SocketPair defined above?",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
