@@ -73,7 +73,7 @@ packet: {
   }
   trusted_packet_sequence_id: 3903809
 }
-packet {
+packet: {
   timestamp: 285
   track_event {
     type: TYPE_INSTANT
