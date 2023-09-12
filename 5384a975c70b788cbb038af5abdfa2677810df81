@@ -16,6 +16,24 @@
       "message": "Actually, \":\" is optional. From https://protobuf.dev/reference/protobuf/textformat-spec/\n\n\u003e The : delimiter between the field name and value is required for scalar fields but optional for message fields (including lists)\n\nYour changes makes it consistent with that code block, but the rest of code blocks in this page do not make use on \":\"\n\nIf you really care about this, do you want to remove the optional \":\" everywhere?\n\nOtherwise, LGTM, thanks!",
       "revId": "5384a975c70b788cbb038af5abdfa2677810df81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "031e3db1_409904d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-12T12:45:00Z",
+      "side": 1,
+      "message": "I removed colon from everywhere on this page.",
+      "parentUuid": "e4fe09c7_02a44ba8",
+      "revId": "5384a975c70b788cbb038af5abdfa2677810df81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
