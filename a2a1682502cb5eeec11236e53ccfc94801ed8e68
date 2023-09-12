@@ -1,5 +1,29 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7b1480_b0849de1",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1105075
+      },
+      "writtenOn": "2023-09-12T16:32:43Z",
+      "side": 1,
+      "message": "is this something we should rethink?",
+      "range": {
+        "startLine": 22,
+        "startChar": 18,
+        "endLine": 22,
+        "endChar": 36
+      },
+      "revId": "a2a1682502cb5eeec11236e53ccfc94801ed8e68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
