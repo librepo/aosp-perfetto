@@ -28,6 +28,7 @@ import {
   TimeSpan,
 } from '../base/time';
 import {Actions} from '../common/actions';
+import {pluginManager} from '../common/plugins';
 import {setTimestampFormat, TimestampFormat} from '../common/timestamp_format';
 import {raf} from '../core/raf_scheduler';
 import {Command} from '../public';
@@ -301,6 +302,28 @@ export class App implements m.ClassComponent {
             if (window) {
               const query = `ts >= ${window.start} and ts < ${window.end}`;
               copyToClipboard(query);
+            }
+          },
+    },
+    {
+      id: 'perfetto.ListAvailableTracks',
+      name: 'List available tracks',
+      callback:
+          async () => {
+            // Sort tracks in a natural sort order based on display name
+            const collator =
+                new Intl.Collator('en', {numeric: true, sensitivity: 'base'});
+            const options = Array.from(pluginManager.trackRegistry.values())
+                                .map(({uri}): PromptOption => {
+                                  return {key: uri, displayName: uri};
+                                });
+            const sortedOptions = options.sort(
+                (a, b) => collator.compare(a.displayName, b.displayName));
+
+            try {
+              await this.prompt('Choose a track...', sortedOptions);
+            } catch {
+              // Prompt was probably cancelled - do nothing.
             }
           },
     },
