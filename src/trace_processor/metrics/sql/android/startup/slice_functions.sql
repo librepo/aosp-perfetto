@@ -140,9 +140,9 @@ END || ": " || $status || "/" || $filter_str || "/" || $reason;
 
 SELECT CREATE_VIEW_FUNCTION(
   'BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(startup_id INT, threshold DOUBLE)',
-  'name STRING',
+  'name STRING, request_id INT',
   '
-    SELECT reply.name AS name
+    SELECT reply.name AS name, request.id AS request_id
     FROM ANDROID_BINDER_TRANSACTION_SLICES_FOR_STARTUP($startup_id, $threshold) request
     JOIN following_flow(request.id) arrow
     JOIN slice reply ON reply.id = arrow.slice_in
