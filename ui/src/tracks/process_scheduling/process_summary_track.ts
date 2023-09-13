@@ -17,12 +17,11 @@ import {assertFalse} from '../../base/logging';
 import {duration, Time, time} from '../../base/time';
 import {colorForTid} from '../../common/colorizer';
 import {NUM} from '../../common/query_result';
+import {TrackAdapter, TrackControllerAdapter} from '../../common/track_adapter';
 import {LIMIT, TrackData} from '../../common/track_data';
-import {TrackController} from '../../controller/track_controller';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {NewTrackArgs, Track} from '../../frontend/track';
-import {Plugin, PluginContext, PluginInfo} from '../../public';
+import {NewTrackArgs} from '../../frontend/track';
 
 export const PROCESS_SUMMARY_TRACK = 'ProcessSummaryTrack';
 
@@ -40,8 +39,8 @@ export interface Config {
 
 // This is the summary displayed when a process only contains chrome slices
 // and no cpu scheduling.
-class ProcessSummaryTrackController extends TrackController<Config, Data> {
-  static readonly kind = PROCESS_SUMMARY_TRACK;
+export class ProcessSummaryTrackController extends
+    TrackControllerAdapter<Config, Data> {
   private setup = false;
 
   async onBoundsChange(start: time, end: time, resolution: duration):
@@ -147,8 +146,7 @@ const RECT_HEIGHT = 30;
 const TRACK_HEIGHT = MARGIN_TOP * 2 + RECT_HEIGHT;
 const SUMMARY_HEIGHT = TRACK_HEIGHT - MARGIN_TOP;
 
-class ProcessSummaryTrack extends Track<Config, Data> {
-  static readonly kind = PROCESS_SUMMARY_TRACK;
+export class ProcessSummaryTrack extends TrackAdapter<Config, Data> {
   static create(args: NewTrackArgs): ProcessSummaryTrack {
     return new ProcessSummaryTrack(args);
   }
@@ -213,15 +211,3 @@ class ProcessSummaryTrack extends Track<Config, Data> {
     ctx.fill();
   }
 }
-
-class ProcessSummaryPlugin implements Plugin {
-  onActivate(ctx: PluginContext): void {
-    ctx.registerTrack(ProcessSummaryTrack);
-    ctx.registerTrackController(ProcessSummaryTrackController);
-  }
-}
-
-export const plugin: PluginInfo = {
-  pluginId: 'perfetto.ProcessSummary',
-  plugin: ProcessSummaryPlugin,
-};
