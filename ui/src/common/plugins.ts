@@ -34,6 +34,7 @@ import {
   StatefulPlugin,
   Store,
   TracePluginContext,
+  TrackContext,
   TrackInfo,
   TrackLike,
   Viewer,
@@ -83,7 +84,8 @@ class TracePluginContextImpl<T> implements TracePluginContext<T>, Disposable {
   constructor(
       private ctx: PluginContext, readonly store: Store<T>,
       readonly engine: EngineProxy,
-      private trackRegistry: Map<string, PluginTrackInfo>) {
+      readonly trackRegistry: Map<string, PluginTrackInfo>,
+      private suggestedTracks: TrackInfo[]) {
     this.trash.add(engine);
     this.trash.add(store);
   }
@@ -119,6 +121,10 @@ class TracePluginContextImpl<T> implements TracePluginContext<T>, Disposable {
     });
   }
 
+  suggestTrack(trackInfo: TrackInfo): void {
+    this.suggestedTracks.push(trackInfo);
+  }
+
   dispose(): void {
     this.trash.dispose();
     this.alive = false;
@@ -135,7 +141,7 @@ export class PluginRegistry extends Registry<PluginInfo<unknown>> {
 interface PluginDetails<T> {
   plugin: Plugin<T>;
   context: PluginContext&Disposable;
-  traceContext?: TracePluginContext<T>&Disposable;
+  traceContext?: TracePluginContextImpl<unknown>;
 }
 
 function isPluginClass<T>(v: unknown): v is PluginClass<T> {
@@ -164,6 +170,7 @@ export class PluginManager {
   private plugins: Map<string, PluginDetails<unknown>>;
   private engine?: Engine;
   readonly trackRegistry = new Map<string, PluginTrackInfo>();
+  readonly suggestedTracks: TrackInfo[] = [];
 
   constructor(registry: PluginRegistry) {
     this.registry = registry;
@@ -220,15 +227,8 @@ export class PluginManager {
     return this.plugins.get(pluginId);
   }
 
-  findPotentialTracks(): Promise<TrackInfo[]>[] {
-    const promises: Promise<TrackInfo[]>[] = [];
-    for (const {plugin, traceContext} of this.plugins.values()) {
-      if (plugin.findPotentialTracks && traceContext) {
-        const promise = plugin.findPotentialTracks(traceContext);
-        promises.push(promise);
-      }
-    }
-    return promises;
+  findPotentialTracks(): TrackInfo[] {
+    return this.suggestedTracks;
   }
 
   onTraceLoad(engine: Engine): void {
@@ -273,11 +273,20 @@ export class PluginManager {
     });
   }
 
-  // Create a new plugin track object from its ID.
+  // Look up track into for a given track's URI.
+  // Returns |undefined| if no track can be found.
+  resolveTrackInfo(uri: string): PluginTrackInfo|undefined {
+    return this.trackRegistry.get(uri);
+  }
+
+  // Create a new plugin track object from its URI.
   // Returns undefined if no such track is registered.
-  createTrack(id: string): TrackLike|undefined {
-    const trackInfo = pluginManager.trackRegistry.get(id);
-    return trackInfo && trackInfo.trackFactory();
+  createTrack(uri: string, id: string): TrackLike|undefined {
+    const trackInfo = pluginManager.trackRegistry.get(uri);
+    const trackContext: TrackContext = {
+      trackInstanceId: id,
+    };
+    return trackInfo && trackInfo.trackFactory(trackContext);
   }
 
   private doPluginTraceLoad<T>(
@@ -296,7 +305,11 @@ export class PluginManager {
 
       const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
       const traceCtx = new TracePluginContextImpl(
-          context, proxyStore, engineProxy, this.trackRegistry);
+          context,
+          proxyStore,
+          engineProxy,
+          this.trackRegistry,
+          this.suggestedTracks);
       pluginDetails.traceContext = traceCtx;
 
       // TODO(stevegolton): Await onTraceLoad.
@@ -308,7 +321,11 @@ export class PluginManager {
       // help it out by calling migrate().
       const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
       const traceCtx = new TracePluginContextImpl(
-          context, proxyStore, engineProxy, this.trackRegistry);
+          context,
+          proxyStore,
+          engineProxy,
+          this.trackRegistry,
+          this.suggestedTracks);
       pluginDetails.traceContext = traceCtx;
 
       // TODO(stevegolton): Await onTraceLoad.

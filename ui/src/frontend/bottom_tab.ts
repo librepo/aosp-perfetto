@@ -23,7 +23,7 @@ import {Registry} from '../common/registry';
 import {raf} from '../core/raf_scheduler';
 
 import {globals} from './globals';
-import {Panel, PanelSize, PanelVNode} from './panel';
+import {Panel, PanelRenderContext, PanelSize, PanelVNode} from './panel';
 
 export interface NewBottomTabArgs {
   engine: EngineProxy;
@@ -138,7 +138,7 @@ interface BottomTabAdapterAttrs {
 
 class BottomTabAdapter extends Panel<BottomTabAdapterAttrs> {
   renderCanvas(
-      ctx: CanvasRenderingContext2D, size: PanelSize,
+      {ctx}: PanelRenderContext, size: PanelSize,
       vnode: PanelVNode<BottomTabAdapterAttrs>): void {
     vnode.attrs.panel.renderTabCanvas(ctx, size);
   }

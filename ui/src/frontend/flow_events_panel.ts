@@ -20,7 +20,7 @@ import {raf} from '../core/raf_scheduler';
 import {DurationWidget} from '../widgets/duration';
 
 import {Flow, globals} from './globals';
-import {Panel, PanelSize} from './panel';
+import {Panel, PanelRenderContext, PanelSize} from './panel';
 
 export const ALL_CATEGORIES = '_all_';
 
@@ -119,7 +119,7 @@ export class FlowEventsPanel extends Panel {
     ]);
   }
 
-  renderCanvas(_ctx: CanvasRenderingContext2D, _size: PanelSize) {}
+  renderCanvas(_ctx: PanelRenderContext, _size: PanelSize) {}
 }
 
 export class FlowEventsAreaSelectedPanel extends Panel {
@@ -204,5 +204,5 @@ export class FlowEventsAreaSelectedPanel extends Panel {
     ]);
   }
 
-  renderCanvas(_ctx: CanvasRenderingContext2D, _size: PanelSize) {}
+  renderCanvas(_ctx: PanelRenderContext, _size: PanelSize) {}
 }

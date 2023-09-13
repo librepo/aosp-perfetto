@@ -15,6 +15,7 @@
 import {hex} from 'color-convert';
 import m from 'mithril';
 
+import {Group2D} from '../base/renderer';
 import {Icons} from '../base/semantic_icons';
 import {duration, Span, time} from '../base/time';
 import {Actions} from '../common/actions';
@@ -28,7 +29,7 @@ import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {PerfettoMouseEvent} from './events';
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
-import {Panel, PanelSize} from './panel';
+import {Panel, PanelRenderContext, PanelSize} from './panel';
 import {verticalScrollToTrack} from './scroll_helper';
 import {PxSpan, TimeScale} from './time_scale';
 import {SliceRect} from './track';
@@ -344,6 +345,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   // has disappeared.
   private track: TrackLike|undefined;
   private trackState: TrackState|undefined;
+  scene = new Group2D();
 
   constructor(vnode: m.CVnode<TrackPanelAttrs>) {
     super();
@@ -352,8 +354,10 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
     if (!trackState) return;
 
-    const {id} = trackState;
-    this.track = loadTrack(trackState, id) || pluginManager.createTrack(id);
+    const {id, uri} = trackState;
+    this.track =
+        uri ? pluginManager.createTrack(uri, id) : loadTrack(trackState, id);
+    this.track?.onCreate();
     this.trackState = trackState;
   }
 
@@ -402,7 +406,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     }
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas({ctx, scene}: PanelRenderContext, size: PanelSize) {
     ctx.save();
 
     drawGridLines(
@@ -412,7 +416,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
     ctx.translate(TRACK_SHELL_WIDTH, 0);
     if (this.track !== undefined) {
-      this.track.render(ctx);
+      this.track.render({ctx2d: ctx, scene});
     }
     ctx.restore();
 

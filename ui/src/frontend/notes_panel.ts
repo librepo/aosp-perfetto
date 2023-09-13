@@ -36,7 +36,7 @@ import {
   TickType,
   timeScaleForVisibleWindow,
 } from './gridline_helper';
-import {Panel, PanelSize} from './panel';
+import {Panel, PanelRenderContext, PanelSize} from './panel';
 import {isTraceLoaded} from './sidebar';
 import {Timestamp} from './widgets/timestamp';
 
@@ -114,7 +114,7 @@ export class NotesPanel extends Panel {
             '');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas({ctx}: PanelRenderContext, size: PanelSize) {
     let aNoteIsHovered = false;
 
     ctx.fillStyle = '#999';
