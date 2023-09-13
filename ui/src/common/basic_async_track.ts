@@ -20,7 +20,7 @@ import {globals} from '../frontend/globals';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {SliceRect} from '../frontend/track';
 import {TrackButtonAttrs} from '../frontend/track_panel';
-import {TrackLike} from '../public';
+import {TrackLike, TrackRenderContext} from '../public';
 
 import {TrackData} from './track_data';
 
@@ -40,16 +40,16 @@ export {
 // This provides the logic to perform data reloads at appropriate times as the
 // window is panned and zoomed about.
 // The extending class need only define renderCanvas() and onBoundsChange().
-export abstract class BasicAsyncTrack<Data> implements TrackLike {
+export abstract class BasicAsyncTrack implements TrackLike {
   private requestingData = false;
   private queuedRequest = false;
   private currentState?: TrackData;
-  protected data?: Data;
+
+  async onCreate(): Promise<void> {}
 
   onDestroy(): void {
     this.queuedRequest = false;
     this.currentState = undefined;
-    this.data = undefined;
   }
 
   // Returns a place where a given slice should be drawn. Should be implemented
@@ -83,20 +83,21 @@ export abstract class BasicAsyncTrack<Data> implements TrackLike {
 
   onFullRedraw(): void {}
 
-  abstract onBoundsChange(start: time, end: time, resolution: duration):
-      Promise<Data>;
+  abstract onBoundsChange(
+      ctx: TrackRenderContext, start: time, end: time,
+      resolution: duration): Promise<void>;
 
-  abstract renderCanvas(ctx: CanvasRenderingContext2D): void;
+  abstract renderCanvas(ctx: TrackRenderContext): void;
 
-  render(ctx: CanvasRenderingContext2D): void {
+  render(ctx: TrackRenderContext): void {
     if (this.shouldLoadNewData()) {
-      this.loadData();
+      this.loadData(ctx);
     }
 
     this.renderCanvas(ctx);
   }
 
-  private loadData(): void {
+  private loadData(ctx: TrackRenderContext): void {
     if (this.requestingData) {
       this.queuedRequest = true;
       return;
@@ -115,13 +116,12 @@ export abstract class BasicAsyncTrack<Data> implements TrackLike {
       length: 0,
     };
 
-    this.onBoundsChange(start, end, resolution).then((data) => {
+    this.onBoundsChange(ctx, start, end, resolution).then(() => {
       this.requestingData = false;
-      this.data = data;
 
       if (this.queuedRequest) {
         this.queuedRequest = false;
-        this.loadData();
+        this.loadData(ctx);
       } else {
         raf.scheduleRedraw();
       }

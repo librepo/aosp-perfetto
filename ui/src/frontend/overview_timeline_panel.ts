@@ -39,7 +39,7 @@ import {
   TickGenerator,
   TickType,
 } from './gridline_helper';
-import {Panel, PanelSize} from './panel';
+import {Panel, PanelRenderContext, PanelSize} from './panel';
 import {PxSpan, TimeScale} from './time_scale';
 
 export class OverviewTimelinePanel extends Panel {
@@ -92,7 +92,7 @@ export class OverviewTimelinePanel extends Panel {
     return m('.overview-timeline');
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  renderCanvas({ctx}: PanelRenderContext, size: PanelSize) {
     if (this.width === undefined) return;
     if (this.traceTime === undefined) return;
     if (this.timeScale === undefined) return;

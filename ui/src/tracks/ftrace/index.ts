@@ -12,28 +12,52 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Vnode} from 'mithril';
-
-import {duration, Time, time} from '../../base/time';
+import {DiamondArray} from '../../base/renderer';
+import {duration, time} from '../../base/time';
+import {BasicAsyncTrack} from '../../common/basic_async_track';
 import {colorForString} from '../../common/colorizer';
-import {LONG, NUM, STR} from '../../common/query_result';
-import {
-  TrackAdapter,
-  TrackControllerAdapter,
-  TrackWithControllerAdapter,
-} from '../../common/track_adapter';
+import {NUM, STR} from '../../common/query_result';
 import {LIMIT, TrackData} from '../../common/track_data';
-import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
-import {NewTrackArgs} from '../../frontend/track';
 import {
   EngineProxy,
   Plugin,
   PluginContext,
   PluginInfo,
   TracePluginContext,
+  TrackRenderContext,
 } from '../../public';
 
+// HSL to RGB 0.0-1.0
+function hslToRgb(h: number, s: number, l: number) {
+  function hue2rgb(p: number, q: number, t: number) {
+    if (t < 0) t += 1;
+    if (t > 1) t -= 1;
+    if (t < 1 / 6) return p + (q - p) * 6 * t;
+    if (t < 1 / 2) return q;
+    if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+    return p;
+  }
+
+  if (s === 0) {
+    return [l, l, l];  // achromatic
+  } else {
+    const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+    const p = 2 * l - q;
+    const r = hue2rgb(p, q, h + 1 / 3);
+    const g = hue2rgb(p, q, h);
+    const b = hue2rgb(p, q, h - 1 / 3);
+    return [r * 256, g * 256, b * 256];
+  }
+}
+
+function nameToCol(name: string): number[] {
+  const color = colorForString(name);
+  const h = color.h;
+  const s = Math.max(color.s - 20, 0);
+  const l = Math.min(color.l + 10, 60);
+  return hslToRgb(h / 360, s / 100, l / 100);
+}
 
 export interface Data extends TrackData {
   timestamps: BigInt64Array;
@@ -44,25 +68,33 @@ export interface Config {
   cpu?: number;
 }
 
-export const FTRACE_RAW_TRACK_KIND = 'FtraceRawTrack';
-
 const MARGIN = 2;
 const RECT_HEIGHT = 18;
 const TRACK_HEIGHT = (RECT_HEIGHT) + (2 * MARGIN);
 
-class FtraceRawTrackController extends TrackControllerAdapter<Config, Data> {
-  static readonly kind = FTRACE_RAW_TRACK_KIND;
+class FtraceRawTrack extends BasicAsyncTrack {
+  private startTime?: time;
+  private diamonds?: DiamondArray;
 
-  async onBoundsChange(start: time, end: time, resolution: duration):
-      Promise<Data> {
+  constructor(private engine: EngineProxy, private cpu: number) {
+    super();
+  }
+
+  getHeight(): number {
+    return TRACK_HEIGHT;
+  }
+
+  async onBoundsChange(
+      ctx: TrackRenderContext, start: time, end: time,
+      resolution: duration): Promise<void> {
     const excludeList = Array.from(globals.state.ftraceFilter.excludedNames);
     const excludeListSql = excludeList.map((s) => `'${s}'`).join(',');
-    const cpuFilter =
-        this.config.cpu === undefined ? '' : `and cpu = ${this.config.cpu}`;
+    const cpuFilter = this.cpu === undefined ? '' : `and cpu = ${this.cpu}`;
 
-    const queryRes = await this.query(`
+    const queryRes = await this.engine.query(`
       select
-        cast(ts / ${resolution} as integer) * ${resolution} as tsQuant,
+        (cast(ts / ${resolution} as integer) * ${resolution}) - ${
+        start} as tsQuant,
         type,
         name
       from ftrace_event
@@ -72,89 +104,56 @@ class FtraceRawTrackController extends TrackControllerAdapter<Config, Data> {
       group by tsQuant
       order by tsQuant limit ${LIMIT};`);
 
-    const rowCount = queryRes.numRows();
-    const result: Data = {
-      start,
-      end,
-      resolution,
-      length: rowCount,
-      timestamps: new BigInt64Array(rowCount),
-      names: [],
-    };
+    const {scene} = ctx;
+    if (scene) {
+      const rowCount = queryRes.numRows();
 
-    const it = queryRes.iter(
-        {tsQuant: LONG, type: STR, name: STR},
-    );
-    for (let row = 0; it.valid(); it.next(), row++) {
-      result.timestamps[row] = it.tsQuant;
-      result.names[row] = it.name;
+      if (!this.diamonds) {
+        this.diamonds = new DiamondArray();
+      }
+      this.diamonds.diamondSize = RECT_HEIGHT;
+
+      const it = queryRes.iter(
+          {tsQuant: NUM, type: STR, name: STR},
+      );
+
+      this.diamonds.positions = new Float32Array(rowCount);
+      this.diamonds.colors = new Uint8Array(rowCount * 3);
+
+      for (let row = 0; it.valid(); it.next(), row++) {
+        this.diamonds.positions[row] = it.tsQuant;
+        this.diamonds.colors.set(nameToCol(it.name), row * 3);
+      }
+
+      this.diamonds.position.y = MARGIN + RECT_HEIGHT / 2;
+      this.diamonds.needsUpdate = true;
+
+      scene.clear();
+      scene.addChild(this.diamonds);
+
+      this.startTime = start;
     }
-    return result;
-  }
-}
-
-export class FtraceRawTrack extends TrackAdapter<Config, Data> {
-  static readonly kind = FTRACE_RAW_TRACK_KIND;
-  constructor(args: NewTrackArgs) {
-    super(args);
   }
 
-  static create(args: NewTrackArgs): FtraceRawTrack {
-    return new FtraceRawTrack(args);
-  }
-
-  getHeight(): number {
-    return TRACK_HEIGHT;
-  }
-
-  renderCanvas(ctx: CanvasRenderingContext2D): void {
+  renderCanvas(ctx: TrackRenderContext): void {
     const {
       visibleTimeScale,
-      windowSpan,
     } = globals.frontendLocalState;
 
-    const data = this.data();
+    if (this.startTime === undefined) return;
+    const {scene} = ctx;
+    if (!scene) return;
+    if (!this.diamonds) return;
 
-    if (data === undefined) return;  // Can't possibly draw anything.
+    const pxPerNano = 1 / visibleTimeScale.nanosPerPx;
 
-    const dataStartPx = visibleTimeScale.timeToPx(data.start);
-    const dataEndPx = visibleTimeScale.timeToPx(data.end);
-    const visibleStartPx = windowSpan.start;
-    const visibleEndPx = windowSpan.end;
+    const windowStart = visibleTimeScale.timeSpan.start;
+    const relativeWindowStart = windowStart.subTime(this.startTime);
+    const timeOffset = -relativeWindowStart.nanos;
+    const offsetPx = timeOffset * pxPerNano;
 
-    checkerboardExcept(
-        ctx,
-        this.getHeight(),
-        visibleStartPx,
-        visibleEndPx,
-        dataStartPx,
-        dataEndPx);
-
-    const diamondSideLen = RECT_HEIGHT / Math.sqrt(2);
-
-    for (let i = 0; i < data.timestamps.length; i++) {
-      const name = data.names[i];
-      const color = colorForString(name);
-      const hsl = `hsl(
-        ${color.h},
-        ${color.s - 20}%,
-        ${Math.min(color.l + 10, 60)}%
-      )`;
-      ctx.fillStyle = hsl;
-      const timestamp = Time.fromRaw(data.timestamps[i]);
-      const xPos = Math.floor(visibleTimeScale.timeToPx(timestamp));
-
-      // Draw a diamond over the event
-      ctx.save();
-      ctx.translate(xPos, MARGIN);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillRect(0, 0, diamondSideLen, diamondSideLen);
-      ctx.restore();
-    }
-  }
-
-  getContextMenu(): Vnode<any, {}>|null {
-    return null;
+    this.diamonds.position.x = offsetPx;
+    this.diamonds.scale.x = pxPerNano;
   }
 }
 
@@ -165,18 +164,12 @@ class FtraceRawPlugin implements Plugin {
     const cpus = await this.lookupCpuCores(ctx.engine);
     for (const cpuNum of cpus) {
       const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
-      const config: Config = {cpu: cpuNum};
 
       ctx.addTrack({
         uri,
         displayName: `Ftrace Track for CPU ${cpuNum}`,
         trackFactory: () => {
-          return new TrackWithControllerAdapter<Config, Data>(
-              ctx.engine,
-              uri,
-              config,
-              FtraceRawTrack,
-              FtraceRawTrackController);
+          return new FtraceRawTrack(ctx.engine, cpuNum);
         },
       });
     }
