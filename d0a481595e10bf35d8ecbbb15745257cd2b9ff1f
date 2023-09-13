@@ -212,6 +212,30 @@
       },
       "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b266b8_df38276b",
+        "filename": "test/trace_processor/diff_tests/startup/android_startup_attribution_slow.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-13T05:02:08Z",
+      "side": 1,
+      "message": "The slices start before the launch start time could be in cold start cases too if I understand it correctly since binder application slice could end after the launch start time.",
+      "parentUuid": "8c47b731_4089c55a",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
