@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85f99fdb_36e4d1b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "Thanks for the comments. Big design directions:\n\n1. For using std::thread:\n* we don\u0027t need to handle watchdog timeout (but we won\u0027t have watchdog\u0027s service).\n* we don\u0027t have PostTask() in std::thread. We may need to move std::function\u003cvoid()\u003e between threads if we want similar capability, which is practically reinventing task runner\u0027s PostTask().\n* It looks weird that we mix the epoll poller and the thread task runner, but it works (yes I admit that there are weird, nonobvious workarounds to make the poller and the task runner work together 😊, but it does work).\n\n2. using poll instead of epoll. I\u0027ll update as we are unlikely to hit the c10k bottleneck.\n\nI\u0027ll address the others in the next patchset.",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "325320b3_0afdb647",
@@ -204,6 +221,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e23c37c_782fcc5e",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "0299cc78_c193d206",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "951fcc0d_cead111f",
         "filename": "src/traced/relay/relay_service.cc",
         "patchSetId": 15
@@ -359,6 +400,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "536b1943_110d2a63",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "Will remove in next revision.",
+      "parentUuid": "aa61c281_3c44ea80",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 51
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a5feb38_f542c9cc",
         "filename": "src/traced/relay/relay_service_main.cc",
         "patchSetId": 15
@@ -370,6 +435,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "jsut checking, in this context is \"producer_socket\" the one you are listening on the VM side or the one you are connecting to on the host side?\nIMHO we need a differnet name because technically both ends are producer socket.\nMaybe \"listening_socket\" and \"forwarding_socket\" is a bit less ambiguous?",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91a63d7e_c78f532d",
+        "filename": "src/traced/relay/relay_service_main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "This is the listening sockets. Will rename the var for clarity.",
+      "parentUuid": "2a5feb38_f542c9cc",
       "range": {
         "startLine": 105,
         "startChar": 7,
@@ -405,6 +494,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f7b413d_f7a7a96c",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "I don\u0027t think we will hit the c10k performance bottleneck that requires epoll(7) to reduce the copy between userspace and kernel. I\u0027ll update with poll(2).",
+      "parentUuid": "01d79336_0c62a3d5",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "db63d866_400a7848",
         "filename": "src/traced/relay/socket_relay_handler.cc",
         "patchSetId": 15
@@ -416,6 +529,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "i\u0027ve never used epoll (only poll) but I thogut you only need a single for loop, where you iterate through all the poll fds and check if theere is data to read/write. Can we simplify it?",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a27ce84c_5bbd2bc4",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "epoll() is different than poll() that the kernel only copies data structures that have active events to the userspace. For example, if we watch 1000 FDs, but only 2 are active (fd \u003d 10, fd \u003d 20), we call epoll_wait() with a vector of 1000 events, but the kernel will return num_fds \u003d 2, and only epoll_events[0] and epoll_events[1] are valid (filled by the kernel). We don\u0027t need to check the rest 998 elements. If this is poll(2), the active fds may be the 2nd and the 1000th elements in the vector, and we need to check all the 1000 elements. This is one of the factors that epoll(7) are more suitable for huge number of watched FDs.",
+      "parentUuid": "db63d866_400a7848",
       "range": {
         "startLine": 70,
         "startChar": 0,
@@ -451,6 +588,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "989f4a92_d45a234e",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "Right, epoll is a set of stateful calls behind the epoll fd, and it\u0027s the user\u0027s responsibility to make sure that the userspace state is consistent with the kernelspace states. The payoff is that the kernel don\u0027t need to do lots of copy from/to the userspace like poll(2) does. kqueue(2) is the Mac counterpart of epoll.\n\nIf we don\u0027t expect to multiplex tons of file descriptors, poll() is a simpler and cross-platform solution.",
+      "parentUuid": "973cc191_8cebeb8a",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "29eeea26_5ba409c6",
         "filename": "src/traced/relay/socket_relay_handler.cc",
         "patchSetId": 15
@@ -462,6 +623,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "Why the posttask? Imho this should only add stuff to a mutex-protected structure and then notify the epoll loop.",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8104f11c_8306b25a",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "We need to perform the action in |AddSocketPairImpl| on the thread task runner. Ideally, this should be:\n\n```\n  auto task \u003d base::BindOnce(/* a lambda to register the socket pair to epoll_poller_ */, this, std::move(socket_pair));\n  task_runner_.PostTask(std::move(task));\n```\nAnd get rid of the the mutex lock. AddSocketPairImpl is a workaround that PostTask() doesn\u0027t support move-only args.\n\nAnd PostTask() is used to add arbitrary actions to the polling loop (see my comment for line 193) without adding to the while(true) loop.",
+      "parentUuid": "29eeea26_5ba409c6",
       "range": {
         "startLine": 183,
         "startChar": 2,
@@ -497,6 +682,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e57affbe_d17b1008",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "We only use task runner\u0027s PostTask() feature and don\u0027t watch FD using task runner. EpollPoller (prob. will be renamed to FdPoller when switching to poll(2)) is just like any other thing that runs on a task runner. We just need to be careful about deadlocks: if we run it on the main thread, epoll_wait() may prevent IO events monitored using task runner from running. That\u0027s why I am using a dedicated thread instead of calling it on the main thread. I only use the ThreadTaskRunner\u0027s task queue feature and don\u0027t use it for monitoring FDs.\n\nThe task runner\u0027s task queue makes it easy to run arbitrary code on the thread without needing to worry about locks. Without using the task queue, SocketRelayHandler will look like:\n\n```\nSocketRelayHandler::Run() {\n  while (true) {\n    1. poll() and then notify the FD watcher\n      1.1 if the event_fd_ is notified, clear it.\n    2. check for new socket pairs added from the main thread (this needs to be mutex-locked).\n    3. check for any events from the main thread.\n  }\n}\n```\n\nUsing task runner, 1/1.1, 2, 3 of the above are separate task functions, and the while(true) is in the task runner. We need to get the polling loop running, and this is why there is a task posted after we return from `epoll_poller_.Poll()` in this method.",
+      "parentUuid": "97fdd6d6_f1afac19",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 51
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2699633_4af9d0f1",
         "filename": "src/traced/relay/socket_relay_handler.cc",
         "patchSetId": 15
@@ -520,6 +729,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3887e2f2_87dc4bb1",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "Because this is EPOLLIN event (or the POLLIN counterpart for poll(2)) of fd, that is, there is some data in the RX buffer of |fd|. The GetSocketPair(fd) call always returns the socket in its first element (there is a std::swap() call by the end in GetSocketPair(), line 303, to ensure it).\n```\nassert(socket_pair-\u003efirst.sock.fd() \u003d\u003d fd);\n```\nand `socket_pair-\u003esecond.sock.fd()` is the |peer_fd| below.\n\nSince this is the read callback, we only need to transfer data from |read_sock| to |write_sock|. We don\u0027t need to handle the reverse direction (where fd \u003d\u003d write_sock\u0027s FD). In this sense, |read_sock| and |write_sock| correctly represents what they stand for.\n\nIf the RX buffer of |write_sock| has data to read, this method will get called with fd \u003d\u003d write_sock.sock.fd().",
+      "parentUuid": "e2699633_4af9d0f1",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c1731165_323188a9",
         "filename": "src/traced/relay/socket_relay_handler.h",
         "patchSetId": 15
@@ -531,6 +764,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "out of curiosity why this intermediate interface and not passing directly the SocketRelayHandler? Is this for testing or what?\nFeels like there are too many layers here, even though there is a single use of this virtual interface",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff4b4063_e029c9c6",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "The poller is designed to handle monitoring read/write events of registered FDs. The watcher is an interface for notifying the user of the poller. This is similar to the FdWatcher interface in chromium: https://source.chromium.org/chromium/chromium/src/+/main:base/message_loop/watchable_io_message_pump_posix.h;l\u003d16",
+      "parentUuid": "c1731165_323188a9",
       "range": {
         "startLine": 37,
         "startChar": 8,
@@ -635,6 +892,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d725342d_fe8b476d",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "This is the epoll counterpart to struct pollfd of poll(2).",
+      "parentUuid": "3f45f551_8c1d74ec",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fe6753a_a18662d5",
         "filename": "src/traced/relay/socket_relay_handler.h",
         "patchSetId": 15
@@ -669,6 +950,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "as discussed offline, always use the buffer from the beginning, and when written, memmove it, so it always starts at 0.\nOtherwise wrapping gets awkward",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 69
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfd310c9_fe951e09",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "cb2849f1_19c951ac",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -784,6 +1089,24 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "why this uses a tuple and not a SocketPair defined above?",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c89290ed_e1c9b94d",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-13T09:18:30Z",
+      "side": 1,
+      "message": "This is for auto [x, y] \u003d GetSocketPair(), but std::pair\u003c\u003e should also work.",
+      "parentUuid": "0c11d5eb_762fa5f2",
       "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
