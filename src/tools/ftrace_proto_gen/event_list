@@ -483,3 +483,4 @@ binder/binder_command
 binder/binder_return
 mali/mali_pm_mcu_state
 mali/mali_protected_mode
+power/gpu_work_period
