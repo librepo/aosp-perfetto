@@ -167,19 +167,17 @@ LIMIT 1;
 -- @column id   slice id of the direct child slice.
 -- @column name name of the direct child slice.
 -- @column dur  duration of the direct child slice in nanoseconds.
-CREATE PERFETTO FUNCTION slices_with_direct_parent(parent_id LONG)
+CREATE PERFETTO FUNCTION direct_children_slice(parent_id LONG)
 RETURNS TABLE(id LONG, name STRING, dur LONG) AS
 SELECT
-  id,
-  name,
-  dur
+  *
 FROM slice
 WHERE parent_id = $parent_id;
 
 -- Given a slice id, returns the name of the slice.
 -- @arg id LONG the slice id which we need the name for.
 -- @ret STRING the name of slice with the given id.
-CREATE PERFETTO FUNCTION get_slice_name_with_id(
+CREATE PERFETTO FUNCTION slice_name_from_id(
   id LONG
 )
 RETURNS STRING AS
