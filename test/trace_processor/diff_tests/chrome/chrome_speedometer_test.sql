@@ -1,4 +1,4 @@
-INCLUDE PERFETTO MODULE chrome.speedometer;
+SELECT IMPORT('chrome.speedometer');
 
 SELECT
   iteration,

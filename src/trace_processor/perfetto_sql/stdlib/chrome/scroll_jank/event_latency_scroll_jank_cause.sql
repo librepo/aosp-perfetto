@@ -1,42 +1,17 @@
---
--- Copyright 2022 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
+-- Copyright 2023 The Chromium Authors
+-- Use of this source code is governed by a BSD-style license that can be
+-- found in the LICENSE file.
 --
 -- Calculating how often each breakdown causes a scroll jank.
 -- We define that a breakdown causes a scroll jank in the janky EventLatency event if it increased
--- more than other breakdowns relatevly to its neigbour EventLatency events.
+-- more than other breakdowns relatively to its neighbor EventLatency events.
 --
 -- WARNING: This metric should not be used as a source of truth. It is under
 --          active development and the values & meaning might change without
 --          notice.
 
 
-INCLUDE PERFETTO MODULE chrome.scroll_jank.event_latency_scroll_jank;
-
--- Add a jank indicator to each breakdown. Jank indicator is related to an entire EventLatency envent, not only to a breakdown.
-CREATE VIEW internal_event_latency_scroll_breakdowns_jank
-AS
-SELECT
-  chrome_event_latency_breakdowns.*,
-  chrome_scroll_event_latency_jank.jank,
-  chrome_scroll_event_latency_jank.next_jank,
-  chrome_scroll_event_latency_jank.prev_jank,
-  chrome_scroll_event_latency_jank.next_id as next_event_latency_id,
-  chrome_scroll_event_latency_jank.prev_id as prev_event_latency_id
-FROM chrome_event_latency_breakdowns JOIN chrome_scroll_event_latency_jank
-ON chrome_event_latency_breakdowns.event_latency_id = chrome_scroll_event_latency_jank.id
-WHERE chrome_event_latency_breakdowns.event_type in ("GESTURE_SCROLL_UPDATE", "FIRST_GESTURE_SCROLL_UPDATE", "INERTIAL_GESTURE_SCROLL_UPDATE");
+IMPORT PERFETTO MODULE chrome.scroll_jank.event_latency_scroll_jank;
 
 -- Calculating the jank delta for EventLatency events which are janky relatively to its next EventLatency event.
 -- For breakdowns that exist in the current EventLatency but not the next EventLatency
@@ -73,6 +48,20 @@ FROM internal_event_latency_scroll_breakdowns_jank as cur_breakdowns LEFT JOIN i
 ON cur_breakdowns.prev_event_latency_id = prev_breakdowns.event_latency_id AND
     cur_breakdowns.name = prev_breakdowns.name
 WHERE cur_breakdowns.prev_jank = 1;
+
+-- Add a jank indicator to each breakdown. Jank indicator is related to an entire EventLatency envent, not only to a breakdown.
+CREATE VIEW internal_event_latency_scroll_breakdowns_jank
+AS
+SELECT
+  chrome_event_latency_breakdowns.*,
+  chrome_scroll_event_latency_jank.jank,
+  chrome_scroll_event_latency_jank.next_jank,
+  chrome_scroll_event_latency_jank.prev_jank,
+  chrome_scroll_event_latency_jank.next_id as next_event_latency_id,
+  chrome_scroll_event_latency_jank.prev_id as prev_event_latency_id
+FROM chrome_event_latency_breakdowns JOIN chrome_scroll_event_latency_jank
+ON chrome_event_latency_breakdowns.event_latency_id = chrome_scroll_event_latency_jank.id
+WHERE chrome_event_latency_breakdowns.event_type in ("GESTURE_SCROLL_UPDATE", "FIRST_GESTURE_SCROLL_UPDATE", "INERTIAL_GESTURE_SCROLL_UPDATE");
 
 -- Merge breakdowns from the |internal_event_latency_scroll_breakdowns_next_jank_deltas|
 -- and |internal_event_latency_scroll_breakdowns_prev_jank_deltas| tables and select the maximum |delta_dur_ns| of them.
