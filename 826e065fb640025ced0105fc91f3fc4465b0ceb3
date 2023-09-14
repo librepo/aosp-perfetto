@@ -1,5 +1,75 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58b7ed52_de818eb9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-14T15:20:14Z",
+      "side": 1,
+      "message": "direct_children_slice? (to match with `descendant_slice`)",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 50
+      },
+      "revId": "826e065fb640025ced0105fc91f3fc4465b0ceb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9988d9de_9f66c319",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-14T15:20:14Z",
+      "side": 1,
+      "message": "Could we match the columns of `thread_slice` and `process_slice` here?\n(or at least include the core columns of `slice` — missing `ts` / `track_id` / `arg_set_id` here is rather weird).",
+      "range": {
+        "startLine": 171,
+        "startChar": 14,
+        "endLine": 171,
+        "endChar": 44
+      },
+      "revId": "826e065fb640025ced0105fc91f3fc4465b0ceb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa9e3d0_d54c48a5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-14T15:20:14Z",
+      "side": 1,
+      "message": "slice_name_from_id?\n\n(\"name with id\" reads like it will return a (name, id) pair)",
+      "range": {
+        "startLine": 182,
+        "startChar": 25,
+        "endLine": 182,
+        "endChar": 47
+      },
+      "revId": "826e065fb640025ced0105fc91f3fc4465b0ceb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
