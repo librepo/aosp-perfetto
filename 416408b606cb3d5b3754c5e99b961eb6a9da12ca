@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef10f0b_1d312ade",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-09-14T14:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be0ed30f_f93748db",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 43
+      },
+      "revId": "416408b606cb3d5b3754c5e99b961eb6a9da12ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec849465_046de6bd",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-14T13:53:34Z",
       "side": 1,
       "message": "nit: large unaligned spce?",
+      "range": {
+        "startLine": 180,
+        "startChar": 15,
+        "endLine": 180,
+        "endChar": 20
+      },
+      "revId": "416408b606cb3d5b3754c5e99b961eb6a9da12ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69d2fc8e_5f7ade37",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-09-14T14:09:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec849465_046de6bd",
       "range": {
         "startLine": 180,
         "startChar": 15,
