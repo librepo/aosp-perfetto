@@ -1,17 +1,6 @@
-#!/usr/bin/env python3
-# Copyright (C) 2023 The Android Open Source Project
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License a
-#
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# Copyright 2023 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
 
 from python.generators.diff_tests.testing import Path, DataPath, Metric
 from python.generators.diff_tests.testing import Csv, Json, TextProto
@@ -168,8 +157,9 @@ class ChromeScrollJank(TestSuite):
         SELECT RUN_METRIC('chrome/scroll_flow_event.sql');
 
         SELECT
-          -- Each trace_id (in our example trace not true in general) has 8 steps. There
-          -- are 139 scrolls. So we expect 1112 rows in total 72 of which are janky.
+          -- Each trace_id (in our example trace not true in general) has 8
+          -- steps. There are 139 scrolls. So we expect 1112 rows in total 72 of
+          -- which are janky.
           (
             SELECT
               COUNT(*)
@@ -188,7 +178,8 @@ class ChromeScrollJank(TestSuite):
             SELECT COUNT(*) FROM scroll_flow_event WHERE jank
           ) AS total_janky_flow_event_steps,
           (
-            SELECT COUNT(*) FROM (SELECT step FROM scroll_flow_event GROUP BY step)
+            SELECT COUNT(*)
+            FROM (SELECT step FROM scroll_flow_event GROUP BY step)
           ) AS number_of_unique_steps;
         """,
         out=Path('scroll_flow_event_general_validation.out'))
@@ -202,7 +193,8 @@ class ChromeScrollJank(TestSuite):
         SELECT
           COUNT(*) AS total,
           SUM(jank) AS total_jank,
-          SUM(explained_jank + unexplained_jank) AS sum_explained_and_unexplained,
+          SUM(explained_jank + unexplained_jank)
+          AS sum_explained_and_unexplained,
           SUM(
             CASE WHEN explained_jank THEN
               unexplained_jank
@@ -381,7 +373,8 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('fling_with_input_delay.pftrace'),
         query="""
-        SELECT RUN_METRIC('chrome/chrome_tasks_delaying_input_processing.sql',
+        SELECT
+        RUN_METRIC('chrome/chrome_tasks_delaying_input_processing.sql',
           'duration_causing_jank_ms',
          /* duration_causing_jank_ms = */ '8');
 
@@ -398,7 +391,8 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('long_task_tracking_trace'),
         query="""
-        SELECT RUN_METRIC('chrome/chrome_long_tasks_delaying_input_processing.sql');
+        SELECT
+        RUN_METRIC('chrome/chrome_long_tasks_delaying_input_processing.sql');
 
         SELECT
           full_name,
@@ -550,7 +544,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=Path('chrome_scroll_check.py'),
         query="""
-        INCLUDE PERFETTO MODULE chrome.chrome_scrolls;
+        SELECT IMPORT('chrome.chrome_scrolls');
 
         SELECT
           id,
@@ -573,7 +567,7 @@ class ChromeScrollJank(TestSuite):
     return DiffTestBlueprint(
         trace=Path('chrome_scroll_check.py'),
         query="""
-        INCLUDE PERFETTO MODULE chrome.chrome_scrolls;
+        SELECT IMPORT('chrome.chrome_scrolls');
 
         SELECT
           id,
@@ -662,35 +656,33 @@ class ChromeScrollJank(TestSuite):
   def test_chrome_scroll_jank_v3(self):
     return DiffTestBlueprint(
         trace=DataPath('chrome_input_with_frame_view.pftrace'),
-        query=Metric('chrome_scroll_jank_v3'),
-        out=TextProto(r"""
-        [perfetto.protos.chrome_scroll_jank_v3] {
-          trace_num_frames: 291
-          trace_num_janky_frames: 3
-          trace_scroll_jank_percentage: 1.0309278350515463
-          vsync_interval_ms: 16.368
-          scrolls {
-            num_frames: 105
-            num_janky_frames: 2
-            scroll_jank_percentage: 1.9047619047619047
-            max_delay_since_last_frame: 6.126221896383187
-            scroll_jank_causes {
-              delay_since_last_frame: 2.044354838709678
-            }
-            scroll_jank_causes {
-              cause: "RendererCompositorFinishedToBeginImplFrame"
-              delay_since_last_frame: 6.126221896383187
-            }
-          }
-          scrolls {
-            num_frames: 84
-            num_janky_frames: 1
-            scroll_jank_percentage: 1.1904761904761905
-            max_delay_since_last_frame: 2.040811339198436
-            scroll_jank_causes {
-              cause: "RendererCompositorQueueingDelay"
-              delay_since_last_frame: 2.040811339198436
-            }
-          }
-        }
+        query="""
+          SELECT IMPORT('chrome.scroll_jank.scroll_jank_v3');
+
+          SELECT
+            (SELECT COUNT(*) FROM chrome_janky_frame_info_with_delay)
+              AS trace_num_frames,
+            (SELECT COUNT(*) FROM chrome_janky_frames)
+              AS trace_num_janky_frames,
+            causes.vsync_interval,
+            frames.num_frames,
+            frames.num_janky_frames,
+            frames.scroll_jank_percentage,
+            causes.max_delay_since_last_frame,
+            c.cause_of_jank,
+            c.delay_since_last_frame
+          FROM chrome_frames_per_scroll AS frames
+          INNER JOIN chrome_causes_per_scroll AS causes USING(scroll_id)
+          INNER JOIN chrome_janky_frames c USING (scroll_id)
+        """,
+        out=Csv("""
+        "trace_num_frames","trace_num_janky_frames","vsync_interval",
+                "num_frames","num_janky_frames","scroll_jank_percentage",
+                "max_delay_since_last_frame","cause_of_jank",
+                "delay_since_last_frame"
+        291,3,16.368000,105,2,1.904762,6.126222,"[NULL]",33.462000
+        291,3,16.368000,105,2,1.904762,6.126222,
+                "RendererCompositorFinishedToBeginImplFrame",100.274000
+        291,3,16.368000,84,1,1.190476,2.040811,
+                "RendererCompositorQueueingDelay",33.404000
         """))

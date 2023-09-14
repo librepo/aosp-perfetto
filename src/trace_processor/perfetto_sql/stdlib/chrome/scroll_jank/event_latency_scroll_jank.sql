@@ -1,17 +1,6 @@
---
--- Copyright 2022 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
+-- Copyright 2023 The Chromium Authors
+-- Use of this source code is governed by a BSD-style license that can be
+-- found in the LICENSE file.
 --
 -- A scroll jank metric based on EventLatency slices.
 --
@@ -23,9 +12,9 @@
 --          active development and the values & meaning might change without
 --          notice.
 
-INCLUDE PERFETTO MODULE chrome.scroll_jank.utils;
-INCLUDE PERFETTO MODULE chrome.scroll_jank.event_latency_to_breakdowns;
-INCLUDE PERFETTO MODULE chrome.vsync_intervals;
+SELECT IMPORT('chrome.scroll_jank.utils');
+SELECT IMPORT('chrome.scroll_jank.event_latency_to_breakdowns');
+SELECT IMPORT('chrome.vsync_intervals');
 
 -- Creates table view where each EventLatency event has its upid.
 CREATE VIEW internal_event_latency_with_track
@@ -40,9 +29,9 @@ WHERE slice.name = "EventLatency";
 -- Select scroll EventLatency events that were shown on the screen.
 -- An update event was shown on the screen if and only if
 -- it has a "SubmitCompositorFrameToPresentationCompositorFrame" breakdown.
--- But this logic is not applied for begin events, because a begin event is an artifical marker
+-- But this logic is not applied for begin events, because a begin event is an artificial marker
 -- and never gets shown to the screen because it doesn't contain any update.
--- Also it automaticly only includes non-coalesced EventLatency events,
+-- Also it automatically only includes non-coalesced EventLatency events,
 -- because coalesced ones are not shown on the screen.
 CREATE VIEW internal_filtered_scroll_event_latency
 AS
@@ -66,7 +55,7 @@ WHERE
     "GESTURE_SCROLL_BEGIN", "GESTURE_SCROLL_UPDATE",
     "INERTIAL_GESTURE_SCROLL_UPDATE", "FIRST_GESTURE_SCROLL_UPDATE");
 
--- Select begin events and it's next begin event witin the same process (same upid).
+-- Select begin events and it's next begin event within the same process (same upid).
 --
 -- Note: Must be a TABLE because it uses a window function which can behave
 --       strangely in views.
@@ -97,7 +86,7 @@ WHERE internal_filtered_scroll_event_latency.id != internal_scroll_event_latency
       AND internal_filtered_scroll_event_latency.event_type != "GESTURE_SCROLL_BEGIN";
 
 -- Find the last EventLatency scroll update event in the scroll.
--- We will use the last EventLatency event insted of "InputLatency::GestureScrollEnd" event.
+-- We will use the last EventLatency event instead of "InputLatency::GestureScrollEnd" event.
 -- We need to know when the scroll gesture ends so that we can later calculate
 -- the average vsync interval just up to the end of the gesture.
 CREATE VIEW internal_scroll_event_latency_updates_ends

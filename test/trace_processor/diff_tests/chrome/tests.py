@@ -1,17 +1,6 @@
-#!/usr/bin/env python3
-# Copyright (C) 2023 The Android Open Source Project
-#
-# Licensed under the Apache License, Version 2.0 (the "License");
-# you may not use this file except in compliance with the License.
-# You may obtain a copy of the License a
-#
-#      http://www.apache.org/licenses/LICENSE-2.0
-#
-# Unless required by applicable law or agreed to in writing, software
-# distributed under the License is distributed on an "AS IS" BASIS,
-# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-# See the License for the specific language governing permissions and
-# limitations under the License.
+# Copyright 2023 The Chromium Authors
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
 
 from python.generators.diff_tests.testing import Path, DataPath, Metric
 from python.generators.diff_tests.testing import Csv, Json, TextProto
@@ -251,7 +240,7 @@ class Chrome(TestSuite):
         trace=DataPath(
             'chrome_page_load_all_categories_not_extended.pftrace.gz'),
         query="""
-        INCLUDE PERFETTO MODULE chrome.tasks;
+        SELECT IMPORT('chrome.tasks');
 
         SELECT full_name as name, task_type, count() AS count
         FROM chrome_tasks
@@ -266,7 +255,7 @@ class Chrome(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('top_level_java_choreographer_slices'),
         query="""
-        INCLUDE PERFETTO MODULE chrome.tasks;
+        SELECT IMPORT('chrome.tasks');
 
         SELECT
           full_name,
@@ -480,7 +469,7 @@ class Chrome(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_custom_navigation_trace.gz'),
         query="""
-        INCLUDE PERFETTO MODULE chrome.tasks;
+        SELECT IMPORT('chrome.tasks');
 
         SELECT full_name, task_type, count() AS count
         FROM chrome_tasks
@@ -505,11 +494,11 @@ class Chrome(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('chrome_5672_histograms.pftrace.gz'),
         query="""
-        INCLUDE PERFETTO MODULE chrome.histograms;
+        SELECT IMPORT('chrome.histograms');
 
-        SELECT 
+        SELECT
           name,
-          count() as count 
+          count() as count
         FROM chrome_histograms
         GROUP BY name
         ORDER BY count DESC, name
@@ -558,12 +547,14 @@ class Chrome(TestSuite):
   #       trace=DataPath('chrome_scroll_without_vsync.pftrace'),
   #       query=Path('proto_content_path_test.sql'),
   #       out=Csv("""
-  #       "total_size","field_type","field_name","parent_id","event_category","event_name"
+  #       "total_size","field_type","field_name","parent_id","event_category",
+  #                                                          "event_name"
   #       137426,"TracePacket","[NULL]","[NULL]","[NULL]","[NULL]"
   #       59475,"TrackEvent","#track_event",415,"[NULL]","[NULL]"
   #       37903,"TrackEvent","#track_event",17,"[NULL]","[NULL]"
   #       35904,"int32","#trusted_uid",17,"[NULL]","[NULL]"
-  #       35705,"TracePacket","[NULL]","[NULL]","input,benchmark","LatencyInfo.Flow"
+  #       35705,"TracePacket","[NULL]","[NULL]","input,benchmark",
+  #                                             "LatencyInfo.Flow"
   #       29403,"TracePacket","[NULL]","[NULL]","cc,input","[NULL]"
   #       24703,"ChromeLatencyInfo","#chrome_latency_info",18,"[NULL]","[NULL]"
   #       22620,"uint64","#time_us",26,"[NULL]","[NULL]"
