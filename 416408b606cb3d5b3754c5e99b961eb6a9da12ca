@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0ed30f_f93748db",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-14T13:53:34Z",
+      "side": 1,
+      "message": "We already have `has_parent_slice_with_name` which checks all ancestors. should this be has_direct_parent_slice? to match the naming style?",
+      "range": {
+        "startLine": 170,
+        "startChar": 25,
+        "endLine": 170,
+        "endChar": 43
+      },
+      "revId": "416408b606cb3d5b3754c5e99b961eb6a9da12ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec849465_046de6bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-14T13:53:34Z",
+      "side": 1,
+      "message": "nit: large unaligned spce?",
+      "range": {
+        "startLine": 180,
+        "startChar": 15,
+        "endLine": 180,
+        "endChar": 20
+      },
+      "revId": "416408b606cb3d5b3754c5e99b961eb6a9da12ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
