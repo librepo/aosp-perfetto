@@ -1173,3 +1173,22 @@ class Android(TestSuite):
         /system/bin/servicemanager (0x0)
         /system/bin/storaged (0x0)
         """))
+
+  def test_system_scheduling(self):
+    return DiffTestBlueprint(
+        trace=DataPath('system_scheduling.pftrace'),
+        query=Metric('system_scheduling'),
+        out=TextProto(r"""
+        system_scheduling {
+          system_server_durations {
+            total_dur: 267193980530
+            uninterruptible_sleep_dur: 3843119529
+          }
+          systemui_durations {
+          }
+          launcher_durations {
+          }
+          gms_durations {
+          }
+        }
+        """))
