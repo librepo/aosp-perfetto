@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bfc69bb_7dc22c1d",
+        "filename": "include/perfetto/ext/traced/traced.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "325320b3_0afdb647",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 44
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8f63877_19ffa23e",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "can you add: This is accepted only on AF_VSOCK and AF_TCP sockets, where we cannot validate the endpoont of the connection. for AF_UNIX sockets, this is ignored and traced uses instead the SO_PEERCRED",
+      "range": {
+        "startLine": 70,
+        "startChar": 70,
+        "endLine": 70,
+        "endChar": 71
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92cb9d69_6f798bcf",
+        "filename": "protos/perfetto/ipc/wire_protocol.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8f63877_19ffa23e",
       "range": {
         "startLine": 70,
         "startChar": 70,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23e69b6_1740b7ce",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc599c9a_068341ec",
+      "range": {
+        "startLine": 298,
+        "startChar": 3,
+        "endLine": 298,
+        "endChar": 11
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6a8ec39e_8ffcb14a",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "can we call this {uid,pid}_override or untrusted_uid/pid to avoid creating confusion in the case of AF_UNIX. Also make it clera in the comment this is used only for non-AF_UNIX cases.",
+      "range": {
+        "startLine": 71,
+        "startChar": 10,
+        "endLine": 71,
+        "endChar": 13
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c945eac_32e3c0ce",
+        "filename": "src/ipc/host_impl.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a8ec39e_8ffcb14a",
       "range": {
         "startLine": 71,
         "startChar": 10,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad58d2f_d4886df2",
+        "filename": "src/traced/common/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d953d2a8_3a767178",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 18
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb6aa537_d68565b8",
@@ -173,6 +293,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c7c74b_c04fb9ed",
+        "filename": "src/traced/common/socket_perms.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb6aa537_d68565b8",
+      "range": {
+        "startLine": 60,
+        "startChar": 9,
+        "endLine": 60,
+        "endChar": 25
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ebc10a2_180cd917",
@@ -186,6 +330,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "you don\u0027t need this if you follow the other comment and ignore the XxxMain in the shared .so",
+      "range": {
+        "startLine": 21,
+        "startChar": 15,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ace748_ed9826c8",
+        "filename": "src/traced/relay/BUILD.gn",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ebc10a2_180cd917",
       "range": {
         "startLine": 21,
         "startChar": 15,
@@ -243,6 +411,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2899f090_a09c1b81",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e23c37c_782fcc5e",
+      "range": {
+        "startLine": 33,
+        "startChar": 12,
+        "endLine": 33,
+        "endChar": 40
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "951fcc0d_cead111f",
@@ -256,6 +448,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "return false?\nBut honestly here I\u0027d just PERFETTO_FATAL and crash. You can\u0027t do much more",
+      "range": {
+        "startLine": 65,
+        "startChar": 28,
+        "endLine": 65,
+        "endChar": 29
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66830d9a_aa7260a2",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "951fcc0d_cead111f",
       "range": {
         "startLine": 65,
         "startChar": 28,
@@ -289,6 +505,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "160730d5_cf53d124",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94ab020_da60675a",
+      "range": {
+        "startLine": 131,
+        "startChar": 3,
+        "endLine": 135,
+        "endChar": 11
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59a6676b_54e5e127",
@@ -302,6 +542,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "unused, but you need vector here",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62fcb8c_b30f48bb",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59a6676b_54e5e127",
       "range": {
         "startLine": 20,
         "startChar": 10,
@@ -335,6 +599,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "029a1822_a92d3739",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcfe1a99_279dfc46",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 23
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d0f68b0_295dc6d6",
@@ -358,6 +646,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe041fe5_c40b8da0",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d0f68b0_295dc6d6",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 37,
+        "endChar": 2
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96ba8d56_92125cd9",
@@ -371,6 +683,24 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "not needed (See other comment, just make it the main)",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a615e01_3e6dd9a1",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96ba8d56_92125cd9",
       "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -412,6 +742,30 @@
       "side": 1,
       "message": "Will remove in next revision.",
       "parentUuid": "aa61c281_3c44ea80",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 51
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ed2c1e_f1163bd1",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "536b1943_110d2a63",
       "range": {
         "startLine": 74,
         "startChar": 0,
@@ -469,6 +823,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2511c6e_2c206327",
+        "filename": "src/traced/relay/relay_service_main.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91a63d7e_c78f532d",
+      "range": {
+        "startLine": 105,
+        "startChar": 7,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01d79336_0c62a3d5",
@@ -506,6 +884,30 @@
       "side": 1,
       "message": "I don\u0027t think we will hit the c10k performance bottleneck that requires epoll(7) to reduce the copy between userspace and kernel. I\u0027ll update with poll(2).",
       "parentUuid": "01d79336_0c62a3d5",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce9e9920_4100476d",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f7b413d_f7a7a96c",
       "range": {
         "startLine": 68,
         "startChar": 6,
@@ -563,6 +965,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a21df08c_1509e378",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a27ce84c_5bbd2bc4",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "973cc191_8cebeb8a",
@@ -600,6 +1026,30 @@
       "side": 1,
       "message": "Right, epoll is a set of stateful calls behind the epoll fd, and it\u0027s the user\u0027s responsibility to make sure that the userspace state is consistent with the kernelspace states. The payoff is that the kernel don\u0027t need to do lots of copy from/to the userspace like poll(2) does. kqueue(2) is the Mac counterpart of epoll.\n\nIf we don\u0027t expect to multiplex tons of file descriptors, poll() is a simpler and cross-platform solution.",
       "parentUuid": "973cc191_8cebeb8a",
+      "range": {
+        "startLine": 112,
+        "startChar": 18,
+        "endLine": 112,
+        "endChar": 25
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0bd4e4b_fd4aab8d",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989f4a92_d45a234e",
       "range": {
         "startLine": 112,
         "startChar": 18,
@@ -657,6 +1107,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "589a8d95_fc1b5ab2",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Updated using std::thread. We still need to do things like PostTask(), and it\u0027s done using a queue of `std::packaged_task` (not using `std::function` because it std::function doesn\u0027t support move-only callable objects).",
+      "parentUuid": "8104f11c_8306b25a",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 184,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97fdd6d6_f1afac19",
@@ -694,6 +1168,30 @@
       "side": 1,
       "message": "We only use task runner\u0027s PostTask() feature and don\u0027t watch FD using task runner. EpollPoller (prob. will be renamed to FdPoller when switching to poll(2)) is just like any other thing that runs on a task runner. We just need to be careful about deadlocks: if we run it on the main thread, epoll_wait() may prevent IO events monitored using task runner from running. That\u0027s why I am using a dedicated thread instead of calling it on the main thread. I only use the ThreadTaskRunner\u0027s task queue feature and don\u0027t use it for monitoring FDs.\n\nThe task runner\u0027s task queue makes it easy to run arbitrary code on the thread without needing to worry about locks. Without using the task queue, SocketRelayHandler will look like:\n\n```\nSocketRelayHandler::Run() {\n  while (true) {\n    1. poll() and then notify the FD watcher\n      1.1 if the event_fd_ is notified, clear it.\n    2. check for new socket pairs added from the main thread (this needs to be mutex-locked).\n    3. check for any events from the main thread.\n  }\n}\n```\n\nUsing task runner, 1/1.1, 2, 3 of the above are separate task functions, and the while(true) is in the task runner. We need to get the polling loop running, and this is why there is a task posted after we return from `epoll_poller_.Poll()` in this method.",
       "parentUuid": "97fdd6d6_f1afac19",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 51
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8fe11d7_e6bb1087",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Updated with std:thread.",
+      "parentUuid": "e57affbe_d17b1008",
       "range": {
         "startLine": 193,
         "startChar": 0,
@@ -821,6 +1319,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf5e387d_89a13b77",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0ee1b45_0ddfd6b5",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e0f5b52f_27ce6978",
@@ -844,6 +1366,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3ff064_7bc80325",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0f5b52f_27ce6978",
+      "range": {
+        "startLine": 84,
+        "startChar": 9,
+        "endLine": 84,
+        "endChar": 10
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24d7f000_563901e3",
@@ -857,6 +1403,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "if base::FlatHashMap works here, I\u0027d use that. It\u0027s more compact and way faster",
+      "range": {
+        "startLine": 87,
+        "startChar": 7,
+        "endLine": 87,
+        "endChar": 20
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02f0638_a492598f",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "This unordered_map is removed and we only maintain std::vector\u003cpollfd\u003e as the input and output for the poll(2) calls.",
+      "parentUuid": "24d7f000_563901e3",
       "range": {
         "startLine": 87,
         "startChar": 7,
@@ -914,6 +1484,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6d4894f_08f6428f",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d725342d_fe8b476d",
+      "range": {
+        "startLine": 88,
+        "startChar": 27,
+        "endLine": 88,
+        "endChar": 40
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3fe6753a_a18662d5",
@@ -927,6 +1521,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "why this is a nested class and not a class defined in the header?\nImho a nested class makes it harder to read the code due to indentation.",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 24
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d2e1646_09bf3fd6",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fe6753a_a18662d5",
       "range": {
         "startLine": 93,
         "startChar": 8,
@@ -984,6 +1602,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b707d5_d0bc1a9b",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfd310c9_fe951e09",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 69
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ff0c3f0_4d637ab6",
@@ -997,6 +1639,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "using OnRead/OnWrite is a bit ambiguous because a socket is read/written in both ends. \nI\u0027d just call this Enqueue and Dequeue or AppendData / ExtractData to be more explicit",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a1d478_a150393f",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ff0c3f0_4d637ab6",
       "range": {
         "startLine": 110,
         "startChar": 9,
@@ -1030,6 +1696,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189e24ff_83466124",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "This doesn\u0027t work because it\u0027ll try to create the vector of size 1 with one element of kBuffSize and failed to narrow it to uint8_t. Instead we can use a non-default constructor to initialize it there.",
+      "parentUuid": "8566ba33_ccd74ccf",
+      "range": {
+        "startLine": 131,
+        "startChar": 25,
+        "endLine": 131,
+        "endChar": 63
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ba536369_0467e201",
@@ -1053,6 +1743,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00edd346_b0e81012",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba536369_0467e201",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 45
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf7ed888_9a674ddb",
@@ -1066,6 +1780,30 @@
       "writtenOn": "2023-09-12T12:33:37Z",
       "side": 1,
       "message": "add a comment saying that this will be called from another thread",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 62
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8af8df6a_ed70b06a",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf7ed888_9a674ddb",
       "range": {
         "startLine": 142,
         "startChar": 0,
@@ -1107,6 +1845,24 @@
       "side": 1,
       "message": "This is for auto [x, y] \u003d GetSocketPair(), but std::pair\u003c\u003e should also work.",
       "parentUuid": "0c11d5eb_762fa5f2",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295ab8ac_8f3fc114",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-09-15T10:33:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c89290ed_e1c9b94d",
       "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
