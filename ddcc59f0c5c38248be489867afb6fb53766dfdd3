@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12d35bf6_d9ef1b98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "we can still have watchdog if you want (it\u0027s a good idea), you just need to manually call the code below after each epoll\n```\n Watchdog::Timer handle \u003d base::Watchdog::GetInstance()-\u003eCreateFatalTimer(\n      kWatchdogMillis, WatchdogCrashReason::kTaskRunnerHung);\n      \n```",
+      "parentUuid": "85f99fdb_36e4d1b4",
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "325320b3_0afdb647",
@@ -1249,6 +1267,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "304b67c6_65714c85",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3887e2f2_87dc4bb1",
+      "range": {
+        "startLine": 225,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 46
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1731165_323188a9",
@@ -1286,6 +1328,30 @@
       "side": 1,
       "message": "The poller is designed to handle monitoring read/write events of registered FDs. The watcher is an interface for notifying the user of the poller. This is similar to the FdWatcher interface in chromium: https://source.chromium.org/chromium/chromium/src/+/main:base/message_loop/watchable_io_message_pump_posix.h;l\u003d16",
       "parentUuid": "c1731165_323188a9",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "ddcc59f0c5c38248be489867afb6fb53766dfdd3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "835a6c32_fce77493",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "Yeah but my main criticism is: You have a virtual interface which is inherited only once. There is no current use case where somebody else wants to plug a different watcher. It\u0027s the sort of pre-design which adds layer that have a good chance to never be taken advantage of.\n\nChromium does it because needs to deal with multiple platforms and because it needs to have separation between base/ and the rest.\n\nBut you don\u0027t need any here. ANyhow too late now (not worth changing it probably), keep in mind for next times.",
+      "parentUuid": "ff4b4063_e029c9c6",
       "range": {
         "startLine": 37,
         "startChar": 8,

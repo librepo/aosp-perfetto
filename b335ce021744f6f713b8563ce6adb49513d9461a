@@ -1,0 +1,826 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6050ce2a_8be128bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "Heya managed to have  a thorough pass today. Getting there but still have some comments left.\nAs a general comment I feel the overall code architecture turned out to come up a bit more complicated than what would have been necessary. But now we are here so let\u0027s live with what we have. But in all honesty I feel the relay_service could have been written with 50% of the code in a clearer way 😊\nthere is a lot of self-imposed infrastructure which is not really needed, which creates extra jumps and hops.\nAnyways, let\u0027s not worry about this and let\u0027s bring this to conclusion as-is.",
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9048c432_cf7efcf2",
+        "filename": "protos/perfetto/ipc/wire_protocol.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "nit: AF_INET",
+      "range": {
+        "startLine": 71,
+        "startChar": 35,
+        "endLine": 71,
+        "endChar": 41
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3bf5bce_86a31f52",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "I think technically all this works also on OS_APPLE\n\nadd it for now, i\u0027ll take care of it if it doesn\u0027t work and fails.",
+      "range": {
+        "startLine": 48,
+        "startChar": 42,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23e3090_0ba3821e",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "rather than the group* here I\u0027d just have a `gid_t group_id`, as it\u0027s the only thing you need for later\n(see also my next comment)",
+      "range": {
+        "startLine": 366,
+        "startChar": 2,
+        "endLine": 366,
+        "endChar": 39
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a44faaa_c715aaed",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "can we make it so that we skip this if group_name is a number, so we can pass also a GID?\n\nJust wrap this in a \n\n```\nauto maybe_gid \u003d base::StringToUInt32(group_name);\nif (maybe_gid.has_value()) {\n  group_gid \u003d static_cast\u003cgid_t\u003e(maybe_gid.value());\n} else {\n   ... getgrnam(group_name.c_str())\n   group_gid \u003d group_struct-\u003egr_gid.\n}\n\n```\n\nAlso i\u0027d remove \"socket\" from the name here as this is a bit more generic now.",
+      "range": {
+        "startLine": 368,
+        "startChar": 2,
+        "endLine": 368,
+        "endChar": 6
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a83e1b0_29705d90",
+        "filename": "src/traced/relay/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "out of curiosity how come you need this?\nYou shouldn\u0027t have to care about the component type here.\nSame below",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc697131_5a243458",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "this is something that makes me a little bit stressed.\nYou are appending the relay_conn to the vector, but this socket is logically bond to the specific client_conn, while here you are treating it sort of independently (but then need to ensure the two vectors stay in sync)",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 25
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071df2b2_61c344f8",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "i\u0027m a little bit confused here. Which one is the socket that goes to the real traced?\nI thought that realy_conn is the one. Shouldn\u0027t you set the peer identity on relay_conn? client_conn (which is the new incoming connection) is the socket you got from the producer from the VM itself righT?\nFrom what I see you are just telling the producer process whats its client identity, while instead you should tell traced.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c5d595_e99ae6bf",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "yeah see the problem of your approach is that now you rely on fifo-ness of the OnConnect vs order of pushing into pending_socket_pairs_.\nIMHO you should have one struct and always use the unixsocket pointer to identify the connection instead.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 112,
+        "endChar": 50
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565d2619_dbe079be",
+        "filename": "src/traced/relay/relay_service.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "Honestly I find the fact that these are two distinct vectors a bit confusing, because then in the .cc file you have to keep them in sync.\n\nIn my mind it would be easier to follow all this if there was one single vector of a struct like:\n\n```\nstruct PendingConnection {\n   unique_ptr\u003cUnixSocket\u003e producer_socket;\n   unique_ptr\u003cUnixSocket\u003e relay_socket;\n   enum state { AWAITING_CONNECTION, .... }  \n};\n\n```",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 65
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d7577d5_cd2d80eb",
+        "filename": "src/traced/relay/relay_service_main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "nit: just `auto status \u003d base::SetFilePerm(...)`?",
+      "range": {
+        "startLine": 108,
+        "startChar": 4,
+        "endLine": 109,
+        "endChar": 10
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8df2bb6_5973473c",
+        "filename": "src/traced/relay/relay_service_main.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "just\n```\nif (!svc-\u003eStart(...)) {\n  ELOG(...);\n  return 1;\n}\n\n```\n\nNo need to carry around `started` as a varaible",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 13
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "063ad9c5_82b2dd43",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "out of curiosity what do we need this for? It seems that all the sockets created by UnixSocketRaw set MSG_NOSIGNAL / SO_NOSIGPIPE, so we should never experience a SIGPIPE I think? Have you seen this happening?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 3
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db0eb1ab_3f133055",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "how come this short? I\u0027d make it longer, like 30s. 1000ms can hide implementation bugs where we forget to notify the event_fd. \nNothing should depend on this timeout really",
+      "range": {
+        "startLine": 55,
+        "startChar": 40,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64ed2249_bc068382",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "remove the D, this needs to be a CHECK otherwise the code below will do weird things and not just crash",
+      "range": {
+        "startLine": 110,
+        "startChar": 11,
+        "endLine": 110,
+        "endChar": 12
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e78e9d_3c6a9c53",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "you do a lot of watch/unwatch, and this is going to do a lot of vector shifts.\nIsn\u0027t easier to do something like:\n\n- When you watch, the first time you add to the vecotr\n- when you unwatch, you just keep the entry there (worst cast events will be 0, noting to watch)\n- When you remove the socket pair, I\u0027d much rather to have a RemoveWatch which does the erase\n\nessentially i\u0027m proposing to decouple \"unwatch\" from \"remove watch\" for the sake of avoiding shifting and unshifting entries in the vector all the times.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 3
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41c8eb5a_9feed7f1",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "imho this code becomes more readable if you explicitly do:\n\nstd::deque\u003cstd::packaged_task\u003cvoid()\u003e\u003e pending_tasks;",
+      "range": {
+        "startLine": 162,
+        "startChar": 4,
+        "endLine": 162,
+        "endChar": 28
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "455076f2_6b3013ab",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "where does the is_writable method come from? Couldn\u0027t find in the cl\n\nAlso I think the names are confusing. I think \"is_writable\" here means \"can I **write** into the **read** buffer?\" Maybe less confusing if you call this \"write_size() \u003e 0\"",
+      "range": {
+        "startLine": 184,
+        "startChar": 19,
+        "endLine": 184,
+        "endChar": 30
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82d29347_0b0b6174",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "in theory at this point if you receive an EOF, you might still have data pending to be written (coming from a previous read), which you\u0027ll discard.\n\nIn practice I don\u0027t think it matters much because producer connections are long-lived, but at least worth a TODO",
+      "range": {
+        "startLine": 193,
+        "startChar": 5,
+        "endLine": 193,
+        "endChar": 46
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05fe9d62_641e3697",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "do we need this check? It feels it\u0027s computationally as expensive as just calling WatchForWrite and let it re-set the flag (WatchForXX seems idempotent?). Otherwise you just do the lookup twice",
+      "range": {
+        "startLine": 198,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 56
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891b001d_09ce5b52",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "same here, do you need the if?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 52
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d042a80_5cff9235",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "how come here these are in the swapped order of line 181? Shouldn\u0027t it always be the same order when they are returned by GetSocketPair?",
+      "range": {
+        "startLine": 219,
+        "startChar": 7,
+        "endLine": 219,
+        "endChar": 30
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8198037a_48caacfd",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "errno can be evaluated only when when wsize \u003d\u003d -1, otherwise you might read a stale errno",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "914e553f_54f97cab",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "I think this is a bit more efficient if you do\n\nif (fd \u003d\u003d peer.sock.fd()) {\n  return std::tie(peer, sock);\n} else {\n  return std::tie(sock, peer);\n}\n\nso you avoid running two move operators",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 258,
+        "endChar": 29
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274a77c4_c34d1cf9",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "plz keep these as separate statements on different lines.\nIIRC multi declaration is fine conding-style-wise only when there is no assignment, e.g. int x,y,z. THis makes the code hard to red.",
+      "range": {
+        "startLine": 264,
+        "startChar": 28,
+        "endLine": 264,
+        "endChar": 30
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1556d1b1_38ea6612",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "just \n\nsocket_pairs_.erase(std::remove_if(socket_pairs_.begin(), socket_pairs_.end(), [...])",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 284,
+        "endChar": 28
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3608a5_fb9de987",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "nit \\n after here",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eee1c08d_0b44ac2d",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "and another \\n after here",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2ba0e26_866818e6",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "+const (i.e. `Watcher const *`) so it\u0027s explicit you didn\u0027t forget to initialize it and instead must be initialized by a ctor",
+      "range": {
+        "startLine": 95,
+        "startChar": 10,
+        "endLine": 95,
+        "endChar": 11
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da91878e_4d5d7c93",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "this is really `(buf_size_ + bytes \u003c\u003d capacity())`",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c1e7f3_b7642f20",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "wait this seems wrong, this should be `data_size() - bytes`, no?\nIf the bug has initially 10 bytes, and you dequeue 3, you want to memmove 7 bytes from [3, 10) into position 0.",
+      "range": {
+        "startLine": 118,
+        "startChar": 36,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59721a5a_4eba4bc9",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "maybe call this data_size_ so doesn\u0027t get confused with buf_.size() (Which is then your capacity, which ironically is !\u003d buf_.capacity() 😄)",
+      "range": {
+        "startLine": 131,
+        "startChar": 9,
+        "endLine": 131,
+        "endChar": 18
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b24d25d4_2f04c882",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "imho this should be in the namespace (not nested) or at least nested into SocketWithBuffer, as it seems to belong more there than here.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 67
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbdf099_f6759e1c",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "why a static method rather than just the ctor? It seems the static method in the .cc file simply calls the ctor, so I don\u0027t see an obvious reason why we need an extra layer here. Just use the default constructor in the caller, rather than introducing an extra layer that doesn\u0027t buy in anything else.\n\nWe usually do static factory methods when the creation might fail, so you return a status or a nullptr. but doesn\u0027t seem to be the case here.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 37
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38b1e3e6_55366862",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "you don\u0027t seem to have a thread_checker_ for the main thread (which is fine), but this comment is confusing.",
+      "range": {
+        "startLine": 144,
+        "startChar": 45,
+        "endLine": 145,
+        "endChar": 11
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "321fd756_5ac9116a",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-15T14:05:08Z",
+      "side": 1,
+      "message": "this needs to be either protected by the mutex (hence moved below) or needs to be a std::atomic\u003cbool\u003e",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 175,
+        "endChar": 23
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
