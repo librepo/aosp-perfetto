@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "184adbb3_15b5a03f",
+        "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-09-15T21:22:15Z",
+      "side": 1,
+      "message": "I did want to ask someone with more experience on these metrics if this is the correct way to filter on process names? The reason I ask this is that sometimes if I look at a trace in perfetto ui or trace_processor_shell, the names get cut off. I\u0027m unclear as to whether that\u0027s a UI thing or if the names are actually truncated in the db tables.",
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
