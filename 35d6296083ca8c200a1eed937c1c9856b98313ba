@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f3deaeb_2c3b3ef1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-16T09:15:01Z",
+      "side": 1,
+      "message": "As we discussed offline, can we pivot this metric to instead be a \"android_boot\" metric which computes the different metric dimensions relevant to android boot?",
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d5656d_dffd434c",
+        "filename": "protos/perfetto/metrics/android/system_scheduling.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-16T09:15:01Z",
+      "side": 1,
+      "message": "Instead of doing this, can we have one proto field per process you are about? We should try and make it clear from the proto structure which processes we care about (this overlaps with my overarching request as well to make this an android_boot metric)",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 61
+      },
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "184adbb3_15b5a03f",
@@ -14,6 +54,24 @@
       "writtenOn": "2023-09-15T21:22:15Z",
       "side": 1,
       "message": "I did want to ask someone with more experience on these metrics if this is the correct way to filter on process names? The reason I ask this is that sometimes if I look at a trace in perfetto ui or trace_processor_shell, the names get cut off. I\u0027m unclear as to whether that\u0027s a UI thing or if the names are actually truncated in the db tables.",
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa91ff8e_f7f54ef1",
+        "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-16T09:15:01Z",
+      "side": 1,
+      "message": "This is something which happens at the table/trace level. The reason is that we may not have been able to scrape the process name in the time. You should probably not look at process names but package names instead by joining on the android_process_metadata table from the standard library [1]\n\n[1] https://perfetto.dev/docs/analysis/stdlib-docs#android-process_metadata",
+      "parentUuid": "184adbb3_15b5a03f",
       "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
