@@ -23,6 +23,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/protozero/message_handle.h"
+#include "perfetto/protozero/proto_utils.h"
 #include "perfetto/protozero/root_message.h"
 #include "src/base/test/utils.h"
 #include "src/protozero/test/fake_scattered_buffer.h"
@@ -89,6 +90,15 @@ class MessageTest : public ::testing::Test {
     messages_.push_back(std::move(mem));
     FakeRootMessage* msg = new (msg_start) FakeRootMessage();
     msg->Reset(stream_writer_.get());
+    return msg;
+  }
+
+  FakeRootMessage* NewMessageWithSizeField() {
+    FakeRootMessage* msg = NewMessage();
+    uint8_t* size_field =
+        stream_writer_->ReserveBytes(proto_utils::kMessageLengthFieldSize);
+    memset(size_field, 0u, proto_utils::kMessageLengthFieldSize);
+    msg->set_size_field(size_field);
     return msg;
   }
 
@@ -189,26 +199,26 @@ TEST_F(MessageTest, NestedMessagesSimple) {
 
   root_msg->AppendVarInt(5 /* field_id */, 3);
 
-  // The expected size of the root message is supposed to be 20 bytes:
+  // The expected size of the root message is supposed to be 14 bytes:
   //   2 bytes for the varint field (id: 1) (1 for preamble and one for payload)
-  //   6 bytes for the preamble of the 1st nested message (2 for id, 4 for size)
+  //   3 bytes for the preamble of the 1st nested message (2 for id, 1 for size)
   //   2 bytes for the varint field (id: 2) of the 1st nested message
-  //   6 bytes for the premable of the 2nd nested message
+  //   3 bytes for the premable of the 2nd nested message
   //   2 bytes for the varint field (id: 4) of the 2nd nested message.
   //   2 bytes for the last varint (id : 5) field of the root message.
   // Test also that finalization is idempontent and Finalize() can be safely
   // called more than once without side effects.
   for (int i = 0; i < 3; ++i) {
-    EXPECT_EQ(20u, root_msg->Finalize());
-    EXPECT_EQ(20u, GetNumSerializedBytes());
+    EXPECT_EQ(14u, root_msg->Finalize());
+    EXPECT_EQ(14u, GetNumSerializedBytes());
   }
 
   ASSERT_EQ("0801", GetNextSerializedBytes(2));
 
-  ASSERT_EQ("820882808000", GetNextSerializedBytes(6));
+  ASSERT_EQ("820802", GetNextSerializedBytes(3));
   ASSERT_EQ("1002", GetNextSerializedBytes(2));
 
-  ASSERT_EQ("8A0882808000", GetNextSerializedBytes(6));
+  ASSERT_EQ("8A0802", GetNextSerializedBytes(3));
   ASSERT_EQ("2002", GetNextSerializedBytes(2));
 
   ASSERT_EQ("2803", GetNextSerializedBytes(2));
@@ -255,7 +265,7 @@ TEST_F(MessageTest, AppendScatteredBytesFinalizesNestedMessage) {
 
   // Nested message should have been finalized as a side effect of appending
   // scattered bytes.
-  EXPECT_EQ(0x82u, *nested_msg_size_field);
+  EXPECT_EQ(0x2u, *nested_msg_size_field);
 }
 
 // Checks that the size field of root and nested messages is properly written
@@ -340,16 +350,13 @@ TEST_F(MessageTest, DestructInvalidMessageHandle) {
 }
 
 TEST_F(MessageTest, MessageHandle) {
-  FakeRootMessage* msg1 = NewMessage();
-  FakeRootMessage* msg2 = NewMessage();
-  FakeRootMessage* msg3 = NewMessage();
+  FakeRootMessage* msg3 = NewMessageWithSizeField();
+  FakeRootMessage* msg2 = NewMessageWithSizeField();
+  FakeRootMessage* msg1 = NewMessageWithSizeField();
   FakeRootMessage* ignored_msg = NewMessage();
-  uint8_t msg1_size[proto_utils::kMessageLengthFieldSize] = {};
-  uint8_t msg2_size[proto_utils::kMessageLengthFieldSize] = {};
-  uint8_t msg3_size[proto_utils::kMessageLengthFieldSize] = {};
-  msg1->set_size_field(&msg1_size[0]);
-  msg2->set_size_field(&msg2_size[0]);
-  msg3->set_size_field(&msg3_size[0]);
+  uint8_t* msg1_size = msg1->size_field();
+  uint8_t* msg2_size = msg2->size_field();
+  uint8_t* msg3_size = msg3->size_field();
 
   // Test that the handle going out of scope causes the finalization of the
   // target message and triggers the optional callback.
@@ -358,7 +365,7 @@ TEST_F(MessageTest, MessageHandle) {
     handle1->AppendBytes(1 /* field_id */, kTestBytes, 1 /* size */);
     ASSERT_EQ(0u, msg1_size[0]);
   }
-  ASSERT_EQ(0x83u, msg1_size[0]);
+  ASSERT_EQ(0x3u, msg1_size[0]);
 
   // Test that the handle can be late initialized.
   MessageHandle<FakeRootMessage> handle2(ignored_msg);
@@ -400,18 +407,17 @@ TEST_F(MessageTest, MessageHandle) {
 #endif
 
   // Test also the behavior of handle with non-root (nested) messages.
-
   uint8_t* size_msg_2;
   {
     auto* nested_msg_1 = NewMessage()->BeginNestedMessage<FakeChildMessage>(3);
     MessageHandle<FakeChildMessage> child_handle_1(nested_msg_1);
     uint8_t* size_msg_1 = nested_msg_1->size_field();
-    memset(size_msg_1, 0, proto_utils::kMessageLengthFieldSize);
+    memset(size_msg_1, 0, 1);
     child_handle_1->AppendVarInt(1, 0x11);
 
     auto* nested_msg_2 = NewMessage()->BeginNestedMessage<FakeChildMessage>(2);
     size_msg_2 = nested_msg_2->size_field();
-    memset(size_msg_2, 0, proto_utils::kMessageLengthFieldSize);
+    memset(size_msg_2, 0, 1);
     MessageHandle<FakeChildMessage> child_handle_2(nested_msg_2);
     child_handle_2->AppendVarInt(2, 0xFF);
 
@@ -428,9 +434,8 @@ TEST_F(MessageTest, MessageHandle) {
 }
 
 TEST_F(MessageTest, MoveMessageHandle) {
-  FakeRootMessage* msg = NewMessage();
-  uint8_t msg_size[proto_utils::kMessageLengthFieldSize] = {};
-  msg->set_size_field(&msg_size[0]);
+  FakeRootMessage* msg = NewMessageWithSizeField();
+  uint8_t* msg_size = msg->size_field();
 
   // Test that the handle going out of scope causes the finalization of the
   // target message.
@@ -441,7 +446,7 @@ TEST_F(MessageTest, MoveMessageHandle) {
     handle2 = std::move(handle1);
     ASSERT_EQ(0u, msg_size[0]);
   }
-  ASSERT_EQ(0x83u, msg_size[0]);
+  ASSERT_EQ(0x3u, msg_size[0]);
 }
 
 }  // namespace
