@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1359489_52051bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1929700
+      },
+      "writtenOn": "2023-09-18T17:18:28Z",
+      "side": 1,
+      "message": "Keep in mind that @bolaria\u0027s speedup updates are put in this CL as well, as the autoroller is now disabled from Chromium due to ongoing issues.",
+      "revId": "6cad1ee79d29314f4738eb98d24ef583c776609c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
