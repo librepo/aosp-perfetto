@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a72e82c0_cb8b7d83",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/event_latency_scroll_jank.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-18T14:02:33Z",
+      "side": 1,
+      "message": "May need to revert this change, as SELECT IMPORT is no longer meant to be supported in stdlib per aosp/2719173. Here and elsewhere.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 0
+      },
+      "revId": "96a9007c4ee324136caad8fd1ebd55bee83e5d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
