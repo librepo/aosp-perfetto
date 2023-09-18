@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25640c72_18de2279",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-09-18T11:33:10Z",
+      "side": 1,
+      "message": "Do we need a separate timer here? Isn\u0027t to_post_fork / to_activity_thread_main sufficient to catch what happened in the bug (it took a long time until we forked, before app code)?",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1593bfe6_9a32957f",
         "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
         "patchSetId": 12
