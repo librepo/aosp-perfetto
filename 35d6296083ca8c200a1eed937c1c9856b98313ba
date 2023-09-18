@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efe9b183_44b54388",
+        "filename": "protos/perfetto/metrics/android/system_scheduling.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-09-18T16:57:46Z",
+      "side": 1,
+      "message": "Hey Lalit, thanks very much for the review!\n\nI\u0027d be happy to split these into single field per process. So instead of \u0027process_state_durations\u0027 we\u0027d have a \u0027system_server_durations\u0027 and a \u0027systemui_durations` and so on.\n\nI had a couple questions:\n\n - What do you mean specifically by making this an \u0027android_boot\u0027 metric? Is that a namespace thing or are we following some specific proto, etc?\n \n - The tutorial is fairly basic so I\u0027m not completely clear on the preferred way to handle your request. Can you tell me if the following plan works for you or if you have a better way you\u0027d like this done? Any example .sql you can point me to would be super helpful.\n\nI would create a view for each process which the final \u0027_output\u0027 view references. So we\u0027d have a \u0027system_server_durations\u0027 view, \u0027systemui_durations\u0027 and so on. Then system_scheduling_output would just fill in the individual ProcessStateDurations fields from the views we created earlier. I\u0027m guessing we use a different macro than \u0027RepeatedField\u0027 at that point...",
+      "parentUuid": "f5d5656d_dffd434c",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 61
+      },
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "184adbb3_15b5a03f",
         "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
         "patchSetId": 3
@@ -72,6 +96,24 @@
       "side": 1,
       "message": "This is something which happens at the table/trace level. The reason is that we may not have been able to scrape the process name in the time. You should probably not look at process names but package names instead by joining on the android_process_metadata table from the standard library [1]\n\n[1] https://perfetto.dev/docs/analysis/stdlib-docs#android-process_metadata",
       "parentUuid": "184adbb3_15b5a03f",
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86c42a13_cbfc66d1",
+        "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-09-18T16:57:46Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027ll rework this to find the processes by package name. Thanks!",
+      "parentUuid": "aa91ff8e_f7f54ef1",
       "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
