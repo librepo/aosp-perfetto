@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "7139ed74af5de3d887c7160928c6961946abbb57",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173ed0e9_7a1791b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-18T11:14:30Z",
+      "side": 1,
+      "message": "Discussed offline: We might not need to plumb this value through the config at all, since we should continue to set this flag within the Chrome client. It\u0027d be ok to add this plumbing if this makes it simpler to pass around the state of session start/stop though.",
+      "revId": "7139ed74af5de3d887c7160928c6961946abbb57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
