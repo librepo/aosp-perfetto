@@ -25,7 +25,7 @@ import {TrackPanel} from './track_panel';
 const TRACK_GROUP_CONNECTION_OFFSET = 5;
 const TRIANGLE_SIZE = 5;
 const CIRCLE_RADIUS = 3;
-const BEZIER_OFFSET = 30;
+const BEZIER_OFFSET = 15;
 
 const CONNECTED_FLOW_HUE = 10;
 const SELECTED_FLOW_HUE = 230;
@@ -39,6 +39,12 @@ const DEFAULT_FLOW_INTENSITY = 70;
 
 type LineDirection = 'LEFT'|'RIGHT'|'UP'|'DOWN';
 type ConnectionType = 'TRACK'|'TRACK_GROUP';
+
+interface ArrowEndStyle {
+  x: number;
+  y: number;
+  dir: LineDirection;
+}
 
 interface TrackPanelInfo {
   panel: TrackPanel;
@@ -210,16 +216,31 @@ export class FlowEventsRenderer {
       endDir = endYConnection.y > beginYConnection.y ? 'DOWN' : 'UP';
     }
 
-    const begin = {
-      x: this.getXCoordinate(flow.begin.sliceEndTs),
+    const sliceRight = this.getXCoordinate(flow.begin.sliceEndTs);
+    const sliceLeft = this.getXCoordinate(flow.begin.sliceStartTs);
+    const arrowEndX = this.getXCoordinate(flow.end.sliceStartTs);
+
+    const begin: ArrowEndStyle = {
+      x: Math.max(Math.min(sliceRight, arrowEndX - BEZIER_OFFSET), sliceLeft),
       y: beginYConnection.y,
       dir: beginDir,
     };
-    const end = {
-      x: this.getXCoordinate(flow.end.sliceStartTs),
+    const end: ArrowEndStyle = {
+      x: arrowEndX,
       y: endYConnection.y,
       dir: endDir,
     };
+
+    // Change the "begin" arrow direction depending on whether it's coming out
+    // of the start, end, or middle of a slice.
+    if (begin.x === sliceRight) {
+      begin.dir = 'LEFT';
+    } else if (begin.x === sliceLeft) {
+      begin.dir = 'RIGHT';
+    } else {
+      begin.dir = beginYConnection.y > endYConnection.y ? 'DOWN' : 'UP';
+    }
+
     const highlighted = flow.end.sliceId === globals.state.highlightedSliceId ||
         flow.begin.sliceId === globals.state.highlightedSliceId;
     const focused = flow.id === globals.state.focusedFlowIdLeft ||
@@ -272,7 +293,8 @@ export class FlowEventsRenderer {
       begin: {x: number, y: number, dir: LineDirection},
       end: {x: number, y: number, dir: LineDirection}, hue: number,
       intensity: number, width: number) {
-    const hasArrowHead = Math.abs(begin.x - end.x) > 3 * TRIANGLE_SIZE;
+    const hasArrowHead = Math.abs(begin.x - end.x) > 3 * TRIANGLE_SIZE ||
+        Math.abs(begin.y - end.y) > TRIANGLE_SIZE;
     const END_OFFSET =
         (((end.dir === 'RIGHT' || end.dir === 'LEFT') && hasArrowHead) ?
              TRIANGLE_SIZE :
