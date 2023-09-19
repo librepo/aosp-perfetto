@@ -16,6 +16,29 @@
       "message": "This version of the patch includes all updates per https://chromium-review.googlesource.com/c/chromium/src/+/4827222. Additionally uploaded a smaller trace for diff tests and revised the raw timestamp x-axis values to be more readable.\n\nThis patch is ready for review again, thanks!",
       "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46e58817_6094797a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-19T17:00:29Z",
+      "side": 1,
+      "message": "I find this renaming makes the file hard to read, because a bunch of different columns have offset_y when really they are deltas (not offsets). Could we rework the naming conventions here a bit to make this clearer.",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
