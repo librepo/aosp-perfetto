@@ -694,3 +694,50 @@ class ChromeScrollJank(TestSuite):
           }
         }
         """))
+
+  def test_chrome_scroll_input_offsets(self):
+    return DiffTestBlueprint(
+        trace=DataPath('scroll_offsets.pftrace'),
+        query="""
+        SELECT IMPORT('chrome.scroll_jank.scroll_offsets');
+
+        SELECT
+          slice_id,
+          scroll_update_id,
+          ts,
+          offset_y
+        FROM chrome_scroll_input_offsets
+        ORDER by slice_id
+        LIMIT 5;
+        """,
+        out=Csv("""
+        "slice_id","scroll_update_id","ts","offset_y"
+        106,1983,4687296612739,-36.999939
+        155,1983,4687307175845,-39.000092
+        175,1987,4687313206739,-35.999969
+        225,1987,4687323152462,-35.000000
+        245,1991,4687329240739,-28.999969
+        """))
+
+  def test_chrome_presented_scroll_offsets(self):
+    return DiffTestBlueprint(
+        trace=DataPath('scroll_offsets.pftrace'),
+        query="""
+        SELECT IMPORT('chrome.scroll_jank.scroll_offsets');
+
+        SELECT
+          id,
+          ts,
+          applied_offset_y
+        FROM chrome_presented_scroll_offsets
+        ORDER by ts
+        LIMIT 5;
+        """,
+        out=Csv("""
+        "id","ts","applied_offset_y"
+        181,4687296612739,"[NULL]"
+        196,4687313206739,50
+        210,4687329240739,50
+        224,4687336155739,81
+        238,4687346164739,66
+        """))
