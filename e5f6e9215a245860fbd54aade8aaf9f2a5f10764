@@ -105,6 +105,23 @@
       "parentUuid": "853a6ddb_b323ffb6",
       "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2c77b9_1f31712d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-19T11:49:59Z",
+      "side": 1,
+      "message": "Per the stdlib autoroller failures, we will need to revert back to this patch rather than the chromium one in order to submit offset metrics and the graph.\n\nAs such, I will re-upload this patch with the Chromium versions of the SQL and request a review again",
+      "revId": "e5f6e9215a245860fbd54aade8aaf9f2a5f10764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
