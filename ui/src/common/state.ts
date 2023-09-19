@@ -375,6 +375,12 @@ export interface ChromeSliceSelection {
   table: string;
 }
 
+export interface ScreenshotSliceSelection {
+  kind: 'SCREENSHOT_SLICE';
+  id: number;
+  table: string;
+}
+
 export interface ThreadStateSelection {
   kind: 'THREAD_STATE';
   id: number;
@@ -399,8 +405,8 @@ export interface GenericSliceSelection {
 export type Selection =
     (NoteSelection|SliceSelection|CounterSelection|HeapProfileSelection|
      CpuProfileSampleSelection|ChromeSliceSelection|ThreadStateSelection|
-     AreaSelection|PerfSamplesSelection|LogSelection|GenericSliceSelection)&
-    {trackId?: string};
+     AreaSelection|PerfSamplesSelection|LogSelection|GenericSliceSelection|
+     ScreenshotSliceSelection)&{trackId?: string};
 export type SelectionKind = Selection['kind'];  // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {
