@@ -14,6 +14,7 @@
 
 import("../../../gn/perfetto.gni")
 import("../../../gn/perfetto_component.gni")
+import("../../../gn/test.gni")
 
 executable("traced_relay") {
   deps = [
@@ -43,4 +44,16 @@ source_set("lib") {
     "../../../protos/perfetto/ipc:wire_protocol_cpp",
     "../../base",
   ]
+}
+
+perfetto_unittest_source_set("unittests") {
+  testonly = true
+  deps = [
+    ":lib",
+    "../../../gn:default_deps",
+    "../../../gn:gtest_and_gmock",
+    "../../base",
+    "../../base:test_support",
+  ]
+  sources = [ "socket_relay_handler_unittest.cc" ]
 }
