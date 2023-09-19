@@ -34,6 +34,24 @@
       "parentUuid": "65a29241_c773307c",
       "revId": "ef04f7dcf9773ddd559bd1e94b3c38f842a38caf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca2cc3d9_2cbda2a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1809745
+      },
+      "writtenOn": "2023-09-19T12:17:57Z",
+      "side": 1,
+      "message": "I couldn\u0027t do build on my old version of Ubuntu, and got it on other PC.",
+      "parentUuid": "c53a5f36_776f8a81",
+      "revId": "ef04f7dcf9773ddd559bd1e94b3c38f842a38caf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
