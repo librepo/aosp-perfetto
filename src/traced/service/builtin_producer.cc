@@ -57,16 +57,16 @@ constexpr char kJavaHprofOomActivePropertyName[] = "traced.oome_heap_session.cou
 constexpr char kAndroidSdkSyspropGuardDataSourceName[] =
     "android.sdk_sysprop_guard";
 constexpr char kPerfettoSdkSyspropGuardGenerationPropertyName[] =
-    "debug.tracing.ctl.perfetto.sdk_sysprop_guard_generation";
+    "sys.trace.ctl.perfetto.sdk_sysprop_guard_generation";
 constexpr char kHwuiSkiaBroadTracingPropertyName[] =
-    "debug.tracing.ctl.hwui.skia_tracing_enabled";
+    "sys.trace.ctl.hwui.skia_tracing_enabled";
 constexpr char kHwuiSkiaUsePerfettoPropertyName[] =
-    "debug.tracing.ctl.hwui.skia_use_perfetto_track_events";
+    "sys.trace.ctl.hwui.skia_use_perfetto_track_events";
 constexpr char kHwuiSkiaPropertyPackageSeparator[] = ".";
 constexpr char kSurfaceFlingerSkiaBroadTracingPropertyName[] =
-    "debug.tracing.ctl.renderengine.skia_tracing_enabled";
+    "sys.trace.ctl.renderengine.skia_tracing_enabled";
 constexpr char kSurfaceFlingerSkiaUsePerfettoPropertyName[] =
-    "debug.tracing.ctl.renderengine.skia_use_perfetto_track_events";
+    "sys.trace.ctl.renderengine.skia_use_perfetto_track_events";
 
 }  // namespace
 
