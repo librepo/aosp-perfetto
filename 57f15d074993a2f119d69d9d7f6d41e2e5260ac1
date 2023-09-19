@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf4c913d_6db8aeb4",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1170536
+      },
+      "writtenOn": "2023-09-19T15:50:16Z",
+      "side": 1,
+      "message": "s/ChromeScrollJankTrack/ScreenshotsTrack/g ?",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "57f15d074993a2f119d69d9d7f6d41e2e5260ac1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
