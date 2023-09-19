@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b574f55c_e01f8f86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-19T16:34:43Z",
+      "side": 1,
+      "message": "Honestly really nice implementation compared to the old metric. Bet it runs faster too.",
+      "revId": "bf4fcccf025db25472db1971f670a6fa393e5679",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
