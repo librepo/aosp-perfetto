@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "243fa876_23e743ee",
+        "filename": "protos/perfetto/metrics/android/system_scheduling.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-19T10:57:00Z",
+      "side": 1,
+      "message": "\u003e I\u0027d be happy to split these into single field per process. So instead of \u0027process_state_durations\u0027 we\u0027d have a \u0027system_server_durations\u0027 and a \u0027systemui_durations` and so on.\n\nGreat thanks.\n\n\u003e What do you mean specifically by making this an \u0027android_boot\u0027 metric? Is that a namespace thing or are we following some specific proto, etc?\n\nMy point is that, instead of building a generic \"scheduling\" metric, I would instead focus on building a boot metric similar to the metric we built for startup [1]. This is not a technical change but a conceptual on.\n\n\n\u003e The tutorial is fairly basic so I\u0027m not completely clear on the preferred way to handle your request. Can you tell me if the following plan works for you or if you have a better way you\u0027d like this done? Any example .sql you can point me to would be super helpful.\n\nAs above, this is not really a technical change. It\u0027s just a conceptual rethink in how you are presenting the data.\n\n\u003e I would create a view for each process which the final \u0027_output\u0027 view references. So we\u0027d have a \u0027system_server_durations\u0027 view, \u0027systemui_durations\u0027 and so on. Then system_scheduling_output would just fill in the individual ProcessStateDurations fields from the views we created earlier. I\u0027m guessing we use a different macro than \u0027RepeatedField\u0027 at that point...\n\nHave a look at how the startup metric above I linked does it. We have functions available in PerfettoSQL [2], so you can use them if you need to define reusable pieces of SQL.\n\n[1] https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/metrics/sql/android/android_startup.sql?q\u003df:perfetto%20f:android_startup.sql\n[2] https://perfetto.dev/docs/analysis/perfetto-sql-syntax",
+      "parentUuid": "efe9b183_44b54388",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 61
+      },
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "184adbb3_15b5a03f",
         "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
         "patchSetId": 3
