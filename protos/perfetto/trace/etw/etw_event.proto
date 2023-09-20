@@ -1,0 +1,11 @@
+syntax = "proto2";
+package perfetto.protos;
+
+import "protos/perfetto/trace/etw/thread_v2.proto";
+
+message ETWTraceEvent {
+  oneof event {
+    CSwitchETWEvent c_switch = 1;
+    ReadyThreadETWEvent ready_thread = 2;
+  }
+}

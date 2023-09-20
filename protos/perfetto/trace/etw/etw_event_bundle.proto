@@ -1,0 +1,10 @@
+syntax = "proto2";
+
+import "protos/perfetto/trace/etw/etw_event.proto";
+
+package perfetto.protos;
+
+message ETWTraceEventBundle {
+  optional uint32 cpu = 1;
+  repeated ETWTraceEvent event = 2;
+}

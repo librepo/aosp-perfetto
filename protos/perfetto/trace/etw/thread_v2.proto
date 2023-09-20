@@ -1,0 +1,25 @@
+syntax = "proto2";
+package perfetto.protos;
+
+message CSwitchETWEvent {
+  optional uint32 new_thread_id = 1;
+  optional uint32 old_thread_id = 2;
+  optional sint32 new_thread_priority = 3;
+  optional sint32 old_thread_priority = 4;
+  optional uint32 previous_c_state = 5;
+  optional sint32 spare_byte = 6;
+  optional sint32 old_thread_wait_reason = 7;
+  optional sint32 old_thread_wait_mode = 8;
+  optional sint32 old_thread_state = 9;
+  optional sint32 old_thread_wait_ideal_processor = 10;
+  optional uint32 new_thread_wait_time = 11;
+  optional uint32 c_reserved = 12;
+}
+
+message ReadyThreadETWEvent {
+  optional uint32 t_thread_id = 1;
+  optional sint32 adjust_reason = 2;
+  optional sint32 adjust_increment = 3;
+  optional sint32 flag = 4;
+  optional sint32 t_reserved = 5;
+}
