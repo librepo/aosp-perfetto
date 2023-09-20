@@ -170,6 +170,24 @@
       "parentUuid": "bc671d3f_b24c408d",
       "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6fccf32_de9d770a",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-20T17:10:10Z",
+      "side": 1,
+      "message": "This makes sense, just to be on same page on how savings happen if we write protos.\n\nWe have these options:\n- Write the image individually just like it happens now but instead it gets written as binary in proto instead of string, the space saving is whatever the inefficiency of base64 encoding was.\n- Write the whole video into the trace. Then we can use some js based image processing tool to get individual frames on demand or something like that. Here we would save a lot of space.",
+      "parentUuid": "8b5c26a0_ae18fab4",
+      "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
