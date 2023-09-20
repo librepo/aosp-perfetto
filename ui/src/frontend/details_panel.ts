@@ -21,6 +21,7 @@ import {LogExists, LogExistsKey} from '../common/logs';
 import {addSelectionChangeObserver} from '../common/selection_observer';
 import {Selection} from '../common/state';
 import {raf} from '../core/raf_scheduler';
+import {ScreenshotTab} from '../tracks/screenshots/screenshot_panel';
 
 import {AggregationPanel} from './aggregation_panel';
 import {ChromeSliceDetailsTab} from './chrome_slice_details_tab';
@@ -237,6 +238,17 @@ function handleSelectionChange(
     case 'CHROME_SLICE':
       bottomTabList.addTab({
         kind: ChromeSliceDetailsTab.kind,
+        tag: currentSelectionTag,
+        config: {
+          id: newSelection.id,
+          table: newSelection.table,
+        },
+        select: openCurrentSelectionTab,
+      });
+      break;
+    case 'SCREENSHOT_SLICE':
+      bottomTabList.addTab({
+        kind: ScreenshotTab.kind,
         tag: currentSelectionTag,
         config: {
           id: newSelection.id,
