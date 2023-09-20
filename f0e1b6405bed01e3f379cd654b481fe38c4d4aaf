@@ -188,6 +188,24 @@
       "parentUuid": "8b5c26a0_ae18fab4",
       "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c773ee7_2bbfe704",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1170536
+      },
+      "writtenOn": "2023-09-20T19:33:22Z",
+      "side": 1,
+      "message": "fwiw, some past experiments of mine showed that a video is 10% of the size of the equivalent screenshots for an \"average\" trace.",
+      "parentUuid": "a6fccf32_de9d770a",
+      "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
