@@ -43,6 +43,7 @@
 #include "src/trace_processor/importers/json/json_trace_tokenizer.h"
 #include "src/trace_processor/importers/json/json_utils.h"
 #include "src/trace_processor/importers/ninja/ninja_log_parser.h"
+#include "src/trace_processor/importers/perf/perf_data_tokenizer.h"
 #include "src/trace_processor/importers/proto/additional_modules.h"
 #include "src/trace_processor/importers/proto/content_analyzer.h"
 #include "src/trace_processor/importers/systrace/systrace_trace_parser.h"
@@ -324,6 +325,8 @@ const char* TraceTypeToString(TraceType trace_type) {
       return "ninja_log";
     case kAndroidBugreportTraceType:
       return "android_bugreport";
+    case kPerfDataTraceType:
+      return "perd_data";
   }
   PERFETTO_FATAL("For GCC");
 }
@@ -367,10 +370,9 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
       engine_(context_.storage->mutable_string_pool()) {
   context_.fuchsia_trace_tokenizer.reset(new FuchsiaTraceTokenizer(&context_));
   context_.fuchsia_trace_parser.reset(new FuchsiaTraceParser(&context_));
-
   context_.ninja_log_parser.reset(new NinjaLogParser(&context_));
-
   context_.systrace_trace_parser.reset(new SystraceTraceParser(&context_));
+  context_.perf_data_trace_parser.reset(new PerfDataTokenizer(&context_));
 
   if (util::IsGzipSupported()) {
     context_.gzip_trace_parser.reset(new GzipTraceParser(&context_));
