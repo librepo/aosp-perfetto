@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b7ed266_9cd62cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-09-20T12:14:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "fc18f26ee12d9f4307dd3f4c4187e7d1a06c71f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7ca8bf_5e86b722",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-09-20T12:14:59Z",
+      "side": 1,
+      "message": "Could I ask you to have the full URL here, please, so that it\u0027s less ambiguous?\n\n`https://b.corp.google.com/issues/301227627`",
+      "range": {
+        "startLine": 286,
+        "startChar": 34,
+        "endLine": 286,
+        "endChar": 45
+      },
+      "revId": "fc18f26ee12d9f4307dd3f4c4187e7d1a06c71f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a116471a_5342bcbd",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-09-20T12:14:59Z",
+      "side": 1,
+      "message": "Do we really need 100 extensions? If not my preference would be to reserve just one extension number. Inside your project you could have different submessages for your extension. WDYT?",
+      "range": {
+        "startLine": 287,
+        "startChar": 13,
+        "endLine": 287,
+        "endChar": 25
+      },
+      "revId": "fc18f26ee12d9f4307dd3f4c4187e7d1a06c71f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
