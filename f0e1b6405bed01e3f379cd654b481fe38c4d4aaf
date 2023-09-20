@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c4c50d_f780993b",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-20T16:42:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ade803b2_4235c7a6",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e835c01e_de51cf57",
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "Makes sense, I have updated the logic to assert on the named key and the query in `initSqlTable` to only fetch slices with the named argument(`debug.b64_img_data`).",
       "parentUuid": "7ff0cf80_13db6700",
+      "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5c26a0_ae18fab4",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-20T16:42:00Z",
+      "side": 1,
+      "message": "Should we make this a proto? \n\nI suspect we could do stuff like adding other formats etc, or delta encoding (to prevent the massive trace file size increase) and might be an easy extension point.",
+      "parentUuid": "bc671d3f_b24c408d",
       "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
