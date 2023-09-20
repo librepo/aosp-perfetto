@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea28203_a602f71f",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 2049112
+      },
+      "writtenOn": "2023-09-20T12:32:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c7ca8bf_5e86b722",
+      "range": {
+        "startLine": 286,
+        "startChar": 34,
+        "endLine": 286,
+        "endChar": 45
+      },
+      "revId": "fc18f26ee12d9f4307dd3f4c4187e7d1a06c71f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a116471a_5342bcbd",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-20T12:14:59Z",
       "side": 1,
       "message": "Do we really need 100 extensions? If not my preference would be to reserve just one extension number. Inside your project you could have different submessages for your extension. WDYT?",
+      "range": {
+        "startLine": 287,
+        "startChar": 13,
+        "endLine": 287,
+        "endChar": 25
+      },
+      "revId": "fc18f26ee12d9f4307dd3f4c4187e7d1a06c71f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a3d940_dde0987d",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 2049112
+      },
+      "writtenOn": "2023-09-20T12:32:29Z",
+      "side": 1,
+      "message": "makes sense.",
+      "parentUuid": "a116471a_5342bcbd",
       "range": {
         "startLine": 287,
         "startChar": 13,
