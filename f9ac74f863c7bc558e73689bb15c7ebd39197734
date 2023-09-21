@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "102ffe28_a25e83e7",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T17:01:15Z",
+      "side": 1,
+      "message": "Yeah, an extra flag (`--screenshots`?) in an existing script would be ideal.\n\nI would also love to be able to do this from Perfetto UI, but this is going to be quite involved (and Perfetto recording UI is in a bad state right now with an unfinished migration).",
+      "parentUuid": "633f7883_3a3c40b3",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f4da293_2ee19705",
         "filename": "tools/trace_with_screenshots",
         "patchSetId": 2
