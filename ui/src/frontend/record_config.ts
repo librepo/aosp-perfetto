@@ -54,7 +54,8 @@ export class RecordConfigStore {
       key: new Date().toJSON(),
     };
 
-    this.recordConfigs.push({result: config, invalidKeys: [], extraKeys: []});
+    this.recordConfigs.push(
+        {result: config, invalidKeys: [], extraKeys: [], valid: true});
     this.recordConfigNames.add(savedTitle);
 
     this._save();

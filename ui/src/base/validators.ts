@@ -241,6 +241,7 @@ export interface ValidationResult<T> {
   result: T;
   invalidKeys: string[];
   extraKeys: string[];
+  valid: boolean;
 }
 
 // Wrapper for running a validator initializing the context.
@@ -256,6 +257,7 @@ export function runValidator<T>(
     result,
     invalidKeys: context.invalidKeys,
     extraKeys: context.extraKeys,
+    valid: context.invalidKeys.length === 0,
   };
 }
 

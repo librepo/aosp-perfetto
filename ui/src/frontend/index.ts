@@ -21,6 +21,8 @@ import m from 'mithril';
 
 import {defer} from '../base/deferred';
 import {reportError, setErrorHandler} from '../base/logging';
+import {bool} from '../base/validators';
+import {settings} from '../core/settings';
 import {Actions, DeferredAction, StateActions} from '../common/actions';
 import {CommandManager} from '../common/commands';
 import {createEmptyState} from '../common/empty_state';
@@ -42,7 +44,6 @@ import {initCssConstants} from './css_constants';
 import {registerDebugGlobals} from './debug';
 import {maybeShowErrorDialog} from './error_dialog';
 import {installFileDropHandler} from './file_drop_handler';
-import {FlagsPage} from './flags_page';
 import {globals} from './globals';
 import {HomePage} from './home_page';
 import {InsightsPage} from './insights_page';
@@ -54,6 +55,7 @@ import {RecordPage, updateAvailableAdbDevices} from './record_page';
 import {RecordPageV2} from './record_page_v2';
 import {Route, Router} from './router';
 import {CheckHttpRpcConnection} from './rpc_http_dialog';
+import {SettingsPage} from './settings_page';
 import {TraceInfoPage} from './trace_info_page';
 import {maybeOpenTraceFromRoute} from './trace_url_handler';
 import {ViewerPage} from './viewer_page';
@@ -226,11 +228,11 @@ function main() {
     '/record': RECORDING_V2_FLAG.get() ? RecordPageV2 : RecordPage,
     '/query': QueryPage,
     '/insights': InsightsPage,
-    '/flags': FlagsPage,
     '/metrics': MetricsPage,
     '/info': TraceInfoPage,
     '/widgets': WidgetsPage,
     '/viz': VizPage,
+    '/settings': SettingsPage,
   });
   router.onRouteChanged = routeChange;
 
@@ -294,7 +296,17 @@ function main() {
   // Initialize all plugins:
   const viewer = new ViewerImpl();
   for (const plugin of pluginRegistry.values()) {
-    pluginManager.activatePlugin(plugin.pluginId, viewer);
+    const id = `plugin.${plugin.pluginId}`;
+    const flag = settings.register({
+      id,
+      type: 'boolean',
+      description: `Activate plugin ${plugin.pluginId}.`,
+      defaultValue: true,
+      validator: bool(),
+    });
+    if (flag.get()) {
+      pluginManager.activatePlugin(plugin.pluginId, viewer);
+    }
   }
 
   cmdManager.registerCommandSource(pluginManager);

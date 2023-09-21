@@ -44,6 +44,8 @@ import {LazyTreeNode, Tree, TreeNode} from '../widgets/tree';
 import {createPage} from './pages';
 import {PopupMenuButton} from './popup_menu';
 import {TableShowcase} from './tables/table_showcase';
+import {Portal} from './widgets/portal';
+import {Tab, TabNav} from './widgets/tabs';
 import {VegaView} from './widgets/vega_view';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
@@ -969,6 +971,26 @@ export const WidgetsPage = createPage({
                 platform: new EnumOption('auto', ['auto', 'Mac', 'PC']),
               },
             }),
+          m(WidgetShowcase, {
+            label: 'TabNav',
+            renderWidget: () => m(TabNav,
+              m(Tab, {
+                label: 'Breakfast',
+              }),
+              m(Tab, {
+                label: 'Elevenses',
+                active: true,
+                rightIcon: 'star',
+              }),
+              m(Tab, {
+                label: 'Lunch',
+              }),
+              m(Tab, {
+                label: 'Dinner',
+                distributed: true,
+              }),
+            ),
+          }),
     );
   },
 });
