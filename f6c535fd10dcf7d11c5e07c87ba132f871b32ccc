@@ -63,6 +63,30 @@
       },
       "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15dadbad_eeac9335",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T22:13:36Z",
+      "side": 1,
+      "message": "Ah, sorry, I ended up being confused here — my request is a better separation of \"deltas\" (difference with the previous frame / how much a given input request is moving the viewport by) and \"offsets\" (the offset of the viewport). \n\nThe ultimate value we want is offset and they should be explicitly named as such. For the cases where it\u0027s deltas, we should call them deltas.\n\nSorry for the confusion!",
+      "parentUuid": "f79f4d34_d12f094b",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
