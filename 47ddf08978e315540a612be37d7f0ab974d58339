@@ -16,6 +16,23 @@
       "message": "amazing! Thank you 😊",
       "revId": "47ddf08978e315540a612be37d7f0ab974d58339",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1cee60e_c5087cdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-09-21T13:20:01Z",
+      "side": 1,
+      "message": "Bypassing the linter since the error (unable to access details of the bug) seems like an infra failure to me.",
+      "revId": "47ddf08978e315540a612be37d7f0ab974d58339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
