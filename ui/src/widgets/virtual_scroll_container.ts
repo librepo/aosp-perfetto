@@ -14,11 +14,24 @@
 
 import m from 'mithril';
 
+import {classNames} from '../base/classnames';
 import {findRef, toHTMLElement} from '../base/dom_utils';
 
 interface VirtualScrollContainerAttrs {
   // Called when the scrolling element is created, updates, or scrolls.
   onScroll?: (dom: HTMLElement) => void;
+
+  // At what offset to draw our content.
+  offset: number;
+
+  // The ultimate height of the virtual panel.
+  height: number;
+
+  // Some content to put into the top of the header.
+  header?: m.Children;
+
+  // Extra classes to put on the container div.
+  extraClasses?: string;
 }
 
 export class VirtualScrollContainer implements
@@ -27,18 +40,36 @@ export class VirtualScrollContainer implements
   view({attrs, children}: m.Vnode<VirtualScrollContainerAttrs>) {
     const {
       onScroll = () => {},
+      height,
+      offset,
+      header,
+      extraClasses,
     } = attrs;
 
     return m(
         '.pf-virtual-scroll-container',
         {
+          class: classNames(extraClasses),
           ref: this.REF,
           onscroll: (e: Event) => onScroll(e.target as HTMLElement),
         },
-        children);
+        header,
+        m(
+            '.pf-virtual-scroll-slider',
+            {style: {height: `${height}px`}},
+            m(
+                '.pf-virtual-scroll-content',
+                {style: {marginTop: `${offset}px`}},
+                children,
+                ),
+            ));
   }
 
-  oncreate({dom, attrs}: m.VnodeDOM<VirtualScrollContainerAttrs, this>) {
+  oncreate(vnode: m.VnodeDOM<VirtualScrollContainerAttrs>) {
+    this.onupdate(vnode);
+  }
+
+  onupdate({dom, attrs}: m.VnodeDOM<VirtualScrollContainerAttrs>) {
     const {
       onScroll = () => {},
     } = attrs;

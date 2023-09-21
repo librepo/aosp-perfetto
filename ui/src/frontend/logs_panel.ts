@@ -24,12 +24,10 @@ import {
   LogEntriesKey,
 } from '../common/logs';
 import {raf} from '../core/raf_scheduler';
-import {DetailsShell} from '../widgets/details_shell';
-import {VirtualScrollContainer} from '../widgets/virtual_scroll_container';
 
 import {SELECTED_LOG_ROWS_COLOR} from './css_constants';
 import {globals} from './globals';
-import {LOG_PRIORITIES, LogsFilters} from './logs_filters';
+import {LOG_PRIORITIES} from './logs_filters';
 import {Timestamp} from './widgets/timestamp';
 
 const ROW_H = 20;
@@ -104,7 +102,7 @@ export class LogPanel implements m.ClassComponent {
   }
 
   view(_: m.CVnode<{}>) {
-    const {isStale, total, offset, count} = this.totalRows();
+    const {isStale} = this.totalRows();
 
     const hasProcessNames = this.entries &&
         this.entries.processName.filter((name) => name).length > 0;
@@ -158,21 +156,6 @@ export class LogPanel implements m.ClassComponent {
       }
     }
 
-    // TODO(stevegolton): Add a 'loading' state to DetailsShell, which shows a
-    // scrolling scrolly bar at the bottom of the banner & map isStale to it
-    return m(
-        DetailsShell,
-        {
-          title: 'Android Logs',
-          description: `[${offset}, ${offset + count}] / ${total}`,
-          buttons: m(LogsFilters),
-        },
-        m(
-            VirtualScrollContainer,
-            {onScroll: this.onScroll},
-            m('.log-panel',
-              m('.rows', {style: {height: `${total * ROW_H}px`}}, rows)),
-            ),
-    );
+    return null;
   }
 }

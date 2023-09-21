@@ -27,34 +27,49 @@ import {
 import {PopupPosition} from '../widgets/popup';
 import {VirtualScrollContainer} from '../widgets/virtual_scroll_container';
 
-import {globals} from './globals';
+import {FtracePanelData, globals} from './globals';
 import {Timestamp} from './widgets/timestamp';
 
 const ROW_H = 20;
-const PAGE_SIZE = 250;
+const MARGIN_ROWS = 16;  // Affects the likelihood of seeing missing rows
+const BUFFER_ROWS = 64;  // Affects how often we must update
 
-// This class is quite a weird one. The state looks something like this:
-//
-// view() -> renders the panel from the data, for now we have no idea what size
-// the scroll window is going to be so we don't know how many rows to ask for,
-// and the number of rendered rows in our state is likely going to be 0 or wrong
-//
-// oncreate() -> we now know how many rows we need to display and our scroll
-// offset. This is where we as our controller to update the rows, which could
-// take some time. Record the first and last row we can see. Attach scroll
-// handler to the scrolly window here.
-//
-// onScroll() -> we know the window has been scrolled, we need to see if things
-// have changed enough to constitute a redraw.
+interface Window {
+  start: number;
+  end: number;
+}
 
-// Another call to view() can come at any time, as a reusult of the controller
-// giving us some data.
-//
+function pad(window: Window, padding: number, max: number): Window {
+  return {
+    start: Math.max(window.start - padding, 0),
+    end: Math.min(window.end + padding, max),
+  };
+}
+
+// Given a scrolling container, work out the window of rows we would like to
+// see given some margin factor.
+function calcDesiredRows(
+    scrollContainer: HTMLElement, rowHeight: number, margin: number): Window {
+  const scrollBottom = scrollContainer.clientHeight + scrollContainer.scrollTop;
+  const totalRows = Math.floor(scrollContainer.scrollHeight / rowHeight);
+
+  const visibleRows = {
+    start: Math.floor(scrollContainer.scrollTop / rowHeight),
+    end: Math.ceil(scrollBottom / rowHeight),
+  };
+
+  return pad(visibleRows, margin, totalRows);
+}
+
 export class FtracePanel implements m.ClassComponent {
-  private page: number = 0;
-  private pageCount: number = 0;
+  private rowOffset: number = 0;
+  private rowCount: number = 0;
 
   view(_: m.CVnode<{}>) {
+    const data = globals.ftracePanelData;
+    const offset = data?.offset ?? 0;
+    const numEvents = data?.numEvents ?? 0;
+
     return m(
         DetailsShell,
         {
@@ -64,29 +79,33 @@ export class FtracePanel implements m.ClassComponent {
         m(
             VirtualScrollContainer,
             {
+              extraClasses: 'ftrace-panel',
+              header: this.renderHeader(),
+              offset: offset * ROW_H,
+              height: numEvents * ROW_H,
               onScroll: this.onScroll,
             },
-            m('.ftrace-panel', this.renderRows()),
+            data && this.renderRows(data),
             ),
     );
   }
 
-  recomputeVisibleRowsAndUpdate(scrollContainer: HTMLElement) {
-    const prevPage = this.page;
-    const prevPageCount = this.pageCount;
+  private recomputeVisibleRowsAndUpdate(scrollContainer: HTMLElement) {
+    const desiredRows = calcDesiredRows(scrollContainer, ROW_H, MARGIN_ROWS);
+    const totalRows = Math.floor(scrollContainer.scrollHeight / ROW_H);
 
-    const visibleRowOffset = Math.floor(scrollContainer.scrollTop / ROW_H);
-    const visibleRowCount = Math.ceil(scrollContainer.clientHeight / ROW_H);
+    if (desiredRows.start < this.rowOffset ||
+        desiredRows.end > this.rowOffset + this.rowCount) {
+      // We need to do an update
+      const padded = pad(desiredRows, BUFFER_ROWS, totalRows);
 
-    // Work out which "page" we're on
-    this.page = Math.floor(visibleRowOffset / PAGE_SIZE) - 1;
-    this.pageCount = Math.ceil(visibleRowCount / PAGE_SIZE) + 2;
+      const offset = 2 * Math.floor(padded.start / 2);
+      const count = padded.end - padded.start;
 
-    if (this.page !== prevPage || this.pageCount !== prevPageCount) {
-      globals.dispatch(Actions.updateFtracePagination({
-        offset: Math.max(0, this.page) * PAGE_SIZE,
-        count: this.pageCount * PAGE_SIZE,
-      }));
+      globals.dispatch(Actions.updateFtracePagination({offset, count}));
+
+      this.rowOffset = offset;
+      this.rowCount = count;
     }
   }
 
@@ -154,53 +173,48 @@ export class FtracePanel implements m.ClassComponent {
     );
   }
 
-  // Render all the rows including the first title row
-  private renderRows() {
-    const data = globals.ftracePanelData;
-    const rows: m.Children = [];
-
-    rows.push(m(
-        `.row`,
+  private renderHeader() {
+    return m(
+        `.row.sticky`,
         m('.cell.row-header', 'Timestamp'),
         m('.cell.row-header', 'Name'),
         m('.cell.row-header', 'CPU'),
         m('.cell.row-header', 'Process'),
         m('.cell.row-header', 'Args'),
-        ));
+    );
+  }
 
-    if (data) {
-      const {events, offset, numEvents} = data;
-      for (let i = 0; i < events.length; i++) {
-        const {ts, name, cpu, process, args} = events[i];
+  // Render all the rows including the first title row
+  private renderRows(data: FtracePanelData) {
+    const rows: m.Children = [];
 
-        const timestamp = m(Timestamp, {ts});
+    const {events} = data;
+    for (let i = 0; i < events.length; i++) {
+      const {ts, name, cpu, process, args} = events[i];
 
-        const rank = i + offset;
+      const timestamp = m(Timestamp, {ts});
 
-        const color = colorForString(name);
-        const hsl = `hsl(
-          ${color.h},
-          ${color.s - 20}%,
-          ${Math.min(color.l + 10, 60)}%
-        )`;
+      const color = colorForString(name);
+      const hsl = `hsl(
+        ${color.h},
+        ${color.s - 20}%,
+        ${Math.min(color.l + 10, 60)}%
+      )`;
 
-        rows.push(m(
-            `.row`,
-            {
-              style: {top: `${(rank + 1.0) * ROW_H}px`},
-              onmouseover: this.onRowOver.bind(this, ts),
-              onmouseout: this.onRowOut.bind(this),
-            },
-            m('.cell', timestamp),
-            m('.cell', m('span.colour', {style: {background: hsl}}), name),
-            m('.cell', cpu),
-            m('.cell', process),
-            m('.cell', args),
-            ));
-      }
-      return m('.rows', {style: {height: `${numEvents * ROW_H}px`}}, rows);
-    } else {
-      return m('.rows', rows);
+      rows.push(m(
+          `.row`,
+          {
+            onmouseover: this.onRowOver.bind(this, ts),
+            onmouseout: this.onRowOut.bind(this),
+          },
+          m('.cell', timestamp),
+          m('.cell', m('span.colour', {style: {background: hsl}}), name),
+          m('.cell', cpu),
+          m('.cell', process),
+          m('.cell', args),
+          ));
     }
+
+    return rows;
   }
 }
