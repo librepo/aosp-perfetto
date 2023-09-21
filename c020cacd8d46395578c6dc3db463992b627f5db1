@@ -1,5 +1,69 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db44d9b5_1cc9f2a6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_v3.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T14:39:05Z",
+      "side": 1,
+      "message": "In stdlib comments, could we focus on describing the data and its meaning rather than how this data is computed? The comment should be readable on its own without looking at implementation at go/perfetto-stdlib.\n\n(here and elsewhere)",
+      "range": {
+        "startLine": 206,
+        "startChar": 3,
+        "endLine": 207,
+        "endChar": 15
+      },
+      "revId": "c020cacd8d46395578c6dc3db463992b627f5db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23f1c788_88009ec9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_v3_cause.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T14:39:05Z",
+      "side": 1,
+      "message": "This function should be prefixed with \"chrome_\" or \"internal_\", right?\n\nI wonder why the presubmit hasn\u0027t caught that, we should look into that.",
+      "revId": "c020cacd8d46395578c6dc3db463992b627f5db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84b83239_f145079b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_v3_cause.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T14:39:05Z",
+      "side": 1,
+      "message": "Let\u0027s shift this statement to the left, we don\u0027t need an extra layer of indentation with `create perfetto function`.",
+      "range": {
+        "startLine": 40,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "c020cacd8d46395578c6dc3db463992b627f5db1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
