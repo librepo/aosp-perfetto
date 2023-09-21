@@ -206,6 +206,24 @@
       "parentUuid": "a6fccf32_de9d770a",
       "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc6495cb_d3bcbcc8",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-21T13:17:15Z",
+      "side": 1,
+      "message": "Yeah I would go with 1) at first for simplicity (that is how your script works now). the base64 encoding removal is nice but not strictly required.\n\nBut a logical extension is trace processor or the UI could stitch the deltas together itself, which means the trace file doesn\u0027t grow massive.\n\nI recall recording a 30second or so trace with a video and then after using the script to generate all the images we exceeded the 2GB limit of protobuf.\n\nBut really we only need to keep a little bit in the trace, and then in the UI we only need to keep one image (applying forward and backward deltas). Don\u0027t know if such a library exists but easy open improvement.\n\nAlso it formalizes the arg name, and the contract that trace processor has with people that want screenshots to appear. From undocumented interface to just a proto you need to add.",
+      "parentUuid": "8c773ee7_2bbfe704",
+      "revId": "f0e1b6405bed01e3f379cd654b481fe38c4d4aaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
