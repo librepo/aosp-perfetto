@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1463e5e4_5792b9fe",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-09-21T14:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dee67124_9724be1f",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 0
+      },
+      "revId": "47ddf08978e315540a612be37d7f0ab974d58339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70aa9d8a_d6c5d45a",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-21T13:54:15Z",
       "side": 1,
       "message": "Could we mention that the user can choose the column to be used for each of those, and these are just the defautls?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 57
+      },
+      "revId": "47ddf08978e315540a612be37d7f0ab974d58339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3eb8a7c_306713e7",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-09-21T14:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70aa9d8a_d6c5d45a",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5ff39e_a5d25368",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-09-21T14:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e61afa_eb3ed46d",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "47ddf08978e315540a612be37d7f0ab974d58339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8bca13c_78e14ade",
@@ -127,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5349d3ed_004ab9b2",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-09-21T14:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8bca13c_78e14ade",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 77
+      },
+      "revId": "47ddf08978e315540a612be37d7f0ab974d58339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "906d50aa_62444126",
@@ -140,6 +236,30 @@
       "writtenOn": "2023-09-21T13:54:15Z",
       "side": 1,
       "message": "Could we mentioned that the track can be manually unpinned and then it will be on the top of the unpinned tracks? (This is useful if you are short on the visual space, and I found that this is non-trivial to discover)",
+      "range": {
+        "startLine": 24,
+        "startChar": 43,
+        "endLine": 24,
+        "endChar": 44
+      },
+      "revId": "47ddf08978e315540a612be37d7f0ab974d58339",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e85bca5_d8fdd57a",
+        "filename": "docs/analysis/debug-tracks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1937382
+      },
+      "writtenOn": "2023-09-21T14:36:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "906d50aa_62444126",
       "range": {
         "startLine": 24,
         "startChar": 43,
