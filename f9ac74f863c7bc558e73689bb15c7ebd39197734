@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "633f7883_3a3c40b3",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-21T13:21:20Z",
+      "side": 1,
+      "message": "Can we somehow add this functionality to record_android_trace? or no?",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f4da293_2ee19705",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-21T13:21:20Z",
+      "side": 1,
+      "message": "Keep from imports with the other ones below?",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a28f9e7e_672b268a",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-21T13:21:20Z",
+      "side": 1,
+      "message": "nit: delete one of these.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f3acc6_56e0a61e",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-09-21T13:21:20Z",
+      "side": 1,
+      "message": "Some comments would not go amiss, pointing to the spec, etc. comments above the \"magic_string\"",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
