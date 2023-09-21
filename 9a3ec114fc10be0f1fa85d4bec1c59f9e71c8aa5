@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a63baa60_670f4298",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-21T18:54:40Z",
+      "side": 0,
+      "message": "so nice to see the end of TRACK_SHELL_WIDTH everywhere 😊",
+      "range": {
+        "startLine": 268,
+        "startChar": 0,
+        "endLine": 269,
+        "endChar": 70
+      },
+      "revId": "9a3ec114fc10be0f1fa85d4bec1c59f9e71c8aa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40831eb5_c539c684",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-21T18:54:40Z",
+      "side": 0,
+      "message": "Amazing!",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 26
+      },
+      "revId": "9a3ec114fc10be0f1fa85d4bec1c59f9e71c8aa5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
