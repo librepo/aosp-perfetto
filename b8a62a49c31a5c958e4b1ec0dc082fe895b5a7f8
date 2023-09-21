@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5da1545_c084b11a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-21T15:43:22Z",
+      "side": 1,
+      "message": "Looks very cool, thank you for implementing!",
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e19ad51_f4e81c6a",
@@ -36,6 +53,76 @@
         "startChar": 0,
         "endLine": 808,
         "endChar": 24
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f638ef6_2e0e5821",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-21T15:43:22Z",
+      "side": 1,
+      "message": "+1 I have added more context in comments below.",
+      "parentUuid": "2e19ad51_f4e81c6a",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 24
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eea5ae7_26537e0a",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-21T15:43:22Z",
+      "side": 1,
+      "message": "Given Alexander\u0027s comment above, it might make sense to implement this to extend [CustomSqlTableSliceTrack](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/custom_sql_table_slices/index.ts) instead of NamedSliceTrack.\n\nThis way, you don\u0027t have to worry about implementing onSliceCick, or even initSqlTable, because the implementations in CustomSqlTableSliceTrack will take care of it for you; and you won\u0027t need a custom selection type for this.\n\nRather, you can just implement the  getSqlTableSource and getDetailsPanelConfig methods, as is done in the scroll jank plugin:\n\n*[example](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts)\n*[example](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_track.ts)\n*[example](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/event_latency_track.ts)\n\nThis means you won\u0027t need any of your changes in state.ts, or actions.ts, details_panel.ts.. etc.",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6d54c7_ce71d9ec",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-21T15:43:22Z",
+      "side": 1,
+      "message": "See comment above on having the track extend CustomSqlTableSliceTrack - if you use that implementation, you can remove this.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
       },
       "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
