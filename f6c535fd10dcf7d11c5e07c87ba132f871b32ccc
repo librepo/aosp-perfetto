@@ -39,6 +39,30 @@
       },
       "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f79f4d34_d12f094b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-21T08:11:13Z",
+      "side": 1,
+      "message": "I agree on coming up with a consistent naming convention - this current implementation is based on the direct feedback left by @altimin@google.com here - https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2703673/7..15/src/trace_processor/perfetto_sql/stdlib/chrome/chrome_scroll_deltas.sql#b1.\n\n@Alexander, are we okay with going back to referring to these values as deltas?",
+      "parentUuid": "46e58817_6094797a",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
