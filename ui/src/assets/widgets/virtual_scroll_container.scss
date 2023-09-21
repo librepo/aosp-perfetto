@@ -16,5 +16,13 @@
 
 .pf-virtual-scroll-container {
   overflow: auto;
-  height: 100%;
+}
+
+.pf-virtual-scroll-slider {
+  width: fit-content;
+  overflow: hidden;
+}
+
+.pf-virtual-scroll-content {
+  width: fit-content;
 }

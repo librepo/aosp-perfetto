@@ -22,7 +22,6 @@ import {LONG, NUM, STR, STR_NULL} from '../common/query_result';
 import {FtraceFilterState, Pagination} from '../common/state';
 import {FtraceEvent, globals} from '../frontend/globals';
 import {publishFtracePanelData} from '../frontend/publish';
-import {ratelimit} from '../frontend/rate_limiters';
 
 import {Controller} from './controller';
 
@@ -41,6 +40,8 @@ export class FtraceController extends Controller<'main'> {
   private oldSpan: Span<HighPrecisionTime> = HighPrecisionTimeSpan.ZERO;
   private oldFtraceFilter?: FtraceFilterState;
   private oldPagination?: Pagination;
+  private loading = false;
+  private pending = false;
 
   constructor({engine}: FtraceControllerArgs) {
     super('main');
@@ -53,19 +54,35 @@ export class FtraceController extends Controller<'main'> {
       this.oldFtraceFilter = globals.state.ftraceFilter;
       this.oldPagination = globals.state.ftracePagination;
       if (globals.state.ftracePagination.count > 0) {
-        this.lookupFtraceEventsRateLimited();
+        this.lookupFtraceEventsUnlessLoading();
       }
     }
   }
 
-  private lookupFtraceEventsRateLimited = ratelimit(() => {
+  private lookupFtraceEventsUnlessLoading() {
+    if (this.loading) {
+      console.log('Already loading... set pending flag');
+      this.pending = true;
+      return;
+    }
+
+    console.log('loading...');
     const {offset, count} = globals.state.ftracePagination;
     // The formatter doesn't like formatted chained methods :(
     const promise = this.lookupFtraceEvents(offset, count);
     promise.then(({events, offset, numEvents}: RetVal) => {
+      this.loading = false;
+      if (this.pending) {
+        console.log('Loaded but as pending, so reloading now...');
+        this.pending = false;
+        this.lookupFtraceEventsUnlessLoading();
+      } else {
+        console.log('Loaded!');
+      }
       publishFtracePanelData({events, offset, numEvents});
     });
-  }, 250);
+    this.loading = true;
+  }
 
   private shouldUpdate(): boolean {
     // Has the visible window moved?
