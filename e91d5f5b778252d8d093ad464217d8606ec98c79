@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "beb622c7_d9eae077",
+        "filename": "include/perfetto/protozero/scattered_stream_writer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-21T09:07:24Z",
+      "side": 1,
+      "message": "Can you expand on this restriction?\n\nCalling Reset() happens when we need a new chunk, right? AFAIU, this means we limit this optimization to the very first chunk of each packet sequence only. Is that really useful?",
+      "range": {
+        "startLine": 119,
+        "startChar": 55,
+        "endLine": 120,
+        "endChar": 25
+      },
+      "revId": "e91d5f5b778252d8d093ad464217d8606ec98c79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "427f10b3_9b287ca2",
         "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
         "patchSetId": 7
@@ -54,6 +77,23 @@
         "endLine": 292,
         "endChar": 38
       },
+      "revId": "e91d5f5b778252d8d093ad464217d8606ec98c79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca78bee_5b0e12c3",
+        "filename": "src/tracing/core/trace_writer_impl_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 632,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-21T09:07:24Z",
+      "side": 1,
+      "message": "Haha 😊 3 bytes for this flag, but we\u0027re also saving 3 bytes by reducing the size field. Might need a slightly longer comment 😊",
       "revId": "e91d5f5b778252d8d093ad464217d8606ec98c79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
