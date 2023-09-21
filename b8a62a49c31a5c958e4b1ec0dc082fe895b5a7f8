@@ -16,6 +16,75 @@
       "message": "Should we add a UI diff test?\n\nI.E. load a trace with screenshots, select one take a screenshot and ensure the UI looks correct (the image is showing).",
       "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e19ad51_f4e81c6a",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T14:59:23Z",
+      "side": 1,
+      "message": "Could you reuse selectGenericSlice? It should allow you to customise the details panel (which is what we want here IIUC) without bloating the selection.\n\nscroll_track [1] and scroll_details_panel [2] are good examples, I think.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_track.ts\n[2] https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts;drc\u003d667b326f3049a03b5678bb9d1615673498195659",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 24
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "323ad68e_b36c057e",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T14:59:23Z",
+      "side": 1,
+      "message": "Could we invert the condition?\n\n```\n\nviewTab() {\n  if (!X) { \n    return \u0027Loading\u0027;\n  }\n  return ...;\n}\n```",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7ad9e3_de82bd31",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-21T14:59:23Z",
+      "side": 1,
+      "message": "Why do we need \u0027.\u0027 here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
