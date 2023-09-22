@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bff8076_26723475",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T15:12:56Z",
+      "side": 1,
+      "message": "Yeah, if they don\u0027t want screenshots in their trace they can just record another one.",
+      "parentUuid": "0d2489ad_a0f36177",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f4da293_2ee19705",
         "filename": "tools/trace_with_screenshots",
         "patchSetId": 2
