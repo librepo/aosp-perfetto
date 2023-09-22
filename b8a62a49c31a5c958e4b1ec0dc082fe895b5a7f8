@@ -224,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c2f45a7_f3d36b06",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T14:11:32Z",
+      "side": 1,
+      "message": "Thanks, updated to use GenericSliceDetailsTabConfig.",
+      "parentUuid": "f90cbefa_d4d5dafe",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323ad68e_b36c057e",

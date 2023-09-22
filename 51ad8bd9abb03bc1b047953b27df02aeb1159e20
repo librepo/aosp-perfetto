@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1091b6_15a7bc27",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T14:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fa73a28_bb3f8a1c",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 3
+      },
+      "revId": "51ad8bd9abb03bc1b047953b27df02aeb1159e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b36f0b1_fa2815e4",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-22T13:05:23Z",
       "side": 1,
       "message": "If you replace ScreenshotTabConfig with GenericSliceDetailsTabConfig, you can do the following:\n\n```\nreturn this.config.title;\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "51ad8bd9abb03bc1b047953b27df02aeb1159e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "333824a7_2e9887f6",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T14:11:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b36f0b1_fa2815e4",
       "range": {
         "startLine": 56,
         "startChar": 4,
