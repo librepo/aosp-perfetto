@@ -82,6 +82,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ce5bff7_7309771f",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T11:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f638ef6_2e0e5821",
+      "range": {
+        "startLine": 808,
+        "startChar": 0,
+        "endLine": 808,
+        "endChar": 24
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eea5ae7_26537e0a",
@@ -95,6 +119,30 @@
       "writtenOn": "2023-09-21T15:43:22Z",
       "side": 1,
       "message": "Given Alexander\u0027s comment above, it might make sense to implement this to extend [CustomSqlTableSliceTrack](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/custom_sql_table_slices/index.ts) instead of NamedSliceTrack.\n\nThis way, you don\u0027t have to worry about implementing onSliceCick, or even initSqlTable, because the implementations in CustomSqlTableSliceTrack will take care of it for you; and you won\u0027t need a custom selection type for this.\n\nRather, you can just implement the  getSqlTableSource and getDetailsPanelConfig methods, as is done in the scroll jank plugin:\n\n*[example](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts)\n*[example](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/scroll_track.ts)\n*[example](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/tracks/chrome_scroll_jank/event_latency_track.ts)\n\nThis means you won\u0027t need any of your changes in state.ts, or actions.ts, details_panel.ts.. etc.",
+      "range": {
+        "startLine": 39,
+        "startChar": 31,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37039f64_83b4df43",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T11:26:21Z",
+      "side": 1,
+      "message": "Thanks for the pointers, PTAL I have updated the implemntation.",
+      "parentUuid": "1eea5ae7_26537e0a",
       "range": {
         "startLine": 39,
         "startChar": 31,
@@ -128,6 +176,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "488643be_5d49e999",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T11:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d6d54c7_ce71d9ec",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "323ad68e_b36c057e",
@@ -151,6 +223,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33017acb_c92328e8",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T11:26:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "323ad68e_b36c057e",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 0
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e7ad9e3_de82bd31",
@@ -164,6 +260,30 @@
       "writtenOn": "2023-09-21T14:59:23Z",
       "side": 1,
       "message": "Why do we need \u0027.\u0027 here?",
+      "range": {
+        "startLine": 68,
+        "startChar": 13,
+        "endLine": 68,
+        "endChar": 16
+      },
+      "revId": "b8a62a49c31a5c958e4b1ec0dc082fe895b5a7f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca563d4_c7568eaa",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T11:26:21Z",
+      "side": 1,
+      "message": "Referencing the code in the scroll jank plugin tracks, changing \u0027.\u0027 to \u0027h2\u0027.",
+      "parentUuid": "1e7ad9e3_de82bd31",
       "range": {
         "startLine": 68,
         "startChar": 13,
