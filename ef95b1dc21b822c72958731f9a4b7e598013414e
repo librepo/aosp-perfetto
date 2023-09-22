@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5799ca_41a775b3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-09-22T17:23:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb4d6b49_a0647e68",
+      "revId": "ef95b1dc21b822c72958731f9a4b7e598013414e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1754549_97b0b2dd",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-20T13:39:52Z",
       "side": 1,
       "message": "Fast with CREATE TABLE",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 262,
+        "endChar": 8
+      },
+      "revId": "ef95b1dc21b822c72958731f9a4b7e598013414e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0b3016_3d2a0500",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2023-09-22T17:23:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1754549_97b0b2dd",
       "range": {
         "startLine": 262,
         "startChar": 3,
