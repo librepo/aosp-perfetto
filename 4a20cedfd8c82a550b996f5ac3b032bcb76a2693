@@ -34,6 +34,24 @@
       "parentUuid": "0cfc67cd_f60307e2",
       "revId": "4a20cedfd8c82a550b996f5ac3b032bcb76a2693",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d1a3d7_fa035a06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-22T10:51:19Z",
+      "side": 1,
+      "message": "Not currently, it would be quite easy to add but honestly I wouldn\u0027t bother right now, this seems like quite an obscure issue that, now we have fixed, we don\u0027t need to do anything more.\n\nIf you see more examples of a situation where a \"precondition\" check would be useful, we can look into it more.",
+      "parentUuid": "39c978d6_973ad117",
+      "revId": "4a20cedfd8c82a550b996f5ac3b032bcb76a2693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
