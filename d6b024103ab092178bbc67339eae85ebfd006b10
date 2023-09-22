@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7229ec3_9b72d4f0",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-09-22T09:20:27Z",
+      "side": 1,
+      "message": "I\u0027d expect all cold starts do. If you want something that applies to all startups (parent bug was a cold start) it seems like you want \u0027time to running state\u0027 instead of \u0027time to slice\u0027?",
+      "parentUuid": "c4f19830_ac835db6",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1593bfe6_9a32957f",
         "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
         "patchSetId": 12
