@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "587427ec_34037e90",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-22T08:31:23Z",
+      "side": 1,
+      "message": "@kraskevich@google.com FYI since this should be net positive for chromium trace quality",
+      "revId": "757db670fba820c81fd768725b5c414c0134f63c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c0426b3d_6c66f4fd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 14
