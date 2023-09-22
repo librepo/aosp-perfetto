@@ -274,6 +274,11 @@ class Globals {
   private _ftracePanelData?: FtracePanelData = undefined;
   private _cmdManager?: CommandManager = undefined;
 
+  // This is the ts value at the time of the Unix epoch
+  // Normally some large negative value, because the unix epoch is normally in
+  // the past.
+  public realtimeOffset = Time.ZERO;
+
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
   private _publishRedraw?: () => void = undefined;
 
@@ -742,9 +747,47 @@ class Globals {
     switch (fmt) {
       case TimestampFormat.Timecode:
       case TimestampFormat.Seconds:
-        return globals.state.traceTime.start;
+        return this.state.traceTime.start;
       case TimestampFormat.Raw:
       case TimestampFormat.RawLocale:
+        return Time.ZERO;
+      case TimestampFormat.UTC:
+        // Get the trace start time as a Unix timestamp (large positive value)
+        const traceStartTimeUnix =
+            Time.sub(globals.state.traceTime.start, globals.realtimeOffset);
+
+        // Convert this trace start time to a date
+        const traceStartDate = new Date(Number(traceStartTimeUnix / 1000000n));
+
+        // Find the previous closest midnight to this date
+        const previousMidnightUnixMillis = Date.UTC(
+            traceStartDate.getUTCFullYear(),
+            traceStartDate.getUTCMonth(),
+            traceStartDate.getUTCDate(),
+        );
+
+        // Convert back to nanoseconds
+        const previousMidnightUnix =
+            Time.fromRaw(BigInt(previousMidnightUnixMillis) * 1000000n);
+
+        // Find this previous midnight time relative to ts = 0
+        const offset = Time.add(previousMidnightUnix, globals.realtimeOffset);
+
+        return offset;
+
+        // const traceStartTime = Time.sub(globals.realtimeOffset,
+        // globals.state.traceTime.start); const traceStartTimeMillis =
+        // traceStartTime / 1000000n; const traceStartDate = new
+        // Date(Number(traceStartTimeMillis));
+        // // Create a new date object which represents the start of the nearest
+        // day const offsetTimeMillis = Date.UTC(
+        //   traceStartDate.getUTCFullYear(),
+        //   traceStartDate.getUTCMonth(),
+        //   traceStartDate.getUTCDate(),
+        // );
+        // return Time.fromMillis(offsetTimeMillis);
+        // // Return start of the nearest UTC day relative to boot time (i.e. ts
+        // = 0). return Time.sub(Time.ZERO, this.realtimeOffset);
         return Time.ZERO;
       default:
         const x: never = fmt;

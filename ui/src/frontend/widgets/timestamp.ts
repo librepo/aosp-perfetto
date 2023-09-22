@@ -70,6 +70,7 @@ function renderTimestamp(time: time): m.Children {
   const fmt = timestampFormat();
   const domainTime = globals.toDomainTime(time);
   switch (fmt) {
+    case TimestampFormat.UTC:  // TODO(stevegolton): Print UTC properly.
     case TimestampFormat.Timecode:
       return renderTimecode(domainTime);
     case TimestampFormat.Raw:
