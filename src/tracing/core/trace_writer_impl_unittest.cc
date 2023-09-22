@@ -299,7 +299,14 @@ TEST_P(TraceWriterImplDeathTest, NewTracePacketTakeWriterNoFinish) {
   const BufferID kBufId = 42;
   std::unique_ptr<TraceWriter> writer = arbiter_->CreateTraceWriter(kBufId);
 
-  ScatteredStreamWriter* sw = writer->NewTracePacket().TakeStreamWriter();
+  TraceWriterImpl::TracePacketHandle handle = writer->NewTracePacket();
+
+  // Avoid a secondary DCHECK failure from ~TraceWriterImpl() =>
+  // Message::Finalize() due to the stream writer being modified behind the
+  // Message's back. This turns the Finalize() call into a no-op.
+  handle->set_size_field(nullptr);
+
+  ScatteredStreamWriter* sw = handle.TakeStreamWriter();
   std::string raw_proto_bytes = std::string("RAW_PROTO_BYTES");
   sw->WriteBytes(reinterpret_cast<const uint8_t*>(raw_proto_bytes.data()),
                  raw_proto_bytes.size());
@@ -629,8 +636,8 @@ TEST_P(TraceWriterImplTest, FragmentingPacketWhileBufferExhausted) {
   auto packet = writer->NewTracePacket();
   EXPECT_FALSE(reinterpret_cast<TraceWriterImpl*>(writer.get())
                    ->drop_packets_for_testing());
-  // 3 bytes for the first_packet_on_sequence flag.
-  EXPECT_EQ(packet->Finalize(), 3u);
+  // 0 bytes for the first_packet_on_sequence flag.
+  EXPECT_EQ(packet->Finalize(), 0u);
 
   // Grab all the remaining chunks in the SMB in new writers.
   std::array<std::unique_ptr<TraceWriter>, kNumPages * 4 - 1> other_writers;
@@ -727,8 +734,8 @@ TEST_P(TraceWriterImplTest, FlushBeforeBufferExhausted) {
   auto packet = writer->NewTracePacket();
   EXPECT_FALSE(reinterpret_cast<TraceWriterImpl*>(writer.get())
                    ->drop_packets_for_testing());
-  // 3 bytes for the first_packet_on_sequence flag.
-  EXPECT_EQ(packet->Finalize(), 3u);
+  // 0 bytes for the first_packet_on_sequence flag.
+  EXPECT_EQ(packet->Finalize(), 0u);
 
   // Flush the first chunk away.
   writer->Flush();
@@ -822,8 +829,8 @@ TEST_P(TraceWriterImplTest, FlushAfterFragmentingPacketWhileBufferExhausted) {
   auto packet = writer->NewTracePacket();
   EXPECT_FALSE(reinterpret_cast<TraceWriterImpl*>(writer.get())
                    ->drop_packets_for_testing());
-  // 3 bytes for the first_packet_on_sequence flag.
-  EXPECT_EQ(packet->Finalize(), 3u);
+  // 0 bytes for the first_packet_on_sequence flag.
+  EXPECT_EQ(packet->Finalize(), 0u);
 
   // Grab all but one of the remaining chunks in the SMB in new writers.
   std::array<std::unique_ptr<TraceWriter>, kNumPages * 4 - 2> other_writers;
