@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa73a28_bb3f8a1c",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-22T13:05:23Z",
+      "side": 1,
+      "message": "For this to work using the CustomSqlTableSliceTrack design, you can replace all of this with the following:\n\n```\ngetSqlDataSource(): CustomSqlTableDefConfig {\n    return {\n      sqlTableName: \u0027slice JOIN args USING(arg_set_id)\u0027,\n      columns: [\n        \u0027id\u0027,\n        \u0027ts\u0027,\n        \u0027dur\u0027,\n      ],\n      whereClause: \u0027slice.name \u003d \"Screenshot\" and args.key \u003d \"debug.b64_img_data\"\u0027,\n    };\n  }\n```",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 3
+      },
+      "revId": "51ad8bd9abb03bc1b047953b27df02aeb1159e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b36f0b1_fa2815e4",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 12
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-22T13:05:23Z",
+      "side": 1,
+      "message": "If you replace ScreenshotTabConfig with GenericSliceDetailsTabConfig, you can do the following:\n\n```\nreturn this.config.title;\n```",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 24
+      },
+      "revId": "51ad8bd9abb03bc1b047953b27df02aeb1159e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
