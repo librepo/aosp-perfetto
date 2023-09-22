@@ -260,6 +260,30 @@
       },
       "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d708bb6d_7364e514",
+        "filename": "test/trace_processor/diff_tests/startup/android_startup_attribution_slow.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-22T03:31:00Z",
+      "side": 1,
+      "message": "I don\u0027t have a specific trace for it right now, but did see a trace with startup happening before launching a while ago. Maybe I didn\u0027t explain why I decided to skip the the time_to_first_slice message clearly. If we just skip certain slices, then the start time of some other slice will be used as the first slice time, that would be misleading.",
+      "parentUuid": "8d87a357_87bb3b8c",
+      "range": {
+        "startLine": 52,
+        "startChar": 31,
+        "endLine": 54,
+        "endChar": 24
+      },
+      "revId": "d0a481595e10bf35d8ecbbb15745257cd2b9ff1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
