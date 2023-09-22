@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da15b165_36d09176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T16:06:03Z",
+      "side": 1,
+      "message": "Overall looks good, but I find it rather difficult to understand exactly what SQL code is doing — could we add more comments (e.g. probably each CTE should have a brief description of what it is doing).",
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672c62df_e9467ede",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T16:06:03Z",
+      "side": 1,
+      "message": "We don\u0027t need the first wildcard, right?",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b35ac7d9_944938e8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T16:06:03Z",
+      "side": 1,
+      "message": "Do we really need to know scroll update ids in the UI?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9bd5a5_108c6bfb",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T16:06:03Z",
+      "side": 1,
+      "message": "nit: spaces",
+      "range": {
+        "startLine": 95,
+        "startChar": 63,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f827a8f6_4409ffa4",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T16:06:03Z",
+      "side": 1,
+      "message": "Could we do this in SQL?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
