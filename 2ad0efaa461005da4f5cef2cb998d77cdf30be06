@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e16377_1fc5e8cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T15:42:17Z",
+      "side": 1,
+      "message": "+1 to the suggestion of writing the binary data into a proto rather than using base64 in an untyped field.",
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9416f92_f6437553",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T15:42:17Z",
+      "side": 1,
+      "message": "This should be URI, so dev.perfetto.ScreenshotsTrack?",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1066561a_dbfd021a",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T15:42:17Z",
+      "side": 1,
+      "message": "I would recommend adding a helper to stdlib to materialise this table, as repeatedly scanning the `slice` table can be slow.",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1652d9b_6e0b65ac",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T15:42:17Z",
+      "side": 1,
+      "message": "We are injecting the slices manually?\n\nCould we also give them a specific category and check for it?",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7697e1df_22e3f4bd",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-22T15:42:17Z",
+      "side": 1,
+      "message": "Could you add an new CSS tag for this (pf-screenshot?) instead of specifying explicit style in JS?",
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
