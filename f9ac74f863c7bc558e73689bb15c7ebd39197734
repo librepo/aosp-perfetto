@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d2489ad_a0f36177",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-22T11:32:51Z",
+      "side": 1,
+      "message": "Makes sense, reworking the implementation to fit in record_android_trace.\n\nWe had a --merge-only option in the existing standalone script, should we move that to the record_android_trace script as well, or just remove the option(preferred IMO). It essentially just did the merging of the trace and video simultaneously collected. Could have been useful while sharing since the traces with screenshots since the trace itself can be quite bloated in size after merging, but the sharing still seems painful as the person would have to run the script to merge the trace and video on their end to view the trace with screenshots. So I am just planning to add `--screenshots` option only then.",
+      "parentUuid": "102ffe28_a25e83e7",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f4da293_2ee19705",
         "filename": "tools/trace_with_screenshots",
         "patchSetId": 2
