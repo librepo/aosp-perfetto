@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d95388ee_4bfdad44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "LGTM with final comments addressed",
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c9c201b_bced792e",
+        "filename": "protos/perfetto/ipc/wire_protocol.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "AF_INET",
+      "range": {
+        "startLine": 71,
+        "startChar": 35,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe5d6849_fd315bb8",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "nit braces {}.\nNo braces is only fine for two-line statements `if (foo)\\n bar;`",
+      "range": {
+        "startLine": 371,
+        "startChar": 21,
+        "endLine": 371,
+        "endChar": 23
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "accf6b01_6ea8fa9d",
+        "filename": "src/traced/relay/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "ah one request: can you move this into src/traced_relay  rather than src/traced/relay?\n\nsrc/traced/{probes,serviced} was a mistake that we\u0027ll fix eventually. we should have a src/ subfolder for each target. Let\u0027s not add more mistakes. Sorry I realized this only now 😊",
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d12e5e08_e7ff9a59",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "nit: client_socket_name ?",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc89d378_73466e37",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "What I\u0027d say here is:\n\npre-queue the SetPeerIdentity request. This code pretends that we received a\nSetPeerIdentity frame from the connecting producer (while instead we are just forging it). By enqueueing it into the buffer, this will be sent out as first frame as soon as we connect to the real traced.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91981ef7_8b95c50b",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "What you want here is `if(!io_thread_.RunsTasksOnCurrentThread())`\n\nYou should not use threadchecker to make production decisions.\n\nBut also given that we know that in all existing cases you need a thread hop, I\u0027d just rewrite this as follows, by always posting the task:\n\n```\nRunOnIOThread([this, p \u003d std::move(socket_pair)]() mutable {\n PERFETTO_DCHECK_THREAD(io_thread_checker_);\n  base::PlatformHandle fd1 \u003d socket_pair-\u003efirst.sock.fd(),\n                       fd2 \u003d socket_pair-\u003esecond.sock.fd();\n  auto* ptr \u003d socket_pair.get();\n  socket_pairs_.emplace_back(std::move(socket_pair));\n\n  fd_poller_.WatchForRead(fd1);\n  fd_poller_.WatchForRead(fd2);\n\n  socket_pairs_by_fd_[fd1] \u003d ptr;\n  socket_pairs_by_fd_[fd2] \u003d ptr;\n});\n\n```\n\nAlso note that in theory you should not capture this as you can have a race on destruction and you should use a WeakPtr, but it\u0027s fine as |this| is in practice always long-lived, so fine to leave it this way.",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 55
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee01e17b_64c7c556",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "I think this should go *after* the Poll, not before.\nIf you dont\u0027 get any poll result for 30 seconds it\u0027s totally fine (maybe everything is quiet). You don\u0027t want the wdog to fire in that case.\n\nBUt you want the wdog to be armed *after* your return from the poll, because there\u0027s where you start doing work.",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72de8868_4192f03c",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "This comment is a bit confusing. WHat i\u0027d say is simply:\n\nIf there is any buffered data that needs to be written, arm the write watcher.",
+      "range": {
+        "startLine": 201,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 46
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33d6a9b_08361034",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "can you make this and the one below CHECKs without the D? If they go wrong we start corrupting the heap",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 14
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

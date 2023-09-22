@@ -347,6 +347,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8007c1_4ab01d80",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "Aaaaah I see what\u0027s going on here. okay.\nOkay let\u0027s just add a comment. (see my comment below)",
+      "parentUuid": "c65db0ea_71d4fda7",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 31
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c5d595_e99ae6bf",
@@ -1042,6 +1066,30 @@
       "side": 1,
       "message": "If we get here, we know that the return value from UnixSocketRaw::Send() is \u003c\u003d 0. And since we always Send() with data size \u003e 0, it wsize can only be -1. Did I miss anything?",
       "parentUuid": "8198037a_48caacfd",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31520b7b_e1f2aed6",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-22T11:04:59Z",
+      "side": 1,
+      "message": "The issue is: what happens if sendmsg returns 0? It\u0027s actually unspecified by any man page. There are some very subtle cases when taht can happen (which I never remember honestly, they depend on the actual thing that backs the socket in the kernel).\nBut in any case, errno is set only in the -1 case, not in the 0 case. so I think here you should do `if (wsize \u003d\u003d -1 \u0026\u0026 IsAgain)`",
+      "parentUuid": "8783b449_e80cf927",
       "range": {
         "startLine": 229,
         "startChar": 8,
