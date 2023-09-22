@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c746879_5a30a3c4",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-22T00:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0f2063c_3fc440dc",
+      "range": {
+        "startLine": 89,
+        "startChar": 35,
+        "endLine": 89,
+        "endChar": 53
+      },
+      "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25640c72_18de2279",
@@ -88,6 +112,54 @@
         "startChar": 1,
         "endLine": 176,
         "endChar": 87
+      },
+      "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b884d44d_ec2c7788",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-22T00:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c09b599_03f1ba1e",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 176,
+        "endChar": 87
+      },
+      "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa4c23f_63da9c9c",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-22T00:47:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1593bfe6_9a32957f",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 176,
+        "endChar": 1
       },
       "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
