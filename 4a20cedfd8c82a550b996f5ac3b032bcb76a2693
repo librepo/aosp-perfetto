@@ -16,6 +16,24 @@
       "message": "I\u0027m strongly against this patch. To me this smells like we\u0027re working around the symptom of the problem rather than the cause.\n\nStepping back, why is it the case that for a given launch, the scheduled time on the the main thread is *greater* the total time spent in the launch? Logically this does not make *any* sense unless multiple \"main\" threads are being included? I\u0027d focus on figuring out where those extra threads are coming from rather than blindly chopping the scheduled time.",
       "revId": "4a20cedfd8c82a550b996f5ac3b032bcb76a2693",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39c978d6_973ad117",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-22T04:50:50Z",
+      "side": 1,
+      "message": "Agree, the bug was caused by main threads that should not have been included and that was fixed. With this change, I am hoping to add a warning to signal the result is not making sense. Do we have a way in trace_processor out to indicate error other than returning a NULL proto?",
+      "parentUuid": "0cfc67cd_f60307e2",
+      "revId": "4a20cedfd8c82a550b996f5ac3b032bcb76a2693",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
