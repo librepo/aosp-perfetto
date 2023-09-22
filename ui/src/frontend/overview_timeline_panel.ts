@@ -247,6 +247,7 @@ function renderTimestamp(
     ): void {
   const fmt = timestampFormat();
   switch (fmt) {
+    case TimestampFormat.UTC:  // TODO(stevegolton): Print UTC properly.
     case TimestampFormat.Timecode:
       renderTimecode(ctx, time, x, y, minWidth);
       break;

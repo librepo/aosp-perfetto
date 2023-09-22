@@ -31,6 +31,15 @@ import {
 } from './gridline_helper';
 import {Panel, PanelSize} from './panel';
 
+function toISODateOnly(date: Date) {
+  const year = date.getUTCFullYear();
+  const month =
+      String(date.getUTCMonth() + 1).padStart(2, '0');  // Months are 0-based
+  const day = String(date.getUTCDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+}
+
 export class TimeAxisPanel extends Panel {
   view() {
     return m('.time-axis-panel');
@@ -42,10 +51,21 @@ export class TimeAxisPanel extends Panel {
     ctx.font = '11px Roboto Condensed';
 
     const offset = globals.timestampOffset();
-    // If our timecode domain has an offset, print this offset
-    if (offset != 0n) {
-      const width = renderTimestamp(ctx, offset, 6, 10, MIN_PX_PER_STEP);
-      ctx.fillText('+', 6 + width + 2, 10, 6);
+    switch (timestampFormat()) {
+      case TimestampFormat.Raw:
+      case TimestampFormat.RawLocale:
+        break;
+      case TimestampFormat.Seconds:
+      case TimestampFormat.Timecode:
+        const width = renderTimestamp(ctx, offset, 6, 10, MIN_PX_PER_STEP);
+        ctx.fillText('+', 6 + width + 2, 10, 6);
+        break;
+      case TimestampFormat.UTC:
+        const offsetUnix = Time.sub(offset, globals.realtimeOffset);
+        const offsetDate = new Date(Number(offsetUnix / 1000000n));
+        const dateStr = toISODateOnly(offsetDate);
+        ctx.fillText(`UTC ${dateStr}`, 6, 10);
+        break;
     }
 
     ctx.save();
@@ -84,6 +104,7 @@ function renderTimestamp(
 ) {
   const fmt = timestampFormat();
   switch (fmt) {
+    case TimestampFormat.UTC:
     case TimestampFormat.Timecode:
       return renderTimecode(ctx, time, x, y, minWidth);
     case TimestampFormat.Raw:
