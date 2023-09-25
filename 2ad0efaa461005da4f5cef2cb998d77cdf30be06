@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e251a4a8_5b0476fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T11:16:38Z",
+      "side": 1,
+      "message": "I tried locally replacing the type of b64_image field to `bytes` in AdbScreenrecord proto. Then I tried querying args table and it just showed `bytes size\u003d` in the value of arg, coming from here: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/util/proto_to_args_parser.h;drc\u003d78c9a56fe00dc47f0e010fbabd5b7953df0ce101;l\u003d90",
+      "parentUuid": "a7f723a8_97dfe068",
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9416f92_f6437553",
         "filename": "ui/src/tracks/screenshots/index.ts",
         "patchSetId": 13
