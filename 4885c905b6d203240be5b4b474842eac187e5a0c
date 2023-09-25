@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81132803_e8da3a35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-25T18:23:11Z",
+      "side": 1,
+      "message": "I\u0027m not quite happy with the UX (will have to make a pass), but PTAL for the potential overlap.",
+      "revId": "4885c905b6d203240be5b4b474842eac187e5a0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
