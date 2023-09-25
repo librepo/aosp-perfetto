@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943ec894_ec01bef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-09-25T16:51:19Z",
+      "side": 1,
+      "message": "Chrome stdlib is not ready to be rolled yet.",
+      "revId": "b76705e1d3e664d5feaa3b1853e715f7c729ccf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
