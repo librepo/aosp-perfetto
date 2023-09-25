@@ -12,64 +12,54 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import m from 'mithril';
+// import m from 'mithril';
 
-import {Actions} from '../../common/actions';
-import {globals} from '../../frontend/globals';
-import {NewTrackArgs, Track} from '../../frontend/track';
-import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
+// import {Actions} from '../../common/actions';
+// import {globals} from '../../frontend/globals';
+// import {NewTrackArgs, Track} from '../../frontend/track';
+// import {TrackButton, TrackButtonAttrs} from '../../frontend/track_panel';
 import {Plugin, PluginContext, PluginInfo} from '../../public';
-import {
-  ChromeSliceTrack,
-  ChromeSliceTrackController,
-  Config as ChromeSliceConfig,
-} from '../chrome_slices';
 
-export {Data} from '../chrome_slices';
+// export const VISUALISED_ARGS_SLICE_TRACK_KIND = 'VisualisedArgsTrack';
 
-export const VISUALISED_ARGS_SLICE_TRACK_KIND = 'VisualisedArgsTrack';
+// export interface Config extends ChromeSliceConfig {
+//   argName: string;
+// }
 
-export interface Config extends ChromeSliceConfig {
-  argName: string;
-}
+// // The controller for arg visualisation is exactly the same as the controller
+// // for Chrome slices. All customisation is done on the frontend.
+// class VisualisedArgsTrackController extends ChromeSliceTrackController {
+//   static readonly kind = VISUALISED_ARGS_SLICE_TRACK_KIND;
+// }
 
-// The controller for arg visualisation is exactly the same as the controller
-// for Chrome slices. All customisation is done on the frontend.
-class VisualisedArgsTrackController extends ChromeSliceTrackController {
-  static readonly kind = VISUALISED_ARGS_SLICE_TRACK_KIND;
-}
+// export class VisualisedArgsTrack extends ChromeSliceTrack {
+//   static readonly kind = VISUALISED_ARGS_SLICE_TRACK_KIND;
+//   static create(args: NewTrackArgs): Track {
+//     return new VisualisedArgsTrack(args);
+//   }
 
-export class VisualisedArgsTrack extends ChromeSliceTrack {
-  static readonly kind = VISUALISED_ARGS_SLICE_TRACK_KIND;
-  static create(args: NewTrackArgs): Track {
-    return new VisualisedArgsTrack(args);
-  }
+//   getFont() {
+//     return 'italic 11px Roboto';
+//   }
 
-  getFont() {
-    return 'italic 11px Roboto';
-  }
-
-  getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
-    const config = this.config as Config;
-    const buttons: Array<m.Vnode<TrackButtonAttrs>> = [];
-    buttons.push(m(TrackButton, {
-      action: () => {
-        globals.dispatch(
-            Actions.removeVisualisedArg({argName: config.argName}));
-      },
-      i: 'close',
-      tooltip: 'Close',
-      showButton: true,
-    }));
-    return buttons;
-  }
-}
+//   getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
+//     const config = this.config as Config;
+//     const buttons: Array<m.Vnode<TrackButtonAttrs>> = [];
+//     buttons.push(m(TrackButton, {
+//       action: () => {
+//         globals.dispatch(
+//             Actions.removeVisualisedArg({argName: config.argName}));
+//       },
+//       i: 'close',
+//       tooltip: 'Close',
+//       showButton: true,
+//     }));
+//     return buttons;
+//   }
+// }
 
 class VisualisedArgsPlugin implements Plugin {
-  onActivate(ctx: PluginContext): void {
-    ctx.registerTrackController(VisualisedArgsTrackController);
-    ctx.registerTrack(VisualisedArgsTrack);
-  }
+  onActivate(_ctx: PluginContext): void {}
 }
 
 export const plugin: PluginInfo = {

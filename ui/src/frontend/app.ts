@@ -29,9 +29,10 @@ import {
 } from '../base/time';
 import {Actions} from '../common/actions';
 import {pluginManager} from '../common/plugins';
+import {SCROLLING_TRACK_GROUP} from '../common/state';
 import {setTimestampFormat, TimestampFormat} from '../common/timestamp_format';
 import {raf} from '../core/raf_scheduler';
-import {Command} from '../public';
+import {Command, PLUGIN_TRACK_KIND, PrimaryTrackSortKey} from '../public';
 import {HotkeyConfig, HotkeyContext} from '../widgets/hotkey_context';
 import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
 
@@ -307,8 +308,8 @@ export class App implements m.ClassComponent {
           },
     },
     {
-      id: 'perfetto.PrintTrackInfoToConsole',
-      name: 'Print track info to console',
+      id: 'perfetto.AddTrack',
+      name: 'Add track',
       callback:
           async () => {
             const tracks = Array.from(pluginManager.trackRegistry.values());
@@ -328,7 +329,18 @@ export class App implements m.ClassComponent {
             try {
               const uri = await this.prompt('Choose a track...', sortedOptions);
               const trackDetails = pluginManager.resolveTrackInfo(uri);
-              console.log(trackDetails);
+              console.log('Adding track', trackDetails);
+              if (trackDetails) {
+                globals.dispatch(Actions.addTrack({
+                  uri: trackDetails.uri,
+                  trackGroup: SCROLLING_TRACK_GROUP,
+                  engineId: '',  // Most tracks don't use this anyway
+                  config: {},
+                  kind: PLUGIN_TRACK_KIND,
+                  trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+                  name: 'New track',
+                }));
+              }
             } catch {
               // Prompt was probably cancelled - do nothing.
             }
