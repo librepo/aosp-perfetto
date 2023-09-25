@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef INCLUDE_PERFETTO_EXT_CLOUD_TRACE_PROCESSOR_WORKER_H_
-#define INCLUDE_PERFETTO_EXT_CLOUD_TRACE_PROCESSOR_WORKER_H_
+#ifndef INCLUDE_PERFETTO_EXT_BIGTRACE_WORKER_H_
+#define INCLUDE_PERFETTO_EXT_BIGTRACE_WORKER_H_
 
 #include <memory>
 #include <vector>
@@ -38,13 +38,13 @@ class QueryTraceArgs;
 class QueryTraceResponse;
 }  // namespace protos
 
-namespace cloud_trace_processor {
+namespace bigtrace {
 
 class CtpEnvironment;
 
-// Interface for a CloudTraceProcessor "Worker".
+// Interface for a BigTrace "Worker".
 //
-// See CloudTraceProcessorWorker RPC service for high-level documentation.
+// See BigTraceWorker RPC service for high-level documentation.
 class Worker {
  public:
   virtual ~Worker();
@@ -66,7 +66,7 @@ class Worker {
       const protos::QueryTraceArgs&) = 0;
 };
 
-}  // namespace cloud_trace_processor
+}  // namespace bigtrace
 }  // namespace perfetto
 
-#endif  // INCLUDE_PERFETTO_EXT_CLOUD_TRACE_PROCESSOR_WORKER_H_
+#endif  // INCLUDE_PERFETTO_EXT_BIGTRACE_WORKER_H_
