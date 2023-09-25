@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c535776_9546c47a",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-25T21:10:37Z",
+      "side": 1,
+      "message": "Hi Ioannis,\n  I took another look at the bug. Based on the screenshot, there was no slices at all instead of the slices not in \"running\" state:\n  https://screenshot.googleplex.com/99caFecfK45SUcz.png",
+      "parentUuid": "f7229ec3_9b72d4f0",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1593bfe6_9a32957f",
