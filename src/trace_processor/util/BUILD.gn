@@ -270,6 +270,7 @@ source_set("unittests") {
     "../../../gn:default_deps",
     "../../../gn:gtest_and_gmock",
     "../../../protos/perfetto/common:zero",
+    "../../../protos/perfetto/metrics/chrome:lite",
     "../../../protos/perfetto/trace:non_minimal_zero",
     "../../../protos/perfetto/trace/interned_data:zero",
     "../../../protos/perfetto/trace/profiling:zero",
