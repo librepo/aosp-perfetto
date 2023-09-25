@@ -19,9 +19,6 @@ import {Time} from '../base/time';
 import {PrimaryTrackSortKey} from '../public';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile';
-import {
-  PROCESS_SCHEDULING_TRACK_KIND,
-} from '../tracks/process_scheduling';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
 
 import {StateActions} from './actions';
@@ -34,6 +31,8 @@ import {
   TraceUrlSource,
   TrackSortKey,
 } from './state';
+
+const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
 
 function fakeTrack(state: State, args: {
   id: string,
