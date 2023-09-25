@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a5186b_12f6dc5a",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-25T17:55:56Z",
+      "side": 1,
+      "message": "Could we update the names to be lower_case here?",
+      "range": {
+        "startLine": 74,
+        "startChar": 25,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "bb7a33c2b8b92b81454c7279392c1fc195e46eeb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
