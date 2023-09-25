@@ -46,12 +46,7 @@ import {
 import {
   decideTracks as scrollJankDecideTracks,
 } from '../tracks/chrome_scroll_jank/chrome_tasks_scroll_jank_track';
-import {CPU_PROFILE_TRACK_KIND} from '../tracks/cpu_profile';
-import {HEAP_PROFILE_TRACK_KIND} from '../tracks/heap_profile';
 import {NULL_TRACK_KIND} from '../tracks/null_track';
-import {
-  PERF_SAMPLES_PROFILE_TRACK_KIND,
-} from '../tracks/perf_samples_profile';
 import {THREAD_STATE_TRACK_V2_KIND} from '../tracks/thread_state_v2';
 
 const TRACKS_V2_FLAG = featureFlags.register({
@@ -1005,14 +1000,15 @@ class TrackDecider {
       const uuid = this.getUuid(utid, upid);
       this.tracksToAdd.push({
         engineId: this.engineId,
-        kind: CPU_PROFILE_TRACK_KIND,
+        kind: PLUGIN_TRACK_KIND,
         trackSortKey: {
           utid,
           priority: InThreadTrackSortKey.CPU_STACK_SAMPLES_TRACK,
         },
         name: `${threadName} (CPU Stack Samples)`,
         trackGroup: uuid,
-        config: {utid},
+        config: {},
+        uri: `perfetto.CpuProfile#${utid}`,
       });
     }
   }
@@ -1376,11 +1372,12 @@ class TrackDecider {
       const uuid = this.getUuid(0, upid);
       this.tracksToAdd.push({
         engineId: this.engineId,
-        kind: HEAP_PROFILE_TRACK_KIND,
+        kind: PLUGIN_TRACK_KIND,
         trackSortKey: PrimaryTrackSortKey.HEAP_PROFILE_TRACK,
         name: `Heap Profile`,
         trackGroup: uuid,
-        config: {upid},
+        config: {},
+        uri: `perfetto.HeapProfile#${upid}`,
       });
     }
   }
@@ -1397,11 +1394,12 @@ class TrackDecider {
       const uuid = this.getUuid(0, upid);
       this.tracksToAdd.push({
         engineId: this.engineId,
-        kind: PERF_SAMPLES_PROFILE_TRACK_KIND,
+        kind: PLUGIN_TRACK_KIND,
         trackSortKey: PrimaryTrackSortKey.PERF_SAMPLES_PROFILE_TRACK,
         name: `Callstacks ${pid}`,
         trackGroup: uuid,
-        config: {upid},
+        config: {},
+        uri: `perfetto.PerfSamplesProfile#${upid}`,
       });
     }
   }
