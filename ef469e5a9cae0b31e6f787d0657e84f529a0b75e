@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f60a96_43877a65",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-09-25T15:21:22Z",
+      "side": 1,
+      "message": "LGTM. Also, optional: there\u0027s a comment referencing CTP in gn/perfetto.gni.",
+      "revId": "ef469e5a9cae0b31e6f787d0657e84f529a0b75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7af12d49_6e29a738",
+        "filename": "include/perfetto/ext/bigtrace/environment.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-09-25T15:21:22Z",
+      "side": 1,
+      "message": "Optional: still technically a reference to the old name.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 20
+      },
+      "revId": "ef469e5a9cae0b31e6f787d0657e84f529a0b75e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
