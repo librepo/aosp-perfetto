@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d86fc6f5_374288d4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-25T10:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "963c404d_ec3ab436",
+      "revId": "209ef1409b4acbc3752e736b0c7825e5775971d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efdc4dcc_4422b994",
