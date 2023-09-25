@@ -270,5 +270,5 @@ CREATE VIEW internal_current_trace_event_latency_stages AS
 SELECT
   DISTINCT descendant.name AS name
 FROM slice
-  JOIN DESCENDENT_SLICE(id) AS descendant
+  JOIN DESCENDANT_SLICE(slice.id) AS descendant
 WHERE slice.name = 'EventLatency';
