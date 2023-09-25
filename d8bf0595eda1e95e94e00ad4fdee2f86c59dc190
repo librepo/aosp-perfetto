@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ee904c_52973784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-25T08:09:48Z",
+      "side": 1,
+      "message": "Sure, happy to have a discussion Monday - as a reference, this is Violetta\u0027s co-lab, which is meant to be the basis for all of the plots and I took the SQL from that.\n\nhttps://colab.corp.google.com/drive/1VICHw7kkYzPI4Qhx_q6Ry0LLOQQOuzus?resourcekey\u003d0-HtXd0ufCrcxLudzobtr6hQ#scrollTo\u003dZ2JmouNTbOUJ",
+      "parentUuid": "5cf11cec_dae02b00",
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "672c62df_e9467ede",
@@ -49,6 +67,30 @@
       "writtenOn": "2023-09-22T16:06:03Z",
       "side": 1,
       "message": "We don\u0027t need the first wildcard, right?",
+      "range": {
+        "startLine": 113,
+        "startChar": 29,
+        "endLine": 113,
+        "endChar": 30
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df5d924c_e32e7659",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-25T08:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "672c62df_e9467ede",
       "range": {
         "startLine": 113,
         "startChar": 29,
@@ -84,6 +126,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5ea0e9f_ea931764",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-25T08:09:48Z",
+      "side": 1,
+      "message": "In Violetta\u0027s colab, the tooltip on each point displays this value, so I added it here to make the behavior exactly the same - https://colab.corp.google.com/drive/1VICHw7kkYzPI4Qhx_q6Ry0LLOQQOuzus?resourcekey\u003d0-HtXd0ufCrcxLudzobtr6hQ#scrollTo\u003dZ2JmouNTbOUJ",
+      "parentUuid": "b35ac7d9_944938e8",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ce9bd5a5_108c6bfb",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
         "patchSetId": 16
@@ -95,6 +161,30 @@
       "writtenOn": "2023-09-22T16:06:03Z",
       "side": 1,
       "message": "nit: spaces",
+      "range": {
+        "startLine": 95,
+        "startChar": 63,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4275e22b_5f0ac465",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-25T08:09:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce9bd5a5_108c6bfb",
       "range": {
         "startLine": 95,
         "startChar": 63,
@@ -118,6 +208,30 @@
       "writtenOn": "2023-09-22T16:06:03Z",
       "side": 1,
       "message": "Could we do this in SQL?",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62963b31_6949498c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-25T08:09:48Z",
+      "side": 1,
+      "message": "I think we could with a window function, not sure what would be the most easy to understand?",
+      "parentUuid": "f827a8f6_4409ffa4",
       "range": {
         "startLine": 118,
         "startChar": 0,
