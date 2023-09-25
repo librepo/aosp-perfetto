@@ -75,8 +75,10 @@ import {
   UtidToTrackSortKey,
   VisibleState,
 } from './state';
+import { CounterDebugTrackConfig } from '../tracks/debug/counter_track';
 
-export const DEBUG_SLICE_TRACK_KIND = 'DebugSliceTrack';
+export const DEBUG_SLICE_TRACK_KIND = 'dev.perfetto.DebugSliceTrack';
+export const DEBUG_COUNTER_TRACK_KIND = 'dev.perfetto.DebugCounterTrack';
 
 type StateDraft = Draft<State>;
 
@@ -292,28 +294,53 @@ export const StateActions = {
     };
   },
 
-  addDebugTrack(
+  addDebugSliceTrack(
       state: StateDraft,
-      args: {engineId: string, name: string, config: DebugTrackV2Config}):
+      args: {
+          engineId: string,
+          name: string,
+          config: DebugTrackV2Config
+        }):
       void {
-        if (state.debugTrackId !== undefined) return;
         const trackId = generateNextId(state);
         this.addTrack(state, {
           id: trackId,
           engineId: args.engineId,
-          kind: DEBUG_SLICE_TRACK_KIND,
           name: args.name,
           trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
           trackGroup: SCROLLING_TRACK_GROUP,
+          kind: DEBUG_SLICE_TRACK_KIND,
           config: args.config,
         });
         this.toggleTrackPinned(state, {trackId});
       },
 
+  addDebugCounterTrack(
+      state: StateDraft,
+      args: {
+          engineId: string,
+          name: string,
+          config: CounterDebugTrackConfig,
+        }):
+      void {
+        const trackId = generateNextId(state);
+        this.addTrack(state, {
+          id: trackId,
+          engineId: args.engineId,
+          name: args.name,
+          trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
+          trackGroup: SCROLLING_TRACK_GROUP,
+          kind: DEBUG_COUNTER_TRACK_KIND,
+          config: args.config,
+        });
+        this.toggleTrackPinned(state, {trackId});
+      },
+
+
   removeDebugTrack(state: StateDraft, args: {trackId: string}): void {
     const track = state.tracks[args.trackId];
     if (track !== undefined) {
-      assertTrue(track.kind === DEBUG_SLICE_TRACK_KIND);
+      assertTrue(track.kind === DEBUG_SLICE_TRACK_KIND || track.kind === DEBUG_COUNTER_TRACK_KIND);
       removeTrack(state, args.trackId);
     }
   },

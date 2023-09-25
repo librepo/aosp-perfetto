@@ -17,7 +17,6 @@ import m from 'mithril';
 import {Duration, time} from '../base/time';
 import {runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
-import {addDebugTrack} from '../tracks/debug/slice_track';
 import {Anchor} from '../widgets/anchor';
 import {Button} from '../widgets/button';
 import {DetailsShell} from '../widgets/details_shell';
@@ -43,6 +42,7 @@ import {
   ThreadStateRef,
 } from './thread_state';
 import {Timestamp} from './widgets/timestamp';
+import { addDebugSliceTrack } from '../tracks/debug/slice_track';
 
 interface ThreadStateTabConfig {
   // Id into |thread_state| sql table.
@@ -309,7 +309,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
            {
           label: 'Critical path',
           onclick: () => runQuery(`SELECT IMPORT('experimental.thread_executing_span');`, this.engine)
-              .then(() => addDebugTrack(
+              .then(() => addDebugSliceTrack(
               this.engine,
                   {
                     sqlSource:
@@ -329,7 +329,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
            {
           label: 'Critical path thread states',
           onclick: () => runQuery(`SELECT IMPORT('experimental.thread_executing_span');`, this.engine)
-              .then(() => addDebugTrack(
+              .then(() => addDebugSliceTrack(
               this.engine,
                   {
                     sqlSource:
@@ -348,7 +348,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
            {
           label: 'Critical path slices',
           onclick: () => runQuery(`SELECT IMPORT('experimental.thread_executing_span');`, this.engine)
-              .then(() => addDebugTrack(
+              .then(() => addDebugSliceTrack(
               this.engine,
                   {
                     sqlSource:
