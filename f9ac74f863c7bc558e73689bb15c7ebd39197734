@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0386b409_c0186e44",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:44:16Z",
+      "side": 1,
+      "message": "I see we have some issue here, `record_android_trace` can exist as a standalone script. But the `trace_with_screenshots` script can\u0027t exist outside of the perfetto repo since it depends on the proto descriptors definitions to write some \"fake\" trace packets for screenshots.\n\nI guess one thing we can do is to check the path of `record_android_trace` if we see it exists as standalone script then we can say `--screenshots` option is only supported within perfetto repo.\n\nDoes this sound good, to add a flag `--screenshots` which would only be supported when the `record_android_trace` script lives in perfetto repo?",
+      "parentUuid": "9bff8076_26723475",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f4da293_2ee19705",
         "filename": "tools/trace_with_screenshots",
         "patchSetId": 2
@@ -85,6 +103,24 @@
       "writtenOn": "2023-09-21T13:21:20Z",
       "side": 1,
       "message": "Keep from imports with the other ones below?",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d90b89_6e092ae0",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f4da293_2ee19705",
       "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -112,6 +148,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "851eed8d_6604e90e",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a28f9e7e_672b268a",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 30,
+        "endChar": 23
+      },
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6f3acc6_56e0a61e",
@@ -125,6 +185,24 @@
       "writtenOn": "2023-09-21T13:21:20Z",
       "side": 1,
       "message": "Some comments would not go amiss, pointing to the spec, etc. comments above the \"magic_string\"",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a6aa81_62f4df04",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:44:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6f3acc6_56e0a61e",
       "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
