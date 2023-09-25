@@ -17,7 +17,7 @@ INCLUDE PERFETTO MODULE experimental.flat_slices;
 
 -- Create a table which joins the thread state across the flattened slices.
 CREATE VIRTUAL TABLE internal_experimental_span_joined_thread USING
-  SPAN_JOIN(experimental_slice_flattened PARTITIONED utid, thread_state PARTITIONED utid);
+  SPAN_LEFT_JOIN(thread_state PARTITIONED utid, experimental_slice_flattened PARTITIONED utid);
 
 -- Get the thread state breakdown of a flattened slice from it's slice id.
 -- This table pivoted and summed for better visualization and aggragation.
@@ -173,3 +173,169 @@ SELECT
   fs.depth
 FROM final_table fs
 GROUP BY fs.slice_id;
+
+CREATE PERFETTO FUNCTION experimental_flat_thread_states(utid INT, ts LONG, dur LONG)
+RETURNS
+  TABLE(
+    thread_state_id INT,
+    slice_id INT,
+    ts LONG,
+    dur LONG,
+    utid INT,
+    state STRING,
+    blocked_function STRING,
+    slice_name STRING,
+    slice_depth INT) AS
+WITH
+  span_starts AS (
+    SELECT
+      id AS thread_state_id,
+      slice_id,
+      MAX(ts, $ts) AS ts,
+      MIN(ts + dur, $ts + $dur) AS end_ts,
+      utid,
+      state,
+      blocked_function,
+      name AS slice_name,
+      depth AS slice_depth
+    FROM internal_experimental_span_joined_thread span
+    WHERE utid = $utid AND ((ts BETWEEN $ts AND $ts + $dur) OR ($ts BETWEEN ts AND ts + dur))
+  ) SELECT
+      thread_state_id,
+      slice_id,
+      ts,
+      end_ts - ts AS dur,
+      utid,
+      state,
+      blocked_function,
+      slice_name,
+      slice_depth
+    FROM span_starts;
+
+-- Thread states 'span joined' with their slices.
+--
+-- @arg utid INT              Thread utid to filter paths to.
+-- @arg ts LONG               Timestamp.
+-- @arg dur LONG              Duration.
+--
+-- @column thread_state_id    Id of thread_state in the path.
+-- @column slice_id           Id of slice in the path.
+-- @column ts                 Timestamp of slice in the path.
+-- @column dur                Duration of slice in the path.
+-- @column utid               Utid of thread that emitted the slice.
+-- @column state              Thread state.
+-- @column blocked_function   Kernel blocked function.
+-- @column slice_name         Name of slice in the path.
+-- @column slice_depth        Depth of slice in its slice stack in the path.
+CREATE PERFETTO FUNCTION experimental_thread_state_slices(utid INT, ts LONG, dur LONG)
+RETURNS
+  TABLE(
+    thread_state_id INT,
+    slice_id INT,
+    ts LONG,
+    dur LONG,
+    utid INT,
+    state STRING,
+    blocked_function STRING,
+    slice_name STRING,
+    slice_depth INT) AS
+WITH span AS MATERIALIZED (
+    SELECT * FROM experimental_flat_thread_states($utid, $ts, $dur)
+  )
+SELECT
+  thread_state_id,
+  anc.id AS slice_id,
+  span.ts,
+  span.dur,
+  utid,
+  state,
+  blocked_function,
+  anc.name AS slice_name,
+  anc.depth AS slice_depth
+FROM span
+JOIN ancestor_slice(slice_id) anc
+UNION ALL
+SELECT * FROM span ORDER BY slice_depth;
+
+-- path stack of thread_executing_spans with the following entities in the path
+-- stacked from top to bottom: process_name, thread_name, thread_state and slice stack.
+--
+-- @arg_path_utid INT              Thread utid to filter paths to.
+-- @arg_path_upid INT              Process upid to filter paths to.
+--
+-- @column id                               Id of the thread_state or slice in the thread_executing_span.
+-- @column ts                               Timestamp of slice in the path.
+-- @column dur                              Duration of slice in the path.
+-- @column utid                             Utid of thread that emitted the slice.
+-- @column depth                            Tree depth of thread_executing_span the thread_executing_span belongs to.
+-- @column stack_depth                      Stack depth of the entitity in the debug track.
+-- @column name                             Name of entity in the path (could be a process_name, thread_name, thread_state or slice name).
+-- @column table_name                       Table name of entity in the path (could be either slice or thread_state).
+-- @column_path_utid               Thread Utid the path was filtered to.
+-- @column_path_upid               Process Upid the path was filtered to.
+CREATE PERFETTO FUNCTION experimental_thread_state_slice_stack(utid INT, ts LONG, dur LONG)
+RETURNS TABLE(
+  id INT,
+  ts LONG,
+  dur LONG,
+  utid INT,
+  stack_depth INT,
+  name STRING,
+  table_name STRING
+) AS
+SELECT thread_state_id AS id, ts, dur, utid, -3 AS stack_depth, state AS name, 'thread_state' AS table_name
+FROM experimental_flat_thread_states($utid, $ts, $dur)
+UNION ALL
+SELECT thread_state_id AS id, ts, dur, thread.utid, -2 AS stack_depth, process.name, 'thread_state' AS table_name
+FROM experimental_flat_thread_states($utid, $ts, $dur)
+LEFT JOIN thread USING(utid)
+LEFT JOIN process USING(upid)
+UNION ALL
+SELECT thread_state_id AS id, ts, dur, thread.utid, -1 AS stack_depth, thread.name, 'thread_state' AS table_name
+FROM experimental_flat_thread_states($utid, $ts, $dur)
+JOIN thread USING(utid)
+JOIN process USING(upid)
+UNION ALL
+SELECT slice_id AS id, ts, dur, utid, slice_depth AS stack_depth, slice_name AS name, 'slice' AS table_name
+FROM experimental_thread_state_slices($utid, $ts, $dur);
+
+-- Returns pa DAG of the path stack between within a time interval.
+-- Each node in the graph is an entity in the path stack.
+--
+-- @arg graph_title INT           Descriptive name for the graph.
+-- @arg utid INT                  Thread utid to filter paths to.
+-- @arg ts LONG                   Timestamp of start of time range to filter paths to.
+-- @arg dur LONG                  Duration of time range to filter paths to.
+--
+-- @ret pprof BYTES   Pprof of path stacks.
+CREATE PERFETTO FUNCTION experimental_thread_state_slice_graph(graph_title STRING, utid INT, ts LONG, dur LONG)
+RETURNS TABLE(pprof BYTES)
+AS
+WITH stack AS MATERIALIZED (
+    SELECT ts, dur - IFNULL(LEAD(dur) OVER(PARTITION BY utid, ts ORDER BY stack_depth), 0) AS dur, name, utid, stack_depth
+    FROM experimental_thread_state_slice_stack($utid, $ts, $dur)
+),
+graph AS (
+    SELECT CAT_STACKS($graph_title) AS stack
+  ), parent AS (
+    SELECT cr.ts, cr.dur, cr.name, cr.utid, cr.stack_depth, CAT_STACKS(graph.stack, cr.name) AS stack
+    FROM stack cr, graph
+    WHERE stack_depth = -3
+    UNION ALL
+    SELECT
+      child.ts,
+      child.dur,
+      child.name,
+      child.utid,
+      child.stack_depth,
+      CAT_STACKS(stack, child.name) AS stack
+    FROM stack child
+    JOIN parent
+      ON
+        parent.utid = child.utid
+        AND parent.ts = child.ts
+        AND child.stack_depth = parent.stack_depth + 1
+  ), stacks AS (
+    SELECT dur, stack FROM parent
+  )
+  SELECT EXPERIMENTAL_PROFILE(stack, 'duration', 'ns', dur) AS pprof FROM stacks;
