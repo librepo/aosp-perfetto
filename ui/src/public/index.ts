@@ -212,6 +212,9 @@ export interface PluginTrackInfo {
 
   // A list of tags used for sorting and grouping.
   tags?: TrackTags;
+
+  // Optional list of trace processor track IDs.
+  trackIds?: number[];
 }
 
 // Tracks within track groups (usually corresponding to processes) are sorted.
@@ -317,6 +320,9 @@ export type TrackPredicate = (info: TrackTags) => boolean;
 export interface TrackTags {
   // A human readable name for this specific track.
   name?: string;
+
+  // Legacy "kind" value for compat.
+  kind?: string;
 
   // There may be arbitrary other key/value pairs.
   [key: string]: string|undefined;

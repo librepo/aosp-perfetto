@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {time} from '../base/time';
+import {pluginManager} from '../common/plugins';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
@@ -86,6 +87,17 @@ export class FlowEventsRendererArgs {
       if (hasManyTrackIds(config)) {
         for (const trackId of config.trackIds) {
           this.trackIdToTrackPanel.set(trackId, {panel: panel.state, yStart});
+        }
+      }
+
+      // Register "plugin track" track ids
+      const trackState = globals.state.tracks[panel.attrs.id];
+      if (trackState.uri) {
+        const trackInfo = pluginManager.resolveTrackInfo(trackState.uri);
+        if (trackInfo?.trackIds) {
+          for (const trackId of trackInfo.trackIds) {
+            this.trackIdToTrackPanel.set(trackId, {panel: panel.state, yStart});
+          }
         }
       }
     } else if (
