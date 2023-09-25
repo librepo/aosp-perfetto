@@ -16,6 +16,8 @@ import("../../../../../../gn/perfetto_sql.gni")
 
 perfetto_sql_source_set("scroll_jank") {
   sources = [
+    "scroll_jank_cause_map.sql",
+    "scroll_jank_cause_utils.sql",
     "scroll_jank_intervals.sql",
     "scroll_jank_v3.sql",
     "scroll_jank_v3_cause.sql",
