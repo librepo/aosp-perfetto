@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36197453_41b01eff",
+        "filename": "ui/src/tracks/chrome_scroll_jank/renderer_process_cause.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-25T11:51:17Z",
+      "side": 1,
+      "message": "Marking as resolved, as we have added a common stdlib function for this.",
+      "parentUuid": "727dd055_200dc14a",
+      "range": {
+        "startLine": 83,
+        "startChar": 15,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "8e76b69c687a474538dd7b288698b30291c14c2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53be3291_83992731",
