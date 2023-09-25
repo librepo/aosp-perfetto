@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "caace85c_07d9ae9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:36:27Z",
+      "side": 1,
+      "message": "I have added a proto field, instead of using the debug annotations. But it still is a string field i.e. b64 encoded image. I wasn\u0027t able to find a way to extract the binary data from args field and use it in the UI code. Is there a way to read binary data from args table or we need to add some custom trace processor logic to do this?",
+      "parentUuid": "e9e16377_1fc5e8cb",
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c9416f92_f6437553",
         "filename": "ui/src/tracks/screenshots/index.ts",
         "patchSetId": 13
@@ -31,6 +49,30 @@
       "writtenOn": "2023-09-22T15:42:17Z",
       "side": 1,
       "message": "This should be URI, so dev.perfetto.ScreenshotsTrack?",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 42
+      },
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45ca2ba_a13244e6",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9416f92_f6437553",
       "range": {
         "startLine": 38,
         "startChar": 26,
@@ -66,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8c2e7cc_ad3956af",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:36:27Z",
+      "side": 1,
+      "message": "To understand the concern better, is it that this table is materialized on every slice selection and if we add it to stdlib then it will not be? Essentially the join will not happen again and again if we materialize once using stdlib?",
+      "parentUuid": "1066561a_dbfd021a",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b1652d9b_6e0b65ac",
         "filename": "ui/src/tracks/screenshots/index.ts",
         "patchSetId": 13
@@ -77,6 +143,30 @@
       "writtenOn": "2023-09-22T15:42:17Z",
       "side": 1,
       "message": "We are injecting the slices manually?\n\nCould we also give them a specific category and check for it?",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 33
+      },
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80a7260b_257dbf8a",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:36:27Z",
+      "side": 1,
+      "message": "Done, checking for `slice.category \u003d \"adb_screenrecord\"` as well now.",
+      "parentUuid": "b1652d9b_6e0b65ac",
       "range": {
         "startLine": 53,
         "startChar": 11,
@@ -100,6 +190,24 @@
       "writtenOn": "2023-09-22T15:42:17Z",
       "side": 1,
       "message": "Could you add an new CSS tag for this (pf-screenshot?) instead of specifying explicit style in JS?",
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e68b5c44_7ab29a65",
+        "filename": "ui/src/tracks/screenshots/screenshot_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-25T10:36:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7697e1df_22e3f4bd",
       "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
