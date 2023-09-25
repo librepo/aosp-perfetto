@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "c26f7e20adf23ba70d5e11357774e7684c7f67b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab97971_319ae376",
+        "filename": "ui/src/frontend/publish.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-25T12:03:24Z",
+      "side": 1,
+      "message": "nit: ../",
+      "range": {
+        "startLine": 15,
+        "startChar": 20,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "c26f7e20adf23ba70d5e11357774e7684c7f67b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
