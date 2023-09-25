@@ -92,6 +92,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c70ed784_c9f897c9",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-25T10:57:39Z",
+      "side": 1,
+      "message": "Yep, this is fine with me, but you might want to check with Perfetto folks in case they have opinions.",
+      "parentUuid": "0386b409_c0186e44",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f4da293_2ee19705",
         "filename": "tools/trace_with_screenshots",
         "patchSetId": 2
