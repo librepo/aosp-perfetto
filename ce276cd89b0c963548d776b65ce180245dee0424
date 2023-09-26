@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5b2a560_471abf7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-26T11:13:04Z",
+      "side": 1,
+      "message": "LG with a comment",
+      "revId": "ce276cd89b0c963548d776b65ce180245dee0424",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6340c019_6e59ed6e",
+        "filename": "tools/install_test_reporter_app.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-26T11:13:04Z",
+      "side": 1,
+      "message": "no need of .py extension if this is an executable binary. we used the same pattern for other python tools.",
+      "revId": "ce276cd89b0c963548d776b65ce180245dee0424",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476474e7_9ea7844b",
+        "filename": "tools/install_test_reporter_app.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-26T11:13:04Z",
+      "side": 1,
+      "message": "This doesn\u0027t work on modern devices.\nOn my Z pixel there is no /system mountpoint anymore, just /\n\nJust always run adb shell remount?\n\n```\n$ adb shell mount\n/dev/block/dm-12 on / type ext4 (ro,seclabel,noatime)\ntmpfs on /dev type tmpfs (rw,seclabel,nosuid,relatime,size\u003d3796116k,nr_inodes\u003d949029,mode\u003d755)\ndevpts on /dev/pts type devpts (rw,seclabel,relatime,mode\u003d600,ptmxmode\u003d000)\nproc on /proc type proc (rw,relatime,gid\u003d3009,hidepid\u003dinvisible)\nsysfs on /sys type sysfs (rw,seclabel,relatime)\nselinuxfs on /sys/fs/selinux type selinuxfs (rw,relatime)\ntmpfs on /mnt type tmpfs (rw,seclabel,nosuid,nodev,noexec,relatime,size\u003d3796116k,nr_inodes\u003d949029,mode\u003d755,gid\u003d1000)\ntmpfs on /mnt/installer type tmpfs (rw,seclabel,nosuid,nodev,noexec,relatime,size\u003d3796116k,nr_inodes\u003d949029,mode\u003d755,gid\u003d1000)\ntmpfs on /mnt/androidwritable type tmpfs (rw,seclabel,nosuid,nodev,noexec,relatime,size\u003d3796116k,nr_inodes\u003d949029,mode\u003d755,gid\u003d1000)\n/dev/block/sda8 on /metadata type f2fs (rw,sync,lazytime,seclabel,nosuid,nodev,noatime,background_gc\u003don,discard,no_heap,user_xattr,inline_xattr,acl,inline_data,inline_dentry,flush_merge,extent_cache,mode\u003dadaptive,active_logs\u003d6,alloc_mode\u003dreuse,checkpoint_merge,fsync_mode\u003dposix,discard_unit\u003dblock,memory\u003dnormal)\n/dev/block/dm-13 on /system_dlkm type ext4 (ro,seclabel,noatime)\n/dev/block/dm-14 on /system_ext type ext4 (ro,seclabel,noatime)\n/dev/block/dm-15 on /product type ext4 (ro,seclabel,noatime)\n/dev/block/dm-16 on /vendor type ext4 (ro,seclabel,noatime)\n/dev/block/dm-17 on /vendor_dlkm type ext4 (ro,seclabel,noatime)\n\n```",
+      "range": {
+        "startLine": 70,
+        "startChar": 39,
+        "endLine": 70,
+        "endChar": 69
+      },
+      "revId": "ce276cd89b0c963548d776b65ce180245dee0424",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
