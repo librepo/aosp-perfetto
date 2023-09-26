@@ -240,6 +240,30 @@
       },
       "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4ef8935_e17d7d8c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-26T16:43:05Z",
+      "side": 1,
+      "message": "Done. Moved to SQL and updated accordingly.",
+      "parentUuid": "62963b31_6949498c",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

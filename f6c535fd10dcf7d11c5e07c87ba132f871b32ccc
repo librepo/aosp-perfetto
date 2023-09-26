@@ -87,6 +87,30 @@
       },
       "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2026c2be_243206fd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-26T16:43:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15dadbad_eeac9335",
+      "range": {
+        "startLine": 32,
+        "startChar": 40,
+        "endLine": 32,
+        "endChar": 72
+      },
+      "revId": "f6c535fd10dcf7d11c5e07c87ba132f871b32ccc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

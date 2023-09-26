@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baeece1a_c8b8a99e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-26T16:43:05Z",
+      "side": 1,
+      "message": "Revised SQL per discussion offline yesterday, and updated graph accordingly. Do you mind reviewing again? Thanks!",
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
