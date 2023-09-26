@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66e2c49_437dec6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-26T13:02:48Z",
+      "side": 1,
+      "message": "Great to see this happening! Just one drive-by comment.",
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c9c201b_bced792e",
@@ -122,6 +139,52 @@
         "startChar": 2,
         "endLine": 72,
         "endChar": 40
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "346910b9_d66bfab3",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-26T13:02:48Z",
+      "side": 1,
+      "message": "Seems to contradict the code below?",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 59
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb81a35_aa95dea5",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-26T13:02:48Z",
+      "side": 1,
+      "message": "Seems like `OnFdWritable` and `OnFdReadable` can end up modifying `poll_fds_` while we are iterating it.\n\n`perfetto::base::UnixTaskRunner` supports file descriptor watches, so we might be able to use it (or `ThreadTaskRunner`) directly here without needing to reimplement all of the polling machinery. Maybe there\u0027s no need for a separate IO thread either -- unless I missed something?",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 28
       },
       "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
