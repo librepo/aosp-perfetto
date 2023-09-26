@@ -347,6 +347,12 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
 
   constructor(vnode: m.CVnode<TrackPanelAttrs>) {
     super();
+    this.maybeLoadTrack(vnode);
+  }
+
+  private maybeLoadTrack(vnode: m.CVnode<TrackPanelAttrs>) {
+    if (this.track) return;
+
     const trackId = vnode.attrs.id;
     const trackState = globals.state.tracks[trackId];
 
@@ -366,13 +372,15 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     return m(TrackComponent, {trackState: this.trackState, track: this.track});
   }
 
-  oncreate() {
+  oncreate(vnode: m.CVnodeDOM<TrackPanelAttrs>) {
+    this.maybeLoadTrack(vnode);
     if (this.track !== undefined) {
       this.track.onFullRedraw();
     }
   }
 
-  onupdate() {
+  onupdate(vnode: m.CVnodeDOM<TrackPanelAttrs>) {
+    this.maybeLoadTrack(vnode);
     if (this.track !== undefined) {
       this.track.onFullRedraw();
     }
