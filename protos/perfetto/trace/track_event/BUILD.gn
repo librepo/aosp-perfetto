@@ -16,6 +16,7 @@ import("../../../../gn/proto_library.gni")
 
 perfetto_proto_library("@TYPE@") {
   sources = [
+    "adb_screenrecord.proto",
     "chrome_active_processes.proto",
     "chrome_application_state_info.proto",
     "chrome_compositor_scheduler_state.proto",
