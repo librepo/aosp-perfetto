@@ -15,21 +15,32 @@
 
 import atexit
 import argparse
+import base64
+import cv2
 import datetime
 import hashlib
 import http.server
+import logging
 import os
 import re
 import shutil
 import socketserver
 import subprocess
+import struct
 import sys
 import time
+import tempfile
 import webbrowser
 
 from perfetto.prebuilts.manifests.tracebox import *
+from perfetto.prebuilts.perfetto_trace_descriptor import *
 from perfetto.prebuilts.perfetto_prebuilts import *
 from perfetto.common.repo_utils import *
+
+from google.protobuf import descriptor_pb2
+from google.protobuf import message_factory
+from google.protobuf.descriptor_pool import DescriptorPool
+
 
 # This is not required. It's only used as a fallback if no adb is found on the
 # PATH. It's fine if it doesn't exist so this script can be copied elsewhere.
@@ -58,6 +69,123 @@ class ANSI:
   BLUE = '\033[94m'
   BG_YELLOW = '\033[43m'
   BG_BLUE = '\033[44m'
+
+
+def create_message_factory(message_type, desc_pool):
+  message_desc = desc_pool.FindMessageTypeByName(message_type)
+  if hasattr(message_factory, 'GetMessageClass'):
+    return message_factory.GetMessageClass(message_desc)
+  return message_factory.MessageFactory().GetPrototype(message_desc)
+
+
+def intialize_and_get_descriptor_pool():
+  pool = DescriptorPool()
+  tp_desc = base64.b64decode(PERFETTO_TRACE_DESCRIPTOR)
+  tp_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
+  tp_file_desc_set_pb2.MergeFromString(tp_desc)
+
+  for f_desc_pb2 in tp_file_desc_set_pb2.file:
+    pool.Add(f_desc_pb2)
+  return pool
+
+
+desc_pool = intialize_and_get_descriptor_pool()
+
+PerfettoTrace = create_message_factory('perfetto.protos.Trace', desc_pool)
+TracePacket = create_message_factory('perfetto.protos.TracePacket', desc_pool)
+TrackEvent = create_message_factory('perfetto.protos.TrackEvent', desc_pool)
+
+
+def nsTimestampToString(ts):
+  dt = datetime.datetime.fromtimestamp(ts // 1000000000)
+  s = dt.strftime('%Y-%m-%d %H:%M:%S')
+  s += '.' + str(int(ts % 1000000000)).zfill(9)
+  return s
+
+
+def get_timestamps_from_video(video_path: str):
+  #Parses metadata as specified here:
+  #https://cs.android.com/android/platform/superproject/main/+/main:frameworks/av/cmds/screenrecord/screenrecord.cpp;drc=4ffaa532bc3c3000fc96423c6c0c9d4b076a9ccb;l=412
+  file = open(video_path, 'rb')
+  ba = bytearray(file.read())
+  magic_string = bytearray('#VV1NSC0PET1ME2#', 'ascii')
+  magic_start = -1
+  # Reverse loop, since metadata is written at the end of the file.
+  for i in range(len(ba) - len(magic_string), -1, -1):
+    if ba[i:i + len(magic_string)] == magic_string:
+      magic_start = i
+      break
+  assert magic_start != -1, "Could not find winscope metadata in the video"
+  datastart = magic_start + len(magic_string)
+
+  # Next 4 bytes contain metadata version number, unsigned integer in little
+  # endian order.
+  metadata_version = struct.unpack('<I', ba[datastart:datastart + 4])[0]
+  datastart += 4
+  logging.debug('metadata_version: ', metadata_version)
+
+  # Next 8 bytes contain realtime-to-elapsed time offset in nanoseconds: signed
+  # integer in litle endian order.
+  timestamp_offset = struct.unpack('<q', ba[datastart:datastart + 8])[0]
+  datastart += 8
+  logging.debug('timestamp_offset: ', nsTimestampToString(timestamp_offset))
+
+  # Next 4 bytes contain number of frames, unsigned integer in little endian.
+  num_frames = struct.unpack('<I', ba[datastart:datastart + 4])[0]
+  datastart += 4
+  logging.debug('num_frames: ', num_frames)
+
+  # Read timestamps of frames. The timestamps are converted to BOOTTIME before
+  # writing to metadata. Each timestamp is an 8 byte signed integer in little
+  # endian order.
+  timeline = []
+  for i in range(num_frames):
+    timestamp = struct.unpack('<q', ba[datastart:datastart + 8])[0]
+    timeline.append(timestamp)
+    datastart += 8
+  file.close()
+  return timeline
+
+
+def add_trace_packet(trace, jpg_image, timestamp_ns, ind):
+  if ind == 0:
+    packet0 = trace.packet.add()
+    packet0.trusted_packet_sequence_id = 979
+    packet0.first_packet_on_sequence = True
+    packet0.sequence_flags = TracePacket.SEQ_INCREMENTAL_STATE_CLEARED
+    packet0.timestamp_clock_id = 6  # BUILTIN_CLOCK_REALTIME
+  packet = trace.packet.add()
+  packet.trusted_packet_sequence_id = 979
+  packet.sequence_flags = TracePacket.SEQ_NEEDS_INCREMENTAL_STATE
+  packet.timestamp = timestamp_ns
+  packet.timestamp_clock_id = 6  # BUILTIN_CLOCK_REALTIME
+  track_event = packet.track_event
+  track_event.adb_screenrecord.jpg_image = jpg_image
+  track_event.name = 'Screenshot'
+  track_event.type = TrackEvent.TYPE_INSTANT
+  track_event.categories.append('adb_screenrecord')
+
+
+def add_screenshots(trace_path: str, video_path: str,
+                    trace_output_path: str) -> None:
+  ns_timestamps = get_timestamps_from_video(video_path)
+
+  f = open(trace_path, 'rb')
+  trace = PerfettoTrace.FromString(f.read())
+
+  vidcap = cv2.VideoCapture(video_path)
+  count = 0
+  while True:
+    success, image = vidcap.read()
+    if not success:
+      break
+    success, buffer = cv2.imencode('.jpg', image)
+    add_trace_packet(trace, buffer.tobytes(), ns_timestamps[count], count)
+    count += 1
+
+  logging.info(f'Writing final trace at: {trace_output_path}')
+  with open(trace_output_path, 'wb') as newtrace:
+    newtrace.write(trace.SerializeToString())
 
 
 # HTTP Server used to open the trace in the browser.
@@ -121,6 +249,9 @@ def main():
 
   help = 'Specify the ADB device serial'
   parser.add_argument('--serial', '-s', default=None, help=help)
+
+  help = 'Add screenshots to trace using video captured from `adb screenrecord`'
+  parser.add_argument('--screenshots', action='store_true', help=help)
 
   grp = parser.add_argument_group(
       'Short options: (only when not using -c/--config)')
@@ -231,8 +362,10 @@ def main():
       adb('root').wait()
 
   tstamp = datetime.datetime.now().strftime('%Y-%m-%d_%H-%M')
-  fname = '%s-%s.pftrace' % (tstamp, os.urandom(3).hex())
-  device_file = device_dir + fname
+  fname_without_extension = '%s-%s' % (tstamp, os.urandom(3).hex())
+  trace_fname = '%s.pftrace' % (fname_without_extension)
+
+  device_file = device_dir + trace_fname
 
   cmd = [perfetto_cmd, '--background', '-o', device_file]
   if not args.bin:
@@ -273,7 +406,7 @@ def main():
   # Work out the output file or directory.
   if args.out.endswith('/') or os.path.isdir(args.out):
     host_dir = args.out
-    host_file = os.path.join(args.out, fname)
+    host_file = os.path.join(args.out, trace_fname)
   else:
     host_file = args.out
     host_dir = os.path.dirname(host_file)
@@ -284,6 +417,19 @@ def main():
     shutil.os.makedirs(host_dir)
 
   with open(on_host_config or os.devnull, 'rb') as f:
+    if args.screenshots:
+      # Import early to error out early instead of after having recorded the
+      # trace and video.
+      import cv2
+
+      video_fpath = '/data/local/tmp/%s.mp4' % (fname_without_extension)
+      host_video_fpath = os.path.join(tempfile.gettempdir(), '__tmp.mp4')
+      screenrecord_cmd = ['screenrecord', video_fpath]
+      print('Running ' + ' '.join(screenrecord_cmd))
+      adb('shell', *screenrecord_cmd, stdout=subprocess.PIPE)
+      pidof_cmd = ['pidof', 'screenrecord']
+      proc = adb('shell', *pidof_cmd, stdout=subprocess.PIPE)
+      screenrecord_pid = proc.communicate()[0].decode().strip()
     print('Running ' + ' '.join(cmd))
     proc = adb('shell', *cmd, stdin=f, stdout=subprocess.PIPE)
     proc_out = proc.communicate()[0].decode().strip()
@@ -322,7 +468,15 @@ def main():
           stdout=subprocess.PIPE)
       poll_res = poll.communicate()[0].decode().strip()
       if poll_res == 'TERM':
-        break  # Process terminated
+        if args.screenshots:
+          poll = adb(
+              'shell',
+              'test -d /proc/%s && echo RUN || echo TERM' % screenrecord_pid,
+              stdout=subprocess.PIPE)
+          screenrecord_process_terminated = poll.communicate()[0].decode(
+          ).strip() == 'TERM'
+          if screenrecord_process_terminated:
+            break  # Process terminated
       if poll_res == 'RUN':
         # The 'perfetto' cmdline client is still running. If previously we had
         # an ADB error, tell the user now it's all right again.
@@ -341,9 +495,13 @@ def main():
       time.sleep(2)
     except KeyboardInterrupt:
       sig = 'TERM' if ctrl_c_count == 0 else 'KILL'
-      ctrl_c_count += 1
       prt('Stopping the trace (SIG%s)' % sig, ANSI.BLACK + ANSI.BG_YELLOW)
       adb('shell', 'kill -%s %s' % (sig, bg_pid)).wait()
+      if args.screenshots:
+        # screenrecord doesn't gracefully exit on SIGTERM.
+        sig = 'INT' if ctrl_c_count == 0 else 'KILL'
+        adb('shell', 'kill -%s %s' % (sig, screenrecord_pid)).wait()
+      ctrl_c_count += 1
 
   logcat.kill()
   logcat.wait()
@@ -352,6 +510,15 @@ def main():
   prt('Pulling into %s' % host_file, ANSI.BOLD)
   adb('pull', device_file, host_file).wait()
   adb('shell', 'rm -f ' + device_file).wait()
+  if args.screenshots:
+    adb('pull', video_fpath, host_video_fpath).wait()
+    tmp_trace_path = os.path.join(tempfile.gettempdir(), '__tmp.pftrace')
+    shutil.move(host_file, tmp_trace_path)
+
+    add_screenshots(tmp_trace_path, host_video_fpath, host_file)
+
+    os.remove(tmp_trace_path)
+    os.remove(host_video_fpath)
 
   if not args.no_open:
     prt('\n')
