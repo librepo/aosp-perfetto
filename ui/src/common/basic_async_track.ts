@@ -20,7 +20,7 @@ import {globals} from '../frontend/globals';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {SliceRect} from '../frontend/track';
 import {TrackButtonAttrs} from '../frontend/track_panel';
-import {TrackLike} from '../public';
+import {TrackContext, TrackLike} from '../public';
 
 import {TrackData} from './track_data';
 
@@ -46,7 +46,7 @@ export abstract class BasicAsyncTrack<Data> implements TrackLike {
   private currentState?: TrackData;
   protected data?: Data;
 
-  onCreate(): void {}
+  onCreate(_ctx: TrackContext): void {}
 
   onDestroy(): void {
     this.queuedRequest = false;

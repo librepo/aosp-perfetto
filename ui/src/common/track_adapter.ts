@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {TrackContext} from 'src/public';
 import {v4 as uuidv4} from 'uuid';
 
 import {assertExists} from '../base/logging';
@@ -57,9 +58,9 @@ export class TrackWithControllerAdapter<Config, Data> extends
     this.controller = new Controller(config, engine);
   }
 
-  onCreate(): void {
+  onCreate(ctx: TrackContext): void {
     this.controller.onSetup();
-    super.onCreate();
+    super.onCreate(ctx);
   }
 
   onDestroy(): void {
@@ -181,6 +182,12 @@ type TrackAdapterClass<Config, Data> = {
   new (args: NewTrackArgs): TrackAdapter<Config, Data>
 }
 
+function hasNamespace(config: unknown): config is {
+  namespace: string
+} {
+  return !!config && typeof config === 'object' && 'namespace' in config;
+}
+
 // Extend from this class instead of `TrackController` to use existing track
 // controller implementations with `TrackWithControllerAdapter`.
 export abstract class TrackControllerAdapter<Config, Data> {
@@ -209,6 +216,14 @@ export abstract class TrackControllerAdapter<Config, Data> {
     // Track ID can be UUID but '-' is not valid for sql table name.
     const idSuffix = this.uuid.split('-').join('_');
     return `${prefix}_${idSuffix}`;
+  }
+
+  namespaceTable(tableName: string): string {
+    if (hasNamespace(this.config)) {
+      return this.config.namespace + '_' + tableName;
+    } else {
+      return tableName;
+    }
   }
 }
 

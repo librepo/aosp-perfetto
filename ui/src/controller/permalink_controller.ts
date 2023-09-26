@@ -185,6 +185,7 @@ export class PermalinkController extends Controller<'main'> {
   }
 
   private static async loadState(id: string): Promise<State|RecordConfig> {
+    console.log('loading state');
     const url = `https://storage.googleapis.com/${BUCKET_NAME}/${id}`;
     const response = await fetch(url);
     if (!response.ok) {

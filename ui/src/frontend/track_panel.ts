@@ -23,7 +23,7 @@ import {pluginManager} from '../common/plugins';
 import {RegistryError} from '../common/registry';
 import {TrackState} from '../common/state';
 import {raf} from '../core/raf_scheduler';
-import {TrackLike} from '../public';
+import {Store, TrackLike} from '../public';
 
 import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -352,9 +352,25 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     if (!trackState) return;
 
     const {id, uri} = trackState;
-    this.track =
-        uri ? pluginManager.createTrack(uri, id) : loadTrack(trackState, id);
-    this.track?.onCreate();
+
+    function mountStore<State>(migrate: (init: unknown) => State):
+        Store<State> {
+      const {store, state} = globals;
+      const migratedState = migrate(state.tracks[trackId].state);
+      globals.store.edit((draft) => {
+        draft.tracks[trackId].state = migratedState;
+      });
+      return store.createProxy<State>(['tracks', trackId, 'state']);
+    }
+
+    const trackCtx = {
+      trackInstanceId: id,
+      mountStore,
+    };
+
+    this.track = uri ? pluginManager.createTrack(uri, trackCtx) :
+                       loadTrack(trackState, id);
+    this.track?.onCreate(trackCtx);
     this.trackState = trackState;
   }
 
