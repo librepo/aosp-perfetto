@@ -89,6 +89,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57198abe_23fe6020",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-26T12:10:49Z",
+      "side": 1,
+      "message": "Where does 979 come from?",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e640ae2_1dd38b0f",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-26T12:10:49Z",
+      "side": 1,
+      "message": "Could we define a constant for it?",
+      "range": {
+        "startLine": 158,
+        "startChar": 38,
+        "endLine": 158,
+        "endChar": 60
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9e216d00_a3c1df8b",
         "filename": "python/tools/record_android_trace.py",
         "patchSetId": 6
@@ -105,6 +151,53 @@
         "startChar": 28,
         "endLine": 176,
         "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6aa206bb_e02175d0",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-26T12:10:49Z",
+      "side": 1,
+      "message": "Ideally we should be able to append the data with \u0027wa\u0027, right?",
+      "parentUuid": "9e216d00_a3c1df8b",
+      "range": {
+        "startLine": 175,
+        "startChar": 28,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9de10b_8250713c",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-09-26T12:10:49Z",
+      "side": 1,
+      "message": "Could we catch this and throw a human-readable error (\"install cv2 if you need --screenshots\"?)",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 16
       },
       "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
