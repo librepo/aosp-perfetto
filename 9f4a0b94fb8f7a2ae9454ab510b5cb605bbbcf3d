@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1ec5a71_8c94012f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-26T12:03:57Z",
+      "side": 1,
+      "message": "First round of comments: we really want to avoid checking in too many copies of descriptors which change all the time (e.g. the descriptor for trace.proto). Ideally we:\n1) reduce the scope of the descriptors\n2) reduce the number of copies of the descriptor\n3) use binary instead of text for descriptor files",
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84aba677_207c9e73",
+        "filename": "python/perfetto/prebuilts/perfetto_trace_descriptor.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-26T12:03:57Z",
+      "side": 1,
+      "message": "Is there truly no way we can avoid generating this file at CL time and instead as part of the Python amalgamation script? We want to minimise the number of these descriptor files which get generated per CL.\n\nAlternatively, if we cannot avoid it, can we just check-in the binary descriptor and leave the conversion to a Python string to amalgamation time instead? At least that way we will not have horrible diffs in Gerrit show up at CL time.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb7290a5_e61d7e8b",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-26T12:03:57Z",
+      "side": 1,
+      "message": "Can we avoid this dependency unless --screenshot is passed? Feels a bit bad for everyone to have to install cv2 even when they are not using the screenshot functionality.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f62fcd5b_31e1a641",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-26T12:03:57Z",
+      "side": 1,
+      "message": "Can we avoid having the entire Trace/TracePacket descriptors and just have track_event instead? It\u0027s not great if we constantly have the descriptor/record_android_trace files being changed when we make changes to the Perfetto protos.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e216d00_a3c1df8b",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-26T12:03:57Z",
+      "side": 1,
+      "message": "Do we really want to read the whole trace into memory like this? Seems a bit unnecessary?",
+      "range": {
+        "startLine": 175,
+        "startChar": 28,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
