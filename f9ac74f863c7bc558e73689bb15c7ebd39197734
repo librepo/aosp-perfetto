@@ -108,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad2f253_416238c6",
+        "filename": "tools/trace_with_screenshots",
+        "patchSetId": 2
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-26T11:09:21Z",
+      "side": 1,
+      "message": "The suggestion was to \"amalgamate\" the descriptor into the record_android_trace script itself, which would make it work independently of perfetto repo, which is ideal state.",
+      "parentUuid": "c70ed784_c9f897c9",
+      "revId": "f9ac74f863c7bc558e73689bb15c7ebd39197734",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f4da293_2ee19705",
