@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6825916d_55b75a3a",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-26T13:33:37Z",
+      "side": 1,
+      "message": "Ah got it, makes sense!\n\nMaybe another option is to use `epoll` here which makes it a lot easier (compared to `poll`) to add and remove file descriptors as needed. I think the other bug related to that here is that modifying `poll_fds_` while the `poll` call is blocking is dangerous if the vector ends up getting reallocated.\n\nChrome has also switched to `epoll` earlier this year.",
+      "parentUuid": "9043f0a7_f8bb8608",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91981ef7_8b95c50b",
         "filename": "src/traced/relay/socket_relay_handler.cc",
         "patchSetId": 19
