@@ -240,6 +240,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "985a3142_7f3c4be6",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-26T15:16:59Z",
+      "side": 1,
+      "message": "THe previous patchsets was using epoll, but that doesn\u0027t work on mac, and it\u0027s quite nice to have something that can be tested and used on all unixes imho.\nalso the epoll API seems a bit too convoluted IMHO. It makes sense when dealing with 10k+ FDs as it performs better (no need to O(N) scan) but seems imho overkill for all other cases.",
+      "parentUuid": "6825916d_55b75a3a",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91981ef7_8b95c50b",
         "filename": "src/traced/relay/socket_relay_handler.cc",
         "patchSetId": 19
