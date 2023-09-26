@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d652f8b1_b0ce6bea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1099429
+      },
+      "writtenOn": "2023-09-26T16:36:23Z",
+      "side": 1,
+      "message": "lalitm: please have a look? :)",
+      "revId": "ad35b8c26b058062bed32fbcfcb673c3dd91f261",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
