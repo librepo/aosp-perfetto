@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d357c3b5_71e856d9",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-09-26T13:56:58Z",
+      "side": 1,
+      "message": "Not sure I understood what you meant: The thread track for 16875 indicates the thread is not in the running state (possibly at that point the process wasn\u0027t even alive)",
+      "parentUuid": "8c535776_9546c47a",
+      "range": {
+        "startLine": 90,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 48
+      },
+      "revId": "d6b024103ab092178bbc67339eae85ebfd006b10",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1593bfe6_9a32957f",
         "filename": "src/trace_processor/metrics/sql/android/startup/slice_functions.sql",
         "patchSetId": 12
