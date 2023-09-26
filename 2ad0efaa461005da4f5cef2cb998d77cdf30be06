@@ -108,6 +108,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ae24d9_01369508",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-26T09:51:00Z",
+      "side": 1,
+      "message": "As discussed offline, we would need the sql column to be of bytes type as well, just passing kBytes in cpp wouldn\u0027t be enough. The solution was to still write bytes in the proto but do the base64 conversion in trace processor. (Resolving after making proto of bytes type.)",
+      "parentUuid": "a6ff0037_b1c90d61",
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9416f92_f6437553",
@@ -216,6 +234,30 @@
       "side": 1,
       "message": "This table will be used as a source of the data for rendering, which means that it will be scanned on ~every viewport change — scanning \u0026 joining `slice` and `args` tables can get quite expensive on larger traces, so it\u0027s better to materialise smaller subsets of data, so we can query them efficiently.",
       "parentUuid": "e8c2e7cc_ad3956af",
+      "range": {
+        "startLine": 45,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 55
+      },
+      "revId": "2ad0efaa461005da4f5cef2cb998d77cdf30be06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08028b08_2f8ae511",
+        "filename": "ui/src/tracks/screenshots/index.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-26T09:51:00Z",
+      "side": 1,
+      "message": "That makes sense, thanks for the explanation. Added a new `PERFETTO TABLE screenshots_from_adb_screenrecord`.",
+      "parentUuid": "46e43731_022bd0e1",
       "range": {
         "startLine": 45,
         "startChar": 21,
