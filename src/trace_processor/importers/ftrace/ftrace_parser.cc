@@ -227,6 +227,7 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       mali_gpu_event_tracker_(context),
       pkvm_hyp_cpu_tracker_(context),
       gpu_work_period_tracker_(context),
+      csf_stream_tracker_(context),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
       cpu_id_(context->storage->InternString("cpu")),
@@ -1081,6 +1082,24 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         mali_gpu_event_tracker_.ParseMaliGpuCsgEvent(ts, fld.id(), fld_bytes);
         break;
       }
+      case FtraceEvent::kMaliCsfGoogleCacheFlushFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleCshwifEventFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleEmulatedInstructionFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleIteratorEventFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleKcpuFenceSetFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleKcpuFenceWaitFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleKcpuSyncSetFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleKcpuSyncWaitFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleRunComputeFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleRunFragmentFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleRunFullscreenFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleRunIdvsFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleScoreboardZeroFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleSyncSetFieldNumber:
+      case FtraceEvent::kMaliCsfGoogleSyncWaitFieldNumber: {
+        csf_stream_tracker_.ParseCsfEvent(ts, fld.id(), fld_bytes);
+        break;
+      }
       default:
         break;
     }
@@ -1379,8 +1398,13 @@ void FtraceParser::ParsePrint(int64_t timestamp,
   }
 
   protos::pbzero::PrintFtraceEvent::Decoder evt(blob.data, blob.size);
-  SystraceParser::GetOrCreate(context_)->ParsePrintEvent(timestamp, pid,
-                                                         evt.buf());
+
+  if (static_cast<base::StringView>(evt.buf()).at(0) == 'M') {
+    csf_stream_tracker_.ParseUmdEvent(timestamp, pid, evt.buf());
+  } else {
+    SystraceParser::GetOrCreate(context_)->ParsePrintEvent(timestamp, pid,
+                                                           evt.buf());
+  }
 }
 
 void FtraceParser::ParseZero(int64_t timestamp, uint32_t pid, ConstBytes blob) {
