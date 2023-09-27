@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 491> descriptors{{
+std::array<FtraceMessageDescriptor, 492> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5404,6 +5404,21 @@ std::array<FtraceMessageDescriptor, 491> descriptors{{
             {"start_time_ns", ProtoSchemaType::kUint64},
             {"end_time_ns", ProtoSchemaType::kUint64},
             {"total_active_duration_ns", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "mali_csf_emulated_instruction",
+        8,
+        {
+            {},
+            {"csg", ProtoSchemaType::kUint32},
+            {"csi", ProtoSchemaType::kUint32},
+            {"emulation_result", ProtoSchemaType::kUint32},
+            {"instr", ProtoSchemaType::kUint64},
+            {"ts", ProtoSchemaType::kUint64},
+            {"r0", ProtoSchemaType::kUint32},
+            {"r1", ProtoSchemaType::kUint32},
+            {"r2", ProtoSchemaType::kUint32},
         },
     },
 }};

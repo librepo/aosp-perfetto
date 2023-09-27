@@ -228,6 +228,7 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       mali_gpu_event_tracker_(context),
       pkvm_hyp_cpu_tracker_(context),
       gpu_work_period_tracker_(context),
+      csf_stream_tracker_(context),
       sched_wakeup_name_id_(context->storage->InternString("sched_wakeup")),
       sched_waking_name_id_(context->storage->InternString("sched_waking")),
       cpu_id_(context->storage->InternString("cpu")),
@@ -1036,8 +1037,12 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
                                                      fld_bytes);
         break;
       }
+      case FtraceEvent::kMaliMaliCSGSLOTCLEANEDFieldNumber: {
+        mali_gpu_event_tracker_.ParseMaliGpuCsgEvent(ts, fld.id(), fld_bytes);
+        csf_stream_tracker_.ParseCsgSlotCleaned(ts, fld_bytes);
+        break;
+      }
       case FtraceEvent::kMaliMaliCSGSLOTSTARTREQFieldNumber:
-      case FtraceEvent::kMaliMaliCSGSLOTCLEANEDFieldNumber:
       case FtraceEvent::kMaliMaliCSGSLOTPRIOUPDATEFieldNumber: {
         mali_gpu_event_tracker_.ParseMaliGpuCsgEvent(ts, fld.id(), fld_bytes);
         break;
@@ -1056,6 +1061,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kGpuWorkPeriodFieldNumber: {
         gpu_work_period_tracker_.ParseGpuWorkPeriodEvent(fld_bytes);
+        break;
+      }
+      case FtraceEvent::kMaliCsfEmulatedInstructionFieldNumber: {
+        csf_stream_tracker_.ParseCsfStreamEvent(fld_bytes);
         break;
       }
       default:

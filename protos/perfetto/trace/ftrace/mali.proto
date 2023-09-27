@@ -97,3 +97,13 @@ message MaliMaliPmMcuStateFtraceEvent {
 message MaliMaliProtectedModeFtraceEvent {
   optional uint32 protm = 1;
 }
+message MaliCsfEmulatedInstructionFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional uint32 emulation_result = 3;
+  optional uint64 instr = 4;
+  optional uint64 ts = 5;
+  optional uint32 r0 = 6;
+  optional uint32 r1 = 7;
+  optional uint32 r2 = 8;
+}
