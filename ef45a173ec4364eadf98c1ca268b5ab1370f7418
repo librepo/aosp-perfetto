@@ -64,6 +64,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275033b8_1e8ea85b",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-27T10:52:37Z",
+      "side": 1,
+      "message": "aosp/2764788 to address this.",
+      "parentUuid": "5a602cd7_d903dba0",
+      "range": {
+        "startLine": 136,
+        "startChar": 3,
+        "endLine": 153,
+        "endChar": 41
+      },
+      "revId": "ef45a173ec4364eadf98c1ca268b5ab1370f7418",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cef279a3_2e8f9047",
