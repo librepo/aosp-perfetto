@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964d9484_baecc659",
+        "filename": "src/trace_processor/util/protozero_to_json.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 791,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2023-09-27T14:46:16Z",
+      "side": 1,
+      "message": "Did we intend to take this argument by const reference like the others, but left off the `\u0026`?  As is, we\u0027re making a copy of this string.",
+      "revId": "df737f68c01eb9e0b8c920125ffd96ca148946d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
