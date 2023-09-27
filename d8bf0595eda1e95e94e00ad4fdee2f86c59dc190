@@ -148,6 +148,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd99a138_bb22917f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 16
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-27T14:04:31Z",
+      "side": 1,
+      "message": "Opting to keep per offline discussion.",
+      "parentUuid": "f5ea0e9f_ea931764",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 26
+      },
+      "revId": "d8bf0595eda1e95e94e00ad4fdee2f86c59dc190",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce9bd5a5_108c6bfb",
