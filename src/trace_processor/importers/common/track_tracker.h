@@ -143,6 +143,55 @@ class TrackTracker {
     return *it;
   }
 
+  template <typename Blueprint>
+  PERFETTO_ALWAYS_INLINE TrackId
+  InternProcessTrack2(const Blueprint& bp,
+              UniquePid upid,
+              typename Blueprint::dimensions_t dims = {},
+              typename Blueprint::name_t name = tracks::BlueprintName(),
+              const SetArgsCallback& args = {},
+              typename Blueprint::unit_t unit = tracks::BlueprintUnit()) {
+    base::Hasher hasher(bp.hasher);
+    std::apply([&](auto&&... args) { ((hasher.Update(args)), ...); }, dims);
+    auto [it, inserted] = tracks_new_.Insert(hasher.digest(), {});
+    if (inserted) {
+      std::array<GlobalArgsTracker::CompactArg, 8> a;
+      DimensionsToArgs<0>(dims, bp.dimension_blueprints.data(), a.data());
+      StringId n;
+      using NBT = tracks::NameBlueprintT;
+      using name_blueprint_t = typename Blueprint::name_blueprint_t;
+      if constexpr (std::is_same_v<NBT::Auto, name_blueprint_t>) {
+        n = kNullStringId;
+      } else if constexpr (std::is_same_v<NBT::Static, name_blueprint_t>) {
+        n = context_->storage->InternString(bp.name_blueprint.name);
+      } else if constexpr (std::is_base_of_v<NBT::FnBase, name_blueprint_t>) {
+        n = context_->storage->InternString(
+            std::apply(bp.name_blueprint.fn, dims).string_view());
+      } else {
+        static_assert(std::is_same_v<NBT::Dynamic, name_blueprint_t>);
+        n = name;
+      }
+      using UBT = tracks::UnitBlueprintT;
+      using unit_blueprint_t = typename Blueprint::unit_blueprint_t;
+      StringId u;
+      if constexpr (std::is_same_v<UBT::Unknown, unit_blueprint_t>) {
+        u = kNullStringId;
+      } else if constexpr (std::is_same_v<UBT::Static, unit_blueprint_t>) {
+        u = context_->storage->InternString(bp.unit_blueprint.name);
+      } else {
+        static_assert(std::is_same_v<UBT::Dynamic, unit_blueprint_t>);
+        u = unit;
+      }
+      // GCC warns about the variables being unused even they are in certain
+      // constexpr branches above. Just use them here to suppress the warning.
+      base::ignore_result(name, unit);
+      static constexpr uint32_t kDimensionCount =
+          std::tuple_size_v<typename Blueprint::dimensions_t>;
+      *it = AddProcessTrack(bp, n, u, upid, a.data(), kDimensionCount, args);
+    }
+    return *it;
+  }
+
   // ********WARNING************
   // EVERYTHING BELOW THIS POINT IS LEGACY AND SHOULD BE REMOVED WITH TIME.
   // ********WARNING************
@@ -166,6 +215,11 @@ class TrackTracker {
     // Append Upid (unique pid) dimension of a track.
     void AppendUpid(UniquePid upid) {
       AppendDimension(tt_->upid_id_, Variadic::Integer(upid));
+    }
+
+    // Append Utid (unique tid) dimension of a track.
+    void AppendUtid(UniqueTid utid) {
+      AppendDimension(tt_->utid_id_, Variadic::Integer(utid));
     }
 
     // Append gpu id dimension of a track.
@@ -224,10 +278,34 @@ class TrackTracker {
   // Interns a thread track into the storage.
   TrackId InternThreadTrack(UniqueTid, const TrackName& = AutoName());
 
+  // Interns a thread-scoped track into the storage.
+  TrackId InternThreadScopedTrack(UniqueTid, std::optional<Dimensions>, const TrackName& = AutoName());
+
   // Interns a process track into the storage.
   TrackId InternProcessTrack(tracks::TrackClassification,
                              UniquePid,
                              const TrackName& = AutoName());
+
+  // Interns a process-scoped track into the storage.
+  TrackId InternProcessScopedTrack(tracks::TrackClassification,
+                                  UniquePid,
+                                  std::optional<Dimensions>,
+                                  const TrackName& = AutoName());
+
+  // Interns a global track keyed by track type + CPU into the storage.
+  TrackId InternCpuTrack(tracks::TrackClassification,
+                         uint32_t cpu,
+                         const TrackName& = AutoName());
+
+  // Interns a counter track associated with a cpu into the storage.
+  TrackId InternCpuCounterTrack(tracks::TrackClassification,
+                                uint32_t cpu,
+                                const TrackName& = AutoName());
+
+  // Interns a counter track associated with a GPU into the storage.
+  TrackId InternGpuCounterTrack(tracks::TrackClassification,
+                                uint32_t gpu_id,
+                                const TrackName& = AutoName());
 
   // Everything below this point are legacy functions and should no longer be
   // used.
@@ -267,6 +345,7 @@ class TrackTracker {
 
   TrackId CreateThreadTrack(tracks::TrackClassification,
                             UniqueTid,
+                            std::optional<Dimensions>,
                             const TrackName&);
 
   TrackId CreateProcessTrack(tracks::TrackClassification,
@@ -283,6 +362,13 @@ class TrackTracker {
                    GlobalArgsTracker::CompactArg*,
                    uint32_t,
                    const SetArgsCallback&);
+  TrackId AddProcessTrack(const tracks::BlueprintBase&,
+                          StringId,
+                          StringId,
+                          UniquePid,
+                          GlobalArgsTracker::CompactArg*,
+                          uint32_t,
+                          const SetArgsCallback&);
 
   template <size_t i, typename TupleDimensions>
   void DimensionsToArgs(const TupleDimensions& dimensions,

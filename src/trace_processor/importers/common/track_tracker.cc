@@ -99,15 +99,18 @@ TrackId TrackTracker::CreateProcessTrack(
 TrackId TrackTracker::CreateThreadTrack(
     tracks::TrackClassification classification,
     UniqueTid utid,
+    std::optional<Dimensions> dims_id,
     const TrackName& name) {
-  Dimensions dims_id = SingleDimension(utid_id_, Variadic::Integer(utid));
+  if (!dims_id.has_value()) {
+    dims_id = SingleDimension(utid_id_, Variadic::Integer(utid));
+  }
 
   tables::ThreadTrackTable::Row row(
       StringIdFromTrackName(classification, name));
   row.utid = utid;
   row.classification =
       context_->storage->InternString(tracks::ToString(classification));
-  row.dimension_arg_set_id = dims_id.arg_set_id;
+  row.dimension_arg_set_id = dims_id->arg_set_id;
   row.machine_id = context_->machine_id();
 
   return context_->storage->mutable_thread_track_table()->Insert(row).id;
@@ -129,13 +132,37 @@ TrackId TrackTracker::InternProcessTrack(
   return track_id;
 }
 
+TrackId TrackTracker::InternProcessScopedTrack(
+    tracks::TrackClassification classification,
+    UniquePid upid,
+    std::optional<Dimensions> dimensions,
+    const TrackName& name) {
+  auto* it = tracks_.Find({classification, dimensions});
+  if (it)
+    return *it;
+
+  TrackId track_id =
+      CreateProcessTrack(classification, upid, dimensions, name);
+  tracks_[{classification, dimensions}] = track_id;
+  return track_id;
+}
+
 TrackId TrackTracker::InternThreadTrack(UniqueTid utid, const TrackName& name) {
   Dimensions dims = SingleDimension(utid_id_, Variadic::Integer(utid));
 
   auto* it = tracks_.Find({tracks::thread, dims});
   if (it)
     return *it;
-  TrackId track_id = CreateThreadTrack(tracks::thread, utid, name);
+  TrackId track_id = CreateThreadTrack(tracks::thread, utid, dims, name);
+  tracks_[{tracks::thread, dims}] = track_id;
+  return track_id;
+}
+
+TrackId TrackTracker::InternThreadScopedTrack(UniqueTid utid, std::optional<Dimensions> dims, const TrackName& name) {
+  auto* it = tracks_.Find({tracks::thread, dims});
+  if (it)
+    return *it;
+  TrackId track_id = CreateThreadTrack(tracks::thread, utid, dims, name);
   tracks_[{tracks::thread, dims}] = track_id;
   return track_id;
 }
@@ -236,6 +263,41 @@ TrackId TrackTracker::AddTrack(const tracks::BlueprintBase& blueprint,
   row.event_type = context_->storage->InternString(blueprint.event_type);
   row.counter_unit = counter_unit;
   TrackId id = context_->storage->mutable_track_table()->Insert(row).id;
+  if (args) {
+    auto inserter = args_tracker_.AddArgsTo(id);
+    args(inserter);
+    args_tracker_.Flush();
+  }
+  return id;
+}
+
+TrackId TrackTracker::AddProcessTrack(const tracks::BlueprintBase& blueprint,
+                                      StringId name,
+                                      StringId counter_unit,
+                                      UniquePid upid,
+                                      GlobalArgsTracker::CompactArg* d_args,
+                                      uint32_t d_size,
+                                      const SetArgsCallback& args) {
+  const auto* dims = blueprint.dimension_blueprints.data();
+  for (uint32_t i = 0; i < d_size; ++i) {
+    StringId key = context_->storage->InternString(
+        base::StringView(dims[i].name.data(), dims[i].name.size()));
+    d_args[i].key = key;
+    d_args[i].flat_key = key;
+  }
+
+  tables::ProcessTrackTable::Row row(name);
+  row.upid = upid;
+  row.machine_id = context_->machine_id();
+  row.classification = context_->storage->InternString(base::StringView(
+      blueprint.classification.data(), blueprint.classification.size()));
+  if (d_size > 0) {
+    row.dimension_arg_set_id =
+        context_->global_args_tracker->AddArgSet(d_args, 0, d_size);
+  }
+  row.event_type = context_->storage->InternString(blueprint.event_type);
+  row.counter_unit = counter_unit;
+  TrackId id = context_->storage->mutable_process_track_table()->Insert(row).id;
   if (args) {
     auto inserter = args_tracker_.AddArgsTo(id);
     args(inserter);
