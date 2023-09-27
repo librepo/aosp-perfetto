@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02a5bae_55da6fd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-27T08:20:37Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/6TzoJuSuDnVAZav for what this looks like in the details panel.",
+      "revId": "43277c076748111b89c8e582b351c833996272e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
