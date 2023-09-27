@@ -201,6 +201,19 @@ TrackId TrackTracker::CreateProcessAsyncTrack(StringId name,
   return id;
 }
 
+TrackId TrackTracker::CreateThreadAsyncTrack(StringId name,
+                                             UniqueTid utid,
+                                             StringId source) {
+  tables::ThreadTrackTable::Row row(name);
+  row.utid = utid;
+  auto id = context_->storage->mutable_thread_track_table()->Insert(row).id;
+  if (!source.is_null()) {
+    context_->args_tracker->AddArgsTo(id).AddArg(source_key_,
+                                                 Variadic::String(source));
+  }
+  return id;
+}
+
 TrackId TrackTracker::InternLegacyChromeProcessInstantTrack(UniquePid upid) {
   auto it = chrome_process_instant_tracks_.find(upid);
   if (it != chrome_process_instant_tracks_.end())
