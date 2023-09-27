@@ -7069,8 +7069,10 @@ message DrmSchedProcessJobFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/hyp.proto
 
-message HypEnterFtraceEvent {}
-message HypExitFtraceEvent {}
+message HypEnterFtraceEvent {
+}
+message HypExitFtraceEvent {
+}
 message HostHcallFtraceEvent {
   optional uint32 id = 1;
   optional uint32 invalid = 2;
@@ -7724,6 +7726,16 @@ message MaliMaliPmMcuStateFtraceEvent {
 message MaliMaliProtectedModeFtraceEvent {
   optional uint32 protm = 1;
 }
+message MaliCsfEmulatedInstructionFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional uint32 emulation_result = 3;
+  optional uint64 instr = 4;
+  optional uint64 ts = 5;
+  optional uint32 r0 = 6;
+  optional uint32 r1 = 7;
+  optional uint32 r2 = 8;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -8186,7 +8198,8 @@ message ScmCallStartFtraceEvent {
   optional uint64 x0 = 2;
   optional uint64 x5 = 3;
 }
-message ScmCallEndFtraceEvent {}
+message ScmCallEndFtraceEvent {
+}
 
 // End of protos/perfetto/trace/ftrace/scm.proto
 
@@ -9254,6 +9267,7 @@ message FtraceEvent {
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
     SamsungTracingMarkWriteFtraceEvent samsung_tracing_mark_write = 489;
     GpuWorkPeriodFtraceEvent gpu_work_period = 490;
+    MaliCsfEmulatedInstructionFtraceEvent mali_csf_emulated_instruction = 491;
   }
 }
 

@@ -605,5 +605,6 @@ message FtraceEvent {
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
     SamsungTracingMarkWriteFtraceEvent samsung_tracing_mark_write = 489;
     GpuWorkPeriodFtraceEvent gpu_work_period = 490;
+    MaliCsfEmulatedInstructionFtraceEvent mali_csf_emulated_instruction = 491;
   }
 }
