@@ -1,6 +1,30 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f5afcd9_ba44bde7",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-09-27T15:57:54Z",
+      "side": 1,
+      "message": "We really need to be using `pkg-config protoc --libs` on ChromeOS we have pkg_deps, but that doesn\u0027t seem to be available here.\n\nThis applies to `system_protobuf` as well.",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 21
+      },
+      "revId": "80fc3cd017443702d15555485d052c056ea03888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
       "key": {
         "uuid": "cdf238b1_f8780b65",
         "filename": "src/ipc/protoc_plugin/BUILD.gn",
@@ -20,10 +44,10 @@
         "endChar": 41
       },
       "revId": "80fc3cd017443702d15555485d052c056ea03888",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": true
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
       "key": {
         "uuid": "82f967a4_c14fca67",
         "filename": "src/ipc/protoc_plugin/BUILD.gn",
@@ -44,8 +68,7 @@
         "endChar": 41
       },
       "revId": "80fc3cd017443702d15555485d052c056ea03888",
-      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889",
-      "unresolved": false
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
