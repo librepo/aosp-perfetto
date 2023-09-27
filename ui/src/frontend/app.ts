@@ -28,10 +28,15 @@ import {
   TimeSpan,
 } from '../base/time';
 import {Actions} from '../common/actions';
+import {EngineProxy} from '../common/engine';
 import {pluginManager} from '../common/plugins';
+import {runQuery} from '../common/queries';
 import {setTimestampFormat, TimestampFormat} from '../common/timestamp_format';
 import {raf} from '../core/raf_scheduler';
 import {Command} from '../public';
+import {addDebugTrack} from '../tracks/debug/slice_track';
+import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
+import {ThreadStateTrackConfig} from '../tracks/thread_state_v2';
 import {HotkeyConfig, HotkeyContext} from '../widgets/hotkey_context';
 import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
 
@@ -91,6 +96,36 @@ enum OmniboxMode {
   Prompt,
 }
 
+const sliceColumns = {
+  ts: 'ts',
+  dur: 'dur',
+  name: 'name'
+};
+const sliceColumnNames = [
+  'id',
+  'utid',
+  'ts',
+  'dur',
+  'name',
+  'table_name',
+];
+
+const sliceLiteColumns = {
+  ts: 'ts',
+  dur: 'dur',
+  name: 'thread_name'
+};
+const sliceLiteColumnNames = [
+  'id',
+  'utid',
+  'ts',
+  'dur',
+  'thread_name',
+  'process_name',
+  'table_name',
+];
+
+
 export class App implements m.ClassComponent {
   private trash = new Trash();
 
@@ -108,6 +143,15 @@ export class App implements m.ClassComponent {
   constructor() {
     const unreg = globals.commandManager.registerCommandSource(this);
     this.trash.add(unreg);
+  }
+
+  private getEngine(): EngineProxy|undefined {
+    const engineId = globals.getCurrentEngine()?.id;
+    if (engineId === undefined) {
+      return undefined;
+    }
+    const engine = globals.engines.get(engineId)?.getProxy('QueryPage');
+    return engine;
   }
 
   private enterCommandMode(): void {
@@ -207,6 +251,159 @@ export class App implements m.ClassComponent {
               raf.scheduleFullRedraw();
             } catch {
               // Prompt was probably cancelled - do nothing.
+            }
+          },
+    },
+    {
+      id: 'perfetto.CriticalPathLite',
+      name: `Generate critical path lite`,
+      callback:
+          () => {
+            const selection = globals.state.currentSelection;
+            var tempTrackUtid: number = 0;
+            if (selection && selection.kind === 'AREA') {
+              const selectedArea = globals.state.areas[selection.areaId];
+              const firstThreadStateTrack =
+                  selectedArea.tracks.find((trackId) => {
+                    const trackInfo = globals.state.tracks[trackId];
+                    return trackInfo.kind === THREAD_STATE_TRACK_KIND;
+                  });
+
+              if (firstThreadStateTrack) {
+                const trackInfo = globals.state.tracks[firstThreadStateTrack];
+                const trackConf = trackInfo.config as ThreadStateTrackConfig;
+                tempTrackUtid = trackConf.utid;
+              }
+            }
+            const trackUtid = tempTrackUtid;
+            const window = getTimeSpanOfSelectionOrVisibleWindow();
+            if (window) {
+              const engine = this.getEngine();
+              if (engine === undefined) return;
+
+              runQuery(
+                  `SELECT IMPORT('experimental.thread_executing_span');`,
+                  engine)
+                  .then(
+                      () => addDebugTrack(
+                          engine,
+                          {
+                            sqlSource: `
+                   SELECT
+                      cr.id,
+                      cr.utid,
+                      cr.ts,
+                      cr.dur,
+                      thread.name AS thread_name,
+                      process.name AS process_name,
+                      'thread_state' AS table_name
+                    FROM
+                      experimental_thread_executing_span_critical_path(
+                          ${trackUtid},
+                          ${window.start},
+                          ${window.end} - ${window.start}) cr
+                    JOIN thread USING(utid)
+                    JOIN process USING(upid)
+                  `,
+                            columns: sliceLiteColumnNames,
+                          },
+                          `<thread name>`,
+                          sliceLiteColumns,
+                          sliceLiteColumnNames));
+            }
+          },
+    },
+    {
+      id: 'perfetto.CriticalPath',
+      name: `Generate critical path`,
+      callback:
+          () => {
+            const selection = globals.state.currentSelection;
+            var tempTrackUtid: number = 0;
+            if (selection && selection.kind === 'AREA') {
+              const selectedArea = globals.state.areas[selection.areaId];
+              const firstThreadStateTrack =
+                  selectedArea.tracks.find((trackId) => {
+                    const trackInfo = globals.state.tracks[trackId];
+                    return trackInfo.kind === THREAD_STATE_TRACK_KIND;
+                  });
+
+              if (firstThreadStateTrack) {
+                const trackInfo = globals.state.tracks[firstThreadStateTrack];
+                const trackConf = trackInfo.config as ThreadStateTrackConfig;
+                tempTrackUtid = trackConf.utid;
+              }
+            }
+            const trackUtid = tempTrackUtid;
+            const window = getTimeSpanOfSelectionOrVisibleWindow();
+
+            if (window) {
+              const engine = this.getEngine();
+              if (engine === undefined) return;
+
+              runQuery(
+                  `SELECT IMPORT('experimental.thread_executing_span');`,
+                  engine)
+                  .then(
+                      () => addDebugTrack(
+                          engine,
+                          {
+                            sqlSource: `
+                        SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
+                        FROM
+                        experimental_thread_executing_span_critical_path_stack(
+                          ${trackUtid},
+                          ${window.start},
+                          ${window.end} - ${window.start}) cr
+                  `,
+                            columns: sliceColumnNames,
+                          },
+                          `<thread name>`,
+                          sliceColumns,
+                          sliceColumnNames));
+            }
+          },
+    },
+    {
+      id: 'perfetto.CriticalPathPprof',
+      name: `Generate critical path pprof`,
+      callback:
+          () => {
+            const selection = globals.state.currentSelection;
+            var tempTrackUtid: number = 0;
+            if (selection && selection.kind === 'AREA') {
+              const selectedArea = globals.state.areas[selection.areaId];
+              const firstThreadStateTrack =
+                  selectedArea.tracks.find((trackId) => {
+                    const trackInfo = globals.state.tracks[trackId];
+                    return trackInfo.kind === THREAD_STATE_TRACK_KIND;
+                  });
+
+              if (firstThreadStateTrack) {
+                const trackInfo = globals.state.tracks[firstThreadStateTrack];
+                const trackConf = trackInfo.config as ThreadStateTrackConfig;
+                tempTrackUtid = trackConf.utid;
+              }
+            }
+            const trackUtid = tempTrackUtid;
+            const window = getTimeSpanOfSelectionOrVisibleWindow();
+
+            if (window) {
+              const engine = this.getEngine();
+              if (engine === undefined) return;
+
+              runQueryInNewTab(
+                  `SELECT IMPORT('experimental.thread_executing_span');
+                   SELECT *
+                      FROM
+                        experimental_thread_executing_span_critical_path_graph(
+                        "criical_path",
+                         ${trackUtid},
+                         ${window.start},
+                         ${window.end} - ${window.start}) cr`,
+                  'Critical path',
+                  'omnibox_query');
+              runQuery(``, engine);
             }
           },
     },
