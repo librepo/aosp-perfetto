@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4deb0c49_505afdfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-09-27T09:25:54Z",
+      "side": 1,
+      "message": "Thanks a lot for this!\n\nThis will also have the benefit of reducing the size of the gen protos used in our IPCs (I\u0027ve heard reports of DataSourceDescriptors that exceed our IPC limits, perhaps this can help).",
+      "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91588905_8d028746",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-09-27T09:25:54Z",
+      "side": 1,
+      "message": "If `size_` is smaller than 3, this can underflow.\n\nLooks like this is working as intended at the end, because in `Message::EndNestedMessage()` we do `size_ +\u003d nested_message_-\u003eFinalize()` using an unsigned 32-bit addition.\n\nStill, I\u0027m a little bit concerned about returning a \"negative\" value in a uint32_t. What if someone extends it to `size_t` on 64 bit?\n\nShould we use int32_t as the size type? (protozero is limited to 256 Mb anyway)\n\nShould we avoid this optimization when size_ \u003c 3 (although that\u0027s when this shines :-) ).\n\nMaybe we should change the semantics of size_ to include the length field?\n\nOr perhaps I\u0027m misunderstanding something?",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
