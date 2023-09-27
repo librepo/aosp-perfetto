@@ -251,7 +251,7 @@ export interface TrackState {
   labels?: string[];
   trackSortKey: TrackSortKey;
   trackGroup?: string;
-  tags: TrackTags;
+  tags: Partial<TrackTags>;
   config: {
     trackId?: number;
     trackIds?: number[];

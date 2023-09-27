@@ -211,7 +211,7 @@ export interface PluginTrackInfo {
   trackFactory: (ctx: TrackContext) => TrackLike;
 
   // A list of tags used for sorting and grouping.
-  tags?: TrackTags;
+  tags?: Partial<TrackTags>;
 }
 
 // Similar to PluginContext but with additional properties to operate on the
@@ -278,17 +278,27 @@ export interface TrackInfo {
 }
 
 // A predicate for selecting a groups of tracks.
-export type TrackPredicate = (info: TrackTags) => boolean;
+export type TrackPredicate = (info: Partial<TrackTags>) => boolean;
 
-// An set of key/value pairs describing a given track. These
-// are used for selecting tracks to pin/unpin and (in future) the
-// sorting and grouping of tracks. The values are always strings.
+// An set of key/value pairs describing a given track. These are used for
+// selecting tracks to pin/unpin and (in future) the sorting and grouping of
+// tracks.
+// They are also (ab)used for communicating information about tracks for the
+// purposes of locating tracks by their properties e.g. aggregation & search.
+// We define a handful of well known fields, and the rest are arbitrary key-
+// value pairs.
 export interface TrackTags {
   // A human readable name for this specific track.
-  name?: string;
+  name: string;
+
+  // Legacy "XXX_TRACK_KIND" values.
+  kind: string;
+
+  // The CPU
+  cpu: number;
 
   // There may be arbitrary other key/value pairs.
-  [key: string]: string|undefined;
+  [key: string]: string|number|undefined;
 }
 
 // Plugins can be passed as class refs, factory functions, or concrete plugin
