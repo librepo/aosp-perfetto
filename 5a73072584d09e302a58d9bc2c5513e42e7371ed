@@ -39,6 +39,30 @@
       },
       "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24baed21_40bbbbaa",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-27T10:11:48Z",
+      "side": 1,
+      "message": "Oh actually, hold on a minute, do we need this subtraction at all?\nsize_ should be only the size of the payload, without counting the size_field itself (the parent tracks the child\u0027s size, if you look at what we do in BeginNestedMessageInternal). In fact upon Finalize we write into `*size_field_~ size_ itself.\n\nIn other words, the act of rewinding and compacting the size field, should not affect in any way the size of the current message.\n\nInstead, when we start a nested message, we need somehow to subtract 3 from the size to compensate the accounting we did while by `size_ +\u003d proto_utils::kMessageLengthFieldSize;` in BeginNestedMessage internal.\n\nSo I think this bit should be re-thought in the patch.\n\nI think this just happens to work by accident but I could probably construct some cases that make it fail   (e.g. a very large root message which contains two empty submessages)",
+      "parentUuid": "91588905_8d028746",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
