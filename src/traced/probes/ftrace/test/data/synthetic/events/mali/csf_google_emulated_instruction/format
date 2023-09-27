@@ -1,0 +1,16 @@
+name: csf_google_emulated_instruction
+ID: 1288
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u32 csg;	offset:8;	size:4;	signed:0;
+	field:u32 csi;	offset:12;	size:4;	signed:0;
+	field:pid_t pid;	offset:16;	size:4;	signed:1;
+	field:u32 kctx_id;	offset:20;	size:4;	signed:0;
+	field:u64 instr;	offset:24;	size:8;	signed:0;
+	field:u64 ts;	offset:32;	size:8;	signed:0;
+
+print fmt: "csg=%u csi=%u pid=%d kctx_id=%u instr=%llu ts=%llu", REC->csg, REC->csi, REC->pid, REC->kctx_id, REC->instr, REC->ts
