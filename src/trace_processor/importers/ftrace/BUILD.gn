@@ -31,6 +31,8 @@ source_set("full") {
   sources = [
     "binder_tracker.cc",
     "binder_tracker.h",
+    "csf_stream_tracker.cc",
+    "csf_stream_tracker.h",
     "drm_tracker.cc",
     "drm_tracker.h",
     "ftrace_module_impl.cc",
