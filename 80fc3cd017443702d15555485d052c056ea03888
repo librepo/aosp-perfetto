@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "51ce336a_f25a261a",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-09-27T18:44:46Z",
+      "side": 1,
+      "message": "https://crrev.com/c/4897758 uses pkg-config through ebuild hacks",
+      "parentUuid": "8f5afcd9_ba44bde7",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 21
+      },
+      "revId": "80fc3cd017443702d15555485d052c056ea03888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdf238b1_f8780b65",
         "filename": "src/ipc/protoc_plugin/BUILD.gn",
         "patchSetId": 12
