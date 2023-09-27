@@ -370,7 +370,7 @@ void MaliGpuEventTracker::UpdateCsgSlice(int64_t timestamp,
       context_->storage->InternString(track_name.string_view());
 
   tables::GpuTrackTable::Row track_info(track_name_id);
-  TrackId track_id = context_->track_tracker->InternGpuTrack(track_info);
+  TrackId track_id = context_->track_tracker->LegacyInternGpuTrack(track_info);
 
   if (!occupied) {
     if (csg_slots_[static_cast<size_t>(csg_nr)].occupied) {

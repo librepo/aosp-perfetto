@@ -12531,6 +12531,7 @@ filegroup {
     name: "perfetto_src_trace_processor_importers_ftrace_full",
     srcs: [
         "src/trace_processor/importers/ftrace/binder_tracker.cc",
+        "src/trace_processor/importers/ftrace/csf_stream_tracker.cc",
         "src/trace_processor/importers/ftrace/drm_tracker.cc",
         "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",
         "src/trace_processor/importers/ftrace/ftrace_parser.cc",

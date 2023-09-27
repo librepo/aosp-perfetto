@@ -9619,6 +9619,140 @@ message MaliMaliCSGSLOTSTARTREQFtraceEvent {
   optional uint32 slot_prio = 6;
   optional int32 csi_index = 7;
 }
+message MaliCsfGoogleCacheFlushFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 l2_mode = 6;
+  optional uint32 lsc_mode = 7;
+  optional uint32 other_mode = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleCshwifEventFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 index = 5;
+  optional uint32 state = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleEmulatedInstructionFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint64 instr = 5;
+  optional uint64 ts = 6;
+}
+message MaliCsfGoogleIteratorEventFtraceEvent {
+  optional uint32 csg = 1;
+  optional int32 pid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 type = 4;
+  optional uint32 index = 5;
+  optional uint32 state = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleKcpuFenceSetFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+}
+message MaliCsfGoogleKcpuFenceWaitFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+}
+message MaliCsfGoogleKcpuSyncSetFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint32 queue_id = 3;
+  optional uint64 cqs_addr = 4;
+}
+message MaliCsfGoogleKcpuSyncWaitFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint32 queue_id = 3;
+  optional uint32 cond = 4;
+  optional uint32 threshold = 5;
+  optional uint64 cqs_addr = 6;
+}
+message MaliCsfGoogleRunComputeFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 shader_hash = 6;
+  optional uint32 wg_size = 7;
+  optional uint32 task_increment_and_axis = 8;
+  optional uint32 job_size_x = 9;
+  optional uint32 job_size_y = 10;
+  optional uint32 job_size_z = 11;
+  optional uint64 ts = 12;
+}
+message MaliCsfGoogleRunFragmentFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 width = 6;
+  optional uint32 height = 7;
+  optional uint32 td_hash = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleRunFullscreenFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 shader_hash = 6;
+  optional uint32 td_hash = 7;
+  optional uint64 ts = 8;
+}
+message MaliCsfGoogleRunIdvsFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 triangle_count = 6;
+  optional uint32 shader_hash = 7;
+  optional uint32 td_hash = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleScoreboardZeroFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_mask = 5;
+  optional uint64 ts = 6;
+}
+message MaliCsfGoogleSyncSetFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 opcode = 5;
+  optional uint32 sb_mask = 6;
+  optional uint32 sb_entry = 7;
+  optional uint64 cqs_addr = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleSyncWaitFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 cond = 5;
+  optional uint32 threshold = 6;
+  optional uint64 cqs_addr = 7;
+  optional uint64 ts = 8;
+}
 message MaliMaliPMMCUHCTLCORESDOWNSCALENOTIFYPENDFtraceEvent {
   optional int32 kctx_tgid = 1;
   optional uint32 kctx_id = 2;
@@ -11402,54 +11536,71 @@ message FtraceEvent {
     MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 510;
     MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 511;
     MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 512;
-    DcvshFreqFtraceEvent dcvsh_freq = 513;
-    KgslGpuFrequencyFtraceEvent kgsl_gpu_frequency = 514;
+    MaliCsfGoogleCacheFlushFtraceEvent mali_csf_google_cache_flush = 513;
+    MaliCsfGoogleCshwifEventFtraceEvent mali_csf_google_cshwif_event = 514;
+    MaliCsfGoogleEmulatedInstructionFtraceEvent
+        mali_csf_google_emulated_instruction = 515;
+    MaliCsfGoogleIteratorEventFtraceEvent mali_csf_google_iterator_event = 516;
+    MaliCsfGoogleKcpuFenceSetFtraceEvent mali_csf_google_kcpu_fence_set = 517;
+    MaliCsfGoogleKcpuFenceWaitFtraceEvent mali_csf_google_kcpu_fence_wait = 518;
+    MaliCsfGoogleKcpuSyncSetFtraceEvent mali_csf_google_kcpu_sync_set = 519;
+    MaliCsfGoogleKcpuSyncWaitFtraceEvent mali_csf_google_kcpu_sync_wait = 520;
+    MaliCsfGoogleRunComputeFtraceEvent mali_csf_google_run_compute = 521;
+    MaliCsfGoogleRunFragmentFtraceEvent mali_csf_google_run_fragment = 522;
+    MaliCsfGoogleRunFullscreenFtraceEvent mali_csf_google_run_fullscreen = 523;
+    MaliCsfGoogleRunIdvsFtraceEvent mali_csf_google_run_idvs = 524;
+    MaliCsfGoogleScoreboardZeroFtraceEvent mali_csf_google_scoreboard_zero =
+        525;
+    MaliCsfGoogleSyncSetFtraceEvent mali_csf_google_sync_set = 526;
+    MaliCsfGoogleSyncWaitFtraceEvent mali_csf_google_sync_wait = 527;
+    DcvshFreqFtraceEvent dcvsh_freq = 528;
+    KgslGpuFrequencyFtraceEvent kgsl_gpu_frequency = 529;
     MaliMaliPMMCUHCTLCORESDOWNSCALENOTIFYPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_CORES_DOWN_SCALE_NOTIFY_PEND = 515;
+        mali_mali_PM_MCU_HCTL_CORES_DOWN_SCALE_NOTIFY_PEND = 530;
     MaliMaliPMMCUHCTLCORESNOTIFYPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_CORES_NOTIFY_PEND = 516;
+        mali_mali_PM_MCU_HCTL_CORES_NOTIFY_PEND = 531;
     MaliMaliPMMCUHCTLCOREINACTIVEPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_CORE_INACTIVE_PEND = 517;
+        mali_mali_PM_MCU_HCTL_CORE_INACTIVE_PEND = 532;
     MaliMaliPMMCUHCTLMCUONRECHECKFtraceEvent
-        mali_mali_PM_MCU_HCTL_MCU_ON_RECHECK = 518;
+        mali_mali_PM_MCU_HCTL_MCU_ON_RECHECK = 533;
     MaliMaliPMMCUHCTLSHADERSCOREOFFPENDFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_CORE_OFF_PEND = 519;
+        mali_mali_PM_MCU_HCTL_SHADERS_CORE_OFF_PEND = 534;
     MaliMaliPMMCUHCTLSHADERSPENDOFFFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_PEND_OFF = 520;
+        mali_mali_PM_MCU_HCTL_SHADERS_PEND_OFF = 535;
     MaliMaliPMMCUHCTLSHADERSPENDONFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_PEND_ON = 521;
+        mali_mali_PM_MCU_HCTL_SHADERS_PEND_ON = 536;
     MaliMaliPMMCUHCTLSHADERSREADYOFFFtraceEvent
-        mali_mali_PM_MCU_HCTL_SHADERS_READY_OFF = 522;
-    MaliMaliPMMCUINSLEEPFtraceEvent mali_mali_PM_MCU_IN_SLEEP = 523;
-    MaliMaliPMMCUOFFFtraceEvent mali_mali_PM_MCU_OFF = 524;
-    MaliMaliPMMCUONFtraceEvent mali_mali_PM_MCU_ON = 525;
+        mali_mali_PM_MCU_HCTL_SHADERS_READY_OFF = 537;
+    MaliMaliPMMCUINSLEEPFtraceEvent mali_mali_PM_MCU_IN_SLEEP = 538;
+    MaliMaliPMMCUOFFFtraceEvent mali_mali_PM_MCU_OFF = 539;
+    MaliMaliPMMCUONFtraceEvent mali_mali_PM_MCU_ON = 540;
     MaliMaliPMMCUONCOREATTRUPDATEPENDFtraceEvent
-        mali_mali_PM_MCU_ON_CORE_ATTR_UPDATE_PEND = 526;
-    MaliMaliPMMCUONGLBREINITPENDFtraceEvent
-        mali_mali_PM_MCU_ON_GLB_REINIT_PEND = 527;
-    MaliMaliPMMCUONHALTFtraceEvent mali_mali_PM_MCU_ON_HALT = 528;
-    MaliMaliPMMCUONHWCNTDISABLEFtraceEvent mali_mali_PM_MCU_ON_HWCNT_DISABLE =
-        529;
-    MaliMaliPMMCUONHWCNTENABLEFtraceEvent mali_mali_PM_MCU_ON_HWCNT_ENABLE =
-        530;
-    MaliMaliPMMCUONPENDHALTFtraceEvent mali_mali_PM_MCU_ON_PEND_HALT = 531;
-    MaliMaliPMMCUONPENDSLEEPFtraceEvent mali_mali_PM_MCU_ON_PEND_SLEEP = 532;
-    MaliMaliPMMCUONSLEEPINITIATEFtraceEvent mali_mali_PM_MCU_ON_SLEEP_INITIATE =
-        533;
-    MaliMaliPMMCUPENDOFFFtraceEvent mali_mali_PM_MCU_PEND_OFF = 534;
-    MaliMaliPMMCUPENDONRELOADFtraceEvent mali_mali_PM_MCU_PEND_ON_RELOAD = 535;
-    MaliMaliPMMCUPOWERDOWNFtraceEvent mali_mali_PM_MCU_POWER_DOWN = 536;
-    MaliMaliPMMCURESETWAITFtraceEvent mali_mali_PM_MCU_RESET_WAIT = 537;
-    BclIrqTriggerFtraceEvent bcl_irq_trigger = 538;
-    KgslAdrenoCmdbatchQueuedFtraceEvent kgsl_adreno_cmdbatch_queued = 539;
-    KgslAdrenoCmdbatchSubmittedFtraceEvent kgsl_adreno_cmdbatch_submitted = 540;
-    KgslAdrenoCmdbatchSyncFtraceEvent kgsl_adreno_cmdbatch_sync = 541;
+        mali_mali_PM_MCU_ON_CORE_ATTR_UPDATE_PEND = 541;
     KprobeEvent kprobe_event = 542;
-    KgslAdrenoCmdbatchRetiredFtraceEvent kgsl_adreno_cmdbatch_retired = 543;
-    PixelMmKswapdWakeFtraceEvent pixel_mm_kswapd_wake = 544;
-    PixelMmKswapdDoneFtraceEvent pixel_mm_kswapd_done = 545;
-    SchedWakeupTaskAttrFtraceEvent sched_wakeup_task_attr = 546;
-    DevfreqFrequencyFtraceEvent devfreq_frequency = 547;
+    MaliMaliPMMCUONGLBREINITPENDFtraceEvent
+        mali_mali_PM_MCU_ON_GLB_REINIT_PEND = 543;
+    MaliMaliPMMCUONHALTFtraceEvent mali_mali_PM_MCU_ON_HALT = 544;
+    MaliMaliPMMCUONHWCNTDISABLEFtraceEvent mali_mali_PM_MCU_ON_HWCNT_DISABLE =
+        545;
+    MaliMaliPMMCUONHWCNTENABLEFtraceEvent mali_mali_PM_MCU_ON_HWCNT_ENABLE =
+        546;
+    MaliMaliPMMCUONPENDHALTFtraceEvent mali_mali_PM_MCU_ON_PEND_HALT = 547;
+    MaliMaliPMMCUONPENDSLEEPFtraceEvent mali_mali_PM_MCU_ON_PEND_SLEEP = 548;
+    MaliMaliPMMCUONSLEEPINITIATEFtraceEvent mali_mali_PM_MCU_ON_SLEEP_INITIATE =
+        549;
+    MaliMaliPMMCUPENDOFFFtraceEvent mali_mali_PM_MCU_PEND_OFF = 550;
+    MaliMaliPMMCUPENDONRELOADFtraceEvent mali_mali_PM_MCU_PEND_ON_RELOAD = 551;
+    MaliMaliPMMCUPOWERDOWNFtraceEvent mali_mali_PM_MCU_POWER_DOWN = 552;
+    MaliMaliPMMCURESETWAITFtraceEvent mali_mali_PM_MCU_RESET_WAIT = 553;
+    BclIrqTriggerFtraceEvent bcl_irq_trigger = 554;
+    KgslAdrenoCmdbatchQueuedFtraceEvent kgsl_adreno_cmdbatch_queued = 555;
+    KgslAdrenoCmdbatchSubmittedFtraceEvent kgsl_adreno_cmdbatch_submitted = 556;
+    KgslAdrenoCmdbatchSyncFtraceEvent kgsl_adreno_cmdbatch_sync = 557;
+    KgslAdrenoCmdbatchRetiredFtraceEvent kgsl_adreno_cmdbatch_retired = 558;
+    PixelMmKswapdWakeFtraceEvent pixel_mm_kswapd_wake = 559;
+    PixelMmKswapdDoneFtraceEvent pixel_mm_kswapd_done = 560;
+    SchedWakeupTaskAttrFtraceEvent sched_wakeup_task_attr = 561;
+    DevfreqFrequencyFtraceEvent devfreq_frequency = 562;
   }
 }
 

@@ -197,7 +197,7 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
             return it->second;
           }
           TrackId id = context_->track_tracker->CreateThreadTrack(
-              tracks::track_event, track.utid(), TrackTracker::AutoName());
+              tracks::track_event, track.utid(), std::nullopt, TrackTracker::AutoName());
           thread_tracks_[track.utid()] = id;
           return id;
         }
@@ -230,7 +230,7 @@ TrackId TrackEventTracker::CreateTrackFromResolved(
   switch (track.scope()) {
     case ResolvedDescriptorTrack::Scope::kThread: {
       return context_->track_tracker->CreateThreadTrack(
-          tracks::track_event, track.utid(), TrackTracker::AutoName());
+          tracks::track_event, track.utid(), std::nullopt, TrackTracker::AutoName());
     }
     case ResolvedDescriptorTrack::Scope::kProcess: {
       return context_->track_tracker->CreateProcessTrack(

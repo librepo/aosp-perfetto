@@ -197,15 +197,18 @@ TrackId TrackTracker::CreateProcessCounterTrack(
 TrackId TrackTracker::CreateThreadTrack(
     tracks::TrackClassification classification,
     UniqueTid utid,
+    std::optional<Dimensions> dims_id,
     const TrackName& name) {
-  Dimensions dims_id = SingleDimension(utid_id_, Variadic::Integer(utid));
+  if (!dims_id.has_value()) {
+    dims_id = SingleDimension(utid_id_, Variadic::Integer(utid));
+  }
 
   tables::ThreadTrackTable::Row row(
       StringIdFromTrackName(classification, name));
   row.utid = utid;
   row.classification =
       context_->storage->InternString(tracks::ToString(classification));
-  row.dimension_arg_set_id = dims_id.arg_set_id;
+  row.dimension_arg_set_id = dims_id->arg_set_id;
   row.machine_id = context_->machine_id();
 
   return context_->storage->mutable_thread_track_table()->Insert(row).id;
@@ -276,6 +279,21 @@ TrackId TrackTracker::InternProcessTrack(
   return track_id;
 }
 
+TrackId TrackTracker::InternProcessScopedTrack(
+    tracks::TrackClassification classification,
+    UniquePid upid,
+    std::optional<Dimensions> dimensions,
+    const TrackName& name) {
+  auto* it = tracks_.Find({classification, dimensions});
+  if (it)
+    return *it;
+
+  TrackId track_id =
+      CreateProcessTrack(classification, upid, dimensions, name);
+  tracks_[{classification, dimensions}] = track_id;
+  return track_id;
+}
+
 TrackId TrackTracker::LegacyInternProcessCounterTrack(StringId raw_name,
                                                       UniquePid upid,
                                                       StringId unit,
@@ -317,7 +335,16 @@ TrackId TrackTracker::InternThreadTrack(UniqueTid utid, const TrackName& name) {
   auto* it = tracks_.Find({tracks::thread, dims});
   if (it)
     return *it;
-  TrackId track_id = CreateThreadTrack(tracks::thread, utid, name);
+  TrackId track_id = CreateThreadTrack(tracks::thread, utid, dims, name);
+  tracks_[{tracks::thread, dims}] = track_id;
+  return track_id;
+}
+
+TrackId TrackTracker::InternThreadScopedTrack(UniqueTid utid, std::optional<Dimensions> dims, const TrackName& name) {
+  auto* it = tracks_.Find({tracks::thread, dims});
+  if (it)
+    return *it;
+  TrackId track_id = CreateThreadTrack(tracks::thread, utid, dims, name);
   tracks_[{tracks::thread, dims}] = track_id;
   return track_id;
 }

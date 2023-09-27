@@ -218,10 +218,19 @@ class TrackTracker {
   // Interns a thread track into the storage.
   TrackId InternThreadTrack(UniqueTid, const TrackName& = AutoName());
 
+  // Interns a thread-scoped track into the storage.
+  TrackId InternThreadScopedTrack(UniqueTid, std::optional<Dimensions>, const TrackName& = AutoName());
+
   // Interns a process track into the storage.
   TrackId InternProcessTrack(tracks::TrackClassification,
                              UniquePid,
                              const TrackName& = AutoName());
+
+  // Interns a process-scoped track into the storage.
+  TrackId InternProcessScopedTrack(tracks::TrackClassification,
+                                  UniquePid,
+                                  std::optional<Dimensions>,
+                                  const TrackName& = AutoName());
 
   // Interns a global track keyed by track type + CPU into the storage.
   TrackId InternCpuTrack(tracks::TrackClassification,
@@ -310,6 +319,7 @@ class TrackTracker {
 
   TrackId CreateThreadTrack(tracks::TrackClassification,
                             UniqueTid,
+                            std::optional<Dimensions>,
                             const TrackName&);
 
   TrackId CreateThreadCounterTrack(tracks::TrackClassification,

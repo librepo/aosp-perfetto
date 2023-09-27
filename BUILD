@@ -1690,6 +1690,8 @@ perfetto_filegroup(
     srcs = [
         "src/trace_processor/importers/ftrace/binder_tracker.cc",
         "src/trace_processor/importers/ftrace/binder_tracker.h",
+        "src/trace_processor/importers/ftrace/csf_stream_tracker.cc",
+        "src/trace_processor/importers/ftrace/csf_stream_tracker.h",
         "src/trace_processor/importers/ftrace/drm_tracker.cc",
         "src/trace_processor/importers/ftrace/drm_tracker.h",
         "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",

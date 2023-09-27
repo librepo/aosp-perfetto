@@ -28,6 +28,7 @@
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
+#include "src/trace_processor/importers/ftrace/csf_stream_tracker.h"
 #include "src/trace_processor/importers/ftrace/drm_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
 #include "src/trace_processor/importers/ftrace/gpu_work_period_tracker.h"
@@ -328,6 +329,7 @@ class FtraceParser {
   GpuWorkPeriodTracker gpu_work_period_tracker_;
   ThermalTracker thermal_tracker_;
   PixelMmKswapdEventTracker pixel_mm_kswapd_event_tracker_;
+  CsfStreamTracker csf_stream_tracker_;
 
   const StringId sched_wakeup_name_id_;
   const StringId sched_waking_name_id_;
