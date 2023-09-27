@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "053b3d19_03e83b5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-27T07:27:42Z",
+      "side": 1,
+      "message": "\u003e This is very clever, why have we never thought about this? 😄\n\nSometimes you just need a long enough flight to hack on stuff like this 😄\n\n\u003e Also can you add a test that ensures that if you being+end a bunc of empty repeated nested messages (with 0 size) everything is still valid?\n\nGood idea, added.",
+      "parentUuid": "b3408d73_32853e90",
+      "revId": "757db670fba820c81fd768725b5c414c0134f63c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ef7641f_189291ec",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-09-22T12:59:29Z",
       "side": 1,
       "message": "if I remember correctly size_already_written_ \u003d\u003d 0 when not fragmenting (Which is what you want to do here).\nHence I think this code can early out faster (and you can make it easier to read) if you do\n\n```\nif (size_already_written_ \u003d\u003d 0 \u0026\u0026 message_size \u003c\u003d kMaxOneByte \u0026\u0026 size_field \u003d\u003d bla bla)```\n\nand then use just size_ rather than message_size, because the two are identical if size_already_written_ \u003d\u003d 0",
+      "range": {
+        "startLine": 158,
+        "startChar": 36,
+        "endLine": 158,
+        "endChar": 57
+      },
+      "revId": "757db670fba820c81fd768725b5c414c0134f63c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08036cb3_657b7df2",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-27T07:27:42Z",
+      "side": 1,
+      "message": "Right, that\u0027s the condition I was looking for, thanks!",
+      "parentUuid": "2ef7641f_189291ec",
       "range": {
         "startLine": 158,
         "startChar": 36,
