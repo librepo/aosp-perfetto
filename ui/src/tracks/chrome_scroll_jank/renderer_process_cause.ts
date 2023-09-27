@@ -1,0 +1,88 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import m from 'mithril';
+
+import {Icons} from '../../base/semantic_icons';
+import {duration, Time, time} from '../../base/time';
+import {exists} from '../../base/utils';
+import {Actions} from '../../common/actions';
+import {randomColor} from '../../common/colorizer';
+import {EngineProxy} from '../../common/engine';
+import {NUM} from '../../common/query_result';
+import {globals} from '../../frontend/globals';
+import {
+  focusHorizontalRange,
+  verticalScrollToTrack,
+} from '../../frontend/scroll_helper';
+import {Anchor} from '../../widgets/anchor';
+
+import {CauseThread} from './scroll_jank_cause_map';
+
+export async function getRenderThreadCauseLink(
+    engine: EngineProxy,
+    eventLatencySliceId: number,
+    threadName: CauseThread,
+    ts: time|undefined,
+    dur: duration|undefined): Promise<m.Child> {
+  const queryResult = await engine.query(`
+    SELECT IMPORT('chrome.scroll_jank.scroll_jank_cause_utils');
+
+    SELECT
+      DISTINCT track_id AS trackId
+    FROM chrome_select_renderer_cause(${eventLatencySliceId},'${threadName}');
+  `);
+
+  const it = queryResult.iter({
+    trackId: NUM,
+  });
+
+  // TODO(b/278844325) - determine what to do if multiple tracks are found.
+  let trackId = -1;
+  for (; it.valid(); it.next()) {
+    trackId = it.trackId;
+    break;
+  }
+
+  const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
+  if (uiTrackId === undefined) {
+    return `Could not locate track ${trackId} for thread ${
+        threadName} in the global state.`;
+  }
+
+  return m(
+      Anchor,
+      {
+        icon: Icons.UpdateSelection,
+        onclick: () => {
+          verticalScrollToTrack(uiTrackId, true);
+          if (exists(ts) && exists(dur)) {
+            globals.frontendLocalState.selectArea(
+                ts, Time.fromRaw(ts + dur), [uiTrackId]);
+            globals.dispatch(Actions.selectArea({
+              area: {
+                start: ts,
+                end: Time.fromRaw(ts + dur),
+                tracks: [uiTrackId],
+              },
+            }));
+            const color = randomColor();
+            globals.dispatch(
+                Actions.markCurrentArea({color, persistent: true}));
+            focusHorizontalRange(ts, Time.fromRaw(ts + dur));
+          }
+        },
+      },
+      threadName);
+}

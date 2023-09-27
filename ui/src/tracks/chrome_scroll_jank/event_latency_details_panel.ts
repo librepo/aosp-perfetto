@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {exists} from '../../base/utils';
-import {NUM} from '../../common/query_result';
+import {NUM, STR} from '../../common/query_result';
 import {raf} from '../../core/raf_scheduler';
 import {
   BottomTab,
@@ -34,6 +34,7 @@ import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
 import {Tree, TreeNode} from '../../widgets/tree';
 
+import {ScrollJankCauseLinker} from './scroll_jank_cause_linker';
 import {
   getScrollJankSlices,
   getSliceForTrack,
@@ -46,6 +47,8 @@ export class EventLatencySliceDetailsPanel extends
   static readonly kind = 'dev.perfetto.EventLatencySliceDetailsPanel';
 
   private loaded = false;
+  private name = '';
+  private causeLinker?: ScrollJankCauseLinker;
 
   private sliceDetails?: SliceDetails;
   private jankySlice?: ScrollJankSlice;
@@ -61,6 +64,21 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   async loadData() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        name
+      FROM ${this.config.sqlTableName}
+      WHERE id = ${this.config.id}
+      `);
+
+    const iter = queryResult.firstRow({
+      name: STR,
+    });
+
+    this.name = iter.name;
+
+    this.causeLinker = await ScrollJankCauseLinker.createScrollJankCauseLinker(
+        this.name, this.config.id, this.config.sqlTableName, this.engine);
     await this.loadSlice();
     await this.loadJankSlice();
     this.loaded = true;
@@ -146,32 +164,40 @@ export class EventLatencySliceDetailsPanel extends
         being formed into a single frame at the end of the
         RendererCompositorQueuingDelay.{new_lines}
 
-        *Important:* On some platforms (MacOS) we do not get feedback on when
+        Important: On some platforms (MacOS) we do not get feedback on when
         something is presented on the screen so the timings are only accurate
         for what we know on a given platform.`.replace(/\s\s+/g, ' ')
             .replace(/{new_lines}/g, '\n\n')
-            .replace(/ Note:/g, 'Note:'),
+            .replace(/ Note/g, 'Note')
+            .replace(/ Important:/g, 'Important:'),
     );
   }
 
   viewTab() {
     if (exists(this.sliceDetails)) {
       const slice = this.sliceDetails;
+
+      const rightSideWidgets: m.Child[] = [];
+      rightSideWidgets.push(
+          m(Section,
+            {title: 'Description'},
+            m('.div', this.getDescriptionText())));
+      if (exists(this.causeLinker) && this.causeLinker.isJankyLatency()) {
+        rightSideWidgets.push(this.causeLinker.getCauseWidget());
+      }
+      rightSideWidgets.push(this.getLinksSection());
+
       return m(
           DetailsShell,
           {
             title: 'Slice',
-            description: slice.name,
+            description: this.name,
           },
           m(GridLayout,
             m(GridLayoutColumn,
               renderDetails(slice),
               renderArguments(this.engine, slice)),
-            m(GridLayoutColumn,
-              m(Section,
-                {title: 'Description'},
-                m('.div', this.getDescriptionText())),
-              this.getLinksSection())),
+            m(GridLayoutColumn, rightSideWidgets)),
       );
     } else {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
