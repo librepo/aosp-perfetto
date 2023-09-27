@@ -1,0 +1,22 @@
+name: csf_google_run_compute
+ID: 1296
+format:
+        field:unsigned short common_type;       offset:0;       size:2; signed:0;
+        field:unsigned char common_flags;       offset:2;       size:1; signed:0;
+        field:unsigned char common_preempt_count;       offset:3;       size:1; signed:0;
+        field:int common_pid;   offset:4;       size:4; signed:1;
+
+        field:u32 csg;  offset:8;       size:4; signed:0;
+        field:u32 csi;  offset:12;      size:4; signed:0;
+        field:pid_t pid;        offset:16;      size:4; signed:1;
+        field:u32 kctx_id;      offset:20;      size:4; signed:0;
+        field:u8 sb_entry;      offset:24;      size:1; signed:0;
+        field:u32 shader_hash;  offset:28;      size:4; signed:0;
+        field:u32 wg_size;      offset:32;      size:4; signed:0;
+        field:u16 task_increment_and_axis;      offset:36;      size:2; signed:0;
+        field:u16 job_size_x;   offset:38;      size:2; signed:0;
+        field:u16 job_size_y;   offset:40;      size:2; signed:0;
+        field:u16 job_size_z;   offset:42;      size:2; signed:0;
+        field:u64 ts;   offset:48;      size:8; signed:0;
+
+print fmt: "csg=%u csi=%u pid=%d kctx_id=%u sb_entry=%d shader_hash=%u wg_size=%u task_increment_and_axis=%u job_size_x=%u job_size_y=%u job_size_z=%u ts=%llu", REC->csg, REC->csi, REC->pid, REC->kctx_id, REC->sb_entry, REC->shader_hash, REC->wg_size, REC->task_increment_and_axis, REC->job_size_x, REC->job_size_y, REC->job_size_z, REC->ts
