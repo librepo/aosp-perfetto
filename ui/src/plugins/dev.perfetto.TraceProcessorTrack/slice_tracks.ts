@@ -231,4 +231,39 @@ export const SLICE_TRACK_SCHEMAS: ReadonlyArray<SliceTrackTypeSchema> = [
     topLevelGroup: 'THREAD',
     group: undefined,
   },
+  {
+    type: 'kcpu_queue',
+    topLevelGroup: 'PROCESS',
+    group: undefined,
+  },
+  {
+    type: 'mali_gpu_job',
+    topLevelGroup: 'PROCESS',
+    group: undefined,
+  },
+  {
+    type: 'mali_csi_state',
+    topLevelGroup: 'PROCESS',
+    group: undefined,
+  },
+  {
+    type: 'mali_cpu_queue',
+    topLevelGroup: 'THREAD',
+    group: undefined,
+  },
+  {
+    type: 'mali_cshwif_state',
+    topLevelGroup: 'GPU',
+    group: undefined,
+  },
+  {
+    type: 'mali_iterator_state',
+    topLevelGroup: 'GPU',
+    group: undefined,
+  },
+  {
+    type: 'mali_csg_state',
+    topLevelGroup: 'GPU',
+    group: undefined,
+  },
 ];

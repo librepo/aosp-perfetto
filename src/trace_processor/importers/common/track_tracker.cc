@@ -141,4 +141,8 @@ TrackId TrackTracker::AddTrack(const tracks::BlueprintBase& blueprint,
   return id;
 }
 
+void TrackTracker::MarkCpuValid(uint32_t cpu) {
+  context_->cpu_tracker->MarkCpuValid(cpu);
+}
+
 }  // namespace perfetto::trace_processor

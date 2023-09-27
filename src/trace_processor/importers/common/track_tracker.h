@@ -212,6 +212,8 @@ class TrackTracker {
     base::ignore_result(dimensions_schema);
   }
 
+  void MarkCpuValid(uint32_t cpu);
+
   base::FlatHashMap<uint64_t, TrackId, base::AlreadyHashed<uint64_t>> tracks_;
 
   const StringId source_key_;
