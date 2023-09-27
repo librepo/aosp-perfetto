@@ -605,5 +605,17 @@ message FtraceEvent {
     MaliMaliProtectedModeFtraceEvent mali_mali_protected_mode = 488;
     SamsungTracingMarkWriteFtraceEvent samsung_tracing_mark_write = 489;
     GpuWorkPeriodFtraceEvent gpu_work_period = 490;
+    MaliCsfGoogleCacheFlushFtraceEvent mali_csf_google_cache_flush = 491;
+    MaliCsfGoogleCshwifEventFtraceEvent mali_csf_google_cshwif_event = 492;
+    MaliCsfGoogleEmulatedInstructionFtraceEvent
+        mali_csf_google_emulated_instruction = 493;
+    MaliCsfGoogleIteratorEventFtraceEvent mali_csf_google_iterator_event = 494;
+    MaliCsfGoogleRunComputeFtraceEvent mali_csf_google_run_compute = 495;
+    MaliCsfGoogleRunFragmentFtraceEvent mali_csf_google_run_fragment = 496;
+    MaliCsfGoogleRunFullscreenFtraceEvent mali_csf_google_run_fullscreen = 497;
+    MaliCsfGoogleRunIdvsFtraceEvent mali_csf_google_run_idvs = 498;
+    MaliCsfGoogleScoreboardZeroFtraceEvent mali_csf_google_scoreboard_zero =
+        499;
+    MaliCsfGoogleSyncWaitFtraceEvent mali_csf_google_sync_wait = 500;
   }
 }
