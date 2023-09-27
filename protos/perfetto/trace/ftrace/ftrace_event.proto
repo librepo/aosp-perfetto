@@ -633,5 +633,22 @@ message FtraceEvent {
     MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 510;
     MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 511;
     MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 512;
+    MaliCsfGoogleCacheFlushFtraceEvent mali_csf_google_cache_flush = 513;
+    MaliCsfGoogleCshwifEventFtraceEvent mali_csf_google_cshwif_event = 514;
+    MaliCsfGoogleEmulatedInstructionFtraceEvent
+        mali_csf_google_emulated_instruction = 515;
+    MaliCsfGoogleIteratorEventFtraceEvent mali_csf_google_iterator_event = 516;
+    MaliCsfGoogleKcpuFenceSetFtraceEvent mali_csf_google_kcpu_fence_set = 517;
+    MaliCsfGoogleKcpuFenceWaitFtraceEvent mali_csf_google_kcpu_fence_wait = 518;
+    MaliCsfGoogleKcpuSyncSetFtraceEvent mali_csf_google_kcpu_sync_set = 519;
+    MaliCsfGoogleKcpuSyncWaitFtraceEvent mali_csf_google_kcpu_sync_wait = 520;
+    MaliCsfGoogleRunComputeFtraceEvent mali_csf_google_run_compute = 521;
+    MaliCsfGoogleRunFragmentFtraceEvent mali_csf_google_run_fragment = 522;
+    MaliCsfGoogleRunFullscreenFtraceEvent mali_csf_google_run_fullscreen = 523;
+    MaliCsfGoogleRunIdvsFtraceEvent mali_csf_google_run_idvs = 524;
+    MaliCsfGoogleScoreboardZeroFtraceEvent mali_csf_google_scoreboard_zero =
+        525;
+    MaliCsfGoogleSyncSetFtraceEvent mali_csf_google_sync_set = 526;
+    MaliCsfGoogleSyncWaitFtraceEvent mali_csf_google_sync_wait = 527;
   }
 }
