@@ -36,15 +36,22 @@ struct PerfettoPbMsgWriter {
   struct PerfettoStreamWriter writer;
 };
 
+enum PerfettoPbMsgState {
+  PERFETTO_PB_MSG_STATE_WRITING,
+  PERFETTO_PB_MSG_STATE_FINALIZED,
+  PERFETTO_PB_MSG_STATE_FINALIZED_WITH_COMPACTION,
+};
+
 struct PerfettoPbMsg {
   // Pointer to a non-aligned pre-reserved var-int slot of
   // PROTOZERO_MESSAGE_LENGTH_FIELD_SIZE bytes. If not NULL,
-  // protozero_length_buf_finalize() will write the size of proto-encoded
-  // message in the pointed memory region.
+  // PerfettoPbMsgFinalize() will write the size of proto-encoded message in the
+  // pointed memory region.
   uint8_t* size_field;
 
   // Current size of the buffer.
   uint32_t size;
+  enum PerfettoPbMsgState state;
 
   struct PerfettoPbMsgWriter* writer;
 
@@ -56,6 +63,7 @@ static inline void PerfettoPbMsgInit(struct PerfettoPbMsg* msg,
                                      struct PerfettoPbMsgWriter* writer) {
   msg->size_field = PERFETTO_NULL;
   msg->size = 0;
+  msg->state = PERFETTO_PB_MSG_STATE_WRITING;
   msg->writer = writer;
   msg->nested = PERFETTO_NULL;
   msg->parent = PERFETTO_NULL;
@@ -224,25 +232,44 @@ static inline void PerfettoPbMsgBeginNested(struct PerfettoPbMsg* parent,
 static inline size_t PerfettoPbMsgFinalize(struct PerfettoPbMsg* msg);
 
 static inline void PerfettoPbMsgEndNested(struct PerfettoPbMsg* parent) {
-  parent->size += PerfettoPbMsgFinalize(parent->nested);
+  struct PerfettoPbMsg* nested = parent->nested;
+  parent->size += PerfettoPbMsgFinalize(nested);
+  if (nested->state == PERFETTO_PB_MSG_STATE_FINALIZED_WITH_COMPACTION) {
+    parent->size -= 3 /*XXX*/;
+  }
   parent->nested = PERFETTO_NULL;
 }
 
 static inline size_t PerfettoPbMsgFinalize(struct PerfettoPbMsg* msg) {
-  if (msg->nested)
+  if (msg->state == PERFETTO_PB_MSG_STATE_FINALIZED) {
+    return msg->size;
+  }
+
+  if (msg->nested) {
     PerfettoPbMsgEndNested(msg);
+  }
 
   // Write the length of the nested message a posteriori, using a leading-zero
   // redundant varint encoding.
   if (msg->size_field) {
-    uint32_t size_to_write;
-    size_to_write = msg->size;
-    for (size_t i = 0; i < PROTOZERO_MESSAGE_LENGTH_FIELD_SIZE; i++) {
-      const uint8_t msb = (i < 3) ? 0x80 : 0;
-      msg->size_field[i] = (size_to_write & 0xFF) | msb;
-      size_to_write >>= 7;
+    if (msg->size <= 127 /*XXX*/ &&
+        msg->size_field == msg->writer->writer.write_ptr - msg->size - 4) {
+      PerfettoStreamWriterRewind(&msg->writer->writer, msg->size, 3 /*XXX*/);
+      *msg->size_field = PERFETTO_STATIC_CAST(uint8_t, msg->size);
+      msg->state = PERFETTO_PB_MSG_STATE_FINALIZED_WITH_COMPACTION;
+    } else {
+      uint32_t size_to_write;
+      size_to_write = msg->size;
+      for (size_t i = 0; i < PROTOZERO_MESSAGE_LENGTH_FIELD_SIZE; i++) {
+        const uint8_t msb = (i < 3) ? 0x80 : 0;
+        msg->size_field[i] = (size_to_write & 0xFF) | msb;
+        size_to_write >>= 7;
+      }
+      msg->state = PERFETTO_PB_MSG_STATE_FINALIZED;
     }
     msg->size_field = PERFETTO_NULL;
+  } else {
+    msg->state = PERFETTO_PB_MSG_STATE_FINALIZED;
   }
 
   return msg->size;
