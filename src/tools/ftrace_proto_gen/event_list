@@ -485,3 +485,4 @@ mali/mali_pm_mcu_state
 mali/mali_protected_mode
 samsung/tracing_mark_write
 power/gpu_work_period
+mali/csf_emulated_instruction
