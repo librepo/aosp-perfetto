@@ -63,6 +63,30 @@
       },
       "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d269c6_2a98a51b",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-27T10:25:08Z",
+      "side": 1,
+      "message": "I think the right way to do this is to pass an optional argument to finalize to channel the information that the header was compacted, and use that to correct in EndNestedMessage\n\nSomething like\n\n```\nuint32_t Finalize(int* bytes_compacted \u003d nullptr) {\n\n  ...\n  stream_writer_-\u003eRewind(size_, kBytesToRewind);\n  if (bytes_compacted)\n    *bytes_compacted \u003d -3;\n}\n\nvoid Message::EndNestedMessage() {\n  int bytes_compacted \u003d 0;\n  size_ +\u003d nested_message_-\u003eFinalize(\u0026bytes_compacted);\n  size +\u003d bytes_compacted;\n}\n\n```",
+      "parentUuid": "24baed21_40bbbbaa",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
