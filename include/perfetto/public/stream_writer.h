@@ -100,4 +100,14 @@ static inline size_t PerfettoStreamWriterGetWrittenSize(
          PERFETTO_STATIC_CAST(size_t, w->write_ptr - w->begin);
 }
 
+// Returns the number of bytes written to the stream writer from the start.
+static inline void PerfettoStreamWriterRewind(struct PerfettoStreamWriter* w,
+                                              size_t size,
+                                              size_t offset) {
+  uint8_t* src = w->write_ptr - size;
+  uint8_t* dst = src - offset;
+  memmove(dst, src, size);
+  w->write_ptr -= offset;
+}
+
 #endif  // INCLUDE_PERFETTO_PUBLIC_STREAM_WRITER_H_
