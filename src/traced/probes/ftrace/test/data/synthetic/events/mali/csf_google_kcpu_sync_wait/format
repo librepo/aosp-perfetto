@@ -1,0 +1,16 @@
+name: csf_google_kcpu_sync_wait
+ID: 1299
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:pid_t pid;	offset:8;	size:4;	signed:1;
+	field:u32 kctx_id;	offset:12;	size:4;	signed:0;
+	field:u8 queue_id;	offset:16;	size:1;	signed:0;
+	field:u8 cond;	offset:17;	size:1;	signed:0;
+	field:u32 threshold;	offset:20;	size:4;	signed:0;
+	field:u64 cqs_addr;	offset:24;	size:8;	signed:0;
+
+print fmt: "pid=%d kctx_id=%u queue_id=%d cond=%d threshold=%u cqs_addr=%llu", REC->pid, REC->kctx_id, REC->queue_id, REC->cond, REC->threshold, REC->cqs_addr
