@@ -366,10 +366,8 @@ void MaliGpuEventTracker::UpdateCsgSlice(int64_t timestamp,
   base::StackString<255> track_name("Mali CSG slot %d", csg_nr);
   StringId track_name_id =
       context_->storage->InternString(track_name.string_view());
-
-  // TODO: not cpu track
-  TrackId track_id = context_->track_tracker->InternCpuTrack(
-      track_name_id, static_cast<uint32_t>(csg_nr));
+  tables::GpuTrackTable::Row track_info(track_name_id);
+  TrackId track_id = context_->track_tracker->InternGpuTrack(track_info);
 
   if (!occupied) {
     if (csg_slots_[static_cast<size_t>(csg_nr)].occupied) {
