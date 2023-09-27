@@ -1,0 +1,17 @@
+name: csf_google_iterator_event
+ID: 1297
+format:
+	field:unsigned short common_type;	offset:0;	size:2;	signed:0;
+	field:unsigned char common_flags;	offset:2;	size:1;	signed:0;
+	field:unsigned char common_preempt_count;	offset:3;	size:1;	signed:0;
+	field:int common_pid;	offset:4;	size:4;	signed:1;
+
+	field:u32 csg;	offset:8;	size:4;	signed:0;
+	field:pid_t pid;	offset:12;	size:4;	signed:1;
+	field:u32 kctx_id;	offset:16;	size:4;	signed:0;
+	field:u8 type;	offset:20;	size:1;	signed:0;
+	field:u8 index;	offset:21;	size:1;	signed:0;
+	field:u8 state;	offset:22;	size:1;	signed:0;
+	field:u64 ts;	offset:24;	size:8;	signed:0;
+
+print fmt: "csg=%u pid=%d kctx_id=%u type=%d index=%d state=%d ts=%llu", REC->csg, REC->pid, REC->kctx_id, REC->type, REC->index, REC->state, REC->ts
