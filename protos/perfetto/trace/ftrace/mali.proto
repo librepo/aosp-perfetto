@@ -94,6 +94,140 @@ message MaliMaliCSGSLOTSTARTREQFtraceEvent {
   optional uint32 slot_prio = 6;
   optional int32 csi_index = 7;
 }
+message MaliCsfGoogleCacheFlushFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 l2_mode = 6;
+  optional uint32 lsc_mode = 7;
+  optional uint32 other_mode = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleCshwifEventFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 index = 5;
+  optional uint32 state = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleEmulatedInstructionFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint64 instr = 5;
+  optional uint64 ts = 6;
+}
+message MaliCsfGoogleIteratorEventFtraceEvent {
+  optional uint32 csg = 1;
+  optional int32 pid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 type = 4;
+  optional uint32 index = 5;
+  optional uint32 state = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleKcpuFenceSetFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+}
+message MaliCsfGoogleKcpuFenceWaitFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+}
+message MaliCsfGoogleKcpuSyncSetFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint32 queue_id = 3;
+  optional uint64 cqs_addr = 4;
+}
+message MaliCsfGoogleKcpuSyncWaitFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint32 queue_id = 3;
+  optional uint32 cond = 4;
+  optional uint32 threshold = 5;
+  optional uint64 cqs_addr = 6;
+}
+message MaliCsfGoogleRunComputeFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 shader_hash = 6;
+  optional uint32 wg_size = 7;
+  optional uint32 task_increment_and_axis = 8;
+  optional uint32 job_size_x = 9;
+  optional uint32 job_size_y = 10;
+  optional uint32 job_size_z = 11;
+  optional uint64 ts = 12;
+}
+message MaliCsfGoogleRunFragmentFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 width = 6;
+  optional uint32 height = 7;
+  optional uint32 td_hash = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleRunFullscreenFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 shader_hash = 6;
+  optional uint32 td_hash = 7;
+  optional uint64 ts = 8;
+}
+message MaliCsfGoogleRunIdvsFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 triangle_count = 6;
+  optional uint32 shader_hash = 7;
+  optional uint32 td_hash = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleScoreboardZeroFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_mask = 5;
+  optional uint64 ts = 6;
+}
+message MaliCsfGoogleSyncSetFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 opcode = 5;
+  optional uint32 sb_mask = 6;
+  optional uint32 sb_entry = 7;
+  optional uint64 cqs_addr = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleSyncWaitFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 cond = 5;
+  optional uint32 threshold = 6;
+  optional uint64 cqs_addr = 7;
+  optional uint64 ts = 8;
+}
 message MaliMaliPMMCUHCTLCORESDOWNSCALENOTIFYPENDFtraceEvent {
   optional int32 kctx_tgid = 1;
   optional uint32 kctx_id = 2;
