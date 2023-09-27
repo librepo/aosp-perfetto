@@ -8320,6 +8320,132 @@ message MaliMaliCSGSLOTSTARTREQFtraceEvent {
   optional uint32 slot_prio = 6;
   optional int32 csi_index = 7;
 }
+message MaliCsfGoogleCacheFlushFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 l2_mode = 6;
+  optional uint32 lsc_mode = 7;
+  optional uint32 other_mode = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleCshwifEventFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 index = 5;
+  optional uint32 state = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleEmulatedInstructionFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint64 instr = 5;
+  optional uint64 ts = 6;
+}
+message MaliCsfGoogleIteratorEventFtraceEvent {
+  optional uint32 csg = 1;
+  optional int32 pid = 2;
+  optional uint32 kctx_id = 3;
+  optional uint32 type = 4;
+  optional uint32 index = 5;
+  optional uint32 state = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleKcpuFenceSetFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+}
+message MaliCsfGoogleKcpuFenceWaitFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+}
+message MaliCsfGoogleKcpuSyncSetFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint32 queue_id = 3;
+  optional uint64 cqs_addr = 4;
+}
+message MaliCsfGoogleKcpuSyncWaitFtraceEvent {
+  optional int32 pid = 1;
+  optional uint32 kctx_id = 2;
+  optional uint32 queue_id = 3;
+  optional uint32 cond = 4;
+  optional uint32 threshold = 5;
+  optional uint64 cqs_addr = 6;
+}
+message MaliCsfGoogleRunComputeFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 shader_hash = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleRunFragmentFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 width = 6;
+  optional uint32 height = 7;
+  optional uint64 ts = 8;
+}
+message MaliCsfGoogleRunFullscreenFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 shader_hash = 6;
+  optional uint64 ts = 7;
+}
+message MaliCsfGoogleRunIdvsFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_entry = 5;
+  optional uint32 triangle_count = 6;
+  optional uint32 shader_hash = 7;
+  optional uint64 ts = 8;
+}
+message MaliCsfGoogleScoreboardZeroFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 sb_mask = 5;
+  optional uint64 ts = 6;
+}
+message MaliCsfGoogleSyncSetFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 opcode = 5;
+  optional uint32 sb_mask = 6;
+  optional uint32 sb_entry = 7;
+  optional uint64 cqs_addr = 8;
+  optional uint64 ts = 9;
+}
+message MaliCsfGoogleSyncWaitFtraceEvent {
+  optional uint32 csg = 1;
+  optional uint32 csi = 2;
+  optional int32 pid = 3;
+  optional uint32 kctx_id = 4;
+  optional uint32 cond = 5;
+  optional uint32 threshold = 6;
+  optional uint64 cqs_addr = 7;
+  optional uint64 ts = 8;
+}
 
 // End of protos/perfetto/trace/ftrace/mali.proto
 
@@ -9878,6 +10004,23 @@ message FtraceEvent {
     MaliMaliCSGSLOTCLEANEDFtraceEvent mali_mali_CSG_SLOT_CLEANED = 491;
     MaliMaliCSGSLOTPRIOUPDATEFtraceEvent mali_mali_CSG_SLOT_PRIO_UPDATE = 492;
     MaliMaliCSGSLOTSTARTREQFtraceEvent mali_mali_CSG_SLOT_START_REQ = 493;
+    MaliCsfGoogleCacheFlushFtraceEvent mali_csf_google_cache_flush = 494;
+    MaliCsfGoogleCshwifEventFtraceEvent mali_csf_google_cshwif_event = 495;
+    MaliCsfGoogleEmulatedInstructionFtraceEvent
+        mali_csf_google_emulated_instruction = 496;
+    MaliCsfGoogleIteratorEventFtraceEvent mali_csf_google_iterator_event = 497;
+    MaliCsfGoogleKcpuFenceSetFtraceEvent mali_csf_google_kcpu_fence_set = 498;
+    MaliCsfGoogleKcpuFenceWaitFtraceEvent mali_csf_google_kcpu_fence_wait = 499;
+    MaliCsfGoogleKcpuSyncSetFtraceEvent mali_csf_google_kcpu_sync_set = 500;
+    MaliCsfGoogleKcpuSyncWaitFtraceEvent mali_csf_google_kcpu_sync_wait = 501;
+    MaliCsfGoogleRunComputeFtraceEvent mali_csf_google_run_compute = 502;
+    MaliCsfGoogleRunFragmentFtraceEvent mali_csf_google_run_fragment = 503;
+    MaliCsfGoogleRunFullscreenFtraceEvent mali_csf_google_run_fullscreen = 504;
+    MaliCsfGoogleRunIdvsFtraceEvent mali_csf_google_run_idvs = 505;
+    MaliCsfGoogleScoreboardZeroFtraceEvent mali_csf_google_scoreboard_zero =
+        506;
+    MaliCsfGoogleSyncSetFtraceEvent mali_csf_google_sync_set = 507;
+    MaliCsfGoogleSyncWaitFtraceEvent mali_csf_google_sync_wait = 508;
   }
 }
 

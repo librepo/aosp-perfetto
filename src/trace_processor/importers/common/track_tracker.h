@@ -153,6 +153,11 @@ class TrackTracker {
                                   UniquePid upid,
                                   StringId source);
 
+  // Creates and inserts a Android async track into the storage.
+  TrackId CreateThreadAsyncTrack(StringId name,
+                                 UniqueTid utid,
+                                 StringId source);
+
  private:
   struct GpuTrackTuple {
     StringId track_name;
