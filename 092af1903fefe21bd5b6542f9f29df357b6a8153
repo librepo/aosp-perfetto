@@ -264,6 +264,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3fa3e518_3f5dbdba",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-27T01:04:11Z",
+      "side": 1,
+      "message": "Yeah fair point. `poll` is just annoying when you need to dynamically change the set of watched fds -- hence the ugliness of `UnixTaskRunner` :) Anyway, sounds like the compromise here is the right one -- it just needs a bit of work to fix the edge case bugs.",
+      "parentUuid": "985a3142_7f3c4be6",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91981ef7_8b95c50b",
         "filename": "src/traced/relay/socket_relay_handler.cc",
         "patchSetId": 19
