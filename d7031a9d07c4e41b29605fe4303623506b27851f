@@ -16,6 +16,23 @@
       "message": "Thanks. PTAL again because of file move.",
       "revId": "d7031a9d07c4e41b29605fe4303623506b27851f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b4c66a_ad2211b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-27T19:28:29Z",
+      "side": 1,
+      "message": "Friendly ping!",
+      "revId": "d7031a9d07c4e41b29605fe4303623506b27851f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
