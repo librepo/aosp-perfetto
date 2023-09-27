@@ -798,6 +798,7 @@ class TrackDecider {
         package_list.package_name as packageName
       from _uid_track_track_summary_by_uid_and_name t
       join package_list using (uid)
+      group by t.uid
     `);
 
     const it = result.iter({

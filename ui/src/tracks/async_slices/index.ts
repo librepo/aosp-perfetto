@@ -144,6 +144,7 @@ class AsyncSlicePlugin implements Plugin {
         __max_layout_depth(t.track_count, t.track_ids) as maxDepth
       from _uid_track_track_summary_by_uid_and_name t
       join package_list using (uid)
+      group by t.uid
     `);
 
     const it = result.iter({
