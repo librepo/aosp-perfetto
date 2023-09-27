@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "869de5b5_24860c7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-09-27T09:02:03Z",
+      "side": 1,
+      "message": "PTAL! Hope this finally fixes it 😊",
+      "revId": "fd35285d354c723d83ee1b68006c337dd8bccc67",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
