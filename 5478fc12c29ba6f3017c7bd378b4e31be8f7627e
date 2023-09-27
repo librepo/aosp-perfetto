@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "5478fc12c29ba6f3017c7bd378b4e31be8f7627e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c28e78b_83251b3d",
+        "filename": "ui/src/tracks/annotation_slices/index.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-27T12:16:54Z",
+      "side": 1,
+      "message": "s/Slices//",
+      "range": {
+        "startLine": 31,
+        "startChar": 16,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "5478fc12c29ba6f3017c7bd378b4e31be8f7627e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
