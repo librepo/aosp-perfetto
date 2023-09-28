@@ -25,13 +25,6 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-#include <mach/mach_init.h>
-#include <mach/mach_port.h>
-#include <mach/mach_time.h>
-#include <mach/thread_act.h>
-#endif
-
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WASM)
 #include <emscripten/emscripten.h>
 #endif
@@ -60,47 +53,6 @@ inline TimeNanos GetWallTimeRawNs() {
 // TODO: Clock that counts time during suspend is not implemented on Windows.
 inline TimeNanos GetBootTimeNs() {
   return GetWallTimeNs();
-}
-
-#elif PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-
-inline TimeNanos GetWallTimeNs() {
-  auto init_time_factor = []() -> uint64_t {
-    mach_timebase_info_data_t timebase_info;
-    mach_timebase_info(&timebase_info);
-    return timebase_info.numer / timebase_info.denom;
-  };
-
-  static uint64_t monotonic_timebase_factor = init_time_factor();
-  return TimeNanos(mach_absolute_time() * monotonic_timebase_factor);
-}
-
-inline TimeNanos GetWallTimeRawNs() {
-  return GetWallTimeNs();
-}
-
-// TODO: Clock that counts time during suspend is not implemented on Mac.
-inline TimeNanos GetBootTimeNs() {
-  return GetWallTimeNs();
-}
-
-inline TimeNanos GetThreadCPUTimeNs() {
-  mach_port_t this_thread = mach_thread_self();
-  mach_msg_type_number_t count = THREAD_BASIC_INFO_COUNT;
-  thread_basic_info_data_t info{};
-  kern_return_t kr =
-      thread_info(this_thread, THREAD_BASIC_INFO,
-                  reinterpret_cast<thread_info_t>(&info), &count);
-  mach_port_deallocate(mach_task_self(), this_thread);
-
-  if (kr != KERN_SUCCESS) {
-    PERFETTO_DFATAL("Failed to get CPU time.");
-    return TimeNanos(0);
-  }
-  return TimeNanos(info.user_time.seconds * 1000000000LL +
-                   info.user_time.microseconds * 1000LL +
-                   info.system_time.seconds * 1000000000LL +
-                   info.system_time.microseconds * 1000LL);
 }
 
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WASM)
