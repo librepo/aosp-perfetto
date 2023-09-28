@@ -16,6 +16,52 @@
       "message": "PTAL, thanks!",
       "revId": "ee5dac563ca938843f3464a9f99c67a501c4bd0c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c88860a_8551b552",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-28T11:16:53Z",
+      "side": 1,
+      "message": "Would be nice to avoid having to use `Partial\u003cTrackTags\u003e;` everywhere given there is almost never a case where all known tags would be filled. (e.g. `sched` would fill `cpu` but not `pid` and vice versa for a thread track). See also comment on `TrackTags` definition.",
+      "range": {
+        "startLine": 214,
+        "startChar": 9,
+        "endLine": 214,
+        "endChar": 16
+      },
+      "revId": "ee5dac563ca938843f3464a9f99c67a501c4bd0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21af828d_44f7ee36",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-28T11:16:53Z",
+      "side": 1,
+      "message": "should these all be optional?\n\nor alternatively we could do:\n\n```\ninterface WellKnownTrackTags {\n  name: string;\n  kind: string;\n}\n\nexport type TrackTags \u003d Partial\u003cWellKnownTrackTags\u003e;\n```",
+      "range": {
+        "startLine": 298,
+        "startChar": 0,
+        "endLine": 298,
+        "endChar": 14
+      },
+      "revId": "ee5dac563ca938843f3464a9f99c67a501c4bd0c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
