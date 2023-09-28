@@ -67,6 +67,7 @@ class TraceSorter;
 class TraceStorage;
 class TrackTracker;
 class DescriptorPool;
+class V8Tracker;
 
 class TraceProcessorContext {
  public:
@@ -103,6 +104,7 @@ class TraceProcessorContext {
   std::unique_ptr<PerfSampleTracker> perf_sample_tracker;
   std::unique_ptr<GlobalStackProfileTracker> global_stack_profile_tracker;
   std::unique_ptr<MetadataTracker> metadata_tracker;
+  std::unique_ptr<V8Tracker> v8_tracker;
 
   // These fields are stored as pointers to Destructible objects rather than
   // their actual type (a subclass of Destructible), as the concrete subclass
