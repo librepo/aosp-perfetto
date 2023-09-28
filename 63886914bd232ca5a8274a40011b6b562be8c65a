@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7312a4bf_892a7a0b",
+        "filename": "protos/perfetto/trace/track_event/adb_screenrecord.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-28T11:08:27Z",
+      "side": 1,
+      "message": "Sounds good, done.",
+      "parentUuid": "ae10356d_c99a460f",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "63886914bd232ca5a8274a40011b6b562be8c65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "246a1b18_e7804e87",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-26T12:40:13Z",
       "side": 1,
       "message": "nit: android_adb_screenshots?",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 63
+      },
+      "revId": "63886914bd232ca5a8274a40011b6b562be8c65a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "354e9c0e_76e31f13",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/screenshots.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-09-28T11:08:27Z",
+      "side": 1,
+      "message": "Done, updated it to `android_screenshots`.",
+      "parentUuid": "246a1b18_e7804e87",
       "range": {
         "startLine": 22,
         "startChar": 22,
