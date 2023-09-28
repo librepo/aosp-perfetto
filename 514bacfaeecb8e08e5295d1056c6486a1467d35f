@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "513a883b_9af6b55c",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-09-28T21:37:51Z",
+      "side": 1,
+      "message": "Not super happy about this... This whole class could probably use a good refactor so I don\u0027t need to resort to this. Moreover I\u0027ll need to somehow tell this tracker that some code got deallocated and it should invalidate cached values. But this patch is already big enough.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 52
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
