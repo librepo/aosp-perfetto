@@ -218,13 +218,18 @@ class SequenceStackProfileTracker {
       SourceMappingId,
       const SourceMapping&,
       const InternLookup* intern_lookup = nullptr);
-  std::optional<FrameId> AddFrame(SourceFrameId,
-                                  const SourceFrame&,
-                                  const InternLookup* intern_lookup = nullptr);
+  std::optional<FrameId> AddFrame(
+      SourceFrameId,
+      const SourceFrame&,
+      const InternLookup* intern_lookup = nullptr,
+      std::optional<int64_t> timestamp = std::nullopt,
+      std::optional<UniquePid> upid = std::nullopt);
   std::optional<CallsiteId> AddCallstack(
       SourceCallstackId,
       const SourceCallstack&,
-      const InternLookup* intern_lookup = nullptr);
+      const InternLookup* intern_lookup = nullptr,
+      std::optional<int64_t> timestamp = std::nullopt,
+      std::optional<UniquePid> upid = std::nullopt);
 
   FrameId GetDatabaseFrameIdForTesting(SourceFrameId);
 
@@ -248,12 +253,17 @@ class SequenceStackProfileTracker {
   std::optional<MappingId> FindOrInsertMapping(
       SourceMappingId,
       const InternLookup* intern_lookup);
-  std::optional<FrameId> FindOrInsertFrame(SourceFrameId,
-                                           const InternLookup* intern_lookup);
+  std::optional<FrameId> FindOrInsertFrame(
+      SourceFrameId,
+      const InternLookup* intern_lookup,
+      std::optional<int64_t> timestamp = std::nullopt,
+      std::optional<UniquePid> upid = std::nullopt);
 
   std::optional<CallsiteId> FindOrInsertCallstack(
       SourceCallstackId,
-      const InternLookup* intern_lookup);
+      const InternLookup* intern_lookup,
+      std::optional<int64_t> timestamp = std::nullopt,
+      std::optional<UniquePid> upid = std::nullopt);
 
   // Clear indices when they're no longer needed.
   void ClearIndices();
