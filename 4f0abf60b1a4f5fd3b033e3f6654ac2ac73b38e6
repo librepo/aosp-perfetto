@@ -22,6 +22,30 @@
       },
       "revId": "4f0abf60b1a4f5fd3b033e3f6654ac2ac73b38e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9563f5_29bb86f4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-28T13:55:12Z",
+      "side": 1,
+      "message": "ah you fixed it already nvm",
+      "parentUuid": "de39e6af_5bced0f0",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 47
+      },
+      "revId": "4f0abf60b1a4f5fd3b033e3f6654ac2ac73b38e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
