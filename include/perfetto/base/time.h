@@ -85,22 +85,9 @@ inline TimeNanos GetBootTimeNs() {
 }
 
 inline TimeNanos GetThreadCPUTimeNs() {
-  mach_port_t this_thread = mach_thread_self();
-  mach_msg_type_number_t count = THREAD_BASIC_INFO_COUNT;
-  thread_basic_info_data_t info{};
-  kern_return_t kr =
-      thread_info(this_thread, THREAD_BASIC_INFO,
-                  reinterpret_cast<thread_info_t>(&info), &count);
-  mach_port_deallocate(mach_task_self(), this_thread);
-
-  if (kr != KERN_SUCCESS) {
-    PERFETTO_DFATAL("Failed to get CPU time.");
-    return TimeNanos(0);
-  }
-  return TimeNanos(info.user_time.seconds * 1000000000LL +
-                   info.user_time.microseconds * 1000LL +
-                   info.system_time.seconds * 1000000000LL +
-                   info.system_time.microseconds * 1000LL);
+  struct timespec ts = {};
+  PERFETTO_CHECK(clock_gettime(CLOCK_THREAD_CPUTIME_ID, &ts) == 0);
+  return FromPosixTimespec(ts);
 }
 
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WASM)
