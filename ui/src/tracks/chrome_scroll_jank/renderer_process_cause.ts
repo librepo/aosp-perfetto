@@ -14,20 +14,12 @@
 
 import m from 'mithril';
 
-import {Icons} from '../../base/semantic_icons';
-import {duration, Time, time} from '../../base/time';
-import {exists} from '../../base/utils';
-import {Actions} from '../../common/actions';
-import {randomColor} from '../../common/colorizer';
+import {duration, time} from '../../base/time';
 import {EngineProxy} from '../../common/engine';
 import {NUM} from '../../common/query_result';
 import {globals} from '../../frontend/globals';
-import {
-  focusHorizontalRange,
-  verticalScrollToTrack,
-} from '../../frontend/scroll_helper';
-import {Anchor} from '../../widgets/anchor';
 
+import {getCauseLink} from './scroll_jank_cause_linker';
 import {CauseThread} from './scroll_jank_cause_map';
 
 export async function getRenderThreadCauseLinks(
@@ -56,32 +48,7 @@ export async function getRenderThreadCauseLinks(
       causeLinks.push(`Could not locate track ${trackId} for thread
       ${threadName} in the global state.`);
     } else {
-      causeLinks.push(
-          m(Anchor,
-            {
-              icon: Icons.UpdateSelection,
-              onclick: () => {
-                verticalScrollToTrack(uiTrackId, true);
-                // TODO(b/278844325): only select and mark if this area hasn't
-                // been selected/marked before.
-                if (exists(ts) && exists(dur)) {
-                  globals.frontendLocalState.selectArea(
-                      ts, Time.fromRaw(ts + dur), [uiTrackId]);
-                  globals.dispatch(Actions.selectArea({
-                    area: {
-                      start: ts,
-                      end: Time.fromRaw(ts + dur),
-                      tracks: [uiTrackId],
-                    },
-                  }));
-                  const color = randomColor();
-                  globals.dispatch(
-                      Actions.markCurrentArea({color, persistent: true}));
-                  focusHorizontalRange(ts, Time.fromRaw(ts + dur));
-                }
-              },
-            },
-            threadName));
+      causeLinks.push(getCauseLink(trackId, ts, dur, threadName));
     }
   }
 
