@@ -33,6 +33,23 @@
       "message": "LOL, let\u0027s try that again with people actually cc\u0027d :) WDYT about a mode like this to the protozero generator?",
       "revId": "92f3db29b54658646799458c144cdb9a3b116766",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f8f16d_8d713cf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-28T13:10:04Z",
+      "side": 1,
+      "message": "I guess I don\u0027t fully understand the original problem. Why can\u0027t we generate standard pbzero and then let the amalgamator deal with it?",
+      "revId": "92f3db29b54658646799458c144cdb9a3b116766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
