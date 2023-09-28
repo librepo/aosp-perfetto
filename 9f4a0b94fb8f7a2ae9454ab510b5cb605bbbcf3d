@@ -230,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ed4c57f_ec83c1ea",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-28T16:01:23Z",
+      "side": 1,
+      "message": "c) when you emit the synthetic packets in this script, also emit the special packet indicating the merged nature of the trace.",
+      "parentUuid": "4d7bd1dd_387508c9",
+      "range": {
+        "startLine": 175,
+        "startChar": 28,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f9de10b_8250713c",
         "filename": "python/tools/record_android_trace.py",
         "patchSetId": 6
