@@ -119,7 +119,8 @@ export const MAX_TIME = 180;
 // 36. Remove metrics
 // 37. Add additional pendingDeeplink fields (visStart, visEnd).
 // 38. Add track tags.
-export const STATE_VERSION = 38;
+// 39. Deprecate track KINDs for cpu_slice, android_log, and ftrace tracks.
+export const STATE_VERSION = 39;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
