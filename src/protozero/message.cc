@@ -117,9 +117,12 @@ size_t Message::AppendScatteredBytes(uint32_t field_id,
   return size;
 }
 
-uint32_t Message::Finalize() {
-  if (finalized_)
+uint32_t Message::Finalize(uint32_t* out_bytes_compacted) {
+  if (finalized_) {
+    if (out_bytes_compacted)
+      *out_bytes_compacted = bytes_compacted_;
     return size_;
+  }
 
   if (nested_message_)
     EndNestedMessage();
@@ -130,12 +133,56 @@ uint32_t Message::Finalize() {
     PERFETTO_DCHECK(!finalized_);
     PERFETTO_DCHECK(size_ < proto_utils::kMaxMessageLength);
     PERFETTO_DCHECK(size_ >= size_already_written_);
-    proto_utils::WriteRedundantVarInt(size_ - size_already_written_,
-                                      size_field_);
+    //
+    // Normally the size of a protozero message is written with 4 bytes just
+    // before the contents of the message itself:
+    //
+    //    size          message data
+    //   [aa bb cc dd] [01 23 45 67 ...]
+    //
+    // We always reserve 4 bytes for the size, because the real size of the
+    // message isn't known until the call to Finalize(). This is possible
+    // because we can use leading zero redundant varint coding to expand any
+    // size smaller than 256 MiB to 4 bytes.
+    //
+    // However this is wasteful for short, frequently written messages, so the
+    // code below uses a 1 byte size field when possible. This is done by
+    // shifting the already-written data (which should still be in the cache)
+    // back by 3 bytes, resulting in this layout:
+    //
+    //   size  message data
+    //   [aa] [01 23 45 67 ...]
+    //
+    // We can only do this optimization if the message is contained in a single
+    // chunk (since we can't modify previously committed chunks). We can check
+    // this by verifying that the size field is immediately before the message
+    // in memory and is fully contained by the current chunk.
+    //
+    if (PERFETTO_LIKELY(size_already_written_ == 0 &&
+                        size_ <= proto_utils::kMaxOneByteMessageLength &&
+                        size_field_ ==
+                            stream_writer_->write_ptr() - size_ -
+                                proto_utils::kMessageLengthFieldSize &&
+                        size_field_ >= stream_writer_->cur_range().begin)) {
+      constexpr uint32_t kBytesToRewind =
+          proto_utils::kMessageLengthFieldSize - 1u;
+      stream_writer_->Rewind(size_, kBytesToRewind);
+      PERFETTO_DCHECK(size_field_ == stream_writer_->write_ptr() - size_ - 1u);
+      *size_field_ = static_cast<uint8_t>(size_);
+      bytes_compacted_ = kBytesToRewind;
+    } else {
+      proto_utils::WriteRedundantVarInt(size_ - size_already_written_,
+                                        size_field_);
+      bytes_compacted_ = 0u;
+    }
     size_field_ = nullptr;
+  } else {
+    bytes_compacted_ = 0u;
   }
 
   finalized_ = true;
+  if (out_bytes_compacted)
+    *out_bytes_compacted = bytes_compacted_;
 #if PERFETTO_DCHECK_IS_ON()
   if (handle_)
     handle_->reset_message();
@@ -169,7 +216,9 @@ Message* Message::BeginNestedMessageInternal(uint32_t field_id) {
 }
 
 void Message::EndNestedMessage() {
-  size_ += nested_message_->Finalize();
+  uint32_t bytes_compacted = 0u;
+  size_ += nested_message_->Finalize(&bytes_compacted);
+  size_ -= bytes_compacted;
   arena_->DeleteLastMessage(nested_message_);
   nested_message_ = nullptr;
 }

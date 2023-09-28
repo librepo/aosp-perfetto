@@ -299,7 +299,14 @@ TEST_P(TraceWriterImplDeathTest, NewTracePacketTakeWriterNoFinish) {
   const BufferID kBufId = 42;
   std::unique_ptr<TraceWriter> writer = arbiter_->CreateTraceWriter(kBufId);
 
-  ScatteredStreamWriter* sw = writer->NewTracePacket().TakeStreamWriter();
+  TraceWriterImpl::TracePacketHandle handle = writer->NewTracePacket();
+
+  // Avoid a secondary DCHECK failure from ~TraceWriterImpl() =>
+  // Message::Finalize() due to the stream writer being modified behind the
+  // Message's back. This turns the Finalize() call into a no-op.
+  handle->set_size_field(nullptr);
+
+  ScatteredStreamWriter* sw = handle.TakeStreamWriter();
   std::string raw_proto_bytes = std::string("RAW_PROTO_BYTES");
   sw->WriteBytes(reinterpret_cast<const uint8_t*>(raw_proto_bytes.data()),
                  raw_proto_bytes.size());
@@ -689,7 +696,9 @@ TEST_P(TraceWriterImplTest, FragmentingPacketWhileBufferExhausted) {
                    ->drop_packets_for_testing());
 
   // The first packet in the chunk should have the previous_packet_dropped
-  // flag set, so shouldn't be empty.
+  // flag set, so shouldn't be empty. We add some data into the packet so it
+  // doesn't get completely packed into the size field.
+  packet4->set_for_testing()->set_counter(123);
   EXPECT_GT(packet4->Finalize(), 0u);
 
   // Flushing the writer causes the chunk to be released again.
@@ -785,7 +794,9 @@ TEST_P(TraceWriterImplTest, FlushBeforeBufferExhausted) {
                    ->drop_packets_for_testing());
 
   // The first packet in the chunk should have the previous_packet_dropped
-  // flag set, so shouldn't be empty.
+  // flag set, so shouldn't be empty. We add some data into the packet so it
+  // doesn't get completely packed into the size field.
+  packet4->set_for_testing()->set_counter(123);
   EXPECT_GT(packet4->Finalize(), 0u);
 
   // Flushing the writer causes the chunk to be released again.

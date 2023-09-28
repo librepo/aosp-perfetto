@@ -65,7 +65,12 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // all nested messages) and seals the message. Returns the size of the message
   // (and all nested sub-messages), without taking into account any chunking.
   // Finalize is idempotent and can be called several times w/o side effects.
-  uint32_t Finalize();
+  // Short messages may be compacted in memory into the size field, since their
+  // size can be represented with fewer than
+  // proto_utils::kMessageLengthFieldSize bytes. In this case,
+  // `out_bytes_compacted` (if present) will be updated with the number of bytes
+  // that were reused from the size field for the message data.
+  uint32_t Finalize(uint32_t* out_bytes_compacted = nullptr);
 
   // Optional. If is_valid() == true, the corresponding memory region (its
   // length == proto_utils::kMessageLengthFieldSize) is backfilled with the size
@@ -78,7 +83,10 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // This is to deal with case of backfilling the size of a root (non-nested)
   // message which is split into multiple chunks. Upon finalization only the
   // partial size that lies in the last chunk has to be backfilled.
-  void inc_size_already_written(uint32_t sz) { size_already_written_ += sz; }
+  void inc_size_already_written(uint32_t sz) {
+    PERFETTO_DCHECK(!is_finalized());
+    size_already_written_ += sz;
+  }
 
   Message* nested_message() { return nested_message_; }
 
@@ -231,8 +239,13 @@ class PERFETTO_EXPORT_COMPONENT Message {
   // Keeps track of the size of the current message.
   uint32_t size_;
 
-  // See comment for inc_size_already_written().
-  uint32_t size_already_written_;
+  union {
+    // Valid when !finalized(). See comment for inc_size_already_written().
+    uint32_t size_already_written_;
+    // Valid when is_finalized(). Records how many bytes of the message were
+    // compacted into the size field.
+    uint32_t bytes_compacted_;
+  };
 
   // When true, no more changes to the message are allowed. This is to DCHECK
   // attempts of writing to a message which has been Finalize()-d.
