@@ -60,6 +60,9 @@ std::pair<uint32_t, uint32_t> GetLineAndColumnForOffset(const std::string& sql,
 
 }  // namespace
 
+SqlSource::SqlSource() = default;
+SqlSource::SqlSource(Node node) : root_(std::move(node)) {}
+
 SqlSource::SqlSource(std::string sql,
                      std::string name,
                      bool include_traceback_header) {
@@ -275,32 +278,57 @@ std::optional<uint32_t> SqlSource::Node::LowerBoundRewrite(
   return std::nullopt;
 }
 
-SqlSource::Rewriter::Rewriter(SqlSource source) : orig_(std::move(source)) {
-  PERFETTO_CHECK(!orig_.IsRewritten());
-}
+SqlSource::Rewriter::Rewriter(SqlSource source)
+    : Rewriter(std::move(source.root_)) {}
+SqlSource::Rewriter::Rewriter(Node source) : orig_(std::move(source)) {}
 
 void SqlSource::Rewriter::Rewrite(uint32_t start,
                                   uint32_t end,
                                   SqlSource source) {
   PERFETTO_CHECK(start < end);
-  PERFETTO_CHECK(end <= orig_.sql().size());
+  PERFETTO_CHECK(end <= orig_.rewritten_sql.size());
 
   uint32_t source_size = static_cast<uint32_t>(source.sql().size());
-
   uint32_t rewritten_start =
       start + rewritten_bytes_in_rewrites - original_bytes_in_rewrites;
-  orig_.root_.rewrites.push_back(SqlSource::Rewrite{
-      start, end, rewritten_start, rewritten_start + source_size,
-      std::move(source.root_)});
 
   original_bytes_in_rewrites += end - start;
   rewritten_bytes_in_rewrites += source_size;
+
+  std::optional<uint32_t> maybe_start_rewrite = orig_.LowerBoundRewrite(start);
+  std::optional<uint32_t> maybe_end_rewrite = orig_.LowerBoundRewrite(end - 1);
+
+  // We only support nested rewrites which don't cross a rewrite boundary.
+  std::vector<SqlSource::Rewrite>::const_iterator insert_pos;
+  PERFETTO_CHECK(maybe_start_rewrite == maybe_end_rewrite);
+  if (maybe_start_rewrite) {
+    SqlSource::Rewrite& rewrite = orig_.rewrites[*maybe_start_rewrite];
+    PERFETTO_CHECK(start < rewrite.rewritten_sql_end);
+    PERFETTO_CHECK(end <= rewrite.rewritten_sql_end);
+    if (start >= rewrite.rewritten_sql_start) {
+      SqlSource::Rewriter nested_rewriter(std::move(rewrite.rewrite_node));
+      nested_rewriter.Rewrite(start - rewrite.rewritten_sql_start,
+                              end - rewrite.rewritten_sql_start,
+                              std::move(source));
+      rewrite.rewrite_node = std::move(nested_rewriter).Build().root_;
+      return;
+    }
+    insert_pos = orig_.rewrites.begin() + *maybe_start_rewrite;
+  } else {
+    insert_pos = orig_.rewrites.end();
+  }
+  orig_.rewrites.insert(insert_pos, SqlSource::Rewrite{
+                                        start,
+                                        end,
+                                        rewritten_start,
+                                        rewritten_start + source_size,
+                                        std::move(source.root_),
+                                    });
 }
 
 SqlSource SqlSource::Rewriter::Build() && {
-  orig_.root_.rewritten_sql =
-      ApplyRewrites(orig_.root_.original_sql, orig_.root_.rewrites);
-  return orig_;
+  orig_.rewritten_sql = ApplyRewrites(orig_.original_sql, orig_.rewrites);
+  return SqlSource(std::move(orig_));
 }
 
 }  // namespace trace_processor
