@@ -206,6 +206,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d7bd1dd_387508c9",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-28T15:59:28Z",
+      "side": 1,
+      "message": "Discussed with Alex, the solution for the write_into_file problem is to:\na) add a message to TracePacket which flags to trace processor that the trace was synthetically messed with and so to turn off all the special logic for write_into_file.\nb) parse this message in TP and inform the trace_sorter (by modifying the flag at [1]) to indicate that a full sort is needed, turning off the special logic for partial sorting\n\n[1] https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/sorter/trace_sorter.h;l\u003d333;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "3c7b0bed_f06ec3c9",
+      "range": {
+        "startLine": 175,
+        "startChar": 28,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f9de10b_8250713c",
         "filename": "python/tools/record_android_trace.py",
         "patchSetId": 6
