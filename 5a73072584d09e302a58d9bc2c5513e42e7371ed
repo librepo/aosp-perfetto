@@ -111,6 +111,30 @@
       },
       "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c52c13e_e0460e37",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-28T10:21:00Z",
+      "side": 1,
+      "message": "Ah crap you are right I didn\u0027t realize we need to memoize it.\nCan I make a slighly different suggestion? Rather than using a union and carefully walking around size_already_written_ * and the fact that if we use that (i.e. we chunk) we don\u0027t use compaction, I think would be cleaner if:\n\nWe change finalized_ from bool to an enum, where essentially finalized_ can have 3 states:\n  - 0: Not finalized\n  - 1: Finalized, no compaction\n  - 2: Finalized, compacted 3 bytes\n  \nAlternatively you can make finalized_ a int8_8 where the value is (NumBytesCompacted + 1) (so 0 is still false). \nImho the enum is enough because we probably won\u0027t bother compacing more than 127 bytes. \n\nIf we do that, there is no need anymore to pass the output argument to finalize(), as in EndNestedMessage() you can just look at nested_message_-\u003efinalized_ and deduce how many bytes were compacted.\n\nIMHO makes the code easier to reason about. WDYT?",
+      "parentUuid": "84bd946b_42c9f6db",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
