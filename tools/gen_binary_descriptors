@@ -16,6 +16,7 @@
 from __future__ import absolute_import
 from __future__ import division
 from __future__ import print_function
+import base64
 import os
 import re
 import argparse
@@ -28,6 +29,8 @@ SOURCE_TARGET = [
      'python/perfetto/trace_processor/trace_processor.descriptor'),
     ('protos/perfetto/metrics/metrics.proto',
      'python/perfetto/trace_processor/metrics.descriptor'),
+    ('protos/perfetto/trace/perfetto_trace.proto',
+     'python/perfetto/prebuilts/perfetto_trace_descriptor.py'),
 ]
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))
@@ -59,6 +62,20 @@ def generate(source, target, protoc_path, check_only):
     s = fdescriptor.read()
     fdescriptor.close()
     os.remove(fdescriptor.name)
+
+    if(target.endswith('.py')):
+       b64_descriptor = base64.b64encode(s)
+       fname_without_suffix = os.path.basename(target)[:-3]
+       content = '%s = %s' % (fname_without_suffix.upper(), b64_descriptor)
+       if check_only:
+         with open(target, 'r') as old:
+           old_content = old.read()
+           if (content != old_content):
+             raise AssertionError('Target {} does not match', target)
+         return
+       with open(target, 'w') as out:
+         out.write(content)
+       return
 
     if check_only:
       with open(target, 'rb') as old:
