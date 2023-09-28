@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82da8864_30124d20",
+        "filename": "src/trace_processor/metrics/sql/android/startup/thread_state_breakdown.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-28T03:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3859225_a43f3c12",
+      "range": {
+        "startLine": 97,
+        "startChar": 75,
+        "endLine": 97,
+        "endChar": 89
+      },
+      "revId": "27d94fb2b2c6f07a2c08c3d001eeecf10c09f2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "486ef9bc_7f740c85",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-27T14:27:27Z",
       "side": 1,
       "message": "Is this a glob or \u003d ?",
+      "range": {
+        "startLine": 103,
+        "startChar": 47,
+        "endLine": 103,
+        "endChar": 51
+      },
+      "revId": "27d94fb2b2c6f07a2c08c3d001eeecf10c09f2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a939cf87_52d95fc2",
+        "filename": "src/trace_processor/metrics/sql/android/startup/thread_state_breakdown.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-09-28T03:19:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "486ef9bc_7f740c85",
       "range": {
         "startLine": 103,
         "startChar": 47,
