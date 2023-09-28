@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56bc105d_7240e9b9",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 12
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-09-28T10:22:43Z",
+      "side": 1,
+      "message": "I don\u0027t have much context about this. BUt imho the right path is to use pkg-config in the ebuild, and pass this down as a GN variable from ebuild to our GN",
+      "parentUuid": "51ce336a_f25a261a",
+      "range": {
+        "startLine": 207,
+        "startChar": 2,
+        "endLine": 207,
+        "endChar": 21
+      },
+      "revId": "80fc3cd017443702d15555485d052c056ea03888",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cdf238b1_f8780b65",
         "filename": "src/ipc/protoc_plugin/BUILD.gn",
         "patchSetId": 12
