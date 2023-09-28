@@ -13,6 +13,9 @@
 // limitations under the License.
 
 import {time} from '../base/time';
+import {Optional} from '../base/utils';
+import {ArrowProps, drawArrow} from '../common/canvas_utils';
+import {featureFlags} from '../common/feature_flags';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
@@ -23,9 +26,6 @@ import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel} from './track_panel';
 
 const TRACK_GROUP_CONNECTION_OFFSET = 5;
-const TRIANGLE_SIZE = 5;
-const CIRCLE_RADIUS = 3;
-const BEZIER_OFFSET = 30;
 
 const CONNECTED_FLOW_HUE = 10;
 const SELECTED_FLOW_HUE = 230;
@@ -37,7 +37,6 @@ const HIGHLIGHTED_FLOW_INTENSITY = 45;
 const FOCUSED_FLOW_INTENSITY = 55;
 const DEFAULT_FLOW_INTENSITY = 70;
 
-type LineDirection = 'LEFT'|'RIGHT'|'UP'|'DOWN';
 type ConnectionType = 'TRACK'|'TRACK_GROUP';
 
 interface TrackPanelInfo {
@@ -66,6 +65,13 @@ function hasId(obj: {}): obj is {id: number} {
 function hasTrackGroupId(obj: {}): obj is {trackGroupId: string} {
   return (obj as {trackGroupId?: string}).trackGroupId !== undefined;
 }
+
+const NEATER_FLOW_ARROWS = featureFlags.register({
+  id: 'neaterFlowArrows',
+  name: 'Neater Flow Arrows',
+  description: 'Improved rendering for flow arrows',
+  defaultValue: false,
+});
 
 export class FlowEventsRendererArgs {
   trackIdToTrackPanel: Map<number, TrackPanelInfo>;
@@ -123,20 +129,22 @@ export class FlowEventsRenderer {
   }
 
   private getYConnection(
-      args: FlowEventsRendererArgs, trackId: number,
-      rect?: SliceRect): {y: number, connection: ConnectionType}|undefined {
+      args: FlowEventsRendererArgs, trackId: number, rect?: SliceRect):
+      Optional<{top: number, bottom: number, connection: ConnectionType}> {
     if (!rect) {
       const y = this.getTrackGroupYCoordinate(args, trackId);
       if (y === undefined) {
         return undefined;
       }
-      return {y, connection: 'TRACK_GROUP'};
+      return {top: y, bottom: y, connection: 'TRACK_GROUP'};
     }
-    const y = (this.getTrackYCoordinate(args, trackId) || 0) + rect.top +
-        rect.height * 0.5;
+    const top = (this.getTrackYCoordinate(args, trackId) || 0) + rect.top;
+    const bottom =
+        (this.getTrackYCoordinate(args, trackId) || 0) + rect.top + rect.height;
 
     return {
-      y: Math.min(Math.max(0, y), args.canvasHeight),
+      top: Math.min(Math.max(0, top), args.canvasHeight),
+      bottom: Math.min(Math.max(0, bottom), args.canvasHeight),
       connection: 'TRACK',
     };
   }
@@ -201,134 +209,59 @@ export class FlowEventsRenderer {
       return;
     }
 
-    let beginDir: LineDirection = 'LEFT';
-    let endDir: LineDirection = 'RIGHT';
-    if (beginYConnection.connection === 'TRACK_GROUP') {
-      beginDir = beginYConnection.y > endYConnection.y ? 'DOWN' : 'UP';
-    }
-    if (endYConnection.connection === 'TRACK_GROUP') {
-      endDir = endYConnection.y > beginYConnection.y ? 'DOWN' : 'UP';
-    }
-
-    const begin = {
-      x: this.getXCoordinate(flow.begin.sliceEndTs),
-      y: beginYConnection.y,
-      dir: beginDir,
-    };
-    const end = {
-      x: this.getXCoordinate(flow.end.sliceStartTs),
-      y: endYConnection.y,
-      dir: endDir,
-    };
     const highlighted = flow.end.sliceId === globals.state.highlightedSliceId ||
         flow.begin.sliceId === globals.state.highlightedSliceId;
     const focused = flow.id === globals.state.focusedFlowIdLeft ||
         flow.id === globals.state.focusedFlowIdRight;
 
-    let intensity = DEFAULT_FLOW_INTENSITY;
-    let width = DEFAULT_FLOW_WIDTH;
+    const opts: Partial<ArrowProps> = {
+      hue,
+      intensity: DEFAULT_FLOW_INTENSITY,
+      width: DEFAULT_FLOW_WIDTH,
+      endCap: 'Arrow',
+      startCap: 'None',
+    };
+
     if (focused) {
-      intensity = FOCUSED_FLOW_INTENSITY;
-      width = FOCUSED_FLOW_WIDTH;
+      opts.intensity = FOCUSED_FLOW_INTENSITY;
+      opts.width = FOCUSED_FLOW_WIDTH;
     }
+
     if (highlighted) {
-      intensity = HIGHLIGHTED_FLOW_INTENSITY;
-    }
-    this.drawFlowArrow(ctx, begin, end, hue, intensity, width);
-  }
-
-  private getDeltaX(dir: LineDirection, offset: number): number {
-    switch (dir) {
-      case 'LEFT':
-        return -offset;
-      case 'RIGHT':
-        return offset;
-      case 'UP':
-        return 0;
-      case 'DOWN':
-        return 0;
-      default:
-        return 0;
-    }
-  }
-
-  private getDeltaY(dir: LineDirection, offset: number): number {
-    switch (dir) {
-      case 'LEFT':
-        return 0;
-      case 'RIGHT':
-        return 0;
-      case 'UP':
-        return -offset;
-      case 'DOWN':
-        return offset;
-      default:
-        return 0;
-    }
-  }
-
-  private drawFlowArrow(
-      ctx: CanvasRenderingContext2D,
-      begin: {x: number, y: number, dir: LineDirection},
-      end: {x: number, y: number, dir: LineDirection}, hue: number,
-      intensity: number, width: number) {
-    const hasArrowHead = Math.abs(begin.x - end.x) > 3 * TRIANGLE_SIZE;
-    const END_OFFSET =
-        (((end.dir === 'RIGHT' || end.dir === 'LEFT') && hasArrowHead) ?
-             TRIANGLE_SIZE :
-             0);
-    const color = `hsl(${hue}, 50%, ${intensity}%)`;
-    // draw curved line from begin to end (bezier curve)
-    ctx.strokeStyle = color;
-    ctx.lineWidth = width;
-    ctx.beginPath();
-    ctx.moveTo(begin.x, begin.y);
-    ctx.bezierCurveTo(
-        begin.x - this.getDeltaX(begin.dir, BEZIER_OFFSET),
-        begin.y - this.getDeltaY(begin.dir, BEZIER_OFFSET),
-        end.x - this.getDeltaX(end.dir, BEZIER_OFFSET + END_OFFSET),
-        end.y - this.getDeltaY(end.dir, BEZIER_OFFSET + END_OFFSET),
-        end.x - this.getDeltaX(end.dir, END_OFFSET),
-        end.y - this.getDeltaY(end.dir, END_OFFSET));
-    ctx.stroke();
-
-    // TODO (andrewbb): probably we should add a parameter 'MarkerType' to be
-    // able to choose what marker we want to draw _before_ the function call.
-    // e.g. triangle, circle, square?
-    if (begin.dir !== 'RIGHT' && begin.dir !== 'LEFT') {
-      // draw a circle if we the line has a vertical connection
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(begin.x, begin.y, 3, 0, 2 * Math.PI);
-      ctx.closePath();
-      ctx.fill();
+      opts.intensity = HIGHLIGHTED_FLOW_INTENSITY;
     }
 
+    const sourceEnd = this.getXCoordinate(flow.begin.sliceEndTs);
+    const sourceStart = this.getXCoordinate(flow.begin.sliceStartTs);
+    const destStart = this.getXCoordinate(flow.end.sliceStartTs);
 
-    if (end.dir !== 'RIGHT' && end.dir !== 'LEFT') {
-      // draw a circle if we the line has a vertical connection
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(end.x, end.y, CIRCLE_RADIUS, 0, 2 * Math.PI);
-      ctx.closePath();
-      ctx.fill();
-    } else if (hasArrowHead) {
-      this.drawArrowHead(end, ctx, color);
+    let arrowStartX = sourceEnd;
+    let arrowStartY = (beginYConnection.bottom + beginYConnection.top) / 2;
+    const arrowEndY = (endYConnection.bottom + endYConnection.top) / 2;
+
+    if (NEATER_FLOW_ARROWS.get()) {
+      if (destStart < sourceEnd) {
+        arrowStartX = Math.max(destStart - 15, sourceStart);
+        if (arrowStartY > arrowEndY) {
+          opts.startDir = 'North';
+          arrowStartY = beginYConnection.top;
+        } else {
+          opts.startDir = 'South';
+          arrowStartY = beginYConnection.bottom;
+        }
+      }
     }
-  }
 
-  private drawArrowHead(
-      end: {x: number; y: number; dir: LineDirection},
-      ctx: CanvasRenderingContext2D, color: string) {
-    const dx = this.getDeltaX(end.dir, TRIANGLE_SIZE);
-    const dy = this.getDeltaY(end.dir, TRIANGLE_SIZE);
-    // draw small triangle
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(end.x, end.y);
-    ctx.lineTo(end.x - dx - dy, end.y + dx - dy);
-    ctx.lineTo(end.x - dx + dy, end.y - dx - dy);
-    ctx.closePath();
-    ctx.fill();
+    if (beginYConnection.connection === 'TRACK_GROUP') {
+      opts.startDir = arrowStartY > arrowEndY ? 'South' : 'North';
+      opts.startCap = 'Circle';
+    }
+
+    if (endYConnection.connection === 'TRACK_GROUP') {
+      opts.endDir = arrowEndY > arrowStartY ? 'South' : 'North';
+      opts.endCap = 'Circle';
+    }
+
+    drawArrow(ctx, arrowStartX, arrowStartY, destStart, arrowEndY, opts);
   }
 }

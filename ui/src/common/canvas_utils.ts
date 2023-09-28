@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {CardinalDirection, Vec2} from '../base/math_utils';
 import {globals} from '../frontend/globals';
 
 export function cropText(str: string, charWidth: number, rectWidth: number) {
@@ -159,4 +160,88 @@ export function drawTrackHoverTooltip(
         textMetrics.fontBoundingBoxDescent + text2Metrics.fontBoundingBoxAscent;
     ctx.fillText(text2, x + paddingPx, y + paddingPx + yOffsetPx);
   }
+}
+
+const TRIANGLE_SIZE = 5;
+const CIRCLE_RADIUS = 3;
+export type CapStyle = 'Arrow'|'Circle'|'None';
+
+export interface ArrowProps {
+  startDir: CardinalDirection;
+  endDir: CardinalDirection;
+  startCap: CapStyle;
+  endCap: CapStyle;
+  hue: number;
+  intensity: number;
+  width: number;
+}
+
+export function drawArrow(
+    ctx: CanvasRenderingContext2D,
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    props: Partial<ArrowProps> = {}) {
+  const {
+    startCap = 'None',
+    endCap = 'Arrow',
+    startDir = 'East',
+    endDir = 'West',
+    hue = 0,
+    intensity = 0,
+    width = 2,
+  } = props;
+  const BEZIER_OFFSET_MAX = 30;
+
+  const color = `hsl(${hue}, 50%, ${intensity}%)`;
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+
+  const start = new Vec2(x1, y1);
+  let end = new Vec2(x2, y2);
+  let dist = start.sub(end).mod();
+
+  if (endCap === 'Arrow' && dist > TRIANGLE_SIZE * 2) {
+    drawArrowHead(ctx, endDir, end.x, end.y, color);
+    end = end.add(Vec2.unitVector(endDir).scale(TRIANGLE_SIZE));
+    dist = start.sub(end).mod();
+  }
+
+  const bezierOffset = Math.min(dist / 2, BEZIER_OFFSET_MAX);
+
+  const knot1 = start.add(Vec2.unitVector(startDir).scale(bezierOffset));
+  const knot2 = end.add(Vec2.unitVector(endDir).scale(bezierOffset));
+
+  // draw curved line from begin to end (bezier curve)
+  ctx.lineWidth = width;
+  ctx.beginPath();
+  ctx.moveTo(start.x, start.y);
+  ctx.bezierCurveTo(knot1.x, knot1.y, knot2.x, knot2.y, end.x, end.y);
+  ctx.stroke();
+
+  if (startCap === 'Circle') {
+    ctx.beginPath();
+    ctx.arc(start.x, start.y, CIRCLE_RADIUS, 0, 2 * Math.PI);
+    ctx.closePath();
+    ctx.fill();
+  }
+}
+function drawArrowHead(
+    ctx: CanvasRenderingContext2D,
+    dir: CardinalDirection,
+    x: number,
+    y: number,
+    color: string) {
+  ctx.fillStyle = color;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(Vec2.unitVector(dir).angle());
+  ctx.beginPath();
+  ctx.moveTo(0, 0);
+  ctx.lineTo(TRIANGLE_SIZE, -TRIANGLE_SIZE);
+  ctx.lineTo(TRIANGLE_SIZE, TRIANGLE_SIZE);
+  ctx.closePath();
+  ctx.fill();
+  ctx.restore();
 }
