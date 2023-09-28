@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de39e6af_5bced0f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-09-28T13:54:34Z",
+      "side": 1,
+      "message": "Is this correct? both CL and the description of the CL seem reasonable but they do not seem related XD",
+      "range": {
+        "startLine": 7,
+        "startChar": 5,
+        "endLine": 8,
+        "endChar": 47
+      },
+      "revId": "4f0abf60b1a4f5fd3b033e3f6654ac2ac73b38e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
