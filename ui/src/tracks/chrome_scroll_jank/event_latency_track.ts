@@ -70,6 +70,11 @@ export class EventLatencyTrack extends
   }
 
   async initSqlTable(tableName: string) {
+    const tableExists = await this.checkTableExists(tableName);
+    if (tableExists) {
+      return;
+    }
+
     const sql =
         `CREATE VIEW ${tableName} AS SELECT * FROM ${this.config.baseTable}`;
 
