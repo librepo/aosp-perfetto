@@ -32,6 +32,7 @@ import {
   numberColumn,
   Table,
   TableData,
+  widgetColumn,
 } from '../../frontend/tables/table';
 import {Timestamp} from '../../frontend/widgets/timestamp';
 import {DetailsShell} from '../../widgets/details_shell';
@@ -47,11 +48,6 @@ import {
   ScrollJankSlice,
 } from './scroll_jank_slice';
 import {ScrollJankV3Track} from './scroll_jank_v3_track';
-
-function widgetColumn<T>(
-    name: string, getter: (t: T) => m.Child): ColumnDescriptor<T> {
-  return new ColumnDescriptor<T>(name, getter);
-}
 
 interface Data {
   // Scroll ID.
