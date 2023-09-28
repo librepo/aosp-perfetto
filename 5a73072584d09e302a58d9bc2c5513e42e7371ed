@@ -87,6 +87,30 @@
       },
       "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84bd946b_42c9f6db",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-09-28T08:45:35Z",
+      "side": 1,
+      "message": "Well spotted Daniele! There was a bit of a layering violation here where we adjusted the size of the inner message, while actually the outer message is the one which needed to be changed.\n\nI\u0027ve implemented Primiano\u0027s suggestion, although it needed to be slightly more complicated because `Finalize()` can be called ahead-of-time for inner messages and we need to remember how many bytes were compacted. I ended up using a union to avoid making stack allocated messages any larger. PTAL.",
+      "parentUuid": "d0d269c6_2a98a51b",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
