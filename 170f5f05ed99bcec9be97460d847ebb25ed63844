@@ -16,6 +16,23 @@
       "message": "Revised SQL per discussion offline yesterday, and updated graph accordingly. Do you mind reviewing again? Thanks!",
       "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "287347e9_e0824c73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-09-29T09:17:11Z",
+      "side": 1,
+      "message": "Friendly ping 😊",
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
