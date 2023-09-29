@@ -86,6 +86,42 @@
       "parentUuid": "1dd09b6c_7569a037",
       "revId": "a093f9ae6c0ae9da4d29f32752ebc3e7e5a192bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ffc025_aa6b53a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-09-29T11:01:57Z",
+      "side": 1,
+      "message": "No, we don\u0027t do this in Chromium. The current implementation are:\n\nPerfetto one: `mach_thread_self` + `thread_info` + `mach_port_deallocate` (3000 ns)\n\nChromium one: `pthread_mach_thread_np` + `thread_info` (2500 ns) - slightly more effective, but still slow.\n\nThe `clock_gettime` impl is 500ns, significantly faster, so I thought it made sense to use `clock_gettime` where possible.\n\nWe can change the Chromium impl as well, but it\u0027s only used in tracing, and tracing will switch to Perfetto SDK eventually, so it won\u0027t affect anything in the end.",
+      "parentUuid": "40473969_d3edeb92",
+      "revId": "a093f9ae6c0ae9da4d29f32752ebc3e7e5a192bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a56b73e_611e65af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-09-29T11:01:57Z",
+      "side": 1,
+      "message": "I saw a similar report on stackoverflow [1] that got resolved eventually. The reason for the discrepancy was that the compiler for M1 optimized more aggressively, so some code that executed on x86 got eliminated on M1. I suspect this might be the reason in the example you provided too. I.e. the compiler realizes that g_result is unused and eliminates the computation code completely. So the actual code being executed is just lots of clock_gettime() syscalls and nothing else. Then the timing makes sense.\n\nI tested the patch on the mac-14-m1-pro-perf bot [2]. Both metrics and traces make total sense, I don\u0027t see any problems there.\n\n[1] https://stackoverflow.com/questions/72987814/clock-gettime-yields-incorrect-results-on-apple-m1-monterey-12-0-1\n[2] https://pinpoint-dot-chromeperf.appspot.com/job/15f9061e360000",
+      "parentUuid": "67d51b8c_9fa2ce39",
+      "revId": "a093f9ae6c0ae9da4d29f32752ebc3e7e5a192bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
