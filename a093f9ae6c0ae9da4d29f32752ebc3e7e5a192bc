@@ -33,6 +33,23 @@
       "message": "Do we already do this in Chromium\u0027s time today? (I could only find the thread_info approach here: https://source.chromium.org/chromium/chromium/src/+/main:base/time/time_apple.mm;drc\u003dba15ffd71335c75897f4bd8501b3c8ed00a284da;l\u003d90)\n\nDo you think it would make sense to change Chromium\u0027s impl as well, to make it more efficient?",
       "revId": "a093f9ae6c0ae9da4d29f32752ebc3e7e5a192bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b95f9551_a6354b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-29T08:38:29Z",
+      "side": 1,
+      "message": "Actually, can you link to some background that explains that CLOCK_THREAD_CPUTIME_ID works well on OSX from the version you mention?",
+      "revId": "a093f9ae6c0ae9da4d29f32752ebc3e7e5a192bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
