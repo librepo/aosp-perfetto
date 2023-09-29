@@ -193,7 +193,7 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
   //    statement for the last valid statement.
   std::optional<SqliteEngine::PreparedStatement> res;
   ExecutionStats stats;
-  PerfettoSqlParser parser(std::move(sql_source));
+  PerfettoSqlParser parser(std::move(sql_source), &macros_);
   while (parser.Next()) {
     std::optional<SqlSource> source;
     if (auto* cf = std::get_if<PerfettoSqlParser::CreateFunction>(
@@ -211,6 +211,11 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
                    &parser.statement())) {
       RETURN_IF_ERROR(ExecuteInclude(*include, parser));
       source = RewriteToDummySql(parser.statement_sql());
+    } else if (auto* macro = std::get_if<PerfettoSqlParser::CreateMacro>(
+                   &parser.statement())) {
+      auto sql = macro->sql;
+      RETURN_IF_ERROR(RegisterMacro(std::move(*macro)));
+      source = RewriteToDummySql(sql);
     } else {
       // If none of the above matched, this must just be an SQL statement
       // directly executable by SQLite.
@@ -566,6 +571,21 @@ base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
       "CREATE VIRTUAL TABLE %s USING runtime_table_function", fn_name.c_str());
   return cf.sql.RewriteAllIgnoreExisting(
       SqlSource::FromTraceProcessorImplementation(create.ToStdString()));
+}
+
+base::Status PerfettoSqlEngine::RegisterMacro(
+    PerfettoSqlPreprocessor::Macro macro) {
+  if (auto it = macros_.Find(macro.name.sql()); it) {
+    if (!macro.replace) {
+      return base::ErrStatus("Macro named %s already exists",
+                             macro.name.sql().c_str());
+    }
+    *it = std::move(macro);
+    return base::OkStatus();
+  }
+  auto it_and_inserted = macros_.Insert(macro.name.sql(), std::move(macro));
+  PERFETTO_CHECK(it_and_inserted.second);
+  return base::OkStatus();
 }
 
 RuntimeTableFunction::State* PerfettoSqlEngine::GetRuntimeTableFunctionState(
