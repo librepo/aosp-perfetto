@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a768d1_b34c638d",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "It\u0027s a local function not a public one so I think it\u0027s fine in that context",
+      "parentUuid": "bb591187_db920775",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 52
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0889890a_f0bef22f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-09-29T13:23:26Z",
       "side": 1,
       "message": "Can you explain it? 2 uint64_ts?",
+      "range": {
+        "startLine": 63,
+        "startChar": 47,
+        "endLine": 63,
+        "endChar": 52
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5f53081_adea014a",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0889890a_f0bef22f",
       "range": {
         "startLine": 63,
         "startChar": 47,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e25488da_40d92e29",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Commented previously.",
+      "parentUuid": "24fc283d_a58e7600",
+      "range": {
+        "startLine": 148,
+        "startChar": 14,
+        "endLine": 148,
+        "endChar": 44
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0f5a9b85_6b231689",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-09-29T13:23:26Z",
       "side": 1,
       "message": "\"... substituted, such as macros or function inlining.\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 53
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a60a2363_a693dee3",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f5a9b85_6b231689",
       "range": {
         "startLine": 35,
         "startChar": 14,
@@ -139,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6d74e3_edb56388",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b741c9e_431cef62",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 10
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c4765cc_ffced6b3",
@@ -152,6 +272,30 @@
       "writtenOn": "2023-09-29T13:23:26Z",
       "side": 1,
       "message": "Can you add a small comment to this and following function?",
+      "range": {
+        "startLine": 167,
+        "startChar": 16,
+        "endLine": 167,
+        "endChar": 27
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e00e9ce_aa6c3ffa",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c4765cc_ffced6b3",
       "range": {
         "startLine": 167,
         "startChar": 16,
@@ -185,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a32aa85_6616f41a",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75e7ece8_fa95f412",
+      "range": {
+        "startLine": 172,
+        "startChar": 6,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9abc4182_2a203efe",
@@ -198,6 +366,30 @@
       "writtenOn": "2023-09-29T13:23:26Z",
       "side": 1,
       "message": "an",
+      "range": {
+        "startLine": 192,
+        "startChar": 13,
+        "endLine": 192,
+        "endChar": 14
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46818ef7_0cdcfe9e",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9abc4182_2a203efe",
       "range": {
         "startLine": 192,
         "startChar": 13,
@@ -231,6 +423,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d833fc2_d091bd60",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85b408cf_38cdd2df",
+      "range": {
+        "startLine": 199,
+        "startChar": 50,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c030cd0_7ac7b4be",
@@ -244,6 +460,30 @@
       "writtenOn": "2023-09-29T13:23:26Z",
       "side": 1,
       "message": "Isn\u0027t it better to create an additional struct for start and end and have original_offset and rewritten_offset or something of this kind?",
+      "range": {
+        "startLine": 202,
+        "startChar": 13,
+        "endLine": 202,
+        "endChar": 31
+      },
+      "revId": "6d519c1aa95a9f1cffbe942f806007acfd24fc9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f26e22f4_7e012c83",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:40:32Z",
+      "side": 1,
+      "message": "Arguable, given it\u0027s only used twice I don\u0027t think it\u0027s worth it on the balance of affairs.",
+      "parentUuid": "1c030cd0_7ac7b4be",
       "range": {
         "startLine": 202,
         "startChar": 13,
