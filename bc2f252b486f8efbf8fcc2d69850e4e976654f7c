@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7732ba17_350e6ce8",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-09-29T13:27:20Z",
+      "side": 1,
+      "message": "Isn\u0027t it more like `Reset`?",
+      "range": {
+        "startLine": 139,
+        "startChar": 21,
+        "endLine": 139,
+        "endChar": 45
+      },
+      "revId": "bc2f252b486f8efbf8fcc2d69850e4e976654f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
