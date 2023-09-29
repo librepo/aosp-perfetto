@@ -16,25 +16,28 @@
 #define INCLUDE_PERFETTO_TRACE_PROCESSOR_METATRACE_CONFIG_H_
 
 #include <cstddef>
+#include <cstdint>
 
 namespace perfetto {
 namespace trace_processor {
 namespace metatrace {
 
-enum MetatraceCategories {
-  TOPLEVEL = 1 << 0,
-  QUERY = 1 << 1,
-  FUNCTION = 1 << 2,
+enum MetatraceCategories : uint32_t {
+  QUERY_TOPLEVEL = 1 << 0,
+  QUERY_DETAILED = 1 << 1,
+  FUNCTION_CALL = 1 << 2,
   DB = 1 << 3,
+  API = 1 << 4,
 
   NONE = 0,
-  ALL = TOPLEVEL | QUERY | FUNCTION | DB,
+  ALL = QUERY_TOPLEVEL | QUERY_DETAILED | FUNCTION_CALL | DB | API,
 };
 
 struct MetatraceConfig {
   MetatraceConfig();
 
-  MetatraceCategories categories = MetatraceCategories::TOPLEVEL;
+  MetatraceCategories categories = static_cast<MetatraceCategories>(
+      MetatraceCategories::QUERY_TOPLEVEL | MetatraceCategories::API);
   // Requested buffer size. The implemenation may choose to allocate a larger
   // buffer size for efficiency.
   size_t override_buffer_size = 0;
