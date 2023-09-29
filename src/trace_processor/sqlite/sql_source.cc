@@ -60,6 +60,26 @@ std::pair<uint32_t, uint32_t> GetLineAndColumnForOffset(const std::string& sql,
                         static_cast<uint32_t>(new_column));
 }
 
+std::pair<std::string, size_t> SqlContextAndCaretPos(const std::string& sql,
+                                                     uint32_t offset) {
+  PERFETTO_DCHECK(offset <= sql.size());
+  size_t start_idx = offset - std::min<size_t>(128ul, offset);
+  if (offset > 0) {
+    size_t prev_nl = sql.rfind('\n', offset - 1);
+    if (prev_nl != std::string::npos) {
+      start_idx = std::max(prev_nl + 1, start_idx);
+    }
+  }
+
+  size_t end_idx = std::min<size_t>(offset + 128ul, sql.size());
+  size_t next_nl = sql.find('\n', offset);
+  if (next_nl != std::string::npos) {
+    end_idx = std::min(next_nl, end_idx);
+  }
+  return std::make_pair(sql.substr(start_idx, end_idx - start_idx),
+                        offset - start_idx);
+}
+
 }  // namespace
 
 SqlSource::SqlSource() = default;
@@ -112,7 +132,7 @@ std::string SqlSource::AsTracebackForSqliteOffset(
 #else
   PERFETTO_CHECK(offset <= sql().size());
 #endif
-  return root_.AsTraceback(offset);
+  return AsTraceback(offset);
 }
 
 SqlSource SqlSource::Substr(uint32_t offset, uint32_t len) const {
@@ -150,11 +170,9 @@ std::string SqlSource::ApplyRewrites(const std::string& original_sql,
 std::string SqlSource::Node::AsTraceback(uint32_t rewritten_offset) const {
   PERFETTO_CHECK(rewritten_offset <= rewritten_sql.size());
   uint32_t original_offset = RewrittenOffsetToOriginalOffset(rewritten_offset);
-  std::optional<uint32_t> maybe_rewrite =
-      RewriteForOriginalOffset(original_offset);
   std::string res = SelfTraceback(original_offset);
-  if (maybe_rewrite) {
-    const Rewrite& rewrite = rewrites[*maybe_rewrite];
+  if (auto opt_idx = RewriteForOriginalOffset(original_offset); opt_idx) {
+    const Rewrite& rewrite = rewrites[*opt_idx];
     PERFETTO_CHECK(rewritten_offset >= rewrite.rewritten_sql_start);
     PERFETTO_CHECK(rewritten_offset < rewrite.rewritten_sql_end);
     res.append(rewrite.rewrite_node.AsTraceback(rewritten_offset -
@@ -164,23 +182,8 @@ std::string SqlSource::Node::AsTraceback(uint32_t rewritten_offset) const {
 }
 
 std::string SqlSource::Node::SelfTraceback(uint32_t original_offset) const {
-  PERFETTO_DCHECK(original_offset <= original_sql.size());
-  size_t start_idx = original_offset - std::min<size_t>(128ul, original_offset);
-  if (original_offset > 0) {
-    size_t prev_nl = original_sql.rfind('\n', original_offset - 1);
-    if (prev_nl != std::string::npos) {
-      start_idx = std::max(prev_nl + 1, start_idx);
-    }
-  }
-
-  size_t end_idx =
-      std::min<size_t>(original_offset + 128ul, original_sql.size());
-  size_t next_nl = original_sql.find('\n', original_offset);
-  if (next_nl != std::string::npos) {
-    end_idx = std::min(next_nl, end_idx);
-  }
-  size_t caret_pos = original_offset - start_idx;
-
+  auto [o_context, o_caret_pos] =
+      SqlContextAndCaretPos(original_sql, original_offset);
   std::string header;
   if (include_traceback_header) {
     header = "Traceback (most recent call last):\n";
@@ -188,11 +191,10 @@ std::string SqlSource::Node::SelfTraceback(uint32_t original_offset) const {
 
   auto line_and_col =
       GetLineAndColumnForOffset(original_sql, line, col, original_offset);
-  std::string sql_segment = original_sql.substr(start_idx, end_idx - start_idx);
-  std::string caret = std::string(caret_pos, ' ') + "^";
+  std::string caret = std::string(o_caret_pos, ' ') + "^";
   base::StackString<1024> str("%s  %s line %u col %u\n    %s\n    %s\n",
                               header.c_str(), name.c_str(), line_and_col.first,
-                              line_and_col.second, sql_segment.c_str(),
+                              line_and_col.second, o_context.c_str(),
                               caret.c_str());
   return str.ToStdString();
 }
