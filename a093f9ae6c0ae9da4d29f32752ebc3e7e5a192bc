@@ -68,6 +68,24 @@
       "parentUuid": "b95f9551_a6354b90",
       "revId": "a093f9ae6c0ae9da4d29f32752ebc3e7e5a192bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67d51b8c_9fa2ce39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-09-29T08:40:45Z",
+      "side": 1,
+      "message": "This makes me a bit worried: https://developer.apple.com/forums/thread/711929\n\nDid you test on M1 that the returned values make sense?",
+      "parentUuid": "1dd09b6c_7569a037",
+      "revId": "a093f9ae6c0ae9da4d29f32752ebc3e7e5a192bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
