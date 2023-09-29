@@ -162,7 +162,7 @@ class SqlSource {
     std::string rewritten_sql;
 
     std::string AsTraceback(uint32_t rewritten_offset) const;
-    std::string SelfTraceback(uint32_t original_offset) const;
+    std::string SelfTraceback(uint32_t rewritten_offset) const;
     Node Substr(uint32_t rewritten_offset, uint32_t rewritten_len) const;
 
     bool IsRewritten() const {
