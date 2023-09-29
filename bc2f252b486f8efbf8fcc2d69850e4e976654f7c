@@ -22,6 +22,30 @@
       },
       "revId": "bc2f252b486f8efbf8fcc2d69850e4e976654f7c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a94f3d61_c5a00add",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-09-29T13:43:47Z",
+      "side": 1,
+      "message": "Not really. We could technically split this up into two functions (Reset and RewriteAll) but given they are only every used at the same time, it doesn\u0027t make sense to do that.",
+      "parentUuid": "7732ba17_350e6ce8",
+      "range": {
+        "startLine": 139,
+        "startChar": 21,
+        "endLine": 139,
+        "endChar": 45
+      },
+      "revId": "bc2f252b486f8efbf8fcc2d69850e4e976654f7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
