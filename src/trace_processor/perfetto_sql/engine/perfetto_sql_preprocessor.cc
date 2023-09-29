@@ -26,8 +26,10 @@
 namespace perfetto {
 namespace trace_processor {
 
-PerfettoSqlPreprocessor::PerfettoSqlPreprocessor(SqlSource source)
-    : global_tokenizer_(std::move(source)) {}
+PerfettoSqlPreprocessor::PerfettoSqlPreprocessor(
+    SqlSource source,
+    const base::FlatHashMap<std::string, Macro>* macros)
+    : global_tokenizer_(std::move(source)), macros_(macros) {}
 
 bool PerfettoSqlPreprocessor::NextStatement() {
   PERFETTO_CHECK(status_.ok());
@@ -47,8 +49,148 @@ bool PerfettoSqlPreprocessor::NextStatement() {
 
   SqlSource stmt =
       global_tokenizer_.Substr(tok, global_tokenizer_.NextTerminal());
-  statement_ = std::move(stmt);
-  return true;
+  auto stmt_or = RewriteInternal(stmt, {});
+  if (stmt_or.ok()) {
+    statement_ = std::move(*stmt_or);
+    return true;
+  }
+  status_ = stmt_or.status();
+  return false;
+}
+
+base::StatusOr<SqlSource> PerfettoSqlPreprocessor::RewriteInternal(
+    const SqlSource& source,
+    const std::unordered_map<std::string, SqlSource>& outer_args) {
+  SqlSource::Rewriter rewriter(source);
+  SqliteTokenizer tokenizer(source);
+  for (SqliteTokenizer::Token tok = tokenizer.NextNonWhitespace(), prev;;
+       prev = tok, tok = tokenizer.NextNonWhitespace()) {
+    if (tok.IsTerminal()) {
+      break;
+    }
+    if (tok.token_type == SqliteTokenType::TK_VARIABLE &&
+        !seen_macros_.empty()) {
+      PERFETTO_CHECK(tok.str.size() >= 2);
+      if (tok.str[0] != '$') {
+        return ErrorAtToken(tokenizer, tok, "Variables must start with $");
+      }
+      auto arg_it = outer_args.find(std::string(tok.str.substr(1)));
+      if (arg_it == outer_args.end()) {
+        return ErrorAtToken(tokenizer, tok, "Variable not found");
+      }
+      tokenizer.RewriteToken(rewriter, tok, arg_it->second);
+      continue;
+    }
+    if (tok.token_type != SqliteTokenType::TK_ILLEGAL || tok.str != "!") {
+      continue;
+    }
+    if (prev.token_type == SqliteTokenType::TK_VARIABLE) {
+      // TODO(290185551): add a link to macro documentation.
+      return ErrorAtToken(tokenizer, prev,
+                          "Macro name cannot contain a variable");
+    }
+    if (prev.token_type != SqliteTokenType::TK_ID) {
+      // TODO(290185551): add a link to macro documentation.
+      return ErrorAtToken(tokenizer, prev, "Macro invocation is invalid");
+    }
+
+    // Get the opening left parenthesis.
+    tok = tokenizer.NextNonWhitespace();
+    if (tok.token_type != SqliteTokenType::TK_LP) {
+      // TODO(290185551): add a link to macro documentation.
+      return ErrorAtToken(tokenizer, tok,
+                          "( expected to open macro invocation");
+    }
+
+    std::string macro_name(prev.str);
+    Macro* macro = macros_->Find(macro_name);
+    if (!macro) {
+      // TODO(290185551): add a link to macro documentation.
+      base::StackString<1024> err("Macro %s does not exist",
+                                  macro_name.c_str());
+      return ErrorAtToken(tokenizer, prev, err.c_str());
+    }
+
+    if (seen_macros_.count(macro_name)) {
+      // TODO(290185551): add a link to macro documentation.
+      return ErrorAtToken(tokenizer, prev,
+                          "Macros cannot be recursive or mutually recursive");
+    }
+
+    // Get the macro args.
+    std::unordered_map<std::string, SqlSource> inner_args;
+    std::optional<SqliteTokenizer::Token> arg_start;
+    auto add_arg = [this, &arg_start, &inner_args, &outer_args, &tokenizer](
+                       Macro* macro, const SqliteTokenizer::Token& tok) {
+      if (macro->args.size() <= inner_args.size()) {
+        // TODO(lalitm): add a link to macro documentation.
+        return ErrorAtToken(tokenizer, tok, "Macro invoked with too many args");
+      }
+
+      base::StatusOr<SqlSource> res =
+          RewriteInternal(tokenizer.Substr(*arg_start, tok), outer_args);
+      RETURN_IF_ERROR(res.status());
+      inner_args.emplace(macro->args[inner_args.size()], *res);
+      arg_start = std::nullopt;
+      return base::OkStatus();
+    };
+    uint32_t nested_parens = 0;
+    for (tok = tokenizer.NextNonWhitespace();;
+         tok = tokenizer.NextNonWhitespace()) {
+      if (tok.IsTerminal()) {
+        if (tok.token_type == SqliteTokenType::TK_SEMI) {
+          // TODO(290185551): add a link to macro documentation.
+          return ErrorAtToken(tokenizer, tok,
+                              "Semi-colon is not allowed in macro invocation");
+        }
+        // TODO(290185551): add a link to macro documentation.
+        return ErrorAtToken(tokenizer, tok, "Macro invocation not complete");
+      }
+
+      if (tok.token_type == SqliteTokenType::TK_RP) {
+        if (nested_parens-- == 0) {
+          if (arg_start) {
+            RETURN_IF_ERROR(add_arg(macro, tok));
+          }
+          break;
+        }
+        continue;
+      }
+
+      if (nested_parens == 0 && tok.token_type == SqliteTokenType::TK_COMMA) {
+        if (!arg_start) {
+          // TODO(290185551): add a link to macro documentation.
+          return ErrorAtToken(tokenizer, tok, "Macro arg is empty");
+        }
+        RETURN_IF_ERROR(add_arg(macro, tok));
+        continue;
+      }
+
+      if (!arg_start) {
+        arg_start = tok;
+      }
+
+      if (tok.token_type == SqliteTokenType::TK_LP) {
+        nested_parens++;
+        continue;
+      }
+    }
+
+    if (inner_args.size() < macro->args.size()) {
+      // TODO(lalitm): add a link to macro documentation.
+      return ErrorAtToken(tokenizer, tok, "Macro invoked with too few args");
+    }
+    PERFETTO_CHECK(inner_args.size() == macro->args.size());
+
+    seen_macros_.emplace(macro->name.sql());
+    auto source_or = RewriteInternal(macro->sql, inner_args);
+    RETURN_IF_ERROR(source_or.status());
+    seen_macros_.erase(macro->name.sql());
+
+    tokenizer.Rewrite(rewriter, prev, tok, std::move(*source_or),
+                      SqliteTokenizer::EndToken::kInclusive);
+  }
+  return std::move(rewriter).Build();
 }
 
 base::Status PerfettoSqlPreprocessor::ErrorAtToken(

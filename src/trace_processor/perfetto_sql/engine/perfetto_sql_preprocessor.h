@@ -46,7 +46,9 @@ class PerfettoSqlPreprocessor {
   };
 
   // Creates a preprocessor acting on the given SqlSource.
-  explicit PerfettoSqlPreprocessor(SqlSource);
+  explicit PerfettoSqlPreprocessor(
+      SqlSource,
+      const base::FlatHashMap<std::string, Macro>*);
 
   // Preprocesses the next SQL statement. Returns true if a statement was
   // successfully preprocessed and false if EOF was reached or the statement was
@@ -71,7 +73,13 @@ class PerfettoSqlPreprocessor {
                             const SqliteTokenizer::Token& token,
                             const char* error);
 
+  base::StatusOr<SqlSource> RewriteInternal(
+      const SqlSource&,
+      const std::unordered_map<std::string, SqlSource>& args);
+
   SqliteTokenizer global_tokenizer_;
+  const base::FlatHashMap<std::string, Macro>* macros_ = nullptr;
+  std::unordered_set<std::string> seen_macros_;
   std::optional<SqlSource> statement_;
   base::Status status_;
 };
