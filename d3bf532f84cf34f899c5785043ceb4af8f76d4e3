@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58d1192_26a290f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1170536
+      },
+      "writtenOn": "2023-09-30T22:06:17Z",
+      "side": 1,
+      "message": "I\u0027ve been having a lot of problems recording in desktop in the past month or so. \nThe extension will be installed and not detected.\n\nAnd also the link to open CWS creates a new tab but doesn\u0027t navigate. There was extra whitespace so that\u0027s probably the problem for that. \n(Weirdly the blame for this whitespace goes back 4 years.. maybe the new CWS got rid of a redirect? very odd. anyway....)\n\nptal :)",
+      "revId": "d3bf532f84cf34f899c5785043ceb4af8f76d4e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
