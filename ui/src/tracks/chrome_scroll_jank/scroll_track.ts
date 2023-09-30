@@ -82,7 +82,7 @@ export async function addTopLevelScrollTrack(engine: Engine):
     tracksToAdd: [],
   };
 
-  await engine.query(`SELECT IMPORT('chrome.chrome_scrolls')`);
+  await engine.query(`INCLUDE PERFETTO MODULE chrome.chrome_scrolls`);
 
   result.tracksToAdd.push({
     id: uuidv4(),
