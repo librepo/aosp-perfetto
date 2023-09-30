@@ -512,7 +512,7 @@ class TablesSched(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('sched_wakeup_trace.atr'),
         query="""
-        SELECT IMPORT('experimental.thread_executing_span');
+        INCLUDE PERFETTO MODULE experimental.thread_executing_span;
         SELECT
           ts,
           dur,
@@ -545,7 +545,7 @@ class TablesSched(TestSuite):
     return DiffTestBlueprint(
         trace=DataPath('sched_wakeup_trace.atr'),
         query="""
-        SELECT IMPORT('experimental.thread_executing_span');
+        INCLUDE PERFETTO MODULE experimental.thread_executing_span;
         SELECT
           ts,
           dur,

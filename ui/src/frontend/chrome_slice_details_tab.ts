@@ -99,7 +99,7 @@ const ITEMS: ContextMenuItem[] = [
     run: (slice: SliceDetails) => {
       const engine = getEngine();
       if (engine === undefined) return;
-      runQuery(`SELECT IMPORT('android.binder');`, engine)
+      runQuery(`INCLUDE PERFETTO MODULE android.binder;`, engine)
           .then(
               () => addDebugTrack(
                   engine,

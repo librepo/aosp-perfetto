@@ -68,7 +68,7 @@ class PerfettoSql(TestSuite):
         }
         """),
         query="""
-        SELECT IMPORT('common.timestamps');
+        INCLUDE PERFETTO MODULE common.timestamps;
 
         SELECT TRACE_START();
         """,
@@ -148,7 +148,7 @@ class PerfettoSql(TestSuite):
         }
         """),
         query="""
-        SELECT IMPORT('common.timestamps');
+        INCLUDE PERFETTO MODULE common.timestamps;
         INCLUDE PERFETTO MODULE common.timestamps;
 
         SELECT TRACE_START();
