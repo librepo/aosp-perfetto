@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38edea4a_1f660317",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-02T14:32:41Z",
+      "side": 1,
+      "message": "PTAL. I added some of the fields we are planning to add in the short term. \n\nCamillo is there anything else you think will be needed in the short med term future? I want to make sure we have a way to fit them into this schema.",
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

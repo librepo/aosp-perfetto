@@ -195,6 +195,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9e8702_30287c76",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-02T14:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63669d7e_af3d1a04",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f7d185_e4962693",
@@ -397,6 +421,30 @@
       "side": 1,
       "message": "SG to fix this in a followup CL.",
       "parentUuid": "513a883b_9af6b55c",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 52
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1612f39_0cc5adc0",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-02T14:32:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dab14ceb_85c8c4ae",
       "range": {
         "startLine": 225,
         "startChar": 0,
