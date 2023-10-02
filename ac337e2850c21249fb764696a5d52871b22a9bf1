@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1788ea6_6a40c8cc",
+        "filename": "src/shared_lib/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-02T14:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04acae73_8ef273ef",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "ac337e2850c21249fb764696a5d52871b22a9bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1631ba64_187d4e08",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-02T12:38:48Z",
       "side": 1,
       "message": "minor: this has the potential of getting stuck in the loop if a varint isn\u0027t well-formed, since `PerfettoPbParseVarInt` will return the initial read_ptr without making progress.",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 14
+      },
+      "revId": "ac337e2850c21249fb764696a5d52871b22a9bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab8dd0b_c3e68613",
+        "filename": "src/shared_lib/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-02T14:26:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1631ba64_187d4e08",
       "range": {
         "startLine": 238,
         "startChar": 6,
