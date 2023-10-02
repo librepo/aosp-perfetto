@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32e89940_69a5a9fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-02T13:07:23Z",
+      "side": 1,
+      "message": "There are a couple of questions regarding further extending the proto. I had most of those in mind but did want to keep them out for now as the importer code does not use them (yet). But on the other hand adding them probably helps make sure that the proto schema is future proof at least for the use cases that we have in mind. \n\nSo I am going to go ahead and add all those. Please let me know if there is any other info you think should be added too.",
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d8824ed_2fbd1d76",
@@ -31,6 +48,30 @@
       "writtenOn": "2023-10-02T12:55:14Z",
       "side": 1,
       "message": "adding a source string here in the future will be easy, right?\nThe script likely needs a col / line as well (for inline scripts in html)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9127eda4_6bb454e6",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-02T13:07:23Z",
+      "side": 1,
+      "message": "Yes adding fields is easy. Source string was one of the ones I had in mind.",
+      "parentUuid": "6d8824ed_2fbd1d76",
       "range": {
         "startLine": 23,
         "startChar": 0,
@@ -89,6 +130,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b70d4d28_9d372d4b",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-02T13:07:23Z",
+      "side": 1,
+      "message": "This is not really used yet, so maybe I should remove it to avoid confusion.\n\nThis is the exactly that source-position information. This message is used as a repeated field in V8CodeLoad::debug_info",
+      "parentUuid": "32f7d185_e4962693",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c08aa7c8_97d770e4",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 2
@@ -123,6 +188,30 @@
       "writtenOn": "2023-10-02T12:55:14Z",
       "side": 1,
       "message": "q: optional \u003d\u003d this doesn\u0027t necessary require a V8Function?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e1cf5d6_1f4464cb",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-02T13:07:23Z",
+      "side": 1,
+      "message": "Well all fields are optional, but yes, this field could be absent. I\u0027ll update the comment.",
+      "parentUuid": "bac7a83f_c50afc65",
       "range": {
         "startLine": 92,
         "startChar": 0,
