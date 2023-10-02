@@ -16,6 +16,92 @@
       "message": "PTAL. I added some of the fields we are planning to add in the short term. \n\nCamillo is there anything else you think will be needed in the short med term future? I want to make sure we have a way to fit them into this schema.",
       "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b64a021_1e954ffa",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T15:00:10Z",
+      "side": 1,
+      "message": "Do you think it would make sense to track the V8Code objects through their moves?\nCurrently we will create a new one every time its location changes and we have no way of knowing which ones are the same (not sure this will ever become relevant).\n\nWould somethinng like `optional uint64 previous_iid` make sense?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "963e4d57_21661bd5",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T15:00:10Z",
+      "side": 1,
+      "message": "dumb question: There is no type on \"foregin-keys\" in proto schemas?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 34
+      },
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f70ce1_f1408696",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T15:00:10Z",
+      "side": 1,
+      "message": "`native_code` \u003d\u003e `instructions`?\nI\u0027m not sure if that\u0027s any better, but `native_code` can be both bytecode and actually native instructions here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff60307f_602b01e6",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T15:00:10Z",
+      "side": 1,
+      "message": "Just to confirm, you\u0027re converting this to absolute instruction addresses?\n\nMaybe `code_addr` \u003d\u003e `instruction_addr` is slighty more intuitive? WDYT?",
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
