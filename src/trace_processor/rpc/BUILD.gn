@@ -32,6 +32,7 @@ source_set("rpc") {
     "..:lib",
     "..:metatrace",
     "../../../gn:default_deps",
+    "../../../include/perfetto/ext/trace_processor/rpc:query_result_serializer",
     "../../../include/perfetto/trace_processor",
     "../../../protos/perfetto/trace_processor:zero",
     "../../base",

@@ -39,6 +39,7 @@ source_set("sources") {
   deps = [
     "../../gn:default_deps",
     "../../include/perfetto/ext/bigtrace",
+    "../../include/perfetto/ext/trace_processor/rpc:query_result_serializer",
     "../../protos/perfetto/bigtrace:lite",
     "../base",
     "../base/threading",
