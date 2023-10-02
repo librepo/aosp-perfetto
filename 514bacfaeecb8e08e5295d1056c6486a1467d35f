@@ -173,6 +173,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63669d7e_af3d1a04",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T13:25:12Z",
+      "side": 1,
+      "message": "// v8 function: \n// - Corresponds to a SharedFunctionInfo for JavaScript functions\n// - This is also used for naming V8 builtins",
+      "parentUuid": "126b327a_bcbb722f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "32f7d185_e4962693",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 2
@@ -208,6 +232,30 @@
       "side": 1,
       "message": "This is not really used yet, so maybe I should remove it to avoid confusion.\n\nThis is the exactly that source-position information. This message is used as a repeated field in V8CodeLoad::debug_info",
       "parentUuid": "32f7d185_e4962693",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4916336_d7cfd5ac",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T13:25:12Z",
+      "side": 1,
+      "message": "👍 ups, I misread `repeated` as `optional` which confused me :P\nSo this is fine to keep IMO.",
+      "parentUuid": "b70d4d28_9d372d4b",
       "range": {
         "startLine": 36,
         "startChar": 0,
@@ -288,6 +336,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "778e3751_b46b8d7d",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T13:25:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "4e1cf5d6_1f4464cb",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "513a883b_9af6b55c",
@@ -301,6 +373,30 @@
       "writtenOn": "2023-09-28T21:37:51Z",
       "side": 1,
       "message": "Not super happy about this... This whole class could probably use a good refactor so I don\u0027t need to resort to this. Moreover I\u0027ll need to somehow tell this tracker that some code got deallocated and it should invalidate cached values. But this patch is already big enough.",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 226,
+        "endChar": 52
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab14ceb_85c8c4ae",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T13:25:12Z",
+      "side": 1,
+      "message": "SG to fix this in a followup CL.",
+      "parentUuid": "513a883b_9af6b55c",
       "range": {
         "startLine": 225,
         "startChar": 0,
