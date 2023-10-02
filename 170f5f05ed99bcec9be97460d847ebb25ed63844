@@ -33,6 +33,299 @@
       "message": "Friendly ping 😊",
       "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b913c70_07a45188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8edc2da3_a8f774c5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "Should this be \"page\" or \"viewport\" size?",
+      "range": {
+        "startLine": 24,
+        "startChar": 33,
+        "endLine": 24,
+        "endChar": 39
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a42ccd38_baf50cd2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "Not really related to this patch, but these two sentences together give me a pause: are we actually recording the \"original\" deltas, given that we emit this values after scaling in TranslateAndScaleWebInputEvent?",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ffa64a9_3f80bce6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "feels like the end of the sentence is missing?",
+      "range": {
+        "startLine": 81,
+        "startChar": 56,
+        "endLine": 81,
+        "endChar": 66
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf00f9de_ff48dc64",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "nit: WDYT about \"scroll_update_coalesce_info\"? (as it doesn\u0027t have information about coalesced updates, but the info about what is coalesced with what).",
+      "range": {
+        "startLine": 82,
+        "startChar": 40,
+        "endLine": 82,
+        "endChar": 45
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bab91148_e270187a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "Do we really need ts here? I would expect the timestamp of \"WebCoalescedInputEvent::CoalesceWith\" event to be not particularly meaningful?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 5
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d87617d_08a93c99",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "I would say something like \"this allows us to get the scaled coordinates for all of the input events\" (and maybe mention that we can\u0027t just use the original input coordinates due to scaling).",
+      "range": {
+        "startLine": 93,
+        "startChar": 68,
+        "endLine": 94,
+        "endChar": 57
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18397acc_3af9b804",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "I noticed that this join is quite expensiv (as it scans slice table recursively). Probably materialising the views above would help?",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 9
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c81bf4c4_997bd560",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "I would actually extract the ids from args here: just don\u0027t merge them here into a single string, as we can always GROUP BY scroll_update_id later: having a table with scroll_update_id / frame_id columns, where there are multiple rows with the same scroll_update_id is OK.\n\nP. S. I would actually recommend exporting this table a public stdlib table.",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc210514_b96f7293",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "Hm, do we actually need to specify the `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW` here?",
+      "range": {
+        "startLine": 165,
+        "startChar": 32,
+        "endLine": 165,
+        "endChar": 37
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8401e2_02e5a0a1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "We probably don\u0027t need to call sqlValueToString here, as we know the argument to be a string.",
+      "range": {
+        "startLine": 276,
+        "startChar": 10,
+        "endLine": 276,
+        "endChar": 65
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1dbc1e6_bce56da6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_details_panel.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "a) you might want to take the absolute value here.\nb) it might be a good idea to take the sum of absolute values of per-frame deltas to account for the cases when we scroll up and down.",
+      "range": {
+        "startLine": 290,
+        "startChar": 10,
+        "endLine": 290,
+        "endChar": 59
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41323c2a_cc41ceea",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_track.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:11:21Z",
+      "side": 1,
+      "message": "`INCLUDE PERFETTO MODULE chrome.chrome_scrolls`? (yeah, we have a new syntax for this).",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 43
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
