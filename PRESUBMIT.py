@@ -247,7 +247,7 @@ def CheckBinaryDescriptors(input_api, output_api):
   if input_api.is_windows:
     return []
 
-  tool = 'tools/gen_binary_descriptors'
+  tool = 'tools/gen_binary_descriptors.py'
 
   def file_filter(x):
     return input_api.FilterSourceFile(

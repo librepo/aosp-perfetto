@@ -96,7 +96,7 @@ package perfetto.protos;
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 95.
+// Next id: 96.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -319,4 +319,9 @@ message TracePacket {
   // being present for a particular sequence does not necessarily imply data
   // loss.
   optional bool first_packet_on_sequence = 87;
+
+  // The trace was synthetically modified i.e. some trace packets might have
+  // been added at places where TP might not expect them to be. This eventually
+  // triggers a full sort instead of a parital sort in trace_sorter.
+  optional bool synthetically_modified_trace = 95;
 }

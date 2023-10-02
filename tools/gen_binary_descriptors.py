@@ -16,6 +16,7 @@
 from __future__ import absolute_import
 from __future__ import division
 from __future__ import print_function
+import base64
 import os
 import re
 import argparse
@@ -61,12 +62,17 @@ def generate(source, target, protoc_path, check_only):
     os.remove(fdescriptor.name)
 
     if check_only:
+      if target is None:
+        raise AssertionError(
+            'Passed "None" target with check_only set to true.')
       with open(target, 'rb') as old:
         old_content = old.read()
         if (s != old_content):
           raise AssertionError('Target {} does not match', target)
       return
 
+    if target is None:
+      return s
     with open(target, 'wb') as out:
       out.write(s)
 
