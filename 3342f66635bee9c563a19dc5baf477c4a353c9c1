@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7578029a_3aae761f",
+        "filename": "include/perfetto/public/pb_macros.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-02T14:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c4d35d8_45476359",
+      "range": {
+        "startLine": 271,
+        "startChar": 62,
+        "endLine": 272,
+        "endChar": 21
+      },
+      "revId": "3342f66635bee9c563a19dc5baf477c4a353c9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94ebd024_2edd4238",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-02T12:23:51Z",
       "side": 1,
       "message": "Per offline chat: while having a typesafe buffering helper is good and we should have one eventually. I\u0027m slightly hesitant to us exposing this particular implementation as it hardcodes some constants (in particular the inline buffer footprint) that do not make sense in all circumstances.\n\nThat said, as long as it\u0027s opt-in and we still have room to iterate before freezing the API, we can keep this as is.",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 29
+      },
+      "revId": "3342f66635bee9c563a19dc5baf477c4a353c9c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0da5a8c_f17d4aab",
+        "filename": "include/perfetto/public/pb_packed.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-02T14:25:31Z",
+      "side": 1,
+      "message": "Makes sense, thanks a lot for the feedback. I think we can live without this for now. I have only one user in mind (ART), and we can implement something there.\n\nI removed this part.",
+      "parentUuid": "94ebd024_2edd4238",
       "range": {
         "startLine": 195,
         "startChar": 7,
