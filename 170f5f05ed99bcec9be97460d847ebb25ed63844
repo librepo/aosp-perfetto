@@ -165,6 +165,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "56eb0832_3d339a34",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T16:25:06Z",
+      "side": 1,
+      "message": "I\u0027m quite not sure if it\u0027s the phrasing here, the naming of the \"original\" vs \"scaled\" or whether we doing something wrong.",
+      "parentUuid": "16f757ad_81e12f9b",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ffa64a9_3f80bce6",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
         "patchSetId": 18
@@ -447,6 +471,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "984fe2ba_a1458bce",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T16:25:06Z",
+      "side": 1,
+      "message": "Ah, you can join with the `args` table explicitly, similarly to how you query it here.\n\nA more fundamental question here is \"what is the data format we would actually want to expose here\"?\n\n(exposing `arg_set_id` is a bit unfortunate, as it\u0027s really hard to document and reason about the arguments these arg sets have)",
+      "parentUuid": "143981f0_8650ccdc",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc210514_b96f7293",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
         "patchSetId": 18
@@ -482,6 +530,30 @@
       "side": 1,
       "message": "From my testing, it appears that we do. When I removed this, added an ORDER BY clause to the SELECT statement, this didn\u0027t work unfortunately.",
       "parentUuid": "dc210514_b96f7293",
+      "range": {
+        "startLine": 165,
+        "startChar": 32,
+        "endLine": 165,
+        "endChar": 37
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b079f88d_163dc9f8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T16:25:06Z",
+      "side": 1,
+      "message": "I\u0027m not asking if we can remove the `OVER (...)`, but why don\u0027t explicitly specify the window range. Probably SQLite makes the \"ORDER BY\" imply that we are computing the function over prefixes, but it seems safer (and clearer) to specify the row ranges explicitly.",
+      "parentUuid": "4d6103d4_c5ad7468",
       "range": {
         "startLine": 165,
         "startChar": 32,
