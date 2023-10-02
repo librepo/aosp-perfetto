@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9902c6c1_0e427342",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T13:12:30Z",
+      "side": 1,
+      "message": "Happy to keep this CL as simple as possible and keep the fields out if we can easily add them in a follow-up CL. 👍",
+      "parentUuid": "32e89940_69a5a9fe",
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d8824ed_2fbd1d76",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Yes adding fields is easy. Source string was one of the ones I had in mind.",
       "parentUuid": "6d8824ed_2fbd1d76",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c994f7_271b81e3",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T13:12:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9127eda4_6bb454e6",
       "range": {
         "startLine": 23,
         "startChar": 0,
