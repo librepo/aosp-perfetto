@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04acae73_8ef273ef",
+        "filename": "src/shared_lib/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-10-02T12:38:48Z",
+      "side": 1,
+      "message": "nit unrelated to this cl: heap_buffer.h has a comment that references a nonexistant PerfettoHeapBufferCopyContent (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/include/perfetto/public/abi/heap_buffer.h;l\u003d28;drc\u003d5c8c4ee13b82452140c1558c7c8adbeec5968631).",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "ac337e2850c21249fb764696a5d52871b22a9bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1631ba64_187d4e08",
+        "filename": "src/shared_lib/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-10-02T12:38:48Z",
+      "side": 1,
+      "message": "minor: this has the potential of getting stuck in the loop if a varint isn\u0027t well-formed, since `PerfettoPbParseVarInt` will return the initial read_ptr without making progress.",
+      "range": {
+        "startLine": 238,
+        "startChar": 6,
+        "endLine": 238,
+        "endChar": 14
+      },
+      "revId": "ac337e2850c21249fb764696a5d52871b22a9bf1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
