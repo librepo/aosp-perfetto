@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77edc98f_5fe83efd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:46:53Z",
+      "side": 1,
+      "message": "Selecting track_id from slices would result in a lot of rows — could we return a single one here?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "7877067276ff3949d117c3cfe5648e8bbb44f344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4012d6dc_d7ddc7b3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:46:53Z",
+      "side": 1,
+      "message": "Let\u0027s use `thread_slice` from common.slices?",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "7877067276ff3949d117c3cfe5648e8bbb44f344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5204da6f_a355d77c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:46:53Z",
+      "side": 1,
+      "message": "Could we explicitly compare it by upid?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "7877067276ff3949d117c3cfe5648e8bbb44f344",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
