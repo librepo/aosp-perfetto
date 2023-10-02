@@ -668,8 +668,9 @@ void HeapGraphTracker::FinalizeProfile(uint32_t seq_id) {
       auto it_and_success = roots_[std::make_pair(sequence_state.current_upid,
                                                   sequence_state.current_ts)]
                                 .emplace(*ptr);
-      if (it_and_success.second)
-        MarkRoot(storage_, row_ref, root.root_type);
+      if (it_and_success.second) {
+        MarkRoot(storage_, row_ref, InternRootTypeString(root.root_type));
+      }
     }
   }
 
@@ -1045,6 +1046,22 @@ bool HeapGraphTracker::IsTruncated(UniquePid upid, int64_t ts) {
     }
   }
   return false;
+}
+
+StringId HeapGraphTracker::InternRootTypeString(
+    protos::pbzero::HeapGraphRoot::Type root_type) {
+  size_t idx = static_cast<size_t>(root_type);
+  if (idx >= root_type_string_ids_.size()) {
+    idx = static_cast<size_t>(protos::pbzero::HeapGraphRoot::ROOT_UNKNOWN);
+  }
+
+  std::optional<StringId>& id = root_type_string_ids_[idx];
+  if (!id.has_value()) {
+    auto str_view =
+        base::StringView(protos::pbzero::HeapGraphRoot_Type_Name(root_type));
+    id = storage_->InternString(str_view);
+  }
+  return *id;
 }
 
 HeapGraphTracker::~HeapGraphTracker() = default;
