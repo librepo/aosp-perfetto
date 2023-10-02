@@ -135,6 +135,30 @@
       },
       "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e3ef0af_c752175f",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-02T00:04:57Z",
+      "side": 1,
+      "message": "Good idea, it turns out we don\u0027t actually need to expose the fact that the message was compacted outside `Message` at all. The enum approach seems cleanest so I went with that.",
+      "parentUuid": "0c52c13e_e0460e37",
+      "range": {
+        "startLine": 169,
+        "startChar": 6,
+        "endLine": 169,
+        "endChar": 29
+      },
+      "revId": "5a73072584d09e302a58d9bc2c5513e42e7371ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
