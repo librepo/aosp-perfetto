@@ -1,6 +1,138 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b1e9d9_368a7182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T12:55:14Z",
+      "side": 1,
+      "message": "Thanks!\nfirst round of comments",
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d8824ed_2fbd1d76",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T12:55:14Z",
+      "side": 1,
+      "message": "adding a source string here in the future will be easy, right?\nThe script likely needs a col / line as well (for inline scripts in html)",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c5b4dd_e4a55966",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T12:55:14Z",
+      "side": 1,
+      "message": "nit: probably we have to clarify this a bit more. V8 function can be different things.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f7d185_e4962693",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T12:55:14Z",
+      "side": 1,
+      "message": "This seems to be data mostly present in V8Function.\nCould you explain why we need this?\n\nWhat seems to be missing is the source-position information: mapping the code-bytes / bytecodes to source-positions and V8Functions",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08aa7c8_97d770e4",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T12:55:14Z",
+      "side": 1,
+      "message": "V8Code is probably a better name.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 18
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bac7a83f_c50afc65",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-02T12:55:14Z",
+      "side": 1,
+      "message": "q: optional \u003d\u003d this doesn\u0027t necessary require a V8Function?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 35
+      },
+      "revId": "514bacfaeecb8e08e5295d1056c6486a1467d35f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "513a883b_9af6b55c",
