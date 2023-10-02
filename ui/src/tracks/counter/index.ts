@@ -36,7 +36,7 @@ import {
   Plugin,
   PluginContext,
   PluginInfo,
-  PrimaryTrackSortKey,
+  // PrimaryTrackSortKey,
   Store,
   STR,
   TracePluginContext,
@@ -606,120 +606,121 @@ export class CounterTrack extends BasicAsyncTrack<Data> {
   }
 }
 
-interface CounterInfo {
-  name: string;
-  trackId: number;
-}
+// interface CounterInfo {
+//   name: string;
+//   trackId: number;
+// }
 
 class CounterPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
-  async onTraceLoad(ctx: TracePluginContext): Promise<void> {
-    await this.addCounterTracks(ctx);
-    await this.addGpuFrequencyTracks(ctx);
-    await this.addCpuFreqLimitCounterTracks(ctx);
-    await this.addCpuPerfCounterTracks(ctx);
-    await this.addThreadCounterTracks(ctx);
-    await this.addProcessCounterTracks(ctx);
+  async onTraceLoad(_: TracePluginContext): Promise<void> {
+    // await this.addCounterTracks(ctx);
+    // await this.addGpuFrequencyTracks(ctx);
+    // await this.addCpuFreqLimitCounterTracks(ctx);
+    // await this.addCpuPerfCounterTracks(ctx);
+    // await this.addThreadCounterTracks(ctx);
+    // await this.addProcessCounterTracks(ctx);
   }
 
-  private async addCounterTracks(ctx: TracePluginContext) {
-    const counters = await this.getCounterNames(ctx.engine);
-    for (const {trackId, name} of counters) {
-      const config:
-          Config = {name, trackId, defaultScale: getCounterScale(name)};
-      const uri = `perfetto.Counter#${trackId}`;
-      ctx.addTrack({
-        uri,
-        displayName: name,
-        kind: COUNTER_TRACK_KIND,
-        trackIds: [trackId],
-        trackFactory: (trackCtx) => {
-          return new CounterTrack(trackCtx, config, ctx.engine);
-        },
-      });
-      ctx.suggestTrack({
-        uri,
-        name,
-        sortKey: PrimaryTrackSortKey.COUNTER_TRACK,
-      });
-    }
-  }
+  // private async addCounterTracks(ctx: TracePluginContext) {
+  //   const counters = await this.getCounterNames(ctx.engine);
+  //   for (const {trackId, name} of counters) {
+  //     const config:
+  //         Config = {name, trackId, defaultScale: getCounterScale(name)};
+  //     const uri = `perfetto.Counter#${trackId}`;
+  //     ctx.addTrack({
+  //       uri,
+  //       displayName: name,
+  //       kind: COUNTER_TRACK_KIND,
+  //       trackIds: [trackId],
+  //       trackFactory: (trackCtx) => {
+  //         return new CounterTrack(trackCtx, config, ctx.engine);
+  //       },
+  //     });
+  //     ctx.suggestTrack({
+  //       uri,
+  //       name,
+  //       sortKey: PrimaryTrackSortKey.COUNTER_TRACK,
+  //     });
+  //   }
+  // }
 
-  private async getCounterNames(engine: EngineProxy): Promise<CounterInfo[]> {
-    const result = await engine.query(`
-    select name, id
-    from (
-      select name, id
-      from counter_track
-      where type = 'counter_track'
-      union
-      select name, id
-      from gpu_counter_track
-      where name != 'gpufreq'
-    )
-    order by name
-  `);
+  // private async getCounterNames(engine: EngineProxy):
+  // Promise<CounterInfo[]> {
+  //   const result = await engine.query(`
+  //   select name, id
+  //   from (
+  //     select name, id
+  //     from counter_track
+  //     where type = 'counter_track'
+  //     union
+  //     select name, id
+  //     from gpu_counter_track
+  //     where name != 'gpufreq'
+  //   )
+  //   order by name
+  // `);
 
-    // Add global or GPU counter tracks that are not bound to any pid/tid.
-    const it = result.iter({
-      name: STR,
-      id: NUM,
-    });
+  //   // Add global or GPU counter tracks that are not bound to any pid/tid.
+  //   const it = result.iter({
+  //     name: STR,
+  //     id: NUM,
+  //   });
 
-    const tracks: CounterInfo[] = [];
-    for (; it.valid(); it.next()) {
-      tracks.push({
-        trackId: it.id,
-        name: it.name,
-      });
-    }
-    return tracks;
-  }
+  //   const tracks: CounterInfo[] = [];
+  //   for (; it.valid(); it.next()) {
+  //     tracks.push({
+  //       trackId: it.id,
+  //       name: it.name,
+  //     });
+  //   }
+  //   return tracks;
+  // }
 
-  private async addGpuFrequencyTracks(ctx: TracePluginContext) {
-    const engine = ctx.engine;
-    const numGpus = await engine.getNumberOfGpus();
-    const maxGpuFreqResult = await engine.query(`
-      select ifnull(max(value), 0) as maximumValue
-      from counter c
-      inner join gpu_counter_track t on c.track_id = t.id
-      where name = 'gpufreq';
-    `);
-    const maximumValue =
-        maxGpuFreqResult.firstRow({maximumValue: NUM}).maximumValue;
+  // private async addGpuFrequencyTracks(ctx: TracePluginContext) {
+  //   const engine = ctx.engine;
+  //   const numGpus = await engine.getNumberOfGpus();
+  //   const maxGpuFreqResult = await engine.query(`
+  //     select ifnull(max(value), 0) as maximumValue
+  //     from counter c
+  //     inner join gpu_counter_track t on c.track_id = t.id
+  //     where name = 'gpufreq';
+  //   `);
+  //   const maximumValue =
+  //       maxGpuFreqResult.firstRow({maximumValue: NUM}).maximumValue;
 
-    for (let gpu = 0; gpu < numGpus; gpu++) {
-      // Only add a gpu freq track if we have
-      // gpu freq data.
-      const freqExistsResult = await engine.query(`
-      select id
-      from gpu_counter_track
-      where name = 'gpufreq' and gpu_id = ${gpu}
-      limit 1;
-    `);
-      if (freqExistsResult.numRows() > 0) {
-        const trackId = freqExistsResult.firstRow({id: NUM}).id;
-        const uri = `perfetto.Counter#gpu_freq${gpu}`;
-        const name = `Gpu ${gpu} Frequency`;
-        const config: Config = {
-          name,
-          trackId,
-          maximumValue,
-          defaultScale: getCounterScale(name),
-        };
-        ctx.addTrack({
-          uri,
-          displayName: name,
-          kind: COUNTER_TRACK_KIND,
-          trackIds: [trackId],
-          trackFactory: (trackCtx) => {
-            return new CounterTrack(trackCtx, config, ctx.engine);
-          },
-        });
-      }
-    }
-  }
+    // for (let gpu = 0; gpu < numGpus; gpu++) {
+    //   // Only add a gpu freq track if we have
+    //   // gpu freq data.
+    //   const freqExistsResult = await engine.query(`
+    //   select id
+    //   from gpu_counter_track
+    //   where name = 'gpufreq' and gpu_id = ${gpu}
+    //   limit 1;
+    // `);
+    //   if (freqExistsResult.numRows() > 0) {
+    //     const trackId = freqExistsResult.firstRow({id: NUM}).id;
+    //     const uri = `perfetto.Counter#gpu_freq${gpu}`;
+    //     const name = `Gpu ${gpu} Frequency`;
+    //     const config: Config = {
+    //       name,
+    //       trackId,
+    //       maximumValue,
+    //       defaultScale: getCounterScale(name),
+    //     };
+    //     ctx.addTrack({
+    //       uri,
+    //       displayName: name,
+    //       kind: COUNTER_TRACK_KIND,
+    //       trackIds: [trackId],
+    //       trackFactory: (trackCtx) => {
+    //         return new CounterTrack(trackCtx, config, ctx.engine);
+    //       },
+    //     });
+    //   }
+    // }
+  // }
 
   async addCpuFreqLimitCounterTracks(ctx: TracePluginContext): Promise<void> {
     const cpuFreqLimitCounterTracksSql = `

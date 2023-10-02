@@ -22,7 +22,8 @@ import {
   DeferredAction,
 } from '../common/actions';
 import {Engine, EngineProxy} from '../common/engine';
-import {featureFlags, PERF_SAMPLE_FLAG} from '../common/feature_flags';
+import {featureFlags} from '../common/feature_flags';
+// import {featureFlags, PERF_SAMPLE_FLAG} from '../common/feature_flags';
 import {pluginManager} from '../common/plugins';
 import {
   NUM,
@@ -35,6 +36,7 @@ import {
   SCROLLING_TRACK_GROUP,
   TrackSortKey,
   UtidToTrackSortKey,
+  // UtidToTrackSortKey,
 } from '../common/state';
 import {PrimaryTrackSortKey} from '../public';
 import {getTrackName} from '../public/utils';
@@ -45,9 +47,9 @@ import {
   getScrollJankTracks,
   INPUT_LATENCY_TRACK,
 } from '../tracks/chrome_scroll_jank';
-import {
-  decideTracks as scrollJankDecideTracks,
-} from '../tracks/chrome_scroll_jank/chrome_tasks_scroll_jank_track';
+// import {
+//   decideTracks as scrollJankDecideTracks,
+// } from '../tracks/chrome_scroll_jank/chrome_tasks_scroll_jank_track';
 import {SLICE_TRACK_KIND} from '../tracks/chrome_slices';
 import {COUNTER_TRACK_KIND} from '../tracks/counter';
 import {CPU_FREQ_TRACK_KIND} from '../tracks/cpu_freq';
@@ -64,9 +66,9 @@ import {
   PROCESS_SCHEDULING_TRACK_KIND,
 } from '../tracks/process_scheduling';
 import {PROCESS_SUMMARY_TRACK} from '../tracks/process_summary';
-import {
-  decideTracks as screenshotDecideTracks,
-} from '../tracks/screenshots';
+// import {
+//   decideTracks as screenshotDecideTracks,
+// } from '../tracks/screenshots';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
 import {THREAD_STATE_TRACK_V2_KIND} from '../tracks/thread_state_v2';
 
@@ -101,34 +103,34 @@ function showV1(): boolean {
 const MEM_DMA_COUNTER_NAME = 'mem.dma_heap';
 const MEM_DMA = 'mem.dma_buffer';
 const MEM_ION = 'mem.ion';
-const F2FS_IOSTAT_TAG = 'f2fs_iostat.';
-const F2FS_IOSTAT_GROUP_NAME = 'f2fs_iostat';
-const F2FS_IOSTAT_LAT_TAG = 'f2fs_iostat_latency.';
-const F2FS_IOSTAT_LAT_GROUP_NAME = 'f2fs_iostat_latency';
-const DISK_IOSTAT_TAG = 'diskstat.';
-const DISK_IOSTAT_GROUP_NAME = 'diskstat';
-const UFS_CMD_TAG = 'io.ufs.command.tag';
-const UFS_CMD_TAG_GROUP_NAME = 'io.ufs.command.tags';
+// const F2FS_IOSTAT_TAG = 'f2fs_iostat.';
+// const F2FS_IOSTAT_GROUP_NAME = 'f2fs_iostat';
+// const F2FS_IOSTAT_LAT_TAG = 'f2fs_iostat_latency.';
+// const F2FS_IOSTAT_LAT_GROUP_NAME = 'f2fs_iostat_latency';
+// const DISK_IOSTAT_TAG = 'diskstat.';
+// const DISK_IOSTAT_GROUP_NAME = 'diskstat';
+// const UFS_CMD_TAG = 'io.ufs.command.tag';
+// const UFS_CMD_TAG_GROUP_NAME = 'io.ufs.command.tags';
 const BUDDY_INFO_TAG = 'mem.buddyinfo';
 // NB: Userspace wakelocks start with "WakeLock" not "Wakelock".
-const KERNEL_WAKELOCK_REGEX = new RegExp('^Wakelock.*$');
-const KERNEL_WAKELOCK_GROUP = 'Kernel wakelocks';
-const NETWORK_TRACK_REGEX = new RegExp('^.* (Received|Transmitted)( KB)?$');
-const NETWORK_TRACK_GROUP = 'Networking';
-const ENTITY_RESIDENCY_REGEX = new RegExp('^Entity residency:');
-const ENTITY_RESIDENCY_GROUP = 'Entity residency';
-const UCLAMP_REGEX = new RegExp('^UCLAMP_');
-const UCLAMP_GROUP = 'Scheduler Utilization Clamping';
-const POWER_RAILS_GROUP = 'Power Rails';
-const POWER_RAILS_REGEX = new RegExp('^power.');
-const FREQUENCY_GROUP = 'Frequency Scaling';
-const TEMPERATURE_REGEX = new RegExp('^.* Temperature$');
-const TEMPERATURE_GROUP = 'Temperature';
-const IRQ_GROUP = 'IRQs';
-const IRQ_REGEX = new RegExp('^Irq Cpu.*');
-const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
-const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
-const MISC_GROUP = 'Misc Global Tracks';
+// const KERNEL_WAKELOCK_REGEX = new RegExp('^Wakelock.*$');
+// const KERNEL_WAKELOCK_GROUP = 'Kernel wakelocks';
+// const NETWORK_TRACK_REGEX = new RegExp('^.* (Received|Transmitted)( KB)?$');
+// const NETWORK_TRACK_GROUP = 'Networking';
+// const ENTITY_RESIDENCY_REGEX = new RegExp('^Entity residency:');
+// const ENTITY_RESIDENCY_GROUP = 'Entity residency';
+// const UCLAMP_REGEX = new RegExp('^UCLAMP_');
+// const UCLAMP_GROUP = 'Scheduler Utilization Clamping';
+// const POWER_RAILS_GROUP = 'Power Rails';
+// const POWER_RAILS_REGEX = new RegExp('^power.');
+// const FREQUENCY_GROUP = 'Frequency Scaling';
+// const TEMPERATURE_REGEX = new RegExp('^.* Temperature$');
+// const TEMPERATURE_GROUP = 'Temperature';
+// const IRQ_GROUP = 'IRQs';
+// const IRQ_REGEX = new RegExp('^Irq Cpu.*');
+// const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
+// const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
+// const MISC_GROUP = 'Misc Global Tracks';
 
 export async function decideTracks(
     engineId: string, engine: Engine): Promise<DeferredAction[]> {
@@ -1821,40 +1823,43 @@ class TrackDecider {
     }
 
     // Add first the global tracks that don't require per-process track groups.
-    await this.addCpuSchedulingTracks();
-    await this.addFtraceTrack(
-        this.engine.getProxy('TrackDecider::addFtraceTrack'));
-    await this.addCpuFreqTracks(
-        this.engine.getProxy('TrackDecider::addCpuFreqTracks'));
-    await this.addGlobalAsyncTracks(
-        this.engine.getProxy('TrackDecider::addGlobalAsyncTracks'));
-    await this.addGpuFreqTracks(
-        this.engine.getProxy('TrackDecider::addGpuFreqTracks'));
-    await this.addCpuFreqLimitCounterTracks(
-          this.engine.getProxy('TrackDecider::addCpuFreqLimitCounterTracks'));
-    await this.addCpuPerfCounterTracks(
-        this.engine.getProxy('TrackDecider::addCpuPerfCounterTracks'));
+    // await this.addCpuSchedulingTracks();
+    // await this.addFtraceTrack(
+    //     this.engine.getProxy('TrackDecider::addFtraceTrack'));
+    // await this.addCpuFreqTracks(
+    //     this.engine.getProxy('TrackDecider::addCpuFreqTracks'));
+    // await this.addGlobalAsyncTracks(
+    //     this.engine.getProxy('TrackDecider::addGlobalAsyncTracks'));
+    // await this.addGpuFreqTracks(
+    //     this.engine.getProxy('TrackDecider::addGpuFreqTracks'));
+    // await this.addCpuFreqLimitCounterTracks(
+    //       this.engine.getProxy(
+    // 'TrackDecider::addCpuFreqLimitCounterTracks'));
+    // await this.addCpuPerfCounterTracks(
+    //     this.engine.getProxy('TrackDecider::addCpuPerfCounterTracks'));
     this.addPluginTracks();
-    await this.addAnnotationTracks(
-        this.engine.getProxy('TrackDecider::addAnnotationTracks'));
-    await this.groupGlobalIonTracks();
-    await this.groupGlobalIostatTracks(F2FS_IOSTAT_TAG, F2FS_IOSTAT_GROUP_NAME);
-    await this.groupGlobalIostatTracks(
-        F2FS_IOSTAT_LAT_TAG, F2FS_IOSTAT_LAT_GROUP_NAME);
-    await this.groupGlobalIostatTracks(DISK_IOSTAT_TAG, DISK_IOSTAT_GROUP_NAME);
-    await this.groupGlobalUfsCmdTagTracks(UFS_CMD_TAG, UFS_CMD_TAG_GROUP_NAME);
-    await this.groupGlobalBuddyInfoTracks();
-    await this.groupTracksByRegex(KERNEL_WAKELOCK_REGEX, KERNEL_WAKELOCK_GROUP);
-    await this.groupTracksByRegex(NETWORK_TRACK_REGEX, NETWORK_TRACK_GROUP);
-    await this.groupTracksByRegex(
-        ENTITY_RESIDENCY_REGEX, ENTITY_RESIDENCY_GROUP);
-    await this.groupTracksByRegex(UCLAMP_REGEX, UCLAMP_GROUP);
-    await this.groupFrequencyTracks(FREQUENCY_GROUP);
-    await this.groupTracksByRegex(POWER_RAILS_REGEX, POWER_RAILS_GROUP);
-    await this.groupTracksByRegex(TEMPERATURE_REGEX, TEMPERATURE_GROUP);
-    await this.groupTracksByRegex(IRQ_REGEX, IRQ_GROUP);
-    await this.groupTracksByRegex(CHROME_TRACK_REGEX, CHROME_TRACK_GROUP);
-    await this.groupMiscNonAllowlistedTracks(MISC_GROUP);
+    // await this.addAnnotationTracks(
+    //     this.engine.getProxy('TrackDecider::addAnnotationTracks'));
+    // await this.groupGlobalIonTracks();
+    // await this.groupGlobalIostatTracks(F2FS_IOSTAT_TAG,
+    // F2FS_IOSTAT_GROUP_NAME); await this.groupGlobalIostatTracks(
+    //     F2FS_IOSTAT_LAT_TAG, F2FS_IOSTAT_LAT_GROUP_NAME);
+    // await this.groupGlobalIostatTracks(DISK_IOSTAT_TAG,
+    // DISK_IOSTAT_GROUP_NAME); await
+    // this.groupGlobalUfsCmdTagTracks(UFS_CMD_TAG, UFS_CMD_TAG_GROUP_NAME);
+    // await this.groupGlobalBuddyInfoTracks();
+    // await this.groupTracksByRegex(KERNEL_WAKELOCK_REGEX,
+    // KERNEL_WAKELOCK_GROUP); await
+    // this.groupTracksByRegex(NETWORK_TRACK_REGEX, NETWORK_TRACK_GROUP); await
+    // this.groupTracksByRegex(
+    //     ENTITY_RESIDENCY_REGEX, ENTITY_RESIDENCY_GROUP);
+    // await this.groupTracksByRegex(UCLAMP_REGEX, UCLAMP_GROUP);
+    // await this.groupFrequencyTracks(FREQUENCY_GROUP);
+    // await this.groupTracksByRegex(POWER_RAILS_REGEX, POWER_RAILS_GROUP);
+    // await this.groupTracksByRegex(TEMPERATURE_REGEX, TEMPERATURE_GROUP);
+    // await this.groupTracksByRegex(IRQ_REGEX, IRQ_GROUP);
+    // await this.groupTracksByRegex(CHROME_TRACK_REGEX, CHROME_TRACK_GROUP);
+    // await this.groupMiscNonAllowlistedTracks(MISC_GROUP);
 
     // Pre-group all kernel "threads" (actually processes) if this is a linux
     // system trace. Below, addProcessTrackGroups will skip them due to an
@@ -1862,50 +1867,51 @@ class TrackDecider {
     // per-thread tracks. Quirk: since all threads will appear to be
     // TrackKindPriority.MAIN_THREAD, any process-level tracks will end up
     // pushed to the bottom of the group in the UI.
-    await this.addKernelThreadGrouping(
-        this.engine.getProxy('TrackDecider::addKernelThreadGrouping'));
+    // await this.addKernelThreadGrouping(
+    //     this.engine.getProxy('TrackDecider::addKernelThreadGrouping'));
 
     // Create the per-process track groups. Note that this won't necessarily
     // create a track per process. If a process has been completely idle and has
     // no sched events, no track group will be emitted.
     // Will populate this.addTrackGroupActions
-    await this.addProcessTrackGroups(
-        this.engine.getProxy('TrackDecider::addProcessTrackGroups'));
+    // await this.addProcessTrackGroups(
+    //     this.engine.getProxy('TrackDecider::addProcessTrackGroups'));
 
-    await this.addProcessHeapProfileTracks(
-        this.engine.getProxy('TrackDecider::addProcessHeapProfileTracks'));
-    if (PERF_SAMPLE_FLAG.get()) {
-      await this.addProcessPerfSamplesTracks(
-          this.engine.getProxy('TrackDecider::addProcessPerfSamplesTracks'));
-    }
-    await this.addProcessCounterTracks(
-        this.engine.getProxy('TrackDecider::addProcessCounterTracks'));
-    await this.addProcessAsyncSliceTracks(
-        this.engine.getProxy('TrackDecider::addProcessAsyncSliceTrack'));
-    await this.addActualFramesTracks(
-        this.engine.getProxy('TrackDecider::addActualFramesTracks'));
-    await this.addExpectedFramesTracks(
-        this.engine.getProxy('TrackDecider::addExpectedFramesTracks'));
-    await this.addThreadCounterTracks(
-        this.engine.getProxy('TrackDecider::addThreadCounterTracks'));
-    await this.addThreadStateTracks(
-        this.engine.getProxy('TrackDecider::addThreadStateTracks'));
-    await this.addThreadSliceTracks(
-        this.engine.getProxy('TrackDecider::addThreadSliceTracks'));
-    await this.addThreadCpuSampleTracks(
-        this.engine.getProxy('TrackDecider::addThreadCpuSampleTracks'));
-    await this.addLogsTrack(this.engine.getProxy('TrackDecider::addLogsTrack'));
+    // await this.addProcessHeapProfileTracks(
+    //     this.engine.getProxy('TrackDecider::addProcessHeapProfileTracks'));
+    // if (PERF_SAMPLE_FLAG.get()) {
+    //   await this.addProcessPerfSamplesTracks(
+    //       this.engine.getProxy('TrackDecider::addProcessPerfSamplesTracks'));
+    // }
+    // await this.addProcessCounterTracks(
+    //     this.engine.getProxy('TrackDecider::addProcessCounterTracks'));
+    // await this.addProcessAsyncSliceTracks(
+    //     this.engine.getProxy('TrackDecider::addProcessAsyncSliceTrack'));
+    // await this.addActualFramesTracks(
+    //     this.engine.getProxy('TrackDecider::addActualFramesTracks'));
+    // await this.addExpectedFramesTracks(
+    //     this.engine.getProxy('TrackDecider::addExpectedFramesTracks'));
+    // await this.addThreadCounterTracks(
+    //     this.engine.getProxy('TrackDecider::addThreadCounterTracks'));
+    // await this.addThreadStateTracks(
+    //     this.engine.getProxy('TrackDecider::addThreadStateTracks'));
+    // await this.addThreadSliceTracks(
+    //     this.engine.getProxy('TrackDecider::addThreadSliceTracks'));
+    // await this.addThreadCpuSampleTracks(
+    //     this.engine.getProxy('TrackDecider::addThreadCpuSampleTracks'));
+    // await
+    // this.addLogsTrack(this.engine.getProxy('TrackDecider::addLogsTrack'));
 
     // TODO(hjd): Move into plugin API.
-    {
-      const result = scrollJankDecideTracks(this.engine, (utid, upid) => {
-        return this.getUuid(utid, upid);
-      });
-      if (result !== null) {
-        const {tracksToAdd} = await result;
-        this.tracksToAdd.push(...tracksToAdd);
-      }
-    }
+    // {
+    //   const result = scrollJankDecideTracks(this.engine, (utid, upid) => {
+    //     return this.getUuid(utid, upid);
+    //   });
+    //   if (result !== null) {
+    //     const {tracksToAdd} = await result;
+    //     this.tracksToAdd.push(...tracksToAdd);
+    //   }
+    // }
 
     this.addTrackGroupActions.push(
         Actions.addTracks({tracks: this.tracksToAdd}));

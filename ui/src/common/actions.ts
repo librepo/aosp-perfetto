@@ -330,6 +330,13 @@ export const StateActions = {
     }
   },
 
+  removeTrack(state: StateDraft, args: {trackId: string}): void {
+    const track = state.tracks[args.trackId];
+    if (track !== undefined) {
+      removeTrack(state, args.trackId);
+    }
+  },
+
   removeVisualisedArgTracks(state: StateDraft, args: {trackIds: string[]}) {
     for (const trackId of args.trackIds) {
       const track = state.tracks[trackId];
