@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a269f2e_c05535b9",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 13311,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-02T13:16:41Z",
+      "side": 1,
+      "message": "Can we instead have a proper flags submessage (nested inside the oneof) which defines this as a field? I can imagine we will have more usecase for this sort of information in the future.\n\nAlso can we separate this into another CL and add trace processing support for that as well before this CL?",
+      "range": {
+        "startLine": 13307,
+        "startChar": 0,
+        "endLine": 13311,
+        "endChar": 50
+      },
+      "revId": "f55c4d2c499a78dc5b9464a6a47e03834954d568",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
