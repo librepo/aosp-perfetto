@@ -170,14 +170,21 @@ export interface PluginContext {
   addCommand(command: Command): void;
 }
 
-export interface TrackContext {
-  // A unique ID for the instance of this track.
-  trackInstanceId: string;
-}
+export type Migrate<State> = (init: unknown) => State;
 
 export interface TrackContext {
-  // A unique ID for the instance of this track.
+  // The ID of this track instance.
   trackInstanceId: string;
+
+  // Creates a new store overlaying the track instance's state object.
+  // A migrate function must be passed to convert any existing state to a
+  // compatible format.
+  // When opening a fresh trace, the value of |init| will be undefined, and
+  // state should be updated to an appropriate default value.
+  // When loading a permalink, the value of |init| will be whatever was saved
+  // when the permalink was shared, which might be from an old version of this
+  // track.
+  mountStore<State>(migrate: Migrate<State>): Store<State>;
 }
 
 // TODO(stevegolton): Rename `Track` to `BaseTrack` (or similar) and rename this
@@ -212,6 +219,42 @@ export interface PluginTrackInfo {
 
   // A list of tags used for sorting and grouping.
   tags?: TrackTags;
+
+  // A list of track IDs represented by this trace.
+  // This list is used for participation in track indexing by track ID.
+  // This index is used by various subsystems to find links between tracks based
+  // on the track IDs used by trace processor.
+  trackIds?: number[];
+}
+
+// Tracks within track groups (usually corresponding to processes) are sorted.
+// As we want to group all tracks related to a given thread together, we use
+// two keys:
+// - Primary key corresponds to a priority of a track block (all tracks related
+//   to a given thread or a single track if it's not thread-associated).
+// - Secondary key corresponds to a priority of a given thread-associated track
+//   within its thread track block.
+// Each track will have a sort key, which either a primary sort key
+// (for non-thread tracks) or a tid and secondary sort key (mapping of tid to
+// primary sort key is done independently).
+export enum PrimaryTrackSortKey {
+  DEBUG_SLICE_TRACK,
+  NULL_TRACK,
+  PROCESS_SCHEDULING_TRACK,
+  PROCESS_SUMMARY_TRACK,
+  EXPECTED_FRAMES_SLICE_TRACK,
+  ACTUAL_FRAMES_SLICE_TRACK,
+  PERF_SAMPLES_PROFILE_TRACK,
+  HEAP_PROFILE_TRACK,
+  MAIN_THREAD,
+  RENDER_THREAD,
+  GPU_COMPLETION_THREAD,
+  CHROME_IO_THREAD,
+  CHROME_COMPOSITOR_THREAD,
+  ORDINARY_THREAD,
+  COUNTER_TRACK,
+  ASYNC_SLICE_TRACK,
+  ORDINARY_TRACK,
 }
 
 // Similar to PluginContext but with additional properties to operate on the
@@ -224,6 +267,11 @@ export interface TracePluginContext<T = undefined> extends PluginContext {
   // Add a new track from this plugin. The track is just made available here,
   // it's not automatically shown until it's added to a workspace.
   addTrack(trackDetails: PluginTrackInfo): void;
+
+  // Suggest a track be added to the workspace on a fresh trace load.
+  // Supersedes `findPotentialTracks()` which has been removed.
+  // Note: sortKey will be deprecated soon in favour of tags.
+  suggestTrack(trackInfo: TrackInfo): void;
 }
 
 export interface BasePlugin<State> {
@@ -235,7 +283,6 @@ export interface BasePlugin<State> {
 
   // Extension points.
   metricVisualisations?(ctx: PluginContext): MetricVisualisation[];
-  findPotentialTracks?(ctx: TracePluginContext<State>): Promise<TrackInfo[]>;
 }
 
 export interface StatefulPlugin<State> extends BasePlugin<State> {
@@ -265,16 +312,16 @@ export interface PluginClass<T> {
 }
 
 export interface TrackInfo {
-  // The id of this 'type' of track. This id is used to select the
-  // correct |TrackCreator| to construct the track.
-  trackKind: string;
-
   // A human readable name for this specific track. It will normally be
   // displayed on the left-hand-side of the track.
   name: string;
 
   // An opaque config for the track.
   config: {};
+
+  sortKey: PrimaryTrackSortKey;
+
+  uri: string;
 }
 
 // A predicate for selecting a groups of tracks.
@@ -289,6 +336,9 @@ interface WellKnownTrackTags {
 
   // The CPU number associated with this track.
   cpu: number;
+
+  // The *trace* (not UI) track ID associated with this track.
+  trackId: number;
 }
 
 // An set of key/value pairs describing a given track. These are used for
