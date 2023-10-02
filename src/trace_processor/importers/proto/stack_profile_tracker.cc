@@ -19,6 +19,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/importers/proto/profiler_util.h"
+#include "src/trace_processor/importers/proto/v8_tracker.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/stack_traces_util.h"
 
@@ -60,7 +61,7 @@ std::optional<MappingId> SequenceStackProfileTracker::AddMapping(
   }
   // When path strings just have single full path(like Chrome does), the mapping
   // path gets an extra '/' prepended, strip the extra '/'.
-  if(base::StartsWith(path, "//")) {
+  if (base::StartsWith(path, "//")) {
     path = path.substr(1);
   }
 
@@ -139,7 +140,9 @@ std::optional<MappingId> SequenceStackProfileTracker::AddMapping(
 std::optional<FrameId> SequenceStackProfileTracker::AddFrame(
     SourceFrameId id,
     const SourceFrame& frame,
-    const InternLookup* intern_lookup) {
+    const InternLookup* intern_lookup,
+    std::optional<int64_t> timestamp,
+    std::optional<UniquePid> upid) {
   std::optional<std::string> opt_name = FindOrInsertString(
       frame.name_id, intern_lookup, InternedStringType::kFunctionName);
   if (!opt_name) {
@@ -187,7 +190,19 @@ std::optional<FrameId> SequenceStackProfileTracker::AddFrame(
       }
     }
     if (!cur_id) {
-      cur_id = frames->Insert(row).id;
+      // TODO(carlscab): V8 code is kept on a GCed heap, so it can move. So the
+      // same rel_pc might point to two different frames at different times. So
+      // the cached value in frame_ids_ might become invalid. We need a way for
+      // the v8_tracker to tell the stack_profile_tracker that such a cached
+      // value is stale. Actually it is even more complicated, we also need to
+      // invalidate all callstack_ids_ that contain the invalidated frame too.
+      if (timestamp && upid) {
+        cur_id = context_->v8_tracker->MaybeAddV8Frame(
+            *timestamp, *upid, mapping_id, frame.rel_pc);
+      }
+      if (!cur_id) {
+        cur_id = frames->Insert(row).id;
+      }
       context_->global_stack_profile_tracker->InsertFrameRow(
           mapping_id, static_cast<uint64_t>(row.rel_pc), *cur_id);
       if (base::Contains(name, '.')) {
@@ -215,13 +230,16 @@ std::optional<FrameId> SequenceStackProfileTracker::AddFrame(
 std::optional<CallsiteId> SequenceStackProfileTracker::AddCallstack(
     SourceCallstackId id,
     const SourceCallstack& frame_ids,
-    const InternLookup* intern_lookup) {
+    const InternLookup* intern_lookup,
+    std::optional<int64_t> timestamp,
+    std::optional<UniquePid> upid) {
   if (frame_ids.empty())
     return std::nullopt;
 
   std::optional<CallsiteId> parent_id;
   for (uint32_t depth = 0; depth < frame_ids.size(); ++depth) {
-    auto opt_frame_id = FindOrInsertFrame(frame_ids[depth], intern_lookup);
+    auto opt_frame_id =
+        FindOrInsertFrame(frame_ids[depth], intern_lookup, timestamp, upid);
     if (!opt_frame_id) {
       context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
       return std::nullopt;
@@ -317,14 +335,17 @@ std::optional<MappingId> SequenceStackProfileTracker::FindOrInsertMapping(
 
 std::optional<FrameId> SequenceStackProfileTracker::FindOrInsertFrame(
     SourceFrameId frame_id,
-    const InternLookup* intern_lookup) {
+    const InternLookup* intern_lookup,
+    std::optional<int64_t> timestamp,
+    std::optional<UniquePid> upid) {
   std::optional<FrameId> res;
   auto it = frame_ids_.find(frame_id);
   if (it == frame_ids_.end()) {
     if (intern_lookup) {
       auto interned_frame = intern_lookup->GetFrame(frame_id);
       if (interned_frame) {
-        res = AddFrame(frame_id, *interned_frame, intern_lookup);
+        res =
+            AddFrame(frame_id, *interned_frame, intern_lookup, timestamp, upid);
         return res;
       }
     }
@@ -339,13 +360,16 @@ std::optional<FrameId> SequenceStackProfileTracker::FindOrInsertFrame(
 
 std::optional<CallsiteId> SequenceStackProfileTracker::FindOrInsertCallstack(
     SourceCallstackId callstack_id,
-    const InternLookup* intern_lookup) {
+    const InternLookup* intern_lookup,
+    std::optional<int64_t> timestamp,
+    std::optional<UniquePid> upid) {
   std::optional<CallsiteId> res;
   auto it = callstack_ids_.find(callstack_id);
   if (it == callstack_ids_.end()) {
     auto interned_callstack = intern_lookup->GetCallstack(callstack_id);
     if (interned_callstack) {
-      res = AddCallstack(callstack_id, *interned_callstack, intern_lookup);
+      res = AddCallstack(callstack_id, *interned_callstack, intern_lookup,
+                         timestamp, upid);
       return res;
     }
     context_->storage->IncrementStats(stats::stackprofile_invalid_callstack_id);
