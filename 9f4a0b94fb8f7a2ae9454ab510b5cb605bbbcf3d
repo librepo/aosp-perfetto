@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d6f401_cd550415",
+        "filename": "python/perfetto/prebuilts/perfetto_trace_descriptor.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-02T10:00:02Z",
+      "side": 1,
+      "message": "It makes sense to generate it as part of amalgamation script to avoid the diff in Gerrit. Updated change to generate descriptor during amalgamation.",
+      "parentUuid": "84aba677_207c9e73",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 25
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb7290a5_e61d7e8b",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-26T12:03:57Z",
       "side": 1,
       "message": "Can we avoid this dependency unless --screenshot is passed? Feels a bit bad for everyone to have to install cv2 even when they are not using the screenshot functionality.",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 19,
+        "endChar": 10
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fefc45b2_c23f6a6c",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-02T10:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb7290a5_e61d7e8b",
       "range": {
         "startLine": 18,
         "startChar": 13,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2e53f8ce_e2dd8252",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-02T10:00:02Z",
+      "side": 1,
+      "message": "I have created a minimal proto which just contains the fields we would like to access in the script. This way we wouldn\u0027t have to update the descriptor everytime proto changes slightly. LMK if this needs more tweaking.",
+      "parentUuid": "f62fcd5b_31e1a641",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "57198abe_23fe6020",
         "filename": "python/tools/record_android_trace.py",
         "patchSetId": 6
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc5f3513_22e3e732",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-02T10:00:02Z",
+      "side": 1,
+      "message": "This is supposed to be some random number, should we make it more random?",
+      "parentUuid": "57198abe_23fe6020",
+      "range": {
+        "startLine": 155,
+        "startChar": 41,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2e640ae2_1dd38b0f",
         "filename": "python/tools/record_android_trace.py",
         "patchSetId": 6
@@ -123,6 +219,30 @@
       "writtenOn": "2023-09-26T12:10:49Z",
       "side": 1,
       "message": "Could we define a constant for it?",
+      "range": {
+        "startLine": 158,
+        "startChar": 38,
+        "endLine": 158,
+        "endChar": 60
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c3649ca_08ce81d3",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-02T10:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e640ae2_1dd38b0f",
       "range": {
         "startLine": 158,
         "startChar": 38,
@@ -254,6 +374,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e87ea98e_256086e6",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-02T10:00:02Z",
+      "side": 1,
+      "message": "As per my current understanding, we would need to do a pass over the trace before sorting phase(if it\u0027s not already happening), to check if some packet has that flag for synthetically modified trace set. Is this correct?\n\nAnd also I see the trace currently generated by the script works already, is it by chance and it might stop working sometime in future.",
+      "parentUuid": "6ed4c57f_ec83c1ea",
+      "range": {
+        "startLine": 175,
+        "startChar": 28,
+        "endLine": 176,
+        "endChar": 44
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8f9de10b_8250713c",
         "filename": "python/tools/record_android_trace.py",
         "patchSetId": 6
@@ -265,6 +409,30 @@
       "writtenOn": "2023-09-26T12:10:49Z",
       "side": 1,
       "message": "Could we catch this and throw a human-readable error (\"install cv2 if you need --screenshots\"?)",
+      "range": {
+        "startLine": 432,
+        "startChar": 0,
+        "endLine": 432,
+        "endChar": 16
+      },
+      "revId": "9f4a0b94fb8f7a2ae9454ab510b5cb605bbbcf3d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1477a7_2469f00a",
+        "filename": "python/tools/record_android_trace.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-02T10:00:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f9de10b_8250713c",
       "range": {
         "startLine": 432,
         "startChar": 0,
