@@ -16,6 +16,29 @@
       "message": "Thanks!",
       "revId": "334ca7d814ac354ab09fe77b56e800d1be15526f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "feaf84f8_3a58b782",
+        "filename": "include/perfetto/public/pb_packed.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-10-02T15:39:38Z",
+      "side": 1,
+      "message": "not for this cl: wanted to note that `PerfettoPbZigZagEncode32` is defined, but we\u0027re not using it in practice. FWIW I think it\u0027s fine to always go through 64 bit types though.",
+      "range": {
+        "startLine": 102,
+        "startChar": 6,
+        "endLine": 102,
+        "endChar": 30
+      },
+      "revId": "334ca7d814ac354ab09fe77b56e800d1be15526f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
