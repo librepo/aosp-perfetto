@@ -50,6 +50,24 @@
       "message": "I guess I don\u0027t fully understand the original problem. Why can\u0027t we generate standard pbzero and then let the amalgamator deal with it?",
       "revId": "92f3db29b54658646799458c144cdb9a3b116766",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb8f177_dfd011e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-02T00:50:18Z",
+      "side": 1,
+      "message": "The use case here is people using the Perfetto SDK but wanting to add their own protobuf messages that aren\u0027t in upstream Perfetto. Overall you\u0027d need two pieces:\n\n1. Generated protozero headers for your new messages that you can use with the SDK (i.e., this patch).\n\n2. Protozero descriptors for your new messages that you can write into the trace (didn\u0027t get to that yet -- maybe we want some standalone generator tool which also covers #1).\n\nYou can generate protozero headers for your own messages already, but they won\u0027t work with the amalgamated `perfetto.h` because of the extra includes the generator writes.",
+      "parentUuid": "b1f8f16d_8d713cf8",
+      "revId": "92f3db29b54658646799458c144cdb9a3b116766",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
