@@ -69,7 +69,7 @@ export class EventLatencyTrack extends
     ScrollJankPluginState.getInstance().unregisterTrack(EventLatencyTrack.kind);
   }
 
-  async initSqlTable(tableName: string) {
+  async createView(tableName: string) {
     const sql =
         `CREATE VIEW ${tableName} AS SELECT * FROM ${this.config.baseTable}`;
 
