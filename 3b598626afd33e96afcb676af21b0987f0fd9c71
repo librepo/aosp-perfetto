@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebbe927a_e5d503ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:16:48Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "3b598626afd33e96afcb676af21b0987f0fd9c71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0615015_33948c57",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-02T12:16:48Z",
+      "side": 1,
+      "message": "Should we make `compressSpace` default?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 30
+      },
+      "revId": "3b598626afd33e96afcb676af21b0987f0fd9c71",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
