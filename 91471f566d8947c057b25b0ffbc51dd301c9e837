@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a965bf_f63356e3",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-03T14:26:51Z",
+      "side": 0,
+      "message": "I don\u0027t think this comment should have been removed. I still think it\u0027s useful to explain why we are doing the rewrite.",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 209,
+        "endChar": 25
+      },
+      "revId": "91471f566d8947c057b25b0ffbc51dd301c9e837",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
