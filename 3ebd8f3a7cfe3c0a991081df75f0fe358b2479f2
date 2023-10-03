@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f07e819_432e2f52",
+        "filename": "gn/perfetto_unittests.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc3e2587_3d194bbe",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 62
+      },
+      "revId": "3ebd8f3a7cfe3c0a991081df75f0fe358b2479f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd6ccfd6_8b1157e1",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-09-22T15:03:47Z",
       "side": 1,
       "message": "honestly this level of testing seems too much fine grained, and is more likely to yield to flaky or hard to maintain test.\n\nI\u0027d just test e2e the relay service by doing some blackbox testing as discussed this morning",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "3ebd8f3a7cfe3c0a991081df75f0fe358b2479f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa06687c_ea48e2ef",
+        "filename": "src/traced/relay/socket_relay_handler_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd6ccfd6_8b1157e1",
       "range": {
         "startLine": 38,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d977c89_6a437f0e",
+        "filename": "src/traced/relay/socket_relay_handler_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:14:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "646a91a7_34bc61c1",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 1
+      },
+      "revId": "3ebd8f3a7cfe3c0a991081df75f0fe358b2479f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a1e214d_2acee640",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-09-22T15:03:47Z",
       "side": 1,
       "message": "these two tests are interesting but honestly here i\u0027d do some better coverage. it\u0027s too simplistic.\nWhat\u0027d I would do is:\n\n- have a parametrized test that you run twice, once with just one socket, and another time with 20 clients\n- Have each client injecting a fixed random of messages, each of them with a random size, filled with a pseudor-random sequence, spaced by a random delay (keep it short, O(ms))\n- Check on each end that the pseudo-random sequence is valid and there are no gaps\n- Every time you receive a message from the server, do some reply (e.g. reply with PONG and a hash of the payload received)\n- check the reply\n\nor something similar. this would give me confidence the relay server works fine",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 0
+      },
+      "revId": "3ebd8f3a7cfe3c0a991081df75f0fe358b2479f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c04d60a8_7da2b8e4",
+        "filename": "src/traced/relay/socket_relay_handler_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:14:44Z",
+      "side": 1,
+      "message": "Updated with large message (max ~4 Mbytes) generated using PRNG and randomness in the number of messages (max 50) and scheduling (each send/receive is followed by a sleep).\n\nI didn\u0027t do a PONG message but instead reverse the endpoints to emulate the response direction.\n\nThe test has 1, 5 and 50 concurrent connections multiplxed by the relay service.",
+      "parentUuid": "5a1e214d_2acee640",
       "range": {
         "startLine": 203,
         "startChar": 0,
