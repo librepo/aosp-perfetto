@@ -208,6 +208,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4b15b9b_818c94b2",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-03T13:58:17Z",
+      "side": 1,
+      "message": "Only addresses within the code can change on relocation (absolute jump targets and references), but not relative jumps and instructions.\nAnyway, this is something that can be addressed in the event parser, and the model can support both.",
+      "parentUuid": "05e7e86c_fadf13ac",
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5755f1d6_fda8e489",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 3
