@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4e76f2_87bfca07",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-03T09:07:23Z",
+      "side": 1,
+      "message": "do we get an event for those moves in v8?\n\nIf so we could track the moves. That also means we would be writing less data to the trace which is good. We would need to intern the code then as you say (via a v8_code_iid) and would need to have two events: code create and code move that reference that iid.\n\nThe next question is how to best represent this in the SQL schema. I had already been thinking about a v8_heap table to track allocations / moves and deallocations over time. Also the code table would loose the start property.\n\nHappy to give it a try if you point me to the v8 code that reports those moves",
+      "parentUuid": "1b64a021_1e954ffa",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "963e4d57_21661bd5",
@@ -100,6 +124,24 @@
       "writtenOn": "2023-10-02T15:00:10Z",
       "side": 1,
       "message": "Just to confirm, you\u0027re converting this to absolute instruction addresses?\n\nMaybe `code_addr` \u003d\u003e `instruction_addr` is slighty more intuitive? WDYT?",
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d017a6f0_97053fd1",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-03T09:07:23Z",
+      "side": 1,
+      "message": "Good question. Given that this is tied to the V8code it probably makes more sense to use offsets here, specially if we want to track moves too",
+      "parentUuid": "ff60307f_602b01e6",
       "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
