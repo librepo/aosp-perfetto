@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f307f926_54dbc3e6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-03T09:16:31Z",
+      "side": 1,
+      "message": "assertTrue? (here and elsewhere)",
+      "range": {
+        "startLine": 145,
+        "startChar": 0,
+        "endLine": 145,
+        "endChar": 39
+      },
+      "revId": "a207a5e48cd9e1bc4c4dd8638d5519d145ab44bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "844f1984_1f9bace8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_track_utils.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-03T09:16:31Z",
+      "side": 1,
+      "message": "Could we move this into SQL?\n\nIdeally, the UI will just read the utid of the thread it needs to care about.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 0
+      },
+      "revId": "a207a5e48cd9e1bc4c4dd8638d5519d145ab44bb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
