@@ -516,6 +516,30 @@
       },
       "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7f214d3_e18d2ccd",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-03T15:31:33Z",
+      "side": 1,
+      "message": "It\u0027s different than how tokenizer behaves, but if you think it\u0027s readable enough its fine",
+      "parentUuid": "7f8fc694_bf9f7663",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
