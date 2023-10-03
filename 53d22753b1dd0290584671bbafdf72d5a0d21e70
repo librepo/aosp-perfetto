@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d4e5fa6_4acf2bb7",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51ea5c4a_34ce8493",
+      "range": {
+        "startLine": 163,
+        "startChar": 61,
+        "endLine": 163,
+        "endChar": 76
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e88a721_9ef0deef",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86895688_ed92e2d2",
+      "range": {
+        "startLine": 163,
+        "startChar": 40,
+        "endLine": 163,
+        "endChar": 43
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4818391d_09aa714d",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-03T14:26:51Z",
       "side": 1,
       "message": "There is no global_tokenizer_ in parser, only in preprocessor",
+      "range": {
+        "startLine": 103,
+        "startChar": 6,
+        "endLine": 103,
+        "endChar": 23
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f776258b_48060cfb",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4818391d_09aa714d",
       "range": {
         "startLine": 103,
         "startChar": 6,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ce0117_cacc8d22",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bca06a57_c8d523b6",
+      "range": {
+        "startLine": 41,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 23
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c28d08a9_8f176020",
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98782bb7_6be7ece2",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Changed to DCHECK.",
+      "parentUuid": "c28d08a9_8f176020",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 63
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a923e512_d3435186",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-10-03T14:26:51Z",
       "side": 1,
       "message": "Are you sure you don\u0027t want to put preprocessor, parser and engine into it\u0027s own namespace?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 27
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9881dff_85d639f9",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Pretty sure. It\u0027s easy to change if necessary later.",
+      "parentUuid": "a923e512_d3435186",
       "range": {
         "startLine": 34,
         "startChar": 0,
@@ -185,6 +329,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97dabc9d_e5b687fb",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Added a comment in the engine.",
+      "parentUuid": "b61b5b67_bb027b85",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 2
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d72b159_8b33355b",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34507e7a_c5247383",
+      "range": {
+        "startLine": 36,
+        "startChar": 44,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3b2c5b3_c252c13e",
@@ -198,6 +390,30 @@
       "writtenOn": "2023-10-03T14:26:51Z",
       "side": 1,
       "message": "to perform",
+      "range": {
+        "startLine": 37,
+        "startChar": 12,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e15300f_80b5e1a6",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3b2c5b3_c252c13e",
       "range": {
         "startLine": 37,
         "startChar": 12,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c44c643_3dffbafc",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf5764c_acb88684",
+      "range": {
+        "startLine": 38,
+        "startChar": 39,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e51102d_a5cc33d9",
@@ -244,6 +484,30 @@
       "writtenOn": "2023-10-03T14:26:51Z",
       "side": 1,
       "message": "I don\u0027t feel it is natural that `NextStatement` returns bool. It should either return statement all be called more like `PrepareNextStatement`",
+      "range": {
+        "startLine": 57,
+        "startChar": 7,
+        "endLine": 57,
+        "endChar": 20
+      },
+      "revId": "53d22753b1dd0290584671bbafdf72d5a0d21e70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8fc694_bf9f7663",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T15:08:52Z",
+      "side": 1,
+      "message": "This is pretty standard C++ idea we use elsewhere. See TraceProcessor::Iterator or base::StringSplitter for examples",
+      "parentUuid": "6e51102d_a5cc33d9",
       "range": {
         "startLine": 57,
         "startChar": 7,
