@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34a1665d_72745e3e",
+        "filename": "src/ipc/BUILD.gn",
+        "patchSetId": 20
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "I need this for using BufferedFrameDeserializer outside the IPC layer. Otherwise this will fail the `gn check`",
+      "revId": "48af472981fc1bd2774ffa5c38cb734033170308",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

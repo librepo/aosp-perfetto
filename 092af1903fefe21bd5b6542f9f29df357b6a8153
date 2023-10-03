@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab353e1b_f2941157",
+        "filename": "protos/perfetto/ipc/wire_protocol.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c9c201b_bced792e",
+      "range": {
+        "startLine": 71,
+        "startChar": 35,
+        "endLine": 71,
+        "endChar": 42
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe5d6849_fd315bb8",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-09-22T11:04:59Z",
       "side": 1,
       "message": "nit braces {}.\nNo braces is only fine for two-line statements `if (foo)\\n bar;`",
+      "range": {
+        "startLine": 371,
+        "startChar": 21,
+        "endLine": 371,
+        "endChar": 23
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e5d7a7_cdbcf7d3",
+        "filename": "src/base/file_utils.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe5d6849_fd315bb8",
       "range": {
         "startLine": 371,
         "startChar": 21,
@@ -98,6 +146,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2f634a_26cb878b",
+        "filename": "src/traced/relay/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "accf6b01_6ea8fa9d",
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d12e5e08_e7ff9a59",
@@ -121,6 +187,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af529130_b0acbeb7",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d12e5e08_e7ff9a59",
+      "range": {
+        "startLine": 47,
+        "startChar": 11,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc89d378_73466e37",
@@ -134,6 +224,30 @@
       "writtenOn": "2023-09-22T11:04:59Z",
       "side": 1,
       "message": "What I\u0027d say here is:\n\npre-queue the SetPeerIdentity request. This code pretends that we received a\nSetPeerIdentity frame from the connecting producer (while instead we are just forging it). By enqueueing it into the buffer, this will be sent out as first frame as soon as we connect to the real traced.",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 72,
+        "endChar": 40
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15eb5f26_840b07f3",
+        "filename": "src/traced/relay/relay_service.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc89d378_73466e37",
       "range": {
         "startLine": 72,
         "startChar": 2,
@@ -181,6 +295,30 @@
       "side": 1,
       "message": "This is a leftover for previous patchset that uses epoll_wait() with a small timeout so it doesn\u0027t trigger watchdog timeouts.\n\npoll(2) timeout doesn\u0027t return with errno \u003d\u003d EINTR so this can be wrapped in PERFETTO_EINTR(). Will remove this comment.",
       "parentUuid": "346910b9_d66bfab3",
+      "range": {
+        "startLine": 57,
+        "startChar": 45,
+        "endLine": 57,
+        "endChar": 59
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "587d508b_ec2cc1cb",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51f2e938_6a83e45e",
       "range": {
         "startLine": 57,
         "startChar": 45,
@@ -382,6 +520,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c28012_56c50d22",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10e83bf5_8a27d516",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91981ef7_8b95c50b",
@@ -395,6 +557,30 @@
       "writtenOn": "2023-09-22T11:04:59Z",
       "side": 1,
       "message": "What you want here is `if(!io_thread_.RunsTasksOnCurrentThread())`\n\nYou should not use threadchecker to make production decisions.\n\nBut also given that we know that in all existing cases you need a thread hop, I\u0027d just rewrite this as follows, by always posting the task:\n\n```\nRunOnIOThread([this, p \u003d std::move(socket_pair)]() mutable {\n PERFETTO_DCHECK_THREAD(io_thread_checker_);\n  base::PlatformHandle fd1 \u003d socket_pair-\u003efirst.sock.fd(),\n                       fd2 \u003d socket_pair-\u003esecond.sock.fd();\n  auto* ptr \u003d socket_pair.get();\n  socket_pairs_.emplace_back(std::move(socket_pair));\n\n  fd_poller_.WatchForRead(fd1);\n  fd_poller_.WatchForRead(fd2);\n\n  socket_pairs_by_fd_[fd1] \u003d ptr;\n  socket_pairs_by_fd_[fd2] \u003d ptr;\n});\n\n```\n\nAlso note that in theory you should not capture this as you can have a race on destruction and you should use a WeakPtr, but it\u0027s fine as |this| is in practice always long-lived, so fine to leave it this way.",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 55
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049ae2bc_89b8a08b",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "For std::thread we can only use id comparison for checking if we are running on a specific thread. But right, since the only use case is always from another thread, we can just always perform a thread hop.\n\nFor capturing |this|: this looks fine as the class is a long-running instance and will only be destroyed on process shutdown.\n* We set the flag of |exited_| to request termination of the Poll() loop in ~SocketRelayHandler() and then std::thread::join() the thread.\n* Can the SocketRelayHandler instance be used after shutdown, e.g. on new listening or client socket connection setup? It looks no to me that the user class also shuts down the listening and all pending client connection sockets. We should not receive any socket callbacks after the RelayService instance is shut down.",
+      "parentUuid": "91981ef7_8b95c50b",
       "range": {
         "startLine": 134,
         "startChar": 6,
@@ -428,6 +614,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afcb917f_a2398960",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee01e17b_64c7c556",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 71
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72de8868_4192f03c",
@@ -451,6 +661,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a4aff2_d98b6352",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72de8868_4192f03c",
+      "range": {
+        "startLine": 201,
+        "startChar": 7,
+        "endLine": 202,
+        "endChar": 46
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c33d6a9b_08361034",
@@ -464,6 +698,30 @@
       "writtenOn": "2023-09-22T11:04:59Z",
       "side": 1,
       "message": "can you make this and the one below CHECKs without the D? If they go wrong we start corrupting the heap",
+      "range": {
+        "startLine": 113,
+        "startChar": 13,
+        "endLine": 113,
+        "endChar": 14
+      },
+      "revId": "092af1903fefe21bd5b6542f9f29df357b6a8153",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7091a14f_030d8154",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c33d6a9b_08361034",
       "range": {
         "startLine": 113,
         "startChar": 13,

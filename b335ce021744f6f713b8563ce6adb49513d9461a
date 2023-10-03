@@ -1029,6 +1029,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2423bc2b_08712e16",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "121707f7_beb66322",
+      "range": {
+        "startLine": 219,
+        "startChar": 7,
+        "endLine": 219,
+        "endChar": 30
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8198037a_48caacfd",
@@ -1090,6 +1114,30 @@
       "side": 1,
       "message": "The issue is: what happens if sendmsg returns 0? It\u0027s actually unspecified by any man page. There are some very subtle cases when taht can happen (which I never remember honestly, they depend on the actual thing that backs the socket in the kernel).\nBut in any case, errno is set only in the -1 case, not in the 0 case. so I think here you should do `if (wsize \u003d\u003d -1 \u0026\u0026 IsAgain)`",
       "parentUuid": "8783b449_e80cf927",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 229,
+        "endChar": 29
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1edb382_5b58f47d",
+        "filename": "src/traced/relay/socket_relay_handler.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31520b7b_e1f2aed6",
       "range": {
         "startLine": 229,
         "startChar": 8,
@@ -1419,6 +1467,30 @@
       "side": 1,
       "message": "capacity() is defined as \"how many bytes the buffer can be enqueued to\" so it\u0027s the backing vector size - bytes of data in the buffer. In this sense it\u0027s buf_.size() - buf_size_. I\u0027ll rename capacity() to enqueue_capacity() for clarity.",
       "parentUuid": "da91878e_4d5d7c93",
+      "range": {
+        "startLine": 113,
+        "startChar": 20,
+        "endLine": 113,
+        "endChar": 25
+      },
+      "revId": "b335ce021744f6f713b8563ce6adb49513d9461a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "822ffad3_da94a5cf",
+        "filename": "src/traced/relay/socket_relay_handler.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-03T10:08:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fea8df2_9e592d3e",
       "range": {
         "startLine": 113,
         "startChar": 20,
