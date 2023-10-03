@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be4d54a_69b9876b",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-03T14:30:43Z",
+      "side": 1,
+      "message": "please, make a variable out of it. It would greatly increase readability.",
+      "range": {
+        "startLine": 198,
+        "startChar": 17,
+        "endLine": 198,
+        "endChar": 29
+      },
+      "revId": "0040c529e3b8bf205a85b8ddb67d2641f62731a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
