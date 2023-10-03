@@ -493,6 +493,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a46f134_318e1a1a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-03T08:40:56Z",
+      "side": 1,
+      "message": "Replaced with scroll update id, as this is easier to document. Replaced the WITH clause with a join instead, thanks!",
+      "parentUuid": "984fe2ba_a1458bce",
+      "range": {
+        "startLine": 106,
+        "startChar": 12,
+        "endLine": 106,
+        "endChar": 40
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc210514_b96f7293",
@@ -554,6 +578,30 @@
       "side": 1,
       "message": "I\u0027m not asking if we can remove the `OVER (...)`, but why don\u0027t explicitly specify the window range. Probably SQLite makes the \"ORDER BY\" imply that we are computing the function over prefixes, but it seems safer (and clearer) to specify the row ranges explicitly.",
       "parentUuid": "4d6103d4_c5ad7468",
+      "range": {
+        "startLine": 165,
+        "startChar": 32,
+        "endLine": 165,
+        "endChar": 37
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58427097_9c67f6ef",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-03T08:40:56Z",
+      "side": 1,
+      "message": "Ahh I see, apologies for misconstruing and I have updated this accordingly, thanks!",
+      "parentUuid": "b079f88d_163dc9f8",
       "range": {
         "startLine": 165,
         "startChar": 32,
