@@ -190,6 +190,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "05e7e86c_fadf13ac",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-03T10:32:53Z",
+      "side": 1,
+      "message": "But if the debug info can change that means that the code must have changed too right? In which case detaching the location of the code from the code itself does not bring us much as we will need to emit both",
+      "parentUuid": "7cdc5d80_ed503f1f",
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5755f1d6_fda8e489",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 3
