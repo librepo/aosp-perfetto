@@ -1,0 +1,11 @@
+ad_services_metric {
+  ui_metric {
+    latency: 0.0103
+  }
+  ad_id_metric {
+    latency: 0.0101
+  }
+  app_set_id_metric {
+    latency: 0.0103
+  }
+}
