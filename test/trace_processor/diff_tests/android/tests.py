@@ -1186,3 +1186,22 @@ class Android(TestSuite):
           }
         }
         """))
+
+  def test_ad_services_metric(self):
+    return DiffTestBlueprint(
+        trace=DataPath('ad_services_metric.pftrace'),
+        query=Metric('ad_services_metric'),
+        out=TextProto(r"""
+         ad_services_metric {
+           ui_metric {
+             latency: 5.927186
+           }
+           ad_id_metric {
+             latency: 43.364853
+           }
+           app_set_id_metric {
+             latency: 63.611924
+           }
+         }
+        """)
+    )
