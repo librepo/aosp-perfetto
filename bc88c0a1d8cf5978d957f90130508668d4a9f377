@@ -16,6 +16,75 @@
       "message": "Please take a look at my changes,\nThanks",
       "revId": "bc88c0a1d8cf5978d957f90130508668d4a9f377",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c60af302_4a59afe9",
+        "filename": "protos/perfetto/trace/etw/etw_event.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T21:40:03Z",
+      "side": 1,
+      "message": "We generally prefer to make initialisations camel-case (i.e. EtwTraceEvent not ETWTraceEvent).",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "bc88c0a1d8cf5978d957f90130508668d4a9f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe858354_2802a8eb",
+        "filename": "protos/perfetto/trace/etw/etw_event_bundle.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T21:40:03Z",
+      "side": 1,
+      "message": "Are these protos auto-generated? If not, can you please add some comments here on the root proto and the sub-messages? Also some context about where these messaage definitions come from (maybe some Microsoft documentation) would be great.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "bc88c0a1d8cf5978d957f90130508668d4a9f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c943ecda_0e43525f",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-03T21:40:03Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "bc88c0a1d8cf5978d957f90130508668d4a9f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
