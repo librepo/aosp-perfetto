@@ -189,6 +189,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c9c105a1_da6899a3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-03T08:55:56Z",
+      "side": 1,
+      "message": "Documenting for reference: the patch where this was first added is [here](https://chromium-review.googlesource.com/c/chromium/src/+/4194682) and then revised [here](https://chromium-review.googlesource.com/c/chromium/src/+/4233898), while the associated bug is b/266910376. \n\nAs to the naming - the comments for terminology are [here](https://chromium-review.googlesource.com/c/chromium/src/+/4233898/comment/d1fa47cc_83ae64b9/) and [here](https://chromium-review.googlesource.com/c/chromium/src/+/4233898/comment/e02efd99_a8a33cce/). I don\u0027t know how the terminology was decided, though it looks like it has been semantically confusing from the outset.",
+      "parentUuid": "56eb0832_3d339a34",
+      "range": {
+        "startLine": 53,
+        "startChar": 26,
+        "endLine": 56,
+        "endChar": 46
+      },
+      "revId": "170f5f05ed99bcec9be97460d847ebb25ed63844",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ffa64a9_3f80bce6",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_offsets.sql",
         "patchSetId": 18
