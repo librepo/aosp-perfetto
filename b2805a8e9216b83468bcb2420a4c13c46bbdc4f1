@@ -224,6 +224,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbca6f6d_8f4dc6e0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "7ba75d58_3ca79ba0",
+      "range": {
+        "startLine": 1524,
+        "startChar": 39,
+        "endLine": 1527,
+        "endChar": 0
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c9057b1_d5ecbd7e",
@@ -261,6 +285,30 @@
       "side": 1,
       "message": "The start and end events can happen on different threads which is addressed with using the map entry.",
       "parentUuid": "0c9057b1_d5ecbd7e",
+      "range": {
+        "startLine": 1531,
+        "startChar": 28,
+        "endLine": 1533,
+        "endChar": 0
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7878416b_98d570fa",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "If that\u0027s the case, you cannot use InternThreadTrack. That assumes that, while the event is happening, nothing else is happening on that thread. If the begins/ends happens on different threads, that cannot possibly be the case.\n\nYou will need to use AsyncTrackSetTracker and make these events process scoped in that case.",
+      "parentUuid": "a81748b7_d6c5a1ce",
       "range": {
         "startLine": 1531,
         "startChar": 28,
@@ -402,6 +450,30 @@
       "side": 1,
       "message": "Since start and end events can happen across different threads didn\u0027t use these.",
       "parentUuid": "4d3a94e3_c00ca934",
+      "range": {
+        "startLine": 1560,
+        "startChar": 60,
+        "endLine": 1561,
+        "endChar": 73
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492da94b_8a851f7a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "That doesn\u0027t explain why we don\u0027t use a std::pair\u003cino, offset\u003e as the key?",
+      "parentUuid": "acb495be_6ab2ad1f",
       "range": {
         "startLine": 1560,
         "startChar": 60,

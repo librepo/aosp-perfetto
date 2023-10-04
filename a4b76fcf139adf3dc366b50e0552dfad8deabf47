@@ -16,6 +16,144 @@
       "message": "Hey Lalit, thanks for the review, replied back to some of the comments and applies some suggestions, please let me know if you have further questions/comments.",
       "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f473ec60_aadb897e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "Please revert.",
+      "range": {
+        "startLine": 69,
+        "startChar": 69,
+        "endLine": 87,
+        "endChar": 48
+      },
+      "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ca9c2aa_ce7e0bbe",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "Please revert.",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 224,
+        "endChar": 15
+      },
+      "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a9388e_a8ac68fd",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "Please place at bottom not top.",
+      "range": {
+        "startLine": 599,
+        "startChar": 23,
+        "endLine": 606,
+        "endChar": 14
+      },
+      "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1acdd0e1_33dc28a2",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1570,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "Please put in constructor.",
+      "range": {
+        "startLine": 1567,
+        "startChar": 4,
+        "endLine": 1570,
+        "endChar": 68
+      },
+      "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c1da34_7edd8a24",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1594,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 1591,
+        "startChar": 12,
+        "endLine": 1594,
+        "endChar": 70
+      },
+      "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dfb0a28_9280cb01",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T17:13:11Z",
+      "side": 1,
+      "message": "Please fix the public/private back and forth. There should only be one public and one private.",
+      "range": {
+        "startLine": 40,
+        "startChar": 20,
+        "endLine": 82,
+        "endChar": 58
+      },
+      "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
