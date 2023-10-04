@@ -749,24 +749,30 @@ base::FlatSet<ObjectTable::Id> HeapGraphTracker::GetChildren(
   std::optional<StringId> phantomref_kind = GetInternedTypeKindString(
       protos::pbzero::HeapGraphType::KIND_PHANTOM_REFERENCE);
 
-  if ((weakref_kind && kind == *weakref_kind) ||
+  bool is_ignored_reference =
+      (weakref_kind && kind == *weakref_kind) ||
       (softref_kind && kind == *softref_kind) ||
       (finalizerref_kind && kind == *finalizerref_kind) ||
-      (phantomref_kind && kind == *phantomref_kind)) {
-    // Do not follow weak / soft / finalizer / phantom references.
-    return {};
-  }
+      (phantomref_kind && kind == *phantomref_kind);
 
   base::FlatSet<ObjectTable::Id> children;
-  ForReferenceSet(storage_, object,
-                  [object, &children](ReferenceTable::RowReference ref) {
-                    PERFETTO_CHECK(ref.owner_id() == object.id());
-                    auto opt_owned = ref.owned_id();
-                    if (opt_owned) {
-                      children.insert(*opt_owned);
-                    }
-                    return true;
-                  });
+  ForReferenceSet(
+      storage_, object,
+      [object, &children, is_ignored_reference,
+       this](ReferenceTable::RowReference ref) {
+        PERFETTO_CHECK(ref.owner_id() == object.id());
+        auto opt_owned = ref.owned_id();
+        if (!opt_owned) {
+          return true;
+        }
+        if (is_ignored_reference && ref.field_name() == referent_str_id_) {
+          // If `object` is a special reference kind, its
+          // "java.lang.ref.Reference.referent" field should be ignored.
+          return true;
+        }
+        children.insert(*opt_owned);
+        return true;
+      });
   return children;
 }
 
