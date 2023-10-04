@@ -38,6 +38,13 @@ namespace perfetto {
 namespace trace_processor {
 
 class FtraceParser {
+    // Define a data structure to store the mapping of (inode, offset) to thread ID.
+    struct InodeOffsetThreadMap {
+        uint64_t inode;
+        int64_t offset;
+        uint32_t thread_id;
+    };
+
  public:
   explicit FtraceParser(TraceProcessorContext* context);
 
@@ -52,6 +59,8 @@ class FtraceParser {
   util::Status ParseInlineSchedWaking(uint32_t cpu,
                                       int64_t ts,
                                       const InlineSchedWaking& data);
+  private:
+    std::vector<InodeOffsetThreadMap> inode_offset_thread_map;
 
  private:
   void ParseGenericFtrace(int64_t timestamp,
@@ -64,6 +73,12 @@ class FtraceParser {
                              uint32_t pid,
                              protozero::ConstBytes,
                              PacketSequenceStateGeneration*);
+  void  ParseAndroidFsDatareadEnd(int64_t timestamp,
+                                  protozero::ConstBytes);
+  void ParseAndroidFsDatareadStart(int64_t ts,
+                                     uint32_t pid,
+                                   protozero::ConstBytes);
+
   void ParseSchedSwitch(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
   void ParseSchedWaking(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseSchedProcessFree(int64_t timestamp, protozero::ConstBytes);
