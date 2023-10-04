@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a986e91_0f9764fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:39:11Z",
+      "side": 1,
+      "message": "Please follow the instructions at https://perfetto.dev/docs/contributing/getting-started for contributions. Specifically running `git cl format` (which you should have been told about on presubmit) would resolve the formatting mismatches.",
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
