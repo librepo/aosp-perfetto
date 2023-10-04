@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "101ad367_d2c19636",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Hey Lalit, thanks for the review, replied back to some of the comments and applies some suggestions, please let me know if you have further questions/comments.",
+      "revId": "a4b76fcf139adf3dc366b50e0552dfad8deabf47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

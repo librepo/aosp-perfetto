@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31156d6_2498e51e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Thanks, missed about `git cl format` was doing all other stuff.",
+      "parentUuid": "0a986e91_0f9764fc",
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e015a547_d31df176",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-04T08:43:59Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 1511,
+        "startChar": 0,
+        "endLine": 1512,
+        "endChar": 32
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2622e357_3f13e603",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e015a547_d31df176",
       "range": {
         "startLine": 1511,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eb57620_c6dc0550",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7ab158f6_9e95d428",
+      "range": {
+        "startLine": 1516,
+        "startChar": 79,
+        "endLine": 1520,
+        "endChar": 3
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3e4f84c_d58bfe6b",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-04T08:43:59Z",
       "side": 1,
       "message": "Nit: all of this can be inlined.",
+      "range": {
+        "startLine": 1521,
+        "startChar": 0,
+        "endLine": 1524,
+        "endChar": 39
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87eac989_cbe608af",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f3e4f84c_d58bfe6b",
       "range": {
         "startLine": 1521,
         "startChar": 0,
@@ -112,6 +202,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7ba75d58_3ca79ba0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "I can see that, but these are still guaranteed by Android Security architecture where the access are closely monitored and controlled, having the details around file paths is essential in optimizing performance, would love to understand a bit more on the concerns",
+      "parentUuid": "930b89d9_c7ab73ee",
+      "range": {
+        "startLine": 1524,
+        "startChar": 39,
+        "endLine": 1527,
+        "endChar": 0
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c9057b1_d5ecbd7e",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 4
@@ -123,6 +237,30 @@
       "writtenOn": "2023-10-04T08:43:59Z",
       "side": 1,
       "message": "It\u0027s not clear to me why you even need this map entry given that your pid should be the same on the start and end event so matching them up should be taken care of by slice_tracker.",
+      "range": {
+        "startLine": 1531,
+        "startChar": 28,
+        "endLine": 1533,
+        "endChar": 0
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81748b7_d6c5a1ce",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "The start and end events can happen on different threads which is addressed with using the map entry.",
+      "parentUuid": "0c9057b1_d5ecbd7e",
       "range": {
         "startLine": 1531,
         "startChar": 28,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2a9267_e5294e68",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fb2cb6e6_eec1feb6",
+      "range": {
+        "startLine": 1538,
+        "startChar": 14,
+        "endLine": 1538,
+        "endChar": 58
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fb711bd_e13f6b43",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-10-04T08:43:59Z",
       "side": 1,
       "message": "I\u0027m almost certain this information should live on the slice and not on a track. Please see the concepts at https://perfetto.dev/docs/analysis/trace-processor#events for more information on this.",
+      "range": {
+        "startLine": 1536,
+        "startChar": 68,
+        "endLine": 1545,
+        "endChar": 37
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b8fdd1_9b930073",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6fb711bd_e13f6b43",
       "range": {
         "startLine": 1536,
         "startChar": 68,
@@ -204,6 +390,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "acb495be_6ab2ad1f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Since start and end events can happen across different threads didn\u0027t use these.",
+      "parentUuid": "4d3a94e3_c00ca934",
+      "range": {
+        "startLine": 1560,
+        "startChar": 60,
+        "endLine": 1561,
+        "endChar": 73
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b8cfe08_7eb41b18",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "patchSetId": 4
@@ -215,6 +425,30 @@
       "writtenOn": "2023-10-04T08:43:59Z",
       "side": 1,
       "message": "This should not be named \"Map\" as it is not a map.",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20415a77_f6b23ded",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b8cfe08_7eb41b18",
       "range": {
         "startLine": 43,
         "startChar": 9,
@@ -238,6 +472,30 @@
       "writtenOn": "2023-10-04T08:43:59Z",
       "side": 1,
       "message": "Please make this private",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 4
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5c57adc_4b06a00c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-04T16:15:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3a3ffaaa_93638c37",
       "range": {
         "startLine": 41,
         "startChar": 0,
