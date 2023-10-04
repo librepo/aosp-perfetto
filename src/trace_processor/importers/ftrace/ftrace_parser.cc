@@ -1,3 +1,5 @@
+
+
 /*
  * Copyright (C) 2019 The Android Open Source Project
  *
@@ -20,26 +22,8 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/protozero/proto_decoder.h"
-#include "src/trace_processor/importers/common/args_tracker.h"
-#include "src/trace_processor/importers/common/async_track_set_tracker.h"
-#include "src/trace_processor/importers/common/metadata_tracker.h"
-#include "src/trace_processor/importers/common/parser_types.h"
-#include "src/trace_processor/importers/common/process_tracker.h"
-#include "src/trace_processor/importers/common/track_tracker.h"
-#include "src/trace_processor/importers/ftrace/binder_tracker.h"
-#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
-#include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
-#include "src/trace_processor/importers/ftrace/virtio_video_tracker.h"
-#include "src/trace_processor/importers/i2c/i2c_tracker.h"
-#include "src/trace_processor/importers/proto/packet_sequence_state.h"
-#include "src/trace_processor/importers/syscalls/syscall_tracker.h"
-#include "src/trace_processor/importers/systrace/systrace_parser.h"
-#include "src/trace_processor/storage/stats.h"
-#include "src/trace_processor/storage/trace_storage.h"
-#include "src/trace_processor/types/softirq_action.h"
-#include "src/trace_processor/types/tcp_state.h"
-
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
+#include "protos/perfetto/trace/ftrace/android_fs.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cma.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
@@ -83,8 +67,27 @@
 #include "protos/perfetto/trace/ftrace/vmscan.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/async_track_set_tracker.h"
+#include "src/trace_processor/importers/common/metadata_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
+#include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/importers/ftrace/binder_tracker.h"
+#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
+#include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
+#include "src/trace_processor/importers/ftrace/virtio_video_tracker.h"
+#include "src/trace_processor/importers/i2c/i2c_tracker.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/syscalls/syscall_tracker.h"
+#include "src/trace_processor/importers/systrace/systrace_parser.h"
+#include "src/trace_processor/storage/stats.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/softirq_action.h"
+#include "src/trace_processor/types/tcp_state.h"
 
 namespace perfetto {
+
 namespace trace_processor {
 
 namespace {
@@ -217,8 +220,8 @@ std::string GetUfsCmdString(uint32_t ufsopcode, uint32_t gid) {
   }
   return buffer;
 }
-}  // namespace
 
+}  // namespace
 FtraceParser::FtraceParser(TraceProcessorContext* context)
     : context_(context),
       rss_stat_tracker_(context),
@@ -315,7 +318,10 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       cma_nr_test_fail_id_(context_->storage->InternString("cma_nr_test_fail")),
       syscall_ret_id_(context->storage->InternString("ret")),
       syscall_args_id_(context->storage->InternString("args")),
-      replica_slice_id_(context->storage->InternString("replica_slice")) {
+      replica_slice_id_(context->storage->InternString("replica_slice")),
+      file_path_id_(context_->storage->InternString("file_path")),
+      offset_id_(context_->storage->InternString("offset")),
+      bytes_read_id_(context_->storage->InternString("bytes_read")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -591,6 +597,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
     }
 
     switch (fld.id()) {
+      case FtraceEvent::kAndroidFsDatareadEndFieldNumber: {
+        ParseAndroidFsDatareadEnd(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kAndroidFsDatareadStartFieldNumber: {
+        ParseAndroidFsDatareadStart(ts, pid, fld_bytes);
+        break;
+      }
       case FtraceEvent::kSchedSwitchFieldNumber: {
         ParseSchedSwitch(cpu, ts, fld_bytes);
         break;
@@ -938,6 +952,7 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseFuncgraphExit(ts, pid, fld_bytes, seq_state);
         break;
       }
+
       case FtraceEvent::kV4l2QbufFieldNumber:
       case FtraceEvent::kV4l2DqbufFieldNumber:
       case FtraceEvent::kVb2V4l2BufQueueFieldNumber:
@@ -1047,7 +1062,6 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseMdssTracingMarkWrite(ts, pid, fld_bytes);
         break;
       }
-
       default:
         break;
     }
@@ -1056,6 +1070,7 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
   PERFETTO_DCHECK(!decoder.bytes_left());
   return util::OkStatus();
 }
+
 util::Status FtraceParser::ParseInlineSchedSwitch(
     uint32_t cpu,
     int64_t ts,
@@ -1523,6 +1538,67 @@ void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
               static_cast<int>(protos::pbzero::IonHeapShrinkFtraceEvent::
                                    kHeapNameFieldNumber),
       "ION field mismatch");
+}
+
+void FtraceParser::ParseAndroidFsDatareadStart(int64_t ts,
+                                               uint32_t pid,
+                                               const ConstBytes data) {
+  protos::pbzero::AndroidFsDatareadStartFtraceEvent_Decoder
+      android_fs_read_begin(data.data, data.size);
+  std::string file_path(android_fs_read_begin.pathbuf().data,
+                        android_fs_read_begin.pathbuf().size);
+  base::StringView string_view(file_path.c_str(), file_path.size());
+
+  InodeOffsetThread map_entry;
+  map_entry.inode = android_fs_read_begin.ino();
+  map_entry.offset = android_fs_read_begin.offset();
+  map_entry.thread_id = pid;
+  inode_offset_thread_map.push_back(map_entry);
+  // Create a new Track object for the event.
+  TrackId track_id = context_->track_tracker->InternThreadTrack(pid);
+  StringId string_id = context_->storage->InternString(string_view);
+  auto args_inserter = [this, &android_fs_read_begin,
+                        &string_id](ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(file_path_id_, Variadic::String(string_id));
+    inserter->AddArg(offset_id_,
+                     Variadic::Integer(android_fs_read_begin.offset()));
+    inserter->AddArg(bytes_read_id_,
+                     Variadic::Integer(android_fs_read_begin.bytes()));
+  };
+  StringId category_id = context_->storage->InternString("android_fs");
+  StringId name_id =
+      context_->storage->InternString("android_fs_data_read_start");
+  context_->slice_tracker->Begin(ts, track_id, category_id, name_id,
+                                 args_inserter);
+}
+
+void FtraceParser::ParseAndroidFsDatareadEnd(int64_t ts,
+                                             const ConstBytes data) {
+  protos::pbzero::AndroidFsDatareadEndFtraceEvent_Decoder android_fs_read_end(
+      data.data, data.size);
+  // Find the corresponding (inode, offset) pair in the map.
+  for (auto it = inode_offset_thread_map.begin();
+       it != inode_offset_thread_map.end(); ++it) {
+    if (it->inode == android_fs_read_end.ino() &&
+        it->offset == android_fs_read_end.offset()) {
+      uint32_t thread_id = it->thread_id;
+      TrackId track_id = context_->track_tracker->InternThreadTrack(thread_id);
+      auto args_inserter =
+          [this, &android_fs_read_end](ArgsTracker::BoundInserter* inserter) {
+            inserter->AddArg(offset_id_,
+                             Variadic::Integer(android_fs_read_end.offset()));
+            inserter->AddArg(bytes_read_id_,
+                             Variadic::Integer(android_fs_read_end.bytes()));
+          };
+      StringId category_id = context_->storage->InternString("android_fs");
+      StringId name_id =
+          context_->storage->InternString("android_fs_data_read_end");
+      context_->slice_tracker->End(ts, track_id, category_id, name_id,
+                                   args_inserter);
+      // Remove the entry from the vector.
+      it = inode_offset_thread_map.erase(it);
+    }
+  }
 }
 
 /** Parses ion heap events (introduced in 4.19 kernels). */
