@@ -16,6 +16,236 @@
       "message": "Please follow the instructions at https://perfetto.dev/docs/contributing/getting-started for contributions. Specifically running `git cl format` (which you should have been told about on presubmit) would resolve the formatting mismatches.",
       "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e015a547_d31df176",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1512,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 1511,
+        "startChar": 0,
+        "endLine": 1512,
+        "endChar": 32
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ab158f6_9e95d428",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1520,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "We tend not to add defensive checks like this.",
+      "range": {
+        "startLine": 1516,
+        "startChar": 79,
+        "endLine": 1520,
+        "endChar": 3
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3e4f84c_d58bfe6b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1524,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "Nit: all of this can be inlined.",
+      "range": {
+        "startLine": 1521,
+        "startChar": 0,
+        "endLine": 1524,
+        "endChar": 39
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "930b89d9_c7ab73ee",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "It\u0027s concerning and surprising to me that android_fs events are able to read file paths. From a security perspective, we\u0027ve been very cautious about something like this being exposed.",
+      "range": {
+        "startLine": 1524,
+        "startChar": 39,
+        "endLine": 1527,
+        "endChar": 0
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c9057b1_d5ecbd7e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why you even need this map entry given that your pid should be the same on the start and end event so matching them up should be taken care of by slice_tracker.",
+      "range": {
+        "startLine": 1531,
+        "startChar": 28,
+        "endLine": 1533,
+        "endChar": 0
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb2cb6e6_eec1feb6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1538,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "Here and below: these args key should be interned in the constructor rather than on every event.",
+      "range": {
+        "startLine": 1538,
+        "startChar": 14,
+        "endLine": 1538,
+        "endChar": 58
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb711bd_e13f6b43",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "I\u0027m almost certain this information should live on the slice and not on a track. Please see the concepts at https://perfetto.dev/docs/analysis/trace-processor#events for more information on this.",
+      "range": {
+        "startLine": 1536,
+        "startChar": 68,
+        "endLine": 1545,
+        "endChar": 37
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d3a94e3_c00ca934",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "This is an O(n) iteration through the map. Why are we not just doing a FlatHashMap or unordered_map lookup?",
+      "range": {
+        "startLine": 1560,
+        "startChar": 60,
+        "endLine": 1561,
+        "endChar": 73
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b8cfe08_7eb41b18",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "This should not be named \"Map\" as it is not a map.",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 29
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a3ffaaa_93638c37",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-04T08:43:59Z",
+      "side": 1,
+      "message": "Please make this private",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 4
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
