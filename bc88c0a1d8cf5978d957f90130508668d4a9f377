@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfb6124_b2f753c9",
+        "filename": "protos/perfetto/trace/etw/etw_event.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-04T19:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c60af302_4a59afe9",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 21
+      },
+      "revId": "bc88c0a1d8cf5978d957f90130508668d4a9f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fe858354_2802a8eb",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b897d507_c392d7b8",
+        "filename": "protos/perfetto/trace/etw/etw_event_bundle.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-04T19:52:46Z",
+      "side": 1,
+      "message": "Removed this was inspired by the ftrace_event_bundle. After further reading on ETW by default uses per-processor buffers where an in-use buffer is assigned to each processor at all times[1]. I believe there\u0027s no need for further synchronization.\n\n[1]https://learn.microsoft.com/en-us/message-analyzer/specifying-advanced-etw-session-configuration-settings#etw-buffer-background-concepts",
+      "parentUuid": "fe858354_2802a8eb",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 1
+      },
+      "revId": "bc88c0a1d8cf5978d957f90130508668d4a9f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c943ecda_0e43525f",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-03T21:40:03Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 18,
+        "startChar": 24,
+        "endLine": 41,
+        "endChar": 1
+      },
+      "revId": "bc88c0a1d8cf5978d957f90130508668d4a9f377",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afb788a_07ec3e63",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-04T19:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c943ecda_0e43525f",
       "range": {
         "startLine": 18,
         "startChar": 24,
