@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_PARSER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_PARSER_H_
 
+#include <unordered_set>
+
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/parser_types.h"
@@ -32,38 +34,43 @@
 #include "src/trace_processor/importers/ftrace/virtio_gpu_tracker.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
-#include <unordered_set>
-
 namespace perfetto {
 namespace trace_processor {
 
 class FtraceParser {
+  // Define a data structure to store the mapping of (inode, offset) to thread
+  // ID.
+  struct InodeOffsetThreadMap {
+    uint64_t inode;
+    int64_t offset;
+    uint32_t thread_id;
+  };
+
  public:
   explicit FtraceParser(TraceProcessorContext* context);
 
   void ParseFtraceStats(protozero::ConstBytes, uint32_t packet_sequence_id);
 
-  util::Status ParseFtraceEvent(uint32_t cpu,
-                                int64_t ts,
+  util::Status ParseFtraceEvent(uint32_t cpu, int64_t ts,
                                 const TracePacketData& data);
-  util::Status ParseInlineSchedSwitch(uint32_t cpu,
-                                      int64_t ts,
+  util::Status ParseInlineSchedSwitch(uint32_t cpu, int64_t ts,
                                       const InlineSchedSwitch& data);
-  util::Status ParseInlineSchedWaking(uint32_t cpu,
-                                      int64_t ts,
+  util::Status ParseInlineSchedWaking(uint32_t cpu, int64_t ts,
                                       const InlineSchedWaking& data);
 
  private:
-  void ParseGenericFtrace(int64_t timestamp,
-                          uint32_t cpu,
-                          uint32_t pid,
+  std::vector<InodeOffsetThreadMap> inode_offset_thread_map;
+
+ private:
+  void ParseGenericFtrace(int64_t timestamp, uint32_t cpu, uint32_t pid,
                           protozero::ConstBytes);
-  void ParseTypedFtraceToRaw(uint32_t ftrace_id,
-                             int64_t timestamp,
-                             uint32_t cpu,
-                             uint32_t pid,
-                             protozero::ConstBytes,
+  void ParseTypedFtraceToRaw(uint32_t ftrace_id, int64_t timestamp,
+                             uint32_t cpu, uint32_t pid, protozero::ConstBytes,
                              PacketSequenceStateGeneration*);
+  void ParseAndroidFsDatareadEnd(int64_t timestamp, protozero::ConstBytes);
+  void ParseAndroidFsDatareadStart(int64_t ts, uint32_t pid,
+                                   protozero::ConstBytes);
+
   void ParseSchedSwitch(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
   void ParseSchedWaking(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseSchedProcessFree(int64_t timestamp, protozero::ConstBytes);
@@ -72,127 +79,89 @@ class FtraceParser {
   void ParseCpuIdle(int64_t timestamp, protozero::ConstBytes);
   void ParsePrint(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseZero(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
-  void ParseMdssTracingMarkWrite(int64_t timestamp,
-                                 uint32_t pid,
+  void ParseMdssTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                  protozero::ConstBytes);
-  void ParseSdeTracingMarkWrite(int64_t timestamp,
-                                uint32_t pid,
+  void ParseSdeTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                 protozero::ConstBytes);
-  void ParseDpuTracingMarkWrite(int64_t timestamp,
-                                uint32_t pid,
+  void ParseDpuTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                 protozero::ConstBytes);
-  void ParseG2dTracingMarkWrite(int64_t timestamp,
-                                uint32_t pid,
+  void ParseG2dTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                 protozero::ConstBytes);
-  void ParseSamsungTracingMarkWrite(int64_t timestamp,
-                                    uint32_t pid,
+  void ParseSamsungTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                     protozero::ConstBytes);
-  void ParseMaliTracingMarkWrite(int64_t timestamp,
-                                 uint32_t pid,
+  void ParseMaliTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                  protozero::ConstBytes);
-  void ParseLwisTracingMarkWrite(int64_t timestamp,
-                                 uint32_t pid,
+  void ParseLwisTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                  protozero::ConstBytes);
-  void ParseIonHeapGrowOrShrink(int64_t timestamp,
-                                uint32_t pid,
-                                protozero::ConstBytes,
-                                bool grow);
+  void ParseIonHeapGrowOrShrink(int64_t timestamp, uint32_t pid,
+                                protozero::ConstBytes, bool grow);
   void ParseIonStat(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseDmaHeapStat(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseSignalGenerate(int64_t timestamp, protozero::ConstBytes);
-  void ParseSignalDeliver(int64_t timestamp,
-                          uint32_t pid,
+  void ParseSignalDeliver(int64_t timestamp, uint32_t pid,
                           protozero::ConstBytes);
   void ParseOOMScoreAdjUpdate(int64_t timestamp, protozero::ConstBytes);
   void ParseOOMKill(int64_t timestamp, protozero::ConstBytes);
-  void ParseMmEventRecord(int64_t timestamp,
-                          uint32_t pid,
+  void ParseMmEventRecord(int64_t timestamp, uint32_t pid,
                           protozero::ConstBytes);
-  void ParseSysEnterEvent(int64_t timestamp,
-                          uint32_t pid,
+  void ParseSysEnterEvent(int64_t timestamp, uint32_t pid,
                           protozero::ConstBytes);
-  void ParseSysExitEvent(int64_t timestamp,
-                         uint32_t pid,
+  void ParseSysExitEvent(int64_t timestamp, uint32_t pid,
                          protozero::ConstBytes);
-  void ParseI2cReadEvent(int64_t timestamp,
-                         uint32_t pid,
+  void ParseI2cReadEvent(int64_t timestamp, uint32_t pid,
                          protozero::ConstBytes);
-  void ParseI2cWriteEvent(int64_t timestamp,
-                          uint32_t pid,
+  void ParseI2cWriteEvent(int64_t timestamp, uint32_t pid,
                           protozero::ConstBytes);
-  void ParseI2cResultEvent(int64_t timestamp,
-                           uint32_t pid,
+  void ParseI2cResultEvent(int64_t timestamp, uint32_t pid,
                            protozero::ConstBytes);
-  void ParseTaskNewTask(int64_t timestamp,
-                        uint32_t source_tid,
+  void ParseTaskNewTask(int64_t timestamp, uint32_t source_tid,
                         protozero::ConstBytes);
   void ParseTaskRename(protozero::ConstBytes);
-  void ParseBinderTransaction(int64_t timestamp,
-                              uint32_t pid,
+  void ParseBinderTransaction(int64_t timestamp, uint32_t pid,
                               protozero::ConstBytes);
-  void ParseBinderTransactionReceived(int64_t timestamp,
-                                      uint32_t pid,
+  void ParseBinderTransactionReceived(int64_t timestamp, uint32_t pid,
                                       protozero::ConstBytes);
-  void ParseBinderCommand(int64_t timestamp,
-                          uint32_t pid,
+  void ParseBinderCommand(int64_t timestamp, uint32_t pid,
                           protozero::ConstBytes);
-  void ParseBinderReturn(int64_t timestamp,
-                         uint32_t pid,
+  void ParseBinderReturn(int64_t timestamp, uint32_t pid,
                          protozero::ConstBytes);
-  void ParseBinderTransactionAllocBuf(int64_t timestamp,
-                                      uint32_t pid,
+  void ParseBinderTransactionAllocBuf(int64_t timestamp, uint32_t pid,
                                       protozero::ConstBytes);
-  void ParseBinderLocked(int64_t timestamp,
-                         uint32_t pid,
+  void ParseBinderLocked(int64_t timestamp, uint32_t pid,
                          protozero::ConstBytes);
   void ParseBinderLock(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
-  void ParseBinderUnlock(int64_t timestamp,
-                         uint32_t pid,
+  void ParseBinderUnlock(int64_t timestamp, uint32_t pid,
                          protozero::ConstBytes);
   void ParseClockSetRate(int64_t timestamp, protozero::ConstBytes);
   void ParseClockEnable(int64_t timestamp, protozero::ConstBytes);
   void ParseClockDisable(int64_t timestamp, protozero::ConstBytes);
-  void ClockRate(int64_t timestamp,
-                 base::StringView clock_name,
-                 base::StringView subtitle,
-                 uint64_t rate);
-  void ParseScmCallStart(int64_t timestamp,
-                         uint32_t pid,
+  void ClockRate(int64_t timestamp, base::StringView clock_name,
+                 base::StringView subtitle, uint64_t rate);
+  void ParseScmCallStart(int64_t timestamp, uint32_t pid,
                          protozero::ConstBytes);
   void ParseScmCallEnd(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseCmaAllocStart(int64_t timestamp, uint32_t pid);
-  void ParseCmaAllocInfo(int64_t timestamp,
-                         uint32_t pid,
+  void ParseCmaAllocInfo(int64_t timestamp, uint32_t pid,
                          protozero::ConstBytes);
-  void ParseDirectReclaimBegin(int64_t timestamp,
-                               uint32_t pid,
+  void ParseDirectReclaimBegin(int64_t timestamp, uint32_t pid,
                                protozero::ConstBytes);
-  void ParseDirectReclaimEnd(int64_t timestamp,
-                             uint32_t pid,
+  void ParseDirectReclaimEnd(int64_t timestamp, uint32_t pid,
                              protozero::ConstBytes);
-  void ParseShrinkSlabStart(int64_t timestamp,
-                            uint32_t pid,
+  void ParseShrinkSlabStart(int64_t timestamp, uint32_t pid,
                             protozero::ConstBytes,
                             PacketSequenceStateGeneration* seq_state);
-  void ParseShrinkSlabEnd(int64_t timestamp,
-                          uint32_t pid,
+  void ParseShrinkSlabEnd(int64_t timestamp, uint32_t pid,
                           protozero::ConstBytes);
-  void ParseWorkqueueExecuteStart(uint32_t cpu,
-                                  int64_t timestamp,
-                                  uint32_t pid,
+  void ParseWorkqueueExecuteStart(uint32_t cpu, int64_t timestamp, uint32_t pid,
                                   protozero::ConstBytes,
                                   PacketSequenceStateGeneration* seq_state);
-  void ParseWorkqueueExecuteEnd(int64_t timestamp,
-                                uint32_t pid,
+  void ParseWorkqueueExecuteEnd(int64_t timestamp, uint32_t pid,
                                 protozero::ConstBytes);
-  void ParseIrqHandlerEntry(uint32_t cpu,
-                            int64_t timestamp,
+  void ParseIrqHandlerEntry(uint32_t cpu, int64_t timestamp,
                             protozero::ConstBytes);
-  void ParseIrqHandlerExit(uint32_t cpu,
-                           int64_t timestamp,
+  void ParseIrqHandlerExit(uint32_t cpu, int64_t timestamp,
                            protozero::ConstBytes);
-  void ParseSoftIrqEntry(uint32_t cpu,
-                         int64_t timestamp,
+  void ParseSoftIrqEntry(uint32_t cpu, int64_t timestamp,
                          protozero::ConstBytes);
   void ParseSoftIrqExit(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
   void ParseGpuMemTotal(int64_t timestamp, protozero::ConstBytes);
@@ -200,23 +169,18 @@ class FtraceParser {
   void ParseCdevUpdate(int64_t timestamp, protozero::ConstBytes);
   void ParseSchedBlockedReason(protozero::ConstBytes,
                                PacketSequenceStateGeneration*);
-  void ParseFastRpcDmaStat(int64_t timestamp,
-                           uint32_t pid,
+  void ParseFastRpcDmaStat(int64_t timestamp, uint32_t pid,
                            protozero::ConstBytes);
   void ParseCpuhpPause(int64_t, uint32_t, protozero::ConstBytes);
-  void ParseNetifReceiveSkb(uint32_t cpu,
-                            int64_t timestamp,
+  void ParseNetifReceiveSkb(uint32_t cpu, int64_t timestamp,
                             protozero::ConstBytes);
   void ParseNetDevXmit(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
-  void ParseInetSockSetState(int64_t timestamp,
-                             uint32_t pid,
+  void ParseInetSockSetState(int64_t timestamp, uint32_t pid,
                              protozero::ConstBytes);
   void ParseTcpRetransmitSkb(int64_t timestamp, protozero::ConstBytes);
-  void ParseNapiGroReceiveEntry(uint32_t cpu,
-                                int64_t timestamp,
+  void ParseNapiGroReceiveEntry(uint32_t cpu, int64_t timestamp,
                                 protozero::ConstBytes);
-  void ParseNapiGroReceiveExit(uint32_t cpu,
-                               int64_t timestamp,
+  void ParseNapiGroReceiveExit(uint32_t cpu, int64_t timestamp,
                                protozero::ConstBytes);
   void ParseCpuFrequencyLimits(int64_t timestamp, protozero::ConstBytes);
   void ParseKfreeSkb(int64_t timestamp, protozero::ConstBytes);
@@ -231,46 +195,35 @@ class FtraceParser {
   void ParseSuspendResumeMinimal(int64_t timestamp, protozero::ConstBytes);
   void ParseSchedCpuUtilCfs(int64_t timestap, protozero::ConstBytes);
 
-  void ParseFuncgraphEntry(int64_t timestamp,
-                           uint32_t pid,
+  void ParseFuncgraphEntry(int64_t timestamp, uint32_t pid,
                            protozero::ConstBytes blob,
                            PacketSequenceStateGeneration* seq_state);
-  void ParseFuncgraphExit(int64_t timestamp,
-                          uint32_t pid,
+  void ParseFuncgraphExit(int64_t timestamp, uint32_t pid,
                           protozero::ConstBytes blob,
                           PacketSequenceStateGeneration* seq_state);
 
   void MaybeOnFirstFtraceEvent();
   StringId InternedKernelSymbolOrFallback(
-      uint64_t key,
-      PacketSequenceStateGeneration* seq_state);
+      uint64_t key, PacketSequenceStateGeneration* seq_state);
   void ParseTrustySmc(uint32_t pid, int64_t timestamp, protozero::ConstBytes);
-  void ParseTrustySmcDone(uint32_t pid,
-                          int64_t timestamp,
+  void ParseTrustySmcDone(uint32_t pid, int64_t timestamp,
                           protozero::ConstBytes);
-  void ParseTrustyStdCall32(uint32_t pid,
-                            int64_t ts,
+  void ParseTrustyStdCall32(uint32_t pid, int64_t ts,
                             protozero::ConstBytes data);
-  void ParseTrustyStdCall32Done(uint32_t pid,
-                                int64_t ts,
+  void ParseTrustyStdCall32Done(uint32_t pid, int64_t ts,
                                 protozero::ConstBytes data);
   void ParseTrustyShareMemory(uint32_t pid, int64_t ts, protozero::ConstBytes);
-  void ParseTrustyShareMemoryDone(uint32_t pid,
-                                  int64_t ts,
+  void ParseTrustyShareMemoryDone(uint32_t pid, int64_t ts,
                                   protozero::ConstBytes);
-  void ParseTrustyReclaimMemory(uint32_t pid,
-                                int64_t ts,
+  void ParseTrustyReclaimMemory(uint32_t pid, int64_t ts,
                                 protozero::ConstBytes);
-  void ParseTrustyReclaimMemoryDone(uint32_t pid,
-                                    int64_t ts,
+  void ParseTrustyReclaimMemoryDone(uint32_t pid, int64_t ts,
                                     protozero::ConstBytes);
   void ParseTrustyIrq(uint32_t pid, int64_t ts, protozero::ConstBytes);
-  void ParseTrustyIpcHandleEvent(uint32_t pid,
-                                 int64_t ts,
+  void ParseTrustyIpcHandleEvent(uint32_t pid, int64_t ts,
                                  protozero::ConstBytes);
   void ParseTrustyIpcConnect(uint32_t pid, int64_t ts, protozero::ConstBytes);
-  void ParseTrustyIpcConnectEnd(uint32_t pid,
-                                int64_t ts,
+  void ParseTrustyIpcConnectEnd(uint32_t pid, int64_t ts,
                                 protozero::ConstBytes);
   void ParseTrustyIpcWrite(uint32_t pid, int64_t ts, protozero::ConstBytes);
   void ParseTrustyIpcWriteEnd(uint32_t pid, int64_t ts, protozero::ConstBytes);
