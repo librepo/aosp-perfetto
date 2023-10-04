@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855a18ee_0ce360ac",
+        "filename": "src/traced_relay/relay_service_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T07:43:22Z",
+      "side": 1,
+      "message": "nit: This is already a function so you can PostTask it directly without a wrapping lambda.",
+      "range": {
+        "startLine": 62,
+        "startChar": 33,
+        "endLine": 62,
+        "endChar": 51
+      },
+      "revId": "abea8cee8b9db5d7cf98bcc9aec63a671c2651f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a0858a_db5eedca",
+        "filename": "src/traced_relay/relay_service_integrationtest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T07:43:22Z",
+      "side": 1,
+      "message": "TODO(chinglinyu):",
+      "range": {
+        "startLine": 69,
+        "startChar": 5,
+        "endLine": 69,
+        "endChar": 9
+      },
+      "revId": "abea8cee8b9db5d7cf98bcc9aec63a671c2651f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3540b240_4f426ce2",
+        "filename": "src/traced_relay/socket_relay_handler_unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T07:43:22Z",
+      "side": 1,
+      "message": "typo: Check",
+      "range": {
+        "startLine": 180,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 33
+      },
+      "revId": "abea8cee8b9db5d7cf98bcc9aec63a671c2651f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
