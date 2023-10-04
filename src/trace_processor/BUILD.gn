@@ -165,6 +165,7 @@ if (enable_perfetto_trace_processor_sqlite) {
       "importers/json:full",
       "importers/json:minimal",
       "importers/ninja",
+      "importers/perf",
       "importers/proto:full",
       "importers/proto:minimal",
       "importers/systrace:full",
