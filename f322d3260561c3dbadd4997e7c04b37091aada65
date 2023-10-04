@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f90b980d_272ce026",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 21
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9edd4dec_25436174",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 8
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1612806c_5ef2f823",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-04T05:15:41Z",
       "side": 1,
       "message": "nit: I\u0027m wondering if we should include a warning here (or in the field name) that these are untrusted since they come from the client.",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d81270e_f7681e96",
+        "filename": "src/ipc/host_impl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1612806c_5ef2f823",
       "range": {
         "startLine": 71,
         "startChar": 7,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "686105d6_1f3fd1ca",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "This was previously an error log and returning false (should use base::Status) but changed fatal error in a later revision as there isn\u0027t much we can do in the caller other than just from main().\n\nThis crash message is clear enough in the context and the caller doesn\u0027t have much to log about the error, and this method only returns true or crash, I think we can just return void here.",
+      "parentUuid": "589f822f_f403ecf9",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df8aa2d5_3cb2a5d5",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-10-04T05:15:41Z",
       "side": 1,
       "message": "typo: socket",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06eaa22d_790ca9fc",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8aa2d5_3cb2a5d5",
       "range": {
         "startLine": 36,
         "startChar": 35,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf984435_ed7a4c9e",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75151d21_3376e4a5",
+      "range": {
+        "startLine": 39,
+        "startChar": 63,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbaac7ca_370fbabe",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-10-04T05:15:41Z",
       "side": 1,
       "message": "typo: socket",
+      "range": {
+        "startLine": 43,
+        "startChar": 41,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47c5aa1c_f1e069bf",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbaac7ca_370fbabe",
       "range": {
         "startLine": 43,
         "startChar": 41,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9995316_3880d0d7",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "Updated with an caller log and inner error message as the method call is about file permissions, and the caller here calls to set the permissions of a socket:\n\n```\nPERFETTO_ELOG(\"Failed to set socket permissions: %s\", status.c_message());\n```",
+      "parentUuid": "bef5d633_3908cc62",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15801cae_747e88b0",
@@ -192,6 +360,30 @@
       "writtenOn": "2023-10-04T05:15:41Z",
       "side": 1,
       "message": "typo: extra space",
+      "range": {
+        "startLine": 128,
+        "startChar": 37,
+        "endLine": 128,
+        "endChar": 38
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "881c3a8e_a4a08e62",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-04T07:44:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15801cae_747e88b0",
       "range": {
         "startLine": 128,
         "startChar": 37,
