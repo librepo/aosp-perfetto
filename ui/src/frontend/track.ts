@@ -42,7 +42,7 @@ export interface TrackCreator {
 
   // We need the |create| method because the stored value in the registry can be
   // an abstract class, and we cannot call 'new' on an abstract class.
-  create(args: NewTrackArgs): Track;
+  create(args: NewTrackArgs): TrackLike;
 }
 
 export interface SliceRect {
