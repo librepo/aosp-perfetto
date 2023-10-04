@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851623cb_57260022",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "Nice to see this landing! LGTM with a few nits.",
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9edd4dec_25436174",
+        "filename": "gn/perfetto.gni",
+        "patchSetId": 21
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "nit: TODO(chinglinyu)",
+      "range": {
+        "startLine": 270,
+        "startChar": 4,
+        "endLine": 270,
+        "endChar": 8
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1612806c_5ef2f823",
+        "filename": "src/ipc/host_impl.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "nit: I\u0027m wondering if we should include a warning here (or in the field name) that these are untrusted since they come from the client.",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 71,
+        "endChar": 18
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "589f822f_f403ecf9",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "Should this be `PERFETTO_ELOG` since it looks like the call site handles this error?",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 44,
+        "endChar": 18
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8aa2d5_3cb2a5d5",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "typo: socket",
+      "range": {
+        "startLine": 36,
+        "startChar": 35,
+        "endLine": 36,
+        "endChar": 42
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75151d21_3376e4a5",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "typo: producer",
+      "range": {
+        "startLine": 39,
+        "startChar": 63,
+        "endLine": 39,
+        "endChar": 70
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbaac7ca_370fbabe",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "typo: socket",
+      "range": {
+        "startLine": 43,
+        "startChar": 41,
+        "endLine": 43,
+        "endChar": 48
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bef5d633_3908cc62",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "This should probably be:\n\n\n        if (!status.ok()) {\n          PERFETTO_ELOG(\"%s\", status.c_message());\n          return 1;\n        }",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15801cae_747e88b0",
+        "filename": "src/traced_relay/relay_service_main.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-04T05:15:41Z",
+      "side": 1,
+      "message": "typo: extra space",
+      "range": {
+        "startLine": 128,
+        "startChar": 37,
+        "endLine": 128,
+        "endChar": 38
+      },
+      "revId": "f322d3260561c3dbadd4997e7c04b37091aada65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
