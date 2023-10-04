@@ -20,26 +20,8 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/protozero/proto_decoder.h"
-#include "src/trace_processor/importers/common/args_tracker.h"
-#include "src/trace_processor/importers/common/async_track_set_tracker.h"
-#include "src/trace_processor/importers/common/metadata_tracker.h"
-#include "src/trace_processor/importers/common/parser_types.h"
-#include "src/trace_processor/importers/common/process_tracker.h"
-#include "src/trace_processor/importers/common/track_tracker.h"
-#include "src/trace_processor/importers/ftrace/binder_tracker.h"
-#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
-#include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
-#include "src/trace_processor/importers/ftrace/virtio_video_tracker.h"
-#include "src/trace_processor/importers/i2c/i2c_tracker.h"
-#include "src/trace_processor/importers/proto/packet_sequence_state.h"
-#include "src/trace_processor/importers/syscalls/syscall_tracker.h"
-#include "src/trace_processor/importers/systrace/systrace_parser.h"
-#include "src/trace_processor/storage/stats.h"
-#include "src/trace_processor/storage/trace_storage.h"
-#include "src/trace_processor/types/softirq_action.h"
-#include "src/trace_processor/types/tcp_state.h"
-
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
+#include "protos/perfetto/trace/ftrace/android_fs.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cma.pbzero.h"
 #include "protos/perfetto/trace/ftrace/cpuhp.pbzero.h"
@@ -83,8 +65,27 @@
 #include "protos/perfetto/trace/ftrace/vmscan.pbzero.h"
 #include "protos/perfetto/trace/ftrace/workqueue.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
+#include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/async_track_set_tracker.h"
+#include "src/trace_processor/importers/common/metadata_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
+#include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/importers/ftrace/binder_tracker.h"
+#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
+#include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
+#include "src/trace_processor/importers/ftrace/virtio_video_tracker.h"
+#include "src/trace_processor/importers/i2c/i2c_tracker.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/syscalls/syscall_tracker.h"
+#include "src/trace_processor/importers/systrace/systrace_parser.h"
+#include "src/trace_processor/storage/stats.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/softirq_action.h"
+#include "src/trace_processor/types/tcp_state.h"
 
 namespace perfetto {
+
 namespace trace_processor {
 
 namespace {
@@ -217,9 +218,9 @@ std::string GetUfsCmdString(uint32_t ufsopcode, uint32_t gid) {
   }
   return buffer;
 }
-}  // namespace
 
-FtraceParser::FtraceParser(TraceProcessorContext* context)
+}  // namespace
+FtraceParser::FtraceParser(TraceProcessorContext *context)
     : context_(context),
       rss_stat_tracker_(context),
       drm_tracker_(context),
@@ -319,7 +320,7 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
-    auto* descriptor = GetMessageDescriptorForId(i);
+    auto *descriptor = GetMessageDescriptorForId(i);
     if (!descriptor->name) {
       ftrace_message_strings_.emplace_back();
       continue;
@@ -330,9 +331,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
         context->storage->InternString(descriptor->name);
 
     for (size_t fid = 0; fid <= descriptor->max_field_id; fid++) {
-      const auto& field = descriptor->fields[fid];
-      if (!field.name)
-        continue;
+      const auto &field = descriptor->fields[fid];
+      if (!field.name) continue;
       ftrace_strings.field_name_ids[fid] =
           context->storage->InternString(field.name);
     }
@@ -409,7 +409,7 @@ void FtraceParser::ParseFtraceStats(ConstBytes blob,
           stats::ftrace_cpu_entries_end - stats::ftrace_cpu_entries_begin == 1,
       "ftrace_cpu_XXX stats definition are messed up");
 
-  auto* storage = context_->storage.get();
+  auto *storage = context_->storage.get();
   for (auto it = evt.cpu_stats(); it; ++it) {
     protos::pbzero::FtraceCpuStats::Decoder cpu_stats(*it);
     int cpu = static_cast<int>(cpu_stats.cpu());
@@ -543,9 +543,8 @@ void FtraceParser::ParseFtraceStats(ConstBytes blob,
   }
 }
 
-util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
-                                            int64_t ts,
-                                            const TracePacketData& data) {
+util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu, int64_t ts,
+                                            const TracePacketData &data) {
   MaybeOnFirstFtraceEvent();
   if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
     context_->storage->IncrementStats(
@@ -553,8 +552,8 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
     return util::OkStatus();
   }
   using protos::pbzero::FtraceEvent;
-  const TraceBlobView& event = data.packet;
-  PacketSequenceStateGeneration* seq_state = data.sequence_state.get();
+  const TraceBlobView &event = data.packet;
+  PacketSequenceStateGeneration *seq_state = data.sequence_state.get();
   ProtoDecoder decoder(event.data(), event.length());
   uint64_t raw_pid = 0;
   bool no_pid = false;
@@ -568,8 +567,7 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
   for (auto fld = decoder.ReadField(); fld.valid(); fld = decoder.ReadField()) {
     bool is_metadata_field = fld.id() == FtraceEvent::kPidFieldNumber ||
                              fld.id() == FtraceEvent::kTimestampFieldNumber;
-    if (is_metadata_field)
-      continue;
+    if (is_metadata_field) continue;
 
     // pKVM hypervisor events are recorded as ftrace events, however they are
     // not associated with any pid. The rest of trace parsing logic for
@@ -591,6 +589,14 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
     }
 
     switch (fld.id()) {
+      case FtraceEvent::kAndroidFsDatareadEndFieldNumber: {
+        ParseAndroidFsDatareadEnd(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kAndroidFsDatareadStartFieldNumber: {
+        ParseAndroidFsDatareadStart(ts, pid, fld_bytes);
+        break;
+      }
       case FtraceEvent::kSchedSwitchFieldNumber: {
         ParseSchedSwitch(cpu, ts, fld_bytes);
         break;
@@ -938,6 +944,7 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseFuncgraphExit(ts, pid, fld_bytes, seq_state);
         break;
       }
+
       case FtraceEvent::kV4l2QbufFieldNumber:
       case FtraceEvent::kV4l2DqbufFieldNumber:
       case FtraceEvent::kVb2V4l2BufQueueFieldNumber:
@@ -1047,7 +1054,6 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
         ParseMdssTracingMarkWrite(ts, pid, fld_bytes);
         break;
       }
-
       default:
         break;
     }
@@ -1056,10 +1062,9 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
   PERFETTO_DCHECK(!decoder.bytes_left());
   return util::OkStatus();
 }
+
 util::Status FtraceParser::ParseInlineSchedSwitch(
-    uint32_t cpu,
-    int64_t ts,
-    const InlineSchedSwitch& data) {
+    uint32_t cpu, int64_t ts, const InlineSchedSwitch &data) {
   MaybeOnFirstFtraceEvent();
   if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
     context_->storage->IncrementStats(
@@ -1068,7 +1073,7 @@ util::Status FtraceParser::ParseInlineSchedSwitch(
   }
 
   using protos::pbzero::FtraceEvent;
-  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
+  SchedEventTracker *sched_tracker = SchedEventTracker::GetOrCreate(context_);
   sched_tracker->PushSchedSwitchCompact(cpu, ts, data.prev_state,
                                         static_cast<uint32_t>(data.next_pid),
                                         data.next_prio, data.next_comm);
@@ -1076,9 +1081,7 @@ util::Status FtraceParser::ParseInlineSchedSwitch(
 }
 
 util::Status FtraceParser::ParseInlineSchedWaking(
-    uint32_t cpu,
-    int64_t ts,
-    const InlineSchedWaking& data) {
+    uint32_t cpu, int64_t ts, const InlineSchedWaking &data) {
   MaybeOnFirstFtraceEvent();
   if (PERFETTO_UNLIKELY(ts < drop_ftrace_data_before_ts_)) {
     context_->storage->IncrementStats(
@@ -1086,7 +1089,7 @@ util::Status FtraceParser::ParseInlineSchedWaking(
     return util::OkStatus();
   }
   using protos::pbzero::FtraceEvent;
-  SchedEventTracker* sched_tracker = SchedEventTracker::GetOrCreate(context_);
+  SchedEventTracker *sched_tracker = SchedEventTracker::GetOrCreate(context_);
   sched_tracker->PushSchedWakingCompact(
       cpu, ts, static_cast<uint32_t>(data.pid), data.target_cpu, data.prio,
       data.comm, data.common_flags);
@@ -1112,7 +1115,7 @@ void FtraceParser::MaybeOnFirstFtraceEvent() {
           drop_before == DropFtraceDataBefore::kAllDataSourcesStarted
               ? metadata::all_data_source_started_ns
               : metadata::tracing_started_ns;
-      const auto& metadata = context_->storage->metadata_table();
+      const auto &metadata = context_->storage->metadata_table();
       std::optional<uint32_t> opt_row =
           metadata.name().IndexOf(metadata::kNames[event_key]);
       if (opt_row) {
@@ -1124,9 +1127,7 @@ void FtraceParser::MaybeOnFirstFtraceEvent() {
   has_seen_first_ftrace_packet_ = true;
 }
 
-void FtraceParser::ParseGenericFtrace(int64_t ts,
-                                      uint32_t cpu,
-                                      uint32_t tid,
+void FtraceParser::ParseGenericFtrace(int64_t ts, uint32_t cpu, uint32_t tid,
                                       ConstBytes blob) {
   protos::pbzero::GenericFtraceEvent::Decoder evt(blob.data, blob.size);
   StringId event_id = context_->storage->InternString(evt.event_name());
@@ -1153,14 +1154,9 @@ void FtraceParser::ParseGenericFtrace(int64_t ts,
 }
 
 void FtraceParser::ParseTypedFtraceToRaw(
-    uint32_t ftrace_id,
-    int64_t timestamp,
-    uint32_t cpu,
-    uint32_t tid,
-    ConstBytes blob,
-    PacketSequenceStateGeneration* seq_state) {
-  if (PERFETTO_UNLIKELY(!context_->config.ingest_ftrace_in_raw_table))
-    return;
+    uint32_t ftrace_id, int64_t timestamp, uint32_t cpu, uint32_t tid,
+    ConstBytes blob, PacketSequenceStateGeneration *seq_state) {
+  if (PERFETTO_UNLIKELY(!context_->config.ingest_ftrace_in_raw_table)) return;
 
   ProtoDecoder decoder(blob.data, blob.size);
   if (ftrace_id >= GetDescriptorsSize()) {
@@ -1169,8 +1165,8 @@ void FtraceParser::ParseTypedFtraceToRaw(
     return;
   }
 
-  FtraceMessageDescriptor* m = GetMessageDescriptorForId(ftrace_id);
-  const auto& message_strings = ftrace_message_strings_[ftrace_id];
+  FtraceMessageDescriptor *m = GetMessageDescriptorForId(ftrace_id);
+  const auto &message_strings = ftrace_message_strings_[ftrace_id];
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(tid);
   RawId id =
       context_->storage->mutable_ftrace_event_table()
@@ -1193,13 +1189,13 @@ void FtraceParser::ParseTypedFtraceToRaw(
     // Check if this field represents a kernel function.
     auto it = std::find_if(
         kKernelFunctionFields.begin(), kKernelFunctionFields.end(),
-        [ftrace_id, field_id](const FtraceEventAndFieldId& ev) {
+        [ftrace_id, field_id](const FtraceEventAndFieldId &ev) {
           return ev.event_id == ftrace_id && ev.field_id == field_id;
         });
     if (it != kKernelFunctionFields.end()) {
       PERFETTO_CHECK(type == ProtoSchemaType::kUint64);
 
-      auto* interned_string = seq_state->LookupInternedMessage<
+      auto *interned_string = seq_state->LookupInternedMessage<
           protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
           protos::pbzero::InternedString>(fld.as_uint64());
 
@@ -1209,7 +1205,7 @@ void FtraceParser::ParseTypedFtraceToRaw(
       if (interned_string) {
         protozero::ConstBytes str = interned_string->str();
         StringId str_id = context_->storage->InternString(base::StringView(
-            reinterpret_cast<const char*>(str.data), str.size));
+            reinterpret_cast<const char *>(str.data), str.size));
         inserter.AddArg(name_id, Variadic::String(str_id));
         continue;
       }
@@ -1263,8 +1259,7 @@ void FtraceParser::ParseTypedFtraceToRaw(
 }
 
 PERFETTO_ALWAYS_INLINE
-void FtraceParser::ParseSchedSwitch(uint32_t cpu,
-                                    int64_t timestamp,
+void FtraceParser::ParseSchedSwitch(uint32_t cpu, int64_t timestamp,
                                     ConstBytes blob) {
   protos::pbzero::SchedSwitchFtraceEvent::Decoder ss(blob.data, blob.size);
   uint32_t prev_pid = static_cast<uint32_t>(ss.prev_pid());
@@ -1274,8 +1269,7 @@ void FtraceParser::ParseSchedSwitch(uint32_t cpu,
       next_pid, ss.next_comm(), ss.next_prio());
 }
 
-void FtraceParser::ParseSchedWaking(int64_t timestamp,
-                                    uint32_t pid,
+void FtraceParser::ParseSchedWaking(int64_t timestamp, uint32_t pid,
                                     ConstBytes blob) {
   protos::pbzero::SchedWakingFtraceEvent::Decoder sw(blob.data, blob.size);
   uint32_t wakee_pid = static_cast<uint32_t>(sw.pid());
@@ -1320,8 +1314,7 @@ void FtraceParser::ParseCpuIdle(int64_t timestamp, ConstBytes blob) {
   context_->event_tracker->PushCounter(timestamp, new_state, track);
 }
 
-void FtraceParser::ParsePrint(int64_t timestamp,
-                              uint32_t pid,
+void FtraceParser::ParsePrint(int64_t timestamp, uint32_t pid,
                               ConstBytes blob) {
   // Atrace slices are emitted as begin/end events written into the tracefs
   // trace_marker. If we're tracing syscalls, the reconstructed atrace slice
@@ -1357,8 +1350,7 @@ void FtraceParser::ParseZero(int64_t timestamp, uint32_t pid, ConstBytes blob) {
       timestamp, pid, evt.flag(), evt.name(), tgid, evt.value());
 }
 
-void FtraceParser::ParseMdssTracingMarkWrite(int64_t timestamp,
-                                             uint32_t pid,
+void FtraceParser::ParseMdssTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                              ConstBytes blob) {
   protos::pbzero::TracingMarkWriteFtraceEvent::Decoder evt(blob.data,
                                                            blob.size);
@@ -1372,8 +1364,7 @@ void FtraceParser::ParseMdssTracingMarkWrite(int64_t timestamp,
       timestamp, pid, 0, evt.trace_begin(), evt.trace_name(), tgid, 0);
 }
 
-void FtraceParser::ParseSdeTracingMarkWrite(int64_t timestamp,
-                                            uint32_t pid,
+void FtraceParser::ParseSdeTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                             ConstBytes blob) {
   protos::pbzero::SdeTracingMarkWriteFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -1388,8 +1379,7 @@ void FtraceParser::ParseSdeTracingMarkWrite(int64_t timestamp,
       evt.trace_name(), tgid, evt.value());
 }
 
-void FtraceParser::ParseSamsungTracingMarkWrite(int64_t timestamp,
-                                                uint32_t pid,
+void FtraceParser::ParseSamsungTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                                 ConstBytes blob) {
   protos::pbzero::SamsungTracingMarkWriteFtraceEvent::Decoder evt(blob.data,
                                                                   blob.size);
@@ -1404,8 +1394,7 @@ void FtraceParser::ParseSamsungTracingMarkWrite(int64_t timestamp,
       false /*trace_begin*/, evt.trace_name(), tgid, evt.value());
 }
 
-void FtraceParser::ParseDpuTracingMarkWrite(int64_t timestamp,
-                                            uint32_t pid,
+void FtraceParser::ParseDpuTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                             ConstBytes blob) {
   protos::pbzero::DpuTracingMarkWriteFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -1420,8 +1409,7 @@ void FtraceParser::ParseDpuTracingMarkWrite(int64_t timestamp,
       evt.name(), tgid, evt.value());
 }
 
-void FtraceParser::ParseG2dTracingMarkWrite(int64_t timestamp,
-                                            uint32_t pid,
+void FtraceParser::ParseG2dTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                             ConstBytes blob) {
   protos::pbzero::G2dTracingMarkWriteFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -1436,8 +1424,7 @@ void FtraceParser::ParseG2dTracingMarkWrite(int64_t timestamp,
       evt.name(), tgid, evt.value());
 }
 
-void FtraceParser::ParseMaliTracingMarkWrite(int64_t timestamp,
-                                             uint32_t pid,
+void FtraceParser::ParseMaliTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                              ConstBytes blob) {
   protos::pbzero::MaliTracingMarkWriteFtraceEvent::Decoder evt(blob.data,
                                                                blob.size);
@@ -1452,8 +1439,7 @@ void FtraceParser::ParseMaliTracingMarkWrite(int64_t timestamp,
       evt.name(), tgid, evt.value());
 }
 
-void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp,
-                                             uint32_t pid,
+void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp, uint32_t pid,
                                              ConstBytes blob) {
   protos::pbzero::LwisTracingMarkWriteFtraceEvent::Decoder evt(blob.data,
                                                                blob.size);
@@ -1469,10 +1455,8 @@ void FtraceParser::ParseLwisTracingMarkWrite(int64_t timestamp,
 }
 
 /** Parses ion heap events present in Pixel kernels. */
-void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
-                                            uint32_t pid,
-                                            ConstBytes blob,
-                                            bool grow) {
+void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp, uint32_t pid,
+                                            ConstBytes blob, bool grow) {
   protos::pbzero::IonHeapGrowFtraceEvent::Decoder ion(blob.data, blob.size);
   int64_t change_bytes = static_cast<int64_t>(ion.len()) * (grow ? 1 : -1);
   // The total_allocated ftrace event reports the value before the
@@ -1525,9 +1509,75 @@ void FtraceParser::ParseIonHeapGrowOrShrink(int64_t timestamp,
       "ION field mismatch");
 }
 
+/** Parses android_fs events. */
+void FtraceParser::ParseAndroidFsDatareadStart(int64_t ts, uint32_t pid,
+                                               const ConstBytes data) {
+  protos::pbzero::AndroidFsDatareadStartFtraceEvent_Decoder decoder(data.data,
+                                                                    data.size);
+  if (!decoder.has_ino() || !decoder.has_offset()) {
+    // Check if the event has ino and offset fields are available.
+    return;
+  }
+
+  uint64_t inode = decoder.ino();
+  int64_t offset = decoder.offset();
+  int64_t bytes_read = decoder.bytes();
+  std::string file_path(decoder.pathbuf().data, decoder.pathbuf().size);
+  base::StringView string_view(file_path.c_str(), file_path.size());
+
+  InodeOffsetThreadMap map_entry;
+  map_entry.inode = inode;
+  map_entry.offset = offset;
+  map_entry.thread_id = pid;
+  inode_offset_thread_map.push_back(map_entry);
+
+  // Create a new Track object for the event.
+  TrackId track = context_->track_tracker->InternThreadTrack(pid);
+  StringId string_id = context_->storage->InternString(string_view);
+  context_->args_tracker->AddArgsTo(track)
+      .AddArg(context_->storage->InternString("File path"),
+              Variadic::String(string_id))
+      .AddArg(context_->storage->InternString("Offset"),
+              Variadic::Integer(offset))
+      .AddArg(context_->storage->InternString("Bytes read"),
+              Variadic::Integer(bytes_read))
+      .AddArg(context_->storage->InternString("Timestamp"),
+              Variadic::Integer(ts));
+}
+
+void FtraceParser::ParseAndroidFsDatareadEnd(int64_t ts,
+                                             const ConstBytes data) {
+  protos::pbzero::AndroidFsDatareadEndFtraceEvent_Decoder decoder(data.data,
+                                                                  data.size);
+  if (!decoder.has_ino() || !decoder.has_offset()) {
+    // Check if the event has ino and offset fields are available.
+    return;
+  }
+  uint64_t inode = decoder.ino();
+  int64_t offset = decoder.offset();
+  int32_t bytes = decoder.bytes();
+
+  // Find the corresponding (inode, offset) pair in the map.
+  for (const InodeOffsetThreadMap &map_entry : inode_offset_thread_map) {
+    if (map_entry.inode == inode && map_entry.offset == offset) {
+      // Match found, use the thread ID from the map entry.
+      uint32_t thread_id = map_entry.thread_id;
+      // Create a new Track object for the event.
+      TrackId track = context_->track_tracker->InternThreadTrack(thread_id);
+      context_->args_tracker->AddArgsTo(track)
+          .AddArg(context_->storage->InternString("Offset"),
+                  Variadic::Integer(offset))
+          .AddArg(context_->storage->InternString("Bytes read"),
+                  Variadic::Integer(bytes))
+          .AddArg(context_->storage->InternString("Timestamp"),
+                  Variadic::Integer(ts));
+      break;
+    }
+  }
+}
+
 /** Parses ion heap events (introduced in 4.19 kernels). */
-void FtraceParser::ParseIonStat(int64_t timestamp,
-                                uint32_t pid,
+void FtraceParser::ParseIonStat(int64_t timestamp, uint32_t pid,
                                 protozero::ConstBytes data) {
   protos::pbzero::IonStatFtraceEvent::Decoder ion(data.data, data.size);
   // Push the global counter.
@@ -1561,8 +1611,7 @@ void FtraceParser::ParseIonStat(int64_t timestamp,
   }
 }
 
-void FtraceParser::ParseDmaHeapStat(int64_t timestamp,
-                                    uint32_t pid,
+void FtraceParser::ParseDmaHeapStat(int64_t timestamp, uint32_t pid,
                                     protozero::ConstBytes data) {
   protos::pbzero::DmaHeapStatFtraceEvent::Decoder dma_heap(data.data,
                                                            data.size);
@@ -1608,13 +1657,12 @@ void FtraceParser::ParseSignalGenerate(int64_t timestamp, ConstBytes blob) {
   TrackId track = context_->track_tracker->InternThreadTrack(utid);
   context_->slice_tracker->Scoped(
       timestamp, track, kNullStringId, signal_generate_id_, 0,
-      [this, signal](ArgsTracker::BoundInserter* inserter) {
+      [this, signal](ArgsTracker::BoundInserter *inserter) {
         inserter->AddArg(signal_name_id_, Variadic::Integer(signal));
       });
 }
 
-void FtraceParser::ParseSignalDeliver(int64_t timestamp,
-                                      uint32_t pid,
+void FtraceParser::ParseSignalDeliver(int64_t timestamp, uint32_t pid,
                                       ConstBytes blob) {
   protos::pbzero::SignalDeliverFtraceEvent::Decoder sig(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
@@ -1622,7 +1670,7 @@ void FtraceParser::ParseSignalDeliver(int64_t timestamp,
   TrackId track = context_->track_tracker->InternThreadTrack(utid);
   context_->slice_tracker->Scoped(
       timestamp, track, kNullStringId, signal_deliver_id_, 0,
-      [this, signal](ArgsTracker::BoundInserter* inserter) {
+      [this, signal](ArgsTracker::BoundInserter *inserter) {
         inserter->AddArg(signal_name_id_, Variadic::Integer(signal));
       });
 }
@@ -1648,8 +1696,7 @@ void FtraceParser::ParseOOMKill(int64_t timestamp, ConstBytes blob) {
                                   0);
 }
 
-void FtraceParser::ParseMmEventRecord(int64_t timestamp,
-                                      uint32_t pid,
+void FtraceParser::ParseMmEventRecord(int64_t timestamp, uint32_t pid,
                                       ConstBytes blob) {
   protos::pbzero::MmEventRecordFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t type = evt.type();
@@ -1660,7 +1707,7 @@ void FtraceParser::ParseMmEventRecord(int64_t timestamp,
     return;
   }
 
-  const auto& counter_names = mm_event_counter_names_[type];
+  const auto &counter_names = mm_event_counter_names_[type];
   context_->event_tracker->PushProcessCounterForThread(
       timestamp, evt.count(), counter_names.count, utid);
   context_->event_tracker->PushProcessCounterForThread(
@@ -1669,15 +1716,14 @@ void FtraceParser::ParseMmEventRecord(int64_t timestamp,
       timestamp, evt.avg_lat(), counter_names.avg_lat, utid);
 }
 
-void FtraceParser::ParseSysEnterEvent(int64_t timestamp,
-                                      uint32_t pid,
+void FtraceParser::ParseSysEnterEvent(int64_t timestamp, uint32_t pid,
                                       ConstBytes blob) {
   protos::pbzero::SysEnterFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t syscall_num = static_cast<uint32_t>(evt.id());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
-  SyscallTracker* syscall_tracker = SyscallTracker::GetOrCreate(context_);
-  auto args_callback = [this, &evt](ArgsTracker::BoundInserter* inserter) {
+  SyscallTracker *syscall_tracker = SyscallTracker::GetOrCreate(context_);
+  auto args_callback = [this, &evt](ArgsTracker::BoundInserter *inserter) {
     // process all syscall arguments
     uint32_t count = 0;
     for (auto it = evt.args(); it; ++it) {
@@ -1695,8 +1741,7 @@ void FtraceParser::ParseSysEnterEvent(int64_t timestamp,
   syscall_tracker->Enter(timestamp, utid, syscall_num, args_callback);
 }
 
-void FtraceParser::ParseSysExitEvent(int64_t timestamp,
-                                     uint32_t pid,
+void FtraceParser::ParseSysExitEvent(int64_t timestamp, uint32_t pid,
                                      ConstBytes blob) {
   // Note: Although this seems duplicated to ParseSysEnterEvent, it is
   //       not. We decode SysExitFtraceEvent here to handle the return
@@ -1706,8 +1751,8 @@ void FtraceParser::ParseSysExitEvent(int64_t timestamp,
   uint32_t syscall_num = static_cast<uint32_t>(evt.id());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
-  SyscallTracker* syscall_tracker = SyscallTracker::GetOrCreate(context_);
-  auto args_callback = [this, &evt](ArgsTracker::BoundInserter* inserter) {
+  SyscallTracker *syscall_tracker = SyscallTracker::GetOrCreate(context_);
+  auto args_callback = [this, &evt](ArgsTracker::BoundInserter *inserter) {
     if (evt.has_ret()) {
       const auto ret = evt.ret();
       inserter->AddArg(syscall_ret_id_, Variadic::Integer(ret));
@@ -1716,50 +1761,46 @@ void FtraceParser::ParseSysExitEvent(int64_t timestamp,
   syscall_tracker->Exit(timestamp, utid, syscall_num, args_callback);
 }
 
-void FtraceParser::ParseI2cReadEvent(int64_t timestamp,
-                                     uint32_t pid,
+void FtraceParser::ParseI2cReadEvent(int64_t timestamp, uint32_t pid,
                                      protozero::ConstBytes blob) {
   protos::pbzero::I2cReadFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
   uint32_t msg_nr = static_cast<uint32_t>(evt.msg_nr());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
-  I2cTracker* i2c_tracker = I2cTracker::GetOrCreate(context_);
+  I2cTracker *i2c_tracker = I2cTracker::GetOrCreate(context_);
   i2c_tracker->Enter(timestamp, utid, adapter_nr, msg_nr);
 }
 
-void FtraceParser::ParseI2cWriteEvent(int64_t timestamp,
-                                      uint32_t pid,
+void FtraceParser::ParseI2cWriteEvent(int64_t timestamp, uint32_t pid,
                                       protozero::ConstBytes blob) {
   protos::pbzero::I2cWriteFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
   uint32_t msg_nr = static_cast<uint32_t>(evt.msg_nr());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
-  I2cTracker* i2c_tracker = I2cTracker::GetOrCreate(context_);
+  I2cTracker *i2c_tracker = I2cTracker::GetOrCreate(context_);
   i2c_tracker->Enter(timestamp, utid, adapter_nr, msg_nr);
 }
 
-void FtraceParser::ParseI2cResultEvent(int64_t timestamp,
-                                       uint32_t pid,
+void FtraceParser::ParseI2cResultEvent(int64_t timestamp, uint32_t pid,
                                        protozero::ConstBytes blob) {
   protos::pbzero::I2cResultFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t adapter_nr = static_cast<uint32_t>(evt.adapter_nr());
   uint32_t nr_msgs = static_cast<uint32_t>(evt.nr_msgs());
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
-  I2cTracker* i2c_tracker = I2cTracker::GetOrCreate(context_);
+  I2cTracker *i2c_tracker = I2cTracker::GetOrCreate(context_);
   i2c_tracker->Exit(timestamp, utid, adapter_nr, nr_msgs);
 }
 
-void FtraceParser::ParseTaskNewTask(int64_t timestamp,
-                                    uint32_t source_tid,
+void FtraceParser::ParseTaskNewTask(int64_t timestamp, uint32_t source_tid,
                                     ConstBytes blob) {
   protos::pbzero::TaskNewtaskFtraceEvent::Decoder evt(blob.data, blob.size);
   uint32_t clone_flags = static_cast<uint32_t>(evt.clone_flags());
   uint32_t new_tid = static_cast<uint32_t>(evt.pid());
   StringId new_comm = context_->storage->InternString(evt.comm());
-  auto* proc_tracker = context_->process_tracker.get();
+  auto *proc_tracker = context_->process_tracker.get();
 
   // task_newtask is raised both in the case of a new process creation (fork()
   // family) and thread creation (clone(CLONE_THREAD, ...)).
@@ -1799,8 +1840,7 @@ void FtraceParser::ParseTaskRename(ConstBytes blob) {
       tid, comm, ThreadNamePriority::kFtrace);
 }
 
-void FtraceParser::ParseBinderTransaction(int64_t timestamp,
-                                          uint32_t pid,
+void FtraceParser::ParseBinderTransaction(int64_t timestamp, uint32_t pid,
                                           ConstBytes blob) {
   protos::pbzero::BinderTransactionFtraceEvent::Decoder evt(blob.data,
                                                             blob.size);
@@ -1827,16 +1867,14 @@ void FtraceParser::ParseBinderTransactionReceived(int64_t timestamp,
                                                             transaction_id);
 }
 
-void FtraceParser::ParseBinderCommand(int64_t timestamp,
-                                      uint32_t pid,
+void FtraceParser::ParseBinderCommand(int64_t timestamp, uint32_t pid,
                                       ConstBytes blob) {
   protos::pbzero::BinderCommandFtraceEvent::Decoder evt(blob.data, blob.size);
   BinderTracker::GetOrCreate(context_)->CommandToKernel(timestamp, pid,
                                                         evt.cmd());
 }
 
-void FtraceParser::ParseBinderReturn(int64_t timestamp,
-                                     uint32_t pid,
+void FtraceParser::ParseBinderReturn(int64_t timestamp, uint32_t pid,
                                      ConstBytes blob) {
   protos::pbzero::BinderReturnFtraceEvent::Decoder evt(blob.data, blob.size);
   BinderTracker::GetOrCreate(context_)->ReturnFromKernel(timestamp, pid,
@@ -1855,22 +1893,19 @@ void FtraceParser::ParseBinderTransactionAllocBuf(int64_t timestamp,
       timestamp, pid, data_size, offsets_size);
 }
 
-void FtraceParser::ParseBinderLocked(int64_t timestamp,
-                                     uint32_t pid,
+void FtraceParser::ParseBinderLocked(int64_t timestamp, uint32_t pid,
                                      ConstBytes blob) {
   protos::pbzero::BinderLockedFtraceEvent::Decoder evt(blob.data, blob.size);
   BinderTracker::GetOrCreate(context_)->Locked(timestamp, pid);
 }
 
-void FtraceParser::ParseBinderLock(int64_t timestamp,
-                                   uint32_t pid,
+void FtraceParser::ParseBinderLock(int64_t timestamp, uint32_t pid,
                                    ConstBytes blob) {
   protos::pbzero::BinderLockFtraceEvent::Decoder evt(blob.data, blob.size);
   BinderTracker::GetOrCreate(context_)->Lock(timestamp, pid);
 }
 
-void FtraceParser::ParseBinderUnlock(int64_t timestamp,
-                                     uint32_t pid,
+void FtraceParser::ParseBinderUnlock(int64_t timestamp, uint32_t pid,
                                      ConstBytes blob) {
   protos::pbzero::BinderUnlockFtraceEvent::Decoder evt(blob.data, blob.size);
   BinderTracker::GetOrCreate(context_)->Unlock(timestamp, pid);
@@ -1894,10 +1929,8 @@ void FtraceParser::ParseClockDisable(int64_t timestamp, ConstBytes blob) {
   ClockRate(timestamp, evt.name(), kSubtitle, evt.state());
 }
 
-void FtraceParser::ClockRate(int64_t timestamp,
-                             base::StringView clock_name,
-                             base::StringView subtitle,
-                             uint64_t rate) {
+void FtraceParser::ClockRate(int64_t timestamp, base::StringView clock_name,
+                             base::StringView subtitle, uint64_t rate) {
   base::StackString<255> counter_name("%.*s %.*s", int(clock_name.size()),
                                       clock_name.data(), int(subtitle.size()),
                                       subtitle.data());
@@ -1908,8 +1941,7 @@ void FtraceParser::ClockRate(int64_t timestamp,
                                        track);
 }
 
-void FtraceParser::ParseScmCallStart(int64_t timestamp,
-                                     uint32_t pid,
+void FtraceParser::ParseScmCallStart(int64_t timestamp, uint32_t pid,
                                      ConstBytes blob) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
@@ -1920,8 +1952,7 @@ void FtraceParser::ParseScmCallStart(int64_t timestamp,
   context_->slice_tracker->Begin(timestamp, track_id, kNullStringId, name_id);
 }
 
-void FtraceParser::ParseScmCallEnd(int64_t timestamp,
-                                   uint32_t pid,
+void FtraceParser::ParseScmCallEnd(int64_t timestamp, uint32_t pid,
                                    ConstBytes blob) {
   protos::pbzero::ScmCallEndFtraceEvent::Decoder evt(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
@@ -1933,8 +1964,7 @@ void FtraceParser::ParseCmaAllocStart(int64_t timestamp, uint32_t pid) {
   std::optional<VersionNumber> kernel_version =
       SystemInfoTracker::GetOrCreate(context_)->GetKernelVersion();
   // CmaAllocInfo event only exists after 5.10
-  if (kernel_version < VersionNumber{5, 10})
-    return;
+  if (kernel_version < VersionNumber{5, 10}) return;
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
@@ -1943,21 +1973,19 @@ void FtraceParser::ParseCmaAllocStart(int64_t timestamp, uint32_t pid) {
                                  cma_alloc_id_);
 }
 
-void FtraceParser::ParseCmaAllocInfo(int64_t timestamp,
-                                     uint32_t pid,
+void FtraceParser::ParseCmaAllocInfo(int64_t timestamp, uint32_t pid,
                                      ConstBytes blob) {
   std::optional<VersionNumber> kernel_version =
       SystemInfoTracker::GetOrCreate(context_)->GetKernelVersion();
   // CmaAllocInfo event only exists after 5.10
-  if (kernel_version < VersionNumber{5, 10})
-    return;
+  if (kernel_version < VersionNumber{5, 10}) return;
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
   protos::pbzero::CmaAllocInfoFtraceEvent::Decoder cma_alloc_info(blob.data,
                                                                   blob.size);
   auto args_inserter = [this,
-                        &cma_alloc_info](ArgsTracker::BoundInserter* inserter) {
+                        &cma_alloc_info](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(cma_name_id_,
                      Variadic::String(context_->storage->InternString(
                          cma_alloc_info.name())));
@@ -1982,8 +2010,7 @@ void FtraceParser::ParseCmaAllocInfo(int64_t timestamp,
                                kNullStringId, args_inserter);
 }
 
-void FtraceParser::ParseDirectReclaimBegin(int64_t timestamp,
-                                           uint32_t pid,
+void FtraceParser::ParseDirectReclaimBegin(int64_t timestamp, uint32_t pid,
                                            ConstBytes blob) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
@@ -1994,7 +2021,7 @@ void FtraceParser::ParseDirectReclaimBegin(int64_t timestamp,
       context_->storage->InternString("mm_vmscan_direct_reclaim");
 
   auto args_inserter = [this, &direct_reclaim_begin](
-                           ArgsTracker::BoundInserter* inserter) {
+                           ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(direct_reclaim_order_id_,
                      Variadic::Integer(direct_reclaim_begin.order()));
     inserter->AddArg(direct_reclaim_may_writepage_id_,
@@ -2007,8 +2034,7 @@ void FtraceParser::ParseDirectReclaimBegin(int64_t timestamp,
                                  args_inserter);
 }
 
-void FtraceParser::ParseDirectReclaimEnd(int64_t timestamp,
-                                         uint32_t pid,
+void FtraceParser::ParseDirectReclaimEnd(int64_t timestamp, uint32_t pid,
                                          ConstBytes blob) {
   protos::pbzero::ScmCallEndFtraceEvent::Decoder evt(blob.data, blob.size);
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
@@ -2017,7 +2043,7 @@ void FtraceParser::ParseDirectReclaimEnd(int64_t timestamp,
       direct_reclaim_end(blob.data, blob.size);
 
   auto args_inserter =
-      [this, &direct_reclaim_end](ArgsTracker::BoundInserter* inserter) {
+      [this, &direct_reclaim_end](ArgsTracker::BoundInserter *inserter) {
         inserter->AddArg(
             direct_reclaim_nr_reclaimed_id_,
             Variadic::UnsignedInteger(direct_reclaim_end.nr_reclaimed()));
@@ -2027,10 +2053,8 @@ void FtraceParser::ParseDirectReclaimEnd(int64_t timestamp,
 }
 
 void FtraceParser::ParseShrinkSlabStart(
-    int64_t timestamp,
-    uint32_t pid,
-    ConstBytes blob,
-    PacketSequenceStateGeneration* seq_state) {
+    int64_t timestamp, uint32_t pid, ConstBytes blob,
+    PacketSequenceStateGeneration *seq_state) {
   protos::pbzero::MmShrinkSlabStartFtraceEvent::Decoder shrink_slab_start(
       blob.data, blob.size);
 
@@ -2041,7 +2065,7 @@ void FtraceParser::ParseShrinkSlabStart(
   TrackId track = context_->track_tracker->InternThreadTrack(utid);
 
   auto args_inserter = [this, &shrink_slab_start,
-                        shrink_name](ArgsTracker::BoundInserter* inserter) {
+                        shrink_name](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(shrink_name_id_, Variadic::String(shrink_name));
     inserter->AddArg(shrink_total_scan_id_,
                      Variadic::UnsignedInteger(shrink_slab_start.total_scan()));
@@ -2053,8 +2077,7 @@ void FtraceParser::ParseShrinkSlabStart(
                                  shrink_slab_id_, args_inserter);
 }
 
-void FtraceParser::ParseShrinkSlabEnd(int64_t timestamp,
-                                      uint32_t pid,
+void FtraceParser::ParseShrinkSlabEnd(int64_t timestamp, uint32_t pid,
                                       ConstBytes blob) {
   protos::pbzero::MmShrinkSlabEndFtraceEvent::Decoder shrink_slab_end(
       blob.data, blob.size);
@@ -2062,7 +2085,7 @@ void FtraceParser::ParseShrinkSlabEnd(int64_t timestamp,
   TrackId track = context_->track_tracker->InternThreadTrack(utid);
 
   auto args_inserter =
-      [this, &shrink_slab_end](ArgsTracker::BoundInserter* inserter) {
+      [this, &shrink_slab_end](ArgsTracker::BoundInserter *inserter) {
         inserter->AddArg(shrink_freed_id_,
                          Variadic::Integer(shrink_slab_end.retval()));
       };
@@ -2071,11 +2094,8 @@ void FtraceParser::ParseShrinkSlabEnd(int64_t timestamp,
 }
 
 void FtraceParser::ParseWorkqueueExecuteStart(
-    uint32_t cpu,
-    int64_t timestamp,
-    uint32_t pid,
-    ConstBytes blob,
-    PacketSequenceStateGeneration* seq_state) {
+    uint32_t cpu, int64_t timestamp, uint32_t pid, ConstBytes blob,
+    PacketSequenceStateGeneration *seq_state) {
   protos::pbzero::WorkqueueExecuteStartFtraceEvent::Decoder evt(blob.data,
                                                                 blob.size);
   StringId name_id = InternedKernelSymbolOrFallback(evt.function(), seq_state);
@@ -2083,15 +2103,14 @@ void FtraceParser::ParseWorkqueueExecuteStart(
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track = context_->track_tracker->InternThreadTrack(utid);
 
-  auto args_inserter = [this, cpu](ArgsTracker::BoundInserter* inserter) {
+  auto args_inserter = [this, cpu](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(cpu_id_, Variadic::Integer(cpu));
   };
   context_->slice_tracker->Begin(timestamp, track, workqueue_id_, name_id,
                                  args_inserter);
 }
 
-void FtraceParser::ParseWorkqueueExecuteEnd(int64_t timestamp,
-                                            uint32_t pid,
+void FtraceParser::ParseWorkqueueExecuteEnd(int64_t timestamp, uint32_t pid,
                                             ConstBytes blob) {
   protos::pbzero::WorkqueueExecuteEndFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -2100,8 +2119,7 @@ void FtraceParser::ParseWorkqueueExecuteEnd(int64_t timestamp,
   context_->slice_tracker->End(timestamp, track, workqueue_id_);
 }
 
-void FtraceParser::ParseIrqHandlerEntry(uint32_t cpu,
-                                        int64_t timestamp,
+void FtraceParser::ParseIrqHandlerEntry(uint32_t cpu, int64_t timestamp,
                                         protozero::ConstBytes blob) {
   protos::pbzero::IrqHandlerEntryFtraceEvent::Decoder evt(blob.data, blob.size);
   base::StackString<255> track_name("Irq Cpu %d", cpu);
@@ -2117,8 +2135,7 @@ void FtraceParser::ParseIrqHandlerEntry(uint32_t cpu,
   context_->slice_tracker->Begin(timestamp, track, irq_id_, slice_name_id);
 }
 
-void FtraceParser::ParseIrqHandlerExit(uint32_t cpu,
-                                       int64_t timestamp,
+void FtraceParser::ParseIrqHandlerExit(uint32_t cpu, int64_t timestamp,
                                        protozero::ConstBytes blob) {
   protos::pbzero::IrqHandlerExitFtraceEvent::Decoder evt(blob.data, blob.size);
   base::StackString<255> track_name("Irq Cpu %d", cpu);
@@ -2129,14 +2146,13 @@ void FtraceParser::ParseIrqHandlerExit(uint32_t cpu,
   base::StackString<255> status("%s", evt.ret() == 1 ? "handled" : "unhandled");
   StringId status_id = context_->storage->InternString(status.string_view());
   auto args_inserter = [this,
-                        &status_id](ArgsTracker::BoundInserter* inserter) {
+                        &status_id](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(ret_arg_id_, Variadic::String(status_id));
   };
   context_->slice_tracker->End(timestamp, track, irq_id_, {}, args_inserter);
 }
 
-void FtraceParser::ParseSoftIrqEntry(uint32_t cpu,
-                                     int64_t timestamp,
+void FtraceParser::ParseSoftIrqEntry(uint32_t cpu, int64_t timestamp,
                                      protozero::ConstBytes blob) {
   protos::pbzero::SoftirqEntryFtraceEvent::Decoder evt(blob.data, blob.size);
   base::StackString<255> track_name("SoftIrq Cpu %d", cpu);
@@ -2153,8 +2169,7 @@ void FtraceParser::ParseSoftIrqEntry(uint32_t cpu,
   context_->slice_tracker->Begin(timestamp, track, irq_id_, slice_name_id);
 }
 
-void FtraceParser::ParseSoftIrqExit(uint32_t cpu,
-                                    int64_t timestamp,
+void FtraceParser::ParseSoftIrqExit(uint32_t cpu, int64_t timestamp,
                                     protozero::ConstBytes blob) {
   protos::pbzero::SoftirqExitFtraceEvent::Decoder evt(blob.data, blob.size);
   base::StackString<255> track_name("SoftIrq Cpu %d", cpu);
@@ -2162,7 +2177,7 @@ void FtraceParser::ParseSoftIrqExit(uint32_t cpu,
       context_->storage->InternString(track_name.string_view());
   TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
   auto vec = evt.vec();
-  auto args_inserter = [this, vec](ArgsTracker::BoundInserter* inserter) {
+  auto args_inserter = [this, vec](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(vec_arg_id_, Variadic::Integer(vec));
   };
   context_->slice_tracker->End(timestamp, track, irq_id_, {}, args_inserter);
@@ -2188,8 +2203,7 @@ void FtraceParser::ParseGpuMemTotal(int64_t timestamp,
     // See b/192274404 for more info.
     std::optional<UniqueTid> opt_utid =
         context_->process_tracker->GetThreadOrNull(pid);
-    if (!opt_utid)
-      return;
+    if (!opt_utid) return;
 
     // If the thread does exist, the |pid| in gpu_mem_total events is always a
     // true process id (and not a thread id) so ensure there is an association
@@ -2236,13 +2250,12 @@ void FtraceParser::ParseCdevUpdate(int64_t timestamp,
 }
 
 void FtraceParser::ParseSchedBlockedReason(
-    protozero::ConstBytes blob,
-    PacketSequenceStateGeneration* seq_state) {
+    protozero::ConstBytes blob, PacketSequenceStateGeneration *seq_state) {
   protos::pbzero::SchedBlockedReasonFtraceEvent::Decoder event(blob);
   uint32_t pid = static_cast<uint32_t>(event.pid());
   auto utid = context_->process_tracker->GetOrCreateThread(pid);
   uint32_t caller_iid = static_cast<uint32_t>(event.caller());
-  auto* interned_string = seq_state->LookupInternedMessage<
+  auto *interned_string = seq_state->LookupInternedMessage<
       protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
       protos::pbzero::InternedString>(caller_iid);
 
@@ -2250,15 +2263,14 @@ void FtraceParser::ParseSchedBlockedReason(
   if (interned_string) {
     protozero::ConstBytes str = interned_string->str();
     blocked_function_str_id = context_->storage->InternString(
-        base::StringView(reinterpret_cast<const char*>(str.data), str.size));
+        base::StringView(reinterpret_cast<const char *>(str.data), str.size));
   }
 
   ThreadStateTracker::GetOrCreate(context_)->PushBlockedReason(
       utid, event.io_wait(), blocked_function_str_id);
 }
 
-void FtraceParser::ParseFastRpcDmaStat(int64_t timestamp,
-                                       uint32_t pid,
+void FtraceParser::ParseFastRpcDmaStat(int64_t timestamp, uint32_t pid,
                                        protozero::ConstBytes blob) {
   protos::pbzero::FastrpcDmaStatFtraceEvent::Decoder event(blob.data,
                                                            blob.size);
@@ -2295,15 +2307,13 @@ void FtraceParser::ParseFastRpcDmaStat(int64_t timestamp,
       timestamp, static_cast<double>(event.len()), delta_track);
 }
 
-void FtraceParser::ParseCpuhpPause(int64_t,
-                                   uint32_t,
+void FtraceParser::ParseCpuhpPause(int64_t, uint32_t,
                                    protozero::ConstBytes blob) {
   protos::pbzero::CpuhpPauseFtraceEvent::Decoder evt(blob.data, blob.size);
   // TODO(b/183110813): Parse and visualize this event.
 }
 
-void FtraceParser::ParseNetifReceiveSkb(uint32_t cpu,
-                                        int64_t timestamp,
+void FtraceParser::ParseNetifReceiveSkb(uint32_t cpu, int64_t timestamp,
                                         protozero::ConstBytes blob) {
   protos::pbzero::NetifReceiveSkbFtraceEvent::Decoder event(blob.data,
                                                             blob.size);
@@ -2331,8 +2341,7 @@ void FtraceParser::ParseNetifReceiveSkb(uint32_t cpu,
       .AddArg(len_key, Variadic::UnsignedInteger(event.len()));
 }
 
-void FtraceParser::ParseNetDevXmit(uint32_t cpu,
-                                   int64_t timestamp,
+void FtraceParser::ParseNetDevXmit(uint32_t cpu, int64_t timestamp,
                                    protozero::ConstBytes blob) {
   protos::pbzero::NetDevXmitFtraceEvent::Decoder evt(blob.data, blob.size);
   base::StringView net_device = evt.name();
@@ -2361,8 +2370,7 @@ void FtraceParser::ParseNetDevXmit(uint32_t cpu,
       .AddArg(len_arg_id_, Variadic::UnsignedInteger(evt.len()));
 }
 
-void FtraceParser::ParseInetSockSetState(int64_t timestamp,
-                                         uint32_t pid,
+void FtraceParser::ParseInetSockSetState(int64_t timestamp, uint32_t pid,
                                          protozero::ConstBytes blob) {
   protos::pbzero::InetSockSetStateFtraceEvent::Decoder evt(blob.data,
                                                            blob.size);
@@ -2438,8 +2446,7 @@ void FtraceParser::ParseTcpRetransmitSkb(int64_t timestamp,
                                   slice_name_id, 0);
 }
 
-void FtraceParser::ParseNapiGroReceiveEntry(uint32_t cpu,
-                                            int64_t timestamp,
+void FtraceParser::ParseNapiGroReceiveEntry(uint32_t cpu, int64_t timestamp,
                                             protozero::ConstBytes blob) {
   protos::pbzero::NapiGroReceiveEntryFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -2450,15 +2457,14 @@ void FtraceParser::ParseNapiGroReceiveEntry(uint32_t cpu,
   StringId slice_name_id = context_->storage->InternString(net_device);
   TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
   auto len = evt.len();
-  auto args_inserter = [this, len](ArgsTracker::BoundInserter* inserter) {
+  auto args_inserter = [this, len](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(len_arg_id_, Variadic::Integer(len));
   };
   context_->slice_tracker->Begin(timestamp, track, napi_gro_id_, slice_name_id,
                                  args_inserter);
 }
 
-void FtraceParser::ParseNapiGroReceiveExit(uint32_t cpu,
-                                           int64_t timestamp,
+void FtraceParser::ParseNapiGroReceiveExit(uint32_t cpu, int64_t timestamp,
                                            protozero::ConstBytes blob) {
   protos::pbzero::NapiGroReceiveExitFtraceEvent::Decoder evt(blob.data,
                                                              blob.size);
@@ -2467,7 +2473,7 @@ void FtraceParser::ParseNapiGroReceiveExit(uint32_t cpu,
       context_->storage->InternString(track_name.string_view());
   TrackId track = context_->track_tracker->InternCpuTrack(track_name_id, cpu);
   auto ret = evt.ret();
-  auto args_inserter = [this, ret](ArgsTracker::BoundInserter* inserter) {
+  auto args_inserter = [this, ret](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(ret_arg_id_, Variadic::Integer(ret));
   };
   context_->slice_tracker->End(timestamp, track, napi_gro_id_, {},
@@ -2533,7 +2539,7 @@ void FtraceParser::ParseCrosEcSensorhubData(int64_t timestamp,
           base::StringView("cros_ec.cros_ec_sensorhub_data." +
                            std::to_string(evt.ec_sensor_num()))));
 
-  auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
+  auto args_inserter = [this, &evt](ArgsTracker::BoundInserter *inserter) {
     inserter->AddArg(cros_ec_arg_num_id_,
                      Variadic::Integer(evt.ec_sensor_num()));
     inserter->AddArg(
@@ -2574,8 +2580,7 @@ void FtraceParser::ParseUfshcdClkGating(int64_t timestamp,
                                        static_cast<double>(clk_state), track);
 }
 
-void FtraceParser::ParseTrustySmc(uint32_t pid,
-                                  int64_t timestamp,
+void FtraceParser::ParseTrustySmc(uint32_t pid, int64_t timestamp,
                                   protozero::ConstBytes blob) {
   protos::pbzero::TrustySmcFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2589,8 +2594,7 @@ void FtraceParser::ParseTrustySmc(uint32_t pid,
                                  name_generic);
 }
 
-void FtraceParser::ParseTrustySmcDone(uint32_t pid,
-                                      int64_t timestamp,
+void FtraceParser::ParseTrustySmcDone(uint32_t pid, int64_t timestamp,
                                       protozero::ConstBytes blob) {
   protos::pbzero::TrustySmcDoneFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2604,8 +2608,7 @@ void FtraceParser::ParseTrustySmcDone(uint32_t pid,
                                   name_generic, 0);
 }
 
-void FtraceParser::ParseTrustyStdCall32(uint32_t pid,
-                                        int64_t timestamp,
+void FtraceParser::ParseTrustyStdCall32(uint32_t pid, int64_t timestamp,
                                         protozero::ConstBytes blob) {
   protos::pbzero::TrustyStdCall32FtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2616,8 +2619,7 @@ void FtraceParser::ParseTrustyStdCall32(uint32_t pid,
                                  trusty_name_trusty_std_id_);
 }
 
-void FtraceParser::ParseTrustyStdCall32Done(uint32_t pid,
-                                            int64_t timestamp,
+void FtraceParser::ParseTrustyStdCall32Done(uint32_t pid, int64_t timestamp,
                                             protozero::ConstBytes blob) {
   protos::pbzero::TrustyStdCall32DoneFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -2634,8 +2636,7 @@ void FtraceParser::ParseTrustyStdCall32Done(uint32_t pid,
   }
 }
 
-void FtraceParser::ParseTrustyShareMemory(uint32_t pid,
-                                          int64_t timestamp,
+void FtraceParser::ParseTrustyShareMemory(uint32_t pid, int64_t timestamp,
                                           protozero::ConstBytes blob) {
   protos::pbzero::TrustyShareMemoryFtraceEvent::Decoder evt(blob.data,
                                                             blob.size);
@@ -2652,8 +2653,7 @@ void FtraceParser::ParseTrustyShareMemory(uint32_t pid,
                                  name_generic);
 }
 
-void FtraceParser::ParseTrustyShareMemoryDone(uint32_t pid,
-                                              int64_t timestamp,
+void FtraceParser::ParseTrustyShareMemoryDone(uint32_t pid, int64_t timestamp,
                                               protozero::ConstBytes blob) {
   protos::pbzero::TrustyShareMemoryDoneFtraceEvent::Decoder evt(blob.data,
                                                                 blob.size);
@@ -2670,8 +2670,7 @@ void FtraceParser::ParseTrustyShareMemoryDone(uint32_t pid,
                                   name_generic, 0);
 }
 
-void FtraceParser::ParseTrustyReclaimMemory(uint32_t pid,
-                                            int64_t timestamp,
+void FtraceParser::ParseTrustyReclaimMemory(uint32_t pid, int64_t timestamp,
                                             protozero::ConstBytes blob) {
   protos::pbzero::TrustyReclaimMemoryFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -2686,8 +2685,7 @@ void FtraceParser::ParseTrustyReclaimMemory(uint32_t pid,
                                  name_generic);
 }
 
-void FtraceParser::ParseTrustyReclaimMemoryDone(uint32_t pid,
-                                                int64_t timestamp,
+void FtraceParser::ParseTrustyReclaimMemoryDone(uint32_t pid, int64_t timestamp,
                                                 protozero::ConstBytes blob) {
   protos::pbzero::TrustyReclaimMemoryDoneFtraceEvent::Decoder evt(blob.data,
                                                                   blob.size);
@@ -2705,8 +2703,7 @@ void FtraceParser::ParseTrustyReclaimMemoryDone(uint32_t pid,
   }
 }
 
-void FtraceParser::ParseTrustyIrq(uint32_t pid,
-                                  int64_t timestamp,
+void FtraceParser::ParseTrustyIrq(uint32_t pid, int64_t timestamp,
                                   protozero::ConstBytes blob) {
   protos::pbzero::TrustyIrqFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2720,8 +2717,7 @@ void FtraceParser::ParseTrustyIrq(uint32_t pid,
                                   name_generic, 0);
 }
 
-void FtraceParser::ParseTrustyIpcHandleEvent(uint32_t pid,
-                                             int64_t timestamp,
+void FtraceParser::ParseTrustyIpcHandleEvent(uint32_t pid, int64_t timestamp,
                                              protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcHandleEventFtraceEvent::Decoder evt(blob.data,
                                                                blob.size);
@@ -2738,8 +2734,7 @@ void FtraceParser::ParseTrustyIpcHandleEvent(uint32_t pid,
                                   name_generic, 0);
 }
 
-void FtraceParser::ParseTrustyEnqueueNop(uint32_t pid,
-                                         int64_t timestamp,
+void FtraceParser::ParseTrustyEnqueueNop(uint32_t pid, int64_t timestamp,
                                          protozero::ConstBytes blob) {
   protos::pbzero::TrustyEnqueueNopFtraceEvent::Decoder evt(blob.data,
                                                            blob.size);
@@ -2755,8 +2750,7 @@ void FtraceParser::ParseTrustyEnqueueNop(uint32_t pid,
                                   name_generic, 0);
 }
 
-void FtraceParser::ParseTrustyIpcConnect(uint32_t pid,
-                                         int64_t timestamp,
+void FtraceParser::ParseTrustyIpcConnect(uint32_t pid, int64_t timestamp,
                                          protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcConnectFtraceEvent::Decoder evt(blob.data,
                                                            blob.size);
@@ -2772,8 +2766,7 @@ void FtraceParser::ParseTrustyIpcConnect(uint32_t pid,
                                  name_generic);
 }
 
-void FtraceParser::ParseTrustyIpcConnectEnd(uint32_t pid,
-                                            int64_t timestamp,
+void FtraceParser::ParseTrustyIpcConnectEnd(uint32_t pid, int64_t timestamp,
                                             protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcConnectEndFtraceEvent::Decoder evt(blob.data,
                                                               blob.size);
@@ -2790,8 +2783,7 @@ void FtraceParser::ParseTrustyIpcConnectEnd(uint32_t pid,
   }
 }
 
-void FtraceParser::ParseTrustyIpcWrite(uint32_t pid,
-                                       int64_t timestamp,
+void FtraceParser::ParseTrustyIpcWrite(uint32_t pid, int64_t timestamp,
                                        protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcWriteFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2821,8 +2813,7 @@ void FtraceParser::ParseTrustyIpcWrite(uint32_t pid,
   }
 }
 
-void FtraceParser::ParseTrustyIpcRead(uint32_t pid,
-                                      int64_t timestamp,
+void FtraceParser::ParseTrustyIpcRead(uint32_t pid, int64_t timestamp,
                                       protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcReadFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2836,8 +2827,7 @@ void FtraceParser::ParseTrustyIpcRead(uint32_t pid,
                                  name_generic);
 }
 
-void FtraceParser::ParseTrustyIpcReadEnd(uint32_t pid,
-                                         int64_t timestamp,
+void FtraceParser::ParseTrustyIpcReadEnd(uint32_t pid, int64_t timestamp,
                                          protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcReadEndFtraceEvent::Decoder evt(blob.data,
                                                            blob.size);
@@ -2855,8 +2845,7 @@ void FtraceParser::ParseTrustyIpcReadEnd(uint32_t pid,
   }
 }
 
-void FtraceParser::ParseTrustyIpcPoll(uint32_t pid,
-                                      int64_t timestamp,
+void FtraceParser::ParseTrustyIpcPoll(uint32_t pid, int64_t timestamp,
                                       protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcPollFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2870,8 +2859,7 @@ void FtraceParser::ParseTrustyIpcPoll(uint32_t pid,
                                   name_generic, 0);
 }
 
-void FtraceParser::ParseTrustyIpcRx(uint32_t pid,
-                                    int64_t ts,
+void FtraceParser::ParseTrustyIpcRx(uint32_t pid, int64_t ts,
                                     protozero::ConstBytes blob) {
   protos::pbzero::TrustyIpcRxFtraceEvent::Decoder evt(blob.data, blob.size);
 
@@ -2990,7 +2978,7 @@ void FtraceParser::ParseSuspendResume(int64_t timestamp,
   if (ongoing_suspend_resume_actions[current_action]) {
     TrackId end_id = context_->async_track_set_tracker->End(
         async_track, static_cast<int64_t>(val));
-    auto args_inserter = [this](ArgsTracker::BoundInserter* inserter) {
+    auto args_inserter = [this](ArgsTracker::BoundInserter *inserter) {
       inserter->AddArg(replica_slice_id_, Variadic::Boolean(true));
     };
     context_->slice_tracker->End(timestamp, end_id, kNullStringId,
@@ -3057,14 +3045,11 @@ void FtraceParser::ParseSchedCpuUtilCfs(int64_t timestamp,
 }
 
 void FtraceParser::ParseFuncgraphEntry(
-    int64_t timestamp,
-    uint32_t pid,
-    protozero::ConstBytes blob,
-    PacketSequenceStateGeneration* seq_state) {
+    int64_t timestamp, uint32_t pid, protozero::ConstBytes blob,
+    PacketSequenceStateGeneration *seq_state) {
   // TODO(rsavitski): remove if/when we stop collapsing all idle (swapper)
   // threads to a single track, otherwise this breaks slice nesting.
-  if (pid == 0)
-    return;
+  if (pid == 0) return;
 
   protos::pbzero::FuncgraphEntryFtraceEvent::Decoder evt(blob.data, blob.size);
   StringId name_id = InternedKernelSymbolOrFallback(evt.func(), seq_state);
@@ -3075,14 +3060,11 @@ void FtraceParser::ParseFuncgraphEntry(
 }
 
 void FtraceParser::ParseFuncgraphExit(
-    int64_t timestamp,
-    uint32_t pid,
-    protozero::ConstBytes blob,
-    PacketSequenceStateGeneration* seq_state) {
+    int64_t timestamp, uint32_t pid, protozero::ConstBytes blob,
+    PacketSequenceStateGeneration *seq_state) {
   // TODO(rsavitski): remove if/when we stop collapsing all idle (swapper)
   // threads to a single track, otherwise this breaks slice nesting.
-  if (pid == 0)
-    return;
+  if (pid == 0) return;
 
   protos::pbzero::FuncgraphExitFtraceEvent::Decoder evt(blob.data, blob.size);
   StringId name_id = InternedKernelSymbolOrFallback(evt.func(), seq_state);
@@ -3093,16 +3075,15 @@ void FtraceParser::ParseFuncgraphExit(
 }
 
 StringId FtraceParser::InternedKernelSymbolOrFallback(
-    uint64_t key,
-    PacketSequenceStateGeneration* seq_state) {
-  auto* interned_string = seq_state->LookupInternedMessage<
+    uint64_t key, PacketSequenceStateGeneration *seq_state) {
+  auto *interned_string = seq_state->LookupInternedMessage<
       protos::pbzero::InternedData::kKernelSymbolsFieldNumber,
       protos::pbzero::InternedString>(key);
   StringId name_id;
   if (interned_string) {
     protozero::ConstBytes str = interned_string->str();
     name_id = context_->storage->InternString(
-        base::StringView(reinterpret_cast<const char*>(str.data), str.size));
+        base::StringView(reinterpret_cast<const char *>(str.data), str.size));
   } else {
     base::StackString<255> slice_name("%#" PRIx64, key);
     name_id = context_->storage->InternString(slice_name.string_view());
