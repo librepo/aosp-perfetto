@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a009272_bf032d29",
+        "filename": "BUILD",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-10-04T09:47:23Z",
+      "side": 1,
+      "message": "```suggestion\n# We are changing this.\n```",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 22
+      },
+      "revId": "74a1c145234b94896992dc286734ad172787a061",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
