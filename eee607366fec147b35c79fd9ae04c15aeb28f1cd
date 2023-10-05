@@ -16,6 +16,46 @@
       "message": "Addressed in patchset 10",
       "revId": "eee607366fec147b35c79fd9ae04c15aeb28f1cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f92aa3_af9ee387",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-05T23:26:57Z",
+      "side": 1,
+      "message": "This also needs diff tests tests. Please follow guidance at https://perfetto.dev/docs/analysis/trace-processor#testing",
+      "revId": "eee607366fec147b35c79fd9ae04c15aeb28f1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a889659_50d9a074",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-05T23:26:57Z",
+      "side": 1,
+      "message": "nit: please pass null kNullStringId here.",
+      "range": {
+        "startLine": 3160,
+        "startChar": 31,
+        "endLine": 3160,
+        "endChar": 59
+      },
+      "revId": "eee607366fec147b35c79fd9ae04c15aeb28f1cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

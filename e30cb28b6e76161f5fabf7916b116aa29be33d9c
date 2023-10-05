@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "014538ea_aaf8827e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-05T23:26:57Z",
+      "side": 1,
+      "message": "I would add them with different keys then, right now you are adding them with the same key.",
+      "parentUuid": "ac5f5d6e_667bf902",
+      "range": {
+        "startLine": 1585,
+        "startChar": 76,
+        "endLine": 1589,
+        "endChar": 75
+      },
+      "revId": "e30cb28b6e76161f5fabf7916b116aa29be33d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3385d3e_406d76e1",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 9
