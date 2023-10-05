@@ -19,6 +19,7 @@ perfetto_sql_source_set("chrome_sql") {
   sources = [
     "chrome_scrolls.sql",
     "cpu_powerups.sql",
+    "event_latency_description.sql",
     "histograms.sql",
     "metadata.sql",
     "speedometer.sql",
