@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47bea931_20f35f73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "@kartarsingh@google.com, could you take a look at the descriptions of the EventLatency stages?",
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "290467b5_27ca81f1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "nit: being converted?",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 13
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51e75c19_2d6a77ca",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "nit: start of the BeginImplFrame",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 32
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea2d4b8_d505d974",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "finishes processing the event?",
+      "range": {
+        "startLine": 48,
+        "startChar": 38,
+        "endLine": 48,
+        "endChar": 49
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45cad386_51fd7d1e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "nit: the event?",
+      "range": {
+        "startLine": 49,
+        "startChar": 38,
+        "endLine": 49,
+        "endChar": 44
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9adfe68e_45e94283",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "Only seen when the compositor thread can\u0027t handle the scroll event by itself (known as \"slow path\"), usually caused by the presence of blocking JS event listeners or complex page layout.",
+      "range": {
+        "startLine": 49,
+        "startChar": 46,
+        "endLine": 49,
+        "endChar": 73
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ab604f_5063a927",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "nit: corresponding to the Renderer Compositor thread processing the frame updates.",
+      "range": {
+        "startLine": 51,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 51
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0b8f46a_7337f551",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "Interval corresponding to the Renderer Main thread processing the frame updates.",
+      "range": {
+        "startLine": 54,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 68
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ed0cbe_1d6ced65",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "Could we put this into common/thread?\n\n`find_thread_by_process_and_name`?",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 57
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b397c7_305807cd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "Could we just return the utid here?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d950cf_9b027f1a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "Let\u0027s avoid looking at the entire slice table (which is slow) and just look at the `thread` table here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37301548_969c1747",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "Could we extract this from EventLatency slice?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a6be411_3a9b1cc4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-05T15:40:29Z",
+      "side": 1,
+      "message": "Let\u0027s avoid scanning the entire slice table (which is slow) and just look at the thread_track table.",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 17
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
