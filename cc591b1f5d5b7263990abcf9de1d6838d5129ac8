@@ -1,6 +1,86 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4361c50_428d8393",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "Had a pass on the protos only, really. Lalit (or Anna) are probably best suited to take a look at the TP parts.",
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1927bde2_73e16c9e",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "This comment doesn\u0027t help much 😊",
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7bed9d_c2f7d26a",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "nit: comments are sentences (elsewhere too)",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10377ed2_d500b350",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "Unless you explain what that is, I\u0027d remove comments like this 😊",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e080dc9a_c74c49fd",
@@ -43,6 +123,98 @@
         "startChar": 0,
         "endLine": 48,
         "endChar": 33
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3a1af0_0160ee88",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "base_address, and then you can remove the comment?",
+      "range": {
+        "startLine": 57,
+        "startChar": 20,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4051e2b_eac63175",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "It would help to instead explain what an \"embedded_blob_code\" is, and name the fields to make clear what they contain (e.g. embedded_blob_code_start)",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 70
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1c21d6_52133ec7",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "We usually put a comment next to this a la:\n\n```\n  optional uint64 isolate_iid \u003d 1;  // interned V8Isolate.\n```\n\n(similar below)",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7350707_cc335b22",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "consider suffixing this in the field name instead (..size_bytes)",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 20
       },
       "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -167,6 +339,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36002379_268fe7df",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "just instruction_size_bytes? (I assume it\u0027s the same for from \u0026 to)",
+      "range": {
+        "startLine": 120,
+        "startChar": 18,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2994b028_1e030f8c",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 4
@@ -230,6 +425,29 @@
         "startChar": 0,
         "endLine": 122,
         "endChar": 45
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef8bfd6b_ae3c93a3",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T12:00:16Z",
+      "side": 1,
+      "message": "just \"instructions\" to match the \"instructions\" field in V8CodeCreate?",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 40
       },
       "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
