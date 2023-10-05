@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e080dc9a_c74c49fd",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-05T11:03:36Z",
+      "side": 1,
+      "message": "Q: This cannot be somehow collapsed with the iid no?",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a19d5a_312f3a4f",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-05T11:03:36Z",
+      "side": 1,
+      "message": "This will have to live on the V8CodeMove since the actual code contents might change as well.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e68e1fe5_9441b4a7",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-05T11:03:36Z",
+      "side": 1,
+      "message": "typo: instruction_offset",
+      "range": {
+        "startLine": 106,
+        "startChar": 20,
+        "endLine": 106,
+        "endChar": 39
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84033408_9e82945f",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-05T11:03:36Z",
+      "side": 1,
+      "message": "Can this be optional? It might be costly to emit this as separate objects.\nV8 has a binary format internally, which only encodes relative offsets, would it make more sense to just dump binary data?",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2994b028_1e030f8c",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-05T11:03:36Z",
+      "side": 1,
+      "message": "You don\u0027t need this, if I\u0027m not mistaken, they\u0027re instruction / machine instructions are linked and the code-size cannot change (only the values of absolute jump / call targets, object refs within)",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2fc301_f74a3101",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-05T11:03:36Z",
+      "side": 1,
+      "message": "Should we mention that this might not be precise?\nMaybe `max_alive_ts` or so?\n\nObject addresses might not get reused immediately, so there will be a time where the logging doesn\u0027t give you any clue whether a CodeObject os alive or not.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 65
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98ebb811_23d02519",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-05T11:03:36Z",
+      "side": 1,
+      "message": "Sorry for being annoying 😄\nI just realised that InstructionStream has a slightly different meaning in V8.\n`V8CodeData` might be less confusing long term 😄",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 40
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
