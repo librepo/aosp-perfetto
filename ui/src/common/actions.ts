@@ -31,6 +31,7 @@ import {
   toggleEnabled,
 } from '../frontend/pivot_table_types';
 import {PrimaryTrackSortKey, TrackTags} from '../public/index';
+import {SCROLL_JANK_GROUP_ID} from '../tracks/chrome_scroll_jank';
 import {DebugTrackV2Config} from '../tracks/debug/slice_track';
 
 import {randomColor} from './colorizer';
@@ -379,6 +380,10 @@ export const StateActions = {
     // rather than T1, T10, T11, ..., T2, T20, T21 .
     const coll = new Intl.Collator([], {sensitivity: 'base', numeric: true});
     for (const group of Object.values(state.trackGroups)) {
+      // NOTE: this is a temporary implementation to skip sorting for the scroll
+      // jank plugin until track tags for sorting are implemented.
+      if (group.id == SCROLL_JANK_GROUP_ID) continue;
+
       group.tracks.sort((a: string, b: string) => {
         const aRank = getFullKey(a);
         const bRank = getFullKey(b);
