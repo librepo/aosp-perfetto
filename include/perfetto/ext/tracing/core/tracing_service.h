@@ -94,6 +94,8 @@ class PERFETTO_EXPORT_COMPONENT ProducerEndpoint {
   virtual void CommitData(const CommitDataRequest&,
                           CommitDataCallback callback = {}) = 0;
 
+  using SyncClockCallback = std::function<void(const SyncClockResponse&)>;
+
   virtual SharedMemory* shared_memory() const = 0;
 
   // Size of shared memory buffer pages. It's always a multiple of 4K.
@@ -385,6 +387,11 @@ class PERFETTO_EXPORT_COMPONENT TracingService {
   //
   // This feature is currently used by Chrome.
   virtual void SetSMBScrapingEnabled(bool enabled) = 0;
+
+  // TODO(chinglinyu): implement.
+  using RemoteClockOffset = std::vector<std::pair<uint32_t, int64_t>>;
+  virtual void UpdateRemoteClockOffset(base::MachineIDHash,
+                                       const RemoteClockOffset&) {}
 };
 
 }  // namespace perfetto

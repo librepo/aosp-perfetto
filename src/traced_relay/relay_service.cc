@@ -15,21 +15,28 @@
  */
 
 #include "src/traced_relay/relay_service.h"
-
+#include <unistd.h>
+#include <ctime>
+#include <functional>
 #include <memory>
-#include <optional>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/base/time.h"
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/ipc/client.h"
+#include "perfetto/tracing/core/forward_decls.h"
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/ipc/remote_sync.gen.h"
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
 #include "src/ipc/buffered_frame_deserializer.h"
 #include "src/traced_relay/socket_relay_handler.h"
+#include "src/tracing/ipc/producer/remote_sync_ipc_client.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
@@ -41,6 +48,134 @@
 using ::perfetto::protos::gen::IPCFrame;
 
 namespace perfetto {
+
+RemoteSynchronizer::~RemoteSynchronizer() = default;
+RemoteSynchronizer::RemoteSynchronizer(
+    const std::string& client_sock_name,
+    std::optional<std::string> machine_id_hint,
+    base::TaskRunner* task_runner)
+    : task_runner_(task_runner),
+      client_sock_name_(client_sock_name),
+      machine_id_hint_(machine_id_hint) {
+  Connect();
+}
+
+void RemoteSynchronizer::OnNewIncomingConnection(
+    base::UnixSocket*,
+    std::unique_ptr<base::UnixSocket>) {}
+
+void RemoteSynchronizer::Connect() {
+  auto sock_family = base::GetSockFamily(client_sock_name_.c_str());
+  client_sock_ =
+      base::UnixSocket::Connect(client_sock_name_, this, task_runner_,
+                                sock_family, base::SockType::kStream);
+}
+
+void RemoteSynchronizer::DelayedReconnect() {
+  client_sock_ = nullptr;
+  task_runner_->PostDelayedTask(
+      std::bind([self = weak_factory_.GetWeakPtr()]() {
+        if (self)
+          self->Connect();
+      }),
+      1000);
+}
+
+void RemoteSynchronizer::OnConnect(base::UnixSocket* self, bool connected) {
+  if (!connected) {
+    return DelayedReconnect();
+  }
+
+  // TODO(chinglinyu): share this code snippet with RelayService.
+  IPCFrame ipc_frame;
+  ipc_frame.set_request_id(0);
+  auto* set_peer_identity = ipc_frame.mutable_set_peer_identity();
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  set_peer_identity->set_pid(getpid());
+#endif
+  set_peer_identity->set_uid(static_cast<int32_t>(geteuid()));
+  if (machine_id_hint_)
+    set_peer_identity->set_machine_id_hint(*machine_id_hint_);
+
+  // Send the SetPeerIdentity request before releasing the socket.
+  auto req = ipc::BufferedFrameDeserializer::Serialize(ipc_frame);
+  if (!self->SendStr(req)) {
+    return DelayedReconnect();
+  }
+
+  // Create the IPC client with a connected socket.
+  PERFETTO_DCHECK(self == client_sock_.get());
+  auto sock_fd = client_sock_->ReleaseSocket().ReleaseFd();
+  remote_sync_ipc_client_ = std::make_unique<RemoteSyncIPCClient>(
+      ipc::Client::ConnArgs(std::move(sock_fd)),
+      [self = weak_factory_.GetWeakPtr()]() {
+        if (self)
+          self->DelayedReconnect();
+      },
+      task_runner_);
+
+  Run();
+}
+void RemoteSynchronizer::OnDisconnect(base::UnixSocket*) {
+  PERFETTO_DFATAL("Should be unreachable.");
+}
+void RemoteSynchronizer::OnDataAvailable(base::UnixSocket*) {
+  PERFETTO_DFATAL("Should be unreachable.");
+}
+
+static void PopulateClocks(protos::gen::SyncClockRequest& sync_clock) {
+  struct {
+    clockid_t id;
+    protos::pbzero::BuiltinClock type;
+    struct timespec ts;
+  } clocks[] = {
+      {CLOCK_BOOTTIME, protos::pbzero::BUILTIN_CLOCK_BOOTTIME, {0, 0}},
+      {CLOCK_MONOTONIC, protos::pbzero::BUILTIN_CLOCK_MONOTONIC, {0, 0}},
+  };
+  // First snapshot all the clocks as atomically as we can.
+  //
+  for (auto& clock : clocks) {
+    if (clock_gettime(clock.id, &clock.ts) == -1) {
+      PERFETTO_DLOG("clock_gettime failed for clock %d", clock.id);
+      continue;
+    }
+
+    auto* clock_proto = sync_clock.add_clocks();
+    clock_proto->set_clock_id(static_cast<uint32_t>(clock.id));
+    clock_proto->set_client_timestamp(
+        static_cast<uint64_t>(base::FromPosixTimespec(clock.ts).count()));
+  }
+}
+
+void RemoteSynchronizer::Run() {
+  protos::gen::SyncClockRequest request;
+  PopulateClocks(request);
+
+  ProducerEndpoint::SyncClockCallback callback =
+      [self = weak_factory_.GetWeakPtr()](
+          const protos::gen::SyncClockResponse& resp) {
+        if (self)
+          self->OnSyncClockResponse(resp);
+      };
+
+  remote_sync_ipc_client_->SyncClock(request, std::move(callback));
+  ping_sent_++;
+}
+
+void RemoteSynchronizer::OnSyncClockResponse(
+    const protos::gen::SyncClockResponse& resp) {
+  // Need to send the 2nd ping to the host if the host has acked.
+  if (resp.acked() && ping_sent_ % 2 == 0)
+    return Run();
+
+  task_runner_->PostDelayedTask(
+      [self = weak_factory_.GetWeakPtr()]() {
+        if (self)
+          self->Run();
+      },
+      30000);
+}
 
 RelayService::RelayService(base::TaskRunner* task_runner)
     : task_runner_(task_runner), machine_id_hint_(GetMachineIdHint()) {}
@@ -60,6 +195,9 @@ void RelayService::Start(const char* listening_socket_name,
   // Save |client_socket_name| for opening new client connection to remote
   // service when a local producer connects.
   client_socket_name_ = client_socket_name;
+
+  remote_synchronizer_ = std::make_unique<RemoteSynchronizer>(
+      client_socket_name, machine_id_hint_, task_runner_);
 }
 
 void RelayService::OnNewIncomingConnection(

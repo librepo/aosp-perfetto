@@ -15,6 +15,7 @@
  */
 
 #include "src/tracing/ipc/service/service_ipc_host_impl.h"
+#include <memory>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
@@ -23,6 +24,7 @@
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "src/tracing/ipc/service/consumer_ipc_service.h"
 #include "src/tracing/ipc/service/producer_ipc_service.h"
+#include "src/tracing/ipc/service/remote_sync_ipc_service.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include "src/tracing/ipc/shared_memory_windows.h"
@@ -126,6 +128,11 @@ bool ServiceIPCHostImpl::DoStart() {
     bool producer_service_exposed = producer_ipc_port->ExposeService(
         std::unique_ptr<ipc::Service>(new ProducerIPCService(svc_.get())));
     PERFETTO_CHECK(producer_service_exposed);
+
+    // Expose a secondary service for sync with remote relay service.
+    bool remote_sync_service_exposed = producer_ipc_port->ExposeService(
+        std::unique_ptr<ipc::Service>(new RemoteSyncIPCService(svc_.get())));
+    PERFETTO_CHECK(remote_sync_service_exposed);
   }
 
   bool consumer_service_exposed = consumer_ipc_port_->ExposeService(
