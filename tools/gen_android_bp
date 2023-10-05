@@ -277,6 +277,11 @@ additional_args = {
         ('min_sdk_version', 'S'),
     ],
     'libperfetto': [('export_include_dirs', {'include', buildflags_dir}),],
+    'perfetto_protos_perfetto_config_android_cpp_gen_headers': [
+        ('tool_files', {
+            'protos/perfetto/common/android_log_constants.proto'
+        }),
+    ],
 }
 
 
