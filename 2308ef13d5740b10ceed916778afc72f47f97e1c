@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531da31d_e0295049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2023-10-05T07:24:20Z",
+      "side": 1,
+      "message": "This change fixes a build error that happens after upgrading libc++:\n```\nprebuilts/clang/host/linux-x86/clang-r498229b/include/c++/v1/__memory/unique_ptr.h:63:19: error: invalid application of \u0027sizeof\u0027 to an incomplete type \u0027perfetto::TracingSession\u0027\n    static_assert(sizeof(_Tp) \u003e\u003d 0, \"cannot delete an incomplete type\");\n                  ^~~~~~~~~~~\nprebuilts/clang/host/linux-x86/clang-r498229b/include/c++/v1/__memory/unique_ptr.h:297:7: note: in instantiation of member function \u0027std::default_delete\u003cperfetto::TracingSession\u003e::operator()\u0027 requested here\n      __ptr_.second()(__tmp);\n      ^\nprebuilts/clang/host/linux-x86/clang-r498229b/include/c++/v1/__memory/unique_ptr.h:263:75: note: in instantiation of member function \u0027std::unique_ptr\u003cperfetto::TracingSession\u003e::reset\u0027 requested here\n  _LIBCPP_INLINE_VISIBILITY _LIBCPP_CONSTEXPR_SINCE_CXX23 ~unique_ptr() { reset(); }\n                                                                          ^\nexternal/perfetto/include/perfetto/tracing/tracing.h:235:12: note: in instantiation of member function \u0027std::unique_ptr\u003cperfetto::TracingSession\u003e::~unique_ptr\u0027 requested here\n    return NewTraceInternal(backend, system_backend_factory);\n           ^\nexternal/perfetto/include/perfetto/tracing/tracing.h:48:7: note: forward declaration of \u0027perfetto::TracingSession\u0027\nclass TracingSession;         // Declared below.\n      ^\n```\n\nTracing::NewTrace was inlined in Ic36414b7186b9e0b8569ffd5a53bdcb3e79ff560.",
+      "revId": "2308ef13d5740b10ceed916778afc72f47f97e1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
