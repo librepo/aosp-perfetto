@@ -319,6 +319,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eccc70f_ddc0918b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1533,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T04:18:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7878416b_98d570fa",
+      "range": {
+        "startLine": 1531,
+        "startChar": 28,
+        "endLine": 1533,
+        "endChar": 0
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb2cb6e6_eec1feb6",
@@ -474,6 +498,30 @@
       "side": 1,
       "message": "That doesn\u0027t explain why we don\u0027t use a std::pair\u003cino, offset\u003e as the key?",
       "parentUuid": "acb495be_6ab2ad1f",
+      "range": {
+        "startLine": 1560,
+        "startChar": 60,
+        "endLine": 1561,
+        "endChar": 73
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd283e75_d475a136",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T04:18:57Z",
+      "side": 1,
+      "message": "Let me elaborate, was more optimizing for memory over lookups and in Patchset 6 did add logic to remove entires which should keep the vector small enough so don\u0027t see it as big overhead and if we go the route of std::pair\u003cino, offset\u003e would need to handling hashing, given this opted for simpler approach.",
+      "parentUuid": "492da94b_8a851f7a",
       "range": {
         "startLine": 1560,
         "startChar": 60,
