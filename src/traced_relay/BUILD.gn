@@ -25,6 +25,8 @@ executable("traced_relay") {
     "../base:unix_socket",
     "../base:version",
     "../ipc:perfetto_ipc",
+    "../tracing:platform_impl",
+    "../tracing:system_backend",
     "../tracing/ipc:default_socket",
   ]
   sources = [ "relay_service_main.cc" ]
