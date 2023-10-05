@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2209d88_4c8b78f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-05T15:34:47Z",
+      "side": 1,
+      "message": "There doesn\u0027t seem to be a new patch.",
+      "revId": "077e4fc90b3a91ea6960bb9bf1ca9ef5bfb88f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e04a3d71_4611d1ba",
