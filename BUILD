@@ -3056,6 +3056,8 @@ perfetto_filegroup(
     srcs = [
         "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
         "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "src/tracing/ipc/producer/relay_ipc_client.cc",
+        "src/tracing/ipc/producer/relay_ipc_client.h",
     ],
 )
 
@@ -3067,6 +3069,8 @@ perfetto_filegroup(
         "src/tracing/ipc/service/consumer_ipc_service.h",
         "src/tracing/ipc/service/producer_ipc_service.cc",
         "src/tracing/ipc/service/producer_ipc_service.h",
+        "src/tracing/ipc/service/relay_ipc_service.cc",
+        "src/tracing/ipc/service/relay_ipc_service.h",
         "src/tracing/ipc/service/service_ipc_host_impl.cc",
         "src/tracing/ipc/service/service_ipc_host_impl.h",
     ],
@@ -4034,6 +4038,7 @@ perfetto_proto_library(
     srcs = [
         "protos/perfetto/ipc/consumer_port.proto",
         "protos/perfetto/ipc/producer_port.proto",
+        "protos/perfetto/ipc/relay_port.proto",
     ],
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
