@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cf0dc5_72a1ee63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T12:05:53Z",
+      "side": 1,
+      "message": "Yep, I want us to agree on this (probably iterate quite a lot) and once this is in a shape we are happy with I\u0027ll send it for final review to Perfetto",
+      "parentUuid": "b4361c50_428d8393",
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1927bde2_73e16c9e",
@@ -164,6 +182,30 @@
       "writtenOn": "2023-10-05T12:00:16Z",
       "side": 1,
       "message": "It would help to instead explain what an \"embedded_blob_code\" is, and name the fields to make clear what they contain (e.g. embedded_blob_code_start)",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 70
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da0a21db_dc117ac4",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T12:05:53Z",
+      "side": 1,
+      "message": "Yeap probably makes sense. I was reusing the names in v8 code, so that it is easier to see where this comes from. But on the other hand it makes it harder to understand...",
+      "parentUuid": "e4051e2b_eac63175",
       "range": {
         "startLine": 62,
         "startChar": 0,
