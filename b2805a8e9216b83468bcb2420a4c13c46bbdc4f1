@@ -534,6 +534,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b88c76a_29e827f0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1561,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-05T12:41:07Z",
+      "side": 1,
+      "message": "So one of two situations is the case here:\n1) The number of in-flight read events is small so the memory use does not matter either way\n2) The number of in-flight read events is big which means base::FlatHashMap scales much better.\n\nIn either case, IMO base::FlatHashMap is a better call here: both from a clarity perspective (it\u0027s more immediately obvious to the reader what the purpose of that map is) and in the off-chance that the number of parallel requests happen to be high to whatever unforeseen reason.",
+      "parentUuid": "fd283e75_d475a136",
+      "range": {
+        "startLine": 1560,
+        "startChar": 60,
+        "endLine": 1561,
+        "endChar": 73
+      },
+      "revId": "b2805a8e9216b83468bcb2420a4c13c46bbdc4f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b8cfe08_7eb41b18",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
         "patchSetId": 4
