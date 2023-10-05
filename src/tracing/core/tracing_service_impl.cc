@@ -21,12 +21,15 @@
 #include <string.h>
 
 #include <cinttypes>
+#include <ctime>
 #include <limits>
+#include <memory>
 #include <optional>
 #include <regex>
 #include <unordered_set>
 #include "perfetto/base/time.h"
 #include "perfetto/ext/tracing/core/client_identity.h"
+#include "perfetto/ext/tracing/core/tracing_service.h"
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
     !PERFETTO_BUILDFLAG(PERFETTO_OS_NACL)
@@ -526,6 +529,23 @@ bool TracingServiceImpl::DetachConsumer(ConsumerEndpointImpl* consumer,
   tracing_session->detach_key = key;
   consumer->tracing_session_id_ = 0;
   return true;
+}
+
+std::unique_ptr<TracingService::RelayEndpoint>
+TracingServiceImpl::ConnectRelayClient(
+    TracingService::RelayClientID client_id) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+
+  auto endpoint = std::make_unique<RelayEndpointImpl>(client_id, this);
+  relay_clients_.emplace(client_id, endpoint.get());
+
+  return std::move(endpoint);
+}
+
+void TracingServiceImpl::DisconnectRelayClient(MachineID machine_id) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_DCHECK(relay_clients_.find(machine_id) != relay_clients_.end());
+  relay_clients_.erase(machine_id);
 }
 
 bool TracingServiceImpl::AttachConsumer(ConsumerEndpointImpl* consumer,
@@ -4510,6 +4530,84 @@ TracingServiceImpl::TracingSession::TracingSession(
   lifecycle_events.emplace_back(
       protos::pbzero::TracingServiceEvent::kAllDataSourcesFlushedFieldNumber,
       64 /* max_size */);
+}
+
+////////////////////////////////////////////////////////////////////////////////
+// TracingServiceImpl::RelayEndpointImpl implementation
+////////////////////////////////////////////////////////////////////////////////
+TracingServiceImpl::RelayEndpointImpl::RelayEndpointImpl(
+    MachineID machine_id,
+    TracingServiceImpl* service)
+    : machine_id_(machine_id), service_(service) {}
+TracingServiceImpl::RelayEndpointImpl::~RelayEndpointImpl() = default;
+
+void TracingServiceImpl::RelayEndpointImpl::SyncClocks(
+    SyncMode mode,
+    const SyncClockRequest& request) {
+  auto update_last_sync_clock_request =
+      base::OnScopeExit([&]() { last_sync_clock_request_ = request; });
+
+  if (mode != SyncMode::UPDATE)  // Don't need to calculate if this is the first
+                                 // request.
+    return;
+
+  auto find_guest_boottime_ts = [](const RelayEndpoint::SyncClockRequest& req)
+      -> std::optional<uint64_t> {
+    auto it = std::find_if(req.cbegin(), req.cend(),
+                           [](const SyncClockRecord& r) -> bool {
+                             return r.clock_id == CLOCK_BOOTTIME;
+                           });
+
+    if (it == req.cend())
+      return std::nullopt;
+    return it->client_timestamp;
+  };
+
+  // Calculate guest CLOCK_BOOTTIME round-trip delay.
+  auto last_guest_boottime = find_guest_boottime_ts(last_sync_clock_request_);
+  auto guest_boottime = find_guest_boottime_ts(request);
+
+  if (!last_guest_boottime || !guest_boottime)
+    return;
+
+  ClockOffsets clock_offsets;
+  clock_offsets.rtt = *guest_boottime - *last_guest_boottime;
+  for (auto& clock : request) {
+    auto clock_id = clock.clock_id;
+
+    auto it = std::find_if(last_sync_clock_request_.cbegin(),
+                           last_sync_clock_request_.cend(),
+                           [clock_id](const SyncClockRecord& r) -> bool {
+                             return r.clock_id == clock_id;
+                           });
+    if (it == last_sync_clock_request_.cend())
+      // TODO(chinglinyu): This is unlikely. Should we DLOG this condition?
+      continue;
+
+    uint64_t estimated_client_ts =
+        it->client_timestamp +
+        (clock.client_timestamp - it->client_timestamp) / 2;
+    int64_t offset = static_cast<int64_t>(estimated_client_ts) -
+                     static_cast<int64_t>(it->host_timestamp);
+    clock_offsets.clock_offsets.emplace_back(clock_id, offset);
+  }
+  clock_offsets_.insert(clock_offsets);
+
+  PERFETTO_LOG("Clock offset rtt: %" PRIu64, clock_offsets.rtt);
+  for (auto& r : clock_offsets.clock_offsets) {
+    PERFETTO_LOG("Clock offset clock_id: %" PRIu32 ", offset: %" PRId64,
+                 r.first, r.second);
+  }
+
+  // TODO(chinglinyu): clock_offsets_ are ordered by rtt. What's the eviction
+  // policy?
+  // 1. Keep at most 10 offsets, preferring smaller RTTs.
+  if (clock_offsets_.size() > 10)
+    clock_offsets_.erase(*clock_offsets_.rbegin());
+}
+
+void TracingServiceImpl::RelayEndpointImpl::Disconnect() {
+  service_->DisconnectRelayClient(machine_id_);
 }
 
 }  // namespace perfetto

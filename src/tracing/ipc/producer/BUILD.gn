@@ -28,6 +28,8 @@ source_set("producer") {
   sources = [
     "producer_ipc_client_impl.cc",
     "producer_ipc_client_impl.h",
+    "relay_ipc_client.cc",
+    "relay_ipc_client.h",
   ]
   deps = [
     "..:common",
