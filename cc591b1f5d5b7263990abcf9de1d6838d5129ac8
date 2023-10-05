@@ -279,6 +279,30 @@
       },
       "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9042050_8bafefe7",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T11:52:03Z",
+      "side": 1,
+      "message": "What do you mean? It is called InstructionStream in the code right? It has more fields (metadata and a header) but this should be the same entity right? If so I would keep this name in case you and to expand it in the future",
+      "parentUuid": "98ebb811_23d02519",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 40
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
