@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <list>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -269,6 +270,43 @@ class TracingServiceImpl : public TracingService {
     base::WeakPtrFactory<ConsumerEndpointImpl> weak_ptr_factory_;  // Keep last.
   };
 
+  class RelayEndpointImpl : public TracingService::RelayEndpoint {
+   public:
+    using SyncClockRequest = RelayEndpoint::SyncClockRequest;
+    using SyncMode = RelayEndpoint::SyncMode;
+
+    explicit RelayEndpointImpl(MachineID machine_id,
+                               TracingServiceImpl* service);
+    ~RelayEndpointImpl() override;
+    void SyncClocks(SyncMode mode, const SyncClockRequest&) override;
+    void Disconnect() override;
+
+   private:
+    struct ClockOffsets {
+      // Clock ID and clock offset (client timestamp - host timestamp, typically
+      // a negative value for VM guests).
+      using ClockOffset = std::pair<uint32_t, int64_t>;
+      std::vector<ClockOffset> clock_offsets;
+      // uint64_t host_timestamp;
+      uint64_t rtt;
+
+      bool operator<(const ClockOffsets& other) const {
+        return rtt < other.rtt;
+      }
+    };
+
+    RelayEndpointImpl(const RelayEndpointImpl&) = delete;
+    RelayEndpointImpl& operator=(const RelayEndpointImpl&) = delete;
+
+    MachineID machine_id_;
+    TracingServiceImpl* const service_;
+
+    SyncClockRequest last_sync_clock_request_;
+    std::set<ClockOffsets> clock_offsets_;
+
+    PERFETTO_THREAD_CHECKER(thread_checker_)
+  };
+
   explicit TracingServiceImpl(std::unique_ptr<SharedMemory::Factory>,
                               base::TaskRunner*,
                               InitOpts = {});
@@ -355,6 +393,11 @@ class TracingServiceImpl : public TracingService {
   std::unique_ptr<TracingService::ConsumerEndpoint> ConnectConsumer(
       Consumer*,
       uid_t) override;
+
+  std::unique_ptr<TracingService::RelayEndpoint> ConnectRelayClient(
+      TracingService::RelayClientID) override;
+
+  void DisconnectRelayClient(MachineID machine_id);
 
   // Set whether SMB scraping should be enabled by default or not. Producers can
   // override this setting for their own SMBs.
@@ -825,6 +868,7 @@ class TracingServiceImpl : public TracingService {
   // Tracking multiple-machine traces.
   MachineID last_machine_id_ = 0;
   base::FlatHashMap<base::RawMachineID, MachineID> machine_id_map_;
+  std::map<MachineID, RelayEndpointImpl*> relay_clients_;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 
