@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15d084db_6bcbc728",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T18:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61960531_e54f0783",
+      "range": {
+        "startLine": 1551,
+        "startChar": 0,
+        "endLine": 1551,
+        "endChar": 27
+      },
+      "revId": "e30cb28b6e76161f5fabf7916b116aa29be33d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "64faf409_6686c5c2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-05T17:16:25Z",
       "side": 1,
       "message": "nit: start_event_tid",
+      "range": {
+        "startLine": 1579,
+        "startChar": 13,
+        "endLine": 1579,
+        "endChar": 22
+      },
+      "revId": "e30cb28b6e76161f5fabf7916b116aa29be33d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b174088_9d4b92a9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1579,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T18:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64faf409_6686c5c2",
       "range": {
         "startLine": 1579,
         "startChar": 13,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac5f5d6e_667bf902",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1589,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T18:47:29Z",
+      "side": 1,
+      "message": "If the operations were succesful then the values will be same, but if the read operation was interrupted before all the bytes were read, then offset value will be where the interruption happened in the file, so it might be useful to have at both places.",
+      "parentUuid": "944b8cd8_ed60a43f",
+      "range": {
+        "startLine": 1585,
+        "startChar": 76,
+        "endLine": 1589,
+        "endChar": 75
+      },
+      "revId": "e30cb28b6e76161f5fabf7916b116aa29be33d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b3385d3e_406d76e1",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 9
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-05T17:16:25Z",
       "side": 1,
       "message": "You can rewrite this cleaner using early return:\n```\n// There was not an event with this offset and ino.\nif (!it) \n  return;\n... rest of your code.\n```",
+      "range": {
+        "startLine": 1575,
+        "startChar": 66,
+        "endLine": 1596,
+        "endChar": 3
+      },
+      "revId": "e30cb28b6e76161f5fabf7916b116aa29be33d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724a8347_5c27ea92",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1596,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T18:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3385d3e_406d76e1",
       "range": {
         "startLine": 1575,
         "startChar": 66,
@@ -106,6 +202,30 @@
       "writtenOn": "2023-10-05T17:16:25Z",
       "side": 1,
       "message": "Please move this to the bottom to match the switch statement.",
+      "range": {
+        "startLine": 68,
+        "startChar": 61,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "e30cb28b6e76161f5fabf7916b116aa29be33d9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5cf41f_8d383c7e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T18:47:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e51ca87_f73077a7",
       "range": {
         "startLine": 68,
         "startChar": 61,
