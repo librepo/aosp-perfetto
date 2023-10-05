@@ -18,6 +18,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18f9cd44_c6cd3f4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T17:09:23Z",
+      "side": 1,
+      "message": "Ah didn\u0027t realize if i hit reply the expectation is there would be a pacthset, working on it and should have it in couple of hours.",
+      "parentUuid": "c2209d88_4c8b78f0",
+      "revId": "077e4fc90b3a91ea6960bb9bf1ca9ef5bfb88f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d59238_bd822883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T17:09:23Z",
+      "side": 1,
+      "message": "Update patchset to use FlatHashMap",
+      "revId": "077e4fc90b3a91ea6960bb9bf1ca9ef5bfb88f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e04a3d71_4611d1ba",
@@ -219,6 +254,30 @@
       "writtenOn": "2023-10-05T12:41:07Z",
       "side": 1,
       "message": "Why is this a scoped event now? Surely you still want begin/end tracking?",
+      "range": {
+        "startLine": 1569,
+        "startChar": 27,
+        "endLine": 1569,
+        "endChar": 33
+      },
+      "revId": "077e4fc90b3a91ea6960bb9bf1ca9ef5bfb88f6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "168dc9ef_b0a7891b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1569,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-05T17:09:23Z",
+      "side": 1,
+      "message": "we are doing that with begin/end with async_track_set_tracker which can track the async operations and then used scoped to represent the total duration.",
+      "parentUuid": "bd7d8778_2ea99b3d",
       "range": {
         "startLine": 1569,
         "startChar": 27,
