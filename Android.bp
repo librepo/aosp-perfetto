@@ -2862,6 +2862,9 @@ genrule {
         "aprotoc",
         "perfetto_src_protozero_protoc_plugin_cppgen_plugin",
     ],
+    tool_files: [
+        "protos/perfetto/common/android_log_constants.proto",
+    ],
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/android/android_game_intervention_list_config.gen.h",
