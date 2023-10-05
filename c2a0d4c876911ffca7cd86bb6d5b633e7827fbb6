@@ -91,6 +91,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "134b65dc_dec505fa",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T08:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5a6a94a_7ca7c340",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 16
+      },
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "963e4d57_21661bd5",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 3
@@ -125,6 +149,30 @@
       "writtenOn": "2023-10-02T15:00:10Z",
       "side": 1,
       "message": "`native_code` \u003d\u003e `instructions`?\nI\u0027m not sure if that\u0027s any better, but `native_code` can be both bytecode and actually native instructions here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 17,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05a0a12_0cd353bb",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T08:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16f70ce1_f1408696",
       "range": {
         "startLine": 104,
         "startChar": 17,
@@ -238,6 +286,24 @@
       "side": 1,
       "message": "So yes the actual instructions can change. In that case I think we should not use a iid for V8Code as we will most likely have to reemit it every time.\n\nBut I am a bit confused now. if the actual code changes (i.e. native_code) because we updated branch targets etc would we emit a new code event?\n\nI feel I should book a vc with you to fully understand how this works.",
       "parentUuid": "f4b15b9b_818c94b2",
+      "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3f1ce17_3826bc61",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T08:49:53Z",
+      "side": 1,
+      "message": "Thanks for the chat!",
+      "parentUuid": "33bb1fa9_3fcae967",
       "revId": "c2a0d4c876911ffca7cd86bb6d5b633e7827fbb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
