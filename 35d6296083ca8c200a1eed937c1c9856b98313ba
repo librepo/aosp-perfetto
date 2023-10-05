@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aed4dd43_06dc9685",
+        "filename": "protos/perfetto/metrics/android/system_scheduling.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-10-05T20:42:06Z",
+      "side": 1,
+      "message": "Hi Lalit,\n\nSo I got things in a state where we have one field per process we care about. I\u0027m not sure if I\u0027ve really hit your \u0027android_boot\u0027 feedback though. Do you want me to wrap SystemSchedulingMetric in an AndroidBoot message? Or better yet, maybe we should just change SystemSchedulingMetric to be named AndroidBoot? Then in the future we can add any new boot related metrics to that message definition.",
+      "parentUuid": "243fa876_23e743ee",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 61
+      },
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "184adbb3_15b5a03f",
         "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
         "patchSetId": 3
@@ -138,6 +162,24 @@
       "side": 1,
       "message": "Sounds good, I\u0027ll rework this to find the processes by package name. Thanks!",
       "parentUuid": "aa91ff8e_f7f54ef1",
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "339c6648_3c94beb7",
+        "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-10-05T20:42:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86c42a13_cbfc66d1",
       "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
