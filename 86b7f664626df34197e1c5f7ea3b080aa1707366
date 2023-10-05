@@ -16,6 +16,24 @@
       "message": "This probably needs to be updated instead",
       "revId": "86b7f664626df34197e1c5f7ea3b080aa1707366",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ab7a59_296ced4b",
+        "filename": "Android.bp",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-05T21:01:59Z",
+      "side": 1,
+      "message": "Good catch, thanks",
+      "parentUuid": "a81337cd_b6c722b5",
+      "revId": "86b7f664626df34197e1c5f7ea3b080aa1707366",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
