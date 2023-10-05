@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fa91a99_b6ff2cf1",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-05T09:04:07Z",
+      "side": 1,
+      "message": "Does the `size_already_written_ \u003d\u003d 0` check not infer that these are true, too?",
+      "range": {
+        "startLine": 162,
+        "startChar": 24,
+        "endLine": 165,
+        "endChar": 72
+      },
+      "revId": "b34338281d525401ba768dd7f4ccf707089eea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
