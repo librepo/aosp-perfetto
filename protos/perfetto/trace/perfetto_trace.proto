@@ -5107,6 +5107,115 @@ message ChromeEventBundle {
 
 // End of protos/perfetto/trace/chrome/chrome_trace_event.proto
 
+// Begin of protos/perfetto/trace/chrome/v8.proto
+
+// v8 script
+message V8Script {
+  optional uint64 iid = 1;
+  optional string name = 2;
+  // Actual source of the script
+  optional bytes source = 3;
+}
+
+// v8 function:
+// - Corresponds to a SharedFunctionInfo for JavaScript functions
+// - This is also used for naming V8 builtins
+message V8Function {
+  optional uint64 iid = 1;
+  optional uint64 name_iid = 2;
+
+  // Set if the function is defined in a script
+  optional uint64 script_iid = 3;
+  // Where in the script source this function is defined
+  optional uint32 line_num = 4;
+  optional uint32 column_num = 5;
+}
+
+// A v8 Isolate instance
+message V8Isolate {
+  optional uint64 iid = 1;
+  // Process this instance was created on
+  optional uint32 pid = 2;
+  // Process unique isolate id
+  optional uint64 isolate_id = 3;
+
+  // A code range is a virtual memory cage that may contain executable code.
+  // Depending on the Isolate settings the Isolate might have one or not.
+  // See:
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/code-range.h
+  // If the isolate defines code range this will be tracked here
+  message CodeRange {
+    // Base address of the cage
+    optional uint64 base = 1;
+    optional uint64 size = 2;
+    optional uint64 embedded_blob_code_copy = 3;
+  }
+  optional CodeRange code_range = 4;
+  // Start address of the embedded embedded_blob_code for this isolate
+  optional uint64 embedded_blob_code = 5;
+  // Size of the embedded embedded_blob_code for this isolate
+  optional uint64 embedded_blob_code_size = 6;
+}
+
+// Some v8 jit code was loaded into memory and is ready to be executed.
+// Note that there is no unload event (v8 does not track this), if a later load
+// event overlaps with existing code we can assume the overlapped code was
+// unloaded.
+message V8CodeCreate {
+  // Isolate this code belongs to
+  optional uint64 isolate_iid = 1;
+  // Function represented by this code
+  optional uint64 function_iid = 2;
+
+  // Type of code
+  enum Kind {
+    KIND_UNKNOWN = 0;
+    KIND_BYTECODE_HANDLER = 1;
+    KIND_FOR_TESTING = 2;
+    KIND_BUILTIN = 3;
+    KIND_REGEXP = 4;
+    KIND_WASM_FUNCTION = 5;
+    KIND_WASM_TO_CAPI_FUNCTION = 6;
+    KIND_WASM_TO_JS_FUNCTION = 7;
+    KIND_JS_TO_WASM_FUNCTION = 8;
+    KIND_JS_TO_JS_FUNCTION = 9;
+    KIND_C_WASM_ENTRY = 10;
+    KIND_INTERPRETED_FUNCTION = 11;
+    KIND_BASELINE = 12;
+    KIND_MAGLEV = 13;
+    KIND_TURBOFAN = 14;
+  }
+  optional Kind kind = 3;
+
+  optional uint64 instruction_start = 4;
+  // Length in bytes
+  optional uint64 instruction_size = 5;
+  // Actual code (could be machine code, bytecode or ... depending on kind)
+  optional bytes instructions = 6;
+
+  // Line debug information
+  message DebugInfo {
+    optional uint64 instrucction_offset = 1;
+    optional uint32 line_num = 2;
+    optional uint32 column_num = 3;
+  }
+  repeated DebugInfo debug_info = 7;
+}
+
+message V8CodeMove {
+  optional uint64 isolate_iid = 1;
+
+  optional uint64 from_instruction_start = 2;
+
+  optional uint64 to_instruction_start = 3;
+  // Length in bytes
+  optional uint64 to_instruction_size = 4;
+  // Machine code
+  optional bytes to_machine_instructions = 5;
+}
+
+// End of protos/perfetto/trace/chrome/v8.proto
+
 // Begin of protos/perfetto/trace/clock_snapshot.proto
 
 // A snapshot of clock readings to allow for trace alignment.
@@ -11140,7 +11249,7 @@ message EventName {
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 31.
+// Next id: 35.
 message InternedData {
   // TODO(eseckler): Replace iid fields inside interned messages with
   // map<iid, message> type fields in InternedData.
@@ -11204,6 +11313,11 @@ message InternedData {
 
   // Interned packet context for android.network_packets.
   repeated NetworkPacketContext packet_context = 30;
+
+  repeated V8Function v8_function = 31;
+  repeated InternedString v8_function_name = 32;
+  repeated V8Script v8_script = 33;
+  repeated V8Isolate v8_isolate = 34;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -13072,7 +13186,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 95.
+// Next id: 97.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -13191,6 +13305,9 @@ message TracePacket {
     // Winscope traces
     LayersSnapshotProto surfaceflinger_layers_snapshot = 93;
     TransactionTraceEntry surfaceflinger_transactions = 94;
+
+    V8CodeCreate v8_code_create = 95;
+    V8CodeMove v8_code_move = 96;
 
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455
