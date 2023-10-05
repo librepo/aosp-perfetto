@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad90f042_7aea4b64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004929
+      },
+      "writtenOn": "2023-10-05T11:57:50Z",
+      "side": 1,
+      "message": "Test output:\n```\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] Running 1 tests.\n[ RUN      ] Android:android_sysui_notifications_blocking_calls\nSaving generated input trace: /tmp/tmpe6z13an1\n[       OK ] Android:android_sysui_notifications_blocking_calls (ingest: 12.45 ms query: 0.74 ms)\n[\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d] 1 tests ran. (330 ms total)\n[  PASSED  ] 1 tests.\n```",
+      "revId": "c5742aeba1edd1f96faa8f9c45a60c323ab010f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
