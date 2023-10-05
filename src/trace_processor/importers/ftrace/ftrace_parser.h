@@ -54,6 +54,14 @@ class FtraceParser {
                                       const InlineSchedWaking& data);
 
  private:
+  // Define a data structure to store the mapping of (inode, offset) to thread
+  // ID.
+  struct InodeOffsetThread {
+    uint64_t inode;
+    int64_t offset;
+    uint32_t thread_id;
+  };
+  std::vector<InodeOffsetThread> inode_offset_thread_map;
   void ParseGenericFtrace(int64_t timestamp,
                           uint32_t cpu,
                           uint32_t pid,
@@ -64,6 +72,11 @@ class FtraceParser {
                              uint32_t pid,
                              protozero::ConstBytes,
                              PacketSequenceStateGeneration*);
+  void ParseAndroidFsDatareadEnd(int64_t timestamp, protozero::ConstBytes);
+  void ParseAndroidFsDatareadStart(int64_t ts,
+                                   uint32_t pid,
+                                   protozero::ConstBytes);
+
   void ParseSchedSwitch(uint32_t cpu, int64_t timestamp, protozero::ConstBytes);
   void ParseSchedWaking(int64_t timestamp, uint32_t pid, protozero::ConstBytes);
   void ParseSchedProcessFree(int64_t timestamp, protozero::ConstBytes);
@@ -366,6 +379,12 @@ class FtraceParser {
   const StringId syscall_ret_id_;
   const StringId syscall_args_id_;
   const StringId replica_slice_id_;
+  const StringId file_path_id_;
+  const StringId offset_id_;
+  const StringId bytes_read_id_;
+  const StringId android_fs_category_id_;
+  const StringId android_fs_data_read_start_id_;
+  const StringId android_fs_data_read_end_id_;
   std::vector<StringId> syscall_arg_name_ids_;
 
   struct FtraceMessageStrings {
