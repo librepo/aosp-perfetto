@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d474535e_8faba1aa",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T12:23:42Z",
+      "side": 1,
+      "message": "I have been having a side discussion with Eric on this. Conceptually iid and the id are different things and there is some helper code in perfetto that helps you deal with iid that would break with this change. \n\nMy current datasource implementation (in v8 code) does not use any of these helpers (I believe they do not quite for for custom datasources, they are very track centric right now) but that might change in the future.\n\nSo I guess the question is really whether the extra complexity pays off by the savings we get from sending one less field. I don\u0027t think we would be saving that much here, so I would go with the \"principle of least surprise\" and have different fields for different concepts.\n\nThoughts?",
+      "parentUuid": "d824b094_78fae506",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1b3a1af0_0160ee88",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 4
