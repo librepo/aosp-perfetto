@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d824b094_78fae506",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T11:39:09Z",
+      "side": 1,
+      "message": "Mmmm actually maybe we can. And if that is the case we probably should. IIUC isolate_id is unique in a process, so that means it will be unique in a trace writer session and thus in a trace sequence. The only caveat is that value 0 is not allowed and AFAICT v8 initializes the ids to 0. But that should be an easy fix. Also, whilst there is a possibility of the counter to wrap around, it is really a uint32 in v8, I would probably be more lucky playing lottery. That would also mean that we could use a uint32 for the iid here. (But given that this uses varint encoding probably does matter really).\n\nso if all are in favour I would just remove the isolate_id field here and leave the rest as is.\n\nEric WDYT? Id my understanging wrt trace sessions correct?",
+      "parentUuid": "e080dc9a_c74c49fd",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b6a19d5a_312f3a4f",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 4
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-05T11:03:36Z",
       "side": 1,
       "message": "This will have to live on the V8CodeMove since the actual code contents might change as well.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 34
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "699a5796_53a713cf",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T11:39:09Z",
+      "side": 1,
+      "message": "Code move has this too.",
+      "parentUuid": "b6a19d5a_312f3a4f",
       "range": {
         "startLine": 101,
         "startChar": 0,
@@ -95,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "20126c6f_20ba65ac",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T11:39:09Z",
+      "side": 1,
+      "message": "We could, but I\u0027d rather not put v8 internal logic into the Perfetto codebase.\n\nActually I\u0027ll probably remove this message for now. There is no code to parse it yet, and we probably want to discuss this a bit more.",
+      "parentUuid": "84033408_9e82945f",
+      "range": {
+        "startLine": 110,
+        "startChar": 2,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2994b028_1e030f8c",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 4
@@ -106,6 +178,53 @@
       "writtenOn": "2023-10-05T11:03:36Z",
       "side": 1,
       "message": "You don\u0027t need this, if I\u0027m not mistaken, they\u0027re instruction / machine instructions are linked and the code-size cannot change (only the values of absolute jump / call targets, object refs within)",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 45
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9e56bb_1c8cdb17",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T11:39:09Z",
+      "side": 1,
+      "message": "to:instructions, for consistency with the create event",
+      "range": {
+        "startLine": 122,
+        "startChar": 17,
+        "endLine": 122,
+        "endChar": 40
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d7f7cd_38ad0c6f",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-05T11:39:09Z",
+      "side": 1,
+      "message": "I use it also to do extra checks during ingestion that the from matches a stream we have seen before (we might loose trace packets). But maybe having a v8_code_iid makes more sense (we would also get rid of the isolate_iid). At the expense of having an extra field in V8CodeCreate",
+      "parentUuid": "2994b028_1e030f8c",
       "range": {
         "startLine": 119,
         "startChar": 0,
