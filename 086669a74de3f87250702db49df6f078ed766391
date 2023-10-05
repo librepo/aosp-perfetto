@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5eaba67e_dc747f29",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fac8f6_abe04564",
+      "range": {
+        "startLine": 15,
+        "startChar": 13,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e038f85_3782455d",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-02T12:46:53Z",
       "side": 1,
       "message": "Could we standardise the form here a bit — given that we are describing similar things (time intervals), could we start uniformly, i.e. \"time interval between X and Y\".",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 41
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1fab64_e5ac5d6a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e038f85_3782455d",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99bcb19_3b71bc38",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc96e792_f8e04eab",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 25,
+        "endChar": 9
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e75c9e11_af6b27f0",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-10-02T12:46:53Z",
       "side": 1,
       "message": "Interval between OS-provided hardware input timestamp to when the browser UI thread began processing the input.",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 72
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb74544e_76dc39c9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e75c9e11_af6b27f0",
       "range": {
         "startLine": 27,
         "startChar": 3,
@@ -173,6 +269,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef1eedf_fe71a2c8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da71f704_1fc08f1c",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 51
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf11d739_36f200d9",
@@ -186,6 +306,30 @@
       "writtenOn": "2023-10-02T12:46:53Z",
       "side": 1,
       "message": "Interval between when browser UI thread starts to process the input to renderer compositor thread starting to process it. This stage includes browser UI thread processing, and task queueing times on the IO and renderer compositor threads.",
+      "range": {
+        "startLine": 35,
+        "startChar": 3,
+        "endLine": 37,
+        "endChar": 15
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c855a8d_cac471b8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf11d739_36f200d9",
       "range": {
         "startLine": 35,
         "startChar": 3,
@@ -242,6 +386,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0492c13a_ded5e98b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c927e05_61d08b4c",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74e79c16_8f0ee56d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dbdb8d5_6093a7ee",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 0
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45ca9899_adf5300d",
@@ -259,6 +451,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b6c205_05708a87",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ca9899_adf5300d",
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af7d1944_5daf1eba",
@@ -272,6 +482,30 @@
       "writtenOn": "2023-10-02T12:46:53Z",
       "side": 1,
       "message": "Should we use \"NULL\" here (at least in the thread name)? The fact that it\u0027s the platform should be obvious from the description.",
+      "range": {
+        "startLine": 172,
+        "startChar": 28,
+        "endLine": 172,
+        "endChar": 42
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c06bda0_189231a2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done for all Platform cause_process values. Other stages where the cause is yet unknown have been left as empty strings.",
+      "parentUuid": "af7d1944_5daf1eba",
       "range": {
         "startLine": 172,
         "startChar": 28,
@@ -305,6 +539,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362da836_68f87f12",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done, and will move this join to the associated code in aosp/2717373",
+      "parentUuid": "95166a63_5c49e1eb",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 262,
+        "endChar": 0
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "996fe2e7_e57380c8",
@@ -318,6 +576,24 @@
       "writtenOn": "2023-10-02T12:46:53Z",
       "side": 1,
       "message": "Could we move this into a test?",
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44213062_ce37c657",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Opting to remove for now, as this is intended to be tested in Chromium - to artificially generate all EventLatency stages; any logged events that don\u0027t appear in the tables here will be flagged in that test. This query will move into the test in Chromium.",
+      "parentUuid": "996fe2e7_e57380c8",
       "revId": "086669a74de3f87250702db49df6f078ed766391",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -358,6 +634,54 @@
       "writtenOn": "2023-10-02T12:46:53Z",
       "side": 1,
       "message": "Could we move a bunch of logic into a more generic find_thread_by_upid_and_name(upid INT, thread_name STRING) \u003d\u003e utid function?",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9cb1e8_d563a9fa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "214ee5a6_498012ce",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 53
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "610b19dd_99c6f685",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-05T09:46:07Z",
+      "side": 1,
+      "message": "Done - this was implemented in https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2717373/16; I\u0027ve revised and added the functionality to this patch instead.",
+      "parentUuid": "84782074_f0f1ddbc",
       "range": {
         "startLine": 23,
         "startChar": 25,
