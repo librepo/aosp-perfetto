@@ -21,13 +21,50 @@
 #include <vector>
 
 #include "perfetto/ext/base/unix_socket.h"
+#include "perfetto/ext/tracing/core/tracing_service.h"
 #include "src/traced_relay/socket_relay_handler.h"
+#include "src/tracing/ipc/producer/relay_ipc_client.h"
 
 namespace perfetto {
 
 namespace base {
 class TaskRunner;
 }  // namespace base.
+
+class RelayClient : public base::UnixSocket::EventListener {
+ public:
+  RelayClient(const std::string& client_sock_name,
+              std::string machine_id_hint,
+              base::TaskRunner* task_runner);
+  ~RelayClient() override;
+
+ private:
+  // UnixSocket::EventListener implementation.
+  void OnNewIncomingConnection(base::UnixSocket*,
+                               std::unique_ptr<base::UnixSocket>) override;
+  void OnConnect(base::UnixSocket* self, bool connected) override;
+  void OnDisconnect(base::UnixSocket* self) override;
+  void OnDataAvailable(base::UnixSocket* self) override;
+
+  void DelayedReconnect();
+
+  void Connect();
+  void Run();
+  void OnSyncClockResponse(const protos::gen::SyncClockResponse& resp);
+
+  enum class Phase : uint32_t { RECONNECT = 1, PING, UPDATE };
+  Phase phase_ = Phase::RECONNECT;
+
+  base::TaskRunner* task_runner_;
+
+  std::string client_sock_name_;
+  // A hint to the host traced for inferring the identifier of this machine.
+  std::string machine_id_hint_;
+  std::unique_ptr<base::UnixSocket> client_sock_;
+  std::unique_ptr<RelayIPCClient> relay_ipc_client_;
+
+  base::WeakPtrFactory<RelayClient> weak_factory_{this};
+};
 
 // A class for relaying the producer data between the local producers and the
 // remote tracing service.
@@ -78,6 +115,8 @@ class RelayService : public base::UnixSocket::EventListener {
   std::vector<PendingConnection> pending_connections_;
 
   SocketRelayHandler socket_relay_handler_;
+
+  std::unique_ptr<RelayClient> relay_client_;
 };
 
 }  // namespace perfetto

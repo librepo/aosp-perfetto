@@ -36,6 +36,7 @@ import "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto";
 import "protos/perfetto/trace/chrome/chrome_metadata.proto";
 import "protos/perfetto/trace/chrome/chrome_trace_event.proto";
 import "protos/perfetto/trace/clock_snapshot.proto";
+import "protos/perfetto/trace/clock_sync.proto";
 import "protos/perfetto/trace/etw/etw_event_bundle.proto";
 import "protos/perfetto/trace/filesystem/inode_file_map.proto";
 import "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto";
@@ -98,7 +99,7 @@ package perfetto.protos;
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 99.
+// Next id: 100.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -222,6 +223,9 @@ message TracePacket {
 
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;
+
+    // Clock synchronization with remote machines.
+    ClockSync clock_sync = 99;
 
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455
