@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3da4332_f419ee1f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-10-05T20:22:50Z",
+      "side": 1,
+      "message": "Let\u0027s mention which ETW event we\u0027re adding and link to microsoft doc.",
+      "revId": "9e700f8adbcddf1b60783e70cdac2bf742dbf371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "571a9372_ba1a9d7e",
+        "filename": "protos/perfetto/trace/etw/etw_event.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-10-05T20:22:50Z",
+      "side": 1,
+      "message": "Both of these inherit from EventTrace\nhttps://learn.microsoft.com/en-us/windows/win32/etw/eventtrace\n\nMost of these fields don\u0027t look very useful at first glance, with the exception of TimeStamp; let\u0027s add that here. (This similar to https://cs.android.com/android/platform/superproject/+/master:external/perfetto/protos/perfetto/trace/ftrace/ftrace_event.proto;l\u003d90)",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "9e700f8adbcddf1b60783e70cdac2bf742dbf371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9d4290e_1c921f87",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-10-05T20:22:50Z",
+      "side": 1,
+      "message": "Missing id (which explains the weird formatting).",
+      "range": {
+        "startLine": 133,
+        "startChar": 35,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "9e700f8adbcddf1b60783e70cdac2bf742dbf371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
