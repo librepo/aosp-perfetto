@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "973abbef_b0283afc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-06T17:23:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3da4332_f419ee1f",
+      "revId": "9e700f8adbcddf1b60783e70cdac2bf742dbf371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "571a9372_ba1a9d7e",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86ea73ad_341910b6",
+        "filename": "protos/perfetto/trace/etw/etw_event.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-06T17:23:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "571a9372_ba1a9d7e",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "9e700f8adbcddf1b60783e70cdac2bf742dbf371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9d4290e_1c921f87",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-05T20:22:50Z",
       "side": 1,
       "message": "Missing id (which explains the weird formatting).",
+      "range": {
+        "startLine": 133,
+        "startChar": 35,
+        "endLine": 133,
+        "endChar": 36
+      },
+      "revId": "9e700f8adbcddf1b60783e70cdac2bf742dbf371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57af2af7_9643b5f3",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-06T17:23:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9d4290e_1c921f87",
       "range": {
         "startLine": 133,
         "startChar": 35,
