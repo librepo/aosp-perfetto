@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1028f8a1_70022e4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-10-06T00:58:56Z",
+      "side": 1,
+      "message": "Question - what should I do with the .pftrace file that is used for the difftest? Should it be here in the CL or is there a place I need to be uploading it?",
+      "revId": "5aea536ee5b2ec7745adaa3a006daddc4a7975ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
