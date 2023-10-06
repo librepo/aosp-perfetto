@@ -94,6 +94,7 @@ from diff_tests.track_event.tests import TrackEvent
 from diff_tests.translation.tests import Translation
 from diff_tests.ufs.tests import Ufs
 from diff_tests.webview.tests import WebView
+from diff_tests.android_fs.tests import AndroidFs
 
 sys.path.pop()
 
@@ -183,4 +184,5 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *TrackEvent(index_path, 'track_event', 'TrackEvent').fetch(),
       *Translation(index_path, 'translation', 'Translation').fetch(),
       *WebView(index_path, 'webview', 'WebView').fetch(),
+      *AndroidFs(index_path, 'android_fs', 'AndroidFs').fetch(),
   ]
