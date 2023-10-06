@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7005def7_96803656",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-10-06T16:58:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfcf131f_6b61ca6c",
+      "range": {
+        "startLine": 35,
+        "startChar": 28,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "8286e77db6b69504dab1f9915f573fc89f4479dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecb9e258_c095be16",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-06T13:52:21Z",
       "side": 1,
       "message": "can we use NULL_IF_EMPTY function to remove these fields if they are not set?",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 36
+      },
+      "revId": "8286e77db6b69504dab1f9915f573fc89f4479dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d72522f_13f1cd6e",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-10-06T16:58:13Z",
+      "side": 1,
+      "message": "Yes absolutely, thanks for the suggestion, this makes for much cleaner output if we don\u0027t find any data for some of those processes.",
+      "parentUuid": "ecb9e258_c095be16",
       "range": {
         "startLine": 37,
         "startChar": 15,
