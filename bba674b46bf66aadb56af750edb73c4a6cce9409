@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b1eb69a_d6f9bc2c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-06T14:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11db97d1_81ac77bc",
+      "range": {
+        "startLine": 382,
+        "startChar": 0,
+        "endLine": 382,
+        "endChar": 2
+      },
+      "revId": "bba674b46bf66aadb56af750edb73c4a6cce9409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20b31d4f_a4a3cf7f",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-06T13:50:47Z",
       "side": 1,
       "message": "nit: please keep this sorted",
+      "range": {
+        "startLine": 186,
+        "startChar": 57,
+        "endLine": 187,
+        "endChar": 64
+      },
+      "revId": "bba674b46bf66aadb56af750edb73c4a6cce9409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdf57aa3_aeec3e82",
+        "filename": "test/trace_processor/diff_tests/include_index.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-06T14:29:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b31d4f_a4a3cf7f",
       "range": {
         "startLine": 186,
         "startChar": 57,
