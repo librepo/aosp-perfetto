@@ -137,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d44d6c4_63ab3bdc",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-06T15:55:54Z",
+      "side": 1,
+      "message": "Yeah exactly 😊 at least that\u0027s the style elsewhere in the protos AFAICT",
+      "parentUuid": "708602c3_e41966e4",
+      "range": {
+        "startLine": 24,
+        "startChar": 26,
+        "endLine": 24,
+        "endChar": 32
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "10377ed2_d500b350",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 4
@@ -431,6 +455,30 @@
       "side": 1,
       "message": "The linter disagrees 😊\n\n```\nProto file protos/perfetto/trace/chrome/v8.proto has inline comment, please move to the previous line:    optional uint32 script_id \u003d 2;  // Unique in a given isolate\n```",
       "parentUuid": "3d1c21d6_52133ec7",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 34
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad721c68_81fc9600",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-06T15:55:54Z",
+      "side": 1,
+      "message": "Right, I forgot we put them on the line above now.",
+      "parentUuid": "55c01b2f_1753c636",
       "range": {
         "startLine": 74,
         "startChar": 0,
