@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2a7abcf2_b1b5047c",
+        "filename": "protos/perfetto/metrics/android/system_scheduling.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-06T00:21:57Z",
+      "side": 1,
+      "message": "\u003e Or better yet, maybe we should just change SystemSchedulingMetric to be named AndroidBoot? Then in the future we can add any new boot related metrics to that message definition.\n\nSorry I don\u0027t think reading back what I wrote I was very clear but I think you have phrased it to exactly what I want: indeed I was suggesting a rename of \"SystemScheduling\" to \"AndroidBoot\" and to allow you to add any future information there also.",
+      "parentUuid": "aed4dd43_06dc9685",
+      "range": {
+        "startLine": 28,
+        "startChar": 32,
+        "endLine": 29,
+        "endChar": 61
+      },
+      "revId": "35d6296083ca8c200a1eed937c1c9856b98313ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "184adbb3_15b5a03f",
         "filename": "src/trace_processor/metrics/sql/android/system_scheduling.sql",
         "patchSetId": 3
