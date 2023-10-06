@@ -34,6 +34,24 @@
       "parentUuid": "e2cedd37_710c89bd",
       "revId": "98b54fef4d83f984a4134d3c98cee515c511c71d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35768d9b_9709adc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-06T20:42:01Z",
+      "side": 1,
+      "message": "\u003e Can we at least use filegroups instead of listing all the files?\n\nfilegroups should work fine here\n\n```\ngenrule {\n  name: \"foo\",\n  ...\n  tool_files: [\n    \"A.proto\",\n    \"B.proto\",\n    \"C.proto\",\n  ],\n  ...\n}\n```\n\ncan be replaced with\n\n```\ngenrule {\n  name: \"foo\",\n  ...\n  tool_files: [\":proto_deps\"],\n  ...\n}\nfilegroup {\n  name: \"proto_deps\",\n  srcs : [\n    \"A.proto\",\n    \"B.proto\",\n    \"C.proto\",\n  ],\n}\n```",
+      "parentUuid": "47ae46c6_d1abe6c3",
+      "revId": "98b54fef4d83f984a4134d3c98cee515c511c71d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
