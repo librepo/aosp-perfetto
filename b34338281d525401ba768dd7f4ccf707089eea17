@@ -22,6 +22,30 @@
       },
       "revId": "b34338281d525401ba768dd7f4ccf707089eea17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df21117_7231d6cd",
+        "filename": "src/protozero/message.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-06T05:57:38Z",
+      "side": 1,
+      "message": "Almost but not quite: messages written to `ScatteredHeapBuffer` (or the garbage chunk) don\u0027t fragment messages in the same way as `TraceWriterImpl`, so for them `size_already_written_` will always equal zero even though the message data isn\u0027t contiguous in memory.\n\nThe converse is true, i.e., `size_already_written_ \u003d\u003d 0` when these two conditions match, but maybe it\u0027s clearer to have that condition spelled out here too.",
+      "parentUuid": "2fa91a99_b6ff2cf1",
+      "range": {
+        "startLine": 162,
+        "startChar": 24,
+        "endLine": 165,
+        "endChar": 72
+      },
+      "revId": "b34338281d525401ba768dd7f4ccf707089eea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
