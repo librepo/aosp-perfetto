@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a025a6f8_8df4a9f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-06T17:07:34Z",
+      "side": 1,
+      "message": "Sorry for the delay. LGTM thanks a lot man!",
+      "revId": "b34338281d525401ba768dd7f4ccf707089eea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51c7bdd6_d823c602",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-06T17:07:34Z",
+      "side": 1,
+      "message": "maybe add + `: uint8_t`\n\ndoesn\u0027t make a practical difference today because of alignment, but if one day we add more fields, this might accidentally make the message unnecessarily bigger. Seems the default sizeof of a enum class is 4",
+      "range": {
+        "startLine": 245,
+        "startChar": 25,
+        "endLine": 245,
+        "endChar": 26
+      },
+      "revId": "b34338281d525401ba768dd7f4ccf707089eea17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2fa91a99_b6ff2cf1",
