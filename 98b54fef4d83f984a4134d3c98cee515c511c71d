@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cedd37_710c89bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-06T13:15:51Z",
+      "side": 1,
+      "message": "This has no effect on `Android.bp`.\n\nproto modules has handled by [this](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/tools/gen_android_bp;l\u003d751;drc\u003df2f3ef8ecac823ee3949257ed818ad56d7a675e6) code path and do not go through the [code path](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/tools/gen_android_bp;l\u003d1033;drc\u003df2f3ef8ecac823ee3949257ed818ad56d7a675e6) that checks for `additional_args`.\n\nIn the short term I think you can hack tools/gen_android_bp to cover this special case.\n\nWhat\u0027s the intention in the long term? Should we list all possible sources (recursively) into tool_files for every proto rule? Can we at least use filegroups instead of listing all the files?",
+      "revId": "98b54fef4d83f984a4134d3c98cee515c511c71d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
