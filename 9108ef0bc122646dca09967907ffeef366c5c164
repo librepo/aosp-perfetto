@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95dd157_e86cd113",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-06T12:06:42Z",
+      "side": 1,
+      "message": "Could we add a property to a track group (i.e. `sortable` or `fixed_order` or something similar) and set it to the appropriate value for the scroll jank track group when we create it (instead of hardcoding it here)?",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 0
+      },
+      "revId": "9108ef0bc122646dca09967907ffeef366c5c164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2eb8eb5_fd1b6270",
+        "filename": "ui/src/tracks/chrome_scroll_jank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-06T12:06:42Z",
+      "side": 1,
+      "message": "Btw, would something like this work here:\n\n```\nfor (const scroll of (await scrolls)) {\n  result.tracksToAdd.push(scroll):\n}\n```\n\nThis should be much easier to read.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "9108ef0bc122646dca09967907ffeef366c5c164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
