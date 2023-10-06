@@ -16,6 +16,24 @@
       "message": "This has no effect on `Android.bp`.\n\nproto modules has handled by [this](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/tools/gen_android_bp;l\u003d751;drc\u003df2f3ef8ecac823ee3949257ed818ad56d7a675e6) code path and do not go through the [code path](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/tools/gen_android_bp;l\u003d1033;drc\u003df2f3ef8ecac823ee3949257ed818ad56d7a675e6) that checks for `additional_args`.\n\nIn the short term I think you can hack tools/gen_android_bp to cover this special case.\n\nWhat\u0027s the intention in the long term? Should we list all possible sources (recursively) into tool_files for every proto rule? Can we at least use filegroups instead of listing all the files?",
       "revId": "98b54fef4d83f984a4134d3c98cee515c511c71d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ae46c6_d1abe6c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-06T20:23:52Z",
+      "side": 1,
+      "message": "Thanks Daniele for pointing this out. I have updated the script accordingly, albeit in a hacky way.\n\nIs there a way for me to verify this locally? I ran `tools/gen_android_bp` after cd\u0027ing into `external/perfetto` but I get a missing file error [gpaste](https://paste.googleplex.com/5492670137892864)\n\nFor the long term plan, I think listing the implicit deps is the general direction we want to move towards. As a module developer it requires more effort, but has the following advantages:\n\n1. Correct incremental builds. Currently, we do not rebuild the genrule if one of the implicit proto files gets updated, because the dependency is undeclared in the generated Android.bp file\n2. Faster builds via RBE caching\n\n(Somewhat related: Bazel also turns on sandboxing by default, so this target will not build in Bazel unless we add it to an allowlist).",
+      "parentUuid": "e2cedd37_710c89bd",
+      "revId": "98b54fef4d83f984a4134d3c98cee515c511c71d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
