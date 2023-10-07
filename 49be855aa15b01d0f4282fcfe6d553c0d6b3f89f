@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "efd4a830_71ad7e6a",
+        "filename": "include/perfetto/trace_processor/metatrace_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-07T17:29:52Z",
+      "side": 1,
+      "message": "Btw, I\u0027ve recently started disliking \"toplevel\" and liking \"timeline\" as a term for the \"collection of high-level events that you need to put the timeline of key events together\", so WDYT about \"query_timeline\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a7877c_6ea80982",
         "filename": "include/perfetto/trace_processor/metatrace_config.h",
         "patchSetId": 2
