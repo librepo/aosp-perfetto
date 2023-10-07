@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bed3f2c4_bdc6a23a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-07T17:12:44Z",
+      "side": 1,
+      "message": "Could you also update the set of categories that UI enabled by default:\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/common/metatracing.ts;l\u003d52;drc\u003dc33b0dbc3cabf5fc6e8d5429542d850113e48eb6\n\nI think it should be QUERY_TOPLEVEL and API categories.",
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96a7877c_6ea80982",
         "filename": "include/perfetto/trace_processor/metatrace_config.h",
         "patchSetId": 2
@@ -192,6 +209,30 @@
       "writtenOn": "2023-10-04T09:22:44Z",
       "side": 1,
       "message": "elif? https://docs.google.com/document/d/1kkA5SG7wLJ6g4mlZM24aU8y5LlG8JFrIwubLGpaLWn4/edit?resourcekey\u003d0-E8aPNU_xeOJItnsVtveL6g",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf23cf97_752eb1f9",
+        "filename": "src/trace_processor/tp_metatrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-07T17:12:44Z",
+      "side": 1,
+      "message": "This code deals with converting bitmasks, so it can run an arbitrary subset of these ifs.\n\n(I might be worth a comment, because I did get this wrong the first time when I wrote it)",
+      "parentUuid": "f3fb3572_b9962769",
       "range": {
         "startLine": 30,
         "startChar": 2,
