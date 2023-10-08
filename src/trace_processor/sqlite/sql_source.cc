@@ -156,7 +156,6 @@ SqlSource SqlSource::RewriteAllIgnoreExisting(SqlSource source) const {
   rewriter.Rewrite(0, static_cast<uint32_t>(root_.original_sql.size()),
                    std::move(source));
   return std::move(rewriter).Build();
-  *
 }
 
 std::string SqlSource::ApplyRewrites(const std::string& original_sql,
