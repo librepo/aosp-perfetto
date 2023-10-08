@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9582e850_fa6682bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-08T23:54:49Z",
+      "side": 1,
+      "message": "Ok, this is ready for review now.\n\nHector, could you take a look? base_counter_track\u0027s logic is mostly a copy of the existing counter track, adapted a bit to be more like base_slice_track.",
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
