@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d88003c8_b68cc5db",
+        "filename": "src/trace_processor/sqlite/sql_source.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T21:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9ab0922_cb28139c",
+      "range": {
+        "startLine": 296,
+        "startChar": 35,
+        "endLine": 296,
+        "endChar": 38
+      },
+      "revId": "604e44f15930f4ffcdf95223e97ea6279cd1de74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4f631258_dc485cb0",
         "filename": "src/trace_processor/sqlite/sql_source.cc",
         "patchSetId": 7
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41a9c305_5c51c833",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T21:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6954848_d040660f",
+      "range": {
+        "startLine": 127,
+        "startChar": 10,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "604e44f15930f4ffcdf95223e97ea6279cd1de74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a16a240_f0972cf8",
@@ -83,6 +131,30 @@
       "writtenOn": "2023-10-04T09:12:09Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 236,
+        "startChar": 18,
+        "endLine": 236,
+        "endChar": 21
+      },
+      "revId": "604e44f15930f4ffcdf95223e97ea6279cd1de74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17885e0_a78f466c",
+        "filename": "src/trace_processor/sqlite/sql_source.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T21:31:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a16a240_f0972cf8",
       "range": {
         "startLine": 236,
         "startChar": 18,
