@@ -19,6 +19,8 @@
 #include <algorithm>
 #include <functional>
 #include <optional>
+#include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
@@ -81,8 +83,11 @@ bool ValidateModuleName(const std::string& name) {
 
 }  // namespace
 
-PerfettoSqlParser::PerfettoSqlParser(SqlSource source)
-    : preprocessor_(std::move(source)),
+PerfettoSqlParser::PerfettoSqlParser(
+    SqlSource source,
+    const base::FlatHashMap<std::string, PerfettoSqlPreprocessor::Macro>&
+        macros)
+    : preprocessor_(std::move(source), macros),
       tokenizer_(SqlSource::FromTraceProcessorImplementation("")) {}
 
 bool PerfettoSqlParser::Next() {
@@ -188,9 +193,13 @@ bool PerfettoSqlParser::Next() {
         if (TokenIsSqliteKeyword("table", token)) {
           return ParseCreatePerfettoTable(*first_non_space_token);
         }
+        if (TokenIsCustomKeyword("macro", token)) {
+          return ParseCreatePerfettoMacro(state ==
+                                          State::kCreateOrReplacePerfetto);
+        }
         base::StackString<1024> err(
-            "Expected 'FUNCTION' or 'TABLE' after 'CREATE PERFETTO', received "
-            "'%*s'.",
+            "Expected 'FUNCTION', 'TABLE' or 'MACRO' after 'CREATE PERFETTO', "
+            "received '%*s'.",
             static_cast<int>(token.str.size()), token.str.data());
         return ErrorAtToken(token, err.c_str());
     }
@@ -307,6 +316,60 @@ bool PerfettoSqlParser::ParseCreatePerfettoFunction(
   statement_ = CreateFunction{replace, std::move(prototype), std::move(ret),
                               tokenizer_.Substr(first, terminal), table_return};
   statement_sql_ = tokenizer_.Substr(first_non_space_token, terminal);
+  return true;
+}
+
+bool PerfettoSqlParser::ParseCreatePerfettoMacro(bool replace) {
+  Token name = tokenizer_.NextNonWhitespace();
+  if (name.token_type != SqliteTokenType::TK_ID) {
+    // TODO(lalitm): add a link to create macro documentation.
+    base::StackString<1024> err("Invalid macro name %.*s",
+                                static_cast<int>(name.str.size()),
+                                name.str.data());
+    return ErrorAtToken(name, err.c_str());
+  }
+
+  // TK_LP == '(' (i.e. left parenthesis).
+  if (Token lp = tokenizer_.NextNonWhitespace();
+      lp.token_type != SqliteTokenType::TK_LP) {
+    // TODO(lalitm): add a link to create macro documentation.
+    return ErrorAtToken(lp, "Malformed macro prototype: '(' expected");
+  }
+
+  SqliteTokenType expectation = SqliteTokenType::TK_ID;
+  std::vector<std::string> args;
+  for (Token tok = tokenizer_.Next();; tok = tokenizer_.Next()) {
+    if (tok.token_type == SqliteTokenType::TK_RP) {
+      break;
+    }
+    if (tok.token_type == SqliteTokenType::TK_SPACE) {
+      continue;
+    }
+    if (tok.token_type != expectation) {
+      // TODO(lalitm): add a link to create macro documentation.
+      return ErrorAtToken(
+          tok,
+          "Malformed macro prototype: only arguments and commas are allowed");
+    }
+    if (tok.token_type == SqliteTokenType::TK_COMMA) {
+      expectation = SqliteTokenType::TK_ID;
+      continue;
+    }
+    PERFETTO_CHECK(tok.token_type == SqliteTokenType::TK_ID);
+    args.emplace_back(tok.str);
+    expectation = SqliteTokenType::TK_COMMA;
+  }
+
+  if (Token as_token = tokenizer_.NextNonWhitespace();
+      !TokenIsSqliteKeyword("as", as_token)) {
+    // TODO(lalitm): add a link to create macro documentation.
+    return ErrorAtToken(as_token, "Expected keyword 'as'");
+  }
+
+  Token first = tokenizer_.NextNonWhitespace();
+  Token tok = tokenizer_.NextTerminal();
+  statement_ = CreateMacro{replace, tokenizer_.SubstrToken(name),
+                           std::move(args), tokenizer_.Substr(first, tok)};
   return true;
 }
 
