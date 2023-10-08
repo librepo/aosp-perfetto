@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc2f5809_a8115950",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed3f2c4_bdc6a23a",
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efd4a830_71ad7e6a",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-07T17:29:52Z",
       "side": 1,
       "message": "Btw, I\u0027ve recently started disliking \"toplevel\" and liking \"timeline\" as a term for the \"collection of high-level events that you need to put the timeline of key events together\", so WDYT about \"query_timeline\"?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a45f6231_7c8afa71",
+        "filename": "include/perfetto/trace_processor/metatrace_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efd4a830_71ad7e6a",
       "range": {
         "startLine": 26,
         "startChar": 2,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc049d9_e5d00771",
+        "filename": "include/perfetto/trace_processor/metatrace_config.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96a7877c_6ea80982",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 67
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57715f42_d6d2d4d2",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-04T09:22:44Z",
       "side": 1,
       "message": "Current SQL? It is obv for people who know this code well what you mean right now, but it might be less clear in the future",
+      "range": {
+        "startLine": 245,
+        "startChar": 42,
+        "endLine": 245,
+        "endChar": 45
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933de0c2_aa8176bf",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57715f42_d6d2d4d2",
       "range": {
         "startLine": 245,
         "startChar": 42,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50f56f61_9e4cac45",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25c001e1_9ab8c84a",
+      "range": {
+        "startLine": 261,
+        "startChar": 42,
+        "endLine": 261,
+        "endChar": 45
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2afbfc8_35014f22",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-10-04T09:22:44Z",
       "side": 1,
       "message": "Just checking, you want to put original statement here, as you want to focus on what user wanted to execute?",
+      "range": {
+        "startLine": 263,
+        "startChar": 52,
+        "endLine": 263,
+        "endChar": 64
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5c496e_14a7a74e",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Changing to log both.",
+      "parentUuid": "d2afbfc8_35014f22",
       "range": {
         "startLine": 263,
         "startChar": 52,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d0325c_e48014ea",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60fb8bc6_e7dd4e34",
+      "range": {
+        "startLine": 417,
+        "startChar": 58,
+        "endLine": 417,
+        "endChar": 64
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2ff083e_e45bb1a3",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-10-04T09:22:44Z",
       "side": 1,
       "message": "Include",
+      "range": {
+        "startLine": 418,
+        "startChar": 61,
+        "endLine": 418,
+        "endChar": 67
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f1ee391_9e827031",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 418,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2ff083e_e45bb1a3",
       "range": {
         "startLine": 418,
         "startChar": 61,
@@ -196,6 +382,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21238eb_199c160d",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a98fa8d_a4dcfe73",
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92b9108d_80d46612",
@@ -209,6 +413,30 @@
       "writtenOn": "2023-10-04T09:22:44Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 233,
+        "startChar": 38,
+        "endLine": 233,
+        "endChar": 41
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4f578b_3a809c3a",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92b9108d_80d46612",
       "range": {
         "startLine": 233,
         "startChar": 38,
@@ -256,6 +484,30 @@
       "side": 1,
       "message": "This code deals with converting bitmasks, so it can run an arbitrary subset of these ifs.\n\n(I might be worth a comment, because I did get this wrong the first time when I wrote it)",
       "parentUuid": "f3fb3572_b9962769",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "49be855aa15b01d0f4282fcfe6d553c0d6b3f89f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b12bb7f_53153117",
+        "filename": "src/trace_processor/tp_metatrace.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-08T22:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf23cf97_752eb1f9",
       "range": {
         "startLine": 30,
         "startChar": 2,
