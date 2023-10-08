@@ -14,15 +14,17 @@
 
 import {Plugin, PluginContext, PluginInfo} from '../../public';
 
+import {DebugCounterTrack} from './counter_track';
 import {DebugTrackV2} from './slice_track';
 
 class DebugTrackPlugin implements Plugin {
   onActivate(ctx: PluginContext): void {
     ctx.registerTrack(DebugTrackV2);
+    ctx.registerTrack(DebugCounterTrack);
   }
 }
 
 export const plugin: PluginInfo = {
-  pluginId: 'perfetto.DebugSlices',
+  pluginId: 'perfetto.DebugTrack',
   plugin: DebugTrackPlugin,
 };
