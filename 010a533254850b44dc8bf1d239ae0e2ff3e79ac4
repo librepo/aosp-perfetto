@@ -70,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9149681_2d3879fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Done. Some of the fields in the proto are not used as a result. Do you want me to remove them? (Same for some of the new columns)",
+      "parentUuid": "1e03a579_01645dec",
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a37cd91_a2998cf6",
@@ -118,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fc635e5f_b35722d1",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Mmm for some reason using the constbytes did not seem to work for me the first time I used it.... how knows.\n\nAs of who creates the decoder I was following what ParseTracePacketData already does does: ie. Parse\u003cBla\u003e takes the \u003cbla\u003e decoder.",
+      "parentUuid": "0b04452d_290312b1",
+      "range": {
+        "startLine": 104,
+        "startChar": 58,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "338fe334_579a6704",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 5
@@ -129,6 +171,30 @@
       "writtenOn": "2023-10-09T12:43:16Z",
       "side": 1,
       "message": "You are not using the RowReference here so just use id directly.",
+      "range": {
+        "startLine": 134,
+        "startChar": 11,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cced2724_0b67d13a",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "338fe334_579a6704",
       "range": {
         "startLine": 134,
         "startChar": 11,
@@ -164,6 +230,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ea59c79_09c84574",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Are string columns nullable by default?",
+      "parentUuid": "c3ad9736_0c68b2ea",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 63
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "884ae36c_d9101585",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 5
@@ -175,6 +265,30 @@
       "writtenOn": "2023-10-09T12:43:16Z",
       "side": 1,
       "message": "nit: Please split this off to make code nicer.",
+      "range": {
+        "startLine": 280,
+        "startChar": 17,
+        "endLine": 280,
+        "endChar": 79
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cab4bdb_ab147673",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "884ae36c_d9101585",
       "range": {
         "startLine": 280,
         "startChar": 17,
@@ -198,6 +312,30 @@
       "writtenOn": "2023-10-09T12:43:16Z",
       "side": 1,
       "message": "nit: space above.",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 40
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d05d42a4_e73288d1",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b94ee359_0a2282d0",
       "range": {
         "startLine": 335,
         "startChar": 1,
@@ -233,6 +371,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f6077f51_0baafc4b",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "do you mean as in combine statements? Makes it all a bit unreadable dont you thingk?\n\n```\r\n  return scripts_.emplace(iid, outer_.InsertV8Script(*script, v8_isolate_id))\n      .first-\u003esecond;\n```",
+      "parentUuid": "56e6ab68_1d483550",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 22
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b00c4b09_62160f75",
         "filename": "src/trace_processor/importers/proto/v8_module.h",
         "patchSetId": 5
@@ -244,6 +406,30 @@
       "writtenOn": "2023-10-09T12:43:16Z",
       "side": 1,
       "message": "Do we really need a shared_ptr here? It\u0027s *extremely* rare to need shared_ptr in trace processor given its single threaded nature and strong ownership semantics.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 61
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "231a8909_317094ba",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Not really. So long the GetV8SequenceState method is used correctly. Added a warning to the method comment.",
+      "parentUuid": "b00c4b09_62160f75",
       "range": {
         "startLine": 163,
         "startChar": 0,
@@ -277,6 +463,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2a8d234_39fd8a54",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ff9b54e_ec1175a0",
+      "range": {
+        "startLine": 71,
+        "startChar": 79,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e5d92b6_2cbc629d",
@@ -290,6 +500,30 @@
       "writtenOn": "2023-10-09T12:43:16Z",
       "side": 1,
       "message": "This should be Destructible like below.",
+      "range": {
+        "startLine": 106,
+        "startChar": 52,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af6075fd_1cdd703b",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-09T14:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e5d92b6_2cbc629d",
       "range": {
         "startLine": 106,
         "startChar": 52,
