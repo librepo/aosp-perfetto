@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b96c601_a309d510",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-09T11:51:29Z",
+      "side": 1,
+      "message": "I am not too sure about this part, my understanding is when a frame gets dropped it\u0027s events are transfered to the future reporters which then get the exact same breakdown of `SubmitCompositorFrameToPresentationCompositorFrame` as the next presented frame. I have seen this in cases of input coalescing but not in cases when frames were dropped after submission to GPU.",
+      "range": {
+        "startLine": 86,
+        "startChar": 33,
+        "endLine": 86,
+        "endChar": 63
+      },
+      "revId": "859bff56b3950aed8a76d79f85560001f961bb2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20ca1dfe_1c952593",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-09T11:51:29Z",
+      "side": 1,
+      "message": "I looked at some of chrome traces with this slice in it. I see it usually occured when compositor thread didn\u0027t end up producing a frame for given vsync. In the trace I had compositor did not end up producing a frame i.e. it had `STEP_DID_NOT_PRODUCE_FRAME` in Graphics.Pipeline args with reason as `SKIPPED_REASON_WAITING_ON_MAIN`.\n\nI think maybe we can rephrase it like this:\n```\nInterval when Renderer Compositor has finished processing a vsync(with input), but did not end up producing a CompositorFrame due to reasons like waiting on main thread, and is now waiting for the next BeginFrame from the GPU VizCompositor.\n```",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "859bff56b3950aed8a76d79f85560001f961bb2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68b4c0d3_4fd94f49",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-10-09T11:51:29Z",
+      "side": 1,
+      "message": "This is essentially the delay b/w Renderer Compositor thread sending `CompositorFrame` and then GPU VizCompositorThread receiving the `CompositorFrame`.",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 25
+      },
+      "revId": "859bff56b3950aed8a76d79f85560001f961bb2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
