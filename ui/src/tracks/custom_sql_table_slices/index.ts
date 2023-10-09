@@ -27,7 +27,7 @@ import {
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
-import {Plugin, PluginContext, PluginDescriptor} from '../../public';
+import {NUM, Plugin, PluginContext, PluginDescriptor} from '../../public';
 
 export interface CustomSqlTableDefConfig {
   // Table name
@@ -56,6 +56,17 @@ export abstract class CustomSqlTableSliceTrack<
   abstract getDetailsPanel(): CustomSqlDetailsPanelConfig;
 
   async initSqlTable(tableName: string) {
+    // If the view already exists (e.g pinning/unpinning), don't bother with
+    // dropping/creating it again.
+    const tableExists = await this.checkTableExists(tableName);
+    if (tableExists) {
+      return;
+    }
+
+    await this.createView(tableName);
+  }
+
+  async createView(tableName: string) {
     const config = this.getSqlDataSource();
     let columns = ['*'];
     if (config.columns !== undefined) {
@@ -71,6 +82,20 @@ export abstract class CustomSqlTableSliceTrack<
                 });
 
     await this.engine.query(sql);
+  }
+
+  async checkTableExists(tableName: string): Promise<boolean> {
+    const queryResult = await this.engine.query(`
+      SELECT
+        COUNT(*) AS tableCount
+      FROM sqlite_master
+      WHERE name = '${tableName}'`);
+
+    const iter = queryResult.firstRow({
+      tableCount: NUM,
+    });
+
+    return iter.tableCount > 0;
   }
 
   isSelectionHandled(selection: Selection) {
