@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cd6574c_4b1e4c45",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/sched.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:33:59Z",
+      "side": 1,
+      "message": "Can we move this to a top level scheduling module? I think given the work Zim is doing around critical path, there will be a need to have a different, scheduling specific module for stuff like this.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "581a753e97616bb2e758224dc5d0c52c78bd0427",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
