@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d6f8aa_efa23bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-10-09T15:11:22Z",
+      "side": 1,
+      "message": "Hey Lalit, Ionnais, Can you folks stamp things again please, the submit was greyed out and I assumed there was need to rebase but it looks like it needs you\u0027re blessing again :) sorry for the double work.",
+      "revId": "e096209b43d7d8a4e765cc726143e590f4ba457a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
