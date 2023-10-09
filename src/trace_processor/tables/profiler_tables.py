@@ -265,23 +265,23 @@ PERF_SAMPLE_TABLE = Table(
         group='Callstack profilers',
         columns={
             'ts':
-                '''timestamp of the sample.''',
+                '''Timestamp of the sample.''',
             'utid':
-                '''sampled thread..''',
+                '''Sampled thread.''',
             'cpu':
-                '''the core the sampled thread was running on.''',
+                '''Core the sampled thread was running on.''',
             'cpu_mode':
-                '''execution state (userspace/kernelspace) of the sampled
+                '''Execution state (userspace/kernelspace) of the sampled
 thread.''',
             'callsite_id':
-                '''if set, unwound callstack of the sampled thread.''',
+                '''If set, unwound callstack of the sampled thread.''',
             'unwind_error':
-                '''if set, indicates that the unwinding for this sample
+                '''If set, indicates that the unwinding for this sample
 encountered an error. Such samples still reference the best-effort
-result via the callsite_id (with a synthetic error frame at the point
-where unwinding stopped).''',
+result via the callsite_id, with a synthetic error frame at the point
+where unwinding stopped.''',
             'perf_session_id':
-                '''distinguishes samples from different profiling
+                '''Distinguishes samples from different profiling
 streams (i.e. multiple data sources).'''
         }))
 
