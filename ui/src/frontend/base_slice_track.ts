@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {v4 as uuidv4} from 'uuid';
+
 import {assertExists} from '../base/logging';
 import {
   duration,
@@ -257,9 +259,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
   constructor(args: NewTrackArgs) {
     super(args);
     this.frontendOnly = true;  // Disable auto checkerboarding.
-    // TODO(hjd): Handle pinned tracks, which current cause a crash
-    // since the tableName we generate is the same for both.
-    this.tableName = `track_${this.trackId}`.replace(/[^a-zA-Z0-9_]+/g, '_');
+    this.tableName = `track_${uuidv4().replace(/[^a-zA-Z0-9_]+/g, '_')}`;
 
     // Work out the extra columns.
     // This is the union of the embedder-defined columns and the base columns
