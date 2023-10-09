@@ -54,3 +54,12 @@ SELECT
 FROM internal_ranked_cpus
 LEFT JOIN internal_cpu_sizes USING(n)
 WHERE cpu = $cpu_index;
+
+-- A list of CPUs with their sizes.
+-- @column cpu_index INT      Index of the CPU.
+-- @column size STRING  A descriptive size ('little', 'mid', 'big', etc) or NULL if we have insufficient information.
+CREATE PERFETTO TABLE cpus AS
+SELECT
+  cpu as cpu_index,
+  guess_cpu_size(cpu) AS size
+FROM internal_ranked_cpus;

@@ -306,48 +306,52 @@ export const StateActions = {
     };
   },
 
-  addDebugSliceTrack(
+  addDynamicTrack(
       state: StateDraft,
-      args: {engineId: string, name: string, config: DebugTrackV2Config}):
-      void {
-        const trackId = generateNextId(state);
-        this.addTrack(state, {
-          id: trackId,
-          engineId: args.engineId,
-          name: args.name,
-          trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
-          trackGroup: SCROLLING_TRACK_GROUP,
-          kind: DEBUG_SLICE_TRACK_KIND,
-          config: args.config,
-        });
-        this.toggleTrackPinned(state, {trackId});
-      },
-
-  addDebugCounterTrack(state: StateDraft, args: {
-    engineId: string,
-    name: string,
-    config: CounterDebugTrackConfig,
-  }): void {
+      args: {name: string, kind: string, config: {}, pin?: boolean}): void {
     const trackId = generateNextId(state);
     this.addTrack(state, {
       id: trackId,
-      engineId: args.engineId,
+      engineId: state.engine!.id,
       name: args.name,
       trackSortKey: PrimaryTrackSortKey.DEBUG_SLICE_TRACK,
       trackGroup: SCROLLING_TRACK_GROUP,
+      kind: args.kind,
+      config: args.config,
+    });
+    const pin = args.pin ?? true;
+    if (pin) {
+      this.toggleTrackPinned(state, {trackId});
+    }
+  },
+
+  addDebugSliceTrack(
+      state: StateDraft, args: {name: string, config: DebugTrackV2Config}):
+      void {
+        this.addDynamicTrack(state, {
+          name: args.name,
+          kind: DEBUG_SLICE_TRACK_KIND,
+          config: args.config,
+        });
+      },
+
+  addDebugCounterTrack(state: StateDraft, args: {
+    name: string,
+    config: CounterDebugTrackConfig,
+  }): void {
+    this.addDynamicTrack(state, {
+      name: args.name,
       kind: DEBUG_COUNTER_TRACK_KIND,
       config: args.config,
     });
-    this.toggleTrackPinned(state, {trackId});
   },
 
-
-  removeDebugTrack(state: StateDraft, args: {trackId: string}): void {
+  removeTrack(state: StateDraft, args: {trackId: string}): void {
     const track = state.tracks[args.trackId];
     if (track !== undefined) {
       assertTrue(
-          track.kind === DEBUG_SLICE_TRACK_KIND ||
-          track.kind === DEBUG_COUNTER_TRACK_KIND);
+          track.trackGroup === SCROLLING_TRACK_GROUP,
+          'Only scrolling tracks can be removed');
       removeTrack(state, args.trackId);
     }
   },
