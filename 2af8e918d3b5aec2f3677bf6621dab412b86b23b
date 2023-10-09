@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e2737c1_3a98c8ea",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T18:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "173d433e_11535c69",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "2af8e918d3b5aec2f3677bf6621dab412b86b23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa5cf7a_70ea57b5",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-09T17:41:56Z",
       "side": 1,
       "message": "stray \\?",
+      "range": {
+        "startLine": 31,
+        "startChar": 74,
+        "endLine": 31,
+        "endChar": 75
+      },
+      "revId": "2af8e918d3b5aec2f3677bf6621dab412b86b23b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "521afaae_2496297b",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T18:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa5cf7a_70ea57b5",
       "range": {
         "startLine": 31,
         "startChar": 74,
