@@ -51,6 +51,253 @@
       "message": "Lalit who would be best to look into this?",
       "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e03a579_01645dec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "I\u0027ve done a first pass but there\u0027s really a lot of code here. Can we split this up into separate CLs to make this easier to review? Especially between the tracker/parser, there is a lot of non-trivial stuff to review and I\u0027d like to handle it piece by piece",
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a37cd91_a2998cf6",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "This dependency feels very strange. You have something more general (StackProfileTracker) depending on something more specific (V8Tracker). Can we restructure this so that we pass this ID in instead?",
+      "range": {
+        "startLine": 192,
+        "startChar": 18,
+        "endLine": 202,
+        "endChar": 7
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b04452d_290312b1",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "nit: this is just `V8CodeCreateProto::Decoder create(decoder.v8_code_create())`\n\nAlso why not do this inside `ParseV8CodeCreate`, that\u0027s the generally how we do things in TP.",
+      "range": {
+        "startLine": 104,
+        "startChar": 58,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "338fe334_579a6704",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "You are not using the RowReference here so just use id directly.",
+      "range": {
+        "startLine": 134,
+        "startChar": 11,
+        "endLine": 134,
+        "endChar": 24
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ad9736_0c68b2ea",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "kNullStringId?",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 63
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "884ae36c_d9101585",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "nit: Please split this off to make code nicer.",
+      "range": {
+        "startLine": 280,
+        "startChar": 17,
+        "endLine": 280,
+        "endChar": 79
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b94ee359_0a2282d0",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "nit: space above.",
+      "range": {
+        "startLine": 335,
+        "startChar": 1,
+        "endLine": 336,
+        "endChar": 40
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56e6ab68_1d483550",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "nit: please compact",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 22
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00c4b09_62160f75",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "Do we really need a shared_ptr here? It\u0027s *extremely* rare to need shared_ptr in trace processor given its single threaded nature and strong ownership semantics.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 61
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff9b54e_ec1175a0",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "v8_tracker needs to live in storage_minimal. It cannot be added here.",
+      "range": {
+        "startLine": 71,
+        "startChar": 79,
+        "endLine": 72,
+        "endChar": 54
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e5d92b6_2cbc629d",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-09T12:43:16Z",
+      "side": 1,
+      "message": "This should be Destructible like below.",
+      "range": {
+        "startLine": 106,
+        "startChar": 52,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
