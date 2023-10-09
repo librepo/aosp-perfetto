@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00159159_10713bf7",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-09T09:46:45Z",
+      "side": 1,
+      "message": "can you add a comment (maybe inlined with \\*bla*\\) about what those different sqlsources are?",
+      "range": {
+        "startLine": 117,
+        "startChar": 19,
+        "endLine": 117,
+        "endChar": 51
+      },
+      "revId": "6805bfa59b87af00090ff1a853e98ba9c38efa5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
