@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ebe2bda_084dd172",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-09T08:24:14Z",
+      "side": 1,
+      "message": "Done. Revised patch description as well.",
+      "parentUuid": "b95dd157_e86cd113",
+      "range": {
+        "startLine": 383,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 0
+      },
+      "revId": "9108ef0bc122646dca09967907ffeef366c5c164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2eb8eb5_fd1b6270",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-06T12:06:42Z",
       "side": 1,
       "message": "Btw, would something like this work here:\n\n```\nfor (const scroll of (await scrolls)) {\n  result.tracksToAdd.push(scroll):\n}\n```\n\nThis should be much easier to read.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 0
+      },
+      "revId": "9108ef0bc122646dca09967907ffeef366c5c164",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84454ee3_1764bb3d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-09T08:24:14Z",
+      "side": 1,
+      "message": "For documentation of why this approach was used initially: this approach was implemented per this comment - https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2551050/comment/3077caae_62c301ce/. The reasoning behind the implementation was that push(...x) could cause JS issues. At the time, we had a small number of tracks anyways; adding tracks individually perhaps will not pose the same issues.\n\nFixed for readability.",
+      "parentUuid": "d2eb8eb5_fd1b6270",
       "range": {
         "startLine": 128,
         "startChar": 0,
