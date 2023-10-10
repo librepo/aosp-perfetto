@@ -53,6 +53,10 @@ message TriggerRule {
     HistogramTrigger histogram = 5;
     RepeatingInterval repeating_interval = 6;
   }
+
+  // Delay before which the rule is activated. This is different from `delay_ms`
+  // above because triggers happening before the rule is activated are ignored.
+  optional uint64 activation_delay_ms = 8;
 }
 
 // Chrome field tracing defines a set of scenarios, each associated with
