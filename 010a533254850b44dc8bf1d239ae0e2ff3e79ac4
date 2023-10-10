@@ -368,6 +368,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4985bae0_9520843c",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-10T16:27:45Z",
+      "side": 1,
+      "message": "For data-loss we generally don\u0027t insert anything into the tables at all, simply increment a stat.",
+      "parentUuid": "be68c8e5_b01bc701",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 63
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "884ae36c_d9101585",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 5

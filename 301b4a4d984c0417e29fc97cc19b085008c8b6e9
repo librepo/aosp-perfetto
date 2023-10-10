@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "494180fa_a43944a3",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-10T16:27:45Z",
+      "side": 1,
+      "message": "I\u0027m fine with being in the protos, I just suggested here because I was having trouble on how all the pieces linked together when reading this class.",
+      "parentUuid": "72465cac_5a607ce8",
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "424de1c3_2e68cf64",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 6
@@ -167,6 +185,30 @@
       "side": 1,
       "message": "It is inserting into a table removing duplicates. So sort of interning, but interning is such an overloaded word here. I tried to use interned for interned data (As in the data in the protos)",
       "parentUuid": "dd1be26f_ee269a31",
+      "range": {
+        "startLine": 159,
+        "startChar": 37,
+        "endLine": 159,
+        "endChar": 52
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "820f99a3_6cf62de0",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-10T16:27:45Z",
+      "side": 1,
+      "message": "Intern is the consistent word we tend use in trace processor for \"GetOrCreate\" style operations. One option is to extract all of this code which inserts into the tables into a different class which does not deal with InternedData at all which allows you to use \"Intern\" prefix without being confusing.",
+      "parentUuid": "210ce7c0_b0b31453",
       "range": {
         "startLine": 159,
         "startChar": 37,
