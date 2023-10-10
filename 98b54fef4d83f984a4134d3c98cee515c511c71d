@@ -52,6 +52,24 @@
       "parentUuid": "47ae46c6_d1abe6c3",
       "revId": "98b54fef4d83f984a4134d3c98cee515c511c71d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38df1d12_e51f2c6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-10T13:54:54Z",
+      "side": 1,
+      "message": "\u003e filegroups should work fine here\n\nGreat, thanks for confirming.\n\n\u003e Is there a way for me to verify this locally? I ran tools/gen_android_bp after cd\u0027ing into external/perfetto but I get a missing file error\n\nthe `tools/gen_android_bp` runs with the perfetto standalone build. If you want to try that, you can follow instructions at https://perfetto.dev/docs/contributing/build-instructions#standalone-builds\n\nOtherwise I\u0027ve uploaded a new version for you after running the script.",
+      "parentUuid": "35768d9b_9709adc7",
+      "revId": "98b54fef4d83f984a4134d3c98cee515c511c71d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

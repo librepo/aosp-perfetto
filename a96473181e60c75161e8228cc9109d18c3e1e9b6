@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2190646f_e32b41c3",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 5
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-10T13:54:54Z",
+      "side": 1,
+      "message": "Can you put this mapping into a global variable, check it from here and add a `TODO(b/304495403)` comment that explain that this is a temporary workaround?",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 85
+      },
+      "revId": "a96473181e60c75161e8228cc9109d18c3e1e9b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
