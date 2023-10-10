@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f787e33d_1392699f",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16ab412_46afad90",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcaa12ce_e19ebc36",
@@ -41,6 +65,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72465cac_5a607ce8",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Do you want a general explanation of the new data source? Happy to do so but that probably belongs to the proto file right?\n\nThis class in particular is just the entry point for parsing the v8 data source. So just takes the events and populates the tables. The more interesting bits will happen in the V8Tracker, but that is now a different cl.\n\nAdded a comment. LMKWYT",
+      "parentUuid": "fcaa12ce_e19ebc36",
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "424de1c3_2e68cf64",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-10T14:57:54Z",
       "side": 1,
       "message": "Please add a stat in the stat table to log this, do not ELOG as trace processor is a library which does not log on errors.",
+      "range": {
+        "startLine": 115,
+        "startChar": 23,
+        "endLine": 116,
+        "endChar": 32
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83eec3e_79782de6",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "424de1c3_2e68cf64",
       "range": {
         "startLine": 115,
         "startChar": 23,
@@ -89,6 +155,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "210ce7c0_b0b31453",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "It is inserting into a table removing duplicates. So sort of interning, but interning is such an overloaded word here. I tried to use interned for interned data (As in the data in the protos)",
+      "parentUuid": "dd1be26f_ee269a31",
+      "range": {
+        "startLine": 159,
+        "startChar": 37,
+        "endLine": 159,
+        "endChar": 52
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "827bef62_44953685",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 6
@@ -100,6 +190,30 @@
       "writtenOn": "2023-10-10T14:57:54Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 190,
+        "startChar": 36,
+        "endLine": 190,
+        "endChar": 50
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a8cd6fe_35d733f0",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "827bef62_44953685",
       "range": {
         "startLine": 190,
         "startChar": 36,
@@ -123,6 +237,30 @@
       "writtenOn": "2023-10-10T14:57:54Z",
       "side": 1,
       "message": "Shouldn\u0027t this be a !\u003d",
+      "range": {
+        "startLine": 216,
+        "startChar": 52,
+        "endLine": 216,
+        "endChar": 54
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "421405d4_40fbaf98",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80557f35_e6dc3c76",
       "range": {
         "startLine": 216,
         "startChar": 52,
@@ -158,6 +296,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "18d8285c_47b84044",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Well, this is looking up an interned id, and returning the row in the database for it. (so it might do an insert, but LookupAndMaybeInsert seemed a bit too long.)\n\nI think I borrowed this naming scheme from other modules. But TBH naming does not seem to be very consistent.\n\nHappy to use whatever you think should be \"the consistent way in TP\"\n\nSo please advise for naming of these two operations:\n\nInsert a row into the database (removing duplicates)\nDetermine to what row in the database an interning id corresponds to (possibly inserting said row)",
+      "parentUuid": "d89b5a31_cfff80d9",
+      "range": {
+        "startLine": 233,
+        "startChar": 27,
+        "endLine": 233,
+        "endChar": 42
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "abfaa596_9642d578",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 6
@@ -169,6 +331,30 @@
       "writtenOn": "2023-10-10T14:57:54Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 249,
+        "startChar": 38,
+        "endLine": 249,
+        "endChar": 54
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abacaa50_739b1e69",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "abfaa596_9642d578",
       "range": {
         "startLine": 249,
         "startChar": 38,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c5f00a_3714c4d6",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a7252dd8_b4dfbca8",
+      "range": {
+        "startLine": 282,
+        "startChar": 27,
+        "endLine": 282,
+        "endChar": 43
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20025754_67e6eda6",
@@ -215,6 +425,30 @@
       "writtenOn": "2023-10-10T14:57:54Z",
       "side": 1,
       "message": "nit: function",
+      "range": {
+        "startLine": 298,
+        "startChar": 7,
+        "endLine": 298,
+        "endChar": 21
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4447ec49_b297ea41",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20025754_67e6eda6",
       "range": {
         "startLine": 298,
         "startChar": 7,
@@ -248,6 +482,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7130d52a_977cadef",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Ideally this would live in PacketSequenceStateGeneration or have a way of attaching module related data to a PacketSequenceStateGeneration, so that it gets automatically reset when the generation changes (like https://source.chromium.org/chromium/chromium/src/+/main:base/supports_user_data.h))\n\nBut AFAICT most modules do their own thing for interned data",
+      "parentUuid": "b8055266_ef19a699",
+      "range": {
+        "startLine": 58,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 36
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c171281_1cee89db",
@@ -271,6 +529,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dac913f_2bbe1a99",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c171281_1cee89db",
+      "range": {
+        "startLine": 81,
+        "startChar": 33,
+        "endLine": 82,
+        "endChar": 74
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3cac6bb_7914961d",
@@ -284,6 +566,24 @@
       "writtenOn": "2023-10-10T14:57:54Z",
       "side": 1,
       "message": "nit: revert",
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b64c265_26d44fb9",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-10T16:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3cac6bb_7914961d",
       "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
