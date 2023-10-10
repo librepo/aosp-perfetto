@@ -21,6 +21,7 @@ import {CustomSqlDetailsPanelConfig} from '../custom_sql_table_slices';
 
 import {ChromeTasksScrollJankTrack} from './chrome_tasks_scroll_jank_track';
 import {addLatencyTracks, EventLatencyTrack} from './event_latency_track';
+import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {
   addScrollJankV3ScrollTrack,
   ScrollJankV3Track,
@@ -123,6 +124,8 @@ export async function getScrollJankTracks(engine: Engine):
   for (let i = 0; i < eventLatencyResult.tracksToAdd.length; ++i) {
     result.tracksToAdd[i + originalLength] = eventLatencyResult.tracksToAdd[i];
   }
+
+  await ScrollJankCauseMap.initialize(engine);
 
   return result;
 }
