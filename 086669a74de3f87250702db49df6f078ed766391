@@ -248,6 +248,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ea99153_01b0ceae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-10-10T10:14:42Z",
+      "side": 1,
+      "message": "It doesn\u0027t matter it won\u0027t ever cause jank.\n\nThis is why I only really want to list commons ones. We don\u0027t need to list all of these causes here. Only the ones that we know cause jank, and then we want to make this file easy to edit as we discover new ones.",
+      "parentUuid": "49a8ed83_df59f501",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da71f704_1fc08f1c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
         "patchSetId": 6
