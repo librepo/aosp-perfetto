@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d206fe0_afebdee6",
+        "filename": "protos/perfetto/trace/etw/etw_event.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1954625
+      },
+      "writtenOn": "2023-10-10T15:30:18Z",
+      "side": 1,
+      "message": "There are fields that are common to all the etw events.\nExample: processor\n\nThe processor is crucial to do the scheduling.",
+      "revId": "78981ea39fd9dbecf801c0d6545874feb0d4705e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc9a940_1dc2c17c",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1954625
+      },
+      "writtenOn": "2023-10-10T15:30:18Z",
+      "side": 1,
+      "message": "I would not include _v2 in the format.\n\nThis seems to indicate they are at _v2 but they are not. Trace events do have a \"version\" and depending of which version of the OS you have, you may emit different version.\n\nMost of trace events are v2 and above.\n\nThe good news: they do not seem to deprecate fields. They keep adding new fields.",
+      "revId": "78981ea39fd9dbecf801c0d6545874feb0d4705e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "997d92d1_2796a2e9",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1954625
+      },
+      "writtenOn": "2023-10-10T15:30:18Z",
+      "side": 1,
+      "message": "Add a comment to state that the ordering is important based on the provided link above.",
+      "revId": "78981ea39fd9dbecf801c0d6545874feb0d4705e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
