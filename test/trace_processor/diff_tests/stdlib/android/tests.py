@@ -1028,3 +1028,323 @@ class AndroidStdlib(TestSuite):
          "bus_throughput Frequency",553000.000000,2000000,50.000000
          "bus_throughput Frequency",1014000.000000,2000000,50.000000
          """))
+
+  def test_binder_contention_stack(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_monitor_contention_trace.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE android.binder_contention;
+
+        SELECT ts, dur, name
+        FROM
+        binder_and_contention_stack(
+        (select utid from thread where tid = 743),
+        start_ts,
+        end_ts - start_ts),
+        trace_bounds WHERE name IS NOT NULL ORDER BY ts LIMIT 10
+      """,
+        out=Csv("""
+        "ts","dur","name"
+        1737111478716,21111,"client_process: system_server"
+        1737111478716,21111,"client_thread: StorageManagerS"
+        1737111478716,21111,"server_process: /system/bin/vold"
+        1737111499827,228026279,"client_process: system_server"
+        1737111499827,228026279,"client_thread: StorageManagerS"
+        1737111499827,228026279,"server_process: /system/bin/vold"
+        1737339526106,12510,"client_process: system_server"
+        1737339526106,12510,"client_thread: StorageManagerS"
+        1737339526106,12510,"server_process: /system/bin/vold"
+        1737551923826,39716,"client_process: system_server"
+      """))
+
+  def test_binder_contention_graph(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_monitor_contention_trace.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE android.binder_contention;
+
+        SELECT HEX(pprof)
+        FROM
+        binder_and_contention_graph(
+        "binder contentions",
+        (select utid from thread where tid = 743),
+        start_ts,
+        end_ts - start_ts), trace_bounds
+      """,
+        out=BinaryProto(
+            message_type="perfetto.third_party.perftools.profiles.Profile",
+            post_processing=PrintProfileProto,
+            contents="""
+            Sample:
+            Values: 0
+            Stack:
+            blocked method: com.android.server.StorageManagerService.getVolumeRecords (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            blocked method: com.android.server.StorageManagerService.getVolumes (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            blocked method: com.android.server.am.ActivityManagerService.broadcastIntentWithFeature (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            blocking thread: binder (0x0)
+            blocked method: com.android.server.StorageManagerService.getVolumeRecords (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            blocking thread: binder (0x0)
+            blocked method: com.android.server.am.ActivityManagerService.broadcastIntentWithFeature (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            blocking thread: main (0x0)
+            blocked method: com.android.server.StorageManagerService.getVolumes (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            interface: IApplicationThread (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            interface: IExternalStorageService (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            interface: IStoraged (0x0)
+            server_process: /system/bin/storaged (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: endSession (0x0)
+            interface: IExternalStorageService (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: notifyVolumeStateChanged (0x0)
+            interface: IExternalStorageService (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: scheduleBindService (0x0)
+            interface: IApplicationThread (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: scheduleCreateService (0x0)
+            interface: IApplicationThread (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: scheduleStopService (0x0)
+            interface: IApplicationThread (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: scheduleUnbindService (0x0)
+            interface: IApplicationThread (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: setProcessState (0x0)
+            interface: IApplicationThread (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            method: startSession (0x0)
+            interface: IExternalStorageService (0x0)
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            server_process: /system/bin/storaged (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            server_process: com.android.providers.media.module (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 0
+            Stack:
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 2165740
+            Stack:
+            blocking method: com.android.server.StorageManagerService.getVolumeList (0x0)
+            blocking thread: binder (0x0)
+            blocked method: com.android.server.StorageManagerService.getVolumeRecords (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 2532332725
+            Stack:
+            server_process: /system/bin/vold (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 2750652
+            Stack:
+            blocking method: com.android.server.StorageManagerService.getVolumeList (0x0)
+            blocking thread: main (0x0)
+            blocked method: com.android.server.StorageManagerService.getVolumes (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 281586
+            Stack:
+            method: onUserStarted (0x0)
+            interface: IStoraged (0x0)
+            server_process: /system/bin/storaged (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 4258407
+            Stack:
+            blocking method: com.android.server.am.ActivityManagerService.attachApplication (0x0)
+            blocking thread: binder (0x0)
+            blocked method: com.android.server.am.ActivityManagerService.broadcastIntentWithFeature (0x0)
+            blocked thread: StorageManagerS (0x0)
+            thread: StorageManagerS (0x0)
+            process: system_server (0x0)
+            binder contentions (0x0)
+
+            Sample:
+            Values: 7002935
+            Stack:
+            server_process: /system/bin/servicemanager (0x0)
+            client_thread: StorageManagerS (0x0)
+            client_process: system_server (0x0)
+            binder contentions (0x0)
+      """))
