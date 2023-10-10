@@ -130,8 +130,8 @@ export class ProcessSummaryTrackController extends
   }
 
   async onDestroy(): Promise<void> {
-    await this.query(`drop table ${this.tableName('window')}; drop table ${
-        this.tableName('span')}`);
+    await this.engine.ensureTableDropped(this.tableName('window'));
+    await this.engine.ensureTableDropped(this.tableName('span'));
   }
 }
 

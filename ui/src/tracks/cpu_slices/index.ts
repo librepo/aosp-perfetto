@@ -196,7 +196,7 @@ class CpuSliceTrackController extends TrackControllerAdapter<Config, Data> {
   }
 
   async onDestroy() {
-    await this.query(`drop table if exists ${this.tableName('sched_cached')}`);
+    await this.engine.ensureTableDropped(this.tableName('sched_cached'));
   }
 }
 

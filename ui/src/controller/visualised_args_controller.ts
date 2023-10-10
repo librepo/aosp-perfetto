@@ -15,7 +15,7 @@
 import {v4 as uuidv4} from 'uuid';
 
 import {Actions, AddTrackArgs} from '../common/actions';
-import {Engine} from '../common/engine';
+import {Engine, EngineProxy} from '../common/engine';
 import {NUM} from '../common/query_result';
 import {InThreadTrackSortKey} from '../common/state';
 import {globals} from '../frontend/globals';
@@ -31,7 +31,8 @@ export interface VisualisedArgControllerArgs {
 }
 
 export class VisualisedArgController extends Controller<'init'|'running'> {
-  private engine: Engine;
+  private readonly engineId: string;
+  private readonly engine: EngineProxy;
   private argName: string;
   private escapedArgName: string;
   private tableName: string;
@@ -40,14 +41,15 @@ export class VisualisedArgController extends Controller<'init'|'running'> {
   constructor(args: VisualisedArgControllerArgs) {
     super('init');
     this.argName = args.argName;
-    this.engine = args.engine;
+    this.engine = args.engine.getProxy('visualised_args_controller');
+    this.engineId = args.engine.id;
     this.escapedArgName = this.argName.replace(/[^a-zA-Z]/g, '_');
     this.tableName = `__arg_visualisation_helper_${this.escapedArgName}_slice`;
     this.addedTrackIds = [];
   }
 
   onDestroy() {
-    this.engine.query(`drop table if exists ${this.tableName}`);
+    this.engine.ensureTableDropped(this.tableName);
     globals.dispatch(
         Actions.removeVisualisedArgTracks({trackIds: this.addedTrackIds}));
   }
@@ -98,7 +100,7 @@ export class VisualisedArgController extends Controller<'init'|'running'> {
       tracksToAdd.push({
         id,
         trackGroup: track.trackGroup,
-        engineId: this.engine.id,
+        engineId: this.engineId,
         kind: VISUALISED_ARGS_SLICE_TRACK_KIND,
         name: this.argName,
         trackSortKey: utid === undefined ?

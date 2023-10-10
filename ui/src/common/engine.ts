@@ -484,6 +484,14 @@ export class EngineProxy implements Disposable {
     return this.engine.query(query, tag || this.tag);
   }
 
+  async ensureTableDropped(tableName: string): Promise<void> {
+    // If the engine is dead then we don't have to worry about clearing
+    // up any tables.
+    if (this.isAlive) {
+      await this.engine.query(`drop table if exists ${tableName}`);
+    }
+  }
+
   async computeMetric(metrics: string[], format: 'json'|'prototext'|'proto'):
       Promise<string|Uint8Array> {
     if (!this.isAlive) {
