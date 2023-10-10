@@ -160,6 +160,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "679041df_c9d60d93",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-10T14:57:54Z",
+      "side": 1,
+      "message": "I would not copy that, that was purely because we were forced to decode already so no point doing it twice. I would pass the ConstBytes as that\u0027s the strategy we use pretty much everywhere else.",
+      "parentUuid": "fc635e5f_b35722d1",
+      "range": {
+        "startLine": 104,
+        "startChar": 58,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "338fe334_579a6704",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 5
@@ -242,6 +266,30 @@
       "side": 1,
       "message": "Are string columns nullable by default?",
       "parentUuid": "c3ad9736_0c68b2ea",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 63
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3175c5f5_b115603f",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-10T14:57:54Z",
+      "side": 1,
+      "message": "Yes but also if it wasn\u0027t optional and it makes sense to do so, please add it in.",
+      "parentUuid": "6ea59c79_09c84574",
       "range": {
         "startLine": 267,
         "startChar": 27,
@@ -383,6 +431,30 @@
       "side": 1,
       "message": "do you mean as in combine statements? Makes it all a bit unreadable dont you thingk?\n\n```\r\n  return scripts_.emplace(iid, outer_.InsertV8Script(*script, v8_isolate_id))\n      .first-\u003esecond;\n```",
       "parentUuid": "56e6ab68_1d483550",
+      "range": {
+        "startLine": 352,
+        "startChar": 0,
+        "endLine": 357,
+        "endChar": 22
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc475671_4f9e45db",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-10T14:57:54Z",
+      "side": 1,
+      "message": "No just remove the inbetween spaces 😊",
+      "parentUuid": "f6077f51_0baafc4b",
       "range": {
         "startLine": 352,
         "startChar": 0,
