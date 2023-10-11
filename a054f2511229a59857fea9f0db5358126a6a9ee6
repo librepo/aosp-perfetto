@@ -16,6 +16,115 @@
       "message": "Ok, this is ready for review now.\n\nHector, could you take a look? base_counter_track\u0027s logic is mostly a copy of the existing counter track, adapted a bit to be more like base_slice_track.",
       "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3db2e2f3_17d22ab5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-11T19:11:21Z",
+      "side": 1,
+      "message": "Amazing thank you 😊\nA couple small things but otherwise looks great.",
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc10547_e5f43b83",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-11T19:11:21Z",
+      "side": 1,
+      "message": "Is this correct? Or maybe this one should be renamed to just DEBUG_TRACK",
+      "range": {
+        "startLine": 336,
+        "startChar": 40,
+        "endLine": 336,
+        "endChar": 57
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f018841_c6e3b263",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-11T19:11:21Z",
+      "side": 1,
+      "message": "Steve renamed some stuff as part of our long term plans.\nTrack -\u003e TrackBase\nTrackLike -\u003e Track\n\nNow the interface is named `Track` and the concrete base class with the common functionality is named `TrackBase`. Here you want `TrackBase`",
+      "range": {
+        "startLine": 51,
+        "startChar": 55,
+        "endLine": 51,
+        "endChar": 60
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f4bdce_cf127159",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-11T19:11:21Z",
+      "side": 1,
+      "message": "Small thing: here if you use a switch I believe typescript should be able to warn you at compile time if someone adds a type and doesn\u0027t cover it. See https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/frontend/widgets_page.ts;l\u003d232?q\u003dui%2Fsrc%2Ffrontend%2Fwidgets_page.ts",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 45
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fea804_12e4d0f0",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-11T19:11:21Z",
+      "side": 1,
+      "message": "if not the above maybe lets throw an error here instead.",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 13
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
