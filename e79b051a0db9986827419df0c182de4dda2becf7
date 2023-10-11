@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df256670_7a3add85",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2054590
+      },
+      "writtenOn": "2023-10-11T19:55:49Z",
+      "side": 1,
+      "message": "Hi @hjd@google.com, @stevegolton@google.com, sorry to ping directly -- it\u0027s my first CL here -- are you able to review this change?",
+      "revId": "e79b051a0db9986827419df0c182de4dda2becf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
