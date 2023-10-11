@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79fe01b_81d4633d",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-10-11T15:37:07Z",
+      "side": 1,
+      "message": "I added the first part; I don\u0027t think the second part is accurate because that\u0027s not the main distinction between delay_ms vs activation_delay_ms",
+      "parentUuid": "79aa1ca7_f46c8874",
+      "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3907b55_64929eff",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3138f92_a5cb9c38",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-10-11T15:37:07Z",
+      "side": 1,
+      "message": "\u003e can we just make delay_ms behave this way\n\nI think there\u0027s a use case for both:\nactivation_delay_ms: start watching navigation metrics only 30s after startup (not before)\ndelay_ms: continue tracing for 5s after slow navigation was detected and upload the trace.\n\nI think it\u0027s rare to have both on the same rule, but the behavior is well defined:\n- wait an extra \u0027activation_delay_ms\u0027 before activating the rule (e.g. after a scenario starts); this ensures a minimum duration *before* an histogram.\n- once the rule is triggered (e.g. histogram in range), wait \u0027delay_ms\u0027 before taking action (e.g. upload); this ensures a minimum duration *after* an histogram.\nIt seems easier to have both variable independently (both for implementation and convenience when defining rules) then have 2 variables that affect each other.\n\nI updated description on both fields to highlight the distinction and use cases.",
+      "parentUuid": "a3907b55_64929eff",
+      "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55582482_54f28c96",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-10-11T08:39:30Z",
       "side": 1,
       "message": "nit: Let\u0027s move it up, so it\u0027s directly below |delay_ms| 😊",
+      "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aab0a547_f09883bc",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-10-11T15:37:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55582482_54f28c96",
       "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
