@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "2950f2a6e8fbd957a563753a97ba3a12beba6eb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e349ae7e_0b74e14d",
+        "filename": "ui/src/frontend/sql/slice.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T17:52:41Z",
+      "side": 1,
+      "message": "I wonder if we should propagate NULL here as well, otherwise we could run into some surprises down the line (i.e. \"find slices with the same name\" wouldn\u0027t work).",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 15
+      },
+      "revId": "2950f2a6e8fbd957a563753a97ba3a12beba6eb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
