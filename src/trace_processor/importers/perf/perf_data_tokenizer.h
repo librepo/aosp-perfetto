@@ -1,0 +1,89 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_PERF_PERF_DATA_TOKENIZER_H_
+#define SRC_TRACE_PROCESSOR_IMPORTERS_PERF_PERF_DATA_TOKENIZER_H_
+
+#include <stdint.h>
+#include "perfetto/ext/base/string_utils.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/importers/perf/perf_data_tracker.h"
+#include "src/trace_processor/importers/perf/perf_data_utils.h"
+#include "src/trace_processor/importers/perf/perf_event.h"
+
+#include <map>
+#include <string>
+#include <vector>
+
+#include "src/trace_processor/importers/common/chunked_trace_reader.h"
+
+namespace perfetto {
+namespace trace_processor {
+
+using Section = PerfDataTracker::PerfFileSection;
+class TraceProcessorContext;
+
+class PerfDataTokenizer : public ChunkedTraceReader {
+ public:
+  struct PerfHeader {
+    static constexpr char PERF_MAGIC[] = "PERFILE2";
+
+    char magic[8];
+    uint64_t size;
+    // Size of PerfFileAttr struct.
+    uint64_t attr_size;
+    Section attrs;
+    Section data;
+    Section event_types;
+    uint64_t flags;
+    uint64_t flags1[3];
+
+    uint64_t num_attrs() const { return attrs.size / attr_size; }
+    std::string debug_string() const {
+      return base::StackString<2048>(
+                 "header size: %lu\nattrs - %s\ndata - %s\n", size,
+                 attrs.debug_string().c_str(), data.debug_string().c_str())
+          .ToStdString();
+    }
+  };
+
+  explicit PerfDataTokenizer(TraceProcessorContext*);
+  ~PerfDataTokenizer() override;
+  PerfDataTokenizer(const PerfDataTokenizer&) = delete;
+  PerfDataTokenizer& operator=(const PerfDataTokenizer&) = delete;
+
+  // ChunkedTraceReader implementation
+  util::Status Parse(TraceBlobView) override;
+  void NotifyEndOfFile() override;
+
+ private:
+  PerfDataTracker::Mmap2Record ParseMmap2Record(
+      perfetto::trace_processor::perf_utils::BlobReader&,
+      uint64_t sample_offset,
+      uint64_t record_size);
+
+  TraceProcessorContext* context_;
+  PerfDataTracker* tracker_;
+  bool header_parsed_ = false;
+  PerfHeader header_;
+  uint64_t file_offset_ = 0;
+  uint64_t blob_offset_into_file_ = 0;
+};
+
+}  // namespace trace_processor
+}  // namespace perfetto
+
+#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_PERF_PERF_DATA_TOKENIZER_H_
