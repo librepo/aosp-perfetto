@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb3a12f_14d2cbd9",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-11T18:52:49Z",
+      "side": 1,
+      "message": "I think we should be probably be destroying the view when the track is destroyed. The new way pinning/unpinning works isn\u0027t helping here but the general problem is not clearing up the view when the track goes away which also for example could cause leaks over time if you create/destroy many tracks.",
+      "revId": "4ed222db5f0b8f4b3bb414305b9399c68a78d286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d25b3fd4_937adb8b",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-11T18:52:49Z",
+      "side": 1,
+      "message": "I think it might be better to do `OR REPLACE` here rather than explicitly checking if the table exists.",
+      "range": {
+        "startLine": 76,
+        "startChar": 23,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "4ed222db5f0b8f4b3bb414305b9399c68a78d286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
