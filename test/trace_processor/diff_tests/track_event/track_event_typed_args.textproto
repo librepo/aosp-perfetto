@@ -99,6 +99,7 @@ packet {
     extension_set {
       file {
         package: "perfetto.protos"
+        name: "chrome_track_event.proto"
         message_type {
           extension {
             name: "string_extension_for_testing"
