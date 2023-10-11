@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e8b86c_221b9ffc",
+        "filename": "protos/perfetto/trace/etw/etw_event.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-11T13:26:18Z",
+      "side": 1,
+      "message": "Changed to use a bundle similar to ftrace where the processor is included. See etw_event_bundle.proto.",
+      "parentUuid": "4d206fe0_afebdee6",
+      "revId": "78981ea39fd9dbecf801c0d6545874feb0d4705e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddc9a940_1dc2c17c",
@@ -35,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb95884_00b62f3e",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-11T13:26:18Z",
+      "side": 1,
+      "message": "Changed to etw.proto. Follows the same naming as in ftrace.",
+      "parentUuid": "ddc9a940_1dc2c17c",
+      "revId": "78981ea39fd9dbecf801c0d6545874feb0d4705e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "997d92d1_2796a2e9",
@@ -48,6 +84,24 @@
       "writtenOn": "2023-10-10T15:30:18Z",
       "side": 1,
       "message": "Add a comment to state that the ordering is important based on the provided link above.",
+      "revId": "78981ea39fd9dbecf801c0d6545874feb0d4705e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7324a358_1145c61e",
+        "filename": "protos/perfetto/trace/etw/thread_v2.proto",
+        "patchSetId": 15
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-10-11T13:26:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "997d92d1_2796a2e9",
       "revId": "78981ea39fd9dbecf801c0d6545874feb0d4705e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
