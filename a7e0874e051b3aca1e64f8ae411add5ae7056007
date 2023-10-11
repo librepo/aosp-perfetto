@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "a7e0874e051b3aca1e64f8ae411add5ae7056007",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c775c82d_5122ff5e",
+        "filename": "src/tracing/internal/track_event_internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-11T18:57:54Z",
+      "side": 1,
+      "message": "nit: Let\u0027s just use \"FILTERED\" or \"DYNAMIC_FILTERED\" or similar, since we don\u0027t know why the embedder sets filter_dynamic_event_names.",
+      "range": {
+        "startLine": 56,
+        "startChar": 52,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "a7e0874e051b3aca1e64f8ae411add5ae7056007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
