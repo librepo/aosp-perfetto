@@ -598,6 +598,29 @@
       },
       "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d1bbcb_fd817dca",
+        "filename": "test/trace_processor/diff_tests/chrome/tests_scroll_jank.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T19:20:06Z",
+      "side": 1,
+      "message": "Could we add a brief comment here that we expect an empty output?",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 19
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -34,6 +34,24 @@
       "parentUuid": "e50517de_f13d3caf",
       "revId": "3b3d5c6c1ab577e3582ee0b4c0105c4ff34a9975",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14d6563d_c6469747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T19:20:06Z",
+      "side": 1,
+      "message": "Yeah, we should update the regex.",
+      "parentUuid": "d20647eb_de830f64",
+      "revId": "3b3d5c6c1ab577e3582ee0b4c0105c4ff34a9975",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
