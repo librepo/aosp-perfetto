@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdd7fa79_c135b1be",
+        "filename": "/MERGE_LIST",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-11T12:06:42Z",
+      "side": 1,
+      "message": "We would like this not to be merged on `main`, it was meant only for android14. Is there a way to achieve that?",
+      "range": {
+        "startLine": 3,
+        "startChar": 2,
+        "endLine": 3,
+        "endChar": 69
+      },
+      "revId": "a9f1a0b7412c5d9e9c9dd99c0fcf88bcfbc8ee02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
