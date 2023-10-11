@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bd8576_b78de09c",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T19:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbc10547_e5f43b83",
+      "range": {
+        "startLine": 336,
+        "startChar": 40,
+        "endLine": 336,
+        "endChar": 57
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f018841_c6e3b263",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-11T19:11:21Z",
       "side": 1,
       "message": "Steve renamed some stuff as part of our long term plans.\nTrack -\u003e TrackBase\nTrackLike -\u003e Track\n\nNow the interface is named `Track` and the concrete base class with the common functionality is named `TrackBase`. Here you want `TrackBase`",
+      "range": {
+        "startLine": 51,
+        "startChar": 55,
+        "endLine": 51,
+        "endChar": 60
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb7a72b5_ce6d0e6b",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T19:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f018841_c6e3b263",
       "range": {
         "startLine": 51,
         "startChar": 55,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f390cb47_c7058dce",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T19:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f4bdce_cf127159",
+      "range": {
+        "startLine": 154,
+        "startChar": 11,
+        "endLine": 154,
+        "endChar": 45
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7fea804_12e4d0f0",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-10-11T19:11:21Z",
       "side": 1,
       "message": "if not the above maybe lets throw an error here instead.",
+      "range": {
+        "startLine": 171,
+        "startChar": 12,
+        "endLine": 171,
+        "endChar": 13
+      },
+      "revId": "a054f2511229a59857fea9f0db5358126a6a9ee6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11cd53f0_6008feec",
+        "filename": "ui/src/tracks/debug/add_debug_track_menu.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T19:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7fea804_12e4d0f0",
       "range": {
         "startLine": 171,
         "startChar": 12,
