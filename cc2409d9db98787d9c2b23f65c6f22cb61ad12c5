@@ -16,6 +16,24 @@
       "message": "Nit: can you please put a comment\n\n```\nTODO(b/304495403): This should not be manually generated\n```\n\nEven in a followup cl?",
       "revId": "cc2409d9db98787d9c2b23f65c6f22cb61ad12c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63dc7126_2faf1931",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 6
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-11T16:58:30Z",
+      "side": 1,
+      "message": "Done, I have added this comment here",
+      "parentUuid": "c9cae423_1975655f",
+      "revId": "cc2409d9db98787d9c2b23f65c6f22cb61ad12c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
