@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "88d06c5e_2b995613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-11T19:05:46Z",
+      "side": 1,
+      "message": "@hjd@chromium.org: I was also running into similar problems when playing with counter tracks, my attempt was to randomise track names: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2778309/2/ui/src/frontend/base_slice_track.ts\n\nIn general, what\u0027s the thinking behind cleaning up views created for base_slice_track? Given that we are currently requiring everyone subclassing base_slice_track to create a view, I would like to avoid having to force everyone to implement additional boilerplate (view deletion).\n\nMaybe we should look into having subclasses return SQL statement directly rather than creating a view?",
+      "revId": "4ed222db5f0b8f4b3bb414305b9399c68a78d286",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8cb3a12f_14d2cbd9",
         "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
         "patchSetId": 3
