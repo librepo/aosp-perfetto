@@ -93,6 +93,30 @@
       },
       "revId": "078ebcae01dc83bc5c0fe04747301ff6e7a253ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ba514e_1b0afb93",
+        "filename": "test/trace_processor/diff_tests/android/ad_services_metric.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1941375
+      },
+      "writtenOn": "2023-10-11T21:14:20Z",
+      "side": 1,
+      "message": "I am not sure perfetto CI is failing though, the test passed for me locally.",
+      "parentUuid": "a3447ff3_ff6b1493",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "078ebcae01dc83bc5c0fe04747301ff6e7a253ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
