@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79aa1ca7_f46c8874",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-11T08:39:30Z",
+      "side": 1,
+      "message": "// Other triggers can still be serviced during this period. Use |activation_delay_ms| if that is not desired.",
+      "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3907b55_64929eff",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-11T08:39:30Z",
+      "side": 1,
+      "message": "High-level question, do we need both types, or can we just make delay_ms behave this way?\n\nIf we do need it, I\u0027m also wondering if a new delay_behavior enum field with {DELAY_SHARED \u003d 0, DELAY_EXCLUSIVE \u003d 1} values or similar would be less confusing? (e.g. what happens if you specify both delay_ms and activation_delay_ms?)",
+      "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55582482_54f28c96",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-11T08:39:30Z",
+      "side": 1,
+      "message": "nit: Let\u0027s move it up, so it\u0027s directly below |delay_ms| 😊",
+      "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
