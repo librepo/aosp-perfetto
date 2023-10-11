@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3df6cd7_807cb4fb",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-11T16:15:02Z",
+      "side": 1,
+      "message": "nit: Trigger events",
+      "range": {
+        "startLine": 37,
+        "startChar": 49,
+        "endLine": 37,
+        "endChar": 55
+      },
+      "revId": "be8aaa232c69a1b84d27accd57bfdd08076515b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48cce10c_27cf86e7",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-11T16:15:02Z",
+      "side": 1,
+      "message": "trigger events",
+      "range": {
+        "startLine": 39,
+        "startChar": 40,
+        "endLine": 39,
+        "endChar": 46
+      },
+      "revId": "be8aaa232c69a1b84d27accd57bfdd08076515b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

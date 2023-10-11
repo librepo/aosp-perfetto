@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2ca2556_f9e3a33b",
+        "filename": "protos/perfetto/config/chrome/scenario_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-11T16:15:02Z",
+      "side": 1,
+      "message": "Ah I think I had misunderstood this before then 😊 Thanks for clarifying this in the comments 😊",
+      "parentUuid": "b3138f92_a5cb9c38",
+      "revId": "67b3644051f2f897aea5e59a75cade2d8307b453",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55582482_54f28c96",
