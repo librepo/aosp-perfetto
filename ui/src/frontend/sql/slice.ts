@@ -124,7 +124,7 @@ async function getSliceFromConstraints(
     ${constraintsToQuerySuffix(constraints)}`);
   const it = query.iter({
     id: NUM,
-    name: STR,
+    name: STR_NULL,
     ts: LONG,
     dur: LONG,
     trackId: NUM,
@@ -144,10 +144,11 @@ async function getSliceFromConstraints(
     const process: ProcessInfo|undefined = thread !== undefined ?
         thread.process :
         (upid === undefined ? undefined : await getProcessInfo(engine, upid));
+    const name = it.name === null ? '[NULL]' : it.name;
 
     result.push({
       id: asSliceSqlId(it.id),
-      name: it.name,
+      name,
       ts: Time.fromRaw(it.ts),
       dur: it.dur,
       sqlTrackId: it.trackId,
