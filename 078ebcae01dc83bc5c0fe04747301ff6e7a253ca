@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4412817_4ebd0070",
+        "filename": "src/trace_processor/metrics/sql/android/ad_services_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-11T13:48:22Z",
+      "side": 1,
+      "message": "Please add a header, you can find it in a different sql files in perfetto.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "078ebcae01dc83bc5c0fe04747301ff6e7a253ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ac95da_f7c03871",
+        "filename": "test/trace_processor/diff_tests/android/ad_services_metric.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-11T13:48:22Z",
+      "side": 1,
+      "message": "Please inline the `out` in python test.\nAlso, where is the test?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "078ebcae01dc83bc5c0fe04747301ff6e7a253ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
