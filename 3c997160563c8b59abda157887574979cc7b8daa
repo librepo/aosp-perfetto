@@ -16,6 +16,69 @@
       "message": "ptal, thanks!",
       "revId": "3c997160563c8b59abda157887574979cc7b8daa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7295f004_964c2d06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-12T14:59:58Z",
+      "side": 1,
+      "message": "Yep, thanks!",
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a58ed81_a7870ac7",
+        "filename": "ui/src/tracks/chrome_scroll_jank/chrome_tasks_scroll_jank_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-12T14:59:58Z",
+      "side": 1,
+      "message": "I think that we can move this into the SQL expression without creating a view?",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45da552e_bf4cbdcf",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-12T14:59:58Z",
+      "side": 1,
+      "message": "I think that we can move this into the getSqlExpression as well, I don\u0027t think that we would need a table?",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
