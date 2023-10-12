@@ -13,11 +13,13 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {v4 as uuidv4} from 'uuid';
 
 import {searchSegment} from '../base/binary_search';
 import {assertTrue} from '../base/logging';
-import {duration, Time, time} from '../base/time';
+import {duration, Span, Time, time} from '../base/time';
 import {drawTrackHoverTooltip} from '../common/canvas_utils';
+import {HighPrecisionTime} from '../common/high_precision_time';
 import {raf} from '../core/raf_scheduler';
 import {LONG, NUM} from '../public';
 import {CounterScaleOptions} from '../tracks/counter';
@@ -48,7 +50,17 @@ interface CounterData {
 // 0.5 Makes the horizontal lines sharp.
 const MARGIN_TOP = 3.5;
 
-export abstract class BaseCounterTrack<Config> extends TrackBase<Config> {
+export interface YScaleOptions {
+  // Whether Y scale should cover all of the possible values (and therefore, be
+  // static) or whether it should be dynamic and cover only the visible values.
+  range: 'all'|'viewport';
+  // Whether the range boundaries should be strict and use the precise min/max
+  // values or whether they should be rounded to the nearest human readable
+  // value.
+  boundaries: 'strict'|'human_readable';
+}
+
+export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
   protected readonly tableName: string;
 
   // This is the over-skirted cached bounds:
@@ -91,17 +103,26 @@ export abstract class BaseCounterTrack<Config> extends TrackBase<Config> {
   // Extension points.
   abstract initSqlTable(_tableName: string): Promise<void>;
 
+  protected getYScaleOptions(): YScaleOptions {
+    return {
+      range: 'all',
+      boundaries: 'human_readable',
+    };
+  }
+
   constructor(args: NewTrackArgs) {
     super(args);
     this.frontendOnly = true;  // Disable auto checkerboarding.
-    this.tableName = `track_${this.trackId}`.replace(/[^a-zA-Z0-9_]+/g, '_');
+    this.tableName = `track_${uuidv4().replace(/[^a-zA-Z0-9_]+/g, '_')}`;
   }
 
   getHeight() {
     return 30;
   }
 
-  getCounterContextMenuItems(): m.Children {
+  // A method to render menu items for switching the rendering modes.
+  // Useful if a subclass wants to encorporate it as a submenu.
+  protected getCounterContextMenuItems(): m.Children {
     const currentScale = this.scale;
     const scales: {name: CounterScaleOptions, humanName: string}[] = [
       {name: 'ZERO_BASED', humanName: 'Zero based'},
@@ -121,7 +142,10 @@ export abstract class BaseCounterTrack<Config> extends TrackBase<Config> {
     });
   }
 
-  getCounterContextMenu(): m.Child {
+  // A method to render a context menu corresponding to switching the rendering
+  // modes. By default, getTrackShellButtons renders it, but a subclass can call
+  // it manually, if they want to customise rendering track buttons.
+  protected getCounterContextMenu(): m.Child {
     return m(
         PopupMenu2,
         {
@@ -191,36 +215,21 @@ export abstract class BaseCounterTrack<Config> extends TrackBase<Config> {
       minimumValue = data.minimumRate;
     }
 
+    if (this.getYScaleOptions().range === 'viewport') {
+      const visValuesRange = this.getVisibleValuesRange(
+          data.timestamps, minValues, maxValues, vizTime);
+      minimumValue = visValuesRange.minValue;
+      maximumValue = visValuesRange.maxValue;
+    }
+
     const effectiveHeight = this.getHeight() - MARGIN_TOP;
     const endPx = windowSpan.end;
     const zeroY = MARGIN_TOP + effectiveHeight / (minimumValue < 0 ? 2 : 1);
 
     // Quantize the Y axis to quarters of powers of tens (7.5K, 10K, 12.5K).
-    const maxValue = Math.max(maximumValue, 0);
-
-    let yMax = Math.max(Math.abs(minimumValue), maxValue);
-    const kUnits = ['', 'K', 'M', 'G', 'T', 'E'];
-    const exp = Math.ceil(Math.log10(Math.max(yMax, 1)));
-    const pow10 = Math.pow(10, exp);
-    yMax = Math.ceil(yMax / (pow10 / 4)) * (pow10 / 4);
-    let yRange = 0;
-    const unitGroup = Math.floor(exp / 3);
-    let yMin = 0;
-    let yLabel = '';
-    if (scale === 'MIN_MAX') {
-      yRange = maximumValue - minimumValue;
-      yMin = minimumValue;
-      yLabel = 'min - max';
-    } else {
-      yRange = minimumValue < 0 ? yMax * 2 : yMax;
-      yMin = minimumValue < 0 ? -yMax : 0;
-      yLabel = `${yMax / Math.pow(10, unitGroup * 3)} ${kUnits[unitGroup]}`;
-      if (scale === 'DELTA_FROM_PREVIOUS') {
-        yLabel += '\u0394';
-      } else if (scale === 'RATE') {
-        yLabel += '\u0394/t';
-      }
-    }
+    const {yMin, yMax, yLabel} =
+        this.computeYRange(minimumValue, Math.max(maximumValue, 0));
+    const yRange = yMax - yMin;
 
     // There are 360deg of hue. We want a scale that starts at green with
     // exp <= 3 (<= 1KB), goes orange around exp = 6 (~1MB) and red/violet
@@ -230,6 +239,7 @@ export abstract class BaseCounterTrack<Config> extends TrackBase<Config> {
     // Red        orange         green | blue         purple          magenta
     // So we want to start @ 180deg with pow=0, go down to 0deg and then wrap
     // back from 360deg back to 180deg.
+    const exp = Math.ceil(Math.log10(Math.max(yMax, 1)));
     const expCapped = Math.min(Math.max(exp - 3), 9);
     const hue = (180 - Math.floor(expCapped * (180 / 6)) + 360) % 360;
 
@@ -381,6 +391,76 @@ export abstract class BaseCounterTrack<Config> extends TrackBase<Config> {
   onMouseOut() {
     this.hoveredValue = undefined;
     this.hoveredTs = undefined;
+  }
+
+  // Depending on the rendering settings, the Y range would cover either the
+  // entire range of possible values or the values visible on the screen. This
+  // method computes the latter.
+  private getVisibleValuesRange(
+      timestamps: BigInt64Array, minValues: Float64Array,
+      maxValues: Float64Array, visibleWindowTime: Span<HighPrecisionTime>):
+      {minValue: number, maxValue: number} {
+    let minValue = undefined;
+    let maxValue = undefined;
+    for (let i = 0; i < timestamps.length; ++i) {
+      const next = i + 1 < timestamps.length ?
+          HighPrecisionTime.fromNanos(timestamps[i + 1]) :
+          HighPrecisionTime.fromTime(globals.state.traceTime.end);
+      if (visibleWindowTime.intersects(
+              HighPrecisionTime.fromNanos(timestamps[i]), next)) {
+        if (minValue === undefined) {
+          minValue = minValues[i];
+        } else {
+          minValue = Math.min(minValue, minValues[i]);
+        }
+        if (maxValue === undefined) {
+          maxValue = maxValues[i];
+        } else {
+          maxValue = Math.max(maxValue, maxValues[i]);
+        }
+      }
+    }
+
+    return {
+      minValue: minValue ?? 0,
+      maxValue: maxValue ?? 0,
+    };
+  }
+
+  // Compute the range of values to display, converting to human-readable scale
+  // if needed.
+  private computeYRange(minimumValue: number, maximumValue: number): {
+    yMin: number,
+    yMax: number,
+    yLabel: string,
+  } {
+    let yMax = Math.max(Math.abs(minimumValue), maximumValue);
+    const kUnits = ['', 'K', 'M', 'G', 'T', 'E'];
+    const exp = Math.ceil(Math.log10(Math.max(yMax, 1)));
+    const pow10 = Math.pow(10, exp);
+    if (this.getYScaleOptions().boundaries === 'human_readable') {
+      yMax = Math.ceil(yMax / (pow10 / 4)) * (pow10 / 4);
+    }
+    const unitGroup = Math.floor(exp / 3);
+    let yMin = 0;
+    let yLabel = '';
+    if (this.scale === 'MIN_MAX') {
+      yMin = minimumValue;
+      yLabel = 'min - max';
+    } else {
+      yMin = minimumValue < 0 ? -yMax : 0;
+      yLabel = `${yMax / Math.pow(10, unitGroup * 3)} ${kUnits[unitGroup]}`;
+      if (this.scale === 'DELTA_FROM_PREVIOUS') {
+        yLabel += '\u0394';
+      } else if (this.scale === 'RATE') {
+        yLabel += '\u0394/t';
+      }
+    }
+    return {
+      yMin,
+      yMax,
+      yLabel,
+    };
   }
 
   // The underlying table has `ts` and `value` columns, but we also want to

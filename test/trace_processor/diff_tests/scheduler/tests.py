@@ -40,3 +40,43 @@ class Scheduler(TestSuite):
         "Cpu 5 Cap",13000,757.000000
         "Cpu 5 Nr Running",13000,1.000000
         """))
+
+  # Tests for stdlib's common/sched.sql.
+
+  def test_runnable_thread_count(self):
+    return DiffTestBlueprint(
+        trace=Path('../common/synth_1.py'),
+        query="""
+      INCLUDE PERFETTO MODULE common.sched;
+      SELECT * FROM runnable_thread_count;
+      """,
+        out=Csv("""
+      "ts","runnable_thread_count"
+      1,1
+      50,1
+      100,2
+      115,2
+      120,2
+      170,3
+      250,2
+      390,2
+      """))
+
+  def test_active_cpu_count(self):
+    return DiffTestBlueprint(
+        trace=Path('../common/synth_1.py'),
+        query="""
+      INCLUDE PERFETTO MODULE common.sched;
+      SELECT * FROM active_cpu_count;
+      """,
+        out=Csv("""
+      "ts","active_cpu_count"
+      1,1
+      50,2
+      100,2
+      115,2
+      120,2
+      170,1
+      250,2
+      390,2
+      """))
