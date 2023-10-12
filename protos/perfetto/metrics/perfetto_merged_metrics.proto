@@ -2170,9 +2170,9 @@ message AndroidSurfaceflingerMetric {
 
 // End of protos/perfetto/metrics/android/surfaceflinger.proto
 
-// Begin of protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto
+// Begin of protos/perfetto/metrics/android/slice_performance_info.proto
 
-// Performance data row for ShadeListBuilder.buildList, and updateNotifOnUiModeChanged
+// Performance data row for a slice
 message SlicePerformanceInfo {
   // Name of the Slice
   optional string name = 1;
@@ -2187,7 +2187,9 @@ message SlicePerformanceInfo {
   // Maximal duration within the CUJ in nanoseconds
   optional int64 max_dur_ns = 7;
 }
+// End of protos/perfetto/metrics/android/slice_performance_info.proto
 
+// Begin of protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto
 // System UI Notifications ShadeListBuilder.buildList slices.
 // Shows count, average duration, and max duration for each.
 message SysuiNotifShadeListBuilderMetric {
@@ -2196,6 +2198,15 @@ message SysuiNotifShadeListBuilderMetric {
   optional SlicePerformanceInfo slices_with_modification = 3;
 }
 // End of protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto
+
+// Begin of protos/perfetto/metrics/android/sysui_update_notif_on_ui_mode_changed_metric.proto
+
+// System UI Notifications ShadeListBuilder.buildList slices.
+// Shows count, average duration, and max duration for each.
+message SysuiUpdateNotifOnUiModeChangedMetric {
+  optional SlicePerformanceInfo all_slices = 1;
+}
+// End of protos/perfetto/metrics/android/sysui_update_notif_on_ui_mode_changed_metric.proto
 
 // Begin of protos/perfetto/metrics/android/task_names.proto
 
@@ -2310,7 +2321,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 59
+// Next id: 60
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -2467,8 +2478,9 @@ message TraceMetrics {
 
   optional AndroidBootMetric android_boot = 57;
 
-
   optional SysuiNotifShadeListBuilderMetric sysui_notif_shade_list_builder_metric = 58;
+
+  optional SysuiUpdateNotifOnUiModeChangedMetric sysui_update_notif_on_ui_mode_changed_metric = 59;
 
   // Demo extensions.
   extensions 450 to 499;

@@ -20,6 +20,7 @@ package perfetto.protos;
 
 import "protos/perfetto/metrics/android/android_boot.proto";
 import "protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto";
+import "protos/perfetto/metrics/android/sysui_update_notif_on_ui_mode_changed_metric.proto";
 import "protos/perfetto/metrics/android/android_frame_timeline_metric.proto";
 import "protos/perfetto/metrics/android/anr_metric.proto";
 import "protos/perfetto/metrics/android/batt_metric.proto";
@@ -110,7 +111,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 59
+// Next id: 60
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -267,8 +268,9 @@ message TraceMetrics {
 
   optional AndroidBootMetric android_boot = 57;
 
-
   optional SysuiNotifShadeListBuilderMetric sysui_notif_shade_list_builder_metric = 58;
+
+  optional SysuiUpdateNotifOnUiModeChangedMetric sysui_update_notif_on_ui_mode_changed_metric = 59;
 
   // Demo extensions.
   extensions 450 to 499;
