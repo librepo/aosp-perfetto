@@ -49,7 +49,7 @@ export class DebugCounterTrack extends
       this.getCounterContextMenu(),
       m(TrackButton, {
         action: () => {
-          globals.dispatch(Actions.removeDebugTrack({trackId: this.trackId}));
+          globals.dispatch(Actions.removeTrack({trackId: this.trackId}));
         },
         i: 'close',
         tooltip: 'Close',
@@ -99,7 +99,6 @@ export async function addDebugCounterTrack(
       order by ts;`);
 
   globals.dispatch(Actions.addDebugCounterTrack({
-    engineId: engine.engineId,
     name: trackName.trim() || `Debug Track ${debugTrackId}`,
     config: {
       sqlTableName,
