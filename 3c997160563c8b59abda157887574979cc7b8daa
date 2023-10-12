@@ -37,6 +37,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a50dc2d0_70d37fd2",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-12T19:00:49Z",
+      "side": 1,
+      "message": "Could we support Disposable | undefined here?\n\nThe use case I\u0027m thinking about is that sometimes we want to run an import, but do not create any new tables.\n\nReturning undefined (i.e. not returning anything) would be simpler than figuring out that you would need to create and return NullDisposable.",
+      "range": {
+        "startLine": 244,
+        "startChar": 26,
+        "endLine": 244,
+        "endChar": 36
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa92b10_c6270645",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-12T19:00:49Z",
+      "side": 1,
+      "message": "Could we add some comments / documentation here, outlining the expectations we have for this statement (i.e that it\u0027s a SELECT statement that should have specific columns)?",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2a58ed81_a7870ac7",
         "filename": "ui/src/tracks/chrome_scroll_jank/chrome_tasks_scroll_jank_track.ts",
         "patchSetId": 1
