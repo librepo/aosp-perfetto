@@ -117,6 +117,30 @@
       },
       "revId": "078ebcae01dc83bc5c0fe04747301ff6e7a253ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a0fc12_82eb5192",
+        "filename": "test/trace_processor/diff_tests/android/ad_services_metric.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-12T09:14:52Z",
+      "side": 1,
+      "message": "CI is flaky here. You need to cause the rerun of the CI, upload a new patchset",
+      "parentUuid": "e7ba514e_1b0afb93",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "078ebcae01dc83bc5c0fe04747301ff6e7a253ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
