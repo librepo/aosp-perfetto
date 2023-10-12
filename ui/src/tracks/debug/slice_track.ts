@@ -74,10 +74,6 @@ export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
     };
   }
 
-  async initSqlTable(tableName: string): Promise<void> {
-    super.initSqlTable(tableName);
-  }
-
   getTrackShellButtons(): Array<m.Vnode<TrackButtonAttrs>> {
     return [m(TrackButton, {
       action: () => {
