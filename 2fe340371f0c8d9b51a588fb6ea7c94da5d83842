@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84aced72_d16facef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-12T10:02:21Z",
+      "side": 1,
+      "message": "Can you explain what\u0027s the problem here? Feels like we just decided to use : as a splitter token on all platforms, why changing it?",
+      "revId": "2fe340371f0c8d9b51a588fb6ea7c94da5d83842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
