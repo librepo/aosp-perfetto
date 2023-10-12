@@ -171,6 +171,9 @@ void TraceSorter::SortAndExtractEventsUntilAllocId(
     } else {
       queue.min_ts_ = queue.events_.front().ts;
     }
+    PERFETTO_ELOG(
+        "cpu samples: %u",
+        context_->storage->cpu_profile_stack_sample_table().row_count());
   }  // for(;;)
 }
 
