@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b39eb0_5cf39c14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-12T14:47:34Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "69013ad35561500f65495ed1206ce338d8865c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7665e75_f389f668",
+        "filename": "test/trace_processor/diff_tests/tables/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-12T14:47:34Z",
+      "side": 1,
+      "message": "nit:pl ease make this a multiline query with proper formatting.",
+      "range": {
+        "startLine": 303,
+        "startChar": 14,
+        "endLine": 303,
+        "endChar": 161
+      },
+      "revId": "69013ad35561500f65495ed1206ce338d8865c16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
