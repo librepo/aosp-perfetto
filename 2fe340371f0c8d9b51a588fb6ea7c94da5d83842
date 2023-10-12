@@ -16,6 +16,24 @@
       "message": "Can you explain what\u0027s the problem here? Feels like we just decided to use : as a splitter token on all platforms, why changing it?",
       "revId": "2fe340371f0c8d9b51a588fb6ea7c94da5d83842",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eff0445d_13dc2eff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2056345
+      },
+      "writtenOn": "2023-10-12T18:19:38Z",
+      "side": 1,
+      "message": "In short, the PERFETTO_BINARY_PATH is not parsed properly on Windows. Windows path itself includes \":\", e.g. \"D:\\folder1\". Current implementation will generate a path list of [\"D\",\"\\folder1\"], which is obviously wrong. I propose to use \";\" as delimiter for WIN32 as this is Windows specific.\n\nLong story: \nI found the issue when I ran `traceconv symbolize` on Windows. I provided symbol\u0027s path via PERFETTO_BINARY_PATH as \"D:\\folder1\", and traceconv couldn\u0027t generate right result.\n\nHowever it still works if I start traceconv on D: drive, as it tries to search \"\\folder1\" from its current drive i.e. \"D:\". This puzzled me quite a while until I dig out the source code here. I guess that\u0027s how the bug was not detected by test. It didn\u0027t work for me as I ran traceconv on drive \"C:\" at beginning. \n\nThere\u0027s other user also faced this issue: https://github.com/google/perfetto/issues/418",
+      "parentUuid": "84aced72_d16facef",
+      "revId": "2fe340371f0c8d9b51a588fb6ea7c94da5d83842",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
