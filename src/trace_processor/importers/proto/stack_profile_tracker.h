@@ -220,11 +220,14 @@ class SequenceStackProfileTracker {
       const InternLookup* intern_lookup = nullptr);
   std::optional<FrameId> AddFrame(SourceFrameId,
                                   const SourceFrame&,
-                                  const InternLookup* intern_lookup = nullptr);
+                                  const InternLookup* intern_lookup = nullptr,
+                                  uint32_t pid = 0);
+
   std::optional<CallsiteId> AddCallstack(
       SourceCallstackId,
       const SourceCallstack&,
-      const InternLookup* intern_lookup = nullptr);
+      const InternLookup* intern_lookup = nullptr,
+      uint32_t pid = 0);
 
   FrameId GetDatabaseFrameIdForTesting(SourceFrameId);
 
@@ -249,11 +252,13 @@ class SequenceStackProfileTracker {
       SourceMappingId,
       const InternLookup* intern_lookup);
   std::optional<FrameId> FindOrInsertFrame(SourceFrameId,
-                                           const InternLookup* intern_lookup);
+                                           const InternLookup* intern_lookup,
+                                           uint32_t pid = 0);
 
   std::optional<CallsiteId> FindOrInsertCallstack(
       SourceCallstackId,
-      const InternLookup* intern_lookup);
+      const InternLookup* intern_lookup,
+      uint32_t pid = 0);
 
   // Clear indices when they're no longer needed.
   void ClearIndices();
