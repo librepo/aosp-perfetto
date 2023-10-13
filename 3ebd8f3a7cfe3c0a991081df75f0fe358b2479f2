@@ -204,6 +204,30 @@
       },
       "revId": "3ebd8f3a7cfe3c0a991081df75f0fe358b2479f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58ea50d1_e5bd4e1a",
+        "filename": "src/traced/relay/socket_relay_handler_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-13T07:33:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c04d60a8_7da2b8e4",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 275,
+        "endChar": 0
+      },
+      "revId": "3ebd8f3a7cfe3c0a991081df75f0fe358b2479f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
