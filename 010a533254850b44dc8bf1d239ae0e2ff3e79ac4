@@ -416,6 +416,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b6fa5b2_da6d458e",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-13T12:58:42Z",
+      "side": 1,
+      "message": "\u003e Are you suggesting I drop everything and do not insert anything?\n\nThis is how most things work yes. For example, if InternedData is not present, we simply drop all TrackEvent packets which depend on interned data.\n\n\u003e Also circling going back to what you said about optional. It seems the table generator does not support having optional string tables. So are all string columns implicitly optional (via kNullStringId)?\n\n\nOptional strings are supported: https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/tables/slice_tables.py;l\u003d40?q\u003df:perfetto%20f:tables%2Fslice_tables.py\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main",
+      "parentUuid": "78edbf50_ff95f543",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 63
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "884ae36c_d9101585",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 5
