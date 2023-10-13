@@ -130,6 +130,9 @@ std::string ReplaceAll(std::string str,
                        const std::string& to_replace,
                        const std::string& replacement);
 
+std::string WideToUTF8(const std::wstring& source);
+std::wstring UTF8ToWide(const std::string& source);
+
 // A BSD-style strlcpy without the return value.
 // Copies at most |dst_size|-1 characters. Unlike strncpy, it always \0
 // terminates |dst|, as long as |dst_size| is not 0.
