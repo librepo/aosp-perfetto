@@ -2534,6 +2534,9 @@ genrule {
         "external/perfetto/protos/perfetto/bigtrace/orchestrator.pb.cc",
         "external/perfetto/protos/perfetto/bigtrace/worker.pb.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/bigtrace:lite
@@ -2554,6 +2557,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -2600,6 +2606,9 @@ genrule {
         "external/perfetto/protos/perfetto/common/tracing_service_capabilities.gen.cc",
         "external/perfetto/protos/perfetto/common/tracing_service_state.gen.cc",
         "external/perfetto/protos/perfetto/common/track_event_descriptor.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -2651,6 +2660,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/common:lite
@@ -2695,6 +2707,9 @@ genrule {
         "external/perfetto/protos/perfetto/common/tracing_service_capabilities.pb.cc",
         "external/perfetto/protos/perfetto/common/tracing_service_state.pb.cc",
         "external/perfetto/protos/perfetto/common/track_event_descriptor.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -2745,6 +2760,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/common:zero
@@ -2790,6 +2808,9 @@ genrule {
         "external/perfetto/protos/perfetto/common/tracing_service_capabilities.pbzero.cc",
         "external/perfetto/protos/perfetto/common/tracing_service_state.pbzero.cc",
         "external/perfetto/protos/perfetto/common/track_event_descriptor.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -2841,6 +2862,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/android:cpp
@@ -2874,7 +2898,7 @@ genrule {
         "external/perfetto/protos/perfetto/config/android/surfaceflinger_transactions_config.gen.cc",
     ],
     tool_files: [
-        "protos/perfetto/common/android_log_constants.proto",
+        "protos/**/*.proto",
     ],
 }
 
@@ -2913,7 +2937,7 @@ genrule {
         "protos",
     ],
     tool_files: [
-        "protos/perfetto/common/android_log_constants.proto",
+        "protos/**/*.proto",
     ],
 }
 
@@ -2947,7 +2971,7 @@ genrule {
         "external/perfetto/protos/perfetto/config/android/surfaceflinger_transactions_config.pb.cc",
     ],
     tool_files: [
-        "protos/perfetto/common/android_log_constants.proto",
+        "protos/**/*.proto",
     ],
 }
 
@@ -2985,7 +3009,7 @@ genrule {
         "protos",
     ],
     tool_files: [
-        "protos/perfetto/common/android_log_constants.proto",
+        "protos/**/*.proto",
     ],
 }
 
@@ -3020,7 +3044,7 @@ genrule {
         "external/perfetto/protos/perfetto/config/android/surfaceflinger_transactions_config.pbzero.cc",
     ],
     tool_files: [
-        "protos/perfetto/common/android_log_constants.proto",
+        "protos/**/*.proto",
     ],
 }
 
@@ -3059,7 +3083,7 @@ genrule {
         "protos",
     ],
     tool_files: [
-        "protos/perfetto/common/android_log_constants.proto",
+        "protos/**/*.proto",
     ],
 }
 
@@ -3088,6 +3112,9 @@ genrule {
         "external/perfetto/protos/perfetto/config/stress_test_config.gen.cc",
         "external/perfetto/protos/perfetto/config/test_config.gen.cc",
         "external/perfetto/protos/perfetto/config/trace_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3120,6 +3147,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3198,6 +3228,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/config/ftrace/ftrace_config.gen.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/ftrace:cpp
@@ -3218,6 +3251,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/ftrace:lite
@@ -3232,6 +3268,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/ftrace/ftrace_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3252,6 +3291,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/ftrace:zero
@@ -3267,6 +3309,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/ftrace/ftrace_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3288,6 +3333,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/gpu:cpp
@@ -3305,6 +3353,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/config/gpu/gpu_counter_config.gen.cc",
         "external/perfetto/protos/perfetto/config/gpu/vulkan_memory_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3328,6 +3379,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/gpu:lite
@@ -3344,6 +3398,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/config/gpu/gpu_counter_config.pb.cc",
         "external/perfetto/protos/perfetto/config/gpu/vulkan_memory_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3366,6 +3423,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/gpu:zero
@@ -3383,6 +3443,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/config/gpu/gpu_counter_config.pbzero.cc",
         "external/perfetto/protos/perfetto/config/gpu/vulkan_memory_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3406,6 +3469,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/inode_file:cpp
@@ -3421,6 +3487,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/inode_file/inode_file_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3442,6 +3511,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/inode_file:lite
@@ -3456,6 +3528,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/inode_file/inode_file_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3476,6 +3551,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/inode_file:zero
@@ -3491,6 +3569,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/inode_file/inode_file_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3512,6 +3593,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/interceptors:cpp
@@ -3527,6 +3611,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/interceptors/console_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3548,6 +3635,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/interceptors:lite
@@ -3562,6 +3652,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/interceptors/console_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3582,6 +3675,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/interceptors:zero
@@ -3597,6 +3693,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/interceptors/console_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3617,6 +3716,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3644,6 +3746,9 @@ genrule {
         "external/perfetto/protos/perfetto/config/stress_test_config.pb.cc",
         "external/perfetto/protos/perfetto/config/test_config.pb.cc",
         "external/perfetto/protos/perfetto/config/trace_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3676,6 +3781,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/power:cpp
@@ -3691,6 +3799,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/power/android_power_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3712,6 +3823,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/power:lite
@@ -3726,6 +3840,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/power/android_power_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3746,6 +3863,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/power:zero
@@ -3761,6 +3881,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/power/android_power_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3782,6 +3905,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/process_stats:cpp
@@ -3797,6 +3923,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/process_stats/process_stats_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3818,6 +3947,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/process_stats:lite
@@ -3832,6 +3964,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/process_stats/process_stats_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3852,6 +3987,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/process_stats:zero
@@ -3867,6 +4005,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/process_stats/process_stats_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3888,6 +4029,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/profiling:cpp
@@ -3907,6 +4051,9 @@ genrule {
         "external/perfetto/protos/perfetto/config/profiling/heapprofd_config.gen.cc",
         "external/perfetto/protos/perfetto/config/profiling/java_hprof_config.gen.cc",
         "external/perfetto/protos/perfetto/config/profiling/perf_event_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3932,6 +4079,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/profiling:lite
@@ -3950,6 +4100,9 @@ genrule {
         "external/perfetto/protos/perfetto/config/profiling/heapprofd_config.pb.cc",
         "external/perfetto/protos/perfetto/config/profiling/java_hprof_config.pb.cc",
         "external/perfetto/protos/perfetto/config/profiling/perf_event_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -3974,6 +4127,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/profiling:zero
@@ -3993,6 +4149,9 @@ genrule {
         "external/perfetto/protos/perfetto/config/profiling/heapprofd_config.pbzero.cc",
         "external/perfetto/protos/perfetto/config/profiling/java_hprof_config.pbzero.cc",
         "external/perfetto/protos/perfetto/config/profiling/perf_event_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4018,6 +4177,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/statsd:cpp
@@ -4035,6 +4197,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/config/statsd/atom_ids.gen.cc",
         "external/perfetto/protos/perfetto/config/statsd/statsd_tracing_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4058,6 +4223,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/statsd:lite
@@ -4074,6 +4242,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/config/statsd/atom_ids.pb.cc",
         "external/perfetto/protos/perfetto/config/statsd/statsd_tracing_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4096,6 +4267,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/statsd:zero
@@ -4113,6 +4287,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/config/statsd/atom_ids.pbzero.cc",
         "external/perfetto/protos/perfetto/config/statsd/statsd_tracing_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4136,6 +4313,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/sys_stats:cpp
@@ -4151,6 +4331,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/sys_stats/sys_stats_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4172,6 +4355,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/sys_stats:lite
@@ -4186,6 +4372,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/sys_stats/sys_stats_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4206,6 +4395,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/sys_stats:zero
@@ -4221,6 +4413,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/sys_stats/sys_stats_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4242,6 +4437,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/system_info:cpp
@@ -4257,6 +4455,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/system_info/system_info.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4278,6 +4479,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/system_info:lite
@@ -4292,6 +4496,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/system_info/system_info.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4312,6 +4519,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/system_info:zero
@@ -4327,6 +4537,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/system_info/system_info.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4348,6 +4561,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/track_event:cpp
@@ -4363,6 +4579,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/track_event/track_event_config.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4384,6 +4603,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/track_event:lite
@@ -4398,6 +4620,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/track_event/track_event_config.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4418,6 +4643,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/config/track_event:zero
@@ -4433,6 +4661,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/config/track_event/track_event_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4453,6 +4684,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4481,6 +4715,9 @@ genrule {
         "external/perfetto/protos/perfetto/config/stress_test_config.pbzero.cc",
         "external/perfetto/protos/perfetto/config/test_config.pbzero.cc",
         "external/perfetto/protos/perfetto/config/trace_config.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4514,6 +4751,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/ipc:cpp
@@ -4531,6 +4771,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/ipc/consumer_port.gen.cc",
         "external/perfetto/protos/perfetto/ipc/producer_port.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4554,6 +4797,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/ipc:ipc
@@ -4571,6 +4817,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/ipc/consumer_port.ipc.cc",
         "external/perfetto/protos/perfetto/ipc/producer_port.ipc.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4594,6 +4843,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/ipc:wire_protocol_cpp
@@ -4609,6 +4861,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/ipc/wire_protocol.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4629,6 +4884,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -4881,6 +5139,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/android/surfaceflinger_layers.gen.cc",
         "external/perfetto/protos/perfetto/trace/android/surfaceflinger_transactions.gen.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/android:cpp
@@ -4925,6 +5186,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/android:lite
@@ -4963,6 +5227,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/android/surfaceflinger_common.pb.cc",
         "external/perfetto/protos/perfetto/trace/android/surfaceflinger_layers.pb.cc",
         "external/perfetto/protos/perfetto/trace/android/surfaceflinger_transactions.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5006,6 +5273,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5065,6 +5335,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/android/surfaceflinger_layers.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/android/surfaceflinger_transactions.pbzero.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/android:zero
@@ -5109,6 +5382,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/chrome:cpp
@@ -5128,6 +5404,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/chrome/chrome_benchmark_metadata.gen.cc",
         "external/perfetto/protos/perfetto/trace/chrome/chrome_metadata.gen.cc",
         "external/perfetto/protos/perfetto/trace/chrome/chrome_trace_event.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5153,6 +5432,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/chrome:lite
@@ -5171,6 +5453,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/chrome/chrome_benchmark_metadata.pb.cc",
         "external/perfetto/protos/perfetto/trace/chrome/chrome_metadata.pb.cc",
         "external/perfetto/protos/perfetto/trace/chrome/chrome_trace_event.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5195,6 +5480,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/chrome:zero
@@ -5214,6 +5502,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/chrome/chrome_metadata.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/chrome/chrome_trace_event.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5238,6 +5529,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5468,6 +5762,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/etw/etw_event.gen.cc",
         "external/perfetto/protos/perfetto/trace/etw/etw_event_bundle.gen.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/etw:cpp
@@ -5492,6 +5789,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/etw:lite
@@ -5510,6 +5810,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/etw/etw.pb.cc",
         "external/perfetto/protos/perfetto/trace/etw/etw_event.pb.cc",
         "external/perfetto/protos/perfetto/trace/etw/etw_event_bundle.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5534,6 +5837,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/etw:zero
@@ -5553,6 +5859,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/etw/etw.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/etw/etw_event.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/etw/etw_event_bundle.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5578,6 +5887,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/filesystem:cpp
@@ -5593,6 +5905,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/filesystem/inode_file_map.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5614,6 +5929,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/filesystem:lite
@@ -5628,6 +5946,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/filesystem/inode_file_map.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5648,6 +5969,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/filesystem:zero
@@ -5663,6 +5987,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/filesystem/inode_file_map.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5683,6 +6010,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5829,6 +6159,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/ftrace/virtio_video.gen.cc",
         "external/perfetto/protos/perfetto/trace/ftrace/vmscan.gen.cc",
         "external/perfetto/protos/perfetto/trace/ftrace/workqueue.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -5980,6 +6313,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/ftrace:lite
@@ -6124,6 +6460,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/ftrace/virtio_video.pb.cc",
         "external/perfetto/protos/perfetto/trace/ftrace/vmscan.pb.cc",
         "external/perfetto/protos/perfetto/trace/ftrace/workqueue.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6274,6 +6613,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/ftrace:zero
@@ -6419,6 +6761,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/ftrace/virtio_video.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/ftrace/vmscan.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/ftrace/workqueue.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6570,6 +6915,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/gpu:cpp
@@ -6593,6 +6941,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/gpu/gpu_render_stage_event.gen.cc",
         "external/perfetto/protos/perfetto/trace/gpu/vulkan_api_event.gen.cc",
         "external/perfetto/protos/perfetto/trace/gpu/vulkan_memory_event.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6622,6 +6973,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/gpu:lite
@@ -6644,6 +6998,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/gpu/gpu_render_stage_event.pb.cc",
         "external/perfetto/protos/perfetto/trace/gpu/vulkan_api_event.pb.cc",
         "external/perfetto/protos/perfetto/trace/gpu/vulkan_memory_event.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6672,6 +7029,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/gpu:zero
@@ -6695,6 +7055,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/gpu/gpu_render_stage_event.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/gpu/vulkan_api_event.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/gpu/vulkan_memory_event.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6724,6 +7087,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/interned_data:cpp
@@ -6739,6 +7105,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/interned_data/interned_data.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6760,6 +7129,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/interned_data:lite
@@ -6774,6 +7146,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/interned_data/interned_data.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6794,6 +7169,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/interned_data:zero
@@ -6809,6 +7187,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/interned_data/interned_data.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6829,6 +7210,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6851,6 +7235,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/system_info.gen.cc",
         "external/perfetto/protos/perfetto/trace/trace_uuid.gen.cc",
         "external/perfetto/protos/perfetto/trace/trigger.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6878,6 +7265,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace:minimal_lite
@@ -6898,6 +7288,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/system_info.pb.cc",
         "external/perfetto/protos/perfetto/trace/trace_uuid.pb.cc",
         "external/perfetto/protos/perfetto/trace/trigger.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6924,6 +7317,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace:minimal_zero
@@ -6945,6 +7341,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/system_info.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/trace_uuid.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/trigger.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -6971,6 +7370,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7001,6 +7403,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/trace_packet.gen.cc",
         "external/perfetto/protos/perfetto/trace/trace_packet_defaults.gen.cc",
         "external/perfetto/protos/perfetto/trace/ui_state.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7036,6 +7441,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace:non_minimal_lite
@@ -7064,6 +7472,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/trace_packet.pb.cc",
         "external/perfetto/protos/perfetto/trace/trace_packet_defaults.pb.cc",
         "external/perfetto/protos/perfetto/trace/ui_state.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7098,6 +7509,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace:non_minimal_zero
@@ -7127,6 +7541,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/trace_packet.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/trace_packet_defaults.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/ui_state.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7162,6 +7579,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/perfetto:cpp
@@ -7179,6 +7599,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/trace/perfetto/perfetto_metatrace.gen.cc",
         "external/perfetto/protos/perfetto/trace/perfetto/tracing_service_event.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7202,6 +7625,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/perfetto:lite
@@ -7218,6 +7644,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/trace/perfetto/perfetto_metatrace.pb.cc",
         "external/perfetto/protos/perfetto/trace/perfetto/tracing_service_event.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7240,6 +7669,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/perfetto:zero
@@ -7257,6 +7689,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/trace/perfetto/perfetto_metatrace.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/perfetto/tracing_service_event.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7280,6 +7715,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/power:cpp
@@ -7301,6 +7739,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/power/android_entity_state_residency.gen.cc",
         "external/perfetto/protos/perfetto/trace/power/battery_counters.gen.cc",
         "external/perfetto/protos/perfetto/trace/power/power_rails.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7328,6 +7769,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/power:lite
@@ -7348,6 +7792,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/power/android_entity_state_residency.pb.cc",
         "external/perfetto/protos/perfetto/trace/power/battery_counters.pb.cc",
         "external/perfetto/protos/perfetto/trace/power/power_rails.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7374,6 +7821,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/power:zero
@@ -7395,6 +7845,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/power/android_entity_state_residency.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/power/battery_counters.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/power/power_rails.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7422,6 +7875,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace_processor:lite
@@ -7440,6 +7896,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace_processor/metatrace_categories.pb.cc",
         "external/perfetto/protos/perfetto/trace_processor/stack.pb.cc",
         "external/perfetto/protos/perfetto/trace_processor/trace_processor.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7464,6 +7923,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace_processor:metrics_impl_zero
@@ -7479,6 +7941,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace_processor/metrics_impl.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7500,6 +7965,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace_processor:zero
@@ -7519,6 +7987,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace_processor/metatrace_categories.pbzero.cc",
         "external/perfetto/protos/perfetto/trace_processor/stack.pbzero.cc",
         "external/perfetto/protos/perfetto/trace_processor/trace_processor.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7544,6 +8015,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/profiling:cpp
@@ -7567,6 +8041,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/profiling/profile_common.gen.cc",
         "external/perfetto/protos/perfetto/trace/profiling/profile_packet.gen.cc",
         "external/perfetto/protos/perfetto/trace/profiling/smaps.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7596,6 +8073,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/profiling:lite
@@ -7618,6 +8098,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/profiling/profile_common.pb.cc",
         "external/perfetto/protos/perfetto/trace/profiling/profile_packet.pb.cc",
         "external/perfetto/protos/perfetto/trace/profiling/smaps.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7646,6 +8129,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/profiling:zero
@@ -7669,6 +8155,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/profiling/profile_common.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/profiling/profile_packet.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/profiling/smaps.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7698,6 +8187,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/ps:cpp
@@ -7715,6 +8207,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/trace/ps/process_stats.gen.cc",
         "external/perfetto/protos/perfetto/trace/ps/process_tree.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7738,6 +8233,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/ps:lite
@@ -7754,6 +8252,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/trace/ps/process_stats.pb.cc",
         "external/perfetto/protos/perfetto/trace/ps/process_tree.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7776,6 +8277,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/ps:zero
@@ -7793,6 +8297,9 @@ genrule {
     out: [
         "external/perfetto/protos/perfetto/trace/ps/process_stats.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/ps/process_tree.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7816,6 +8323,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/statsd:cpp
@@ -7831,6 +8341,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/statsd/statsd_atom.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7852,6 +8365,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/statsd:lite
@@ -7866,6 +8382,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/statsd/statsd_atom.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7886,6 +8405,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/statsd:zero
@@ -7901,6 +8423,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/statsd/statsd_atom.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7922,6 +8447,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/sys_stats:cpp
@@ -7937,6 +8465,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/sys_stats/sys_stats.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7958,6 +8489,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/sys_stats:lite
@@ -7972,6 +8506,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/sys_stats/sys_stats.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -7992,6 +8529,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/sys_stats:zero
@@ -8007,6 +8547,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/sys_stats/sys_stats.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8028,6 +8571,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/system_info:cpp
@@ -8043,6 +8589,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/system_info/cpu_info.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8064,6 +8613,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/system_info:lite
@@ -8078,6 +8630,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/system_info/cpu_info.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8098,6 +8653,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/system_info:zero
@@ -8113,6 +8671,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/system_info/cpu_info.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8133,6 +8694,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8201,6 +8765,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/track_event/thread_descriptor.gen.cc",
         "external/perfetto/protos/perfetto/trace/track_event/track_descriptor.gen.cc",
         "external/perfetto/protos/perfetto/trace/track_event/track_event.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8273,6 +8840,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8382,6 +8952,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/track_event/track_descriptor.pb.cc",
         "external/perfetto/protos/perfetto/trace/track_event/track_event.pb.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/track_event:lite
@@ -8453,6 +9026,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/track_event:zero
@@ -8520,6 +9096,9 @@ genrule {
         "external/perfetto/protos/perfetto/trace/track_event/thread_descriptor.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/track_event/track_descriptor.pbzero.cc",
         "external/perfetto/protos/perfetto/trace/track_event/track_event.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8593,6 +9172,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/translation:cpp
@@ -8608,6 +9190,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location perfetto_src_protozero_protoc_plugin_cppgen_plugin) --plugin_out=wrapper_namespace=gen:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/translation/translation_table.gen.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8629,6 +9214,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/translation:lite
@@ -8643,6 +9231,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/translation/translation_table.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8663,6 +9254,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/perfetto/trace/translation:zero
@@ -8678,6 +9272,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/protos/perfetto/trace/translation/translation_table.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8698,6 +9295,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8757,6 +9357,9 @@ genrule {
     out: [
         "external/perfetto/protos/third_party/pprof/profile.pbzero.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/third_party/pprof:zero
@@ -8777,6 +9380,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //protos/third_party/statsd:config_zero
@@ -8794,6 +9400,9 @@ genrule {
     out: [
         "external/perfetto/protos/third_party/statsd/shell_config.pbzero.cc",
         "external/perfetto/protos/third_party/statsd/shell_data.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -8816,6 +9425,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -9071,6 +9683,9 @@ genrule {
         "external/perfetto/src/ipc/test/deferred_unittest_messages.gen.cc",
         "external/perfetto/src/ipc/test/greeter_service.gen.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/ipc:test_messages_cpp
@@ -9095,6 +9710,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/ipc:test_messages_ipc
@@ -9114,6 +9732,9 @@ genrule {
         "external/perfetto/src/ipc/test/client_unittest_messages.ipc.cc",
         "external/perfetto/src/ipc/test/deferred_unittest_messages.ipc.cc",
         "external/perfetto/src/ipc/test/greeter_service.ipc.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -9138,6 +9759,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -9233,6 +9857,9 @@ genrule {
     out: [
         "external/perfetto/src/perfetto_cmd/perfetto_cmd_state.gen.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/perfetto_cmd:protos_cpp
@@ -9252,6 +9879,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -9736,6 +10366,9 @@ genrule {
         "external/perfetto/src/protozero/test/example_proto/test_messages.gen.cc",
         "external/perfetto/src/protozero/test/example_proto/upper_import.gen.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/protozero:testing_messages_cpp
@@ -9764,6 +10397,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/protozero:testing_messages_lite
@@ -9786,6 +10422,9 @@ genrule {
         "external/perfetto/src/protozero/test/example_proto/library_internals/galaxies.pb.cc",
         "external/perfetto/src/protozero/test/example_proto/test_messages.pb.cc",
         "external/perfetto/src/protozero/test/example_proto/upper_import.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -9814,6 +10453,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/protozero:testing_messages_zero
@@ -9837,6 +10479,9 @@ genrule {
         "external/perfetto/src/protozero/test/example_proto/library_internals/galaxies.pbzero.cc",
         "external/perfetto/src/protozero/test/example_proto/test_messages.pbzero.cc",
         "external/perfetto/src/protozero/test/example_proto/upper_import.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -9865,6 +10510,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -11667,6 +12315,9 @@ genrule {
     out: [
         "external/perfetto/src/traced/probes/ftrace/test/test_messages.gen.cc",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/traced/probes/ftrace:test_messages_cpp
@@ -11687,6 +12338,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/traced/probes/ftrace:test_messages_lite
@@ -11701,6 +12355,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --cpp_out=lite=true:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/src/traced/probes/ftrace/test/test_messages.pb.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -11721,6 +12378,9 @@ genrule {
         ".",
         "protos",
     ],
+    tool_files: [
+        "protos/**/*.proto",
+    ],
 }
 
 // GN: //src/traced/probes/ftrace:test_messages_zero
@@ -11736,6 +12396,9 @@ genrule {
     cmd: "mkdir -p $(genDir)/external/perfetto/ && $(location aprotoc) --proto_path=external/perfetto --plugin=protoc-gen-plugin=$(location protozero_plugin) --plugin_out=wrapper_namespace=pbzero:$(genDir)/external/perfetto/ $(in)",
     out: [
         "external/perfetto/src/traced/probes/ftrace/test/test_messages.pbzero.cc",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 
@@ -11756,6 +12419,9 @@ genrule {
     export_include_dirs: [
         ".",
         "protos",
+    ],
+    tool_files: [
+        "protos/**/*.proto",
     ],
 }
 

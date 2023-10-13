@@ -182,16 +182,6 @@ define_allowlist = r'^(GOOGLE_PROTO.*)|(ZLIB_.*)|(USE_MMAP)$'
 # The directory where the generated perfetto_build_flags.h will be copied into.
 buildflags_dir = 'include/perfetto/base/build_configs/android_tree'
 
-# Map of protos to transitive proto deps
-# When generating Android.bp files, these transitive deps will be added to
-# `tool_files` so that aprotoc can run inside a sandbox.
-# TODO(b/304495403): This should not be manually generated
-proto_to_transitive_proto_deps = {
-    'protos/perfetto/config/android/android_log_config.proto': [
-        'protos/perfetto/common/android_log_constants.proto',
-    ],
-}
-
 def enumerate_data_deps():
   with open(os.path.join(ROOT_DIR, 'tools', 'test_data.txt')) as f:
     lines = f.readlines()
@@ -756,11 +746,10 @@ def create_proto_modules(blueprint: Blueprint, gn: GnParser,
       gn_utils.label_to_path(src) for src in target.sources)
   # Add the imported proto file as a tool_file dep so that this action can be
   # sandboxed.
-  tool_files = []
-  for proto, transitive_proto_deps in proto_to_transitive_proto_deps.items():
-    if proto in source_module.srcs:
-      tool_files.extend(transitive_proto_deps)
-
+  # Since the proto import dependency graph is not known to gen_android_bp,
+  # overapproximate and put all the .proto files to tool_files.
+  # This enables sandboxing at the cost of suboptimal incremental performance.
+  tool_files = ['protos/**/*.proto']
   source_module.tool_files = tool_files
 
   header_module = Module('genrule', source_module_name + '_headers',
