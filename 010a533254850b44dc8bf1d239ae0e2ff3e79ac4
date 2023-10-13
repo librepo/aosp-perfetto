@@ -464,6 +464,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db9d33ed_e74ec00f",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-13T15:49:21Z",
+      "side": 1,
+      "message": "\u003e \u003e \u003e Are you suggesting I drop everything and do not insert anything?\n\u003e \u003e \n\u003e \u003e This is how most things work yes. For example, if InternedData is not present, we simply drop all TrackEvent packets which depend on interned data.\n\u003e \n\u003e Ack!\nWill do, for some of these a null value is valid so Lookup* might return a nullptr but that does not mean an error. Mmm is there something like absl::StatusOr in the Perfetto codebase? I haven\u0027t found anything, what is the best practice in PErfetto: return a util::Status and have output params?\n\n\n\u003e \u003e \n\u003e \u003e \u003e Also circling going back to what you said about optional. It seems the table generator does not support having optional string tables. So are all string columns implicitly optional (via kNullStringId)?\n\u003e \u003e \n\u003e \u003e \n\u003e \u003e Optional strings are supported: https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/tables/slice_tables.py;l\u003d40?q\u003df:perfetto%20f:tables%2Fslice_tables.py\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main\n\u003e \n\u003e Interesting, I will have too look back at the crazy compiler error with 1 million template issues. Thanks!",
+      "parentUuid": "bb639245_4af6db06",
+      "range": {
+        "startLine": 267,
+        "startChar": 27,
+        "endLine": 267,
+        "endChar": 63
+      },
+      "revId": "010a533254850b44dc8bf1d239ae0e2ff3e79ac4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "884ae36c_d9101585",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 5

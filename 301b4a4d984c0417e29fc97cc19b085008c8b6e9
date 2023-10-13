@@ -101,6 +101,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66475469_9666e997",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-13T15:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "494180fa_a43944a3",
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "424de1c3_2e68cf64",
@@ -209,6 +227,30 @@
       "side": 1,
       "message": "Intern is the consistent word we tend use in trace processor for \"GetOrCreate\" style operations. One option is to extract all of this code which inserts into the tables into a different class which does not deal with InternedData at all which allows you to use \"Intern\" prefix without being confusing.",
       "parentUuid": "210ce7c0_b0b31453",
+      "range": {
+        "startLine": 159,
+        "startChar": 37,
+        "endLine": 159,
+        "endChar": 52
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27fe8322_e6dcc733",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-13T15:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "820f99a3_6cf62de0",
       "range": {
         "startLine": 159,
         "startChar": 37,
@@ -350,6 +392,30 @@
       "side": 1,
       "message": "Well, this is looking up an interned id, and returning the row in the database for it. (so it might do an insert, but LookupAndMaybeInsert seemed a bit too long.)\n\nI think I borrowed this naming scheme from other modules. But TBH naming does not seem to be very consistent.\n\nHappy to use whatever you think should be \"the consistent way in TP\"\n\nSo please advise for naming of these two operations:\n\nInsert a row into the database (removing duplicates)\nDetermine to what row in the database an interning id corresponds to (possibly inserting said row)",
       "parentUuid": "d89b5a31_cfff80d9",
+      "range": {
+        "startLine": 233,
+        "startChar": 27,
+        "endLine": 233,
+        "endChar": 42
+      },
+      "revId": "301b4a4d984c0417e29fc97cc19b085008c8b6e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db5b5f5b_68dba2e9",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-13T15:49:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18d8285c_47b84044",
       "range": {
         "startLine": 233,
         "startChar": 27,
