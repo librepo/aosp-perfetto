@@ -18,6 +18,7 @@
 
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/perf/perf_record.h"
 #include "src/trace_processor/importers/systrace/systrace_line.h"
 
 namespace perfetto {
@@ -45,6 +46,9 @@ void TraceParser::ParseInlineSchedSwitch(uint32_t, int64_t, InlineSchedSwitch) {
   PERFETTO_FATAL("Wrong parser type");
 }
 void TraceParser::ParseInlineSchedWaking(uint32_t, int64_t, InlineSchedWaking) {
+  PERFETTO_FATAL("Wrong parser type");
+}
+void TraceParser::ParsePerfRecord(PerfRecord) {
   PERFETTO_FATAL("Wrong parser type");
 }
 
