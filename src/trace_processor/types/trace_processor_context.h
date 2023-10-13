@@ -21,6 +21,7 @@
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/importers/perf/perf_tracker.h"
 #include "src/trace_processor/types/destructible.h"
 
 namespace perfetto {
@@ -36,6 +37,7 @@ enum TraceType {
   kCtraceTraceType,
   kNinjaLogTraceType,
   kAndroidBugreportTraceType,
+  kPerfDataTraceType,
 };
 
 class ArgsTracker;
@@ -103,6 +105,7 @@ class TraceProcessorContext {
   std::unique_ptr<PerfSampleTracker> perf_sample_tracker;
   std::unique_ptr<GlobalStackProfileTracker> global_stack_profile_tracker;
   std::unique_ptr<MetadataTracker> metadata_tracker;
+  std::unique_ptr<PerfTracker> perf_tracker;
 
   // These fields are stored as pointers to Destructible objects rather than
   // their actual type (a subclass of Destructible), as the concrete subclass

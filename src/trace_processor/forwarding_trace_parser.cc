@@ -15,10 +15,13 @@
  */
 
 #include "src/trace_processor/forwarding_trace_parser.h"
+#include <memory>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/perf/perf_data_reader.h"
+#include "src/trace_processor/importers/perf/perf_record_parser.h"
 #include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
@@ -150,6 +153,12 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
         }
         return util::ErrStatus("Android Bugreport support is disabled. %s",
                                kNoZlibErr);
+      case kPerfDataTraceType:
+        reader_ = std::make_unique<PerfDataReader>(context_);
+        context_->sorter.reset(new TraceSorter(
+            context_, std::make_unique<PerfRecordParser>(context_),
+            TraceSorter::SortingMode::kFullSort));
+        break;
       case kUnknownTraceType:
         // If renaming this error message don't remove the "(ERR:fmt)" part.
         // The UI's error_dialog.ts uses it to make the dialog more graceful.
@@ -176,6 +185,8 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
       return kFuchsiaTraceType;
   }
   std::string start_minus_white_space = RemoveWhitespace(start);
+  if (base::StartsWith(start_minus_white_space, "PERFILE2"))
+    return kPerfDataTraceType;
   if (base::StartsWith(start_minus_white_space, "{\""))
     return kJsonTraceType;
   if (base::StartsWith(start_minus_white_space, "[{\""))
