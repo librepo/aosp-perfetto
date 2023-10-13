@@ -24,6 +24,8 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <xlocale.h>
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include <windows.h>
 #endif
 
 #include <cinttypes>
@@ -216,6 +218,41 @@ std::string ReplaceAll(std::string str,
   }
   return str;
 }
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+std::string WideToUTF8(const std::wstring& source) {
+  if (source.empty() ||
+      static_cast<int>(source.size()) > std::numeric_limits<int>::max()) {
+    return std::string();
+  }
+  int size = ::WideCharToMultiByte(CP_UTF8, 0, &source[0],
+                                   static_cast<int>(source.size()), nullptr, 0,
+                                   nullptr, nullptr);
+  std::string result(size, '\0');
+  if (::WideCharToMultiByte(CP_UTF8, 0, &source[0],
+                            static_cast<int>(source.size()), &result[0], size,
+                            nullptr, nullptr) != size) {
+    return std::string();
+  }
+  return result;
+}
+
+std::wstring UTF8ToWide(const std::string& source) {
+  if (source.empty() ||
+      static_cast<int>(source.size()) > std::numeric_limits<int>::max()) {
+    return std::wstring();
+  }
+  int size = ::MultiByteToWideChar(CP_UTF8, 0, &source[0],
+                                   static_cast<int>(source.size()), nullptr, 0);
+  std::wstring result(size, L'\0');
+  if (::MultiByteToWideChar(CP_UTF8, 0, &source[0],
+                            static_cast<int>(source.size()), &result[0],
+                            size) != size) {
+    return std::wstring();
+  }
+  return result;
+}
+#endif // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 size_t SprintfTrunc(char* dst, size_t dst_size, const char* fmt, ...) {
   if (PERFETTO_UNLIKELY(dst_size) == 0)
