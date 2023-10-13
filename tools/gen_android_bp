@@ -182,16 +182,6 @@ define_allowlist = r'^(GOOGLE_PROTO.*)|(ZLIB_.*)|(USE_MMAP)$'
 # The directory where the generated perfetto_build_flags.h will be copied into.
 buildflags_dir = 'include/perfetto/base/build_configs/android_tree'
 
-# Map of protos to transitive proto deps
-# When generating Android.bp files, these transitive deps will be added to
-# `tool_files` so that aprotoc can run inside a sandbox.
-# TODO(b/304495403): This should not be manually generated
-proto_to_transitive_proto_deps = {
-    'protos/perfetto/config/android/android_log_config.proto': [
-        'protos/perfetto/common/android_log_constants.proto',
-    ],
-}
-
 def enumerate_data_deps():
   with open(os.path.join(ROOT_DIR, 'tools', 'test_data.txt')) as f:
     lines = f.readlines()
@@ -744,23 +734,37 @@ def create_proto_modules(blueprint: Blueprint, gn: GnParser,
 
     return descriptor_module
 
-  # We create two genrules for each proto target: one for the headers and
-  # another for the sources. This is because the module that depends on the
+  # We create three genrules for each proto target: one for the headers and
+  # another for the sources, and another filegroup for .proto.
+  # This is because the module that depends on the
   # generated files needs to declare two different types of dependencies --
   # source files in 'srcs' and headers in 'generated_headers' -- and it's not
   # valid to generate .h files from a source dependency and vice versa.
+  # The .proto filegroup will be added to `tool_files` of rdeps so that the
+  # genrules can be sandboxed.
+
+  tool_files = set()
+  for proto_dep in target.proto_deps().union(target.transitive_proto_deps()):
+    tool_files.add(":" + label_to_module_name(proto_dep.name))
+
+  if len(tool_files) > 0:
+    # Soong's sandbox implementation places the tool_files in tools/src
+    # Add --proto_path=tools/src/external/perfetto so that this can work with
+    # Soong's sandbox.
+    cmd += ['--proto_path=tools/src/%s' % tree_path]
+
+  filegroup_module = Module('filegroup', target_module_name, target.name)
+  filegroup_module.srcs.update(
+      gn_utils.label_to_path(src) for src in target.sources)
+  blueprint.add_module(filegroup_module)
+
   source_module_name = target_module_name + '_gen'
   source_module = Module('genrule', source_module_name, target.name)
   blueprint.add_module(source_module)
   source_module.srcs.update(
       gn_utils.label_to_path(src) for src in target.sources)
-  # Add the imported proto file as a tool_file dep so that this action can be
+  # Add the proto deps to `tool_files` so that this action can be
   # sandboxed.
-  tool_files = []
-  for proto, transitive_proto_deps in proto_to_transitive_proto_deps.items():
-    if proto in source_module.srcs:
-      tool_files.extend(transitive_proto_deps)
-
   source_module.tool_files = tool_files
 
   header_module = Module('genrule', source_module_name + '_headers',
