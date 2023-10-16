@@ -65,6 +65,8 @@ source_set("minimal") {
     "track_event_tokenizer.h",
     "track_event_tracker.cc",
     "track_event_tracker.h",
+    "v8_tracker.cc",
+    "v8_tracker.h",
   ]
   public_deps = [ ":proto_importer_module" ]
   deps = [
@@ -242,6 +244,7 @@ source_set("unittests") {
     "network_trace_module_unittest.cc",
     "perf_sample_tracker_unittest.cc",
     "proto_trace_parser_unittest.cc",
+    "v8_tracker_unittest.cc",
   ]
   deps = [
     ":full",

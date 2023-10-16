@@ -99,10 +99,10 @@ class V8Module : public ProtoImporterModule {
   // to this method.
   V8SequenceState& GetV8SequenceState(const TracePacketData& data);
 
-  void ParseV8CodeCreate(::protozero::ConstBytes bytes,
+  void ParseV8CodeCreate(::protozero::ConstBytes raw_v8_code_proto,
                          int64_t ts,
                          const TracePacketData& data);
-  void ParseV8CodeMove(::protozero::ConstBytes v8_code_move,
+  void ParseV8CodeMove(::protozero::ConstBytes raw_v8_code_move,
                        int64_t ts,
                        const TracePacketData& data);
 

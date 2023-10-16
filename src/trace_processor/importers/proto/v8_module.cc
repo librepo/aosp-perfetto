@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 #include "src/trace_processor/importers/proto/v8_module.h"
+
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_view.h"
@@ -27,6 +28,7 @@
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/proto/v8_tracker.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/v8_tables_py.h"
@@ -89,10 +91,10 @@ void V8Module::ParseTracePacketData(const TracePacket::Decoder& decoder,
   }
 }
 
-void V8Module::ParseV8CodeCreate(::protozero::ConstBytes bytes,
+void V8Module::ParseV8CodeCreate(::protozero::ConstBytes raw_v8_code_proto,
                                  int64_t ts,
                                  const TracePacketData& data) {
-  V8CodeCreateProto::Decoder v8_code_proto(bytes);
+  V8CodeCreateProto::Decoder v8_code_proto(raw_v8_code_proto);
   V8SequenceState& state = GetV8SequenceState(data);
   auto v8_isolate_id = state.LookupV8Isolate(v8_code_proto.isolate_iid());
   if (!v8_isolate_id) {
@@ -126,21 +128,28 @@ void V8Module::ParseV8CodeCreate(::protozero::ConstBytes bytes,
       static_cast<int64_t>(v8_code_proto.instruction_size_bytes());
   v8_instructions_stream_row.instructions = std::nullopt;
 
-  context_->storage->mutable_v8_instruction_stream_table()->Insert(
-      v8_instructions_stream_row);
+  auto v8_instructions_stream =
+      context_->storage->mutable_v8_instruction_stream_table()
+          ->Insert(v8_instructions_stream_row)
+          .row_reference;
+
+  context_->v8_tracker->OnCodeCreate(ts, v8_instructions_stream);
 }
 
-void V8Module::ParseV8CodeMove(::protozero::ConstBytes bytes,
-                               int64_t,
+void V8Module::ParseV8CodeMove(::protozero::ConstBytes raw_v8_code_move,
+                               int64_t ts,
                                const TracePacketData& data) {
-  protos::pbzero::V8CodeMove::Decoder v8_code_move_proto(bytes);
-  auto v8_isolate_id = GetV8SequenceState(data).LookupV8Isolate(
-      v8_code_move_proto.isolate_iid());
+  protos::pbzero::V8CodeMove::Decoder v8_code_move(raw_v8_code_move);
+  auto v8_isolate_id =
+      GetV8SequenceState(data).LookupV8Isolate(v8_code_move.isolate_iid());
   if (!v8_isolate_id) {
     return;
   }
 
-  // TODO(carlscab): Implement
+  context_->v8_tracker->OnCodeMove(
+      ts,
+      context_->storage->v8_isolate_table().FindById(*v8_isolate_id).value(),
+      raw_v8_code_move);
 }
 
 tables::V8IsolateTable::Id V8Module::InternV8Isolate(
