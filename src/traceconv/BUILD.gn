@@ -95,6 +95,8 @@ source_set("lib") {
   sources = [
     "deobfuscate_profile.cc",
     "deobfuscate_profile.h",
+    "perf_to_trace.cc",
+    "perf_to_trace.h",
     "symbolize_profile.cc",
     "symbolize_profile.h",
     "trace_to_hprof.cc",
