@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd4a4be8_c9f6546c",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-16T09:07:25Z",
+      "side": 1,
+      "message": "From Lalit\u0027s comment in other cl\n\u003eThis dependency feels very strange. You have something more general (StackProfileTracker) depending on something more specific (V8Tracker). Can we restructure this so that we pass this ID in instead?\n\nPassing the ID might be tricky. So this is the class that takes care of stacks, so if we were to move v8tracker out of it we would need to update all caller of this class, that means now all modules that ingest so e sort of stack need to know about v8. \n\nBut I agree with you this is not the cleanest way. As you see form my comment I believe the whole stack tracking logic will need a major refactor. \n\nThe way I see it we need some sort of abstract Mapping that  SequenceStackProfileTracker uses to resolve PC to frames. \n\n\n```\nclass Mapping {\n public:\n  AddressRange address_range() const;\n  virtual \u003cFrameId\u003e InternFrame(uint64_t rel_pc) \u003d 0;\n};\n\nclass SequenceStackProfileTracker {\n public:\n  void AddMapping(UniquePid* pid, Mapping* mapping);\n  void RemoveMapping(UniquePid* pid, Mapping* mapping);\n\n}\n```\n\nOr something like that. I\u0027d rather do this refactor in a separate patch, happy to start straight away as a child patch and block submitting this patch to figuring that out first.\n\nLMKWYT",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 7
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da79f195_41cdd610",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-16T09:07:25Z",
+      "side": 1,
+      "message": "From Lalit\u0027s comments in other cl\n\u003e v8_tracker needs to live in storage_minimal. It cannot be added here.\n\nNot sure what you mean. The other comment says to use Destructible, but the code comment there says Destructible is for storage_full.\n\nMore in general, what is the difference between storage_full and storage_minimal? Why are they needed?",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 54
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924c7c55_5662ee52",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-16T09:07:25Z",
+      "side": 1,
+      "message": "From Lalit\u0027s comment in other cl\n\u003e This should be Destructible like below.\n\nSee other comment",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
