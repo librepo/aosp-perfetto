@@ -81,13 +81,18 @@ std::string GetTimeFmt(const std::string& fmt) {
 
 std::optional<int32_t> GetTimezoneOffsetMins() {
   std::string tz = GetTimeFmt("%z");
-  if (tz.size() != 5 || (tz[0] != '+' && tz[0] != '-'))
+  if (tz.size() != 5 || (tz[0] != '+' && tz[0] != '-')) {
+    PERFETTO_ELOG("tz isn't the right format: %s", tz.c_str());
     return std::nullopt;
+  }
   char sign = '\0';
   int32_t hh = 0;
   int32_t mm = 0;
-  if (sscanf(tz.c_str(), "%c%2d%2d", &sign, &hh, &mm) != 3)
+  if (sscanf(tz.c_str(), "%c%2d%2d", &sign, &hh, &mm) != 3) {
+    PERFETTO_ELOG("failed to sscanf format %s", tz.c_str());
     return std::nullopt;
+  }
+  PERFETTO_ELOG("Return %d, %d, and sign %s", hh, mm, sign);
   return (hh * 60 + mm) * (sign == '-' ? -1 : 1);
 }
 
