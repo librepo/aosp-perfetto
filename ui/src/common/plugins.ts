@@ -91,11 +91,11 @@ export class PluginContextImpl implements PluginContext, Disposable {
   }
 }
 
-// This TracePluginContext implementation provides the plugin access to trace
+// This PluginContextTrace implementation provides the plugin access to trace
 // related resources, such as the engine and the store.
-// The TracePluginContext exists for the whole duration a plugin is active AND a
+// The PluginContextTrace exists for the whole duration a plugin is active AND a
 // trace is loaded.
-class TracePluginContextImpl<T> implements PluginContextTrace<T>, Disposable {
+class PluginContextTraceImpl<T> implements PluginContextTrace<T>, Disposable {
   private trash = new Trash();
   private alive = true;
 
@@ -177,7 +177,7 @@ export class PluginRegistry extends Registry<PluginDescriptor<unknown>> {
 interface PluginDetails<T> {
   plugin: Plugin<T>;
   context: PluginContext&Disposable;
-  traceContext?: TracePluginContextImpl<unknown>;
+  traceContext?: PluginContextTraceImpl<unknown>;
 }
 
 function isPluginClass<T>(v: unknown): v is PluginClass<T> {
@@ -324,7 +324,7 @@ export class PluginManager {
       });
 
       const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
-      const traceCtx = new TracePluginContextImpl(
+      const traceCtx = new PluginContextTraceImpl(
           context,
           proxyStore,
           engineProxy,
@@ -341,7 +341,7 @@ export class PluginManager {
       // work the state out for itself if it wants to, but we're not going to
       // help it out by calling migrate().
       const proxyStore = globals.store.createProxy<T>(['plugins', pluginId]);
-      const traceCtx = new TracePluginContextImpl(
+      const traceCtx = new PluginContextTraceImpl(
           context,
           proxyStore,
           engineProxy,

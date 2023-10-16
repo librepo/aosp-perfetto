@@ -94,6 +94,7 @@ export interface AddTrackArgs {
   config: {};
   tags?: TrackTags;
   uri?: string;  // Only used for new PLUGIN_TRACK tracks
+  initialState?: unknown;
 }
 
 export interface PostedTrace {
@@ -218,12 +219,23 @@ export const StateActions = {
     const namespace = (trackState.config as {namespace?: string}).namespace;
     if (namespace !== undefined) return;
 
-    const setUiTrackId = (trackId: number, uiTrackId: string) => {
+    const setUiTrackId = (trackId: number, uiTrackId: string, info?: any) => {
       if (state.uiTrackIdByTraceTrackId[trackId] !== undefined &&
           state.uiTrackIdByTraceTrackId[trackId] !== uiTrackId) {
-        throw new Error(`Trying to map track id ${trackId} to UI track ${
-            uiTrackId}, already mapped to ${
-            state.uiTrackIdByTraceTrackId[trackId]}`);
+        const otherTrackId = state.uiTrackIdByTraceTrackId[trackId];
+        const otherTrack = state.tracks[otherTrackId];
+        if (otherTrack.uri) {
+          const otherTrackDesc = pluginManager.resolveTrackInfo(otherTrack.uri);
+          if (otherTrackDesc) {
+            const args = {
+              existingTrack: otherTrackDesc,
+              existingTrackState: otherTrack,
+              newTrack: info,
+              newTrackState: state.tracks[uiTrackId],
+            };
+            console.error(`Track ID ${trackId} collision`, args);
+          }
+        }
       }
       state.uiTrackIdByTraceTrackId[trackId] = uiTrackId;
     };
@@ -235,7 +247,7 @@ export const StateActions = {
       const trackInfo = pluginManager.resolveTrackInfo(uri);
       if (trackInfo?.trackIds) {
         for (const trackId of trackInfo.trackIds) {
-          setUiTrackId(trackId, uiTrackId);
+          setUiTrackId(trackId, uiTrackId, trackInfo);
         }
       }
     } else {
@@ -267,6 +279,7 @@ export const StateActions = {
         config: track.config,
         labels: track.labels,
         uri: track.uri,
+        state: track.initialState,
       };
       this.fillUiTrackIdByTraceTrackId(state, track as TrackState, id);
       if (track.trackGroup === SCROLLING_TRACK_GROUP) {
@@ -278,6 +291,19 @@ export const StateActions = {
         }
       }
     });
+  },
+
+  // Note: While this action has traditionally been omitted, with more and more
+  // dynamic tracks being added and existing ones being moved to plugins, it
+  // makes sense to have a generic "removeTracks" action which is un-opinionated
+  // about what type of tracks we are removing.
+  // E.g. Once debug tracks have been moved to a plugin, it makes no sense to
+  // keep the "removeDebugTrack()" action, as the core should have no concept of
+  // what debug tracks are.
+  removeTracks(state: StateDraft, args: {trackInstanceIds: string[]}) {
+    for (const trackInstanceId of args.trackInstanceIds) {
+      removeTrack(state, trackInstanceId);
+    }
   },
 
   setUtidToTrackSortKey(
@@ -1162,17 +1188,6 @@ export const StateActions = {
               sortDirection: (index === args.aggregationIndex) ? args.order :
                                                                  undefined,
             }));
-  },
-
-  addVisualisedArg(state: StateDraft, args: {argName: string}) {
-    if (!state.visualisedArgs.includes(args.argName)) {
-      state.visualisedArgs.push(args.argName);
-    }
-  },
-
-  removeVisualisedArg(state: StateDraft, args: {argName: string}) {
-    state.visualisedArgs =
-        state.visualisedArgs.filter((val) => val !== args.argName);
   },
 
   setPivotTableArgumentNames(
