@@ -31,6 +31,7 @@
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
 #include "src/profiling/symbolizer/elf.h"
 #include "src/profiling/symbolizer/filesystem.h"
 #include "src/profiling/symbolizer/scoped_read_mmap.h"
@@ -83,6 +84,36 @@ constexpr const char* kDefaultSymbolizer = "llvm-symbolizer";
 
 namespace perfetto {
 namespace profiling {
+
+namespace {
+// TODO(kraskevich): move to some common location and reuse here and in
+// symbolize_database.cc
+std::string FromHex(const char* str, size_t size) {
+  if (size % 2) {
+    PERFETTO_DFATAL_OR_ELOG("Failed to parse hex %s", str);
+    return "";
+  }
+  std::string result(size / 2, '\0');
+  for (size_t i = 0; i < size; i += 2) {
+    char hex_byte[3];
+    hex_byte[0] = str[i];
+    hex_byte[1] = str[i + 1];
+    hex_byte[2] = '\0';
+    char* end;
+    long int byte = strtol(hex_byte, &end, 16);
+    if (*end != '\0') {
+      PERFETTO_DFATAL_OR_ELOG("Failed to parse hex %s", str);
+      return "";
+    }
+    result[i / 2] = static_cast<char>(byte);
+  }
+  return result;
+}
+
+std::string FromHex(const std::string& str) {
+  return FromHex(str.c_str(), str.size());
+}
+}  // namespace
 
 std::vector<std::string> GetLines(
     std::function<int64_t(char*, size_t)> fn_read) {
@@ -277,7 +308,10 @@ std::map<std::string, FoundBinary> BuildIdIndex(std::vector<std::string> dirs) {
     std::optional<BuildIdAndLoadBias> build_id_and_load_bias =
         GetBuildIdAndLoadBias(fname, size);
     if (build_id_and_load_bias) {
-      result.emplace(build_id_and_load_bias->build_id,
+      std::string build_id = base::ToHex(build_id_and_load_bias->build_id);
+      build_id.resize(48, '0');
+      build_id = FromHex(build_id);
+      result.emplace(build_id,
                      FoundBinary{fname, build_id_and_load_bias->load_bias});
     }
   });

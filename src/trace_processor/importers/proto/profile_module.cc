@@ -251,8 +251,8 @@ void ProfileModule::ParsePerfSample(
       sequence_state->state()->sequence_stack_profile_tracker();
   ProfilePacketInternLookup intern_lookup(sequence_state);
   uint64_t callstack_iid = sample.callstack_iid();
-  std::optional<CallsiteId> cs_id =
-      stack_tracker.FindOrInsertCallstack(callstack_iid, &intern_lookup);
+  std::optional<CallsiteId> cs_id = stack_tracker.FindOrInsertCallstack(
+      callstack_iid, &intern_lookup, sample.pid());
 
   // A failed lookup of the interned callstack can mean either:
   // (a) This is a counter-only profile without callstacks. Due to an
