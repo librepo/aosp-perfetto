@@ -23,6 +23,7 @@ import {
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
+import {SLICE_TRACK_KIND, SliceTrack} from '../chrome_slices/';
 import {
   Config as CounterTrackConfig,
   COUNTER_TRACK_KIND,
@@ -33,7 +34,46 @@ class AnnotationPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    await this.addAnnotationTracks(ctx);
     await this.addAnnotationCounterTracks(ctx);
+  }
+
+  private async addAnnotationTracks(ctx: PluginContextTrace<undefined>) {
+    const {engine} = ctx;
+
+    const sliceResult = await engine.query(`
+      select id, name
+      from annotation_slice_track
+      order by name
+    `);
+
+    const sliceIt = sliceResult.iter({
+      id: NUM,
+      name: STR,
+    });
+
+    for (; sliceIt.valid(); sliceIt.next()) {
+      const id = sliceIt.id;
+      const name = sliceIt.name;
+
+      ctx.addTrack({
+        uri: `perfetto.Annotation#${id}`,
+        displayName: name,
+        kind: SLICE_TRACK_KIND,
+        tags: {
+          metric: true,
+        },
+        track: (({trackInstanceId}) => {
+          return new SliceTrack(
+              engine,
+              0,
+              trackInstanceId,
+              id,
+              'annotation',
+          );
+        }),
+      });
+    }
   }
 
   private async addAnnotationCounterTracks(ctx: PluginContextTrace) {
