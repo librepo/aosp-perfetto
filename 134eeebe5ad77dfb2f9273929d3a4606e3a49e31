@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "751ebbef_940ff35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-16T15:16:44Z",
+      "side": 1,
+      "message": "Will add reviewers once the CL passes the presubmit.",
+      "revId": "134eeebe5ad77dfb2f9273929d3a4606e3a49e31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
