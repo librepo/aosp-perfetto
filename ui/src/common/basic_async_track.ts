@@ -67,7 +67,7 @@ export abstract class BasicAsyncTrack<Data> implements Track {
   abstract getHeight(): number;
 
   getTrackShellButtons(): m.Children {
-    return [];
+    return null;
   }
 
   onMouseMove(_position: {x: number; y: number;}): void {}

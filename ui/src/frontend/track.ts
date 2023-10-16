@@ -113,7 +113,7 @@ export abstract class TrackBase<Config = {}, Data extends TrackData = TrackData>
   }
 
   getTrackShellButtons(): m.Children {
-    return [];
+    return null;
   }
 
   onMouseMove(_position: {x: number, y: number}) {}
