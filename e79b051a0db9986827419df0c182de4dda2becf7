@@ -16,6 +16,23 @@
       "message": "Hi @hjd@google.com, @stevegolton@google.com, sorry to ping directly -- it\u0027s my first CL here -- are you able to review this change?",
       "revId": "e79b051a0db9986827419df0c182de4dda2becf7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6333982a_3674a4ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-16T09:51:13Z",
+      "side": 1,
+      "message": "looks great, thanks for doing this!",
+      "revId": "e79b051a0db9986827419df0c182de4dda2becf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
