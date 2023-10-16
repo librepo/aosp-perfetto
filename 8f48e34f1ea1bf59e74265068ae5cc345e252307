@@ -33,6 +33,23 @@
       "message": "LGTM, but you\u0027ll also need someone for owner approval.",
       "revId": "8f48e34f1ea1bf59e74265068ae5cc345e252307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5daa383d_547b322b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-10-16T17:21:41Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "8f48e34f1ea1bf59e74265068ae5cc345e252307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
