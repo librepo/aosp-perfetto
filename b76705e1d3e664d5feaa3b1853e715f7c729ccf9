@@ -16,6 +16,24 @@
       "message": "Chrome stdlib is not ready to be rolled yet.",
       "revId": "b76705e1d3e664d5feaa3b1853e715f7c729ccf9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ec0cfe6_f20e2e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-10-16T14:37:17Z",
+      "side": 1,
+      "message": "Is this blocking future rolls? I notice that the proto files are no longer being rolled over as well.",
+      "parentUuid": "943ec894_ec01bef9",
+      "revId": "b76705e1d3e664d5feaa3b1853e715f7c729ccf9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
