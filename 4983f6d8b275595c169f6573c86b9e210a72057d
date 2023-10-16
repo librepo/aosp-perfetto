@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa486d45_63b4cee8",
+        "filename": "test/trace_processor/diff_tests/android/ad_services_metric.out",
+        "patchSetId": 15
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-16T10:07:20Z",
+      "side": 1,
+      "message": "Remove, it\u0027s inlined",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "4983f6d8b275595c169f6573c86b9e210a72057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbb384e5_04188a85",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-16T10:07:20Z",
+      "side": 1,
+      "message": "Not data path. Datapath means that this file can be found in data folder and it\u0027s not true here.",
+      "range": {
+        "startLine": 1192,
+        "startChar": 14,
+        "endLine": 1192,
+        "endChar": 22
+      },
+      "revId": "4983f6d8b275595c169f6573c86b9e210a72057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9187b08_87907970",
+        "filename": "test/trace_processor/diff_tests/android/tests.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-16T10:07:20Z",
+      "side": 1,
+      "message": ".py, not .pftrace",
+      "range": {
+        "startLine": 1192,
+        "startChar": 43,
+        "endLine": 1192,
+        "endChar": 50
+      },
+      "revId": "4983f6d8b275595c169f6573c86b9e210a72057d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
