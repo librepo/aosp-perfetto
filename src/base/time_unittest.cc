@@ -16,12 +16,21 @@
 
 #include "perfetto/base/time.h"
 
+#include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/utils.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace base {
 namespace {
+
+int SetTZEnvVariable(const char* value) {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  return _putenv_s("TZ", value);
+#else
+  return setenv("TZ", value, /* overwrite = */ 1);
+#endif
+}
 
 TEST(TimeTest, Conversions) {
   TimeMillis ms = GetWallTimeMs();
@@ -78,19 +87,19 @@ TEST(TimeTest, GetTimezoneOffsetMins) {
   std::string tz_save(tz ? tz : "");
   auto reset_tz_on_exit = OnScopeExit([&] {
     if (!tz_save.empty())
-      setenv("TZ", tz_save.c_str(), 1);
+      SetTZEnvVariable(tz_save.c_str());
   });
 
   // Note: the sign is reversed in the semantic of the TZ env var.
   // UTC+2 means "2 hours to reach UTC", not "2 hours ahead of UTC".
 
-  setenv("TZ", "UTC+2", true);
+  SetTZEnvVariable("UTC+2");
   EXPECT_EQ(GetTimezoneOffsetMins(), -2 * 60);
 
-  setenv("TZ", "UTC-2", true);
+  SetTZEnvVariable("UTC-2");
   EXPECT_EQ(GetTimezoneOffsetMins(), 2 * 60);
 
-  setenv("TZ", "UTC-07:45", true);
+  SetTZEnvVariable("UTC-07:45");
   EXPECT_EQ(GetTimezoneOffsetMins(), 7 * 60 + 45);
 }
 
