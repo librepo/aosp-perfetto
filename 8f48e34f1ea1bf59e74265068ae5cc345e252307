@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "8f48e34f1ea1bf59e74265068ae5cc345e252307",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b9a62fe_352af53f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-10-16T15:25:07Z",
+      "side": 1,
+      "message": "LGTM, but you\u0027ll also need someone for owner approval.",
+      "revId": "8f48e34f1ea1bf59e74265068ae5cc345e252307",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
