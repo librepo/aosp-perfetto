@@ -1,0 +1,235 @@
+// Copyright (C) 2023 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+import m from 'mithril';
+
+import {duration, Time, time} from '../../base/time';
+import {exists} from '../../base/utils';
+import {LONG, LONG_NULL, NUM, STR} from '../../common/query_result';
+import {raf} from '../../core/raf_scheduler';
+import {
+  BottomTab,
+  bottomTabRegistry,
+  NewBottomTabArgs,
+} from '../../frontend/bottom_tab';
+import {
+  GenericSliceDetailsTabConfig,
+} from '../../frontend/generic_slice_details_tab';
+import {sqlValueToString} from '../../frontend/sql_utils';
+import {Timestamp} from '../../frontend/widgets/timestamp';
+import {Anchor} from '../../widgets/anchor';
+import {DetailsShell} from '../../widgets/details_shell';
+import {DurationWidget} from '../../widgets/duration';
+import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
+import {Section} from '../../widgets/section';
+import {SqlRef} from '../../widgets/sql_ref';
+import {dictToTreeNodes, Tree} from '../../widgets/tree';
+
+interface PageLoadMetrics {
+  url: string;
+  navigationId: number;
+  fcpDuration?: duration;
+  lcpDuration?: duration;
+}
+
+enum CriticalUserJourneyType {
+  UNKNOWN = 'Unknown',
+  PAGE_LOAD = 'PageLoad',
+}
+
+function convertToCriticalUserJourneyType(cujType: string):
+    CriticalUserJourneyType {
+  switch (cujType) {
+    case CriticalUserJourneyType.PAGE_LOAD:
+      return CriticalUserJourneyType.PAGE_LOAD;
+    default:
+      return CriticalUserJourneyType.UNKNOWN;
+  }
+}
+
+interface Data {
+  name: string;
+  // Timestamp of the beginning of this slice in nanoseconds.
+  ts: time;
+  // Duration of this slice in nanoseconds.
+  dur: duration;
+  type: CriticalUserJourneyType;
+  // Metrics for |type| = CriticalUserJourney.PAGE_LOAD
+  pageLoadMetrics?: PageLoadMetrics;
+}
+
+export class CriticalUserInteractionDetailsPanel extends
+    BottomTab<GenericSliceDetailsTabConfig> {
+  static readonly kind = 'org.perfetto.CriticalUserInteractionDetailsPanel';
+  data: Data|undefined;
+  loaded = false;
+
+  static create(args: NewBottomTabArgs): CriticalUserInteractionDetailsPanel {
+    return new CriticalUserInteractionDetailsPanel(args);
+  }
+
+  constructor(args: NewBottomTabArgs) {
+    super(args);
+    this.loadData();
+  }
+
+  private async loadData() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        name,
+        ts,
+        dur,
+        type
+      FROM chrome_critical_user_interactions
+      WHERE id = ${this.config.id}`);
+
+    const iter = queryResult.firstRow({
+      name: STR,
+      ts: LONG,
+      dur: LONG,
+      type: STR,
+    });
+
+    this.data = {
+      name: iter.name,
+      ts: Time.fromRaw(iter.ts),
+      dur: iter.dur,
+      type: convertToCriticalUserJourneyType(iter.type),
+    };
+
+    await this.loadMetrics();
+
+    this.loaded = true;
+    raf.scheduleFullRedraw();
+  }
+
+  private async loadMetrics() {
+    if (exists(this.data)) {
+      switch (this.data.type) {
+        case CriticalUserJourneyType.PAGE_LOAD:
+          await this.loadPageLoadMetrics();
+          break;
+        default:
+          break;
+      }
+    }
+  }
+
+  private async loadPageLoadMetrics() {
+    if (exists(this.data)) {
+      const queryResult = await this.engine.query(`
+      SELECT
+        navigation_id AS navigationId,
+        url,
+        fcp_duration AS fcpDuration,
+        lcp_duration AS lcpDuration
+      FROM chrome_page_loads
+      WHERE navigation_id = ${this.config.id}`);
+
+      const iter = queryResult.firstRow({
+        navigationId: NUM,
+        url: STR,
+        fcpDuration: LONG_NULL,
+        lcpDuration: LONG_NULL,
+      });
+
+      this.data.pageLoadMetrics = {
+        navigationId: iter.navigationId,
+        url: iter.url,
+      };
+
+      if (exists(iter.fcpDuration)) {
+        this.data.pageLoadMetrics.fcpDuration = iter.fcpDuration;
+      }
+
+      if (exists(iter.lcpDuration)) {
+        this.data.pageLoadMetrics.lcpDuration = iter.lcpDuration;
+      }
+    }
+  }
+
+  private renderDetailsDictionary(): m.Child[] {
+    const details: {[key: string]: m.Child} = {};
+    if (exists(this.data)) {
+      details['Name'] = sqlValueToString(this.data.name);
+      details['Timestamp'] = m(Timestamp, {ts: this.data.ts});
+      details['Duration'] = m(DurationWidget, {dur: this.data.dur});
+      details['SQL ID'] =
+          m(SqlRef,
+            {table: 'chrome_critical_user_interactions', id: this.config.id});
+    }
+
+    return dictToTreeNodes(details);
+  }
+
+  private renderMetricsDictionary(): m.Child[] {
+    const metrics: {[key: string]: m.Child} = {};
+    if (exists(this.data)) {
+      if (exists(this.data.pageLoadMetrics)) {
+        metrics['Navigation ID'] = this.data.pageLoadMetrics.navigationId;
+        const url = this.data.pageLoadMetrics.url;
+        metrics['URL'] =
+            m(Anchor, {href: url, target: '_blank', icon: 'open_in_new'}, url);
+        if (exists(this.data.pageLoadMetrics.fcpDuration)) {
+          metrics['FCP Duration'] =
+              m(DurationWidget, {dur: this.data.pageLoadMetrics.fcpDuration});
+        }
+
+        if (exists(this.data.pageLoadMetrics.lcpDuration)) {
+          metrics['LCP Duration'] =
+              m(DurationWidget, {dur: this.data.pageLoadMetrics.lcpDuration});
+        }
+      }
+    }
+
+    return dictToTreeNodes(metrics);
+  }
+
+  viewTab() {
+    if (this.data === undefined) {
+      return m('h2', 'Loading');
+    }
+
+    return m(
+        DetailsShell,
+        {
+          title: this.getTitle(),
+        },
+        m(GridLayout,
+          m(
+              GridLayoutColumn,
+              m(
+                  Section,
+                  {title: 'Details'},
+                  m(Tree, this.renderDetailsDictionary()),
+                  ),
+              ),
+          m(GridLayoutColumn,
+            m(
+                Section,
+                {title: 'Metrics'},
+                m(Tree, this.renderMetricsDictionary()),
+                ))));
+  }
+
+  getTitle(): string {
+    return this.config.title;
+  }
+
+  isLoading() {
+    return !this.loaded;
+  }
+}
+
+bottomTabRegistry.register(CriticalUserInteractionDetailsPanel);

@@ -35,6 +35,7 @@ from diff_tests.atrace.tests_error_handling import AtraceErrorHandling
 from diff_tests.camera.tests import Camera
 from diff_tests.chrome.tests import Chrome
 from diff_tests.chrome.tests_args import ChromeArgs
+from diff_tests.chrome.tests_chrome_critical_user_interactions import ChromeCriticalUserInteractions
 from diff_tests.chrome.tests_memory_snapshots import ChromeMemorySnapshots
 from diff_tests.chrome.tests_processes import ChromeProcesses
 from diff_tests.chrome.tests_rail_modes import ChromeRailModes
@@ -108,6 +109,7 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *Atrace(index_path, 'atrace', 'Atrace').fetch(),
       *AtraceErrorHandling(index_path, 'atrace', 'AtraceErrorHandling').fetch(),
       *Camera(index_path, 'camera', 'Camera').fetch(),
+      *ChromeCriticalUserInteractions(index_path, 'chrome', 'ChromeCriticalUserInteractions').fetch(),
       *ChromeScrollJank(index_path, 'chrome', 'ChromeScrollJank').fetch(),
       *ChromeTouchGesture(index_path, 'chrome', 'ChromeTouchGesture').fetch(),
       *ChromeMemorySnapshots(index_path, 'chrome',
