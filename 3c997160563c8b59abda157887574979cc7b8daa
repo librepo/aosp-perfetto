@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93d6ecf0_574e51fc",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-16T13:10:05Z",
+      "side": 1,
+      "message": "I expect that it will be only a minority of folks who actually create tables here, imo — most of the folks will just import a bunch of stuff, so I\u0027m not too worried about this.",
+      "parentUuid": "03afe918_02f7486e",
+      "range": {
+        "startLine": 244,
+        "startChar": 26,
+        "endLine": 244,
+        "endChar": 36
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baa92b10_c6270645",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 1
