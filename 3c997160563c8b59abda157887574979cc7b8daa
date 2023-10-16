@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03afe918_02f7486e",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-16T13:03:08Z",
+      "side": 1,
+      "message": "I did initially do this but then I was worried people would forget to add the clean up code. Forcing them to either explicitly put NullDisposable seemed like a way to avoid this.",
+      "parentUuid": "ac7caf40_c9ac7103",
+      "range": {
+        "startLine": 244,
+        "startChar": 26,
+        "endLine": 244,
+        "endChar": 36
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "baa92b10_c6270645",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 1
