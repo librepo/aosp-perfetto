@@ -14,10 +14,10 @@
 
 import {ColumnDef, ThreadStateExtra} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
-import {pluginManager} from '../../common/plugins';
 import {NUM, NUM_NULL, STR_NULL} from '../../common/query_result';
 import {Area, Sorting} from '../../common/state';
 import {translateState} from '../../common/thread_state';
+import {trackManager} from '../../common/track_manager';
 import {globals} from '../../frontend/globals';
 import {THREAD_STATE_TRACK_KIND} from '../../tracks/thread_state';
 
@@ -32,7 +32,7 @@ export class ThreadAggregationController extends AggregationController {
       const track = globals.state.tracks[trackId];
       // Track will be undefined for track groups.
       if (track?.uri) {
-        const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+        const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
         if (trackInfo?.kind === THREAD_STATE_TRACK_KIND) {
           trackInfo.utid && this.utids.push(trackInfo.utid);
         }

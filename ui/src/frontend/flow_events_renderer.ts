@@ -13,8 +13,8 @@
 // limitations under the License.
 
 import {time} from '../base/time';
-import {pluginManager} from '../common/plugins';
 import {TrackState} from '../common/state';
+import {trackManager} from '../common/track_manager';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
@@ -62,7 +62,7 @@ function hasTrackGroupId(obj: {}): obj is {trackGroupId: string} {
 }
 
 function getTrackIds(track: TrackState): number[] {
-  const trackDesc = pluginManager.resolveTrackInfo(track.uri);
+  const trackDesc = trackManager.resolveTrackDescriptor(track.uri);
   return trackDesc?.trackIds ?? [];
 }
 
@@ -85,7 +85,7 @@ export class FlowEventsRendererArgs {
       // Register new "plugin track" ids
       const trackState = globals.state.tracks[panel.attrs.id];
       if (trackState.uri) {
-        const trackInfo = pluginManager.resolveTrackInfo(trackState.uri);
+        const trackInfo = trackManager.resolveTrackDescriptor(trackState.uri);
         if (trackInfo?.trackIds) {
           for (const trackId of trackInfo.trackIds) {
             this.trackIdToTrackPanel.set(trackId, {panel: panel.state, yStart});

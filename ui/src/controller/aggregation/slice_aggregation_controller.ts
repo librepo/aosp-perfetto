@@ -14,8 +14,8 @@
 
 import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
-import {pluginManager} from '../../common/plugins';
 import {Area, Sorting} from '../../common/state';
+import {trackManager} from '../../common/track_manager';
 import {globals} from '../../frontend/globals';
 import {ASYNC_SLICE_TRACK_KIND} from '../../tracks/async_slices';
 import {SLICE_TRACK_KIND} from '../../tracks/chrome_slices';
@@ -28,7 +28,7 @@ export function getSelectedTrackIds(area: Area): number[] {
     const track = globals.state.tracks[trackId];
     // Track will be undefined for track groups.
     if (track?.uri !== undefined) {
-      const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+      const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
       if (trackInfo?.kind === SLICE_TRACK_KIND) {
         trackInfo.trackIds && selectedTrackIds.push(...trackInfo.trackIds);
       }

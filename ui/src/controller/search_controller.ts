@@ -23,11 +23,11 @@ import {
 } from '../base/time';
 import {exists} from '../base/utils';
 import {Engine} from '../common/engine';
-import {pluginManager} from '../common/plugins';
 import {LONG, NUM, STR} from '../common/query_result';
 import {escapeSearchQuery} from '../common/query_utils';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {OmniboxState} from '../common/state';
+import {trackManager} from '../common/track_manager';
 import {globals} from '../frontend/globals';
 import {publishSearch, publishSearchResult} from '../frontend/publish';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices';
@@ -203,7 +203,7 @@ export class SearchController extends Controller<'main'> {
     const cpuToTrackId = new Map();
     for (const track of Object.values(globals.state.tracks)) {
       if (exists(track?.uri)) {
-        const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+        const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
         if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
           const cpu = trackInfo?.cpu;
           cpu && cpuToTrackId.set(cpu, track.id);
@@ -284,7 +284,7 @@ export class SearchController extends Controller<'main'> {
       } else if (it.source === 'log') {
         const logTracks =
             Object.values(globals.state.tracks).filter((track) => {
-              const trackDesc = pluginManager.resolveTrackInfo(track.uri);
+              const trackDesc = trackManager.resolveTrackDescriptor(track.uri);
               return (trackDesc && trackDesc.kind === 'AndroidLogTrack');
             });
         if (logTracks.length > 0) {

@@ -26,9 +26,9 @@ import {
   PERF_SAMPLES_KEY,
   SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY,
 } from '../common/flamegraph_util';
-import {pluginManager} from '../common/plugins';
 import {NUM, STR} from '../common/query_result';
 import {CallsiteInfo, FlamegraphState, ProfileType} from '../common/state';
+import {trackManager} from '../common/track_manager';
 import {FlamegraphDetails, globals} from '../frontend/globals';
 import {publishFlamegraphDetails} from '../frontend/publish';
 import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../tracks/perf_samples_profile';
@@ -131,7 +131,7 @@ export class FlamegraphController extends Controller<'main'> {
       for (const trackId of area.tracks) {
         const track = globals.state.tracks[trackId];
         if (track?.uri) {
-          const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+          const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
           if (trackInfo?.kind === PERF_SAMPLES_PROFILE_TRACK_KIND) {
             trackInfo.upid && upids.push(trackInfo.upid);
           }

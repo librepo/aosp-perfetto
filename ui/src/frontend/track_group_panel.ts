@@ -18,13 +18,13 @@ import m from 'mithril';
 import {assertExists} from '../base/logging';
 import {Icons} from '../base/semantic_icons';
 import {Actions} from '../common/actions';
-import {pluginManager} from '../common/plugins';
 import {
   getContainingTrackId,
   TrackGroupState,
   TrackState,
 } from '../common/state';
-import {Migrate, Track, TrackContext} from '../public';
+import {trackManager} from '../common/track_manager';
+import {Track} from '../public';
 
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
@@ -50,27 +50,6 @@ export class TrackGroupPanel extends Panel<Attrs> {
     this.trackGroupId = attrs.trackGroupId;
   }
 
-  private tryLoadTrack() {
-    const trackId = this.trackGroupId;
-    const trackState = this.summaryTrackState;
-
-    const {id, uri} = trackState;
-
-    const ctx: TrackContext = {
-      trackInstanceId: id,
-      mountStore: <T>(migrate: Migrate<T>) => {
-        const {store, state} = globals;
-        const migratedState = migrate(state.trackGroups[trackId].state);
-        store.edit((draft) => {
-          draft.trackGroups[trackId].state = migratedState;
-        });
-        return store.createProxy<T>(['trackGroups', trackId, 'state']);
-      },
-    };
-
-    this.summaryTrack = pluginManager.createTrack(uri, ctx);
-  }
-
   get trackGroupState(): TrackGroupState {
     return assertExists(globals.state.trackGroups[this.trackGroupId]);
   }
@@ -80,9 +59,8 @@ export class TrackGroupPanel extends Panel<Attrs> {
   }
 
   view({attrs}: m.CVnode<Attrs>) {
-    if (!this.summaryTrack) {
-      this.tryLoadTrack();
-    }
+    const {id, uri} = this.summaryTrackState;
+    this.summaryTrack = trackManager.resolveTrack(uri, id);
 
     const collapsed = this.trackGroupState.collapsed;
     let name = this.trackGroupState.name;
@@ -190,13 +168,6 @@ export class TrackGroupPanel extends Panel<Attrs> {
     }
     if (this.summaryTrack !== undefined) {
       this.summaryTrack.onFullRedraw();
-    }
-  }
-
-  onremove() {
-    if (this.summaryTrack !== undefined) {
-      this.summaryTrack.onDestroy();
-      this.summaryTrack = undefined;
     }
   }
 

@@ -55,6 +55,7 @@ import {
   PendingDeeplinkState,
   ProfileType,
 } from '../common/state';
+import {trackManager} from '../common/track_manager';
 import {resetEngineWorker, WasmEngineProxy} from '../common/wasm_engine_proxy';
 import {BottomTabList} from '../frontend/bottom_tab';
 import {
@@ -357,6 +358,7 @@ export class TraceController extends Controller<States> {
 
   onDestroy() {
     pluginManager.onTraceClose();
+    trackManager.dropAll();
     globals.engines.delete(this.engineId);
   }
 

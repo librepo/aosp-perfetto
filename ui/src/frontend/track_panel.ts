@@ -19,10 +19,10 @@ import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
 import {duration, Span, time} from '../base/time';
 import {Actions} from '../common/actions';
-import {pluginManager} from '../common/plugins';
 import {TrackState} from '../common/state';
+import {trackManager} from '../common/track_manager';
 import {raf} from '../core/raf_scheduler';
-import {Migrate, Track, TrackContext} from '../public';
+import {Track} from '../public';
 
 import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -78,7 +78,7 @@ class TrackChip implements m.ClassComponent<TrackChipAttrs> {
 
 export function renderChips({uri}: TrackState) {
   const tagElements: m.Children = [];
-  const trackInfo = pluginManager.resolveTrackInfo(uri);
+  const trackInfo = trackManager.resolveTrackDescriptor(uri);
   const tags = trackInfo?.tags;
   tags?.metric && tagElements.push(m(TrackChip, {text: 'metric'}));
   tags?.debuggable && tagElements.push(m(TrackChip, {text: 'debuggable'}));
@@ -343,36 +343,11 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   private track: Track|undefined;
   private trackState: TrackState|undefined;
 
-  private tryLoadTrack(vnode: m.CVnode<TrackPanelAttrs>) {
-    const trackId = vnode.attrs.id;
-    const trackState = globals.state.tracks[trackId];
-
-    if (!trackState) return;
-
-    const {id, uri} = trackState;
-
-    const trackCtx: TrackContext = {
-      trackInstanceId: id,
-      mountStore: <T>(migrate: Migrate<T>) => {
-        const {store, state} = globals;
-        const migratedState = migrate(state.tracks[trackId].state);
-        globals.store.edit((draft) => {
-          draft.tracks[trackId].state = migratedState;
-        });
-        return store.createProxy<T>(['tracks', trackId, 'state']);
-      },
-    };
-
-    this.track = pluginManager.createTrack(uri, trackCtx);
-
-    this.track?.onCreate();
-    this.trackState = trackState;
-  }
-
   view(vnode: m.CVnode<TrackPanelAttrs>) {
-    if (!this.track) {
-      this.tryLoadTrack(vnode);
-    }
+    const trackId = vnode.attrs.id;
+    this.trackState = globals.state.tracks[trackId];
+    const {id, uri} = this.trackState;
+    this.track = trackManager.resolveTrack(uri, id);
 
     if (this.track === undefined || this.trackState === undefined) {
       return m('div', 'No such track');
@@ -389,13 +364,6 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   onupdate() {
     if (this.track !== undefined) {
       this.track.onFullRedraw();
-    }
-  }
-
-  onremove() {
-    if (this.track !== undefined) {
-      this.track.onDestroy();
-      this.track = undefined;
     }
   }
 
