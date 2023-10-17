@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bae0f098_2834b163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-17T12:40:53Z",
+      "side": 1,
+      "message": "I took the liberty of making a small tweak to s/WIN32/PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)/ to be consistent with the codebase.",
+      "revId": "07257763aae0734007636311e2767e82f7e0d5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
