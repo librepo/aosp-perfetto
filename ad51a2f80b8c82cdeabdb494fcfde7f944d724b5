@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "daaa127c_addc6bb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-17T13:10:06Z",
+      "side": 1,
+      "message": "Based on the TreeHugger failure\n\n```\nexternal/protobuf/src: warning: directory does not exist.\ngoogle/protobuf/descriptor.proto: File not found.\nprotos/perfetto/metrics/custom_options.proto:19:1: Import \"google/protobuf/descriptor.proto\" was not found or had errors.\n```\n\nit looks like we might need to do add special support for google/protobuf/descriptor.proto. gen_bazel does this [here](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/tools/gen_bazel;l\u003d440;drc\u003dde3b25d4ccfc933911964ae105aa61afb6c7580f)\n\nOther than that, LGTM, thanks!",
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "129947a8_d1c9b1ed",
         "filename": "tools/gen_android_bp",
         "patchSetId": 4
