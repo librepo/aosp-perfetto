@@ -16,6 +16,23 @@
       "message": "I have made an additional change to remove the need to add `--proto_path\u003dtools/src/external/perfetto` to the genrule cmd. The `tools/src` prefix is an internal Soong implementation detail, so we should avoid adding it to Android.bp files if possible.",
       "revId": "648926e8e0d96bf36f3c7b6405abfba0d471c7dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d6581a0_3afff038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-17T21:38:21Z",
+      "side": 1,
+      "message": "I am not sure why I am getting a -1 from Perfetto CI",
+      "revId": "648926e8e0d96bf36f3c7b6405abfba0d471c7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
