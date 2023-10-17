@@ -1,14 +1,17 @@
 
-¨
+»
 2protos/perfetto/metrics/android/android_boot.protoperfetto.protos"p
 ProcessStateDurations
 	total_dur (RtotalDur:
-uninterruptible_sleep_dur (RuninterruptibleSleepDur"î
+uninterruptible_sleep_dur (RuninterruptibleSleepDur";
+LauncherColdStartup$
+cold_start_dur (RcoldStartDur"Ä
 AndroidBootMetric^
 system_server_durations (2&.perfetto.protos.ProcessStateDurationsRsystemServerDurationsU
 systemui_durations (2&.perfetto.protos.ProcessStateDurationsRsystemuiDurationsU
 launcher_durations (2&.perfetto.protos.ProcessStateDurationsRlauncherDurationsK
-gms_durations (2&.perfetto.protos.ProcessStateDurationsRgmsDurations
+gms_durations (2&.perfetto.protos.ProcessStateDurationsRgmsDurationsT
+launcher_cold_start (2$.perfetto.protos.LauncherColdStartupRlauncherColdStart
 Ò
 6protos/perfetto/metrics/android/process_metadata.protoperfetto.protos"†
 AndroidProcessMetadata
