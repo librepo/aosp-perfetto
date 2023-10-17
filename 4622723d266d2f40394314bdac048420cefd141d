@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44e858e1_0c082696",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:33:15Z",
+      "side": 1,
+      "message": "Sorry my bad. We should remove this.",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 17
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cf17257_c1150c64",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:33:15Z",
+      "side": 1,
+      "message": "Should we bump state version?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9492de44_ea07b661",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:33:15Z",
+      "side": 1,
+      "message": "nit: remove",
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ba1b88_9b198643",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:33:15Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d03fcc_2699f4b9",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:33:15Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07cfd19b_8eb539c1",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:33:15Z",
+      "side": 1,
+      "message": "Is this all old?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
