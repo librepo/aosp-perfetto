@@ -49,6 +49,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2bf7000_09dba008",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:36:20Z",
+      "side": 1,
+      "message": "We can remove this one level up also I guess",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9492de44_ea07b661",
         "filename": "ui/src/frontend/track.ts",
         "patchSetId": 4
@@ -128,6 +151,29 @@
         "startChar": 0,
         "endLine": 119,
         "endChar": 15
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "328ff5ed_9706f0b8",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T13:36:20Z",
+      "side": 1,
+      "message": "Sorry my bad again. Lets remove.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 70
       },
       "revId": "4622723d266d2f40394314bdac048420cefd141d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
