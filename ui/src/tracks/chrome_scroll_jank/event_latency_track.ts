@@ -188,8 +188,6 @@ export async function addLatencyTracks(engine: Engine):
   await engine.query(tableDefSql);
 
   result.tracksToAdd.push({
-    id: uuidv4(),
-    engineId: engine.id,
     kind: EventLatencyTrack.kind,
     trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
     name: 'Chrome Scroll Input Latencies',

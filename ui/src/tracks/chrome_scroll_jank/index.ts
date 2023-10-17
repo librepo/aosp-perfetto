@@ -21,11 +21,12 @@ import {ObjectById} from '../../common/state';
 import {
   Plugin,
   PluginContext,
+  PluginContextTrace,
   PluginDescriptor,
   PrimaryTrackSortKey,
 } from '../../public';
 import {CustomSqlDetailsPanelConfig} from '../custom_sql_table_slices';
-import {NULL_TRACK_KIND} from '../null_track';
+import {NULL_TRACK_URI} from '../null_track';
 
 import {ChromeTasksScrollJankTrack} from './chrome_tasks_scroll_jank_track';
 import {addLatencyTracks, EventLatencyTrack} from './event_latency_track';
@@ -33,7 +34,11 @@ import {
   addScrollJankV3ScrollTrack,
   ScrollJankV3Track,
 } from './scroll_jank_v3_track';
-import {addTopLevelScrollTrack, TopLevelScrollTrack} from './scroll_track';
+import {
+  addTopLevelScrollTrack,
+  CHROME_TOPLEVEL_SCROLLS_KIND,
+  TopLevelScrollTrack
+} from './scroll_track';
 
 export const ENABLE_CHROME_SCROLL_JANK_PLUGIN = featureFlags.register({
   id: 'enableChromeScrollJankPlugin',
@@ -110,35 +115,25 @@ export async function getScrollJankTracks(engine: Engine):
     tracksToAdd: [],
   };
 
-  const summaryTrackId = uuidv4();
+  const scrolls = await addTopLevelScrollTrack(engine);
+  result.tracksToAdd = result.tracksToAdd.concat(scrolls.tracksToAdd);
 
+  const janks = await addScrollJankV3ScrollTrack(engine);
+  result.tracksToAdd = result.tracksToAdd.concat(janks.tracksToAdd);
+
+  const eventLatencies = await addLatencyTracks(engine);
+  result.tracksToAdd = result.tracksToAdd.concat(eventLatencies.tracksToAdd);
+
+  const summaryTrackId = uuidv4();
   result.tracksToAdd.push({
-    engineId: engine.id,
-    kind: NULL_TRACK_KIND,
+    uri: NULL_TRACK_URI,
     trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
-    name: ``,
+    name: '',  // TODO(stevegolton): We should probably put some name here.
     trackGroup: undefined,
-    config: {},
     id: summaryTrackId,
   });
 
-  const scrolls = addTopLevelScrollTrack(engine);
-  for (const scroll of (await scrolls).tracksToAdd) {
-    result.tracksToAdd.push(scroll);
-  }
-
-  const janks = addScrollJankV3ScrollTrack(engine);
-  for (const jank of (await janks).tracksToAdd) {
-    result.tracksToAdd.push(jank);
-  }
-
-  const eventLatencies = addLatencyTracks(engine);
-  for (const eventLatency of (await eventLatencies).tracksToAdd) {
-    result.tracksToAdd.push(eventLatency);
-  }
-
   const addTrackGroup = Actions.addTrackGroup({
-    engineId: engine.id,
     name: 'Chrome Scroll Jank',
     id: SCROLL_JANK_GROUP_ID,
     collapsed: false,
@@ -151,10 +146,47 @@ export async function getScrollJankTracks(engine: Engine):
 
 class ChromeScrollJankPlugin implements Plugin {
   onActivate(ctx: PluginContext): void {
-    ctx.LEGACY_registerTrack(ChromeTasksScrollJankTrack);
     ctx.LEGACY_registerTrack(EventLatencyTrack);
     ctx.LEGACY_registerTrack(ScrollJankV3Track);
-    ctx.LEGACY_registerTrack(TopLevelScrollTrack);
+  }
+
+  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    await this.addChromeScrollJankTrack(ctx);
+    await this.addTopLevelScrollTrack(ctx);
+  }
+
+  private async addChromeScrollJankTrack(ctx: PluginContextTrace):
+      Promise<void> {
+    ctx.addTrack({
+      uri: 'perfetto.ChromeScrollJank',
+      displayName: 'Scroll Jank causes - long tasks',
+      kind: ChromeTasksScrollJankTrack.kind,
+      track: ({trackInstanceId}) => {
+        return new ChromeTasksScrollJankTrack({
+          engine: ctx.engine,
+          trackId: trackInstanceId,
+        });
+      },
+    });
+  }
+
+  private async addTopLevelScrollTrack(ctx: PluginContextTrace): Promise<void> {
+    await ctx.engine.query(`
+      INCLUDE PERFETTO MODULE chrome.chrome_scrolls;
+      INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_offsets;
+    `);
+
+    ctx.addTrack({
+      uri: 'perfetto.ChromeScrollJank#toplevelScrolls',
+      displayName: 'Chrome Scrolls',
+      kind: CHROME_TOPLEVEL_SCROLLS_KIND,
+      track: ({trackInstanceId}) => {
+        return new TopLevelScrollTrack({
+          engine: ctx.engine,
+          trackId: trackInstanceId,
+        });
+      },
+    });
   }
 }
 

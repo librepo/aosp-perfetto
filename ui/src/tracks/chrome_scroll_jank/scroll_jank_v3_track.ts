@@ -12,8 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {v4 as uuidv4} from 'uuid';
-
 import {
   getColorForSlice,
 } from '../../common/colorizer';
@@ -133,12 +131,9 @@ export async function addScrollJankV3ScrollTrack(engine: Engine):
       `INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_intervals`);
 
   result.tracksToAdd.push({
-    id: uuidv4(),
-    engineId: engine.id,
     kind: ScrollJankV3Track.kind,
     trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
     name: 'Chrome Scroll Janks',
-    config: {},
     trackGroup: SCROLL_JANK_GROUP_ID,
   });
 

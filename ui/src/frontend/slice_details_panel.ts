@@ -13,6 +13,8 @@
 // limitations under the License.
 
 import m from 'mithril';
+import {pluginManager} from 'src/common/plugins';
+import {THREAD_STATE_TRACK_KIND} from 'src/tracks/thread_state';
 
 import {Actions} from '../common/actions';
 import {translateState} from '../common/thread_state';
@@ -206,8 +208,10 @@ export class SliceDetailsPanel extends SlicePanel {
 
     let trackId: string|number|undefined;
     for (const track of Object.values(globals.state.tracks)) {
-      if (track.kind === 'ThreadStateTrack' &&
-          (track.config as {utid: number}).utid === threadInfo.utid) {
+      const trackDesc = pluginManager.resolveTrackInfo(track.uri);
+      // TODO(stevegolton): Handle v2.
+      if (trackDesc && trackDesc.kind === THREAD_STATE_TRACK_KIND &&
+          trackDesc.utid === threadInfo.utid) {
         trackId = track.id;
       }
     }
