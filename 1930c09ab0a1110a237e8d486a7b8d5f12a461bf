@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10f5540_b14385c9",
+        "filename": "ui/src/tracks/annotation/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7994265_4d6397dc",
+      "range": {
+        "startLine": 44,
+        "startChar": 10,
+        "endLine": 44,
+        "endChar": 21
+      },
+      "revId": "1930c09ab0a1110a237e8d486a7b8d5f12a461bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7713c9_309233be",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-17T12:53:51Z",
       "side": 1,
       "message": "nit: it",
+      "range": {
+        "startLine": 50,
+        "startChar": 10,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "1930c09ab0a1110a237e8d486a7b8d5f12a461bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "230ac4f2_58d9c7a4",
+        "filename": "ui/src/tracks/annotation/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:21:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7713c9_309233be",
       "range": {
         "startLine": 50,
         "startChar": 10,
