@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "514e949d_97dfdbf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-17T11:12:44Z",
+      "side": 1,
+      "message": "See delta between PS1 (original) and PS2 (changes)",
+      "revId": "fe6137c59a4cbcdd60a38617cce28b886091670e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
