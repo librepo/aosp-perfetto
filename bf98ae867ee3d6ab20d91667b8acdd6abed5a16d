@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7848b092_86f14915",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-17T18:11:50Z",
+      "side": 1,
+      "message": "Sami, was there a reason we made this lazy originally? I don\u0027t see a big problem with setting this to eager, given it\u0027s a rather simple config...",
+      "revId": "bf98ae867ee3d6ab20d91667b8acdd6abed5a16d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
