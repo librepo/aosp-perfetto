@@ -16,6 +16,23 @@
       "message": "I took the liberty of making a small tweak to s/WIN32/PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)/ to be consistent with the codebase.",
       "revId": "07257763aae0734007636311e2767e82f7e0d5ca",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0512c8e0_79a4484c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-17T13:30:22Z",
+      "side": 1,
+      "message": "I guess we should also change \":\" with os.pathsep in \n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/python/tools/heap_profile.py;l\u003d494;drc\u003d4bb2b228c94818f731c6f3d2a8867122c75b1b7c",
+      "revId": "07257763aae0734007636311e2767e82f7e0d5ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
