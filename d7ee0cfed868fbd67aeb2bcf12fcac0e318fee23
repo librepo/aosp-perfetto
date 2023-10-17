@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5650fb4e_e83cc1f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-17T08:16:58Z",
+      "side": 1,
+      "message": "Re-running presubmits due to rebase/merge conflict.",
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
