@@ -171,6 +171,13 @@ export interface TrackContext {
   // when the permalink was shared, which might be from an old version of this
   // track.
   mountStore<State>(migrate: Migrate<State>): Store<State>;
+
+  // The track descriptor associated with this track.
+  trackDesc: TrackDescriptor;
+
+  // The track implementation.
+  // TODO(stevegolton): Try to find a way to make this non-optional.
+  track?: Track;
 }
 
 export interface Track {

@@ -27,8 +27,6 @@ import {
   PluginContextTrace,
   PluginDescriptor,
   Store,
-  Track,
-  TrackContext,
   TrackDescriptor,
   TrackInstanceDescriptor,
   Viewer,
@@ -36,6 +34,7 @@ import {
 
 import {Engine} from './engine';
 import {Registry} from './registry';
+import {trackManager} from './track_manager';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -284,20 +283,6 @@ export class PluginManager {
       }
     });
   }
-
-  // Look up track into for a given track's URI.
-  // Returns |undefined| if no track can be found.
-  resolveTrackInfo(uri: string): TrackDescriptor|undefined {
-    return this.trackRegistry.get(uri);
-  }
-
-  // Create a new plugin track object from its URI.
-  // Returns undefined if no such track is registered.
-  createTrack(uri: string, trackCtx: TrackContext): Track|undefined {
-    const trackInfo = pluginManager.trackRegistry.get(uri);
-    return trackInfo && trackInfo.track(trackCtx);
-  }
-
   private doPluginTraceLoad(
       pluginDetails: PluginDetails, engine: Engine, pluginId: string): void {
     const {plugin, context} = pluginDetails;
@@ -307,7 +292,7 @@ export class PluginManager {
     const traceCtx = new TracePluginContextImpl(
         context,
         engineProxy,
-        this.trackRegistry,
+        trackManager.staticTracks,
         this.suggestedTracks,
         this.commandRegistry);
     pluginDetails.traceContext = traceCtx;

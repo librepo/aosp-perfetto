@@ -14,8 +14,8 @@
 
 import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
-import {pluginManager} from '../../common/plugins';
 import {Area, Sorting} from '../../common/state';
+import {trackManager} from '../../common/track_manager';
 import {globals} from '../../frontend/globals';
 import {CPU_SLICE_TRACK_KIND} from '../../tracks/cpu_slices';
 
@@ -29,7 +29,7 @@ export class CpuByProcessAggregationController extends AggregationController {
     for (const trackId of area.tracks) {
       const track = globals.state.tracks[trackId];
       if (track?.uri) {
-        const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+        const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
         if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
           trackInfo.cpu && selectedCpus.push(trackInfo.cpu);
         }

@@ -23,9 +23,9 @@ import {
 import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {EngineProxy} from '../common/engine';
-import {pluginManager} from '../common/plugins';
 import {LONG, NUM, NUM_NULL, STR_NULL} from '../common/query_result';
 import {translateState} from '../common/thread_state';
+import {trackManager} from '../common/track_manager';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
 import {Anchor} from '../widgets/anchor';
@@ -146,7 +146,7 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
   let trackId: string|undefined;
   for (const track of Object.values(globals.state.tracks)) {
     if (exists(track?.uri)) {
-      const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+      const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
       if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
         if (trackInfo?.cpu === cpu) {
           trackId = track.id;
@@ -180,7 +180,7 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
           onclick: () => {
             let trackId: string|number|undefined;
             for (const track of Object.values(globals.state.tracks)) {
-              const trackDesc = pluginManager.resolveTrackInfo(track.uri);
+              const trackDesc = trackManager.resolveTrackDescriptor(track.uri);
               // TODO(stevegolton): Handle v2.
               if (trackDesc && trackDesc.kind === THREAD_STATE_TRACK_KIND &&
                   trackDesc.utid === vnode.attrs.utid) {

@@ -18,6 +18,7 @@ import {clamp} from '../base/math_utils';
 import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {featureFlags} from '../common/feature_flags';
+import {trackManager} from '../common/track_manager';
 import {raf} from '../core/raf_scheduler';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
@@ -219,6 +220,10 @@ class TraceViewer implements m.ClassComponent {
         raf.scheduleFullRedraw();
       },
     });
+  }
+
+  onupdate() {
+    trackManager.flushTracks();
   }
 
   onremove() {

@@ -47,7 +47,6 @@ import {
   traceEventEnd,
   TraceEventScope,
 } from './metatracing';
-import {pluginManager} from './plugins';
 import {
   AdbRecordingTarget,
   Area,
@@ -75,6 +74,7 @@ import {
   UtidToTrackSortKey,
   VisibleState,
 } from './state';
+import {trackManager} from './track_manager';
 
 export const DEBUG_SLICE_TRACK_KIND = 'dev.perfetto.DebugSliceTrack';
 export const DEBUG_COUNTER_TRACK_KIND = 'dev.perfetto.DebugCounterTrack';
@@ -224,7 +224,7 @@ export const StateActions = {
     if (exists(uri)) {
       // If track is a new "plugin" type track (i.e. it has a uri), resolve the
       // track ids from through the pluginManager.
-      const trackInfo = pluginManager.resolveTrackInfo(uri);
+      const trackInfo = trackManager.resolveTrackDescriptor(uri);
       if (trackInfo?.trackIds) {
         for (const trackId of trackInfo.trackIds) {
           setUiTrackId(trackId, uiTrackId);

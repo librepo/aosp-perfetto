@@ -14,8 +14,8 @@
 
 import {ColumnDef} from '../../common/aggregation_data';
 import {Engine} from '../../common/engine';
-import {pluginManager} from '../../common/plugins';
 import {Area, Sorting} from '../../common/state';
+import {trackManager} from '../../common/track_manager';
 import {globals} from '../../frontend/globals';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../../tracks/actual_frames';
 
@@ -30,7 +30,7 @@ export class FrameAggregationController extends AggregationController {
       const track = globals.state.tracks[trackId];
       // Track will be undefined for track groups.
       if (track?.uri !== undefined) {
-        const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+        const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
         if (trackInfo?.kind === ACTUAL_FRAMES_SLICE_TRACK_KIND) {
           trackInfo.trackIds && selectedSqlTrackIds.push(...trackInfo.trackIds);
         }

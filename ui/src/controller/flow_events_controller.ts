@@ -15,9 +15,9 @@
 import {Time} from '../base/time';
 import {Engine} from '../common/engine';
 import {featureFlags} from '../common/feature_flags';
-import {pluginManager} from '../common/plugins';
 import {LONG, NUM, STR_NULL} from '../common/query_result';
 import {Area} from '../common/state';
+import {trackManager} from '../common/track_manager';
 import {Flow, globals} from '../frontend/globals';
 import {publishConnectedFlows, publishSelectedFlows} from '../frontend/publish';
 import {asSliceSqlId} from '../frontend/sql_types';
@@ -231,7 +231,7 @@ export class FlowEventsController extends Controller<'main'> {
       // anything if there is only one TP track in this async track. In
       // that case experimental_slice_layout is just an expensive way
       // to find out depth === layout_depth.
-      const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+      const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
       const trackIds = trackInfo?.trackIds;
       if (trackIds === undefined || trackIds.length <= 1) {
         uiTrackIdToInfo.set(uiTrackId, null);
@@ -375,7 +375,7 @@ export class FlowEventsController extends Controller<'main'> {
     for (const uiTrackId of area.tracks) {
       const track = globals.state.tracks[uiTrackId];
       if (track?.uri !== undefined) {
-        const trackInfo = pluginManager.resolveTrackInfo(track.uri);
+        const trackInfo = trackManager.resolveTrackDescriptor(track.uri);
         const kind = trackInfo?.kind;
         if (kind === SLICE_TRACK_KIND ||
             kind === ACTUAL_FRAMES_SLICE_TRACK_KIND) {
