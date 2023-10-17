@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "163bd26d_13eb4722",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-17T14:11:56Z",
+      "side": 1,
+      "message": "WDYT about including `source` in this name (to make it clear that this expression serves as a data source for this table)?\n\n`getSqlSourceExpression` or `getSourceSql` or `getSqlSource` or `getSqlSource`.\n\n(btw, I\u0027ve just realised that at some point in the future we would be able to just return the EventSet here).",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "744538fc7e8e59271067c4612713d68f81d8b0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
