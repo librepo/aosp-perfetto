@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b787f53_33896e2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-17T09:28:50Z",
+      "side": 1,
+      "message": "Also Bug: 304495403 I guess",
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1de31dbf_306601dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-17T09:28:50Z",
+      "side": 1,
+      "message": "Thank you so much for doing this!",
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "129947a8_d1c9b1ed",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-17T09:28:50Z",
+      "side": 1,
+      "message": "Nit: two genrules and one filegroup, right?",
+      "range": {
+        "startLine": 737,
+        "startChar": 14,
+        "endLine": 737,
+        "endChar": 19
+      },
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd363e94_4b075589",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-17T09:28:50Z",
+      "side": 1,
+      "message": "Could we use the filegroup here to avoid repeating the list of .proto files?",
+      "range": {
+        "startLine": 765,
+        "startChar": 6,
+        "endLine": 765,
+        "endChar": 59
+      },
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
