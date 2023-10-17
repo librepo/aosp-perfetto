@@ -22,6 +22,30 @@
       },
       "revId": "744538fc7e8e59271067c4612713d68f81d8b0f8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dfc311f_95497664",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-17T14:21:38Z",
+      "side": 1,
+      "message": "Done. Yes this is my cunning plan in the end :P\n\n(First going to make it so tracks have just two APIs to implement:\n- getSqlExpression() -\u003e for rendering\n- EventSet -\u003e everything else (selection, aggregration, flow rendering, etc)\n\n...but once we get to that point it should be easy to fold the two paths into one single one).",
+      "parentUuid": "163bd26d_13eb4722",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "744538fc7e8e59271067c4612713d68f81d8b0f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
