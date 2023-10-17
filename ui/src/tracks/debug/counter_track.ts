@@ -49,7 +49,8 @@ export class DebugCounterTrack extends
       this.getCounterContextMenu(),
       m(TrackButton, {
         action: () => {
-          globals.dispatch(Actions.removeDebugTrack({trackId: this.trackId}));
+          globals.dispatch(
+              Actions.removeTracks({trackInstanceIds: [this.trackId]}));
         },
         i: 'close',
         tooltip: 'Close',
