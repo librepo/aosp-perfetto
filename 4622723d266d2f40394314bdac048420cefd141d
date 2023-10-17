@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05acd3c7_076da403",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44e858e1_0c082696",
+      "range": {
+        "startLine": 219,
+        "startChar": 0,
+        "endLine": 219,
+        "endChar": 17
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7cf17257_c1150c64",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-17T13:33:15Z",
       "side": 1,
       "message": "Should we bump state version?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 32
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "933ac8d4_c8dc8329",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cf17257_c1150c64",
       "range": {
         "startLine": 126,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3febed19_3e67028e",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2bf7000_09dba008",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 13
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9492de44_ea07b661",
@@ -87,6 +159,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d37a055_578b2363",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9492de44_ea07b661",
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47ba1b88_9b198643",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-10-17T13:33:15Z",
       "side": 1,
       "message": "nit: remove?",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4ee2820_f433e22f",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47ba1b88_9b198643",
       "range": {
         "startLine": 68,
         "startChar": 0,
@@ -133,6 +247,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18bd3c6f_1685becd",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46d03fcc_2699f4b9",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 6
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07cfd19b_8eb539c1",
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69dfe929_d75779b1",
+        "filename": "ui/src/frontend/track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Yes, all tracks that inherit from `TrackBase` are new implicitly `frontendOnly` now so this branch would never run.",
+      "parentUuid": "07cfd19b_8eb539c1",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "328ff5ed_9706f0b8",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-10-17T13:36:20Z",
       "side": 1,
       "message": "Sorry my bad again. Lets remove.",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 70
+      },
+      "revId": "4622723d266d2f40394314bdac048420cefd141d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e5fcf1f_7259b282",
+        "filename": "ui/src/frontend/track_group_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-17T13:50:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "328ff5ed_9706f0b8",
       "range": {
         "startLine": 79,
         "startChar": 0,
