@@ -108,7 +108,7 @@ export class VisualisedArgsTrack extends ChromeSliceTrack {
 
 class VisualisedArgsPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
-  async onTraceLoad(ctx: PluginContextTrace<undefined>): Promise<void> {
+  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     ctx.addTrack({
       uri: VISUALISED_ARGS_SLICE_TRACK_URI,
       displayName: 'Visualised Args',

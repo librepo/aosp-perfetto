@@ -83,7 +83,7 @@ export async function decideTracks(engine: Engine):
 class ScreenshotsPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
-  async onTraceLoad(ctx: PluginContextTrace<undefined>): Promise<void> {
+  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     ctx.addTrack({
       uri: 'perfetto.Screenshots',
       displayName: 'Screenshots',
