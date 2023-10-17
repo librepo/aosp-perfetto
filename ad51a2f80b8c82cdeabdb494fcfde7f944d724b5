@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "adbef679_92d0ba83",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-17T18:29:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b787f53_33896e2d",
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "1de31dbf_306601dd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d607fd8e_d9bda383",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-17T18:29:01Z",
+      "side": 1,
+      "message": "Thanks for pointing out the missing descriptor.proto file. I have replicated the special-casing from `gen_bazel` to `gen_android_bp`",
+      "parentUuid": "daaa127c_addc6bb4",
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "129947a8_d1c9b1ed",
@@ -75,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c53bb4_2c2fd525",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-17T18:29:01Z",
+      "side": 1,
+      "message": "Good catch, I have updated this.",
+      "parentUuid": "129947a8_d1c9b1ed",
+      "range": {
+        "startLine": 737,
+        "startChar": 14,
+        "endLine": 737,
+        "endChar": 19
+      },
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd363e94_4b075589",
@@ -88,6 +148,30 @@
       "writtenOn": "2023-10-17T09:28:50Z",
       "side": 1,
       "message": "Could we use the filegroup here to avoid repeating the list of .proto files?",
+      "range": {
+        "startLine": 765,
+        "startChar": 6,
+        "endLine": 765,
+        "endChar": 59
+      },
+      "revId": "ad51a2f80b8c82cdeabdb494fcfde7f944d724b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "982852be_25b2505b",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 4
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1878380
+      },
+      "writtenOn": "2023-10-17T18:29:01Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, done. It does require some special-casing here to prevent a .proto file from being included twice https://cs.android.com/android/_/android/platform/external/perfetto/+/main:tools/gen_android_bp;l\u003d1019-1022;drc\u003d4315836c2e5f8dd8046b09198f7714cca462266d;bpv\u003d1;bpt\u003d0",
+      "parentUuid": "dd363e94_4b075589",
       "range": {
         "startLine": 765,
         "startChar": 6,
