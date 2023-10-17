@@ -138,11 +138,18 @@ message ProcessStateDurations {
   optional int64 uninterruptible_sleep_dur = 3;
 }
 
+// Launcher related boot metrics.
+message LauncherBootMetrics {
+  //  reports cold start time of NexusLauncher
+  optional int64 cold_start_dur = 1;
+}
+
 message AndroidBootMetric {
   optional ProcessStateDurations system_server_durations = 1;
   optional ProcessStateDurations systemui_durations = 2;
   optional ProcessStateDurations launcher_durations = 3;
   optional ProcessStateDurations gms_durations = 4;
+  optional LauncherBootMetrics launcher_cold_start = 5;
 }
 
 // End of protos/perfetto/metrics/android/android_boot.proto
