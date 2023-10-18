@@ -20,12 +20,15 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/base/time.h"
 #include "perfetto/ext/ipc/host.h"
 #include "perfetto/ext/ipc/service.h"
 #include "perfetto/ext/tracing/core/commit_data_request.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/ipc/producer_port.gen.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include "src/tracing/ipc/shared_memory_windows.h"
@@ -401,6 +404,51 @@ void ProducerIPCService::Sync(const protos::gen::SyncRequest&,
     pending_resp.Resolve(ipc::AsyncResult<protos::gen::SyncResponse>::Create());
   };
   producer->service_endpoint->Sync(callback);
+}
+
+void ProducerIPCService::SyncClock(const protos::gen::SyncClockRequest&,
+                                   DeferredSyncClockResponse resp) {
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  if (!producer) {
+    PERFETTO_DLOG("Producer invoked SyncClock() before InitializeConnection()");
+    return resp.Reject();
+  }
+
+  auto async_resp = ipc::AsyncResult<protos::gen::SyncClockResponse>::Create();
+  struct {
+    clockid_t id;
+    protos::pbzero::BuiltinClock type;
+    struct timespec ts;
+  } clocks[] = {
+      {CLOCK_BOOTTIME, protos::pbzero::BUILTIN_CLOCK_BOOTTIME, {0, 0}},
+      {CLOCK_REALTIME, protos::pbzero::BUILTIN_CLOCK_REALTIME, {0, 0}},
+  };
+  // First snapshot all the clocks as atomically as we can.
+  for (auto& clock : clocks) {
+    if (clock_gettime(clock.id, &clock.ts) == -1) {
+      PERFETTO_DLOG("clock_gettime failed for clock %d", clock.id);
+      continue;
+    }
+
+    auto* clock_proto = async_resp->mutable_sync_clock()->add_clocks();
+    clock_proto->set_clock_id(static_cast<uint32_t>(clock.id));
+    clock_proto->set_timestamp(
+        static_cast<uint64_t>(base::FromPosixTimespec(clock.ts).count()));
+  }
+
+  resp.Resolve(std::move(async_resp));
+}
+
+void ProducerIPCService::UpdateSyncClockResults(
+    const protos::gen::UpdateSyncClockResultsRequest&,
+    DeferredUpdateSyncClockResultResponse resp) {
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  if (!producer) {
+    PERFETTO_DLOG(
+        "Producer invoked UpdateSyncClockResults() before "
+        "InitializeConnection()");
+    return resp.Reject();
+  }
 }
 
 ////////////////////////////////////////////////////////////////////////////////

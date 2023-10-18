@@ -21,6 +21,8 @@
 #include <vector>
 
 #include "perfetto/ext/base/unix_socket.h"
+#include "perfetto/ext/tracing/core/producer.h"
+#include "perfetto/ext/tracing/core/tracing_service.h"
 #include "src/traced_relay/socket_relay_handler.h"
 
 namespace perfetto {
@@ -28,6 +30,35 @@ namespace perfetto {
 namespace base {
 class TaskRunner;
 }  // namespace base.
+
+class RelayServiceProducer : public Producer {
+ public:
+  RelayServiceProducer(const char* socket_name, base::TaskRunner* task_runner);
+  ~RelayServiceProducer() override;
+  void OnConnect() override {}
+  void OnDisconnect() override {}
+  void SetupDataSource(DataSourceInstanceID, const DataSourceConfig&) override {
+  }
+  void StartDataSource(DataSourceInstanceID, const DataSourceConfig&) override {
+  }
+  void StopDataSource(DataSourceInstanceID) override {}
+  void OnTracingSetup() override {}
+  void Flush(FlushRequestID,
+             const DataSourceInstanceID*,
+             size_t,
+             FlushFlags) override {}
+  void ClearIncrementalState(const DataSourceInstanceID* /*data_source_ids*/,
+                             size_t /*num_data_sources*/) override {}
+
+ private:
+  void Run();
+  void OnSyncClockResponse(const protos::gen::SyncClockResponse& resp);
+
+  base::TaskRunner* task_runner_;
+  std::unique_ptr<TracingService::ProducerEndpoint> producer_endpoint_;
+  std::unique_ptr<protos::gen::UpdateSyncClockResultsRequest>
+      sync_results_request_;
+};
 
 // A class for relaying the producer data between the local producers and the
 // remote tracing service.
@@ -68,6 +99,7 @@ class RelayService : public base::UnixSocket::EventListener {
   std::vector<PendingConnection> pending_connections_;
 
   SocketRelayHandler socket_relay_handler_;
+  std::unique_ptr<RelayServiceProducer> relay_service_producer_;
 };
 
 }  // namespace perfetto

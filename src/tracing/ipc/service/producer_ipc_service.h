@@ -72,6 +72,11 @@ class ProducerIPCService : public protos::gen::ProducerPort {
   void Sync(const protos::gen::SyncRequest&, DeferredSyncResponse) override;
   void OnClientDisconnected() override;
 
+  void SyncClock(const protos::gen::SyncClockRequest&,
+                 DeferredSyncClockResponse) override;
+  void UpdateSyncClockResults(const protos::gen::UpdateSyncClockResultsRequest&,
+                              DeferredUpdateSyncClockResultResponse) override;
+
  private:
   // Acts like a Producer with the core Service business logic (which doesn't
   // know anything about the remote transport), but all it does is proxying

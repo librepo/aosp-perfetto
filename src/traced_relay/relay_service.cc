@@ -16,18 +16,114 @@
 
 #include "src/traced_relay/relay_service.h"
 #include <memory>
+#include <unordered_map>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
+#include "perfetto/base/time.h"
 #include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/tracing/ipc/producer_ipc_client.h"
+#include "protos/perfetto/common/builtin_clock.pbzero.h"
+#include "protos/perfetto/ipc/producer_port.gen.h"
 #include "protos/perfetto/ipc/wire_protocol.gen.h"
 #include "src/ipc/buffered_frame_deserializer.h"
 #include "src/traced_relay/socket_relay_handler.h"
+#include "src/tracing/core/in_process_shared_memory.h"
+#include "src/tracing/ipc/producer/producer_ipc_client_impl.h"
 
 using ::perfetto::protos::gen::IPCFrame;
 
 namespace perfetto {
+
+// TODO(chinglinyu):
+// Implement the data source for periodic ping-pong.
+//   * What clocks to snapshot
+//   * Snapshot intervals.
+// Implement the tsc data source.
+
+RelayServiceProducer::~RelayServiceProducer() = default;
+RelayServiceProducer::RelayServiceProducer(const char* client_socket_name,
+                                           base::TaskRunner* task_runner)
+    : task_runner_(task_runner) {
+  auto shm = InProcessSharedMemory::Create();
+  auto shm_arbiter = SharedMemoryArbiter::CreateUnboundInstance(
+      shm.get(), 4096, SharedMemoryABI::ShmemMode::kShmemEmulation);
+
+  producer_endpoint_ = ProducerIPCClient::Connect(client_socket_name, this,
+                                                  "RelayService", task_runner);
+
+  Run();
+}
+
+static void PopulateSyncClock(protos::gen::SyncClock& sync_clock) {
+  struct {
+    clockid_t id;
+    protos::pbzero::BuiltinClock type;
+    struct timespec ts;
+  } clocks[] = {
+      {CLOCK_BOOTTIME, protos::pbzero::BUILTIN_CLOCK_BOOTTIME, {0, 0}},
+      {CLOCK_REALTIME, protos::pbzero::BUILTIN_CLOCK_REALTIME, {0, 0}},
+  };
+  // First snapshot all the clocks as atomically as we can.
+  //
+  for (auto& clock : clocks) {
+    if (clock_gettime(clock.id, &clock.ts) == -1) {
+      PERFETTO_DLOG("clock_gettime failed for clock %d", clock.id);
+      continue;
+    }
+
+    auto* clock_proto = sync_clock.add_clocks();
+    clock_proto->set_clock_id(static_cast<uint32_t>(clock.id));
+    clock_proto->set_timestamp(
+        static_cast<uint64_t>(base::FromPosixTimespec(clock.ts).count()));
+  }
+}
+
+void RelayServiceProducer::Run() {
+  if (!sync_results_request_)
+    sync_results_request_ =
+        std::make_unique<protos::gen::UpdateSyncClockResultsRequest>();
+  PopulateSyncClock(*sync_results_request_->add_guest_clock_snapshots());
+
+  // FIXME Sync clock.
+  protos::gen::SyncClockRequest request;
+  ProducerEndpoint::SyncClockCallback callback =
+      [this](const protos::gen::SyncClockResponse& resp) {
+        this->OnSyncClockResponse(resp);
+      };
+
+  auto* client = static_cast<ProducerIPCClientImpl*>(producer_endpoint_.get());
+  client->SyncClock(request, std::move(callback));
+}
+
+void RelayServiceProducer::OnSyncClockResponse(
+    const protos::gen::SyncClockResponse& resp) {
+  PopulateSyncClock(*sync_results_request_->add_guest_clock_snapshots());
+  auto& sync_clock = resp.sync_clock();
+  *sync_results_request_->add_host_clock_snapshots() = sync_clock;
+
+  PERFETTO_LOG("========================");
+  std::unordered_map<uint32_t, uint64_t> prev_ts;
+  for (auto& guest_clocks : sync_results_request_->guest_clock_snapshots()) {
+    for (auto& guest_clock : guest_clocks.clocks()) {
+      PERFETTO_LOG("guest clock id: %u, timestamp: %lu, delta: %lu",
+                   guest_clock.clock_id(), guest_clock.timestamp(),
+                   guest_clock.timestamp() - prev_ts[guest_clock.clock_id()]);
+      prev_ts[guest_clock.clock_id()] = guest_clock.timestamp();
+    }
+  }
+
+  for (auto& host_clocks : sync_results_request_->host_clock_snapshots()) {
+    for (auto& host_clock : host_clocks.clocks()) {
+      PERFETTO_LOG("host clock id: %u, timestamp: %lu ", host_clock.clock_id(),
+                   host_clock.timestamp());
+    }
+  }
+
+  // FIXME use weakptr.
+  task_runner_->PostDelayedTask([this]() { Run(); }, 1000);
+}
 
 RelayService::RelayService(base::TaskRunner* task_runner)
     : task_runner_(task_runner) {}
@@ -47,6 +143,9 @@ void RelayService::Start(const char* listening_socket_name,
   // Save |client_socket_name| for opening new client connection to remote
   // service when a local producer connects.
   client_socket_name_ = client_socket_name;
+
+  relay_service_producer_ =
+      std::make_unique<RelayServiceProducer>(client_socket_name, task_runner_);
 }
 
 void RelayService::OnNewIncomingConnection(

@@ -103,6 +103,14 @@ service ProducerPort {
   // The data_source_descriptor.name cannot be changed.
   rpc UpdateDataSource(UpdateDataSourceRequest)
       returns (UpdateDataSourceResponse) {}
+
+  // Synchronize the clocks with a guest. This is used for multi-machine tracing
+  // with a VM guest or a remote machine. The client may make consecutive calls
+  // of this method to get better results.
+  rpc SyncClock(SyncClockRequest) returns (SyncClockResponse) {}
+
+  rpc UpdateSyncClockResults(UpdateSyncClockResultsRequest)
+      returns (UpdateSyncClockResultResponse) {}
 }
 
 // Arguments for rpc InitializeConnection().
@@ -350,3 +358,28 @@ message GetAsyncCommandResponse {
 // Arguments for rpc Sync().
 message SyncRequest {}
 message SyncResponse {}
+
+// Common message for SyncClock()
+message SyncClock {
+  message Clock {
+    optional uint32 clock_id = 1;
+    optional uint64 timestamp = 2;
+  }
+
+  repeated Clock clocks = 1;
+}
+
+message SyncClockRequest {
+  optional SyncClock sync_clock = 1;
+}
+
+message SyncClockResponse {
+  optional SyncClock sync_clock = 1;
+}
+
+message UpdateSyncClockResultsRequest {
+  repeated SyncClock guest_clock_snapshots = 1;
+  repeated SyncClock host_clock_snapshots = 2;
+}
+
+message UpdateSyncClockResultResponse {}

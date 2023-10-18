@@ -32,6 +32,7 @@
 #include "perfetto/ext/tracing/core/trace_writer.h"
 #include "perfetto/tracing/core/data_source_config.h"
 #include "perfetto/tracing/core/data_source_descriptor.h"
+#include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/core/trace_config.h"
 #include "src/tracing/core/in_process_shared_memory.h"
 
@@ -555,6 +556,22 @@ void ProducerIPCClientImpl::Sync(std::function<void()> callback) {
     callback();
   });
   producer_port_->Sync(protos::gen::SyncRequest(), std::move(resp));
+}
+
+void ProducerIPCClientImpl::SyncClock(
+    const SyncClockRequest& sync_clock_request,
+    SyncClockCallback callback) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  SyncClockResponse resp;
+  if (!connected_) {
+    return callback(resp);
+  }
+
+  ipc::Deferred<protos::gen::SyncClockResponse> async_resp;
+  async_resp.Bind([callback](ipc::AsyncResult<SyncClockResponse> resp) {
+    callback(*resp);
+  });
+  producer_port_->SyncClock(sync_clock_request, std::move(async_resp), -1);
 }
 
 std::unique_ptr<TraceWriter> ProducerIPCClientImpl::CreateTraceWriter(
