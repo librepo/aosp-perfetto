@@ -153,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aea6ad6_b56d714e",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-18T15:34:00Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "baa92b10_c6270645",
+      "range": {
+        "startLine": 247,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 38
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a58ed81_a7870ac7",
@@ -176,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab4e0e6d_bed05040",
+        "filename": "ui/src/tracks/chrome_scroll_jank/chrome_tasks_scroll_jank_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-18T15:34:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a58ed81_a7870ac7",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45da552e_bf4cbdcf",
@@ -189,6 +237,30 @@
       "writtenOn": "2023-10-12T14:59:58Z",
       "side": 1,
       "message": "I think that we can move this into the getSqlExpression as well, I don\u0027t think that we would need a table?",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4b1ddb_f6d9d49d",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-18T15:34:00Z",
+      "side": 1,
+      "message": "As I understand this one we canot since we use the tableName as part of the whole details panel thing (see onSliceClick)",
+      "parentUuid": "45da552e_bf4cbdcf",
       "range": {
         "startLine": 64,
         "startChar": 4,
