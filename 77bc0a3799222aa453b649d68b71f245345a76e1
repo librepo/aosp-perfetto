@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57aa30c_f6ed2c9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-18T10:01:29Z",
+      "side": 1,
+      "message": "Hi Primiano, I\u0027d like your feedback on this refactoring. Why we want this refactor can be seen in the next CL in this chain: aosp/2717034\n\nThe only thing that I don\u0027t have a good answer for is: this degenerates struct ClientInfo: it contains only on monotonic ID that is not emitted in the trace packet. Should we just use ClientInfo instead?\n\nAnd we may have some alternative names to \u0027ClientIdentities\u0027 if we decide to separate from ClientInfo 😊",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
