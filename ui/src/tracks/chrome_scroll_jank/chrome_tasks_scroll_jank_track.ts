@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Disposable, DisposableCallback} from '../../base/disposable';
 import {Engine} from '../../common/engine';
 import {NUM} from '../../common/query_result';
 import {InThreadTrackSortKey} from '../../common/state';
@@ -40,13 +41,27 @@ export class ChromeTasksScrollJankTrack extends
     return new ChromeTasksScrollJankTrack(args);
   }
 
-  async initSqlTable(tableName: string) {
+  private readonly tableName;
+
+  constructor(args: NewTrackArgs) {
+    super(args);
+    this.tableName = `browseruithreadlongtasks_${uuidv4()}`;
+  }
+
+  async onInit(): Promise<Disposable> {
     await this.engine.query(`
-create view ${tableName} as
+create view ${this.tableName} as
 select s2.ts, s2.dur, s2.id, 0 as depth, s1.full_name as name
 from chrome_tasks_delaying_input_processing s1
 join slice s2 on s2.id=s1.slice_id
     `);
+    return DisposableCallback.from(() => {
+      this.engine.query(`DROP VIEW ${this.tableName}`);
+    });
+  }
+
+  getSqlSource(): string {
+    return `SELECT * FROM ${this.tableName}`;
   }
 }
 export type GetTrackGroupUuidFn = (utid: number, upid: number|null) => string;
