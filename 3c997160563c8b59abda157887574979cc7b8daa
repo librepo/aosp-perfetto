@@ -269,6 +269,30 @@
       },
       "revId": "3c997160563c8b59abda157887574979cc7b8daa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c715ae9b_35e99904",
+        "filename": "ui/src/tracks/custom_sql_table_slices/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-18T16:44:46Z",
+      "side": 1,
+      "message": "We should be able to use config.sqlTableName there, but let\u0027s leave this for a follow-up.",
+      "parentUuid": "8a4b1ddb_f6d9d49d",
+      "range": {
+        "startLine": 64,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 3
+      },
+      "revId": "3c997160563c8b59abda157887574979cc7b8daa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
