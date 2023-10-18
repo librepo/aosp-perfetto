@@ -33,6 +33,41 @@
       "message": "I am not sure why I am getting a -1 from Perfetto CI",
       "revId": "648926e8e0d96bf36f3c7b6405abfba0d471c7dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0557824_0cf71e54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-18T13:01:53Z",
+      "side": 1,
+      "message": "Thanks a lot for taking care of this!",
+      "revId": "648926e8e0d96bf36f3c7b6405abfba0d471c7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "535ff7c7_305afe66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-18T13:01:53Z",
+      "side": 1,
+      "message": "Sorry, it\u0027s completely unrelated to your cl, just a flaky test. We can ignore it, Perfetto CI doesn\u0027t block submission.",
+      "parentUuid": "5d6581a0_3afff038",
+      "revId": "648926e8e0d96bf36f3c7b6405abfba0d471c7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
