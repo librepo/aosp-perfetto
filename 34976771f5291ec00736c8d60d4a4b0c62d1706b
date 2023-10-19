@@ -22,6 +22,30 @@
       },
       "revId": "34976771f5291ec00736c8d60d4a4b0c62d1706b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf81de0_050a9e1c",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-10-19T16:10:46Z",
+      "side": 1,
+      "message": "In GN, the subdirectories are separate targets. At the moment the scroll_jank target is only depended on by the amalgamted sql target https://source.corp.google.com/piper///depot/google3/third_party/perfetto/BUILD;l\u003d2302 via a transitive dependency. The gen_bazel script reads the dependencies from the GN descriptor and generates the deps list - this will include the scroll_jank target even if we remove it from the bazel build file.\n\nI could modify the part of the script that generates this target and get it to ignore subdirectories of the chrome stdlib https://source.corp.google.com/piper///depot/google3/third_party/perfetto/tools/gen_bazel;l\u003d564. My only concern is that in the future, if other types of targets also depend on the stdlib, we will have the same issue again. So I thought it would be safer to leave the empty filegroup.\n\nIf it\u0027s unlikely that other targets will depend on the stdlib in the future, I\u0027d be happy to remove it. WDYT?",
+      "parentUuid": "ac961536_26814940",
+      "range": {
+        "startLine": 2225,
+        "startChar": 0,
+        "endLine": 2228,
+        "endChar": 1
+      },
+      "revId": "34976771f5291ec00736c8d60d4a4b0c62d1706b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

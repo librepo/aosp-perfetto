@@ -22,6 +22,30 @@
       },
       "revId": "c9e412dc573bbb787f5d7464c7bf227e5496241a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b40d7d8_d9cbefcf",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-10-19T16:10:46Z",
+      "side": 1,
+      "message": "I see, yes it would be good to separate out hardcoded elements like this. I will make the change.",
+      "parentUuid": "ec7e12a9_a9ad2f52",
+      "range": {
+        "startLine": 599,
+        "startChar": 2,
+        "endLine": 599,
+        "endChar": 74
+      },
+      "revId": "c9e412dc573bbb787f5d7464c7bf227e5496241a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
