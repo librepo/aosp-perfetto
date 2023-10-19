@@ -413,6 +413,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4313f745_72fe10bf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-19T14:10:52Z",
+      "side": 1,
+      "message": "My main concern here are not collisions between different Chrome instances, but between different interaction types: navigation_id is just an incrementing counter starting from 1, and i.e startups or keypresses are likely to have the same problem.\n\nSo I think we have two options here:\n1) implement a globally unique per-interaction counter. Probably the best way to achieve this would be to add a function to trace processor which would maintain a counter inside TP (e.g. `next_value(\"chrome_interactions\")`), so we can just call it.\n2) avoid having a globally unique id and index the interactions by `(type, per_type_id)`.\n\nNot sure which option is the best one, let me chat with Lalit to see how he feels about option 1.",
+      "parentUuid": "7e8735d3_3e21cb8c",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a4bcd0ab_519b7bda",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
         "patchSetId": 6
