@@ -16,6 +16,23 @@
       "message": "PTAL, thanks.",
       "revId": "39cd1108df8b9bb25183d23b4d1a915a477e7730",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6970c9a8_f5bbd3a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-19T16:34:43Z",
+      "side": 1,
+      "message": "lgtm for the immediate fix, but I think we should figure out a way to make this easier, as I expect that we would have a non-trivial number of tracks with the same use case.",
+      "revId": "39cd1108df8b9bb25183d23b4d1a915a477e7730",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
