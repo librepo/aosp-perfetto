@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac961536_26814940",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-10-19T15:34:42Z",
+      "side": 1,
+      "message": "Isn\u0027t this unneeded now that the glob for stdlib chrome is recursive? (and this has no srcs anymore)\n\nI see the comment in gen saying others need to relay on it existing but who and why?\n\nEvery time we add a new subdirectory do we need a new target here in perfetto repo? Should we just use the one so that perfetto doesn\u0027t need to be updated?",
+      "range": {
+        "startLine": 2225,
+        "startChar": 0,
+        "endLine": 2228,
+        "endChar": 1
+      },
+      "revId": "34976771f5291ec00736c8d60d4a4b0c62d1706b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
