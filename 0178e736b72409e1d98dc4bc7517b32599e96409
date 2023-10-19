@@ -26,6 +26,76 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed83150b_3be5f3e9",
+        "filename": "src/trace_processor/importers/proto/stack_profile_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:54:48Z",
+      "side": 1,
+      "message": "\u003e Or something like that. I\u0027d rather do this refactor in a separate patch, happy to start straight away as a child patch and block submitting this patch to figuring that out first.\n\nYes please let\u0027s do this, I really don\u0027t want this dependency stick around and this code is complicated enough that I don\u0027t want to land this without having a plan in place to untangle it.",
+      "parentUuid": "cd4a4be8_c9f6546c",
+      "range": {
+        "startLine": 193,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 7
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afd17ed8_53c71a95",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:54:48Z",
+      "side": 1,
+      "message": "You don\u0027t need to say this, this is an assumption made by pretty much *every* piece of parser code in trace processor 😊",
+      "range": {
+        "startLine": 71,
+        "startChar": 53,
+        "endLine": 75,
+        "endChar": 21
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72243368_a20893d4",
+        "filename": "src/trace_processor/importers/proto/v8_tracker_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:54:48Z",
+      "side": 1,
+      "message": "Here and below: remove this?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 24
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da79f195_41cdd610",
         "filename": "src/trace_processor/trace_processor_storage_impl.cc",
         "patchSetId": 1
@@ -49,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ede9bdbf_0bc170ca",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:54:48Z",
+      "side": 1,
+      "message": "\u003e More in general, what is the difference between storage_full and storage_minimal? Why are they needed?\n\nstorage_minimal/storage_full split exists for Chrome. storage_minimal is shipped as part of the Chrome release binary to do JSON conversion. Nothing should be in storage_minimal which is not strictly needed for JSON conversion.\n\nGiven that V8 parsing is not necessary for JSON conversion, we should not put V8 parsing in minimal.\n\n\u003e v8_tracker needs to live in storage_minimal. It cannot be added here.\n\nThis was a typo. I meant storage_full. Sorry for the confusion.",
+      "parentUuid": "da79f195_41cdd610",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 54
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "924c7c55_5662ee52",
         "filename": "src/trace_processor/types/trace_processor_context.h",
         "patchSetId": 1
@@ -60,6 +154,30 @@
       "writtenOn": "2023-10-16T09:07:25Z",
       "side": 1,
       "message": "From Lalit\u0027s comment in other cl\n\u003e This should be Destructible like below.\n\nSee other comment",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 40
+      },
+      "revId": "0178e736b72409e1d98dc4bc7517b32599e96409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9206297_c2bccaab",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:54:48Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "924c7c55_5662ee52",
       "range": {
         "startLine": 107,
         "startChar": 2,
