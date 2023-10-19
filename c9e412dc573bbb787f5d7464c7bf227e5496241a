@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec7e12a9_a9ad2f52",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-19T16:05:02Z",
+      "side": 1,
+      "message": "rather than specializing so deeply like this can we have a mechanism similar to additional_args of gen_android_bp, where we do something like\n\n```\nadditional_args \u003d {\n \u0027src_trace_processor_perfetto_sql_stdlib_chrome\u0027:  {\n    \u0027srcs\u0027: \u0027glob(**/*.sql)\u0027\n  }\n}\n```\n\nor something equivalent?",
+      "range": {
+        "startLine": 599,
+        "startChar": 2,
+        "endLine": 599,
+        "endChar": 74
+      },
+      "revId": "c9e412dc573bbb787f5d7464c7bf227e5496241a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
