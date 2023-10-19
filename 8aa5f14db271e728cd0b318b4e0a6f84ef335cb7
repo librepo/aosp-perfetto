@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18aeaeca_cd07d96e",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "nit: spelling",
+      "range": {
+        "startLine": 28,
+        "startChar": 58,
+        "endLine": 28,
+        "endChar": 66
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc699d0_388166de",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "nit: grammar",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75e0c90_c19bc6d6",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 3
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b57cec8_cc045c31",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "Below the stdlib includes",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ba3eec_ad7ad437",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "This needs to be above all of the Perfetto includes",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98507217_2e3cf48b",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "Here and below: It\u0027s very misleading to have a Lookup function which inserts into the table IMO. Can we call this something which makes clear that it does insertions.",
+      "range": {
+        "startLine": 288,
+        "startChar": 27,
+        "endLine": 288,
+        "endChar": 42
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cccbed11_389572d0",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "We should avoid pbzero in the headers.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e493ea5_6994c886",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "nit: please don\u0027t :: qualify anything: we don\u0027t do that in trace processor.",
+      "range": {
+        "startLine": 102,
+        "startChar": 25,
+        "endLine": 102,
+        "endChar": 37
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9d51da0_7d3d4a90",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-19T10:48:48Z",
+      "side": 1,
+      "message": "Here and below: this should be a a base::FlatHashMap.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 20
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
