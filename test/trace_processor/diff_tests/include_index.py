@@ -32,6 +32,7 @@ from diff_tests.android.tests_surfaceflinger_layers import SurfaceFlingerLayers
 from diff_tests.android.tests_surfaceflinger_transactions import SurfaceFlingerTransactions
 from diff_tests.chrome.tests import Chrome
 from diff_tests.chrome.tests_args import ChromeArgs
+from diff_tests.chrome.tests_chrome_critical_user_interactions import ChromeCriticalUserInteractions
 from diff_tests.chrome.tests_memory_snapshots import ChromeMemorySnapshots
 from diff_tests.chrome.tests_processes import ChromeProcesses
 from diff_tests.chrome.tests_rail_modes import ChromeRailModes
@@ -182,6 +183,7 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *Android(index_path, 'android', 'Android').fetch(),
       *AndroidBugreport(index_path, 'android', 'AndroidBugreport').fetch(),
       *AndroidGames(index_path, 'android', 'AndroidGames').fetch(),
+      *ChromeCriticalUserInteractions(index_path, 'chrome', 'ChromeCriticalUserInteractions').fetch(),
       *ChromeScrollJank(index_path, 'chrome', 'ChromeScrollJank').fetch(),
       *ChromeTouchGesture(index_path, 'chrome', 'ChromeTouchGesture').fetch(),
       *ChromeMemorySnapshots(index_path, 'chrome',
