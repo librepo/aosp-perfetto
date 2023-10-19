@@ -65,6 +65,8 @@ source_set("minimal") {
     "track_event_tokenizer.h",
     "track_event_tracker.cc",
     "track_event_tracker.h",
+    "v8_tracker.cc",
+    "v8_tracker.h",
   ]
   public_deps = [ ":proto_importer_module" ]
   deps = [
@@ -139,6 +141,8 @@ source_set("full") {
     "system_probes_parser.h",
     "translation_table_module.cc",
     "translation_table_module.h",
+    "v8_module.cc",
+    "v8_module.h",
     "vulkan_memory_tracker.cc",
     "vulkan_memory_tracker.h",
   ]
