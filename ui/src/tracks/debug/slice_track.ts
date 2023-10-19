@@ -16,7 +16,7 @@ import m from 'mithril';
 import {v4 as uuidv4} from 'uuid';
 
 import {Disposable} from '../../base/disposable';
-import {Actions, DEBUG_SLICE_TRACK_KIND} from '../../common/actions';
+import {Actions} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
 import {SCROLLING_TRACK_GROUP} from '../../common/state';
 import {globals} from '../../frontend/globals';
@@ -53,8 +53,6 @@ interface DebugTrackV2Types extends NamedSliceTrackTypes {
 }
 
 export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
-  static readonly kind = DEBUG_SLICE_TRACK_KIND;
-
   static create(args: NewTrackArgs) {
     return new DebugTrackV2(args);
   }

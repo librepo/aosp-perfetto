@@ -15,7 +15,7 @@
 import m from 'mithril';
 import {v4 as uuidv4} from 'uuid';
 
-import {Actions, DEBUG_COUNTER_TRACK_KIND} from '../../common/actions';
+import {Actions} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
 import {SCROLLING_TRACK_GROUP} from '../../common/state';
 import {BaseCounterTrack} from '../../frontend/base_counter_track';
@@ -39,8 +39,6 @@ export interface CounterDebugTrackConfig {
 
 export class DebugCounterTrack extends
     BaseCounterTrack<CounterDebugTrackConfig> {
-  static readonly kind = DEBUG_COUNTER_TRACK_KIND;
-
   static create(args: NewTrackArgs) {
     return new DebugCounterTrack(args);
   }

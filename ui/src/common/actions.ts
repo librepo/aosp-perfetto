@@ -76,9 +76,6 @@ import {
   VisibleState,
 } from './state';
 
-export const DEBUG_SLICE_TRACK_KIND = 'dev.perfetto.DebugSliceTrack';
-export const DEBUG_COUNTER_TRACK_KIND = 'dev.perfetto.DebugCounterTrack';
-
 type StateDraft = Draft<State>;
 
 export interface AddTrackArgs {
