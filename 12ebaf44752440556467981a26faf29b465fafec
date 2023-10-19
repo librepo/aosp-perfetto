@@ -16,6 +16,24 @@
       "message": "@hbolaria@google.com, what would the right bug to link here?",
       "revId": "12ebaf44752440556467981a26faf29b465fafec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "107d74b6_491dfb63",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-19T08:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17dc6e64_783f8897",
+      "revId": "12ebaf44752440556467981a26faf29b465fafec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
