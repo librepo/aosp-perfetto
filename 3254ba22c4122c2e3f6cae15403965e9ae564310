@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5e08b9_5bf42af1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Partial upload to address comments. Next upload to address plugin setup - after this I will add reviewers back to the attention set and update the presubmit-ready.",
+      "revId": "3254ba22c4122c2e3f6cae15403965e9ae564310",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

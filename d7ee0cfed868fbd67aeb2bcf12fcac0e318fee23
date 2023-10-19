@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f845813_f5179d1f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Sounds good! Importing chrome.interactions seems clear enough to me.",
+      "parentUuid": "8ee07211_82582210",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a647a183_09ea504d",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-17T16:32:35Z",
       "side": 1,
       "message": "Actually, let\u0027s separate those into multiple files? I expect that even page-load-related stuff will be pretty complex, so it feels prudent to add it to its own file (`chrome.page_loads`)?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 0
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73946fc3_180503bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a647a183_09ea504d",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd6b273_f69aac2e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97da16f8_4e6405e4",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7c2f1823_1af64d17",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-10-17T16:32:35Z",
       "side": 1,
       "message": "WDYT about adding the following columns:\n- `fcp` (duration)\n- `fcp_ts` (timestamp of the fcp).\n- `lcp` (duration)\n- `fcp_ts` (timestamp of the lcp).\n\n\nAlso, could we add web.dev/fcp and web.dev/lcp links to the comments?",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 23
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cb60b9c_b0ac0c01",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7c2f1823_1af64d17",
       "range": {
         "startLine": 26,
         "startChar": 11,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84a87174_02325c20",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e545ac5_d548ef69",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 64
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14fd7cf8_1ee436a5",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-10-17T16:32:35Z",
       "side": 1,
       "message": "`CREATE PERFETTO TABLE`",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "484c95eb_7a69cec2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14fd7cf8_1ee436a5",
       "range": {
         "startLine": 29,
         "startChar": 0,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7cc50a4_8eac1263",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Added a comment and created b/306300843 to add chrome_instance_id, thanks!\n\nI\u0027ve also referenced this on the associated chromium patch [here](https://chromium-review.googlesource.com/c/chromium/src/+/4931832/comments/86cfc69e_9de7c68d).",
+      "parentUuid": "b60425f8_7ed3c9ca",
+      "range": {
+        "startLine": 48,
+        "startChar": 1,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fad34fdb_b0387af4",
@@ -209,6 +377,30 @@
       "writtenOn": "2023-10-17T16:32:35Z",
       "side": 1,
       "message": "Hm, I\u0027m not quite sure what would be a good way to generate a globally unique name for all interactions. Maybe we would need a special helper function for those?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 22
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e8735d3_3e21cb8c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Since we\u0027ll likely need some combination of navigation id and chrome instance id, perhaps we can alway include chrome instance id, and some other unique identifier here?\n\nI\u0027ve added a helper function stub to chrome.page_loads and we can fill it out more once b/306300843 is implemented perhaps?",
+      "parentUuid": "fad34fdb_b0387af4",
       "range": {
         "startLine": 66,
         "startChar": 2,
@@ -242,6 +434,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b7961c_cf2f6751",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4bcd0ab_519b7bda",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 13
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f85b549b_c2a01556",
@@ -265,6 +481,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0208c13f_020c42ce",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f85b549b_c2a01556",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 55
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "92c0c232_6d07b0f8",
@@ -278,6 +518,30 @@
       "writtenOn": "2023-10-17T16:32:35Z",
       "side": 1,
       "message": "I think we should borrow the copy the scheme from `slice` and its subtables and use the name of the queryable subtable as a type, so `chrome_page_loads`?",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 11
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a2e9fd0_bb7da061",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/critical_user_interactions.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-19T11:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c0c232_6d07b0f8",
       "range": {
         "startLine": 70,
         "startChar": 3,
