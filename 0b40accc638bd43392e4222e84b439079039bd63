@@ -22,6 +22,30 @@
       },
       "revId": "0b40accc638bd43392e4222e84b439079039bd63",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7742a0_c31eb20f",
+        "filename": "protos/perfetto/metrics/android/android_boot.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-10-20T19:12:29Z",
+      "side": 1,
+      "message": "Done! Thank you very much for the review!",
+      "parentUuid": "2107ce83_12599666",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "0b40accc638bd43392e4222e84b439079039bd63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
