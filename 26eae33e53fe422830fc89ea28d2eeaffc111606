@@ -300,6 +300,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3eff70e_4dfeee2f",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-20T12:37:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f698816f_a8633a50",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "135c945e_baa6fbfa",
@@ -572,6 +596,30 @@
       "side": 1,
       "message": "Often the caller needs to jump forward to a specific place that was pointed from the file pointers. They shouldn\u0027t have to think of how it corresponds to current file offset I feel like",
       "parentUuid": "abfb8794_2fe2e829",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 3
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc5abebc_2c140c00",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-20T12:37:09Z",
+      "side": 1,
+      "message": "But then why expose current_file_offset below. Either the caller should care about offsets or not. Right now you\u0027re in some sort of purgatory where you\u0027re trying to deal with both.\n\nIMO it\u0027s actually clearer if the caller handles this (i.e. remove this function, keep current_file_offset). It\u0027s also one less corner case to have here.",
+      "parentUuid": "30e69e18_593de537",
       "range": {
         "startLine": 152,
         "startChar": 0,
@@ -913,6 +961,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "795d648f_8c05480d",
+        "filename": "src/trace_processor/importers/perf/perf_data_tracker.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-20T12:37:09Z",
+      "side": 1,
+      "message": "Absolutely not. If we\u0027re running TP in a pipeline or in BigTrace, this will crash the entire worker.",
+      "parentUuid": "91cb5497_330c4085",
+      "range": {
+        "startLine": 93,
+        "startChar": 12,
+        "endLine": 94,
+        "endChar": 63
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b2c26a4b_761cd708",
         "filename": "src/trace_processor/importers/perf/perf_data_tracker.cc",
         "patchSetId": 37
@@ -995,6 +1067,30 @@
       "side": 1,
       "message": "Should it? This is just a dcheck that I don\u0027t want to repeat too much. It is here as this is one of the nicer ways to debug the parser, as this check is one of the only places in which we can validate the number we read.",
       "parentUuid": "9e249fb7_13bcb193",
+      "range": {
+        "startLine": 139,
+        "startChar": 26,
+        "endLine": 141,
+        "endChar": 0
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0780a35_d419a14b",
+        "filename": "src/trace_processor/importers/perf/perf_data_tracker.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-20T12:37:09Z",
+      "side": 1,
+      "message": "I mean either we care about the vector size or we don\u0027t. This DCHECK feels very out of place as it\u0027s a) it\u0027s not clear why it exists b) it\u0027s not clear how you chose 1000 as a number",
+      "parentUuid": "6367ac45_939ad088",
       "range": {
         "startLine": 139,
         "startChar": 26,
