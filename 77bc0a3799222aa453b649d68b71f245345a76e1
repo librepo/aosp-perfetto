@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bcce083a_070f7c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-20T12:36:56Z",
+      "side": 1,
+      "message": "Mmmmh, I guess ClientInfo has to be in include/ext, because it\u0027s used by `include/perfetto/ext/ipc/service.h`\n\nI think it\u0027s fine to keep ClientInfo and ClientIdentity separate, they have different purposes. It\u0027s unfortunate that the name is so similar. I would say it\u0027s swapped: ClientInfo \"identifies\" a client, while ClientIdentity stores informations about a client. I can\u0027t come up with a better name, so LGTM, thanks!",
+      "parentUuid": "159514bb_472e3fc4",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c8a595_edc9bbde",
@@ -48,6 +66,47 @@
       "writtenOn": "2023-10-20T11:07:18Z",
       "side": 1,
       "message": "nit on the name: the plural seems a bit odd. Can this be ClientIdentity / client_identity.h?",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03abb7fd_1d4de927",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-20T12:36:56Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "f3c8a595_edc9bbde",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ff97c44_e4c5e10e",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-20T12:36:56Z",
+      "side": 1,
+      "message": "Can you please add a comment?\n\nhttps://google.github.io/styleguide/cppguide.html#Class_Comments",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
       "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -70,6 +129,76 @@
         "startChar": 1,
         "endLine": 45,
         "endChar": 2
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4157dee8_60efaef3",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-20T12:36:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure, this makes the type harder to handle.",
+      "parentUuid": "e78b4259_bd7729cb",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d471eb_7aa3c506",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-20T12:36:56Z",
+      "side": 1,
+      "message": "This should not be a reference",
+      "range": {
+        "startLine": 456,
+        "startChar": 32,
+        "endLine": 456,
+        "endChar": 33
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39aa5ade_a35b0356",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-20T12:36:56Z",
+      "side": 1,
+      "message": "Can we keep the const?",
+      "range": {
+        "startLine": 170,
+        "startChar": 26,
+        "endLine": 170,
+        "endChar": 27
       },
       "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
