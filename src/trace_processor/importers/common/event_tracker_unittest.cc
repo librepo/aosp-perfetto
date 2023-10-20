@@ -51,7 +51,8 @@ TEST_F(EventTrackerTest, CounterDuration) {
   int64_t timestamp = 100;
   StringId name_id = kNullStringId;
 
-  TrackId track = context.track_tracker->InternCpuCounterTrack(name_id, cpu);
+  TrackId track =
+      context.track_tracker->InternCpuCounterTrack(name_id, {cpu, 0});
   context.event_tracker->PushCounter(timestamp, 1000, track);
   context.event_tracker->PushCounter(timestamp + 1, 4000, track);
   context.event_tracker->PushCounter(timestamp + 3, 5000, track);

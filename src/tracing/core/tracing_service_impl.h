@@ -554,7 +554,6 @@ class TracingServiceImpl : public TracingService {
     // many entries as |config.buffers_size()|.
     std::vector<BufferID> buffers_index;
 
-    // TODO(chinglinyu): emit different sequence ids for different machines.
     std::map<std::tuple<base::MachineID, ProducerID, WriterID>,
              PacketSequenceID>
         packet_sequence_ids;

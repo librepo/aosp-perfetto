@@ -20,6 +20,7 @@
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
 #include "src/trace_processor/importers/ftrace/ftrace_tokenizer.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -32,6 +33,8 @@ FtraceModuleImpl::FtraceModuleImpl(TraceProcessorContext* context)
     : tokenizer_(context), parser_(context), context_(context) {
   RegisterForField(TracePacket::kFtraceEventsFieldNumber, context);
   RegisterForField(TracePacket::kFtraceStatsFieldNumber, context);
+  // FIXME(chinglinyu): remove context_ if we don't need it.
+  (void)context_;
 }
 
 ModuleResult FtraceModuleImpl::TokenizePacket(
@@ -40,10 +43,8 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
     int64_t /*packet_timestamp*/,
     PacketSequenceState* seq_state,
     uint32_t field_id) {
-  auto saved_machine_id = context_->current_machine_id;
-  context_->current_machine_id = decoder.machine_id();
-  auto reset_machine_id = base::OnScopeExit(
-      [&]() { context_->current_machine_id = saved_machine_id; });
+  // Propagate machine ID to PacketSequenceState.
+  seq_state->SetMachineID(decoder.machine_id());
   switch (field_id) {
     case TracePacket::kFtraceEventsFieldNumber: {
       auto ftrace_field = decoder.ftrace_events();
@@ -52,6 +53,8 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
           decoder.trusted_packet_sequence_id());
     }
     case TracePacket::kFtraceStatsFieldNumber: {
+      // FIXME(chinglinyu) propagate machine ID. FtraceStats are also indexed by
+      // cpu.
       parser_.ParseFtraceStats(decoder.ftrace_stats(),
                                decoder.trusted_packet_sequence_id());
       return ModuleResult::Handled();

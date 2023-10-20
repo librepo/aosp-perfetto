@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/systrace/systrace_line_parser.h"
 
+#include "perfetto/ext/base/client_identities.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -108,7 +109,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     }
 
     SchedEventTracker::GetOrCreate(context_)->PushSchedSwitch(
-        line.cpu, line.ts, prev_pid.value(), prev_comm, prev_prio.value(),
+        {line.cpu, 0}, line.ts, prev_pid.value(), prev_comm, prev_prio.value(),
         prev_state, next_pid.value(), next_comm, next_prio.value());
   } else if (line.event_name == "tracing_mark_write" ||
              line.event_name == "0" || line.event_name == "print") {
@@ -139,7 +140,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     }
 
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        cpufreq_name_id_, event_cpu.value());
+        cpufreq_name_id_, {event_cpu.value(), base::kDefaultMachineID});
     context_->event_tracker->PushCounter(line.ts, new_state.value(), track);
   } else if (line.event_name == "cpu_idle") {
     std::optional<uint32_t> event_cpu = base::StringToUInt32(args["cpu_id"]);
@@ -152,7 +153,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     }
 
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        cpuidle_name_id_, event_cpu.value());
+        cpuidle_name_id_, {event_cpu.value(), base::kDefaultMachineID});
     context_->event_tracker->PushCounter(line.ts, new_state.value(), track);
   } else if (line.event_name == "binder_transaction") {
     auto id = base::StringToInt32(args["transaction"]);

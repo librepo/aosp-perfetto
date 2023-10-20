@@ -19,6 +19,7 @@
 #include <optional>
 
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
@@ -62,30 +63,29 @@ TrackTracker::TrackTracker(TraceProcessorContext* context)
       category_key_(context->storage->InternString("category")),
       fuchsia_source_(context->storage->InternString("fuchsia")),
       chrome_source_(context->storage->InternString("chrome")),
-      machine_id_key_(context->storage->InternString("machine_id")),
       context_(context) {}
 
 TrackId TrackTracker::InternThreadTrack(UniqueTid utid) {
-  auto it = thread_tracks_[context_->current_machine_id].find(utid);
-  if (it != thread_tracks_[context_->current_machine_id].end())
+  auto it = thread_tracks_.find(utid);
+  if (it != thread_tracks_.end())
     return it->second;
 
   tables::ThreadTrackTable::Row row;
   row.utid = utid;
   auto id = context_->storage->mutable_thread_track_table()->Insert(row).id;
-  thread_tracks_[context_->current_machine_id][utid] = id;
+  thread_tracks_[utid] = id;
   return id;
 }
 
 TrackId TrackTracker::InternProcessTrack(UniquePid upid) {
-  auto it = process_tracks_[context_->current_machine_id].find(upid);
-  if (it != process_tracks_[context_->current_machine_id].end())
+  auto it = process_tracks_.find(upid);
+  if (it != process_tracks_.end())
     return it->second;
 
   tables::ProcessTrackTable::Row row;
   row.upid = upid;
   auto id = context_->storage->mutable_process_track_table()->Insert(row).id;
-  process_tracks_[context_->current_machine_id][upid] = id;
+  process_tracks_[upid] = id;
   return id;
 }
 
@@ -96,18 +96,17 @@ TrackId TrackTracker::InternFuchsiaAsyncTrack(StringId name,
                                       StringId());
 }
 
-TrackId TrackTracker::InternCpuTrack(StringId name, uint32_t cpu) {
-  auto it =
-      cpu_tracks_[context_->current_machine_id].find(std::make_pair(name, cpu));
-  if (it != cpu_tracks_[context_->current_machine_id].end()) {
+TrackId TrackTracker::InternCpuTrack(StringId name, UniqueCpu ucpu) {
+  auto it = cpu_tracks_.find(std::make_pair(name, ucpu));
+  if (it != cpu_tracks_.end()) {
     return it->second;
   }
 
   tables::CpuTrackTable::Row row(name);
-  row.cpu = cpu;
-  row.machine = context_->current_machine_id;
+  row.cpu = ucpu.cpu;
+  row.machine = ucpu.machine;
   auto id = context_->storage->mutable_cpu_track_table()->Insert(row).id;
-  cpu_tracks_[context_->current_machine_id][std::make_pair(name, cpu)] = id;
+  cpu_tracks_[std::make_pair(name, ucpu)] = id;
 
   return id;
 }
@@ -115,12 +114,12 @@ TrackId TrackTracker::InternCpuTrack(StringId name, uint32_t cpu) {
 TrackId TrackTracker::InternGpuTrack(const tables::GpuTrackTable::Row& row) {
   GpuTrackTuple tuple{row.name, row.scope, row.context_id.value_or(0)};
 
-  auto it = gpu_tracks_[context_->current_machine_id].find(tuple);
-  if (it != gpu_tracks_[context_->current_machine_id].end())
+  auto it = gpu_tracks_.find(tuple);
+  if (it != gpu_tracks_.end())
     return it->second;
 
   auto id = context_->storage->mutable_gpu_track_table()->Insert(row).id;
-  gpu_tracks_[context_->current_machine_id][tuple] = id;
+  gpu_tracks_[tuple] = id;
   return id;
 }
 
@@ -136,8 +135,8 @@ TrackId TrackTracker::InternLegacyChromeAsyncTrack(
   tuple.source_id = source_id;
   tuple.source_scope = source_scope;
 
-  auto it = chrome_tracks_[context_->current_machine_id].find(tuple);
-  if (it != chrome_tracks_[context_->current_machine_id].end()) {
+  auto it = chrome_tracks_.find(tuple);
+  if (it != chrome_tracks_.end()) {
     if (name != kNullStringId) {
       // The track may have been created for an end event without name. In that
       // case, update it with this event's name.
@@ -155,7 +154,7 @@ TrackId TrackTracker::InternLegacyChromeAsyncTrack(
   track.upid = upid;
   TrackId id =
       context_->storage->mutable_process_track_table()->Insert(track).id;
-  chrome_tracks_[context_->current_machine_id][tuple] = id;
+  chrome_tracks_[tuple] = id;
 
   context_->args_tracker->AddArgsTo(id)
       .AddArg(source_key_, Variadic::String(chrome_source_))
@@ -191,15 +190,14 @@ TrackId TrackTracker::CreateProcessAsyncTrack(StringId name,
 }
 
 TrackId TrackTracker::InternLegacyChromeProcessInstantTrack(UniquePid upid) {
-  auto it =
-      chrome_process_instant_tracks_[context_->current_machine_id].find(upid);
-  if (it != chrome_process_instant_tracks_[context_->current_machine_id].end())
+  auto it = chrome_process_instant_tracks_.find(upid);
+  if (it != chrome_process_instant_tracks_.end())
     return it->second;
 
   tables::ProcessTrackTable::Row row;
   row.upid = upid;
   auto id = context_->storage->mutable_process_track_table()->Insert(row).id;
-  chrome_process_instant_tracks_[context_->current_machine_id][upid] = id;
+  chrome_process_instant_tracks_[upid] = id;
 
   context_->args_tracker->AddArgsTo(id).AddArg(
       source_key_, Variadic::String(chrome_source_));
@@ -233,10 +231,8 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
                                                SetArgsCallback callback,
                                                StringId unit,
                                                StringId description) {
-  auto it =
-      global_counter_tracks_by_name_[context_->current_machine_id].find(name);
-  if (it !=
-      global_counter_tracks_by_name_[context_->current_machine_id].end()) {
+  auto it = global_counter_tracks_by_name_.find(name);
+  if (it != global_counter_tracks_by_name_.end()) {
     return it->second;
   }
 
@@ -246,43 +242,33 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
   row.description = description;
   TrackId track =
       context_->storage->mutable_counter_track_table()->Insert(row).id;
-  global_counter_tracks_by_name_[context_->current_machine_id][name] = track;
-
-  auto inserter = context_->args_tracker->AddArgsTo(track);
-  inserter.AddArg(machine_id_key_,
-                  Variadic::Integer(context_->current_machine_id));
+  global_counter_tracks_by_name_[name] = track;
   if (callback) {
+    auto inserter = context_->args_tracker->AddArgsTo(track);
     callback(inserter);
   }
   return track;
 }
 
-TrackId TrackTracker::InternCpuCounterTrack(StringId name, uint32_t cpu) {
-  auto it = cpu_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, cpu));
-  if (it != cpu_counter_tracks_[context_->current_machine_id].end()) {
+TrackId TrackTracker::InternCpuCounterTrack(StringId name, UniqueCpu ucpu) {
+  auto it = cpu_counter_tracks_.find(std::make_pair(name, ucpu));
+  if (it != cpu_counter_tracks_.end()) {
     return it->second;
   }
 
   tables::CpuCounterTrackTable::Row row(name);
-  row.cpu = cpu;
-  row.machine = context_->current_machine_id;
+  row.cpu = ucpu.cpu;
+  row.machine = ucpu.machine;
 
   TrackId track =
       context_->storage->mutable_cpu_counter_track_table()->Insert(row).id;
-  cpu_counter_tracks_[context_->current_machine_id][std::make_pair(name, cpu)] =
-      track;
-
-  auto inserter = context_->args_tracker->AddArgsTo(track);
-  inserter.AddArg(machine_id_key_,
-                  Variadic::Integer(context_->current_machine_id));
+  cpu_counter_tracks_[std::make_pair(name, ucpu)] = track;
   return track;
 }
 
 TrackId TrackTracker::InternThreadCounterTrack(StringId name, UniqueTid utid) {
-  auto it = utid_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, utid));
-  if (it != utid_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = utid_counter_tracks_.find(std::make_pair(name, utid));
+  if (it != utid_counter_tracks_.end()) {
     return it->second;
   }
 
@@ -291,8 +277,7 @@ TrackId TrackTracker::InternThreadCounterTrack(StringId name, UniqueTid utid) {
 
   TrackId track =
       context_->storage->mutable_thread_counter_track_table()->Insert(row).id;
-  utid_counter_tracks_[context_->current_machine_id]
-                      [std::make_pair(name, utid)] = track;
+  utid_counter_tracks_[std::make_pair(name, utid)] = track;
   return track;
 }
 
@@ -300,9 +285,8 @@ TrackId TrackTracker::InternProcessCounterTrack(StringId name,
                                                 UniquePid upid,
                                                 StringId unit,
                                                 StringId description) {
-  auto it = upid_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, upid));
-  if (it != upid_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = upid_counter_tracks_.find(std::make_pair(name, upid));
+  if (it != upid_counter_tracks_.end()) {
     return it->second;
   }
 
@@ -313,15 +297,13 @@ TrackId TrackTracker::InternProcessCounterTrack(StringId name,
 
   TrackId track =
       context_->storage->mutable_process_counter_track_table()->Insert(row).id;
-  upid_counter_tracks_[context_->current_machine_id]
-                      [std::make_pair(name, upid)] = track;
+  upid_counter_tracks_[std::make_pair(name, upid)] = track;
   return track;
 }
 
 TrackId TrackTracker::InternIrqCounterTrack(StringId name, int32_t irq) {
-  auto it = irq_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, irq));
-  if (it != irq_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = irq_counter_tracks_.find(std::make_pair(name, irq));
+  if (it != irq_counter_tracks_.end()) {
     return it->second;
   }
 
@@ -330,16 +312,14 @@ TrackId TrackTracker::InternIrqCounterTrack(StringId name, int32_t irq) {
 
   TrackId track =
       context_->storage->mutable_irq_counter_track_table()->Insert(row).id;
-  irq_counter_tracks_[context_->current_machine_id][std::make_pair(name, irq)] =
-      track;
+  irq_counter_tracks_[std::make_pair(name, irq)] = track;
   return track;
 }
 
 TrackId TrackTracker::InternSoftirqCounterTrack(StringId name,
                                                 int32_t softirq) {
-  auto it = softirq_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, softirq));
-  if (it != softirq_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = softirq_counter_tracks_.find(std::make_pair(name, softirq));
+  if (it != softirq_counter_tracks_.end()) {
     return it->second;
   }
 
@@ -348,20 +328,17 @@ TrackId TrackTracker::InternSoftirqCounterTrack(StringId name,
 
   TrackId track =
       context_->storage->mutable_softirq_counter_track_table()->Insert(row).id;
-  softirq_counter_tracks_[context_->current_machine_id]
-                         [std::make_pair(name, softirq)] = track;
+  softirq_counter_tracks_[std::make_pair(name, softirq)] = track;
   return track;
 }
 
 TrackId TrackTracker::InternGpuCounterTrack(StringId name, uint32_t gpu_id) {
-  auto it = gpu_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, gpu_id));
-  if (it != gpu_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = gpu_counter_tracks_.find(std::make_pair(name, gpu_id));
+  if (it != gpu_counter_tracks_.end()) {
     return it->second;
   }
   TrackId track = CreateGpuCounterTrack(name, gpu_id);
-  gpu_counter_tracks_[context_->current_machine_id]
-                     [std::make_pair(name, gpu_id)] = track;
+  gpu_counter_tracks_[std::make_pair(name, gpu_id)] = track;
   return track;
 }
 
@@ -369,9 +346,8 @@ TrackId TrackTracker::InternEnergyCounterTrack(StringId name,
                                                int32_t consumer_id,
                                                StringId consumer_type,
                                                int32_t ordinal) {
-  auto it = energy_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, consumer_id));
-  if (it != energy_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = energy_counter_tracks_.find(std::make_pair(name, consumer_id));
+  if (it != energy_counter_tracks_.end()) {
     return it->second;
   }
   tables::EnergyCounterTrackTable::Row row(name);
@@ -380,15 +356,13 @@ TrackId TrackTracker::InternEnergyCounterTrack(StringId name,
   row.ordinal = ordinal;
   TrackId track =
       context_->storage->mutable_energy_counter_track_table()->Insert(row).id;
-  energy_counter_tracks_[context_->current_machine_id]
-                        [std::make_pair(name, consumer_id)] = track;
+  energy_counter_tracks_[std::make_pair(name, consumer_id)] = track;
   return track;
 }
 
 TrackId TrackTracker::InternUidCounterTrack(StringId name, int32_t uid) {
-  auto it = uid_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, uid));
-  if (it != uid_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = uid_counter_tracks_.find(std::make_pair(name, uid));
+  if (it != uid_counter_tracks_.end()) {
     return it->second;
   }
 
@@ -396,18 +370,15 @@ TrackId TrackTracker::InternUidCounterTrack(StringId name, int32_t uid) {
   row.uid = uid;
   TrackId track =
       context_->storage->mutable_uid_counter_track_table()->Insert(row).id;
-  uid_counter_tracks_[context_->current_machine_id][std::make_pair(name, uid)] =
-      track;
+  uid_counter_tracks_[std::make_pair(name, uid)] = track;
   return track;
 }
 
 TrackId TrackTracker::InternEnergyPerUidCounterTrack(StringId name,
                                                      int32_t consumer_id,
                                                      int32_t uid) {
-  auto it = energy_per_uid_counter_tracks_[context_->current_machine_id].find(
-      std::make_pair(name, uid));
-  if (it !=
-      energy_per_uid_counter_tracks_[context_->current_machine_id].end()) {
+  auto it = energy_per_uid_counter_tracks_.find(std::make_pair(name, uid));
+  if (it != energy_per_uid_counter_tracks_.end()) {
     return it->second;
   }
 
@@ -418,8 +389,7 @@ TrackId TrackTracker::InternEnergyPerUidCounterTrack(StringId name,
       context_->storage->mutable_energy_per_uid_counter_track_table()
           ->Insert(row)
           .id;
-  energy_per_uid_counter_tracks_[context_->current_machine_id]
-                                [std::make_pair(name, uid)] = track;
+  energy_per_uid_counter_tracks_[std::make_pair(name, uid)] = track;
   return track;
 }
 

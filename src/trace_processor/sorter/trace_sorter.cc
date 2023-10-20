@@ -102,14 +102,9 @@ void TraceSorter::SortAndExtractEventsUntilAllocId(
     BumpAllocator::AllocId limit_alloc_id) {
   constexpr int64_t kTsMax = std::numeric_limits<int64_t>::max();
   for (auto it = queues_.GetIterator(); it; ++it) {
-    // Set the current machine ID for the called methods.
-    auto saved_machine_id = context_->current_machine_id;
-    context_->current_machine_id = it.key();
-    auto reset_machine_id = base::OnScopeExit(
-        [&]() { context_->current_machine_id = saved_machine_id; });
-
     // Soft the ncpu+1 queues of the current machine.
     auto& queues_of_machine = it.value();
+    auto machine_id = it.key();
     for (;;) {
       size_t min_queue_idx = 0;  // The index of the queue with the min(ts).
 
@@ -162,7 +157,7 @@ void TraceSorter::SortAndExtractEventsUntilAllocId(
         }
 
         ++num_extracted;
-        MaybeExtractEvent(min_queue_idx, event);
+        MaybeExtractEvent(machine_id, min_queue_idx, event);
       }  // for (event: events)
 
       // The earliest event cannot be extracted without going past the limit.
@@ -220,20 +215,20 @@ void TraceSorter::ParseTracePacket(const TimestampedEvent& event) {
   PERFETTO_FATAL("For GCC");
 }
 
-void TraceSorter::ParseFtracePacket(uint32_t cpu,
+void TraceSorter::ParseFtracePacket(UniqueCpu ucpu,
                                     const TimestampedEvent& event) {
   TraceTokenBuffer::Id id = GetTokenBufferId(event);
   switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
     case TimestampedEvent::Type::kInlineSchedSwitch:
       parser_->ParseInlineSchedSwitch(
-          cpu, event.ts, token_buffer_.Extract<InlineSchedSwitch>(id));
+          ucpu, event.ts, token_buffer_.Extract<InlineSchedSwitch>(id));
       return;
     case TimestampedEvent::Type::kInlineSchedWaking:
       parser_->ParseInlineSchedWaking(
-          cpu, event.ts, token_buffer_.Extract<InlineSchedWaking>(id));
+          ucpu, event.ts, token_buffer_.Extract<InlineSchedWaking>(id));
       return;
     case TimestampedEvent::Type::kFtraceEvent:
-      parser_->ParseFtraceEvent(cpu, event.ts,
+      parser_->ParseFtraceEvent(ucpu, event.ts,
                                 token_buffer_.Extract<TracePacketData>(id));
       return;
     case TimestampedEvent::Type::kTrackEvent:
@@ -278,7 +273,8 @@ void TraceSorter::ExtractAndDiscardTokenizedObject(
   PERFETTO_FATAL("For GCC");
 }
 
-void TraceSorter::MaybeExtractEvent(size_t queue_idx,
+void TraceSorter::MaybeExtractEvent(base::MachineID machine_id,
+                                    size_t queue_idx,
                                     const TimestampedEvent& event) {
   int64_t timestamp = event.ts;
   if (timestamp < latest_pushed_event_ts_)
@@ -298,7 +294,7 @@ void TraceSorter::MaybeExtractEvent(size_t queue_idx,
   } else {
     // Ftrace queues start at offset 1. So queues_[1] = cpu[0] and so on.
     uint32_t cpu = static_cast<uint32_t>(queue_idx - 1);
-    ParseFtracePacket(cpu, event);
+    ParseFtracePacket({cpu, machine_id}, event);
   }
 }
 

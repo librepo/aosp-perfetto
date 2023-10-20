@@ -92,18 +92,18 @@ void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
 
 void MaliGpuEventTracker::ParseMaliGpuIrqEvent(int64_t ts,
                                                uint32_t field_id,
-                                               uint32_t cpu,
+                                               UniqueCpu ucpu,
                                                protozero::ConstBytes blob) {
   using protos::pbzero::FtraceEvent;
 
   // Since these events are called from an interrupt context they cannot be
   // associated to a single process or thread. Add to a custom Mali Irq track
   // instead.
-  base::StackString<255> track_name("Mali Irq Cpu %d", cpu);
+  base::StackString<255> track_name("Mali Irq Cpu %d", ucpu.cpu);
   StringId track_name_id =
       context_->storage->InternString(track_name.string_view());
   TrackId track_id =
-      context_->track_tracker->InternCpuTrack(track_name_id, cpu);
+      context_->track_tracker->InternCpuTrack(track_name_id, ucpu);
 
   switch (field_id) {
     case FtraceEvent::kMaliMaliCSFINTERRUPTSTARTFieldNumber: {

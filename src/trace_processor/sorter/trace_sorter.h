@@ -128,23 +128,21 @@ class TraceSorter {
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTrackEvent, id);
   }
 
-  inline void PushFtraceEvent(uint32_t cpu,
+  inline void PushFtraceEvent(UniqueCpu ucpu,
                               int64_t timestamp,
                               TraceBlobView tbv,
-                              RefPtr<PacketSequenceStateGeneration> state,
-                              uint32_t machine_id = 0) {
+                              RefPtr<PacketSequenceStateGeneration> state) {
     // TODO(chinglinyu): remove the default value of machine_id.
     TraceTokenBuffer::Id id =
         token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
-    auto* queue = GetQueue(machine_id, cpu + 1);
+    auto* queue = GetQueue(ucpu.machine, ucpu.cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kFtraceEvent, id);
     UpdateAppendMaxTs(queue);
   }
 
-  inline void PushInlineFtraceEvent(uint32_t cpu,
+  inline void PushInlineFtraceEvent(UniqueCpu ucpu,
                                     int64_t timestamp,
-                                    InlineSchedSwitch inline_sched_switch,
-                                    uint32_t machine_id) {
+                                    InlineSchedSwitch inline_sched_switch) {
     // TODO(rsavitski): if a trace has a mix of normal & "compact" events
     // (being pushed through this function), the ftrace batches will no longer
     // be fully sorted by timestamp. In such situations, we will have to sort
@@ -154,18 +152,17 @@ class TraceSorter {
     // // instead.
     TraceTokenBuffer::Id id =
         token_buffer_.Append(std::move(inline_sched_switch));
-    auto* queue = GetQueue(machine_id, cpu + 1);
+    auto* queue = GetQueue(ucpu.machine, ucpu.cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kInlineSchedSwitch, id);
     UpdateAppendMaxTs(queue);
   }
 
-  inline void PushInlineFtraceEvent(uint32_t cpu,
+  inline void PushInlineFtraceEvent(UniqueCpu ucpu,
                                     int64_t timestamp,
-                                    InlineSchedWaking inline_sched_waking,
-                                    uint32_t machine_id) {
+                                    InlineSchedWaking inline_sched_waking) {
     TraceTokenBuffer::Id id =
         token_buffer_.Append(std::move(inline_sched_waking));
-    auto* queue = GetQueue(machine_id, cpu + 1);
+    auto* queue = GetQueue(ucpu.machine, ucpu.cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kInlineSchedWaking, id);
     UpdateAppendMaxTs(queue);
   }
@@ -327,9 +324,11 @@ class TraceSorter {
   }
 
   void ParseTracePacket(const TimestampedEvent&);
-  void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
+  void ParseFtracePacket(UniqueCpu ucpu, const TimestampedEvent&);
 
-  void MaybeExtractEvent(size_t queue_idx, const TimestampedEvent&);
+  void MaybeExtractEvent(base::MachineID machine_id,
+                         size_t queue_idx,
+                         const TimestampedEvent&);
   void ExtractAndDiscardTokenizedObject(const TimestampedEvent& event);
 
   TraceTokenBuffer::Id GetTokenBufferId(const TimestampedEvent& event) {

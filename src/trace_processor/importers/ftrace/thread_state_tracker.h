@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_THREAD_STATE_TRACKER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_THREAD_STATE_TRACKER_H_
 
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -43,7 +44,7 @@ class ThreadStateTracker : public Destructible {
   // Will cause addition of state and update of the previous state for next_utid
   // and prev_utid.
   void PushSchedSwitchEvent(int64_t event_ts,
-                            uint32_t cpu,
+                            UniqueCpu ucpu,
                             UniqueTid prev_utid,
                             StringId prev_state,
                             UniqueTid next_utid);
@@ -67,7 +68,7 @@ class ThreadStateTracker : public Destructible {
   void AddOpenState(int64_t ts,
                     UniqueTid utid,
                     StringId state,
-                    std::optional<uint16_t> cpu = std::nullopt,
+                    std::optional<UniqueCpu> cpu = std::nullopt,
                     std::optional<UniqueTid> waker_utid = std::nullopt,
                     std::optional<uint16_t> common_flags = std::nullopt);
   void ClosePendingState(int64_t end_ts, UniqueTid utid, bool data_loss);

@@ -57,12 +57,12 @@ TEST_F(SchedEventTrackerTest, InsertSecondSched) {
   uint32_t pid_2 = 4;
   int32_t prio = 1024;
 
-  sched_tracker->PushSchedSwitch(cpu, timestamp, pid_1, kCommProc2, prio,
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp, pid_1, kCommProc2, prio,
                                  prev_state, pid_2, kCommProc1, prio);
   ASSERT_EQ(context.storage->sched_slice_table().row_count(), 1ul);
 
-  sched_tracker->PushSchedSwitch(cpu, timestamp + 1, pid_2, kCommProc1, prio,
-                                 prev_state, pid_1, kCommProc2, prio);
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp + 1, pid_2, kCommProc1,
+                                 prio, prev_state, pid_1, kCommProc2, prio);
 
   ASSERT_EQ(context.storage->sched_slice_table().row_count(), 2ul);
 
@@ -84,19 +84,19 @@ TEST_F(SchedEventTrackerTest, InsertThirdSched_SameThread) {
   static const char kCommProc2[] = "process2";
   int32_t prio = 1024;
 
-  sched_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/4, kCommProc2, prio,
-                                 prev_state,
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp, /*tid=*/4, kCommProc2,
+                                 prio, prev_state,
                                  /*tid=*/2, kCommProc1, prio);
   ASSERT_EQ(context.storage->sched_slice_table().row_count(), 1u);
 
-  sched_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/2, kCommProc1,
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp + 1, /*tid=*/2, kCommProc1,
                                  prio, prev_state,
                                  /*tid=*/4, kCommProc2, prio);
-  sched_tracker->PushSchedSwitch(cpu, timestamp + 11, /*tid=*/4, kCommProc2,
-                                 prio, prev_state,
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp + 11, /*tid=*/4,
+                                 kCommProc2, prio, prev_state,
                                  /*tid=*/2, kCommProc1, prio);
-  sched_tracker->PushSchedSwitch(cpu, timestamp + 31, /*tid=*/2, kCommProc1,
-                                 prio, prev_state,
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp + 31, /*tid=*/2,
+                                 kCommProc1, prio, prev_state,
                                  /*tid=*/4, kCommProc2, prio);
   ASSERT_EQ(context.storage->sched_slice_table().row_count(), 4ul);
 
@@ -118,10 +118,10 @@ TEST_F(SchedEventTrackerTest, UpdateThreadMatch) {
   static const char kCommProc2[] = "process2";
   int32_t prio = 1024;
 
-  sched_tracker->PushSchedSwitch(cpu, timestamp, /*tid=*/1, kCommProc2, prio,
-                                 prev_state,
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp, /*tid=*/1, kCommProc2,
+                                 prio, prev_state,
                                  /*tid=*/4, kCommProc1, prio);
-  sched_tracker->PushSchedSwitch(cpu, timestamp + 1, /*tid=*/4, kCommProc1,
+  sched_tracker->PushSchedSwitch({cpu, 0}, timestamp + 1, /*tid=*/4, kCommProc1,
                                  prio, prev_state,
                                  /*tid=*/1, kCommProc2, prio);
 
