@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9217ac6d_b93e8145",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T13:14:47Z",
+      "side": 1,
+      "message": "Ok after reading the code I have second thoughts on exposing this on the producer port, as it forces both an extra virtual method to everybody and also forces to have a useless producer on the relay service.\n\nHow hard/polluted would it be to expose a new service (i.e. ExposeService) on the producer socket and have a dedicated remote_sync_port.proto.\nIt feels like we might add more and more features for VMs so after all having a dedicated interface might not be a bad idea.\n\n(Maybe we should move also the set-PID/UID from wire_protocol to the the new interface, but that might have trickier implications and I would not do that in the first place, and only think about this later if we like the approach).\n\nSorry for the back and forth but didn\u0027t realize how messy this would end up looking until I saw the code.",
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cd043a0_c6f9560b",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T13:14:47Z",
+      "side": 1,
+      "message": "Can we have a single method that takes an extra \"phase\" argument, rather than two rpc methods? makes reasoning about it and plumbing easier.\n\nalso s/guest/other machine/\ns/remote machine/over TCP/",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 1
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e40a4529_ebf96c56",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T13:14:47Z",
+      "side": 1,
+      "message": "isn\u0027t this redundant?\nIn my mind the only clock being synchronized should be the remote \"trace clock\" whatever that is (usually BOOT or MONO). I have not thought this through, but I think we shouldn\u0027t need to think about the clock id in the guest. Everything should work as if everybody uses the same clock id, just with a different offset.\nTBH it opens a big question on how the ClockSnapshot coming from the guest should be used, but that\u0027s more a problem for later I think. ClockTracker in TP should become aware of this somehow.\n\nIMHO at this level  we should synchronize only one clock, the guest trace clock, and then use CLockSnapshot as an inner layer to make everything else relative to the guest trace clock. So I think this shouldn\u0027t even be repeated",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 33
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5dd1a7f_6f953769",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T13:14:47Z",
+      "side": 1,
+      "message": "imho the way this should work is something along the lines of:\n\n```\nmessage SyncClockRequest {\n  enum Phase { PING\u003d1, UPDATE\u003d2};\n  optional Phase phase \u003d 1;  // \n  \n  // When phase\u003dPING this is the time when the request is issued.\n  // when phase\u003d\u003dUPDATE this is the time when the 1st response is seen\n  // and a new request is sent\n  optional uint64 client_trace_time \u003d 2;\n}\n\nmessage SyncClockResponse {\n // Note: we should NOT leak the time of the service. I think that might be considered a side channel attack. I also don\u0027t think we need it.\n}\n```\n\n\nThe service, internally, should remember\nT1) the time when the PING is received\nT2) the time when the response is sent (which pragmatically will be very close to T1)\nT3) the time when the response is seen by the client and the reply is sent\nT4) the time when the UPDATE is received.\n\nAt this point the service should have all the data to compute offset and RTT as explained in https://www.eecis.udel.edu/%7Emills/time.html\nwithout leaking its own time",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 1
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c59fb8e5_2c53bb1b",
+        "filename": "src/traced_relay/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T13:14:47Z",
+      "side": 1,
+      "message": "why do you need depending on these?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
