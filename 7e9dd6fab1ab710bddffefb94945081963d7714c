@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e6e43bdb_3eed2a30",
+        "filename": "protos/perfetto/metrics/android/android_boot.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-20T18:03:34Z",
+      "side": 1,
+      "message": "If you nest this message inside AndroidBootMetric, you can just call it \"LauncherBreakdown\" and I think  that would be even clearer.",
+      "parentUuid": "6c90242e_859bb255",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "7e9dd6fab1ab710bddffefb94945081963d7714c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23b4b598_76ecb5fd",
         "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
         "patchSetId": 1
