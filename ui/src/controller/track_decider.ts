@@ -41,6 +41,9 @@ import {getTrackName} from '../public/utils';
 import {ACTUAL_FRAMES_SLICE_TRACK_KIND} from '../tracks/actual_frames';
 import {ASYNC_SLICE_TRACK_KIND} from '../tracks/async_slices';
 import {
+  addCriticalUserInteractionTrack,
+} from '../tracks/chrome_critical_user_interactions';
+import {
   ENABLE_SCROLL_JANK_PLUGIN_V2,
   getScrollJankTracks,
 } from '../tracks/chrome_scroll_jank';
@@ -1607,6 +1610,10 @@ class TrackDecider {
     }
   }
 
+  async addCriticalUserInteractionTrack(): Promise<void> {
+    this.tracksToAdd.push(addCriticalUserInteractionTrack());
+  }
+
   async decideTracks(): Promise<DeferredAction[]> {
     {
       const result = screenshotDecideTracks(this.engine);
@@ -1618,6 +1625,7 @@ class TrackDecider {
 
     // Add first the global tracks that don't require per-process track groups.
     await this.addScrollJankPluginTracks();
+    await this.addCriticalUserInteractionTrack();
     await this.addCpuSchedulingTracks();
     await this.addFtraceTrack(
         this.engine.getProxy('TrackDecider::addFtraceTrack'));
