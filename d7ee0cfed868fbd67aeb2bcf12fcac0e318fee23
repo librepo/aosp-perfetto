@@ -597,6 +597,30 @@
       },
       "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71583a17_49d7afc8",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1778,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-20T12:49:35Z",
+      "side": 1,
+      "message": "Done; implemented using plugins (current scroll jank plugin is a model per aosp/2792912), and removed the flags.",
+      "parentUuid": "d9d3e6d8_50fa47a6",
+      "range": {
+        "startLine": 1778,
+        "startChar": 8,
+        "endLine": 1778,
+        "endChar": 30
+      },
+      "revId": "d7ee0cfed868fbd67aeb2bcf12fcac0e318fee23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
