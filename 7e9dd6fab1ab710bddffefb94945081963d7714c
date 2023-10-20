@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6c90242e_859bb255",
+        "filename": "protos/perfetto/metrics/android/android_boot.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1965080
+      },
+      "writtenOn": "2023-10-20T18:02:00Z",
+      "side": 1,
+      "message": "That\u0027s a good call, thanks Lalit. I renamed the message to \u0027LauncherBootMetrics\u0027 which I think is a better \u0027umbrella\u0027 term. Let me know if this is reasonable to you. Thanks!",
+      "parentUuid": "7c322726_2afc5b3e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "7e9dd6fab1ab710bddffefb94945081963d7714c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "23b4b598_76ecb5fd",
         "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
         "patchSetId": 1
