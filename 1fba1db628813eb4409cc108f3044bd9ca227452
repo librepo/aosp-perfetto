@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51be76c2_2dab40a8",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-10-20T14:55:52Z",
+      "side": 1,
+      "message": "In Chrome, we are overriding the test directory to point to base/tracing. This overrides the self.index_dir in this class. So this change is breaking the diff tests in Perfetto since self.test_dir is no longer based on self.index_dir.\n\nCan we change this to make sure that overriding the test directory still works?",
+      "revId": "1fba1db628813eb4409cc108f3044bd9ca227452",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
