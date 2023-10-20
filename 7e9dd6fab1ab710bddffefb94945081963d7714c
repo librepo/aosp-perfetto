@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d213b24_5eb28a08",
+        "filename": "protos/perfetto/metrics/android/android_boot.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-20T19:07:02Z",
+      "side": 1,
+      "message": "LG % naming of field.",
+      "parentUuid": "b07b5cf8_35146202",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 55
+      },
+      "revId": "7e9dd6fab1ab710bddffefb94945081963d7714c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "23b4b598_76ecb5fd",

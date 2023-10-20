@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2107ce83_12599666",
+        "filename": "protos/perfetto/metrics/android/android_boot.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-20T19:07:02Z",
+      "side": 1,
+      "message": "nit: launcher_breakdown.",
+      "range": {
+        "startLine": 37,
+        "startChar": 29,
+        "endLine": 37,
+        "endChar": 45
+      },
+      "revId": "0b40accc638bd43392e4222e84b439079039bd63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
