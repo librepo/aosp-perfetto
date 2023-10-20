@@ -16,6 +16,63 @@
       "message": "Hi Primiano, I\u0027d like your feedback on this refactoring. Why we want this refactor can be seen in the next CL in this chain: aosp/2717034\n\nThe only thing that I don\u0027t have a good answer for is: this degenerates struct ClientInfo: it contains only on monotonic ID that is not emitted in the trace packet. Should we just use ClientInfo instead?\n\nAnd we may have some alternative names to \u0027ClientIdentities\u0027 if we decide to separate from ClientInfo 😊",
       "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "159514bb_472e3fc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T11:07:18Z",
+      "side": 1,
+      "message": "I am generally positive about the idea of passing a struct around, rather than individual fields. A couple of high level comments:\n\n1) Rather than having ClientIdentity and ClientInfo, maybe we should repurpose and \"promote\" ClientInfo:\n - Move it outside of ipc (into tracing/core, so can be used everywhere)\n - Rename clientid to ipc_client_id, accepting it can be 0 for local/non-ipc cases\n \n2) That concept doesn\u0027t belong to base. It feels like it could live in tracing/core ?\n\n+ddiproietto for thoughts as well",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c8a595_edc9bbde",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T11:07:18Z",
+      "side": 1,
+      "message": "nit on the name: the plural seems a bit odd. Can this be ClientIdentity / client_identity.h?",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78b4259_bd7729cb",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-20T11:07:18Z",
+      "side": 1,
+      "message": "+const to both",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
