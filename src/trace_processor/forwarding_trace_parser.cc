@@ -150,6 +150,12 @@ util::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
         }
         return util::ErrStatus("Android Bugreport support is disabled. %s",
                                kNoZlibErr);
+      case kPerfDataTraceType:
+        reader_ = std::move(context_->perf_data_trace_tokenizer);
+        context_->sorter.reset(
+            new TraceSorter(context_, std::move(context_->perf_data_parser),
+                            TraceSorter::SortingMode::kDefault));
+        break;
       case kUnknownTraceType:
         // If renaming this error message don't remove the "(ERR:fmt)" part.
         // The UI's error_dialog.ts uses it to make the dialog more graceful.
@@ -176,6 +182,8 @@ TraceType GuessTraceType(const uint8_t* data, size_t size) {
       return kFuchsiaTraceType;
   }
   std::string start_minus_white_space = RemoveWhitespace(start);
+  if (base::StartsWith(start_minus_white_space, "PERFILE2h"))
+    return kPerfDataTraceType;
   if (base::StartsWith(start_minus_white_space, "{\""))
     return kJsonTraceType;
   if (base::StartsWith(start_minus_white_space, "[{\""))

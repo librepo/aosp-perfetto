@@ -208,6 +208,7 @@ std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
     std::unique_ptr<ExperimentalFlamegraphNodesTable> in,
     const std::string& focus_str) {
   if (in->row_count() == 0 || focus_str.empty()) {
+    PERFETTO_ELOG("empty");
     return in;
   }
   std::vector<FocusedState> focused_state =
@@ -219,8 +220,10 @@ std::unique_ptr<tables::ExperimentalFlamegraphNodesTable> FocusTable(
   // Recompute cumulative counts
   std::vector<CumulativeCounts> node_to_cumulatives(in->row_count());
   for (int64_t idx = in->row_count() - 1; idx >= 0; --idx) {
+    PERFETTO_ELOG("node to cumulatives idx: %lu", idx);
     auto i = static_cast<uint32_t>(idx);
     if (focused_state[i] == FocusedState::kNotFocused) {
+      PERFETTO_ELOG("not focused state");
       continue;
     }
     auto& cumulatives = node_to_cumulatives[i];
@@ -328,6 +331,7 @@ base::Status ExperimentalFlamegraph::ComputeTable(
     const std::vector<Order>&,
     const BitVector&,
     std::unique_ptr<Table>& table_return) {
+  PERFETTO_ELOG("Compute table");
   // Get the input column values and compute the flamegraph using them.
   auto values = GetFlamegraphInputValues(cs);
 
@@ -346,8 +350,9 @@ base::Status ExperimentalFlamegraph::ComputeTable(
   if (!table) {
     return base::ErrStatus("Failed to build flamegraph");
   }
-
+  PERFETTO_ELOG("D1");
   if (!values.focus_str.empty()) {
+    PERFETTO_ELOG("D2");
     table =
         FocusTable(context_->storage.get(), std::move(table), values.focus_str);
     // The pseudocolumns must be populated because as far as SQLite is
