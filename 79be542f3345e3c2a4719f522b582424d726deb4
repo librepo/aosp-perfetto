@@ -16,6 +16,24 @@
       "message": "I\u0027d like to see the CL where we actually do something with this before I approve.",
       "revId": "79be542f3345e3c2a4719f522b582424d726deb4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22650cb0_93c9da78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T13:00:45Z",
+      "side": 1,
+      "message": "Yeah, in the hindsight, the order of these patches is not necessarily the best one — could you look at the follow-ups first and I\u0027ll rebase patches accordingly?",
+      "parentUuid": "d5bc1bd2_8300f7b9",
+      "revId": "79be542f3345e3c2a4719f522b582424d726deb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
