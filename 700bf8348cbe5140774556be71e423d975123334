@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e24d7f_d54b4d35",
+        "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-10-23T17:20:45Z",
+      "side": 1,
+      "message": "instead of running the EXISTS subquery many times, probably it\u0027s better if you create a temporary table containing all the dedencent slices of each shadeListBuilder, and then create each additional table by just filtering the original one?\n\nyou could do something like \n```\nFROM shade_list_builder_build_list_slices parent\nLEFT JOIN descentant_slice(parent.id) AS decendant\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "700bf8348cbe5140774556be71e423d975123334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e88d783a_e3f3ee4a",
+        "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-10-23T17:20:45Z",
+      "side": 1,
+      "message": "Is there any reason to not include this in the metric?",
+      "revId": "700bf8348cbe5140774556be71e423d975123334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
