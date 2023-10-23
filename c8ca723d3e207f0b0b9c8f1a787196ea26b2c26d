@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "334953f2_333782c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "https://ui.perfetto.dev/#!/?s\u003d993aeca23cd353e22fca01201a0cbaef60da4bba4a64b7c418a36cd939d6c105 - the scroll jank plugin is disabled so this should open/download without issue, thanks!",
+      "parentUuid": "7cf12edb_880a3a48",
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67528235_8eb383e3",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-10-20T17:26:17Z",
       "side": 1,
       "message": "It\u0027s not actually unique for all interactions, but is going to be unique within the given interaction type, right? Let\u0027s update the comment to reflect that.\n\nAlso would be great to update the name to reflect that. The best I can come up with is \"type_specific_id\", which is probably too long.\n\nUpd. Consulted ChatGPT — WDYT about \u0027scoped_id\u0027?",
+      "range": {
+        "startLine": 24,
+        "startChar": 37,
+        "endLine": 24,
+        "endChar": 74
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd3ca8b7_bbbb6a1b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/interactions.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Scoped ID sounds good to me! Adjusted accordingly, thanks.",
+      "parentUuid": "67528235_8eb383e3",
       "range": {
         "startLine": 24,
         "startChar": 37,
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5946166_c232b3ff",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/interactions.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e81818_d2f9a59c",
+      "range": {
+        "startLine": 30,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 60
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "21093d25_c6a74c42",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-10-20T17:26:17Z",
       "side": 1,
       "message": "Let\u0027s just call it \"type\" as a) it is its primary meaning and b) for consistency with `slice`.\n\nAlso, could we move it to be the second column, as `(id, type)` will be the actual unique key for this event?",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 35
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "779fc1cd_7b887bac",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/interactions.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21093d25_c6a74c42",
       "range": {
         "startLine": 39,
         "startChar": 25,
@@ -127,6 +217,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cd2ceb6_f618d831",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e24cb5_61b2187b",
+      "range": {
+        "startLine": 22,
+        "startChar": 3,
+        "endLine": 22,
+        "endChar": 55
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a21c22a6_e2761fa5",
@@ -140,6 +254,30 @@
       "writtenOn": "2023-10-20T17:26:17Z",
       "side": 1,
       "message": "This immediately follows from the list of field below, so we can skip it here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 56,
+        "endLine": 24,
+        "endChar": 72
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbc4d01_6a5874ad",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a21c22a6_e2761fa5",
       "range": {
         "startLine": 22,
         "startChar": 56,
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eb5279_f9decbd0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c488ca26_233341b6",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 0
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0698c234_2b230889",
@@ -186,6 +348,30 @@
       "writtenOn": "2023-10-20T17:26:17Z",
       "side": 1,
       "message": "nit: let\u0027s drop \"event\" and just say \"page load\" and add a bit more information:\n\n(i.e. the cross-document navigation in primary main frame which created this page\u0027s main document). Also note that `navigation_id` is specific to a given Chrome browser process, and not globally unique.\n\nAlso, out of curiosity, does the parser complain if we add a multi-line comment:\n\n\n```\n-- @column navigation_id \n-- ID of the navigation associated with the page load ... \n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 52,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb0365c0_1c2e7091",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0698c234_2b230889",
       "range": {
         "startLine": 30,
         "startChar": 52,
@@ -219,6 +405,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "646be7f0_1a3f9287",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31cd92e2_45b2dddf",
+      "range": {
+        "startLine": 31,
+        "startChar": 11,
+        "endLine": 31,
+        "endChar": 27
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46bf31bf_a8cf6758",
@@ -242,6 +452,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e632470_b52cd120",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46bf31bf_a8cf6758",
+      "range": {
+        "startLine": 32,
+        "startChar": 37,
+        "endLine": 32,
+        "endChar": 78
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac710e63_78b6c07f",
@@ -255,6 +489,30 @@
       "writtenOn": "2023-10-20T17:26:17Z",
       "side": 1,
       "message": "nit: extra space",
+      "range": {
+        "startLine": 58,
+        "startChar": 7,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "defa5368_be3f1062",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac710e63_78b6c07f",
       "range": {
         "startLine": 58,
         "startChar": 7,
@@ -311,6 +569,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8ad1ed_57e79d3b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12db8b9a_e13545a9",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 2
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a9896c7_baae0cf3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4af5845a_85a56b1f",
+      "range": {
+        "startLine": 70,
+        "startChar": 16,
+        "endLine": 70,
+        "endChar": 21
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1515bfa0_53679222",
@@ -334,6 +640,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe09d99_01f1cf58",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1515bfa0_53679222",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 0
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15c649d9_b0bc8892",
@@ -347,6 +677,30 @@
       "writtenOn": "2023-10-20T17:26:17Z",
       "side": 1,
       "message": "Let\u0027s avoid adding more logic to the track decider for now and an explicit command which would add the necessary track (see [this comment](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2786260/comment/d9d3e6d8_50fa47a6/) for an example).",
+      "range": {
+        "startLine": 1628,
+        "startChar": 0,
+        "endLine": 1628,
+        "endChar": 49
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7892f66d_4a2a8f43",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 1628,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done. Followed the example to also make this command pin the track rather than rendering it in a separate track group.",
+      "parentUuid": "15c649d9_b0bc8892",
       "range": {
         "startLine": 1628,
         "startChar": 0,
@@ -382,6 +736,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e02628dc_8c7b6e27",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Will add this in a follow up patch as other interaction types are added; leaving this as unresolved until this is implemented.",
+      "parentUuid": "e922b109_4e5998ce",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b8ea01dc_a9ace26e",
         "filename": "ui/src/tracks/chrome_critical_user_interactions/index.ts",
         "patchSetId": 8
@@ -393,6 +771,30 @@
       "writtenOn": "2023-10-20T17:26:17Z",
       "side": 1,
       "message": "\u0027Chrome interactions\u0027 for brevity? (we don\u0027t get too much space in the track header)",
+      "range": {
+        "startLine": 73,
+        "startChar": 18,
+        "endLine": 73,
+        "endChar": 43
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d24600_e3c8eb6b",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-23T15:13:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8ea01dc_a9ace26e",
       "range": {
         "startLine": 73,
         "startChar": 18,
