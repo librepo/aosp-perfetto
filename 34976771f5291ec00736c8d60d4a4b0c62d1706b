@@ -70,6 +70,30 @@
       },
       "revId": "34976771f5291ec00736c8d60d4a4b0c62d1706b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad39e620_cb80c15f",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-10-23T10:18:31Z",
+      "side": 1,
+      "message": "\u003e Wait I see only one target, chrome_sql under /s/perfetto/src/trace_processor/metrics/sql/chrome/BUILD.gn. What is the other target?\n\nWe are rolling the src/trace_processor/perfetto_sql/stdlib/chrome/ directory, not the trace_processor/metrics/ directory. The perfetto_sql/stdlib/chrome directory has a scroll_jank subdirectory with its own BUILD.gn.\n\nWe should really be able to just have a single BUILD.gn with a single target for the entire chrome stdlib and its subdirectories, since it will make our lives easier here. So I suggest we remove the scroll_jank target (https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/BUILD.gn) and fold it into the chrome stdlib target, rather than adding is as a dep https://source.corp.google.com/piper///depot/google3/third_party/perfetto/src/trace_processor/perfetto_sql/stdlib/chrome/BUILD.gn.",
+      "parentUuid": "d8196c13_522fb068",
+      "range": {
+        "startLine": 2225,
+        "startChar": 0,
+        "endLine": 2228,
+        "endChar": 1
+      },
+      "revId": "34976771f5291ec00736c8d60d4a4b0c62d1706b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
