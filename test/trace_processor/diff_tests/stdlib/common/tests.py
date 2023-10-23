@@ -78,3 +78,62 @@ class StdlibCommon(TestSuite):
         80,2
         90,1
         """))
+
+  def test_counter_window_average_simple(self):
+    return DiffTestBlueprint(
+        trace=TextProto(""),
+        query="""
+        INCLUDE PERFETTO MODULE common.counters;
+
+        WITH data(ts, value) AS (
+          VALUES
+            (100, 1),
+            (200, 0),
+            (300, 1),
+            (310, 0)
+        )
+        SELECT * FROM counter_window_average!(data, ts, value, 25);
+      """,
+        out=Csv("""
+        "ts","value"
+        100,0.000000
+        125,1.000000
+        200,1.000000
+        225,0.000000
+        300,0.000000
+        310,0.400000
+        325,0.400000
+        335,0.000000
+      """))
+
+  def test_counter_window_average_complex(self):
+    return DiffTestBlueprint(
+        trace=TextProto(""),
+        query="""
+        INCLUDE PERFETTO MODULE common.counters;
+
+        CREATE PERFETTO TABLE counter_data AS
+        WITH source(ts, value) AS (
+          VALUES
+            (100, 5),
+            (110, 10),
+            (120, 100),
+            (130, 10),
+            (140, 50),
+            (150, 0)
+        )
+        SELECT * FROM source;
+
+        SELECT * FROM counter_window_average!(counter_data, ts, value, 10);
+
+      """,
+        out=Csv("""
+        "ts","value"
+        100,0.000000
+        110,5.000000
+        120,10.000000
+        130,100.000000
+        140,10.000000
+        150,50.000000
+        160,0.000000
+      """))

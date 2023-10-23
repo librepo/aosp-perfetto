@@ -174,8 +174,12 @@ export class Duration {
     return BigintMath.max(a, b);
   }
 
-  static fromMillis(millis: number) {
-    return BigInt(Math.floor((millis / 1e3) * TIME_UNITS_PER_SEC));
+  static fromMillis(millis: number): duration {
+    return Duration.fromSeconds(millis / 1e3);
+  }
+
+  static fromSeconds(seconds: number): duration {
+    return BigInt(Math.floor(seconds * TIME_UNITS_PER_SEC));
   }
 
   // Convert time to seconds as a number.

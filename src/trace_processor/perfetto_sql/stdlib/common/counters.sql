@@ -98,3 +98,105 @@ WHERE TRUE
   AND ts + dur >= $start_ts
   AND ts < $end_ts
 ORDER BY ts ASC;
+
+
+-- Rolling average of a counter for a given window size.
+-- The return value is trailing, i.e. the value at T corresponds to the average
+-- original counter value for the window [T - window_size, T).
+-- Important: this macro assumes that the provided counter table is const-valued
+-- (i.e. the counter value is constant between two consecutive timestamps) and
+-- returns a counter table which is also linear-valued (i.e. the counter value
+-- is linear between two consecutive timestamps).
+CREATE PERFETTO MACRO counter_window_average(
+  tbl TableOrSubquery,
+  ts_column Expr,
+  value_column Expr,
+  window_size Expr
+) RETURNS TableOrSubquery AS
+(
+-- Algorithm:
+-- For each segment, independently compute its contribution to the rolling average.
+-- To simplify computations, we compute them as "rate", i.e. value change over time.
+-- Each segment [T1, T2) has two different (potentially overlapping) contribution phases:
+-- 1. [T1, T1 + window_size): the segment starts contributing to the rolling average.
+-- 1a (T1): the contribution starts, and the rolling average increases with rate = value/window_size.
+-- 1b (T1 + window_size): the contribution ends, and the rate becomes 0, changing by -value/window_size.
+-- 2. [T2, T2 + window_size): the segment stops contributing to the rolling average.
+-- 2a (T2): the contribution starts to end, so the rolling average starts to decrease with rate = -value/window_size.
+-- 2b (T2 + window_size): the decrease ends, so the rate becomes 0, changing by +value/window_size.
+WITH
+_data AS (
+  SELECT
+    $ts_column as ts,
+    LEAD($ts_column) OVER (ORDER BY $ts_column) - $ts_column AS dur,
+    CAST($value_column AS FLOAT) as value
+  FROM $tbl
+),
+_point_1a AS (
+  SELECT
+    ts,
+    value / $window_size as rate
+  FROM _data
+),
+_point_1b AS (
+  SELECT
+    ts + $window_size as ts,
+    - value / $window_size as rate
+  FROM _data
+),
+_point_2a AS (
+  SELECT
+    ts + dur as ts,
+    - value / $window_size as rate
+  FROM _data
+  WHERE dur >= 0
+),
+_point_2b AS (
+  SELECT
+    ts + dur + $window_size as ts,
+    value / $window_size as rate
+  FROM _data
+  WHERE dur >= 0
+),
+_events AS (
+  SELECT * FROM _point_1a
+  UNION ALL
+  SELECT * FROM _point_1b
+  UNION ALL
+  SELECT * FROM _point_2a
+  UNION ALL
+  SELECT * FROM _point_2b
+),
+-- Merge events with the same timestamp to avoid artifacs in the resulting data.
+_merged_events AS (
+  SELECT ts, sum(rate) as rate
+  FROM _events
+  GROUP BY ts
+),
+-- Compute the effective rate at each timestamp by computing cumulative sum.
+_timeline AS (
+  SELECT
+    ts,
+    lead(ts) over (order by ts) - ts as dur,
+    sum(rate) over (order by ts) as effective_rate
+  FROM _merged_events
+),
+-- Compute the deltas (rate * duration) for each segment and add them up
+-- to add the resulting values. Note that rate on a given segment contributes
+-- to the value at the end of the segment (next_value).
+_timeline2 AS (
+  SELECT
+    ts,
+    sum(effective_rate * dur) over (order by ts) as next_value
+  FROM _timeline
+),
+-- Shift the values by 1 to get the value at the beginning of the segment.
+_timeline3 AS (
+  SELECT
+    ts,
+    ifnull(lag(next_value) OVER (ORDER BY ts), 0.0) as value
+  FROM _timeline2
+)
+SELECT ts, value
+FROM _timeline3
+);

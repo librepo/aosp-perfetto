@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Duration} from '../../base/time';
 import {
   Plugin,
   PluginContext,
@@ -24,6 +25,11 @@ import {
   ActiveCPUCountTrackConfig,
   addActiveCPUCountTrack,
 } from './active_cpu_count';
+import {
+  addCpuLoadTrack,
+  AverageCPULoadTrack,
+  AverageCPULoadTrackConfig,
+} from './average_cpu_load';
 import {
   addRunnableThreadCountTrack,
   RunnableThreadCountTrack,
@@ -51,6 +57,19 @@ class SchedPlugin implements Plugin {
         return track;
       },
     });
+    ctx.addTrack({
+      uri: AverageCPULoadTrack.kind,
+      kind: AverageCPULoadTrack.kind,
+      displayName: '',
+      track: (trackCtx) => {
+        const store =
+            trackCtx.mountStore((init) => init as AverageCPULoadTrackConfig);
+        const track = new AverageCPULoadTrack(
+            {engine: ctx.engine, trackId: trackCtx.trackInstanceId});
+        track.config = store.state;
+        return track;
+      },
+    });
   }
 
   onActivate(ctx: PluginContext): void {
@@ -69,6 +88,22 @@ class SchedPlugin implements Plugin {
         id: `dev.perfetto.Sched.AddActiveCPUCountTrackCommand.${cpuType}`,
         name: `Add active ${cpuType} CPU count track`,
         callback: () => addActiveCPUCountTrack(cpuType),
+      });
+    }
+
+
+    const cpuLoadPresets = {
+      '1ms': Duration.fromMillis(1),
+      '10ms': Duration.fromMillis(10),
+      '100ms': Duration.fromMillis(100),
+      '1s': Duration.fromSeconds(1),
+      '5s': Duration.fromSeconds(5),
+    };
+    for (const [label, window] of Object.entries(cpuLoadPresets)) {
+      ctx.addCommand({
+        id: `dev.perfetto.Sched.AddActiveCPUCountTrackCommand.${label}`,
+        name: `Add average CPU load (${label}) track`,
+        callback: () => addCpuLoadTrack(label, window),
       });
     }
   }

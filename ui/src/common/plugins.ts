@@ -57,7 +57,9 @@ export class PluginContextImpl implements PluginContext, Disposable {
     if (!this.alive) return;
 
     const {id} = cmd;
-    assertFalse(this.commandRegistry.has(id));
+    assertFalse(
+        this.commandRegistry.has(id),
+        `The command with id '${id}' already exists`);
     this.commandRegistry.set(id, cmd);
 
     this.trash.add({
@@ -96,7 +98,9 @@ class TracePluginContextImpl<T> implements PluginContextTrace<T>, Disposable {
     if (!this.alive) return;
 
     const {id} = cmd;
-    assertFalse(this.commandRegistry.has(id));
+    assertFalse(
+        this.commandRegistry.has(id),
+        `The command with id '${id}' already exists`);
     this.commandRegistry.set(id, cmd);
 
     this.trash.add({

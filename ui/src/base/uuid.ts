@@ -15,3 +15,7 @@
 import {v4} from 'uuid';
 
 export const uuidv4 = v4;
+
+export function getUniqueSqlTableName(prefix?: string) {
+  return `${prefix || '_'}${uuidv4().replace(/-/g, '_')}`;
+}

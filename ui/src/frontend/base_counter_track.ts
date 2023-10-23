@@ -13,11 +13,14 @@
 // limitations under the License.
 
 import m from 'mithril';
-import {v4 as uuidv4} from 'uuid';
 
 import {searchSegment} from '../base/binary_search';
 import {Disposable, NullDisposable} from '../base/disposable';
 import {assertTrue} from '../base/logging';
+import {
+  formatToHumanReadable,
+  roundUpToHumanReadableScale,
+} from '../base/scale_utils';
 import {duration, Span, Time, time} from '../base/time';
 import {drawTrackHoverTooltip} from '../common/canvas_utils';
 import {HighPrecisionTime} from '../common/high_precision_time';
@@ -55,15 +58,15 @@ export interface RenderOptions {
   // Whether Y scale should cover all of the possible values (and therefore, be
   // static) or whether it should be dynamic and cover only the visible values.
   yRange: 'all'|'viewport';
-  // Whether the range boundaries should be strict and use the precise min/max
-  // values or whether they should be rounded to the nearest human readable
-  // value.
-  yBoundaries: 'strict'|'human_readable';
+}
+
+// See comments on getDataSource method below.
+export interface CounterDataSource {
+  sql: string;
+  mode: 'const'|'linear';
 }
 
 export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
-  protected readonly tableName: string;
-
   // This is the over-skirted cached bounds:
   private countersKey: CacheKey = CacheKey.zero();
 
@@ -115,19 +118,32 @@ export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
     return new NullDisposable();
   }
 
-  // This should be an SQL expression returning the columns `ts` and `value`.
-  abstract getSqlSource(): string;
+  // Return the source of the data for this track.
+  // This should contain a SQL SELECT statement returning `ts` and `value`
+  // columns and how to interpret them. Two modes are supported:
+  // - constant (the counter value is constant between timestamps),
+  // - linear (the counter value is linearly interpolated between the
+  // - provided timestamps).
+  abstract getDataSource(): {sql: string; mode: 'const' | 'linear'}
 
   protected getRenderOptions(): RenderOptions {
     return {
       yRange: 'all',
-      yBoundaries: 'human_readable',
     };
+  }
+
+  // This method allows the track to customise the Y scale boundaries. By
+  // default, they are rounded up to the nearest quarter of the power of ten.
+  protected updateYScale(value: number): number {
+    const newValue = roundUpToHumanReadableScale(value);
+    assertTrue(
+        newValue >= value,
+        'The updated Y scale should be greater or qual to the previous one');
+    return newValue;
   }
 
   constructor(args: NewTrackArgs) {
     super(args);
-    this.tableName = `track_${uuidv4().replace(/[^a-zA-Z0-9_]+/g, '_')}`;
   }
 
   getHeight() {
@@ -238,11 +254,13 @@ export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
 
     const effectiveHeight = this.getHeight() - MARGIN_TOP;
     const endPx = windowSpan.end;
-    const zeroY = MARGIN_TOP + effectiveHeight / (minimumValue < 0 ? 2 : 1);
+    // The Y=0 line is in the middle of the track, unless the range includes
+    // negative values.
+    const zeroY = MARGIN_TOP + effectiveHeight / (minimumValue < -1e-9 ? 2 : 1);
 
     // Quantize the Y axis to quarters of powers of tens (7.5K, 10K, 12.5K).
     const {yMin, yMax, yLabel} =
-        this.computeYRange(minimumValue, Math.max(maximumValue, 0));
+        this.computeYScale(minimumValue, Math.max(maximumValue, 0));
     const yRange = yMax - yMin;
 
     // There are 360deg of hue. We want a scale that starts at green with
@@ -268,6 +286,8 @@ export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
           Math.round(((value - yMin) / yRange) * effectiveHeight);
     };
 
+    const isConstCounter = this.getDataSource().mode === 'const';
+
     ctx.beginPath();
     const timestamp = Time.fromRaw(data.timestamps[0]);
     ctx.moveTo(calculateX(timestamp), zeroY);
@@ -279,11 +299,18 @@ export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
       const maxY = calculateY(maxValues[i]);
       const lastY = calculateY(lastValues[i]);
 
-      ctx.lineTo(x, lastDrawnY);
+      // If the counter is constant, draw a horizontal line from the previous
+      // value. Otherwise, just draw a line from the previous point to achieve
+      // linear interpolation.
+      if (isConstCounter) {
+        ctx.lineTo(x, lastDrawnY);
+      }
       if (minY === maxY) {
         assertTrue(lastY === minY);
         ctx.lineTo(x, lastY);
       } else {
+        // TODO(altimin): we might want to draw the line to "firstX" to start
+        // with.
         ctx.lineTo(x, minY);
         ctx.lineTo(x, maxY);
         ctx.lineTo(x, lastY);
@@ -452,32 +479,30 @@ export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
 
   // Compute the range of values to display, converting to human-readable scale
   // if needed.
-  private computeYRange(minimumValue: number, maximumValue: number): {
+  private computeYScale(minValue: number, maxValue: number): {
     yMin: number,
     yMax: number,
     yLabel: string,
   } {
-    let yMax = Math.max(Math.abs(minimumValue), maximumValue);
-    const kUnits = ['', 'K', 'M', 'G', 'T', 'E'];
-    const exp = Math.ceil(Math.log10(Math.max(yMax, 1)));
-    const pow10 = Math.pow(10, exp);
-    if (this.getRenderOptions().yBoundaries === 'human_readable') {
-      yMax = Math.ceil(yMax / (pow10 / 4)) * (pow10 / 4);
-    }
-    const unitGroup = Math.floor(exp / 3);
-    let yMin = 0;
+    const yMax = this.updateYScale(Math.max(Math.abs(minValue), maxValue));
     let yLabel = '';
     if (this.scale === 'MIN_MAX') {
-      yMin = minimumValue;
-      yLabel = 'min - max';
-    } else {
-      yMin = minimumValue < 0 ? -yMax : 0;
-      yLabel = `${yMax / Math.pow(10, unitGroup * 3)} ${kUnits[unitGroup]}`;
-      if (this.scale === 'DELTA_FROM_PREVIOUS') {
-        yLabel += '\u0394';
-      } else if (this.scale === 'RATE') {
-        yLabel += '\u0394/t';
-      }
+      return {
+        yMax: yMax,
+        yMin: minValue,
+        yLabel: 'min - max',
+      };
+    }
+    // We have two rendering modes: if all values are positive, we render the
+    // values in the [0, max] range. Otherwise, we render values in [-max, max]
+    // range. We allow a small epsilon to ignore the rounding errors, which can
+    // cause the zeros to be slightly negative.
+    const yMin = minValue < -1e-9 ? yMax : 0;
+    yLabel = formatToHumanReadable(yMax);
+    if (this.scale === 'DELTA_FROM_PREVIOUS') {
+      yLabel += '\u0394';
+    } else if (this.scale === 'RATE') {
+      yLabel += '\u0394/t';
     }
     return {
       yMin,
@@ -496,7 +521,7 @@ export abstract class BaseCounterTrack<Config = {}> extends TrackBase<Config> {
           value,
           lead(ts, 1, ts) over (order by ts) - ts as dur,
           lead(value, 1, value) over (order by ts) - value as delta
-        FROM (${this.getSqlSource()})
+        FROM (${this.getDataSource().sql})
       )
     `;
   }

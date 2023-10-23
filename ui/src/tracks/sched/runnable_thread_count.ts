@@ -20,6 +20,7 @@ import {Actions} from '../../common/actions';
 import {SCROLLING_TRACK_GROUP} from '../../common/state';
 import {
   BaseCounterTrack,
+  CounterDataSource,
   RenderOptions,
 } from '../../frontend/base_counter_track';
 import {CloseTrackButton} from '../../frontend/close_track_button';
@@ -56,9 +57,13 @@ export class RunnableThreadCountTrack extends BaseCounterTrack {
 
   protected getRenderOptions(): RenderOptions {
     return {
-      yBoundaries: 'strict',
       yRange: 'viewport',
     };
+  }
+
+  // Number of threads is a small integer, so we don't need to scale it.
+  protected updateYScale(value: number): number {
+    return value;
   }
 
   async onInit() {
@@ -67,12 +72,15 @@ export class RunnableThreadCountTrack extends BaseCounterTrack {
     return new NullDisposable();
   }
 
-  getSqlSource() {
-    return `
-    select
-      ts,
-      runnable_thread_count as value
-    from runnable_thread_count
-    `;
+  getDataSource(): CounterDataSource {
+    return {
+      mode: 'const',
+      sql: `
+        select
+          ts,
+          runnable_thread_count as value
+        from runnable_thread_count
+      `,
+    };
   }
 }

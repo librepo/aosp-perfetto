@@ -18,7 +18,10 @@ import {v4 as uuidv4} from 'uuid';
 import {Actions, DEBUG_COUNTER_TRACK_KIND} from '../../common/actions';
 import {EngineProxy} from '../../common/engine';
 import {SCROLLING_TRACK_GROUP} from '../../common/state';
-import {BaseCounterTrack} from '../../frontend/base_counter_track';
+import {
+  BaseCounterTrack,
+  CounterDataSource,
+} from '../../frontend/base_counter_track';
 import {globals} from '../../frontend/globals';
 import {NewTrackArgs} from '../../frontend/track';
 import {TrackButton} from '../../frontend/track_panel';
@@ -64,8 +67,11 @@ export class DebugCounterTrack extends
     ];
   }
 
-  getSqlSource(): string {
-    return `select * from ${this.config.sqlTableName}`;
+  getDataSource(): CounterDataSource {
+    return {
+      mode: 'const',
+      sql: `select * from ${this.config.sqlTableName}`,
+    };
   }
 }
 

@@ -21,6 +21,7 @@ import {Actions} from '../../common/actions';
 import {SCROLLING_TRACK_GROUP} from '../../common/state';
 import {
   BaseCounterTrack,
+  CounterDataSource,
   RenderOptions,
 } from '../../frontend/base_counter_track';
 import {CloseTrackButton} from '../../frontend/close_track_button';
@@ -56,8 +57,11 @@ export class ActiveCPUCountTrack extends
     BaseCounterTrack<ActiveCPUCountTrackConfig> {
   static readonly kind = 'dev.perfetto.Sched.ActiveCPUCount';
 
+  private sqlTableName: string;
+
   constructor(args: NewTrackArgs) {
     super(args);
+    this.sqlTableName = '';
   }
 
   getTrackShellButtons(): m.Children {
@@ -68,26 +72,28 @@ export class ActiveCPUCountTrack extends
 
   protected getRenderOptions(): RenderOptions {
     return {
-      yBoundaries: 'strict',
       yRange: 'viewport',
     };
+  }
+
+  // Active CPU count is a small integer, so we don't need to scale it.
+  protected updateYScale(value: number): number {
+    return Math.ceil(value);
   }
 
   async onInit() {
     await this.engine.query(
         `INCLUDE PERFETTO MODULE sched.thread_level_parallelism`);
+    this.sqlTableName = this.config.cpuType === undefined ?
+        'active_cpu_count' :
+        `active_cpu_count_for_core_type(${sqliteString(this.config.cpuType)})`;
     return new NullDisposable();
   }
 
-  getSqlSource() {
-    const sourceTable = this.config.cpuType === undefined ?
-        'active_cpu_count' :
-        `active_cpu_count_for_core_type(${sqliteString(this.config.cpuType)})`;
-    return `
-    select
-      ts,
-      active_cpu_count as value
-    from ${sourceTable}
-    `;
+  getDataSource(): CounterDataSource {
+    return {
+      sql: `SELECT ts, active_cpu_count as value FROM ${this.sqlTableName}`,
+      mode: 'const',
+    };
   }
 }
