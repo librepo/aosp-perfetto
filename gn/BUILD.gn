@@ -14,6 +14,7 @@
 
 import("perfetto.gni")
 import("perfetto_python.gni")
+import("pkg_config.gni")
 import("proto_library.gni")
 
 if (perfetto_root_path == "//") {
@@ -231,18 +232,32 @@ config("system_protobuf") {
   libs = [ "protobuf" ]  # This will link against libprotobuf.so
 }
 
+# pkg_deps selects the appropriate pkg-config based on current_toolchain.
+pkg_config("pkgconfig_protobuf") {
+  if (perfetto_use_pkgconfig) {
+    pkg_deps = [ "protobuf" ]
+  }
+}
+
 # protoc compiler library, it's used for building protoc plugins.
 group("protoc_lib") {
   visibility = protobuf_full_deps_allowlist
   if (current_toolchain == host_toolchain) {
     if (perfetto_use_system_protobuf) {
       public_configs = [
-        ":system_protobuf",
         ":system_protoc",
         ":protobuf_gen_config",
       ]
+      if (pkgconfig_protobuf) {
+        public_configs += [ ":pkgconfig_protobuf" ]
+      } else {
+        public_configs += [ ":system_protobuf" ]
+      }
     } else {
       public_deps = [ "${perfetto_protobuf_target_prefix}:protoc_lib" ]
+      if (pkgconfig_protobuf) {
+        public_configs += [ ":pkgconfig_protobuf" ]
+      }
     }
   }
 }
