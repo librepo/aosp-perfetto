@@ -16,6 +16,190 @@
       "message": "Just fixed a typo. PTAL, thanks!",
       "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02ce53d_57686e0a",
+        "filename": "ui/src/common/basic_async_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "Hm, I thought that we could skip parameters that we don\u0027t use in TS / JS?",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb198dfc_e1f177e0",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "I\u0027m somewhat uneasy about using the term \"URI\" to what previously has been known as \"track kind\":\n\n1. The relationship between \"URI\" and \"track\" is not clear: the \"unique\" part of URI sounds like it might imply that the URI is uniquely identifying a track.\n\n2. But (IIUC) also we want URI to identify a \"static\" track when sharing the trace to automatically match it, which, IMO, just adds to confusion.\n\n\nAre there any downsides to just calling it \"track type\" instead of URI?\n\nAlso I wonder if we should make the name URI specific to `addStaticTrack`, where I think it makes a lot of sense.",
+      "range": {
+        "startLine": 260,
+        "startChar": 46,
+        "endLine": 260,
+        "endChar": 49
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bd9d2f4_242eabd2",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "Could you help me understand why is it \"route\"? From the name alone, \"TrackRoute\" sounds less intuitive than \"TrackType\" or \"TrackCreator\".",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcfb5cff_e2d55e6b",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "Do we have an idea of how this would work at this point? Otherwise, I would recommend removing it to avoid confusion.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 0
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a98b13b9_b090592c",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "TBH, I find `suggestTrack` name unclear as it\u0027s not clear what \u0027suggest\u0027 actually means. In particular, I wonder what\u0027s the conceptual difference between this and \"addTrack\".",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e926ac_21a6a165",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "Could we add comments to this class? I think we need to talk about the distinction between \"track instances\" and \"track types\" or whatever we decide to call them.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 34
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544e0343_3fc6767c",
+        "filename": "ui/src/tracks/debug/counter_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "nit:",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee61147_f4c9b489",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T23:22:27Z",
+      "side": 1,
+      "message": "Could we just pass TrackContext to the constructor and deal with all of the details in passing `ctx` to `super`?\n\nI think abstracting these details away in `NewTrackArgs` was a good thing and would be good to avoid adding unnecessary verbosity here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
