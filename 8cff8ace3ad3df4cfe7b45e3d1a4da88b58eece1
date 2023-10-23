@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d212de8_71c323d4",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85bc67c6_c1f8ee84",
+      "range": {
+        "startLine": 89,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 54
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8459b8d_8b3bcfb3",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-23T13:24:15Z",
       "side": 1,
       "message": "PERFETTO_LIKELY.",
+      "range": {
+        "startLine": 99,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f72ddbff_ebf87b2f",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8459b8d_8b3bcfb3",
       "range": {
         "startLine": 99,
         "startChar": 8,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e2ab971_8a5e5e25",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e0868fe_1c22bf7a",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 80
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a02273e_c8e6791d",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-10-23T13:24:15Z",
       "side": 1,
       "message": "I think you should maybe change all uint64_t -\u003e size_t. Will remove a lot of static casts in this file.",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 12
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bfae4ce_f648cbdf",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a02273e_c8e6791d",
       "range": {
         "startLine": 129,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d784cf_bcf89363",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "480a189b_462ccb28",
+      "range": {
+        "startLine": 149,
+        "startChar": 11,
+        "endLine": 149,
+        "endChar": 43
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22a82ce9_f603ad4e",
@@ -146,6 +266,30 @@
       "writtenOn": "2023-10-23T13:24:15Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 154,
+        "endChar": 64
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f84348f6_c22320d1",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22a82ce9_f603ad4e",
       "range": {
         "startLine": 137,
         "startChar": 5,
@@ -181,6 +325,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86681ff6_a2e0abc9",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "PeekTBV suggests that it\u0027s related to the tbv_ kept by the class.",
+      "parentUuid": "ef351cdf_dfc2116b",
+      "range": {
+        "startLine": 159,
+        "startChar": 16,
+        "endLine": 159,
+        "endChar": 32
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b09e6a7_c1b08a0d",
         "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
         "patchSetId": 40
@@ -192,6 +360,30 @@
       "writtenOn": "2023-10-23T13:24:15Z",
       "side": 1,
       "message": "As above. Please add comments explaining the cases here.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b788afc1_f375c084",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 40
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b09e6a7_c1b08a0d",
       "range": {
         "startLine": 167,
         "startChar": 0,
@@ -215,6 +407,30 @@
       "writtenOn": "2023-10-23T13:24:15Z",
       "side": 1,
       "message": "Shouldn\u0027t this be above the switch?",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "8cff8ace3ad3df4cfe7b45e3d1a4da88b58eece1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb74520_5dd2f83e",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-23T15:58:00Z",
+      "side": 1,
+      "message": "I don\u0027t understand. We are checking that is the result of parsing that happened in the loop.",
+      "parentUuid": "cf0c6696_ad4e16c6",
       "range": {
         "startLine": 85,
         "startChar": 0,
