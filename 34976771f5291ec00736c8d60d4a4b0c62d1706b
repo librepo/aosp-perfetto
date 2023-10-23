@@ -94,6 +94,30 @@
       },
       "revId": "34976771f5291ec00736c8d60d4a4b0c62d1706b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3237833_02501fac",
+        "filename": "BUILD",
+        "patchSetId": 1
+      },
+      "lineNbr": 2228,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-23T10:25:43Z",
+      "side": 1,
+      "message": "+1 to folding the scroll_jank target into the parent chrome stdlib one in the BUILD.gn 😊",
+      "parentUuid": "ad39e620_cb80c15f",
+      "range": {
+        "startLine": 2225,
+        "startChar": 0,
+        "endLine": 2228,
+        "endChar": 1
+      },
+      "revId": "34976771f5291ec00736c8d60d4a4b0c62d1706b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
