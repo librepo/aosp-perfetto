@@ -72,6 +72,8 @@ class ArgumentDefinition {
   Type type_;
 };
 
+using Arguments = std::vector<ArgumentDefinition>;
+
 // Returns whether the given |name| is considered valid.
 //
 // Names are valid if they only contain alpha-numeric characters or underscores.
@@ -98,8 +100,10 @@ SqlValue::Type TypeToSqlValueType(sql_argument::Type type);
 //
 // The expected form of |args| is comma-separated list of argument definitions.
 // For example: foo BYTES, bar PROTO, baz INT, foobar STRING
-base::Status ParseArgumentDefinitions(const std::string& args,
-                                      std::vector<ArgumentDefinition>& out);
+base::Status ParseArgumentDefinitions(const std::string& args, Arguments& out);
+
+// Serialises the given argument list into a string.
+std::string SerializeArguments(const Arguments& args);
 
 }  // namespace sql_argument
 }  // namespace trace_processor
