@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "012a68ab_9aed0725",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-23T21:18:32Z",
+      "side": 1,
+      "message": "It looks like the fix will be to only build the protoc plugins for the SDK.",
+      "parentUuid": "13f87b10_5c3e9a2b",
+      "revId": "c52fb32f7c112128af1cd966e2cbb6d42abf4e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b035418_6f867947",
         "filename": "gn/pkg-config_wrapper.py",
         "patchSetId": 1
