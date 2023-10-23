@@ -18,7 +18,7 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
-  TrackInstanceDescriptor,
+  TrackDescriptor,
 } from '../../public';
 
 interface State {
@@ -48,7 +48,7 @@ class Skeleton implements Plugin<State> {
   }
 
   async findPotentialTracks(_: PluginContextTrace<State>):
-      Promise<TrackInstanceDescriptor[]> {
+      Promise<TrackDescriptor[]> {
     return [];
   }
 
