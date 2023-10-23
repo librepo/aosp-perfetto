@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94dafef7_f53d9938",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/counters.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-23T12:26:23Z",
+      "side": 1,
+      "message": "If this is a rolling average, we should make that clear in the name of the macro. I don\u0027t think counter_window_average is quite descriptive enough.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 56
+      },
+      "revId": "bd0c841edbbccc693ad7a061a78a9ec0bafc3246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9de39278_013b166a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/counters.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-23T12:26:23Z",
+      "side": 1,
+      "message": "As macros currently do not have autodoc enabled, this should either be an internal macro for now or you should document this in the same way as a normal macro.",
+      "range": {
+        "startLine": 110,
+        "startChar": 22,
+        "endLine": 110,
+        "endChar": 44
+      },
+      "revId": "bd0c841edbbccc693ad7a061a78a9ec0bafc3246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eec9d27_a35fb9c3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/counters.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-23T12:26:23Z",
+      "side": 1,
+      "message": "These are not expr but column name. We should add a new type for this.",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 20
+      },
+      "revId": "bd0c841edbbccc693ad7a061a78a9ec0bafc3246",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
