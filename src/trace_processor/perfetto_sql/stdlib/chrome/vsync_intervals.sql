@@ -1,16 +1,6 @@
--- Copyright 2023 The Android Open Source Project
---
--- Licensed under the Apache License, Version 2.0 (the "License");
--- you may not use this file except in compliance with the License.
--- You may obtain a copy of the License at
---
---     https://www.apache.org/licenses/LICENSE-2.0
---
--- Unless required by applicable law or agreed to in writing, software
--- distributed under the License is distributed on an "AS IS" BASIS,
--- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
--- See the License for the specific language governing permissions and
--- limitations under the License.
+-- Copyright 2023 The Chromium Authors
+-- Use of this source code is governed by a BSD-style license that can be
+-- found in the LICENSE file.
 
 DROP TABLE IF EXISTS chrome_vsync_intervals;
 
@@ -32,8 +22,8 @@ ORDER BY track_id, ts;
 
 -- Function: compute the average Vysnc interval of the
 -- gesture (hopefully this would be either 60 FPS for the whole gesture or 90
--- FPS but that isnt always the case) on the given time segment.
--- If the trace doesnt contain the VSync TraceEvent we just fall back on
+-- FPS but that isn't always the case) on the given time segment.
+-- If the trace doesn't contain the VSync TraceEvent we just fall back on
 -- assuming its 60 FPS (this is the 1.6e+7 in the COALESCE which
 -- corresponds to 16 ms or 60 FPS).
 --
