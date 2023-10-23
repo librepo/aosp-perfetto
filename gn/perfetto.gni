@@ -338,6 +338,12 @@ declare_args() {
   # Skip buildtools dependency checks (needed for ChromeOS).
   skip_buildtools_check = false
 
+  # Used by CrOS builds. Uses pkg-config to determine the appropriate flags
+  # for including and linking system libraries.
+  #   set `pkg_config` to the `BUILD_PKG_CONFIG` and
+  #   set `target_pkg_config` to the target `PKG_CONFIG`.
+  perfetto_use_pkgconfig = false
+
   # Used by CrOS system builds. Uses the system version of protobuf
   # from /usr/include instead of the hermetic one.
   perfetto_use_system_protobuf = false
