@@ -14,6 +14,7 @@
 
 import("perfetto.gni")
 import("perfetto_python.gni")
+import("pkg_config.gni")
 import("proto_library.gni")
 
 if (perfetto_root_path == "//") {
@@ -227,8 +228,8 @@ config("system_protoc") {
   libs = [ "protoc" ]  # This will link against libprotoc.so
 }
 
-config("system_protobuf") {
-  libs = [ "protobuf" ]  # This will link against libprotobuf.so
+pkg_config("system_protobuf") {
+  pkg_deps = [ "protobuf" ]  # This will link against libprotobuf.so
 }
 
 # protoc compiler library, it's used for building protoc plugins.
