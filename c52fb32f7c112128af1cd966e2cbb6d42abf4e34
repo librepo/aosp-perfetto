@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13f87b10_5c3e9a2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-23T20:55:32Z",
+      "side": 1,
+      "message": "When building for brya, I ran into a related failure in protozero/ targets. I will resolve that before marking this ready.",
+      "revId": "c52fb32f7c112128af1cd966e2cbb6d42abf4e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b035418_6f867947",
         "filename": "gn/pkg-config_wrapper.py",
         "patchSetId": 1
