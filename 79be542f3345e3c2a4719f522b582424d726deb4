@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5bc1bd2_8300f7b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-23T12:26:47Z",
+      "side": 1,
+      "message": "I\u0027d like to see the CL where we actually do something with this before I approve.",
+      "revId": "79be542f3345e3c2a4719f522b582424d726deb4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
