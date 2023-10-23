@@ -31,7 +31,7 @@ import {
   Track,
   TrackContext,
   TrackDescriptor,
-  TrackInstanceDescriptor,
+  TrackRoute,
   Viewer,
 } from '../public';
 
@@ -84,8 +84,8 @@ class TracePluginContextImpl<T> implements PluginContextTrace<T>, Disposable {
   constructor(
       private ctx: PluginContext, readonly store: Store<T>,
       readonly engine: EngineProxy,
-      readonly trackRegistry: Map<string, TrackDescriptor>,
-      private suggestedTracks: Set<TrackInstanceDescriptor>,
+      readonly trackRegistry: Map<string, TrackRoute>,
+      private suggestedTracks: Set<TrackDescriptor>,
       private commandRegistry: Map<string, Command>) {
     this.trash.add(engine);
     this.trash.add(store);
@@ -110,14 +110,12 @@ class TracePluginContextImpl<T> implements PluginContextTrace<T>, Disposable {
     return this.ctx.viewer;
   }
 
-  // Register a new track in this context.
-  // All tracks registered through this method are removed when this context is
-  // destroyed, i.e. when the trace is unloaded.
-  addTrack(trackDetails: TrackDescriptor): void {
+  registerTrackRoute(trackRoute: TrackRoute): void {
     // Silently ignore if context is dead.
     if (!this.alive) return;
-    const {uri} = trackDetails;
-    this.trackRegistry.set(uri, trackDetails);
+
+    const {uri} = trackRoute;
+    this.trackRegistry.set(uri, trackRoute);
     this.trash.addCallback(() => this.trackRegistry.delete(uri));
   }
 
@@ -126,9 +124,21 @@ class TracePluginContextImpl<T> implements PluginContextTrace<T>, Disposable {
   // This is a direct replacement for findPotentialTracks().
   // Note: This interface is likely to be deprecated soon, but is required while
   // both plugin and original type tracks coexist.
-  suggestTrack(trackInfo: TrackInstanceDescriptor): void {
-    this.suggestedTracks.add(trackInfo);
-    this.trash.addCallback(() => this.suggestedTracks.delete(trackInfo));
+  suggestTrack(trackDescriptor: TrackDescriptor): void {
+    this.suggestedTracks.add(trackDescriptor);
+    this.trash.addCallback(() => this.suggestedTracks.delete(trackDescriptor));
+  }
+
+  addStaticTrack(trackDetails: TrackRoute&TrackDescriptor): void {
+    this.registerTrackRoute(trackDetails);
+
+    // TODO(stevegolton): Once we've sorted out track_decider, we should also
+    // add this track to the suggested track list here. E.g.
+    // this.suggestTrack({
+    //   uri: trackDetails.uri,
+    //   displayName: trackDetails.displayName,
+    //   sortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+    // });
   }
 
   dispose(): void {
@@ -173,9 +183,9 @@ export class PluginManager {
   private registry: PluginRegistry;
   private plugins: Map<string, PluginDetails<unknown>>;
   private engine?: Engine;
-  readonly trackRegistry = new Map<string, TrackDescriptor>();
+  readonly trackRegistry = new Map<string, TrackRoute>();
   readonly commandRegistry = new Map<string, Command>();
-  readonly suggestedTracks = new Set<TrackInstanceDescriptor>();
+  readonly suggestedTracks = new Set<TrackDescriptor>();
 
   constructor(registry: PluginRegistry) {
     this.registry = registry;
@@ -233,7 +243,7 @@ export class PluginManager {
     return this.plugins.get(pluginId);
   }
 
-  findPotentialTracks(): TrackInstanceDescriptor[] {
+  findPotentialTracks(): TrackDescriptor[] {
     return Array.from(this.suggestedTracks);
   }
 
@@ -268,7 +278,7 @@ export class PluginManager {
 
   // Look up track into for a given track's URI.
   // Returns |undefined| if no track can be found.
-  resolveTrackInfo(uri: string): TrackDescriptor|undefined {
+  resolveTrackInfo(uri: string): TrackRoute|undefined {
     return this.trackRegistry.get(uri);
   }
 
