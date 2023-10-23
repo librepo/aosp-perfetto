@@ -46,3 +46,35 @@ class StdlibCommon(TestSuite):
         "Running",1,50
         "Runnable","[NULL]",25
         """))
+
+  def test_segment_overlap_count(self):
+    return DiffTestBlueprint(
+        trace=TextProto(""),
+        query="""
+        INCLUDE PERFETTO MODULE common.segment_operations;
+
+        WITH data(ts, dur) AS (
+          VALUES
+            (10, 40),
+            (20, 10),
+            (25, 10),
+            (60, 10),
+            (70, 20),
+            (80, -1)
+        )
+        SELECT *
+        FROM segment_overlap_count!(data, ts, dur)
+        """,
+        out=Csv("""
+        "ts","value"
+        10,1
+        20,2
+        25,3
+        30,2
+        35,1
+        50,0
+        60,1
+        70,1
+        80,2
+        90,1
+        """))
