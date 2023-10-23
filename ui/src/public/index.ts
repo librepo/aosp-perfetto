@@ -32,34 +32,6 @@ export {
 } from '../common/query_result';
 export {Store} from '../frontend/store';
 
-
-// An imperative API for plugins to change the UI.
-export interface Viewer {
-  // Control of the sidebar.
-  sidebar: {
-    // Show the sidebar.
-    show(): void;
-    // Hide the sidebar.
-    hide(): void;
-    // Returns true if the sidebar is visble.
-    isVisible(): boolean;
-  }
-
-  // Tracks
-  tracks: {
-    pin(predicate: TrackPredicate): void;
-    unpin(predicate: TrackPredicate): void;
-  }
-
-  // Control over the bottom details pane.
-  tabs: {
-    // Creates a new tab running the provided query.
-    openQuery(query: string, title: string): void;
-  }
-
-  commands: {run(name: string, ...args: any[]): void;}
-}
-
 export interface Command {
   // A unique id for this command.
   id: string;
@@ -146,10 +118,48 @@ export interface MetricVisualisation {
 // This interface defines a context for a plugin, which is an object passed to
 // most hooks within the plugin. It should be used to interact with Perfetto.
 export interface PluginContext {
-  readonly viewer: Viewer;
+  // Control of the sidebar.
+  sidebar: {
+    // Show the sidebar.
+    show(): void;
+    // Hide the sidebar.
+    hide(): void;
+    // Returns true if the sidebar is visble.
+    isVisible(): boolean;
+  }
 
-  // Add a command.
-  addCommand(command: Command): void;
+  commands: {
+    addCommand(command: Command): void; run(name: string, ...args: any[]): void;
+  }
+}
+
+// Similar to PluginContext but with additional properties to operate on the
+// currently loaded trace. Passed to trace-relevant hooks instead of
+// PluginContext.
+export interface PluginContextTrace<T = undefined> extends PluginContext {
+  readonly engine: EngineProxy;
+  readonly store: Store<T>;
+
+  // Tracks
+  tracks: {
+    pin(predicate: TrackPredicate): void;
+    unpin(predicate: TrackPredicate): void;
+
+    // Add a new track from this plugin. The track is just made available here,
+    // it's not automatically shown until it's added to a workspace.
+    addTrack(trackDetails: TrackDescriptor): void;
+
+    // Suggest a track be added to the workspace on a fresh trace load.
+    // Supersedes `findPotentialTracks()` which has been removed.
+    // Note: this API will be deprecated soon.
+    suggestTrack(trackInfo: TrackInstanceDescriptor): void;
+  }
+
+  // Control over the bottom details pane.
+  tabs: {
+    // Creates a new tab running the provided query.
+    openQuery(query: string, title: string): void;
+  }
 }
 
 export type Migrate<State> = (init: unknown) => State;
@@ -249,23 +259,6 @@ export enum PrimaryTrackSortKey {
   COUNTER_TRACK,
   ASYNC_SLICE_TRACK,
   ORDINARY_TRACK,
-}
-
-// Similar to PluginContext but with additional properties to operate on the
-// currently loaded trace. Passed to trace-relevant hooks instead of
-// PluginContext.
-export interface PluginContextTrace<T = undefined> extends PluginContext {
-  readonly engine: EngineProxy;
-  readonly store: Store<T>;
-
-  // Add a new track from this plugin. The track is just made available here,
-  // it's not automatically shown until it's added to a workspace.
-  addTrack(trackDetails: TrackDescriptor): void;
-
-  // Suggest a track be added to the workspace on a fresh trace load.
-  // Supersedes `findPotentialTracks()` which has been removed.
-  // Note: this API will be deprecated soon.
-  suggestTrack(trackInfo: TrackInstanceDescriptor): void;
 }
 
 export interface BasePlugin<State> {

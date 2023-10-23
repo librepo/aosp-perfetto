@@ -144,7 +144,7 @@ class FtraceRawPlugin implements Plugin {
     for (const cpuNum of cpus) {
       const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
 
-      ctx.addTrack({
+      ctx.tracks.addTrack({
         uri,
         displayName: `Ftrace Track for CPU ${cpuNum}`,
         kind: FTRACE_RAW_TRACK_KIND,

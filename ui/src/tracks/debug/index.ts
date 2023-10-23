@@ -31,7 +31,7 @@ class DebugTrackPlugin implements Plugin {
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     // Add debug slice track
-    ctx.addTrack({
+    ctx.tracks.addTrack({
       displayName: '',
       kind: SLICE_TRACK_KIND,
       uri: DEBUG_SLICE_TRACK_URI,
@@ -47,7 +47,7 @@ class DebugTrackPlugin implements Plugin {
     });
 
     // Add debug counter track
-    ctx.addTrack({
+    ctx.tracks.addTrack({
       displayName: '',
       kind: SLICE_TRACK_KIND,
       uri: DEBUG_COUNTER_TRACK_URI,

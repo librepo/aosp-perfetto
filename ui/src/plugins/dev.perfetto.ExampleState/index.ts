@@ -40,13 +40,13 @@ class ExampleState implements Plugin<State> {
   }
 
   async onTraceLoad(ctx: PluginContextTrace<State>): Promise<void> {
-    const {viewer, store} = ctx;
-    ctx.addCommand({
+    const {store} = ctx;
+    ctx.commands.addCommand({
       id: 'dev.perfetto.ExampleState#ShowCounter',
       name: 'Show ExampleState counter',
       callback: () => {
         const counter = store.state.counter;
-        viewer.tabs.openQuery(
+        ctx.tabs.openQuery(
             `SELECT ${counter} as counter;`, `Show counter ${counter}`);
         store.edit((draft) => ++draft.counter);
       },

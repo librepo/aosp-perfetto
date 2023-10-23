@@ -232,7 +232,7 @@ class HeapProfilePlugin implements Plugin {
   `);
     for (const it = result.iter({upid: NUM}); it.valid(); it.next()) {
       const upid = it.upid;
-      ctx.addTrack({
+      ctx.tracks.addTrack({
         uri: `perfetto.HeapProfile#${upid}`,
         displayName: 'Heap Profile',
         kind: HEAP_PROFILE_TRACK_KIND,
