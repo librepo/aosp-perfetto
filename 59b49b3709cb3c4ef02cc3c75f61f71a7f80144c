@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9fe21f_11e197dd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/interactions.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T15:58:38Z",
+      "side": 1,
+      "message": "nit: `chrome_interactions` here as well?",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80503c46_634628bf",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T15:58:38Z",
+      "side": 1,
+      "message": "This seems to be duplicating FCP / LCP duration — could we just have LCP / FCP duration?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 68
+      },
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f30d33_db3de16e",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T15:58:38Z",
+      "side": 1,
+      "message": "WDYT about folding everything into a single panel? I don\u0027t think that we have enough data (yet?) to justify two columns.",
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18459204_48020529",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-23T15:58:38Z",
+      "side": 1,
+      "message": "Could we also add FCP / LCP timestamps as well?",
+      "range": {
+        "startLine": 187,
+        "startChar": 22,
+        "endLine": 187,
+        "endChar": 31
+      },
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
