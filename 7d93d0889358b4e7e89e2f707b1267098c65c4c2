@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70b1b2af_fdb6f54c",
+        "filename": "ui/src/common/basic_async_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-24T09:06:47Z",
+      "side": 1,
+      "message": "I\u0027d rather keep it as a placeholder.",
+      "parentUuid": "a02ce53d_57686e0a",
+      "range": {
+        "startLine": 48,
+        "startChar": 11,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb198dfc_e1f177e0",
@@ -89,6 +113,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0a398e11_368e4931",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-24T09:06:47Z",
+      "side": 1,
+      "message": "I want to drive the point home that URI !\u003d kind. Practically they\u0027re used in the the same way, but they\u0027re logically very different.\n\nThe URI DOES uniquely identify a track in the same way as a URL uniquely identifies a web page or a path uniquely identifies a file in a filesystem. It\u0027s perfectly valid to have multiple instances of the same track open at a time - e.g. on different workspaces, or with different params.\n\n\u003e Are there any downsides to just calling it \"track type\" instead of URI? \n\nYes, it\u0027s not a track type. It\u0027s an actual track.\n\nTrack \"type\"s are:\n- ftrace tracks\n- cpu_sched tracks\n- ... etc ...\n \nActual tracks are:\n- Ftrace CPU 0\n- Ftrace CPU 1\n- Ftrace CPU 2\n- Sched CPU 0\n- Sched CPU 1\n- ... etc ...\n\n\u003e Also I wonder if we should make the name URI specific to addStaticTrack, where I think it makes a lot of sense.\n\nYou can still instantiate multiple instances of a static track, so the URI still doesn\u0027t identify a visible track on the workspace. That\u0027s what track ids are for.",
+      "parentUuid": "bb198dfc_e1f177e0",
+      "range": {
+        "startLine": 260,
+        "startChar": 46,
+        "endLine": 260,
+        "endChar": 49
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "815f6a08_b5f047a7",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-24T09:06:47Z",
+      "side": 1,
+      "message": "I\u0027m not particularly attached to \"route\", but I want to specifically avoid using \"type\" or \"kind\" to steer folks away from registering one track and instantiating it multiple times with different params. \n\n\"Creator\" indicates that it\u0027s just the factory function, but it\u0027s more than that as there is also some metadata here.\n\nHow about `registerTrackImpl()`?",
+      "parentUuid": "3bd9d2f4_242eabd2",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcfb5cff_e2d55e6b",
         "filename": "ui/src/public/index.ts",
         "patchSetId": 7
@@ -100,6 +172,30 @@
       "writtenOn": "2023-10-23T23:22:27Z",
       "side": 1,
       "message": "Do we have an idea of how this would work at this point? Otherwise, I would recommend removing it to avoid confusion.",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 0
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d964e61_7bf368ac",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-24T09:06:47Z",
+      "side": 1,
+      "message": "I\u0027m looking into adding this feature soon. It should be pretty straight forward, and I think the example gives more context about how suggested tracks are going to be used.\n\nCtrl+Shift+P -\u003e Add track -\u003e *select from list of suggested tracks* -\u003e Enter",
+      "parentUuid": "bcfb5cff_e2d55e6b",
       "range": {
         "startLine": 266,
         "startChar": 0,
@@ -123,6 +219,30 @@
       "writtenOn": "2023-10-23T23:22:27Z",
       "side": 1,
       "message": "TBH, I find `suggestTrack` name unclear as it\u0027s not clear what \u0027suggest\u0027 actually means. In particular, I wonder what\u0027s the conceptual difference between this and \"addTrack\".",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "061b9d7d_e4f9c877",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-24T09:06:47Z",
+      "side": 1,
+      "message": "`addTrack` adds a track to the timeline.\n\n`suggestTrack` adds a track to the suggested track list.\n\nI\u0027m not too attached to the name \"suggest\" but conceptually adding a track is different from suggesting a track so we need a different name.",
+      "parentUuid": "a98b13b9_b090592c",
       "range": {
         "startLine": 269,
         "startChar": 2,
@@ -179,6 +299,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8427ec08_ccd13986",
+        "filename": "ui/src/tracks/debug/counter_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-24T09:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "544e0343_3fc6767c",
+      "range": {
+        "startLine": 49,
+        "startChar": 11,
+        "endLine": 49,
+        "endChar": 12
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fee61147_f4c9b489",
@@ -192,6 +336,30 @@
       "writtenOn": "2023-10-23T23:22:27Z",
       "side": 1,
       "message": "Could we just pass TrackContext to the constructor and deal with all of the details in passing `ctx` to `super`?\n\nI think abstracting these details away in `NewTrackArgs` was a good thing and would be good to avoid adding unnecessary verbosity here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fa5f30e_9dc70026",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-24T09:06:47Z",
+      "side": 1,
+      "message": "No because `engine` comes from the plugin context and `trackInstanceId` comes from the track context.\n\nWe could pass `NewTrackArgs` to the constructor, but this just moves the problem to the track factory with little benefit IMO.",
+      "parentUuid": "fee61147_f4c9b489",
       "range": {
         "startLine": 55,
         "startChar": 14,
