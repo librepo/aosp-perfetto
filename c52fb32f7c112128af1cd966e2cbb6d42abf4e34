@@ -88,6 +88,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "78496c6f_df20e901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-24T17:09:03Z",
+      "side": 1,
+      "message": "No problem. It is ready now, minus the question about whether the `perfetto_use_system_protobuf` flag is good enough or if we need another flag too.",
+      "parentUuid": "5b50ae4f_53b6762b",
+      "revId": "c52fb32f7c112128af1cd966e2cbb6d42abf4e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b86242f_1e6b9eb9",
