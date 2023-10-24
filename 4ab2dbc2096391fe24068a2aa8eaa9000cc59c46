@@ -22,6 +22,30 @@
       },
       "revId": "4ab2dbc2096391fe24068a2aa8eaa9000cc59c46",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bfe6e6_522f12f6",
+        "filename": "src/trace_processor/rpc/rpc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-24T18:24:52Z",
+      "side": 1,
+      "message": "Compiler complained about the type mismatch.",
+      "parentUuid": "3eee5b3b_852eb38f",
+      "range": {
+        "startLine": 137,
+        "startChar": 13,
+        "endLine": 137,
+        "endChar": 61
+      },
+      "revId": "4ab2dbc2096391fe24068a2aa8eaa9000cc59c46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
