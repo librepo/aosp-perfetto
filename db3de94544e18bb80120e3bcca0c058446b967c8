@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e695750e_8cf048eb",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T10:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c40df69_e4c3f94e",
+      "range": {
+        "startLine": 107,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 28
+      },
+      "revId": "db3de94544e18bb80120e3bcca0c058446b967c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e96c80d3_15246e5c",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e60fcbb6_043f10ed",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T10:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e96c80d3_15246e5c",
+      "range": {
+        "startLine": 127,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 64
+      },
+      "revId": "db3de94544e18bb80120e3bcca0c058446b967c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c96c3c2_d7505209",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-23T16:01:12Z",
       "side": 1,
       "message": "As above: GetTraceBlobViewSlow",
+      "range": {
+        "startLine": 157,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 42
+      },
+      "revId": "db3de94544e18bb80120e3bcca0c058446b967c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3716abef_75e68d5c",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T10:57:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c96c3c2_d7505209",
       "range": {
         "startLine": 157,
         "startChar": 0,
