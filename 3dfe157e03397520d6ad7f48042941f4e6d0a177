@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ed46b8c_75dafdc6",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:31:09Z",
+      "side": 1,
+      "message": "Space not _",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ca37bc3_4066b0bb",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:31:09Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "768ca77c_6d542c2c",
+        "filename": "python/test/stdlib_unittest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:31:09Z",
+      "side": 1,
+      "message": "Can we test multiline comments as well in the schema?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 47
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
