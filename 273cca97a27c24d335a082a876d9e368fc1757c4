@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29dd365c_84e47e3d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/segment_operations.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:24:05Z",
+      "side": 1,
+      "message": "Can we have a bit more description on what a segment is. This seems very sparse documentation wise.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64cfda5_574a567d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/segment_operations.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:24:05Z",
+      "side": 1,
+      "message": "ts and dur are not expr, they should be assigned a new type of column name or similar.",
+      "range": {
+        "startLine": 22,
+        "startChar": 70,
+        "endLine": 22,
+        "endChar": 101
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32efebcd_dc585108",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:24:05Z",
+      "side": 1,
+      "message": "There\u0027s no duration here so I don\u0027t think this makes sense. I\u0027d phrase this instead to suggest this is the count of threads runnable over time.",
+      "range": {
+        "startLine": 23,
+        "startChar": 67,
+        "endLine": 23,
+        "endChar": 87
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f080ebd9_ba187594",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:24:05Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 37,
+        "startChar": 65,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9d82465_1ccec6a3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:24:05Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 54,
+        "startChar": 77,
+        "endLine": 54,
+        "endChar": 98
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
