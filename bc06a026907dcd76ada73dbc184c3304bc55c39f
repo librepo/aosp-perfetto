@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "552b9436_c0c9e976",
+        "filename": "src/trace_processor/db/storage/dummy_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T13:46:29Z",
+      "side": 1,
+      "message": "nit: space",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "bc06a026907dcd76ada73dbc184c3304bc55c39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b86b871_5be38c39",
+        "filename": "src/trace_processor/db/storage/dummy_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T13:46:29Z",
+      "side": 1,
+      "message": "nit: space above.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 23
+      },
+      "revId": "bc06a026907dcd76ada73dbc184c3304bc55c39f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
