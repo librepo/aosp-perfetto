@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e5d93e_e72cae01",
+        "filename": "src/trace_processor/db/storage/dummy_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T14:07:05Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "88cb670a_e34659b1",
+      "range": {
+        "startLine": 42,
+        "startChar": 37,
+        "endLine": 43,
+        "endChar": 11
+      },
+      "revId": "c1edc7867636c4f750dbf73529a9c23687d9d3b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a8de241_c8d1ca70",
