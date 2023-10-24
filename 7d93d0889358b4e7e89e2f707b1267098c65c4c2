@@ -161,6 +161,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5efc60db_17b6aa52",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-24T12:21:11Z",
+      "side": 1,
+      "message": "\u003e but I want to specifically avoid using \"type\" or \"kind\" to steer folks away from registering one track and instantiating it multiple times with different params\n\nAdding a track type with parameters is a valid use case for many instances and we should make it easier, not harder, IMO (while providing an even simpler well-lit path for the \"static\" use cases)",
+      "parentUuid": "815f6a08_b5f047a7",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb4fe99a_1e2916fb",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-24T12:21:11Z",
+      "side": 1,
+      "message": "The first thing that we need to get clarity on (and get this documented) is \"what is track\" and consistently use the terms in the downstream APIs. We have two distinct concepts here: \"track instance\" and \"track type\" and I feel that we use the term \"track\" to refer to both, which leads to quite a bit of downstream confusion.\n\nI would recommend to avoid focusing too much in the discussions on the \"Ftrace / Sched CPU N\" tracks — they are a specific case, and it makes it IMO easier to get the core concepts muddled.\n\nI think that we should make sure that our mental model, concepts and naming work well for the \"tracks-with-parameters\" (debug tracks, average CPU load over N minutes, etc) and then make sure that \"static\" tracks work well (maybe adding helper methods to streamline working with them if needed).\n\n\n\u003e The URI DOES uniquely identify a track in the same way as a URL uniquely identifies a web page or a path uniquely identifies a file in a filesystem. It\u0027s perfectly valid to have multiple instances of the same track open at a time - e.g. on different workspaces, or with different params.\n\nThe tracks with parameters is where the mental model breaks for me: e.g. for debug tracks you can\u0027t add a track instance just from the the URI without knowing what the parameters are, unlike a file path or a web URL.",
+      "parentUuid": "0a398e11_368e4931",
+      "range": {
+        "startLine": 260,
+        "startChar": 46,
+        "endLine": 260,
+        "endChar": 49
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcfb5cff_e2d55e6b",
         "filename": "ui/src/public/index.ts",
         "patchSetId": 7
@@ -360,6 +408,30 @@
       "side": 1,
       "message": "No because `engine` comes from the plugin context and `trackInstanceId` comes from the track context.\n\nWe could pass `NewTrackArgs` to the constructor, but this just moves the problem to the track factory with little benefit IMO.",
       "parentUuid": "fee61147_f4c9b489",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 58
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e530ef7_def9b7b2",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-24T12:21:11Z",
+      "side": 1,
+      "message": "Could we just add the engine to TrackContext?",
+      "parentUuid": "2fa5f30e_9dc70026",
       "range": {
         "startLine": 55,
         "startChar": 14,
