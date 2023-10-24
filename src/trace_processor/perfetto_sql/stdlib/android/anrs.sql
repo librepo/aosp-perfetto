@@ -22,7 +22,14 @@
 -- @column error_id      UUID of the ANR (generated on the platform).
 -- @column ts            Timestamp of the ANR.
 -- @column subject       Subject line of the ANR.
-CREATE VIEW android_anrs AS
+CREATE PERFETTO VIEW android_anrs(
+  process_name STRING,
+  pid INT,
+  upid INT,
+  error_id STRING,
+  ts INT,
+  subject STRING
+) AS
 -- Process and PID that ANRed.
 WITH anr AS (
   SELECT
