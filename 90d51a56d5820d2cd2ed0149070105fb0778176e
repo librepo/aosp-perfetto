@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09db22fb_b13cfbec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "Thanks for this! I see you just implemented the callstack path. Happy to contribute all the other pieces I have in my prototype. But that might require some refactoring as some of the interfaces here will not be suited for the more complex profiles. In particular I think it would be good to split the PefDataReader into two. Also do minimal parsing during tokenization, and defer parsing to the after sort stage.\n\nWDYT?",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2288e63_7c877754",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "callchains could be empty in some traces",
+      "range": {
+        "startLine": 57,
+        "startChar": 25,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c6bb55_ff609dde",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "Are we not deduplicating stacks?\nAre we not checking for the cpu_mode in the stack? That will tell you when you are in kernel and when outside. You could do different mapping lookups for those",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e582128_68cba240",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "This class seems to be doing two different things. Combining TraceViewBlob chunks and reading perf formatted data. Why not split this into two?\nHave one class to combine chunks as needed, and one to do the actual reading? Yoy could reuse the former to wait until you have enough data to parse all the headers (i.e. until you get to the data section. That would also mean that all the offset tracking in the headers becomes easier (all is zero based so you can just read from where the section points)",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ef24f4_847bf563",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "Why do we do all the parsing here? Can we not just tokenize the records and do the parsing after the sort?",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b86ccb58_ac2ee75c",
+        "filename": "src/trace_processor/importers/perf/perf_data_tracker.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "FYI:\nThis can be much more complicated. you can have a common sample_type but also a common read_format. Or you could just have enough commonality to find the id and with that get to the perf_event_attrs and get the full sample type from that.",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

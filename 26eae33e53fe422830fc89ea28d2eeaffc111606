@@ -20,6 +20,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9fba0a56_39da70e8",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "Why do we need to remove whitespace? A valid trace just starts with PERFILE2. So why not just\n\nmemcmp(data, \"PERFILE2\", 8) \u003d\u003d 0",
+      "range": {
+        "startLine": 185,
+        "startChar": 23,
+        "endLine": 185,
+        "endChar": 46
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2c92a57_cb127821",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "Actaully just noticed, why not use the constant defined in the PerfFileHEader class?",
+      "range": {
+        "startLine": 185,
+        "startChar": 49,
+        "endLine": 185,
+        "endChar": 58
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4a6dfa_e232601a",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "The magic only goes until the 2. Remove the h",
+      "range": {
+        "startLine": 185,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 58
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97d47d7a_c68ed67a",
         "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
         "patchSetId": 37
@@ -821,6 +890,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5e04b95c_89bf9d91",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "why is a copy needed? can we not just move it?",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 28
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5ae0ac_7b287466",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "not really. can be bigger, or smaller. Probably worth mentioning that this size might be different from what we expect.",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d04620f_912bc904",
         "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
         "patchSetId": 37
@@ -956,6 +1071,23 @@
         "endLine": 76,
         "endChar": 6
       },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da36d01_da1bf720",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "After the data section there are the features",
       "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -1240,6 +1372,23 @@
         "endLine": 144,
         "endChar": 3
       },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0356df_163a2137",
+        "filename": "src/trace_processor/importers/perf/perf_event.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-24T10:15:20Z",
+      "side": 1,
+      "message": "Should we mention where this is coming from? Actaully would it make sense to just copy linux_perf.h ?",
       "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
