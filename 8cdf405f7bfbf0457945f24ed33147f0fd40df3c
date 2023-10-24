@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5934b5c_44bbcee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101689
+      },
+      "writtenOn": "2023-10-24T06:33:31Z",
+      "side": 1,
+      "message": "Turned out two of those constants already existed so I just had to define one additional one.",
+      "parentUuid": "c2c10f15_646de0cd",
+      "revId": "8cdf405f7bfbf0457945f24ed33147f0fd40df3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4684bc4_9c3b5cb4",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-10-24T06:02:16Z",
       "side": 1,
       "message": "Could we derive this from the named constants for the packet header format instead of hardcoding it?",
+      "range": {
+        "startLine": 427,
+        "startChar": 39,
+        "endLine": 427,
+        "endChar": 44
+      },
+      "revId": "8cdf405f7bfbf0457945f24ed33147f0fd40df3c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1acdec_5e64d25d",
+        "filename": "include/perfetto/ext/tracing/core/shared_memory_abi.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1101689
+      },
+      "writtenOn": "2023-10-24T06:33:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4684bc4_9c3b5cb4",
       "range": {
         "startLine": 427,
         "startChar": 39,
