@@ -158,6 +158,9 @@ export interface TrackContext {
   // The ID of this track instance.
   trackInstanceId: string;
 
+  // Set of params passed in when the track was created.
+  params: unknown;
+
   // Creates a new store overlaying the track instance's state object.
   // A migrate function must be passed to convert any existing state to a
   // compatible format.
@@ -170,7 +173,7 @@ export interface TrackContext {
 }
 
 export interface Track {
-  onCreate(): void;
+  onCreate(ctx: TrackContext): void;
   render(ctx: CanvasRenderingContext2D): void;
   onFullRedraw(): void;
   getSliceRect(
@@ -185,13 +188,9 @@ export interface Track {
   onDestroy(): void;
 }
 
-export interface TrackDescriptor {
+export interface TrackRoute {
   // A unique identifier for the track. This must be unique within all tracks.
   uri: string;
-
-  // A human friendly name for this track. Used when displaying the list of
-  // tracks to the user. E.g. when adding a new track to the workspace.
-  displayName: string;
 
   // A factory function returning the track object.
   track: (ctx: TrackContext) => Track;
@@ -200,7 +199,7 @@ export interface TrackDescriptor {
   // This is where "XXX_TRACK_KIND" values should be placed.
   // TODO(stevegolton): This will be deprecated once we handle group selections
   // in a more generic way - i.e. EventSet.
-  kind: string;
+  kind?: string;
 
   // An optional list of track IDs represented by this trace.
   // This list is used for participation in track indexing by track ID.
@@ -258,14 +257,21 @@ export interface PluginContextTrace<T = undefined> extends PluginContext {
   readonly engine: EngineProxy;
   readonly store: Store<T>;
 
-  // Add a new track from this plugin. The track is just made available here,
-  // it's not automatically shown until it's added to a workspace.
-  addTrack(trackDetails: TrackDescriptor): void;
+  // Register a new track "route" for a given URI.
+  registerTrackRoute(route: TrackRoute): void;
 
-  // Suggest a track be added to the workspace on a fresh trace load.
+  // Add a new suggested track.
+  // Suggested tracks are added to the main timeline when a trace is first
+  // loaded, but not when a trace is loaded from a permalink.
+  // They will also be displayed in a list when the user wants to manually add a
+  // new track to the timeline or a workspace.
   // Supersedes `findPotentialTracks()` which has been removed.
-  // Note: this API will be deprecated soon.
-  suggestTrack(trackInfo: TrackInstanceDescriptor): void;
+  suggestTrack(trackDescriptor: TrackDescriptor): void;
+
+  // Register a track route and simultaneously add a suggested track.
+  // This is the same as calling registerTrackRoute() and suggestTrack() but is
+  // more concise and avoids having to repeat the URI.
+  addStaticTrack(track: TrackRoute&TrackDescriptor): void;
 }
 
 export interface BasePlugin<State> {
@@ -305,17 +311,17 @@ export interface PluginClass<T> {
   new(): Plugin<T>;
 }
 
-export interface TrackInstanceDescriptor {
+export interface TrackDescriptor {
+  // URI of the suggested track.
+  uri: string;
+
   // A human readable name for this specific track. It will normally be
   // displayed on the left-hand-side of the track.
-  name: string;
+  displayName: string;
 
   // Used to define default sort order for new traces.
   // Note: sortKey will be deprecated soon in favour of tags.
-  sortKey: PrimaryTrackSortKey;
-
-  // URI of the suggested track.
-  uri: string;
+  sortKey?: PrimaryTrackSortKey;
 }
 
 // A predicate for selecting a groups of tracks.
