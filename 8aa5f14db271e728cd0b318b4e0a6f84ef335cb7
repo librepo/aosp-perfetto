@@ -49,6 +49,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f1a8fa2_59084d08",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-24T09:52:59Z",
+      "side": 1,
+      "message": "nit: upper case V8",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00f960c_62e69c95",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-24T09:52:59Z",
+      "side": 1,
+      "message": "Shamelessly copying from [1]:\n\n\"A V8 Isolate represents an isolated instance of the V8 engine.\"\n\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-isolate.h;l\u003d203;drc\u003dabbfc06e9b070c9ea64af2b233624646cef00252",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 78
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "139bde45_e430d04f",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-24T09:52:59Z",
+      "side": 1,
+      "message": "nit: upper case V8",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87c72e88_ea578293",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-24T09:52:59Z",
+      "side": 1,
+      "message": "nit: uppercase V8",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ae846a_8679f632",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-24T09:52:59Z",
+      "side": 1,
+      "message": "I\u0027d drop \"jit\" here since it can be any code.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74f34db6_22bcdeb4",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-24T09:52:59Z",
+      "side": 1,
+      "message": "Move event for V8 code that was relocated in memory by V8\u0027s GC.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 20
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a75e0c90_c19bc6d6",
         "filename": "src/trace_processor/importers/proto/v8_module.cc",
         "patchSetId": 11
