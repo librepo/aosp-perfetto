@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13637d6f_dbe9ae37",
+        "filename": "src/trace_processor/util/sql_argument.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-24T22:25:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c0a7baa4_933de081",
+      "range": {
+        "startLine": 33,
+        "startChar": 30,
+        "endLine": 33,
+        "endChar": 50
+      },
+      "revId": "ff98e117c89b3996aebb8e0541a3044c81684b45",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85516c25_f8043e75",
