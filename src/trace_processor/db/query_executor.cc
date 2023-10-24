@@ -28,6 +28,7 @@
 #include "src/trace_processor/db/overlays/storage_overlay.h"
 #include "src/trace_processor/db/overlays/types.h"
 #include "src/trace_processor/db/query_executor.h"
+#include "src/trace_processor/db/storage/dummy_storage.h"
 #include "src/trace_processor/db/storage/id_storage.h"
 #include "src/trace_processor/db/storage/numeric_storage.h"
 #include "src/trace_processor/db/storage/string_storage.h"
@@ -282,9 +283,6 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy =
         use_legacy || (col.IsSorted() && col.col_type() == ColumnType::kString);
 
-    // Column types
-    use_legacy = use_legacy || col.col_type() == ColumnType::kDummy;
-
     // Mismatched types
     use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
                                     overlays::OverlayOp::kOther &&
@@ -318,6 +316,8 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
           table->string_pool(),
           static_cast<const StringPool::Id*>(col.storage_base().data()),
           col.storage_base().non_null_size()));
+    } else if (col.col_type() == ColumnType::kDummy) {
+      storage.reset(new storage::DummyStorage());
     } else {
       storage.reset(new storage::NumericStorage(
           col.storage_base().data(), col.storage_base().non_null_size(),
