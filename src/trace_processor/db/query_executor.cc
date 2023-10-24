@@ -282,9 +282,6 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy =
         use_legacy || (col.IsSorted() && col.col_type() == ColumnType::kString);
 
-    // Column types
-    use_legacy = use_legacy || col.col_type() == ColumnType::kDummy;
-
     // Mismatched types
     use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
                                     overlays::OverlayOp::kOther &&
@@ -306,6 +303,7 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     // Id::Null().
     PERFETTO_CHECK(
         !(col.col_type() == ColumnType::kString && col.IsNullable()));
+    PERFETTO_CHECK(col.col_type() != ColumnType::kDummy);
 
     SimpleColumn s_col{OverlaysVec(), nullptr};
 
