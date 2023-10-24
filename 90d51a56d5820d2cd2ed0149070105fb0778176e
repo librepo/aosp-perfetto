@@ -203,6 +203,30 @@
       },
       "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c4448a_77168bca",
+        "filename": "src/trace_processor/importers/perf/perf_data_tracker.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T13:09:07Z",
+      "side": 1,
+      "message": "We are accessing the sample type if there is a sample type in attrs related to ids. We would default to common_sample_type_ if there is none. This code is in PerfDataTracker::ParseSample. I hope it\u0027s good enough for MVP.",
+      "parentUuid": "b86ccb58_ac2ee75c",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

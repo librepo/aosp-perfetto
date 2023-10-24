@@ -1030,6 +1030,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc069d6c_bf6b0e7b",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T13:09:07Z",
+      "side": 1,
+      "message": "I\u0027m currently checking whether `header_.attr_size \u003d\u003d sizeof(perf_event_attr) + sizeof(PerfDataTracker::PerfFileSection)`",
+      "parentUuid": "6c5ae0ac_7b287466",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d04620f_912bc904",
@@ -1184,6 +1208,24 @@
       "writtenOn": "2023-10-24T10:15:20Z",
       "side": 1,
       "message": "After the data section there are the features",
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8172116d_c5a919f1",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T13:09:07Z",
+      "side": 1,
+      "message": "Which are not being parsed right now. It can be added later. Currently we stop parsing after the data.end()",
+      "parentUuid": "8da36d01_da1bf720",
       "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
