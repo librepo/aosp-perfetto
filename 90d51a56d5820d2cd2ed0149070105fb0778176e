@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "321470af_7c988c05",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "Right now there is a validation that prevents those samples to end up here. When there will be a need for empty callchains, this can be enabled.",
+      "parentUuid": "e2288e63_7c877754",
+      "range": {
+        "startLine": 57,
+        "startChar": 25,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43c6bb55_ff609dde",
@@ -54,6 +78,24 @@
       "writtenOn": "2023-10-24T10:15:20Z",
       "side": 1,
       "message": "Are we not deduplicating stacks?\nAre we not checking for the cpu_mode in the stack? That will tell you when you are in kernel and when outside. You could do different mapping lookups for those",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a137d246_b5e3f150",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "We can deduplicate it in the next change, or is this implementation blocking it?",
+      "parentUuid": "43c6bb55_ff609dde",
       "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4031308_df6dbd90",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "Sorry, the gain for me is not clear. The code is clear enough here, as it is very flexible - the user doesn\u0027t have to worry in any way about what is happening to the data, as long as there is enough data to read whatever they want to read. \nIn case of waiting for the headers - right now it\u0027s literally just checking whether the header would fit. It can\u0027t get easier than that. With any other implementation, we still would have to put it in the buffer.",
+      "parentUuid": "3e582128_68cba240",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ef24f4_847bf563",
@@ -94,6 +160,24 @@
       "writtenOn": "2023-10-24T10:15:20Z",
       "side": 1,
       "message": "Why do we do all the parsing here? Can we not just tokenize the records and do the parsing after the sort?",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9451aa0_556ea518",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "The only thing sent to the sorter should be timestamped records, so mmap2 and others will have to be parsed here. We only parse samples to know the timestamp.",
+      "parentUuid": "f7ef24f4_847bf563",
       "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },

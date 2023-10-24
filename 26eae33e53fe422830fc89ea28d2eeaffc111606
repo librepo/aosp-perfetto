@@ -87,6 +87,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e53b3fb_26d098ce",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c4a6dfa_e232601a",
+      "range": {
+        "startLine": 185,
+        "startChar": 57,
+        "endLine": 185,
+        "endChar": 58
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a80f28_9c74f832",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "I would like to avoid depending on those files here",
+      "parentUuid": "b2c92a57_cb127821",
+      "range": {
+        "startLine": 185,
+        "startChar": 49,
+        "endLine": 185,
+        "endChar": 58
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1710bce6_b282e894",
+        "filename": "src/trace_processor/forwarding_trace_parser.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fba0a56_39da70e8",
+      "range": {
+        "startLine": 185,
+        "startChar": 23,
+        "endLine": 185,
+        "endChar": 46
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d47d7a_c68ed67a",
@@ -911,6 +983,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0be2279_23876de5",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 37
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "You are right, it stayed here from the prev implementation.",
+      "parentUuid": "5e04b95c_89bf9d91",
+      "range": {
+        "startLine": 184,
+        "startChar": 17,
+        "endLine": 184,
+        "endChar": 28
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c5ae0ac_7b287466",
@@ -1389,6 +1485,24 @@
       "writtenOn": "2023-10-24T10:15:20Z",
       "side": 1,
       "message": "Should we mention where this is coming from? Actaully would it make sense to just copy linux_perf.h ?",
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156fdcc2_a588ba99",
+        "filename": "src/trace_processor/importers/perf/perf_event.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-24T11:25:06Z",
+      "side": 1,
+      "message": "We can\u0027t use linux_perf.h, I think it would not be usable on windows. And I think we can\u0027t mention the linux_perf.h, as it would not be compliant with licences but I might be very wrong.",
+      "parentUuid": "1f0356df_163a2137",
       "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
