@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "657efc48_7ef48559",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/interactions.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-24T08:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9fe21f_11e197dd",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80503c46_634628bf",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-23T15:58:38Z",
       "side": 1,
       "message": "This seems to be duplicating FCP / LCP duration — could we just have LCP / FCP duration?",
+      "range": {
+        "startLine": 169,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 68
+      },
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d88d3c00_20f52641",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-24T08:06:16Z",
+      "side": 1,
+      "message": "Done.\n\nInitially implemented this way because possibly needing different widgets for different interactions, and using this section for \"common\" metrics. This details panel only supports page load metrics, and I will transition the plugin to support multiple details panels in a follow-up.",
+      "parentUuid": "80503c46_634628bf",
       "range": {
         "startLine": 169,
         "startChar": 0,
@@ -64,6 +112,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "171bacdb_7684c68e",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-24T08:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77f30d33_db3de16e",
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18459204_48020529",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-10-23T15:58:38Z",
       "side": 1,
       "message": "Could we also add FCP / LCP timestamps as well?",
+      "range": {
+        "startLine": 187,
+        "startChar": 22,
+        "endLine": 187,
+        "endChar": 31
+      },
+      "revId": "59b49b3709cb3c4ef02cc3c75f61f71a7f80144c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3308dc59_c7be507f",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/details_panel.ts",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-24T08:06:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18459204_48020529",
       "range": {
         "startLine": 187,
         "startChar": 22,
