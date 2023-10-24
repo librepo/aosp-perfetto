@@ -22,6 +22,30 @@
       },
       "revId": "421292ef8e99c91b6b083abae90fc127685786a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc2d9d6_6e1d818b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/anrs.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-24T18:38:19Z",
+      "side": 1,
+      "message": "Ah, sorry, I was using this as a testing ground. Reverted.",
+      "parentUuid": "0b79bfe9_f397d6b2",
+      "range": {
+        "startLine": 24,
+        "startChar": 49,
+        "endLine": 32,
+        "endChar": 4
+      },
+      "revId": "421292ef8e99c91b6b083abae90fc127685786a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
