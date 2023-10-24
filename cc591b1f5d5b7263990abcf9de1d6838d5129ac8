@@ -1053,6 +1053,30 @@
       },
       "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bfe628a_3c437aa7",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-24T10:04:10Z",
+      "side": 1,
+      "message": "So `InstructionStream` is only for native code (builtins, jitted...), and then is the separate `BytecodeArray`. So in V8 we have the following hierarchy:\n\nAbstractCode\n - Code \u003d\u003e points to InstructionStream (which lives in a special memory space for security)\n - BytecodeArray (directly contains the bytecodes for the interpreter)\n \n\nNot 100% what a good name is here.",
+      "parentUuid": "b9042050_8bafefe7",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 40
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
