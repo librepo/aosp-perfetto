@@ -51,4 +51,6 @@ message NetworkPacketTraceConfig {
   optional bool drop_local_port = 4;
   optional bool drop_remote_port = 5;
   optional bool drop_tcp_flags = 6;
+  optional bool drop_uid = 7;
+  optional bool drop_tag = 8;
 }
