@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fc02d26_9e8239df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-25T08:58:46Z",
+      "side": 1,
+      "message": "Yes, I also considered exposing a new service on the producer port that\u0027s used only by the relay service so we don\u0027t need dummy virtual functions do the producer interface.\n\nFor setting PID/UID from wire_protocol, it\u0027s injected inbound in each producer connections. I need to think how it works in the new protocol that\u0027s designed to go between traced_relay and traced.",
+      "parentUuid": "9217ac6d_b93e8145",
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2cd043a0_c6f9560b",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 1
@@ -43,6 +61,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe9681e2_4a2bef45",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-25T08:58:46Z",
+      "side": 1,
+      "message": "Introducing the \"phase argument\" feels like we are multiplexing multiple operations in one operation. But if we are just ping-pong and update the readings to the host, it\u0027s probably better than having two rpc methods.",
+      "parentUuid": "2cd043a0_c6f9560b",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 1
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e40a4529_ebf96c56",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 1
@@ -54,6 +96,30 @@
       "writtenOn": "2023-10-20T13:14:47Z",
       "side": 1,
       "message": "isn\u0027t this redundant?\nIn my mind the only clock being synchronized should be the remote \"trace clock\" whatever that is (usually BOOT or MONO). I have not thought this through, but I think we shouldn\u0027t need to think about the clock id in the guest. Everything should work as if everybody uses the same clock id, just with a different offset.\nTBH it opens a big question on how the ClockSnapshot coming from the guest should be used, but that\u0027s more a problem for later I think. ClockTracker in TP should become aware of this somehow.\n\nIMHO at this level  we should synchronize only one clock, the guest trace clock, and then use CLockSnapshot as an inner layer to make everything else relative to the guest trace clock. So I think this shouldn\u0027t even be repeated",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 33
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c792f3_532f798e",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-25T08:58:46Z",
+      "side": 1,
+      "message": "If we care only about CLOCK_BOOTTIME and CLOCK_MONOTONIC, then we don\u0027t need |clock_id| as they are not settable by clock_settime().",
+      "parentUuid": "e40a4529_ebf96c56",
       "range": {
         "startLine": 365,
         "startChar": 0,
@@ -100,6 +166,30 @@
       "writtenOn": "2023-10-20T13:14:47Z",
       "side": 1,
       "message": "why do you need depending on these?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fefee48_19856279",
+        "filename": "src/traced_relay/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-25T08:58:46Z",
+      "side": 1,
+      "message": "In this design the relay service uses ProducerIPCClient, and the relay service exposes itself as a producer. We won\u0027t need them if we use a dedicated service.",
+      "parentUuid": "c59fb8e5_2c53bb1b",
       "range": {
         "startLine": 28,
         "startChar": 0,
