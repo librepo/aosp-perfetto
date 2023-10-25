@@ -179,6 +179,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fab46f80_3e1909e3",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-25T04:07:50Z",
+      "side": 1,
+      "message": "Debian is another user of perfetto_use_system_protobuf\u003dtrue: https://cs.android.com/android/platform/superproject/+/master:external/perfetto/debian/rules?q\u003dperfetto_use_system_protobuf\n\nbut debian appears to have pkg-config so it should work for debian. Setting perfetto_use_system_protobuf\u003dtrue does more than setting libs and also affects how the protoc executable are found. If uprev system protobuf version affects the linker flags, maybe we can have something like ```perfetto_system_protobuf_libs``` that defaults to \"-lprotobuf\" if unset but may be overriden from the external tools.",
+      "parentUuid": "a03daf9e_c2ec34a0",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 10
+      },
+      "revId": "c52fb32f7c112128af1cd966e2cbb6d42abf4e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b035418_6f867947",
         "filename": "gn/pkg-config_wrapper.py",
         "patchSetId": 1
