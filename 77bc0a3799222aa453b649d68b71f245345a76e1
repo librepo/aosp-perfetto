@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f849ad89_130e16cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-25T10:10:04Z",
+      "side": 1,
+      "message": "Repurposing ClientInfo for carrying UID/PID/MachineID around until emitted by TracingService was one alternative considered. If you are good with that we can go in this direction and make the code simpler.\n\nWhy changed to not keeping separate types? Because as Daniele pointed out: the names are swapped:\n* The ClientIdentity struct as in this CL carries info that needs to be emitted and should be named as ClientInfo.\n* The original ClientInfo should now be named ClientIdentity as it carries that uniquely identifies the client.\n\nBut making this change may be confusing because a new type taking the name of an existing type, and we invent a new name for the old type with only an ID.\n\nMaybe repurposing ClientInfo makes this simpler. There is only a downside that the monotonic client_id_ also gets copied around but isn\u0027t emitted to trace packets. If we are OK with this downside we can we can go in this direction.",
+      "parentUuid": "bcce083a_070f7c91",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c8a595_edc9bbde",
         "filename": "include/perfetto/ext/base/client_identities.h",
         "patchSetId": 5
@@ -148,6 +166,30 @@
       "side": 1,
       "message": "I\u0027m not sure, this makes the type harder to handle.",
       "parentUuid": "e78b4259_bd7729cb",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a951fd08_1ea9dfff",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-25T10:10:04Z",
+      "side": 1,
+      "message": "We need the struct to be copyable and can\u0027t make them const.",
+      "parentUuid": "4157dee8_60efaef3",
       "range": {
         "startLine": 45,
         "startChar": 1,
