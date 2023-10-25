@@ -89,6 +89,8 @@ class SqliteEngine {
                                 FnCtxDestructor* ctx_destructor,
                                 bool deterministic);
 
+  base::Status UnregisterFunction(const char* name, int argc);
+
   // Registers a SQLite virtual table module with the given name.
   template <typename Vtab, typename Context>
   void RegisterVirtualTableModule(const std::string& module_name,

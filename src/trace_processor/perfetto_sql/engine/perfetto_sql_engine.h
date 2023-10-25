@@ -19,6 +19,7 @@
 
 #include <memory>
 #include <optional>
+#include <set>
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
@@ -141,6 +142,8 @@ class PerfettoSqlEngine {
     return modules_.Find(name);
   }
 
+  std::vector<std::string> UnregisterFunctions();
+
  private:
   base::StatusOr<SqlSource> ExecuteCreateFunction(
       const PerfettoSqlParser::CreateFunction&,
@@ -156,6 +159,8 @@ class PerfettoSqlEngine {
 
   std::unique_ptr<QueryCache> query_cache_;
   StringPool* pool_ = nullptr;
+  std::vector<std::pair<std::string, uint64_t>> sql_functions_;
+  std::set<std::string> includes_;
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTableFunction::State>>
       runtime_table_fn_states_;
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTable>> runtime_tables_;

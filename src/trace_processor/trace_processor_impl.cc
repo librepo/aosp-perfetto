@@ -696,7 +696,8 @@ void TraceProcessorImpl::NotifyEndOfFile() {
 size_t TraceProcessorImpl::RestoreInitialTables() {
   // Step 1: figure out what tables/views/indices we need to delete.
   std::vector<std::pair<std::string, std::string>> deletion_list;
-  std::string msg = "Resetting DB to initial state, deleting table/views:";
+  std::string msg =
+      "Resetting DB to initial state, deleting table/views/functions:";
   for (auto it = ExecuteQuery(kAllTablesQuery); it.Next();) {
     std::string name(it.Get(0).string_value);
     std::string type(it.Get(1).string_value);
@@ -706,8 +707,6 @@ size_t TraceProcessorImpl::RestoreInitialTables() {
       deletion_list.push_back(std::make_pair(type, name));
     }
   }
-
-  PERFETTO_LOG("%s", msg.c_str());
 
   // Step 2: actually delete those tables/views/indices.
   for (const auto& tn : deletion_list) {
@@ -722,6 +721,16 @@ size_t TraceProcessorImpl::RestoreInitialTables() {
     if (!it.Status().ok() && tn.first != "index")
       PERFETTO_FATAL("%s -> %s", query.c_str(), it.Status().c_message());
   }
+
+  // Clear the PerfettoSqlEngine
+  std::vector<std::string> deleted_funs = engine_.UnregisterFunctions();
+  for (const auto& fun_name : deleted_funs) {
+    msg += " " + fun_name;
+    deletion_list.push_back({"function", fun_name});
+  }
+
+  PERFETTO_LOG("%s", msg.c_str());
+
   return deletion_list.size();
 }
 

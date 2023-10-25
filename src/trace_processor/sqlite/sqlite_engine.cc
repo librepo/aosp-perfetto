@@ -178,6 +178,17 @@ base::Status SqliteEngine::DeclareVirtualTable(const std::string& create_stmt) {
   return base::OkStatus();
 }
 
+base::Status SqliteEngine::UnregisterFunction(const char* name, int argc) {
+  if (!fn_ctx_.Erase({name, argc})) {
+    return base::ErrStatus("Function not found");
+  }
+  int ret =
+      sqlite3_create_function_v2(db_.get(), name, argc, SQLITE_UTF8, nullptr,
+                                 nullptr, nullptr, nullptr, nullptr);
+  PERFETTO_CHECK(ret == SQLITE_OK);
+  return base::OkStatus();
+}
+
 base::Status SqliteEngine::SaveSqliteTable(const std::string& table_name,
                                            std::unique_ptr<SqliteTable> table) {
   auto res = saved_tables_.Insert(table_name, {});
