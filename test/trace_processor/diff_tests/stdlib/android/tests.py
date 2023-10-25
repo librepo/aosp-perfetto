@@ -1127,3 +1127,16 @@ class AndroidStdlib(TestSuite):
         9848456,9806401,22714,7493,"ndroid.systemui",7493,"com.android.systemui","0x1","0x9","4325794 NotificationShade (server)",582051061377,1227,582051084091,1596
         5533919,5487703,25013,7964,"droid.launcher3",7964,"com.android.launcher3","0x1","0xa","[Gesture Monitor] swipe-up (server)",582051112236,1258,582051137249,1771
       """))
+
+
+  def test_freezer_events(self):
+    return DiffTestBlueprint(
+        trace=DataPath('post_boot_trace.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE android.freezer;
+        SELECT pid, process_name, ts, dur FROM android_freezer_events
+      """,
+        out=Csv("""
+        "pid","process_name","ts","dur"
+        8361,"com.android.music",588092720937,576298685
+      """))
