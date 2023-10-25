@@ -81,13 +81,16 @@ class SqliteEngine {
   // Prepares a SQLite statement for the given SQL.
   PreparedStatement PrepareStatement(SqlSource);
 
-  // Registers a C++ function to be runnable from SQL.
+  // Registers a function to be runnable from SQL.
   base::Status RegisterFunction(const char* name,
                                 int argc,
                                 Fn* fn,
                                 void* ctx,
                                 FnCtxDestructor* ctx_destructor,
                                 bool deterministic);
+
+  // Unregisters a function from SQLite.
+  base::Status UnregisterFunction(const char* name, int argc);
 
   // Registers a SQLite virtual table module with the given name.
   template <typename Vtab, typename Context>

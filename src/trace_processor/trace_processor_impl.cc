@@ -696,18 +696,14 @@ void TraceProcessorImpl::NotifyEndOfFile() {
 size_t TraceProcessorImpl::RestoreInitialTables() {
   // Step 1: figure out what tables/views/indices we need to delete.
   std::vector<std::pair<std::string, std::string>> deletion_list;
-  std::string msg = "Resetting DB to initial state, deleting table/views:";
   for (auto it = ExecuteQuery(kAllTablesQuery); it.Next();) {
     std::string name(it.Get(0).string_value);
     std::string type(it.Get(1).string_value);
     if (std::find(initial_tables_.begin(), initial_tables_.end(), name) ==
         initial_tables_.end()) {
-      msg += " " + name;
       deletion_list.push_back(std::make_pair(type, name));
     }
   }
-
-  PERFETTO_LOG("%s", msg.c_str());
 
   // Step 2: actually delete those tables/views/indices.
   for (const auto& tn : deletion_list) {
@@ -722,7 +718,8 @@ size_t TraceProcessorImpl::RestoreInitialTables() {
     if (!it.Status().ok() && tn.first != "index")
       PERFETTO_FATAL("%s -> %s", query.c_str(), it.Status().c_message());
   }
-  return deletion_list.size();
+
+  return deletion_list.size() + engine_.RestoreToInitialState();
 }
 
 Iterator TraceProcessorImpl::ExecuteQuery(const std::string& sql) {

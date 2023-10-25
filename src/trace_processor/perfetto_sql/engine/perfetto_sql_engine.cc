@@ -355,6 +355,7 @@ base::Status PerfettoSqlEngine::RegisterSqlFunction(bool replace,
         prototype.function_name.c_str(), created_argc,
         std::move(created_fn_ctx)));
   }
+  sql_functions_.push_back({prototype.function_name, created_argc});
   return CreatedFunction::ValidateOrPrepare(
       ctx, replace, std::move(prototype), std::move(prototype_str),
       std::move(*opt_return_type), std::move(return_type_str), std::move(sql));
@@ -477,6 +478,7 @@ base::Status PerfettoSqlEngine::ExecuteInclude(
   if (it->statement_count_with_output > 0)
     return base::ErrStatus("INCLUDE: Included module returning values.");
   module_file->included = true;
+  includes_.insert(module_name);
   return base::OkStatus();
 }
 
@@ -663,6 +665,31 @@ RuntimeTableFunction::State* PerfettoSqlEngine::GetRuntimeTableFunctionState(
 void PerfettoSqlEngine::OnRuntimeTableFunctionDestroyed(
     const std::string& name) {
   PERFETTO_CHECK(runtime_table_fn_states_.Erase(base::ToLower(name)));
+}
+
+uint64_t PerfettoSqlEngine::RestoreToInitialState() {
+  for (const std::string& module_name : includes_) {
+    sql_modules::RegisteredModule* reg_module = modules_.Find(module_name);
+    if (!reg_module) {
+      continue;
+    }
+    reg_module->Uninclude();
+  }
+
+  uint64_t res = sql_functions_.size();
+  for (const auto& [name, argc] : sql_functions_) {
+    engine_->UnregisterFunction(name.c_str(), static_cast<int>(argc));
+  }
+
+  sql_functions_.clear();
+  includes_.clear();
+  runtime_table_fn_states_.Clear();
+  runtime_tables_.Clear();
+
+  res += macros_.size();
+  macros_.Clear();
+
+  return res;
 }
 
 }  // namespace trace_processor

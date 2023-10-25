@@ -39,6 +39,12 @@ struct RegisteredModule {
     bool included;
   };
   base::FlatHashMap<std::string, ModuleFile> include_key_to_file;
+
+  void Uninclude() {
+    for (auto it = include_key_to_file.GetIterator(); it; ++it) {
+      it.value().included = false;
+    }
+  }
 };
 
 inline std::string ReplaceSlashWithDot(std::string str) {
