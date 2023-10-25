@@ -21,6 +21,7 @@ perfetto_sql_source_set("common") {
     "cpus.sql",
     "metadata.sql",
     "percentiles.sql",
+    "processes.sql",
     "slices.sql",
     "thread_states.sql",
     "timestamps.sql",
