@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a803ecfe_7e38a048",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:24:55Z",
+      "side": 1,
+      "message": "minor naming comment, can you call this target_overrides?",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 15
+      },
+      "revId": "6ee192851d3ac351b6b5f0a0e2da3b9479e8a3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1277593_2cfa40b3",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:24:55Z",
+      "side": 1,
+      "message": "can the key be the GN target name. not the translated name? It\u0027s easier to reason about this.",
+      "range": {
+        "startLine": 171,
+        "startChar": 3,
+        "endLine": 171,
+        "endChar": 60
+      },
+      "revId": "6ee192851d3ac351b6b5f0a0e2da3b9479e8a3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae9c8972_195a5133",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:24:55Z",
+      "side": 1,
+      "message": "why this is an array of tuples rather than a dict? feels like this should be:\n\n```\n\u0027//src/trace_processor/perfetto_sql/stdlib:chrome_sql\u0027: {\n  \u0027srcs\u0027: \u0027glob(....\u0027))\n}\n\n```",
+      "range": {
+        "startLine": 171,
+        "startChar": 64,
+        "endLine": 171,
+        "endChar": 65
+      },
+      "revId": "6ee192851d3ac351b6b5f0a0e2da3b9479e8a3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bba91544_d58e1e47",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:24:55Z",
+      "side": 1,
+      "message": "why this is not just List[str] out of curiosity? is there any case where we just pass a string?",
+      "range": {
+        "startLine": 327,
+        "startChar": 32,
+        "endLine": 327,
+        "endChar": 35
+      },
+      "revId": "6ee192851d3ac351b6b5f0a0e2da3b9479e8a3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fddab05c_a28a0aa9",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:24:55Z",
+      "side": 1,
+      "message": "if you call the above \"targets\" this becomes a bit readable as you\u0027ll do `for target in targets`",
+      "range": {
+        "startLine": 710,
+        "startChar": 2,
+        "endLine": 710,
+        "endChar": 22
+      },
+      "revId": "6ee192851d3ac351b6b5f0a0e2da3b9479e8a3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
