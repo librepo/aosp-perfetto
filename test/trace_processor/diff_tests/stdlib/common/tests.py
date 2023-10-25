@@ -158,3 +158,25 @@ class StdlibCommon(TestSuite):
         "dur"
         0
         """))
+
+  def test_pid_to_upid(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_wakeup_trace.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE common.processes;
+
+        SELECT pid_to_upid(3474, 1735837057549) AS upid -- Less than start_ts
+        UNION ALL
+        SELECT pid_to_upid(3474, 1735865657113) AS upid -- Greater than end_ts
+        UNION ALL
+        SELECT pid_to_upid(3474, 1735865657111) AS upid -- Between start_ts AND end_ts
+        UNION ALL
+        SELECT pid_to_upid(0, trace_start()) AS upid    -- No start_ts/end_ts info
+        """,
+        out=Csv("""
+        "upid"
+        "[NULL]"
+        "[NULL]"
+        298
+        0
+        """))
