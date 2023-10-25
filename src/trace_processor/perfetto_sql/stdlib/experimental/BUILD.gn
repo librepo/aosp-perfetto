@@ -22,5 +22,6 @@ perfetto_sql_source_set("experimental") {
     "slices.sql",
     "thread_executing_span.sql",
     "thread_state_flattened.sql",
+    "span.sql"
   ]
 }
