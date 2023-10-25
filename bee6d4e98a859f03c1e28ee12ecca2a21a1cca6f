@@ -52,6 +52,24 @@
       "parentUuid": "f1a66bd7_699ca337",
       "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "269bdfb5_585200c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:05:51Z",
+      "side": 1,
+      "message": "Oh I was not aware of there being precedent of pkgconfig within chrome at the GN level.\nIf there is I\u0027d stick to that model thanks for pointing out.\n\nIf we go there I\u0027d make sure that at least we have a variable in GN to instruct the build rules on whether we want to use the current implementation or pkgconfig.\nI\u0027m fine with either:\n\nA) A global GN variable (perfetto_use_pkgconfig\u003dtrue|false)\nA) A variable per library (perfetto_use_pkgconfig_protoc\u003dtrue|false)\n\nwhatever you feel appropriate.",
+      "parentUuid": "750099ac_e1fb7d4f",
+      "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
