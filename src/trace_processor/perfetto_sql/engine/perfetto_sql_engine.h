@@ -54,6 +54,8 @@ class PerfettoSqlEngine {
   };
 
   explicit PerfettoSqlEngine(StringPool* pool);
+  PerfettoSqlEngine(PerfettoSqlEngine&&) noexcept = default;
+  PerfettoSqlEngine& operator=(PerfettoSqlEngine&&) = default;
   ~PerfettoSqlEngine();
 
   // Executes all the statements in |sql| and returns a |ExecutionResult|
