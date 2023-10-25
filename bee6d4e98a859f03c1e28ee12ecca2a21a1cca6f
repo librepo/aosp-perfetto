@@ -70,6 +70,24 @@
       "parentUuid": "750099ac_e1fb7d4f",
       "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7aa27a46_04848bad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-25T22:32:49Z",
+      "side": 1,
+      "message": "Thanks. I added `perfetto_use_pkgconfig`",
+      "parentUuid": "269bdfb5_585200c7",
+      "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

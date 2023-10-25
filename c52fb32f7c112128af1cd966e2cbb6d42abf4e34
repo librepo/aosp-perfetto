@@ -201,6 +201,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ff5e062_fc6bce7f",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-25T22:32:49Z",
+      "side": 1,
+      "message": "See: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2799833/comments/cc2c4138_f4658238",
+      "parentUuid": "fab46f80_3e1909e3",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 10
+      },
+      "revId": "c52fb32f7c112128af1cd966e2cbb6d42abf4e34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b035418_6f867947",
