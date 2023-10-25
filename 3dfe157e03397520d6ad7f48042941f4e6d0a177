@@ -3,6 +3,144 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00d571e9_7a8502ab",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-25T09:54:38Z",
+      "side": 1,
+      "message": "Bug, not ldap",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06c071fc_65b83c2d",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-25T09:54:38Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 155,
+        "startChar": 15,
+        "endLine": 155,
+        "endChar": 22
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c805bb1c_12010095",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-25T09:54:38Z",
+      "side": 1,
+      "message": "f string?",
+      "range": {
+        "startLine": 239,
+        "startChar": 19,
+        "endLine": 239,
+        "endChar": 74
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18f6bc5d_2a9bbf0a",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-25T09:54:38Z",
+      "side": 1,
+      "message": "Did you want to do an f string?",
+      "range": {
+        "startLine": 277,
+        "startChar": 18,
+        "endLine": 277,
+        "endChar": 74
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65a8e0a8_0b322687",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-25T09:54:38Z",
+      "side": 1,
+      "message": "f string?",
+      "range": {
+        "startLine": 324,
+        "startChar": 18,
+        "endLine": 324,
+        "endChar": 74
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa885e2_65480a21",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-25T09:54:38Z",
+      "side": 1,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 32,
+        "startChar": 4,
+        "endLine": 32,
+        "endChar": 18
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3ed46b8c_75dafdc6",
         "filename": "python/generators/sql_processing/utils.py",
         "patchSetId": 1
