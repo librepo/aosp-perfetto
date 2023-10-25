@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "323709e6_e2578de0",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5938c9aa_1879f0a3",
+      "range": {
+        "startLine": 686,
+        "startChar": 46,
+        "endLine": 686,
+        "endChar": 51
+      },
+      "revId": "8e480cce12ac8b3080990315d3d17682049f09ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e1721cf_4b9228f3",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-10-25T10:27:59Z",
       "side": 1,
       "message": "Let\u0027s make this a logical \u0026\u0026",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "8e480cce12ac8b3080990315d3d17682049f09ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cc456b8_dc5cd0fe",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:02:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e1721cf_4b9228f3",
       "range": {
         "startLine": 62,
         "startChar": 20,
