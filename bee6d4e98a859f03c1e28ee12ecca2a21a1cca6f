@@ -34,6 +34,24 @@
       "parentUuid": "cc2c4138_f4658238",
       "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750099ac_e1fb7d4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-25T13:53:49Z",
+      "side": 1,
+      "message": "Another way of pointing it is that would be a layer violation---for the ebuild/deb to tell GN the library flags for protobuf specifically. For example CMake handles it with this https://cmake.org/cmake/help/latest/module/FindProtobuf.html, autotools uses PKG_CHECK_MODULES, Chrome, platform2 etc have pkg-config support in the GN scripts.",
+      "parentUuid": "f1a66bd7_699ca337",
+      "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
