@@ -50,6 +50,24 @@
       "message": "How do I submit the change?",
       "revId": "c80ba2a6e5a07743b8d436ce5db9edde6e83a280",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c0fe498_127f0ea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-25T16:28:18Z",
+      "side": 1,
+      "message": "Setting autosubmit +1 should do the trick, but you\u0027ll have to clear the Perfetto CI -1 review as well. An easy way to trigger it again is to modify the gerrit description of the patch (or upload a new patch set).",
+      "parentUuid": "ffd74da0_2a6623ad",
+      "revId": "c80ba2a6e5a07743b8d436ce5db9edde6e83a280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
