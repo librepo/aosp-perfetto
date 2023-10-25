@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a03bcce4_14d20d20",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:45:41Z",
+      "side": 1,
+      "message": "\u003e Mmmmh, I guess ClientInfo has to be in include/ext, because it\u0027s used by include/perfetto/ext/ipc/service.h\n\n\nOoh I see the dilemma. The problem is that both \"ipc\" and \"tracing/core\" need this concept, but they are independent of each other (neither of them depends on the other, for good reeasons) and now there is no good place. Hmm\n\nIn order to not get blocked on a struct I propose to:\n\n1. Let\u0027s call it ClientIdentity and keep it separate from ClientInfo. It\u0027s two of you against me, and I don\u0027t feel strong enough on this :)\n\n2. For the place, I am still recluctant to put it in base. Although I can be convinced that this is something that belongs next to UnixSocket.\n\nI can see two options here:\n\n2A: You move it to base and call it SocketPeerInfo. Iff my assumption that \"this struct will only contain information about the other end of the socket (pid, uid, vm id)\" is true.\n\n2B: You make this struct exist only in tracing/core, where it\u0027s used the most, and you just keep ipc/ClientInfo separate (and have the same fields, + client_id, rather than composition). I believe that there is only one place that deals with both, and that place is src/ipc/host_impl.cc. So if that ends up having to manually copy-paste the fields across ipc::ClientInfo  and tracing::ClientIdentity it\u0027s not the end of the world.\n\nPick your favourite. I\u0027d go with 2A if it\u0027s true that this struct will only contain things that are obtained by querying the socket via ancillary messages, getpeerinfo or the like (but not if it will contain things that are received on the wire_protocol)",
+      "parentUuid": "f849ad89_130e16cf",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c8a595_edc9bbde",
         "filename": "include/perfetto/ext/base/client_identities.h",
         "patchSetId": 5
@@ -190,6 +208,30 @@
       "side": 1,
       "message": "We need the struct to be copyable and can\u0027t make them const.",
       "parentUuid": "4157dee8_60efaef3",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 2
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43fed71c_d60b145a",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-25T20:45:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a951fd08_1ea9dfff",
       "range": {
         "startLine": 45,
         "startChar": 1,
