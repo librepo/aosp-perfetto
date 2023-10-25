@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f08fa31_8304aea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-25T10:27:59Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "8e480cce12ac8b3080990315d3d17682049f09ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5938c9aa_1879f0a3",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-25T10:27:59Z",
+      "side": 1,
+      "message": "size_",
+      "range": {
+        "startLine": 686,
+        "startChar": 46,
+        "endLine": 686,
+        "endChar": 51
+      },
+      "revId": "8e480cce12ac8b3080990315d3d17682049f09ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1721cf_4b9228f3",
+        "filename": "src/tracing/core/trace_buffer_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-25T10:27:59Z",
+      "side": 1,
+      "message": "Let\u0027s make this a logical \u0026\u0026",
+      "range": {
+        "startLine": 62,
+        "startChar": 20,
+        "endLine": 62,
+        "endChar": 22
+      },
+      "revId": "8e480cce12ac8b3080990315d3d17682049f09ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
