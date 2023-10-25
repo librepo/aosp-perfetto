@@ -16,6 +16,24 @@
       "message": "A thought, in my mind the way I would have addressed this problem is by:\n\n- NOT making our GN files aware of pkgconfig at all\n- Introducing GN variables for libs and other stuff that might come from pkgconfig\n- Having an outer script (which can be still checked in the repo under tools/) that runs pkgconfig and feeds into the right GN variables\n\nThis is imho more understandable and less complicated than doing that from within GN",
       "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1a66bd7_699ca337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-25T13:01:48Z",
+      "side": 1,
+      "message": "In reality you just move the complexity to the packaging side. It is not my project so I will go with what you all want. I would be more opinionated if it was more than just protobuf.\n\nIt is fairly typical for build scripts to understand how to use package config, but it is also not uncommon for them to take the location of the libs by command line. I cannot say I have seen them take the library flags for a specific library from a variable/argument, but it might be possible with cmake.\n\nPassing the library flags through a GN argument seems like it is an atypical way of doing it.",
+      "parentUuid": "cc2c4138_f4658238",
+      "revId": "bee6d4e98a859f03c1e28ee12ecca2a21a1cca6f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
