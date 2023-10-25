@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a81e75_25a6a5dd",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-25T16:39:43Z",
+      "side": 1,
+      "message": "All of this can be removed.",
+      "range": {
+        "startLine": 599,
+        "startChar": 51,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "80ab63e7af7868aca48051ff80268a5c1d6da0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a831d64_5eced4f0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-25T16:39:43Z",
+      "side": 1,
+      "message": "All of this should be moved inside PerfettoSqlEngine.",
+      "range": {
+        "startLine": 819,
+        "startChar": 67,
+        "endLine": 919,
+        "endChar": 71
+      },
+      "revId": "80ab63e7af7868aca48051ff80268a5c1d6da0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
