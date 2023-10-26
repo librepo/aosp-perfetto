@@ -39,6 +39,24 @@
       "message": "how are we marking dropped frames in SF? We should match that here.",
       "revId": "9cfbf29b2b6ea2256248188614819593a365e298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9637267_ef396dba",
+        "filename": "test/trace_processor/diff_tests/parser/graphics/frame_timeline_events.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1884457
+      },
+      "writtenOn": "2023-10-26T20:08:53Z",
+      "side": 1,
+      "message": "ohhh i misread this, i think you should tag \"PRESENT_DROPPED\" here as well.",
+      "parentUuid": "87cb4922_eadc2486",
+      "revId": "9cfbf29b2b6ea2256248188614819593a365e298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
