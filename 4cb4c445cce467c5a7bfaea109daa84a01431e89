@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17a18daf_a9eebc8e",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T13:12:51Z",
+      "side": 1,
+      "message": "We have to go with option 1. because `pkg_config(...){...}` requires `pkg_deps` be set.",
+      "parentUuid": "7fb257d1_fed6f5bf",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2828d916_40abbb91",
         "filename": "gn/BUILD.gn",
         "patchSetId": 4
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dccb2a4b_d0c822e8",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T13:12:51Z",
+      "side": 1,
+      "message": "This is a typo. I will fix it in the next patch set.",
+      "parentUuid": "2828d916_40abbb91",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b30e2a13_8873cd27",
         "filename": "gn/BUILD.gn",
         "patchSetId": 4
@@ -84,6 +132,30 @@
       "writtenOn": "2023-10-25T23:37:54Z",
       "side": 1,
       "message": "I don\u0027t think we need this here since this is the non-system protobuf case?",
+      "range": {
+        "startLine": 259,
+        "startChar": 30,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3951b985_22f5179a",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T13:12:51Z",
+      "side": 1,
+      "message": "When cross compiling, this case gets triggered because of the condition:\n```\nif (current_toolchain \u003d\u003d host_toolchain) {\n```\nConsequently, the system libraries don\u0027t get used and the build breaks.",
+      "parentUuid": "b30e2a13_8873cd27",
       "range": {
         "startLine": 259,
         "startChar": 30,
