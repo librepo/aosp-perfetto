@@ -332,6 +332,30 @@
       },
       "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9072a798_3b85a90c",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T14:20:58Z",
+      "side": 1,
+      "message": "\u003e perfetto_use_pkgconfig doesn\u0027t make sense without perfetto_use_system_protobuf,\n\nTHis makes sense.\nCan you make it explicit by adding an \n\nassert(!perfetto_use_pkgconfig || perfetto_use_system_protobuf, \"perfetto_use_pkgconfig requires also perfetto_use_system_protobuf\")",
+      "parentUuid": "59563ff9_957afe12",
+      "range": {
+        "startLine": 259,
+        "startChar": 30,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
