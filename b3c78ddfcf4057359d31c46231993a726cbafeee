@@ -22,6 +22,30 @@
       },
       "revId": "b3c78ddfcf4057359d31c46231993a726cbafeee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ac69208_a98de227",
+        "filename": "gn/pkg_config.gni",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T16:16:57Z",
+      "side": 1,
+      "message": "Done. I also moved the pkg_deps assert out of the if statement, so that the behavior is more consistent across configurations.",
+      "parentUuid": "19fbec7a_f81f810a",
+      "range": {
+        "startLine": 63,
+        "startChar": 4,
+        "endLine": 63,
+        "endChar": 5
+      },
+      "revId": "b3c78ddfcf4057359d31c46231993a726cbafeee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
