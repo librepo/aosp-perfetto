@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab846109_6a960e07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2023-10-26T22:21:35Z",
+      "side": 1,
+      "message": "Can we attach a sample trace with these changes, to see how these look visually?",
+      "revId": "b9427042fa9302148ed7594213fe96bb5142d3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
