@@ -112,6 +112,7 @@ class FileMd:
       if data['args']:
         self.funs.append('Argument | Type | Description\n'
                          '-------- | ---- | -----------')
+        print(data)
         for name, arg_dict in data['args'].items():
           self.funs.append(
               f'''{name} | {arg_dict['type']} | {arg_dict['desc']}''')
