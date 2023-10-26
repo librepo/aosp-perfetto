@@ -314,7 +314,7 @@ export class SelectionController extends Controller<'main'> {
         if (trackInfo?.kind === SLICE_TRACK_KIND) {
           const trackIds = trackInfo?.trackIds;
           if (trackIds && trackIds.length > 0 && trackIds[0] === trackIdTp) {
-            trackId = track.id;
+            trackId = track.key;
             break;
           }
         }
@@ -423,7 +423,7 @@ export class SelectionController extends Controller<'main'> {
     const endTs = rightTs !== -1n ? rightTs : globals.state.traceTime.end;
     const delta = value - previousValue;
     const duration = endTs - ts;
-    const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
+    const uiTrackId = globals.state.trackKeyByTraceTrackId[trackId];
     const name = uiTrackId ? globals.state.tracks[uiTrackId].name : undefined;
     return {startTime: ts, value, delta, duration, name};
   }

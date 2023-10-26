@@ -155,8 +155,11 @@ export interface PluginContext {
 export type Migrate<State> = (init: unknown) => State;
 
 export interface TrackContext {
-  // The ID of this track instance.
-  trackInstanceId: string;
+  // A unique ID for this track instance.
+  trackKey: string;
+
+  // Set of params passed in when the track was created.
+  params: unknown;
 
   // Set of params passed in when the track was created.
   params: unknown;

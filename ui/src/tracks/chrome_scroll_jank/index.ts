@@ -131,20 +131,20 @@ export async function getScrollJankTracks(_engine: Engine):
   const eventLatencies = await addLatencyTracks();
   result.tracksToAdd = result.tracksToAdd.concat(eventLatencies.tracksToAdd);
 
-  const summaryTrackId = uuidv4();
+  const summaryTrackKey = uuidv4();
   result.tracksToAdd.push({
     uri: NULL_TRACK_URI,
     trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
     name: '',  // TODO(stevegolton): We should probably put some name here.
     trackGroup: undefined,
-    id: summaryTrackId,
+    key: summaryTrackKey,
   });
 
   const addTrackGroup = Actions.addTrackGroup({
     name: 'Chrome Scroll Jank',
     id: SCROLL_JANK_GROUP_ID,
     collapsed: false,
-    summaryTrackId,
+    summaryTrackKey,
     fixedOrdering: true,
   });
 
@@ -167,10 +167,10 @@ class ChromeScrollJankPlugin implements Plugin {
       uri: 'perfetto.ChromeScrollJank',
       displayName: 'Scroll Jank causes - long tasks',
       kind: ChromeTasksScrollJankTrack.kind,
-      track: ({trackInstanceId}) => {
+      track: ({trackKey}) => {
         return new ChromeTasksScrollJankTrack({
           engine: ctx.engine,
-          trackId: trackInstanceId,
+          trackKey,
         });
       },
     });
@@ -186,10 +186,10 @@ class ChromeScrollJankPlugin implements Plugin {
       uri: 'perfetto.ChromeScrollJank#toplevelScrolls',
       displayName: 'Chrome Scrolls',
       kind: CHROME_TOPLEVEL_SCROLLS_KIND,
-      track: ({trackInstanceId}) => {
+      track: ({trackKey}) => {
         return new TopLevelScrollTrack({
           engine: ctx.engine,
-          trackId: trackInstanceId,
+          trackKey,
         });
       },
     });
@@ -264,10 +264,10 @@ class ChromeScrollJankPlugin implements Plugin {
       uri: 'perfetto.ChromeScrollJank#eventLatency',
       displayName: 'Chrome Scroll Input Latencies',
       kind: EventLatencyTrack.kind,
-      track: ({trackInstanceId}) => {
+      track: ({trackKey}) => {
         const track = new EventLatencyTrack({
           engine: ctx.engine,
-          trackId: trackInstanceId,
+          trackKey,
         });
 
         track.config = {
@@ -288,10 +288,10 @@ class ChromeScrollJankPlugin implements Plugin {
       uri: 'perfetto.ChromeScrollJank#scrollJankV3',
       displayName: 'Chrome Scroll Janks',
       kind: ScrollJankV3Track.kind,
-      track: ({trackInstanceId}) => {
+      track: ({trackKey}) => {
         return new ScrollJankV3Track({
           engine: ctx.engine,
-          trackId: trackInstanceId,
+          trackKey,
         });
       },
     });
