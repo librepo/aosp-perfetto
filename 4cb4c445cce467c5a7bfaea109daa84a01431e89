@@ -120,6 +120,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0a16d83_4bd9e51a",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T14:02:36Z",
+      "side": 1,
+      "message": "I will move the conditional into the template and remove the extra if statements since it becomes a no-op. This should be cleaner, especially if we use it for other libraries like zlib later.",
+      "parentUuid": "7fb10b91_abd54e84",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2828d916_40abbb91",
@@ -252,6 +276,30 @@
       "side": 1,
       "message": "I\u0027m only confused on one bit: for the specific protobuf use case, do we expect to use both perfetto_use_pkgconfig and perfetto_use_system_protobuf ? Or only one of the two? (can you add a comment also?)",
       "parentUuid": "3951b985_22f5179a",
+      "range": {
+        "startLine": 259,
+        "startChar": 30,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a55136a0_8fca98cb",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T14:02:36Z",
+      "side": 1,
+      "message": "perfetto_use_pkgconfig doesn\u0027t make sense without perfetto_use_system_protobuf, but I don\u0027t know why the toolchain if statement was there in the first place other than the fact the builder and target toolchains are different. The pkg_config.gni takes care of this by selecting the pkg-config wrapper for cross-compiled targets.",
+      "parentUuid": "76038b91_48f87ae6",
       "range": {
         "startLine": 259,
         "startChar": 30,
