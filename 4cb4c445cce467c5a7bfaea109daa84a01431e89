@@ -308,6 +308,30 @@
       },
       "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59563ff9_957afe12",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T14:19:18Z",
+      "side": 1,
+      "message": "The answer to that question is avilable by looking at git blame, which points to aosp/1116678, which has a detailed explanation of why that was introduced (thanks myself from 2019 :P)\n\n```\nBroken by aosp/1116432, for error see [1].\nThe problem is that, rightly, chrome doesn\u0027t expose libprotoc\nand libprotobuf_full on target (!host) toolchains.\nWe don\u0027t really need those targets in the target-toolchain.\nHowever, when running tools/gen_android_bp, the generator doesn\u0027t\nfully understand toolchains. For the sake of the generator\nhost-only targets are treated as non-host, and then they are\noverridden with |target_host_only|.\n\n[1] https://ci.chromium.org/p/chromium/builders/try/chromeos-amd64-generic-rel/354313\n```",
+      "parentUuid": "a55136a0_8fca98cb",
+      "range": {
+        "startLine": 259,
+        "startChar": 30,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

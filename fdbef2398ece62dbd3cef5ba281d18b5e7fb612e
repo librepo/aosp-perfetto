@@ -16,6 +16,24 @@
       "message": "The current CI failure has nothing to do with my change:\n```\n[00:01:54] \u003e adb shell mkdir -p \"/data/local/tmp/perfetto_tests\"\n[00:01:54] error: closed\n[00:01:54] Traceback (most recent call last):\n[00:01:54]   File \"tools/run_android_test\", line 202, in \u003cmodule\u003e\n[00:01:54]     sys.exit(Main())\n[00:01:54]   File \"tools/run_android_test\", line 149, in Main\n[00:01:54]     AdbCall(\u0027shell\u0027, \u0027mkdir -p \"%s\"\u0027 % target_dir)\n[00:01:54]   File \"tools/run_android_test\", line 87, in AdbCall\n[00:01:54]     return subprocess.check_call(cmd)\n[00:01:54]   File \"/usr/lib/python3.7/subprocess.py\", line 347, in check_call\n[00:01:54]     raise CalledProcessError(retcode, cmd)\n[00:01:54] subprocess.CalledProcessError: Command \u0027[\u0027/ci/ramdisk/src/buildtools/android_sdk/platform-tools/adb\u0027, \u0027shell\u0027, \u0027mkdir -p \"/data/local/tmp/perfetto_tests\"\u0027]\u0027 returned non-zero exit status 1.\n```",
       "revId": "fdbef2398ece62dbd3cef5ba281d18b5e7fb612e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f985ea_55cee94f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T14:19:18Z",
+      "side": 1,
+      "message": "YEah seems an ADB flake, ignore it.",
+      "parentUuid": "b20b1015_283c17f6",
+      "revId": "fdbef2398ece62dbd3cef5ba281d18b5e7fb612e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
