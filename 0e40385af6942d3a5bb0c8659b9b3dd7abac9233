@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c4e0d5_86d65f23",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-26T17:24:38Z",
+      "side": 1,
+      "message": "nit: debugging?",
+      "range": {
+        "startLine": 114,
+        "startChar": 57,
+        "endLine": 115,
+        "endChar": 19
+      },
+      "revId": "0e40385af6942d3a5bb0c8659b9b3dd7abac9233",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
