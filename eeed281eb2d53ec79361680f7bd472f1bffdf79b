@@ -46,6 +46,30 @@
       },
       "revId": "eeed281eb2d53ec79361680f7bd472f1bffdf79b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1239c98c_f045a1bc",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T10:21:59Z",
+      "side": 1,
+      "message": "None of the changes you made explain why those are needed now",
+      "parentUuid": "0817ed1c_b22ad4fe",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "eeed281eb2d53ec79361680f7bd472f1bffdf79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
