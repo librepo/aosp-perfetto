@@ -25,6 +25,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/version.h"
 #include "src/traceconv/deobfuscate_profile.h"
+#include "src/traceconv/perf_to_trace.h"
 #include "src/traceconv/symbolize_profile.h"
 #include "src/traceconv/trace_to_hprof.h"
 #include "src/traceconv/trace_to_json.h"
@@ -47,7 +48,9 @@ int Usage(const char* argv0) {
   fprintf(stderr,
           "Usage: %s MODE [OPTIONS] [input file] [output file]\n"
           "modes:\n"
-          "  systrace|json|ctrace|text|profile|hprof|symbolize|deobfuscate\n"
+          "  "
+          "systrace|json|ctrace|text|profile|hprof|symbolize|deobfuscate|"
+          "perf2trace\n"
           "options:\n"
           "  [--truncate start|end]\n"
           "  [--full-sort]\n"
@@ -216,6 +219,8 @@ int Main(int argc, char** argv) {
 
   if (format == "deobfuscate")
     return DeobfuscateProfile(input_stream, output_stream);
+  if (format == "perf2trace")
+    return PerfToTrace(input_stream, output_stream);
   return Usage(argv[0]);
 }
 
