@@ -207,6 +207,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f4b1c17_b6b4b9f9",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-26T11:37:15Z",
+      "side": 1,
+      "message": "Renamed to `registerTrack()` and removed all mention of \"route\".\n\nIMO its very simple to use either type of track. I want the naming convention to discourage folks from using dynamic tracks where static tracks could be used instead.",
+      "parentUuid": "5efc60db_17b6aa52",
+      "range": {
+        "startLine": 260,
+        "startChar": 27,
+        "endLine": 260,
+        "endChar": 32
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef329ed3_9ae6e0b0",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-26T11:37:15Z",
+      "side": 1,
+      "message": "\u003e The first thing that we need to get clarity on (and get this documented) is \"what is track\" and consistently use the terms in the downstream APIs. We have two distinct concepts here: \"track instance\" and \"track type\" and I feel that we use the term \"track\" to refer to both, which leads to quite a bit of downstream confusion.\n\nA \"track\" is a combination of concepts resulting in what you see on the screen. \n\n\u003e I would recommend to avoid focusing too much in the discussions on the \"Ftrace / Sched CPU N\" tracks — they are a specific case, and it makes it IMO easier to get the core concepts muddled.\n\nI disagree. These are the actual tracks we end up seeing on the screen, and so are a great thing to focus on.\n\n\u003e I think that we should make sure that our mental model, concepts and naming work well for the \"tracks-with-parameters\" (debug tracks, average CPU load over N minutes, etc) and then make sure that \"static\" tracks work well (maybe adding helper methods to streamline working with them if needed).\n\nI disagree. Static tracks are the overwhelming majority. Besides, I\u0027ve already made registering dynamic tracks a single function call, and I\u0027ve already added a helper for static tracks so it\u0027s also a single function call. I\u0027m not sure how it could be any more simple.\n\n\u003e The tracks with parameters is where the mental model breaks for me: e.g. for debug tracks you can\u0027t add a track instance just from the the URI without knowing what the parameters are, unlike a file path or a web URL.\n\nI think it\u0027s perfectly valid for a debug track to be added with no params. What it shows in this case is entirely up to the implementation of the debug track. Going into an error state and colouring the track red wouldn\u0027t be an unreasonable idea.\n\nAny track must be able to handle any value of params, including undefined. It might not make a lot of sense conceptually but it\u0027s necessary for our track model.",
+      "parentUuid": "cb4fe99a_1e2916fb",
+      "range": {
+        "startLine": 260,
+        "startChar": 46,
+        "endLine": 260,
+        "endChar": 49
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcfb5cff_e2d55e6b",
