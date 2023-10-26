@@ -16,6 +16,23 @@
       "message": "PTAL, thanks.",
       "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8382df90_667bf740",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-26T12:50:38Z",
+      "side": 1,
+      "message": "Big improvement over the current state (both cleaning up the names + improving the API surface)! As discussed on the UI chat lets land this for now then we can spend some time prototyping the final handling of dynamic tracks (after some other planned cleanups)",
+      "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

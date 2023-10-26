@@ -257,6 +257,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8314ee89_3c6f0ff0",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-26T12:50:38Z",
+      "side": 1,
+      "message": "Okay as I understand it the URI name is staying for now since it already exists as a name.",
+      "parentUuid": "ef329ed3_9ae6e0b0",
+      "range": {
+        "startLine": 260,
+        "startChar": 46,
+        "endLine": 260,
+        "endChar": 49
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bcfb5cff_e2d55e6b",
         "filename": "ui/src/public/index.ts",
         "patchSetId": 7
@@ -339,6 +363,30 @@
       "side": 1,
       "message": "`addTrack` adds a track to the timeline.\n\n`suggestTrack` adds a track to the suggested track list.\n\nI\u0027m not too attached to the name \"suggest\" but conceptually adding a track is different from suggesting a track so we need a different name.",
       "parentUuid": "a98b13b9_b090592c",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 14
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43367298_68e0bcfc",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-26T12:50:38Z",
+      "side": 1,
+      "message": "I think the naming of suggestTrack is settled given: https://docs.google.com/document/d/1S0MQ9ppSbdl3jM62pj5PGTOpMo7Ln79TRO5Ix4KxSGI/edit?resourcekey\u003d0-UNcF_6R_3Vt1nBgqy8eaFA",
+      "parentUuid": "061b9d7d_e4f9c877",
       "range": {
         "startLine": 269,
         "startChar": 2,
