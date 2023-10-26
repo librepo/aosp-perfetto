@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc2cf2b_a2e9fe3a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T17:12:04Z",
+      "side": 1,
+      "message": "Maybe: timestamp of the page self-reporting as fully loaded through `performance.mark(\u0027mark_fully_loaded\u0027)` API.\n\n(same for the two entries below, the names are \u0027mark_fully_visible\u0027 and \u0027mark_interactive\u0027, I believe).",
+      "range": {
+        "startLine": 68,
+        "startChar": 39,
+        "endLine": 70,
+        "endChar": 74
+      },
+      "revId": "561a4781b20848e9aa3d89e15454643f1a30ee3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
