@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e88f82_f84740bc",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00d571e9_7a8502ab",
+      "range": {
+        "startLine": 40,
+        "startChar": 9,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06c071fc_65b83c2d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-25T09:54:38Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 155,
+        "startChar": 15,
+        "endLine": 155,
+        "endChar": 22
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cf0f614_aa8e9816",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06c071fc_65b83c2d",
       "range": {
         "startLine": 155,
         "startChar": 15,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55ea2487_aa50c091",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c805bb1c_12010095",
+      "range": {
+        "startLine": 239,
+        "startChar": 19,
+        "endLine": 239,
+        "endChar": 74
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18f6bc5d_2a9bbf0a",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-25T09:54:38Z",
       "side": 1,
       "message": "Did you want to do an f string?",
+      "range": {
+        "startLine": 277,
+        "startChar": 18,
+        "endLine": 277,
+        "endChar": 74
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e86d600_cfa5b4a6",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18f6bc5d_2a9bbf0a",
       "range": {
         "startLine": 277,
         "startChar": 18,
@@ -162,6 +258,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e8365dc_3986dd92",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ed46b8c_75dafdc6",
+      "range": {
+        "startLine": 50,
+        "startChar": 17,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ca37bc3_4066b0bb",
@@ -185,6 +305,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1686929_e8b170b9",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ca37bc3_4066b0bb",
+      "range": {
+        "startLine": 57,
+        "startChar": 17,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "768ca77c_6d542c2c",
@@ -198,6 +342,30 @@
       "writtenOn": "2023-10-24T22:31:09Z",
       "side": 1,
       "message": "Can we test multiline comments as well in the schema?",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 336,
+        "endChar": 47
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4828cd86_bf2c18d8",
+        "filename": "python/test/stdlib_unittest.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T14:56:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "768ca77c_6d542c2c",
       "range": {
         "startLine": 310,
         "startChar": 0,
