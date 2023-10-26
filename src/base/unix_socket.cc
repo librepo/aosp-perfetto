@@ -60,6 +60,7 @@
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+#include <linux/sockios.h>  // For SIOCOUTQ, needed by GetTxQueueSize().
 // Use a local stripped copy of vm_sockets.h from UAPI.
 #include "src/base/vm_sockets.h"
 #endif
@@ -423,6 +424,19 @@ void UnixSocketRaw::DcheckIsBlocking(bool expected) const {
   bool is_blocking = (fcntl(*fd_, F_GETFL, 0) & O_NONBLOCK) == 0;
   PERFETTO_DCHECK(is_blocking == expected);
 #endif
+}
+
+std::optional<size_t> UnixSocketRaw::GetTxQueueSize() const {
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  int queue_len = 0;
+  if (ioctl(*fd_, SIOCOUTQ, &queue_len) == 0 && queue_len >= 0)
+    return static_cast<size_t>(queue_len);
+#endif
+  // MacOS allegedly supports getsockopt(fd, SOL_SOCKET, SO_NWRITE,...) but that
+  // seems to work only on AF_INET sockets and annoyingly returns 0, but not an
+  // ioctl error, on AF_UNIX sockets, so it's unusable.
+  return std::nullopt;
 }
 
 bool UnixSocketRaw::Bind(const std::string& socket_name) {
