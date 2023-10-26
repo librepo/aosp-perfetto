@@ -16,6 +16,24 @@
       "message": "I think we need to bump this",
       "revId": "ccbf76fa31fcc5a2ed8a0e2063804c5722ec494a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c153c49_d4bd2db9",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-26T15:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6be8c208_2fdb1325",
+      "revId": "ccbf76fa31fcc5a2ed8a0e2063804c5722ec494a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
