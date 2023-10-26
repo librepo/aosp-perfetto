@@ -19,6 +19,30 @@
 
 INCLUDE PERFETTO MODULE common.slices;
 
+CREATE VIEW internal_fcp_metrics AS
+SELECT
+  ts,
+  dur,
+  EXTRACT_ARG(arg_set_id, 'page_load.navigation_id') AS navigation_id,
+  EXTRACT_ARG(arg_set_id, 'page_load.url') AS url,
+  upid AS browser_upid
+FROM process_slice
+WHERE name = 'PageLoadMetrics.NavigationToFirstContentfulPaint';
+
+CREATE PERFETTO FUNCTION internal_page_load_metrics(event_name STRING)
+RETURNS TABLE(
+  ts LONG,
+  dur LONG,
+  navigation_id INT
+) AS
+SELECT
+  ts,
+  dur,
+  EXTRACT_ARG(arg_set_id, 'page_load.navigation_id')
+    AS navigation_id
+FROM slice
+WHERE name = $event_name;
+
 -- Chrome page loads, including associated high-level metrics and properties.
 --
 -- @column navigation_id             ID of the navigation associated with the
@@ -37,37 +61,53 @@ INCLUDE PERFETTO MODULE common.slices;
 --                                   the largest contentful paint event
 --                                   (web.dev/lcp).
 -- @column lcp_ts                    Timestamp of the largest contentful paint.
+-- @column load_fired                Duration between the navigation start and
+--                                   when the load fired.
+-- @column start_load                Duration between the navigation start and
+--                                   when the load fired.
+-- @column timing_loaded             Duration between the navigation start and
+--                                   the event for the user timing indicating
+--                                   that the page loaded.
+-- @column timing_visible            Duration between the navigation start and
+--                                   the event for the user timing indicating
+--                                   that the page is visible.
+-- @column timing_interactive        Duration between the navigation start and
+--                                   the event for the user timing indicating
+--                                   that the page is interactive.
 -- @column url                       URL at the page load event.
 -- @column browser_upid              The unique process id (upid) of the browser
 --                                   process where the page load occurred.
 CREATE PERFETTO TABLE chrome_page_loads AS
-WITH fcp AS (
-  SELECT
-    ts,
-    dur,
-    EXTRACT_ARG(arg_set_id, 'page_load.navigation_id') AS navigation_id,
-    EXTRACT_ARG(arg_set_id, 'page_load.url') AS url,
-    upid AS browser_upid
-  FROM process_slice
-  WHERE name = 'PageLoadMetrics.NavigationToFirstContentfulPaint'
-),
-lcp AS (
-  SELECT
-    ts,
-    dur,
-    EXTRACT_ARG(arg_set_id, 'page_load.navigation_id')
-      AS navigation_id
-  FROM slice
-  WHERE name = 'PageLoadMetrics.NavigationToLargestContentfulPaint'
-)
 SELECT
- fcp.navigation_id,
- fcp.ts AS navigation_start_ts,
- fcp.dur AS fcp,
- fcp.ts + fcp.dur AS fcp_ts,
- lcp.dur AS lcp,
- IFNULL(lcp.dur, 0) + IFNULL(lcp.ts, 0) AS lcp_ts,
- fcp.url,
- fcp.browser_upid
-FROM fcp
-LEFT JOIN lcp USING (navigation_id);
+  fcp.navigation_id,
+  fcp.ts AS navigation_start_ts,
+  fcp.dur AS fcp,
+  fcp.ts + fcp.dur AS fcp_ts,
+  lcp.dur AS lcp,
+  IFNULL(lcp.dur, 0) + IFNULL(lcp.ts, 0) AS lcp_ts,
+  load_fired.ts AS load_fired,
+  start_load.ts AS start_load,
+  timing_loaded.ts AS timing_loaded,
+  timing_visible.ts AS timing_visible,
+  timing_interactive.ts AS timing_interactive,
+  fcp.url,
+  fcp.browser_upid
+FROM internal_fcp_metrics fcp
+LEFT JOIN
+  internal_page_load_metrics('PageLoadMetrics.NavigationToLargestContentfulPaint') lcp
+    USING (navigation_id)
+LEFT JOIN
+  internal_page_load_metrics('PageLoadMetrics.NavigationToDOMContentLoadedEventFired') load_fired
+    using (navigation_id)
+LEFT JOIN
+  internal_page_load_metrics('PageLoadMetrics.NavigationToMainFrameOnLoad') start_load
+    using (navigation_id)
+LEFT JOIN
+  internal_page_load_metrics('PageLoadMetrics.UserTimingMarkFullyLoaded') timing_loaded
+    using (navigation_id)
+LEFT JOIN
+  internal_page_load_metrics('PageLoadMetrics.UserTimingMarkFullyVisible') timing_visible
+    using (navigation_id)
+LEFT JOIN
+  internal_page_load_metrics('PageLoadMetrics.UserTimingMarkInteractive') timing_interactive
+    using (navigation_id);
