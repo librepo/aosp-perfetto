@@ -426,6 +426,7 @@ base::Status PerfettoSqlEngine::RegisterRuntimeTable(std::string name,
   runtime_tables_.Insert(name, std::move(table));
   base::StackString<1024> create("CREATE VIRTUAL TABLE %s USING runtime_table",
                                  name.c_str());
+  runtime_initialised_objects_count_++;
   return Execute(
              SqlSource::FromTraceProcessorImplementation(create.ToStdString()))
       .status();
@@ -433,6 +434,7 @@ base::Status PerfettoSqlEngine::RegisterRuntimeTable(std::string name,
 
 base::Status PerfettoSqlEngine::ExecuteCreateView(
     const PerfettoSqlParser::CreateView& create_view) {
+  runtime_initialised_objects_count_++;
   return Execute(create_view.sql).status();
 }
 
@@ -479,6 +481,7 @@ base::Status PerfettoSqlEngine::ExecuteInclude(
   if (it->statement_count_with_output > 0)
     return base::ErrStatus("INCLUDE: Included module returning values.");
   module_file->included = true;
+  runtime_initialised_objects_count_++;
   return base::OkStatus();
 }
 
@@ -486,6 +489,7 @@ base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
     const PerfettoSqlParser::CreateFunction& cf,
     const PerfettoSqlParser& parser) {
   if (!cf.is_table) {
+    runtime_initialised_objects_count_ += !cf.replace;
     RETURN_IF_ERROR(
         RegisterSqlFunction(cf.replace, cf.prototype, cf.returns, cf.sql));
     return RewriteToDummySql(parser.statement_sql());
@@ -641,6 +645,7 @@ base::Status PerfettoSqlEngine::ExecuteCreateMacro(
   std::string name = macro.name;
   auto it_and_inserted = macros_.Insert(std::move(name), std::move(macro));
   PERFETTO_CHECK(it_and_inserted.second);
+  runtime_initialised_objects_count_++;
   return base::OkStatus();
 }
 

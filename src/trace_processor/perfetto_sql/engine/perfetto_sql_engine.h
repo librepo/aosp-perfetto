@@ -141,6 +141,12 @@ class PerfettoSqlEngine {
     return modules_.Find(name);
   }
 
+  // Returns the count of all objects created as a result of using trace
+  // processor shell.
+  uint64_t RuntimeInitialisedObjectsCount() {
+    return runtime_initialised_objects_count_;
+  }
+
  private:
   base::StatusOr<SqlSource> ExecuteCreateFunction(
       const PerfettoSqlParser::CreateFunction&,
@@ -158,6 +164,8 @@ class PerfettoSqlEngine {
 
   std::unique_ptr<QueryCache> query_cache_;
   StringPool* pool_ = nullptr;
+  uint64_t runtime_initialised_objects_count_ = 0;
+
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTableFunction::State>>
       runtime_table_fn_states_;
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTable>> runtime_tables_;
