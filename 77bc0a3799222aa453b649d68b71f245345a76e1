@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a324c26d_13ba34d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-26T14:41:20Z",
+      "side": 1,
+      "message": "The answer to \"does this come from peer cred only\" is no: we\u0027ll receive the info from relay service for PID, UID and also the \"hint\" of machine ID (linux boot ID from the kernel (HostImpl.cc in aosp/2717034), or a hash from the timestamp when the kernel boots plus from other info). So it may not be good to place ClientIdentity alongside UnixSocket.\n\nThe delimma comes mainly from the intention of just having one copy of ClientIdentity, but we don\u0027t have a good layer in the code structure for doing this. Maybe getting a step back and taking 2B is better. I\u0027ll try this and it should not be much worse than 2A.",
+      "parentUuid": "a03bcce4_14d20d20",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3c8a595_edc9bbde",
         "filename": "include/perfetto/ext/base/client_identities.h",
         "patchSetId": 5
