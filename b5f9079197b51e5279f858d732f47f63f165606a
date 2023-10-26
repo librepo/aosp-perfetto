@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f23d5aec_e0aa6a0c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T16:19:54Z",
+      "side": 1,
+      "message": "Hm, this actually seems to be the timestamp rather than the duration, right?",
+      "range": {
+        "startLine": 64,
+        "startChar": 37,
+        "endLine": 65,
+        "endChar": 57
+      },
+      "revId": "b5f9079197b51e5279f858d732f47f63f165606a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
