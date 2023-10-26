@@ -33,6 +33,69 @@
       "message": "Big improvement over the current state (both cleaning up the names + improving the API surface)! As discussed on the UI chat lets land this for now then we can spend some time prototyping the final handling of dynamic tracks (after some other planned cleanups)",
       "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c6eb2d7_f8375b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T12:51:31Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ab06d9d_33a80f22",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T12:51:31Z",
+      "side": 1,
+      "message": "We should be able to push the kind down into the track impl (to the places where we do selection) from the TrackDescriptor.",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 0
+      },
+      "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dd3ef5_7de5a701",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T12:51:31Z",
+      "side": 1,
+      "message": "Could you help me understand why all of those are on TrackDescriptor rather than TrackRef?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
