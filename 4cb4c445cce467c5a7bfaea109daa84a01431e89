@@ -236,6 +236,30 @@
       },
       "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76038b91_48f87ae6",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T13:47:07Z",
+      "side": 1,
+      "message": "I\u0027m only confused on one bit: for the specific protobuf use case, do we expect to use both perfetto_use_pkgconfig and perfetto_use_system_protobuf ? Or only one of the two? (can you add a comment also?)",
+      "parentUuid": "3951b985_22f5179a",
+      "range": {
+        "startLine": 259,
+        "startChar": 30,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
