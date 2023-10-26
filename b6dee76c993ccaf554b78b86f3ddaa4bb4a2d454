@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd7db899_7d50cd17",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T15:02:15Z",
+      "side": 1,
+      "message": "We should try to put the names in double quotes. Here and below",
+      "range": {
+        "startLine": 279,
+        "startChar": 21,
+        "endLine": 279,
+        "endChar": 32
+      },
+      "revId": "b6dee76c993ccaf554b78b86f3ddaa4bb4a2d454",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
