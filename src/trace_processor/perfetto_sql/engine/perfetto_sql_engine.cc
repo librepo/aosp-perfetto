@@ -600,11 +600,12 @@ base::Status PerfettoSqlEngine::ExecuteCreateMacro(
   // Check that the argument types is one of the allowed types.
   for (const auto& [name, type] : create_macro.args) {
     std::string lower_type = base::ToLower(type.sql());
-    if (lower_type != "tableorsubquery" && lower_type != "expr") {
+    if (lower_type != "tableorsubquery" && lower_type != "expr" &&
+        lower_type != "col") {
       // TODO(lalitm): add a link to create macro documentation.
       return base::ErrStatus(
-          "%sMacro %s argument %s is unkown type %s. Allowed types: "
-          "TableOrSubquery, Expr",
+          "%sMacro %s argument %s is unknown type %s. Allowed types: "
+          "TableOrSubquery, Expr, Col",
           type.AsTraceback(0).c_str(), create_macro.name.sql().c_str(),
           name.sql().c_str(), type.sql().c_str());
     }

@@ -23,7 +23,9 @@ perfetto_amalgamated_sql_header("stdlib") {
     "chrome:chrome_sql",
     "common",
     "experimental",
+    "intervals",
     "pkvm",
+    "sched",
   ]
   generated_header = "stdlib.h"
   namespace = "stdlib"
