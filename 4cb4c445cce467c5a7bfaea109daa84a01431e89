@@ -356,6 +356,30 @@
       },
       "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56acdb8e_4f737072",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T14:32:35Z",
+      "side": 1,
+      "message": "I tested this again without this line and it works in the most recent version, so I will drop it. I am not sure what circumstances lead to the error I was seeing before without it.",
+      "parentUuid": "9072a798_3b85a90c",
+      "range": {
+        "startLine": 259,
+        "startChar": 30,
+        "endLine": 259,
+        "endChar": 48
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
