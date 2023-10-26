@@ -16,6 +16,23 @@
       "message": "Quick one, looks like a rebase issue or similar. PTAL, thanks!",
       "revId": "35c5866216c09560c76dc9b03b9801be90dc35c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2cd5dc64_1ed26ce6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-26T14:46:09Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "35c5866216c09560c76dc9b03b9801be90dc35c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
