@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "576eaa24_143f56c0",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T13:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a18daf_a9eebc8e",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2828d916_40abbb91",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "This is a typo. I will fix it in the next patch set.",
       "parentUuid": "2828d916_40abbb91",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58698e78_4b28b823",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T13:21:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dccb2a4b_d0c822e8",
       "range": {
         "startLine": 251,
         "startChar": 10,
