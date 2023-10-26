@@ -57,6 +57,24 @@
       "parentUuid": "87cb4922_eadc2486",
       "revId": "9cfbf29b2b6ea2256248188614819593a365e298",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebb11cf8_156ddf2c",
+        "filename": "test/trace_processor/diff_tests/parser/graphics/frame_timeline_events.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-10-26T20:29:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9637267_ef396dba",
+      "revId": "9cfbf29b2b6ea2256248188614819593a365e298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
