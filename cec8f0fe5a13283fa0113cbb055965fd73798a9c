@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79c75484_17ae3b6d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T16:38:03Z",
+      "side": 1,
+      "message": "Could we call this `dom_content_loaded_event_ts`? (\"load fired\" is a bit too generic, while DomContentLoaded is a specific event: https://developer.mozilla.org/en-US/docs/Web/API/Document/DOMContentLoaded_event\n\nLet\u0027s also reflect this in the documentation and add a link above?",
+      "range": {
+        "startLine": 64,
+        "startChar": 11,
+        "endLine": 64,
+        "endChar": 24
+      },
+      "revId": "cec8f0fe5a13283fa0113cbb055965fd73798a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5999d70_25fb1fbb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T16:38:03Z",
+      "side": 1,
+      "message": "Similarly, here, `load_event_ts`?\n\nhttps://developer.mozilla.org/en-US/docs/Web/API/Window/load_event",
+      "range": {
+        "startLine": 65,
+        "startChar": 11,
+        "endLine": 65,
+        "endChar": 73
+      },
+      "revId": "cec8f0fe5a13283fa0113cbb055965fd73798a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e7c0f78_6cee217e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T16:38:03Z",
+      "side": 1,
+      "message": "mark_fully_loaded_ts? (the key part is the page self-reported this timestamp). \n \nLet\u0027s also reflect this in the documentation? (here and below)",
+      "range": {
+        "startLine": 66,
+        "startChar": 11,
+        "endLine": 66,
+        "endChar": 27
+      },
+      "revId": "cec8f0fe5a13283fa0113cbb055965fd73798a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5759d1c9_84544333",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T16:38:03Z",
+      "side": 1,
+      "message": "mark_fully_visible_ts?",
+      "range": {
+        "startLine": 68,
+        "startChar": 11,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "cec8f0fe5a13283fa0113cbb055965fd73798a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b648bb2_2cd13319",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T16:38:03Z",
+      "side": 1,
+      "message": "mark_interactive_ts?",
+      "range": {
+        "startLine": 70,
+        "startChar": 11,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "cec8f0fe5a13283fa0113cbb055965fd73798a9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
