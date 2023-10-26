@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ef583f_0861831b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/segment_operations.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T17:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29dd365c_84e47e3d",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 33
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f64cfda5_574a567d",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-24T22:24:05Z",
       "side": 1,
       "message": "ts and dur are not expr, they should be assigned a new type of column name or similar.",
+      "range": {
+        "startLine": 22,
+        "startChar": 70,
+        "endLine": 22,
+        "endChar": 101
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bef4d4c_7b5052db",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/segment_operations.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T17:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f64cfda5_574a567d",
       "range": {
         "startLine": 22,
         "startChar": 70,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "38e2e6f5_83c2c296",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T17:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32efebcd_dc585108",
+      "range": {
+        "startLine": 23,
+        "startChar": 67,
+        "endLine": 23,
+        "endChar": 87
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f080ebd9_ba187594",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f532c2_1538b08d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T17:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f080ebd9_ba187594",
+      "range": {
+        "startLine": 37,
+        "startChar": 65,
+        "endLine": 37,
+        "endChar": 80
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9d82465_1ccec6a3",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-10-24T22:24:05Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 54,
+        "startChar": 77,
+        "endLine": 54,
+        "endChar": 98
+      },
+      "revId": "273cca97a27c24d335a082a876d9e368fc1757c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "465e8e22_0e76390e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_level_parallelism.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T17:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d82465_1ccec6a3",
       "range": {
         "startLine": 54,
         "startChar": 77,
