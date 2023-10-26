@@ -456,6 +456,16 @@ void TracingServiceImpl::DisconnectProducer(ProducerID id) {
   UpdateMemoryGuardrail();
 }
 
+
+void TracingServiceImpl::NotifyProducerUnrensponsive(ProducerID producer_id, bool unresponsive) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  PERFETTO_DLOG("Producer %" PRIu16 " unresponsive=%d", producer_id, unresponsive);
+  PERFETTO_DCHECK(producers_.count(producer_id));
+  auto* producer = GetProducer(producer_id);
+  PERFETTO_DCHECK(producer);
+  // TODO left here
+}
+
 TracingServiceImpl::ProducerEndpointImpl* TracingServiceImpl::GetProducer(
     ProducerID id) const {
   PERFETTO_DCHECK_THREAD(thread_checker_);
@@ -1789,6 +1799,9 @@ void TracingServiceImpl::Flush(TracingSessionID tsid,
     const ProducerID producer_id = data_source_inst.first;
     const DataSourceInstanceID ds_inst_id = data_source_inst.second.instance_id;
     flush_map[producer_id].push_back(ds_inst_id);
+    // Here if the producer is marked as unrensposive I would skip it.
+    // TBD if we want to send the flush anyways, but not expect a response
+    // (so we don't timeout).
   }
 
   for (const auto& kv : flush_map) {
@@ -3999,6 +4012,8 @@ void TracingServiceImpl::ConsumerEndpointImpl::OnDataSourceInstanceStateChange(
     return;
   }
 
+  // TODO maybe we need an extra state here. think more.
+
   if (instance.state != DataSourceInstance::CONFIGURED &&
       instance.state != DataSourceInstance::STARTED &&
       instance.state != DataSourceInstance::STOPPED) {
@@ -4190,6 +4205,11 @@ void TracingServiceImpl::ProducerEndpointImpl::Disconnect() {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   // Disconnection is only supported via destroying the ProducerEndpoint.
   PERFETTO_FATAL("Not supported");
+}
+
+void TracingServiceImpl::ProducerEndpointImpl::NotifyProducerUnrensponsive(bool unresponsive) {
+  PERFETTO_DCHECK_THREAD(thread_checker_);
+  service_->NotifyProducerUnrensponsive(unresponsive);
 }
 
 void TracingServiceImpl::ProducerEndpointImpl::RegisterDataSource(

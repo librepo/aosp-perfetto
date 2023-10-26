@@ -72,7 +72,9 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
     // should only rely on the peer identity obtained from the socket.
     uid_t uid_override = base::kInvalidUid;
     pid_t pid_override = base::kInvalidPid;
-
+    int64_t last_tx_time_ms = 0;
+    int64_t last_rx_time_ms = 0;
+    bool unresponsive = false;
     pid_t GetLinuxPeerPid() const;
     uid_t GetPosixPeerUid() const;
   };
@@ -98,6 +100,7 @@ class HostImpl : public Host, public base::UnixSocket::EventListener {
 
   void ReplyToMethodInvocation(ClientID, RequestID, AsyncResult<ProtoMessage>);
   const ExposedService* GetServiceByName(const std::string&);
+  void CheckClientsResponsiveness();
 
   static void SendFrame(ClientConnection*, const Frame&, int fd = -1);
 

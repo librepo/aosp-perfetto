@@ -198,6 +198,15 @@ void ProducerIPCService::OnClientDisconnected() {
   producers_.erase(client_id);
 }
 
+// Called by the IPC layer when the responsiveness state of a client changes.
+void ProducerIPCService::OnClientUnresponsive(bool unresponsive) {
+  const auto& client_info = ipc::Service::client_info();
+  PERFETTO_DLOG("Client %" PRIu64 " unresponsive=%d", client_info.client_id(),
+                unresponsive);
+  RemoteProducer* producer = GetProducerForCurrentRequest();
+  producer->service_endpoint->NotifyProducerUnrensponsive(unresponsive);
+}
+
 // TODO(fmayer): test what happens if we receive the following tasks, in order:
 // RegisterDataSource, UnregisterDataSource, OnDataSourceRegistered.
 // which essentially means that the client posted back to back a

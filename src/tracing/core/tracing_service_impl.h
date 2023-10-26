@@ -109,6 +109,7 @@ class TracingServiceImpl : public TracingService {
 
     // TracingService::ProducerEndpoint implementation.
     void Disconnect() override;
+    void NotifyProducerUnrensponsive(bool) override;
     void RegisterDataSource(const DataSourceDescriptor&) override;
     void UpdateDataSource(const DataSourceDescriptor&) override;
     void UnregisterDataSource(const std::string& name) override;
@@ -274,6 +275,7 @@ class TracingServiceImpl : public TracingService {
 
   // Called by ProducerEndpointImpl.
   void DisconnectProducer(ProducerID);
+  void NotifyProducerUnrensponsive(ProducerID, bool);
   void RegisterDataSource(ProducerID, const DataSourceDescriptor&);
   void UpdateDataSource(ProducerID, const DataSourceDescriptor&);
   void UnregisterDataSource(ProducerID, const std::string& name);
@@ -503,6 +505,8 @@ class TracingServiceImpl : public TracingService {
     }
 
     bool AllDataSourceInstancesStopped() {
+      // Here i'd change the logic to skip the data sources that are bound to
+      // a producer that is unresponsive.
       return std::all_of(
           data_source_instances.begin(), data_source_instances.end(),
           [](decltype(data_source_instances)::const_reference x) {

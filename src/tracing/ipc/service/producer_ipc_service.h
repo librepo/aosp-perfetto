@@ -71,6 +71,7 @@ class ProducerIPCService : public protos::gen::ProducerPort {
                        DeferredGetAsyncCommandResponse) override;
   void Sync(const protos::gen::SyncRequest&, DeferredSyncResponse) override;
   void OnClientDisconnected() override;
+  void OnClientUnresponsive(bool) override;
 
  private:
   // Acts like a Producer with the core Service business logic (which doesn't

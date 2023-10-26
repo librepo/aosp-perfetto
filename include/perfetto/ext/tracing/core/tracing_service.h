@@ -151,6 +151,8 @@ class PERFETTO_EXPORT_COMPONENT ProducerEndpoint {
   // seen and processed all the requests sent by this producer prior to the
   // Sync() call. Used mainly in tests.
   virtual void Sync(std::function<void()> callback) = 0;
+
+  virtual void NotifyProducerUnrensponsive(bool /*unresponsive*/) {}
 };  // class ProducerEndpoint.
 
 // The API for the Consumer port of the Service.

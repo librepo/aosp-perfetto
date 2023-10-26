@@ -39,6 +39,9 @@ class Service {
   // details about the client that disconnected.
   virtual void OnClientDisconnected() {}
 
+  // TODO comment DNS.
+  virtual void OnClientUnresponsive(bool /*unresponsive*/) {}
+
   // Returns the ClientInfo for the current IPC request. Returns an invalid
   // ClientInfo if called outside the scope of an IPC method.
   const ClientInfo& client_info() {

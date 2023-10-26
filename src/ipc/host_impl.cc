@@ -186,6 +186,7 @@ void HostImpl::OnDataAvailable(base::UnixSocket* sock) {
 
   auto peer_uid = client->GetPosixPeerUid();
   auto scoped_key = g_crash_key_uid.SetScoped(static_cast<int64_t>(peer_uid));
+  client->last_rx_time_ms = base::GetWallTimeMs().count();
 
   size_t rsize;
   do {
@@ -361,6 +362,8 @@ void HostImpl::SendFrame(ClientConnection* client, const Frame& frame, int fd) {
   // The old behaviour was to do a blocking I/O call, which caused crashes from
   // misbehaving producers (see b/169051440).
   bool res = client->sock->Send(buf.data(), buf.size(), fd);
+  client->last_tx_time_ms = base::GetWallTimeMs().count();
+
   // If we timeout |res| will be false, but the UnixSocket will have called
   // UnixSocket::ShutDown() and thus |is_connected()| is false.
   PERFETTO_CHECK(res || !client->sock->is_connected());
@@ -398,6 +401,42 @@ const HostImpl::ExposedService* HostImpl::GetServiceByName(
       return &it.second;
   }
   return nullptr;
+}
+
+void HostImpl::CheckClientsResponsiveness() {
+  int64_t now_ms = base::GetWallTimeMs().count();
+  static int64_t kUnresponsiveMs = 1000;
+
+  for (auto& kv : clients_) {
+    const ClientID client_id = kv.first;
+    ClientConnection* client = kv.second.get();
+    bool unresponsive = false;
+    if (client->last_rx_time_ms > client->last_tx_time_ms) {
+      // If we received any data from the client after our last send,
+      // conservatively assume the client is responsive without even looking at
+      // the TX buffer state.
+      // Deliberately statement-less, this branch is for doc purposes only.
+    } else if (client->last_tx_time_ms > 0 &&
+               now_ms - client->last_tx_time_ms >= kUnresponsiveMs &&
+               client->sock->GetTxQueueSize().value_or(0) > 0) {
+      // If the last operation done was a send, no data was received after that,
+      // and there is still data lingering in the socket buffer, assume the
+      // client is unresponsive.
+      unresponsive = true;
+    }
+    if (unresponsive == client->unresponsive)
+      continue;  // No change.
+    client->unresponsive = unresponsive;
+
+    ClientInfo client_info(client_id, client->GetPosixPeerUid(),
+                           client->GetLinuxPeerPid());
+    for (const auto& service_it : services_) {
+      Service& service = *service_it.second.instance;
+      service.client_info_ = client_info;
+      service.OnClientUnresponsive(unresponsive);
+      service.client_info_ = ClientInfo();
+    }
+  }
 }
 
 HostImpl::ExposedService::ExposedService(ServiceID id_,
