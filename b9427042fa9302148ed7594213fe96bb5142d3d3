@@ -52,6 +52,24 @@
       "parentUuid": "f8ace68b_cc096397",
       "revId": "b9427042fa9302148ed7594213fe96bb5142d3d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ef8eca_534a2ee4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2023-10-26T23:40:17Z",
+      "side": 1,
+      "message": "I think we should try to run it locally if possible before merging. no changes to the UI should be needed as we already have support for blue dropped frames.",
+      "parentUuid": "81f6a70f_39dc706e",
+      "revId": "b9427042fa9302148ed7594213fe96bb5142d3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
