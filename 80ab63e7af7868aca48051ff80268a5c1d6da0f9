@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7b04ebe_331a68e3",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T14:29:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93a81e75_25a6a5dd",
+      "range": {
+        "startLine": 599,
+        "startChar": 51,
+        "endLine": 628,
+        "endChar": 0
+      },
+      "revId": "80ab63e7af7868aca48051ff80268a5c1d6da0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a831d64_5eced4f0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-25T16:39:43Z",
       "side": 1,
       "message": "All of this should be moved inside PerfettoSqlEngine.",
+      "range": {
+        "startLine": 819,
+        "startChar": 67,
+        "endLine": 919,
+        "endChar": 71
+      },
+      "revId": "80ab63e7af7868aca48051ff80268a5c1d6da0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96342068_91766029",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T14:29:14Z",
+      "side": 1,
+      "message": "Nope",
+      "parentUuid": "3a831d64_5eced4f0",
       "range": {
         "startLine": 819,
         "startChar": 67,
