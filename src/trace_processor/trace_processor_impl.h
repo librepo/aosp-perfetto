@@ -121,6 +121,9 @@ class TraceProcessorImpl : public TraceProcessor,
 
   bool IsRootMetricField(const std::string& metric_name);
 
+  void PerfettoSqlEngineInit(const Config&);
+
+  const Config config_;
   PerfettoSqlEngine engine_;
 
   DescriptorPool pool_;
