@@ -34,6 +34,24 @@
       "parentUuid": "ab846109_6a960e07",
       "revId": "b9427042fa9302148ed7594213fe96bb5142d3d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f6a70f_39dc706e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-10-26T23:30:06Z",
+      "side": 1,
+      "message": "trace processor takes trace as input and can export as a sqlite file. I have not looked into how I can set up the Perfetto UI locally to use the updated processor, and on the perfetto doc it didn\u0027t say the web version supports loading sqlite file (I have not tried). I would like to assume the UI should work as long as the jank tag is right",
+      "parentUuid": "f8ace68b_cc096397",
+      "revId": "b9427042fa9302148ed7594213fe96bb5142d3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
