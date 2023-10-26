@@ -1148,6 +1148,31 @@ TEST_F(UnixSocketTest, VSockStream) {
   task_runner_.RunUntilCheckpoint("prod_connected");
   ASSERT_TRUE(Mock::VerifyAndClearExpectations(prod.get()));
 }
+
+TEST_F(UnixSocketTest, GetTxQueueSize) {
+  UnixSocketRaw send_sock;
+  UnixSocketRaw recv_sock;
+  std::tie(send_sock, recv_sock) = UnixSocketRaw::CreatePairPosix(
+      base::SockFamily::kUnix, SockType::kStream);
+  ASSERT_TRUE(send_sock && recv_sock);
+  recv_sock.SetBlocking(false);
+
+  send_sock.SendStr("1234567890");
+  EXPECT_EQ(send_sock.GetTxQueueSize(), 10u);
+
+  char buf[32];
+  ASSERT_EQ(recv_sock.Receive(&buf, 4), 4);
+  EXPECT_EQ(send_sock.GetTxQueueSize(), 6u);
+
+  send_sock.SendStr("1");
+  EXPECT_EQ(send_sock.GetTxQueueSize(), 7u);
+
+  ASSERT_EQ(recv_sock.Receive(&buf, sizeof(buf)), 7);
+  EXPECT_EQ(send_sock.GetTxQueueSize(), 0u);
+
+  ASSERT_EQ(recv_sock.Receive(&buf, sizeof(buf)), 0);
+  EXPECT_EQ(send_sock.GetTxQueueSize(), 0u);
+}
 #endif  // OS_LINUX || OS_ANDROID
 
 TEST_F(UnixSocketTest, GetSockFamily) {

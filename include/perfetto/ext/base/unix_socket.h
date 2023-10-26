@@ -21,6 +21,7 @@
 #include <sys/types.h>
 
 #include <memory>
+#include <optional>
 #include <string>
 #include <utility>
 
@@ -183,6 +184,11 @@ class UnixSocketRaw {
   static void ShiftMsgHdrPosix(size_t n, struct msghdr* msg);
 #endif
 
+  // Returns the number of bytes in the TX buffer. This is supported only on
+  // Linux/Android and only on some types sockets (mainly AF_UNIX).
+  // Returns std::nullopt when unsupported.
+  std::optional<size_t> GetTxQueueSize() const;
+
  private:
   UnixSocketRaw(SockFamily, SockType);
 
@@ -340,6 +346,9 @@ class PERFETTO_EXPORT_COMPONENT UnixSocket {
   }
   void SetRxTimeout(uint32_t timeout_ms) {
     PERFETTO_CHECK(sock_raw_.SetRxTimeout(timeout_ms));
+  }
+  std::optional<size_t> GetTxQueueSize() const {
+    return sock_raw_.GetTxQueueSize();
   }
 
   std::string GetSockAddr() const { return sock_raw_.GetSockAddr(); }
