@@ -1056,6 +1056,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "72bda8f0_fc2fd451",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-26T12:56:35Z",
+      "side": 1,
+      "message": "No the size can change depending on the perf version the trace was recorded with. so to read this version you should zero fill your struct and then read std::min(sizeof(perf_event_attr), attrs_size_read from header)",
+      "parentUuid": "fc069d6c_bf6b0e7b",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d04620f_912bc904",
         "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
         "patchSetId": 37
@@ -1226,6 +1250,24 @@
       "side": 1,
       "message": "Which are not being parsed right now. It can be added later. Currently we stop parsing after the data.end()",
       "parentUuid": "8da36d01_da1bf720",
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d84fa7d_2e3bf4a2",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-26T12:56:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8172116d_c5a919f1",
       "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -1545,6 +1587,24 @@
       "side": 1,
       "message": "We can\u0027t use linux_perf.h, I think it would not be usable on windows. And I think we can\u0027t mention the linux_perf.h, as it would not be compliant with licences but I might be very wrong.",
       "parentUuid": "1f0356df_163a2137",
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee72126f_8e9b552e",
+        "filename": "src/trace_processor/importers/perf/perf_event.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-26T12:56:35Z",
+      "side": 1,
+      "message": "Well if mentioning it is not compliant is it to use pieces of it? The reason I mentioned this is because I believe I have seen that header just copied with an added comment in other open source projects, so I was wondering if this is not something we could do here.\n\nE.g.: https://github.com/google/perf_data_converter/tree/master/src/quipper/kernel",
+      "parentUuid": "156fdcc2_a588ba99",
       "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }

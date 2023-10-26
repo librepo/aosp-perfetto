@@ -102,6 +102,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4d0f259_488da4c3",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-26T12:56:35Z",
+      "side": 1,
+      "message": "Not at all. I have that code so happy to contribute it after this is landed.",
+      "parentUuid": "a137d246_b5e3f150",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3e582128_68cba240",
         "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
         "patchSetId": 44
@@ -147,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d37ce9a1_99abdd49",
+        "filename": "src/trace_processor/importers/perf/perf_data_reader.h",
+        "patchSetId": 44
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-26T12:56:35Z",
+      "side": 1,
+      "message": "Yes, what I meant is to have two classes, one for the buffering, that could be reused, and one for the parsing. My prototype does this buffering a lot, for example to parse the samples, the feature section or reading the aux buffer. \n\nHappy to do that myself in a follow up when it is also clearer why this is needed.",
+      "parentUuid": "d4031308_df6dbd90",
+      "range": {
+        "startLine": 38,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 12
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ef24f4_847bf563",
@@ -178,6 +220,24 @@
       "side": 1,
       "message": "The only thing sent to the sorter should be timestamped records, so mmap2 and others will have to be parsed here. We only parse samples to know the timestamp.",
       "parentUuid": "f7ef24f4_847bf563",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0190573d_ed5f8fdb",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-26T12:56:35Z",
+      "side": 1,
+      "message": "if sample_id_all is set in the attrs we could just read the TS out of the sample. But happy to add that leter.",
+      "parentUuid": "b9451aa0_556ea518",
       "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -219,6 +279,30 @@
       "side": 1,
       "message": "We are accessing the sample type if there is a sample type in attrs related to ids. We would default to common_sample_type_ if there is none. This code is in PerfDataTracker::ParseSample. I hope it\u0027s good enough for MVP.",
       "parentUuid": "b86ccb58_ac2ee75c",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8285bead_b2f8f54d",
+        "filename": "src/trace_processor/importers/perf/perf_data_tracker.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-26T12:56:35Z",
+      "side": 1,
+      "message": "Yes for the MVP that should be fine. Was just an FYI.",
+      "parentUuid": "47c4448a_77168bca",
       "range": {
         "startLine": 27,
         "startChar": 26,
