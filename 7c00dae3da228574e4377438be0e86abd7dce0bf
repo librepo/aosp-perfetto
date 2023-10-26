@@ -16,6 +16,29 @@
       "message": "Such elegance",
       "revId": "7c00dae3da228574e4377438be0e86abd7dce0bf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c185887e_eb5a5c5e",
+        "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-26T15:39:54Z",
+      "side": 1,
+      "message": "Can you breakdown an instant (dur\u003d0)? (It shouldn\u0027t trigger the bug since the check is `start \u003c\u003d end` but maybe you want to forbid it anyway).",
+      "range": {
+        "startLine": 251,
+        "startChar": 20,
+        "endLine": 251,
+        "endChar": 21
+      },
+      "revId": "7c00dae3da228574e4377438be0e86abd7dce0bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
