@@ -13,6 +13,7 @@
 # limitations under the License.
 """Contains tables for relevant for TODO."""
 
+from python.generators.trace_processor_table.public import Alias
 from python.generators.trace_processor_table.public import Column as C
 from python.generators.trace_processor_table.public import ColumnFlag
 from python.generators.trace_processor_table.public import CppInt32
@@ -158,6 +159,7 @@ STACK_PROFILE_FRAME_TABLE = Table(
     class_name='StackProfileFrameTable',
     sql_name='stack_profile_frame',
     columns=[
+        C('frame_id', Alias('id')),
         C('name', CppString()),
         C('mapping', CppTableId(STACK_PROFILE_MAPPING_TABLE)),
         C('rel_pc', CppInt64()),
@@ -189,6 +191,7 @@ STACK_PROFILE_CALLSITE_TABLE = Table(
     class_name='StackProfileCallsiteTable',
     sql_name='stack_profile_callsite',
     columns=[
+        C('callsite_id', Alias('id')),
         C('depth', CppUint32()),
         C('parent_id', CppOptional(CppSelfTableId())),
         C('frame_id', CppTableId(STACK_PROFILE_FRAME_TABLE)),

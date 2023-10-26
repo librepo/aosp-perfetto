@@ -5107,6 +5107,83 @@ message ChromeEventBundle {
 
 // End of protos/perfetto/trace/chrome/chrome_trace_event.proto
 
+// Begin of protos/perfetto/trace/chrome/v8.proto
+
+message V8Code {
+  enum Kind {
+    KIND_UNKNOWN = 0;
+    KIND_BYTECODE_HANDLER = 1;
+    KIND_FOR_TESTING = 2;
+    KIND_BUILTIN = 3;
+    KIND_REGEXP = 4;
+    KIND_WASM_FUNCTION = 5;
+    KIND_WASM_TO_CAPI_FUNCTION = 6;
+    KIND_WASM_TO_JS_FUNCTION = 7;
+    KIND_JS_TO_WASM_FUNCTION = 8;
+    KIND_JS_TO_JS_FUNCTION = 9;
+    KIND_C_WASM_ENTRY = 10;
+    KIND_INTERPRETED_FUNCTION = 11;
+    KIND_BASELINE = 12;
+    KIND_MAGLEV = 13;
+    KIND_TURBOFAN = 14;
+  }
+  optional Kind kind = 1;
+  optional uint64 start = 2;
+  optional uint64 size = 3;
+  optional bytes native_code = 4;
+}
+
+message V8Script {
+  optional uint64 iid = 1;
+  optional string name = 2;
+}
+
+message V8FunctionName {
+  optional uint64 iid = 1;
+  optional bytes str = 2;
+}
+
+message V8Function {
+  optional uint64 name_iid = 1;
+  optional uint64 script_iid = 2;
+  optional uint32 line_num = 3;
+  optional uint32 column_num = 4;
+}
+
+message V8DebugInfo {
+  optional uint64 code_addr = 1;
+  optional uint32 line_num = 2;
+  optional uint32 column_num = 3;
+}
+
+message V8CodeLoad {
+  optional uint64 isolate_iid = 1;
+  optional V8Function function = 2;
+  optional V8Code code = 3;
+  repeated V8DebugInfo debug_info = 4;
+}
+
+message V8CodeRange {
+  optional uint64 start = 1;
+  optional uint64 size = 2;
+  optional uint64 embedded_builtins_start = 3;
+}
+
+message V8Isolate {
+  optional uint64 iid = 1;
+  optional uint32 pid = 2;
+  optional uint64 isolate_id = 3;
+  optional V8CodeRange code_range = 4;
+}
+
+message V8Event {
+  oneof event {
+    V8CodeLoad code_load = 2;
+  }
+}
+
+// End of protos/perfetto/trace/chrome/v8.proto
+
 // Begin of protos/perfetto/trace/clock_snapshot.proto
 
 // A snapshot of clock readings to allow for trace alignment.
@@ -11310,7 +11387,7 @@ message EventName {
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 31.
+// Next id: 34.
 message InternedData {
   // TODO(eseckler): Replace iid fields inside interned messages with
   // map<iid, message> type fields in InternedData.
@@ -11374,6 +11451,10 @@ message InternedData {
 
   // Interned packet context for android.network_packets.
   repeated NetworkPacketContext packet_context = 30;
+
+  repeated V8FunctionName v8_function_name = 31;
+  repeated V8Script v8_script = 32;
+  repeated V8Isolate v8_isolate = 33;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -13368,6 +13449,8 @@ message TracePacket {
 
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;
+
+    V8Event v8_event = 96;
 
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455

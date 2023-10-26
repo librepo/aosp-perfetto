@@ -1,0 +1,91 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+syntax = "proto2";
+
+package perfetto.protos;
+
+message V8Code {
+  enum Kind {
+    KIND_UNKNOWN = 0;
+    KIND_BYTECODE_HANDLER = 1;
+    KIND_FOR_TESTING = 2;
+    KIND_BUILTIN = 3;
+    KIND_REGEXP = 4;
+    KIND_WASM_FUNCTION = 5;
+    KIND_WASM_TO_CAPI_FUNCTION = 6;
+    KIND_WASM_TO_JS_FUNCTION = 7;
+    KIND_JS_TO_WASM_FUNCTION = 8;
+    KIND_JS_TO_JS_FUNCTION = 9;
+    KIND_C_WASM_ENTRY = 10;
+    KIND_INTERPRETED_FUNCTION = 11;
+    KIND_BASELINE = 12;
+    KIND_MAGLEV = 13;
+    KIND_TURBOFAN = 14;
+  }
+  optional Kind kind = 1;
+  optional uint64 start = 2;
+  optional uint64 size = 3;
+  optional bytes native_code = 4;
+}
+
+message V8Script {
+  optional uint64 iid = 1;
+  optional string name = 2;
+}
+
+message V8FunctionName {
+  optional uint64 iid = 1;
+  optional bytes str = 2;
+}
+
+message V8Function {
+  optional uint64 name_iid = 1;
+  optional uint64 script_iid = 2;
+  optional uint32 line_num = 3;
+  optional uint32 column_num = 4;
+}
+
+message V8DebugInfo {
+  optional uint64 code_addr = 1;
+  optional uint32 line_num = 2;
+  optional uint32 column_num = 3;
+}
+
+message V8CodeLoad {
+  optional uint64 isolate_iid = 1;
+  optional V8Function function = 2;
+  optional V8Code code = 3;
+  repeated V8DebugInfo debug_info = 4;
+}
+
+message V8CodeRange {
+  optional uint64 start = 1;
+  optional uint64 size = 2;
+  optional uint64 embedded_builtins_start = 3;
+}
+
+message V8Isolate {
+  optional uint64 iid = 1;
+  optional uint32 pid = 2;
+  optional uint64 isolate_id = 3;
+  optional V8CodeRange code_range = 4;
+}
+
+message V8Event {
+  oneof event {
+    V8CodeLoad code_load = 2;
+  }
+}
