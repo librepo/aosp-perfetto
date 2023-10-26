@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4240c70_cb43162b",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T15:47:41Z",
+      "side": 1,
+      "message": ".",
+      "range": {
+        "startLine": 210,
+        "startChar": 48,
+        "endLine": 210,
+        "endChar": 59
+      },
+      "revId": "80ada5ba1bab045cb1f8404cd84bd803803812d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68381e09_dc908942",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T15:47:41Z",
+      "side": 1,
+      "message": ".",
+      "range": {
+        "startLine": 240,
+        "startChar": 12,
+        "endLine": 240,
+        "endChar": 30
+      },
+      "revId": "80ada5ba1bab045cb1f8404cd84bd803803812d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f03eab6a_99ea943c",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T15:47:41Z",
+      "side": 1,
+      "message": ".",
+      "range": {
+        "startLine": 291,
+        "startChar": 33,
+        "endLine": 291,
+        "endChar": 35
+      },
+      "revId": "80ada5ba1bab045cb1f8404cd84bd803803812d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44726750_8dfaaead",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T15:47:41Z",
+      "side": 1,
+      "message": "f string?",
+      "range": {
+        "startLine": 291,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 42
+      },
+      "revId": "80ada5ba1bab045cb1f8404cd84bd803803812d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "869d55f4_41b5b89c",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T15:47:41Z",
+      "side": 1,
+      "message": "And below?",
+      "range": {
+        "startLine": 327,
+        "startChar": 20,
+        "endLine": 327,
+        "endChar": 33
+      },
+      "revId": "80ada5ba1bab045cb1f8404cd84bd803803812d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29813f4f_d6323f93",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-26T15:47:41Z",
+      "side": 1,
+      "message": ".",
+      "range": {
+        "startLine": 338,
+        "startChar": 33,
+        "endLine": 338,
+        "endChar": 35
+      },
+      "revId": "80ada5ba1bab045cb1f8404cd84bd803803812d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
