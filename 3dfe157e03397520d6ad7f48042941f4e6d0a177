@@ -214,6 +214,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c1d37856_d637320b",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-10-26T15:32:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65a8e0a8_0b322687",
+      "range": {
+        "startLine": 324,
+        "startChar": 18,
+        "endLine": 324,
+        "endChar": 74
+      },
+      "revId": "3dfe157e03397520d6ad7f48042941f4e6d0a177",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "efa885e2_65480a21",
         "filename": "python/generators/sql_processing/utils.py",
         "patchSetId": 1
