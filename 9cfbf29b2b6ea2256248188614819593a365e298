@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e6ff26c_27b8be18",
+        "filename": "test/trace_processor/diff_tests/parser/graphics/frame_timeline_events.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1884457
+      },
+      "writtenOn": "2023-10-26T19:51:31Z",
+      "side": 1,
+      "message": "nit: probably we don\u0027t need this.",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 42
+      },
+      "revId": "9cfbf29b2b6ea2256248188614819593a365e298",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
