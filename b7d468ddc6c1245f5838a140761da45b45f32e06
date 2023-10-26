@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f469be1_43fd48b9",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T14:56:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a14414cc_9ee756a5",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 32
+      },
+      "revId": "b7d468ddc6c1245f5838a140761da45b45f32e06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac0dd92_6665dd0c",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-10-26T14:42:38Z",
       "side": 1,
       "message": "Here you need a \n\n```\nelse {\n  config(target_name) {\n  }\n}\n\n```\n\nYou need to emit an empty config, otherwise you can\u0027t have an unconditional dependency on \":protobuf_pkgconfig\" as that config might not exist.\n\nI\u0027m expecting that setting system_protobuf\u003dtrue WITHOUT setting pkgconfig will result in \u0027gn gen\u0027 to fail with somethign like \"unknown config  :protobuf_pkgconfig\u0027",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "b7d468ddc6c1245f5838a140761da45b45f32e06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4124d11f_b151eff6",
+        "filename": "gn/pkg_config.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-26T14:56:07Z",
+      "side": 1,
+      "message": "Good point. I moved the if statement inside the config since that is slightly more concise.",
+      "parentUuid": "6ac0dd92_6665dd0c",
       "range": {
         "startLine": 64,
         "startChar": 0,
