@@ -171,7 +171,7 @@ export class ScrollJankSliceRef implements
               sqlTableName: track.sqlTableName,
               start: vnode.attrs.ts,
               duration: vnode.attrs.dur,
-              trackId: track.id,
+              trackKey: track.id,
               detailsPanelConfig: track.detailsPanelConfig,
             }));
 
