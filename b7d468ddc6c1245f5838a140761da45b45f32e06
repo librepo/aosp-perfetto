@@ -16,6 +16,69 @@
       "message": "I think this is cleaner them the previous approaches.",
       "revId": "b7d468ddc6c1245f5838a140761da45b45f32e06",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb9841f_6f4f1bdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T14:42:38Z",
+      "side": 1,
+      "message": "Some final comments, thanks for the patience.\nI like the shape this got btw. thanks a lot for playing along",
+      "revId": "b7d468ddc6c1245f5838a140761da45b45f32e06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a14414cc_9ee756a5",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T14:42:38Z",
+      "side": 1,
+      "message": "if you have an if here, at this point this code reads clearner if you do\n\n```\nconfig(\"system_protobuf\") {\n  if (perfetto_use_pkgconfig) {\n    configs \u003d [ \":pkgconfig_protobuf\" ]\n  } else {\n    libs \u003d [ \"protobuf\" ]  # This will link against libprotobuf.so\n  }\n```\n\nit\u0027s not strictly needed if you make the template expand in an empty config, but imho makes the code easier to read because I don\u0027t hve to think about the no-opness of the pkgconfig template",
+      "range": {
+        "startLine": 241,
+        "startChar": 0,
+        "endLine": 241,
+        "endChar": 32
+      },
+      "revId": "b7d468ddc6c1245f5838a140761da45b45f32e06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac0dd92_6665dd0c",
+        "filename": "gn/pkg_config.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T14:42:38Z",
+      "side": 1,
+      "message": "Here you need a \n\n```\nelse {\n  config(target_name) {\n  }\n}\n\n```\n\nYou need to emit an empty config, otherwise you can\u0027t have an unconditional dependency on \":protobuf_pkgconfig\" as that config might not exist.\n\nI\u0027m expecting that setting system_protobuf\u003dtrue WITHOUT setting pkgconfig will result in \u0027gn gen\u0027 to fail with somethign like \"unknown config  :protobuf_pkgconfig\u0027",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 3
+      },
+      "revId": "b7d468ddc6c1245f5838a140761da45b45f32e06",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
