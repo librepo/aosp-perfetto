@@ -70,6 +70,30 @@
       },
       "revId": "eeed281eb2d53ec79361680f7bd472f1bffdf79b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6141ff58_77f3dba9",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-26T10:23:06Z",
+      "side": 1,
+      "message": "CaseInsensitiveEqual comes from string_utis \nSqlValue comes from basic_types\n\nIt\u0027s a mistake that we did not have these includes before.",
+      "parentUuid": "1239c98c_f045a1bc",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 49
+      },
+      "revId": "eeed281eb2d53ec79361680f7bd472f1bffdf79b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
