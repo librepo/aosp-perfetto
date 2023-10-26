@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b875bd6_b5c90750",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T17:02:16Z",
+      "side": 1,
+      "message": "don\u0027t worry if the UI bot fails, somebody just broke the UI tests. the rest seems green. this is good to go as soon as treehugger hugs the CL",
+      "revId": "91adf8b19900d5c4c2a63065f9c6bee20c5f27ba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
