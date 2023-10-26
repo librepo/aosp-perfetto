@@ -26,6 +26,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7fb257d1_fed6f5bf",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T11:04:11Z",
+      "side": 1,
+      "message": "so there are two ways here:\n\n1. The condition should go on the outside, i.e.\n```\nif (perfetto_use_pkgconfig) {\n  pkg_config(\"pkgconfig_protobuf\") {\n  \n    ...\n   }\n}\n```\n\n2. The pkg_config.gni should be a no-op if perfetto_use_pkgconfig is false\n\nMy preferred option would be 2.\n\nWhat cannot happen is that we invoke pkgconfig when perfetto_use_pkgconfig\u003dfalse, because that\u0027s a useless process spwan, and can cause problems if for whatever reason pkgconfig is wrapped or returns something that we fail parsing.",
+      "parentUuid": "27568fba_61545464",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2828d916_40abbb91",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T11:04:11Z",
+      "side": 1,
+      "message": "do we need both variables? can\u0027t this be just perfetto_use_pkgconfig ?\nAlso I don\u0027t see this being default-initialized anywhere. maybe a leftover from pervious patchset?",
+      "range": {
+        "startLine": 251,
+        "startChar": 10,
+        "endLine": 251,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b30e2a13_8873cd27",
         "filename": "gn/BUILD.gn",
         "patchSetId": 4
