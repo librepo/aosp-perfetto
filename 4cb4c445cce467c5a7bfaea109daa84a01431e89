@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb10b91_abd54e84",
+        "filename": "gn/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-26T13:44:15Z",
+      "side": 1,
+      "message": "I am not fully sure I understand this part.\nNot if you implement pkg_config as:\n\n```\ntemplate(\"pkg_config\") {\n  if (perfetto_use_pkgconfig) {\n    ... current stuff\n  } else {\n    config(target_name) {}\n  }\n}\n\n```\n\ncan you elaborate?",
+      "parentUuid": "576eaa24_143f56c0",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 28
+      },
+      "revId": "4cb4c445cce467c5a7bfaea109daa84a01431e89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2828d916_40abbb91",
