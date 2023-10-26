@@ -198,17 +198,17 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
         {
           icon: Icons.UpdateSelection,
           onclick: () => {
-            const uiTrackId =
-                globals.state.uiTrackIdByTraceTrackId[vnode.attrs.sqlTrackId];
-            if (uiTrackId === undefined) return;
-            verticalScrollToTrack(uiTrackId, true);
+            const trackKey =
+                globals.state.trackKeyByTraceTrackId[vnode.attrs.sqlTrackId];
+            if (trackKey === undefined) return;
+            verticalScrollToTrack(trackKey, true);
             // Clamp duration to 1 - i.e. for instant events
             const dur = BigintMath.max(1n, vnode.attrs.dur);
             focusHorizontalRange(
                 vnode.attrs.ts, Time.fromRaw(vnode.attrs.ts + dur));
             globals.makeSelection(
                 Actions.selectChromeSlice(
-                    {id: vnode.attrs.id, trackId: uiTrackId, table: 'slice'}),
+                    {id: vnode.attrs.id, trackKey, table: 'slice'}),
                 {tab: switchTab ? 'current_selection' : null});
           },
         },

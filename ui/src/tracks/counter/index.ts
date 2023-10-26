@@ -140,7 +140,7 @@ export class CounterTrack extends BasicAsyncTrack<Data> {
   constructor(
       ctx: TrackContext, private config: Config, private engine: EngineProxy) {
     super();
-    this.id = ctx.trackInstanceId;
+    this.id = ctx.trackKey;
     this.store = ctx.mountStore<CounterTrackState>((init: unknown) => {
       if (isCounterState(init)) {
         return init;
@@ -599,7 +599,7 @@ export class CounterTrack extends BasicAsyncTrack<Data> {
         leftTs: Time.fromRaw(data.timestamps[left]),
         rightTs: Time.fromRaw(right !== -1 ? data.timestamps[right] : -1n),
         id: counterId,
-        trackId: this.id,
+        trackKey: this.id,
       }));
       return true;
     }
