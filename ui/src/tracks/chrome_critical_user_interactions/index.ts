@@ -71,16 +71,16 @@ export class CriticalUserInteractionTrack extends
 }
 
 export function addCriticalUserInteractionTrack() {
-  const trackKey = uuidv4();
+  const trackId = uuidv4();
   globals.dispatchMultiple([
     Actions.addTrack({
-      key: trackKey,
+      id: trackId,
       uri: CriticalUserInteractionTrack.kind,
       name: `Chrome Interactions`,
       trackSortKey: PrimaryTrackSortKey.DEBUG_TRACK,
       trackGroup: SCROLLING_TRACK_GROUP,
     }),
-    Actions.toggleTrackPinned({trackKey}),
+    Actions.toggleTrackPinned({trackId}),
   ]);
 }
 
@@ -91,7 +91,7 @@ class CriticalUserInteractionPlugin implements Plugin {
       kind: CriticalUserInteractionTrack.kind,
       displayName: 'Chrome Interactions',
       track: (trackCtx) => new CriticalUserInteractionTrack(
-          {engine: ctx.engine, trackKey: trackCtx.trackKey}),
+          {engine: ctx.engine, trackId: trackCtx.trackInstanceId}),
     });
   }
 

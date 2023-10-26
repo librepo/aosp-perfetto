@@ -43,12 +43,12 @@ export class TrackWithControllerAdapter<Config, Data> extends
   private isSetup = false;
 
   constructor(
-      engine: EngineProxy, trackKey: string, config: Config,
+      engine: EngineProxy, trackInstanceId: string, config: Config,
       Track: TrackAdapterClass<Config, Data>,
       Controller: TrackControllerAdapterClass<Config, Data>) {
     super();
     const args: NewTrackArgs = {
-      trackKey,
+      trackId: trackInstanceId,
       engine,
     };
     this.track = new Track(args);
@@ -114,7 +114,7 @@ export class TrackWithControllerAdapter<Config, Data> extends
 export abstract class TrackAdapter<Config, Data> {
   private _config?: Config;
   private dataSource?: () => Data | undefined;
-  protected trackKey: string;
+  protected id: string;
 
   get config(): Config {
     return assertExists(this._config);
@@ -134,7 +134,7 @@ export abstract class TrackAdapter<Config, Data> {
   }
 
   constructor(args: NewTrackArgs) {
-    this.trackKey = args.trackKey;
+    this.id = args.trackId;
   }
 
   abstract renderCanvas(ctx: CanvasRenderingContext2D): void;

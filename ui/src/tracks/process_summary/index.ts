@@ -224,12 +224,12 @@ class ProcessSummaryPlugin implements Plugin {
             tags: {
               isDebuggable,
             },
-            track: ({trackKey}) => {
+            track: ({trackInstanceId}) => {
               return new TrackWithControllerAdapter<
                   ProcessSchedulingTrackConfig,
                   ProcessSchedulingTrackData>(
                   ctx.engine,
-                  trackKey,
+                  trackInstanceId,
                   config,
                   ProcessSchedulingTrack,
                   ProcessSchedulingTrackController);
@@ -249,12 +249,12 @@ class ProcessSummaryPlugin implements Plugin {
             tags: {
               isDebuggable,
             },
-            track: ({trackKey}) => {
+            track: ({trackInstanceId}) => {
               return new TrackWithControllerAdapter<
                   ProcessSummaryTrackConfig,
                   ProcessSummaryTrackData>(
                   ctx.engine,
-                  trackKey,
+                  trackInstanceId,
                   config,
                   ProcessSummaryTrack,
                   ProcessSummaryTrackController);
@@ -314,12 +314,12 @@ class ProcessSummaryPlugin implements Plugin {
       uri: 'perfetto.ProcessSummary#kernel',
       displayName: `Kernel thread summary`,
       kind: PROCESS_SUMMARY_TRACK,
-      track: ({trackKey}) => {
+      track: ({trackInstanceId}) => {
         return new TrackWithControllerAdapter<
             ProcessSummaryTrackConfig,
             ProcessSummaryTrackData>(
             ctx.engine,
-            trackKey,
+            trackInstanceId,
             config,
             ProcessSummaryTrack,
             ProcessSummaryTrackController);

@@ -24,7 +24,7 @@ import {PxSpan, TimeScale} from './time_scale';
 
 // Args passed to the track constructors when creating a new track.
 export interface NewTrackArgs {
-  trackKey: string;
+  trackId: string;
   engine: EngineProxy;
 }
 
@@ -51,7 +51,8 @@ export interface SliceRect {
 
 // The abstract class that needs to be implemented by all tracks.
 export abstract class TrackBase<Config = {}> implements Track {
-  protected readonly trackKey: string;
+  // The UI-generated track ID (not to be confused with the SQL track.id).
+  protected readonly trackId: string;
   protected readonly engine: EngineProxy;
   private _config?: Config;
 
@@ -64,7 +65,7 @@ export abstract class TrackBase<Config = {}> implements Track {
   }
 
   constructor(args: NewTrackArgs) {
-    this.trackKey = args.trackKey;
+    this.trackId = args.trackId;
     this.engine = args.engine;
   }
 
@@ -97,7 +98,7 @@ export abstract class TrackBase<Config = {}> implements Track {
   onFullRedraw(): void {}
 
   render(ctx: CanvasRenderingContext2D) {
-    globals.frontendLocalState.addVisibleTrack(this.trackKey);
+    globals.frontendLocalState.addVisibleTrack(this.trackId);
     this.renderCanvas(ctx);
   }
 

@@ -56,7 +56,7 @@ export class EventLatencyTrack extends
     super(args);
     ScrollJankPluginState.getInstance().registerTrack({
       kind: EventLatencyTrack.kind,
-      trackKey: this.trackKey,
+      trackId: this.trackId,
       tableName: this.tableName,
       detailsPanelConfig: this.getDetailsPanel(),
     });

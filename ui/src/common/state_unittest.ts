@@ -26,14 +26,14 @@ test('createEmptyState', () => {
 test('getContainingTrackId', () => {
   const state: State = createEmptyState();
   state.tracks['a'] = {
-    key: 'a',
+    id: 'a',
     uri: 'Foo',
     name: 'a track',
     trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
   };
 
   state.tracks['b'] = {
-    key: 'b',
+    id: 'b',
     uri: 'Foo',
     name: 'b track',
     trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,

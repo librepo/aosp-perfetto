@@ -41,7 +41,7 @@ export class DebugCounterTrack extends
   constructor(engine: EngineProxy, trackKey: string) {
     super({
       engine,
-      trackKey,
+      trackId: trackKey,
     });
   }
 
@@ -57,7 +57,8 @@ export class DebugCounterTrack extends
       this.getCounterContextMenu(),
       m(TrackButton, {
         action: () => {
-          globals.dispatch(Actions.removeTracks({trackKeys: [this.trackKey]}));
+          globals.dispatch(
+              Actions.removeTracks({trackInstanceIds: [this.trackId]}));
         },
         i: 'close',
         tooltip: 'Close',
@@ -106,10 +107,10 @@ export async function addDebugCounterTrack(
       from data
       order by ts;`);
 
-  const trackKey = uuidv4();
+  const trackInstanceId = uuidv4();
   globals.dispatchMultiple([
     Actions.addTrack({
-      key: trackKey,
+      id: trackInstanceId,
       uri: DEBUG_COUNTER_TRACK_URI,
       name: trackName.trim() || `Debug Track ${debugTrackId}`,
       trackSortKey: PrimaryTrackSortKey.DEBUG_TRACK,
@@ -119,6 +120,6 @@ export async function addDebugCounterTrack(
         columns,
       },
     }),
-    Actions.toggleTrackPinned({trackKey}),
+    Actions.toggleTrackPinned({trackId: trackInstanceId}),
   ]);
 }

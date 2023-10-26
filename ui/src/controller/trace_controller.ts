@@ -716,13 +716,13 @@ export class TraceController extends Controller<States> {
       });
 
       const id = row.traceProcessorTrackId;
-      const trackKey = globals.state.trackKeyByTrackId[id];
-      if (trackKey === undefined) {
+      const trackId = globals.state.uiTrackIdByTraceTrackId[id];
+      if (trackId === undefined) {
         return;
       }
       globals.makeSelection(Actions.selectChromeSlice({
         id: row.id,
-        trackKey,
+        trackId,
         table: '',
         scroll: true,
       }));

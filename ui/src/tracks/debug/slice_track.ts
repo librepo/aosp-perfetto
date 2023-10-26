@@ -52,10 +52,10 @@ interface DebugTrackV2Types extends NamedSliceTrackTypes {
 }
 
 export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
-  constructor(engine: EngineProxy, trackKey: string) {
+  constructor(engine: EngineProxy, trackInstanceId: string) {
     super({
       engine,
-      trackKey,
+      trackId: trackInstanceId,
     });
   }
 
@@ -89,7 +89,8 @@ export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
   getTrackShellButtons(): m.Children {
     return m(TrackButton, {
       action: () => {
-        globals.dispatch(Actions.removeTracks({trackKeys: [this.trackKey]}));
+        globals.dispatch(
+            Actions.removeTracks({trackInstanceIds: [this.trackId]}));
       },
       i: 'close',
       tooltip: 'Close',
@@ -148,10 +149,10 @@ export async function addDebugSliceTrack(
       from prepared_data
       order by ts;`);
 
-  const trackKey = uuidv4();
+  const trackInstanceId = uuidv4();
   globals.dispatchMultiple([
     Actions.addTrack({
-      key: trackKey,
+      id: trackInstanceId,
       name: trackName.trim() || `Debug Track ${debugTrackId}`,
       uri: DEBUG_SLICE_TRACK_URI,
       trackSortKey: PrimaryTrackSortKey.DEBUG_TRACK,
@@ -161,6 +162,6 @@ export async function addDebugSliceTrack(
         columns: sliceColumns,
       },
     }),
-    Actions.toggleTrackPinned({trackKey}),
+    Actions.toggleTrackPinned({trackId: trackInstanceId}),
   ]);
 }

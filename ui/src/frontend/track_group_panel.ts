@@ -51,20 +51,20 @@ export class TrackGroupPanel extends Panel<Attrs> {
   }
 
   private tryLoadTrack() {
-    const groupId = this.trackGroupId;
+    const trackId = this.trackGroupId;
     const trackState = this.summaryTrackState;
 
-    const {key, uri, params} = trackState;
+    const {id, uri, params} = trackState;
 
     const ctx: TrackContext = {
-      trackKey: key,
+      trackInstanceId: id,
       mountStore: <T>(migrate: Migrate<T>) => {
         const {store, state} = globals;
-        const migratedState = migrate(state.trackGroups[groupId].state);
+        const migratedState = migrate(state.trackGroups[trackId].state);
         store.edit((draft) => {
-          draft.trackGroups[groupId].state = migratedState;
+          draft.trackGroups[trackId].state = migratedState;
         });
-        return store.createProxy<T>(['trackGroups', groupId, 'state']);
+        return store.createProxy<T>(['trackGroups', trackId, 'state']);
       },
       params,
     };
@@ -96,8 +96,8 @@ export class TrackGroupPanel extends Panel<Attrs> {
     let highlightClass = '';
     const searchIndex = globals.state.searchIndex;
     if (searchIndex !== -1) {
-      const trackKey = globals.currentSearchResults.trackKeys[searchIndex];
-      const parentTrackId = getContainingTrackId(globals.state, trackKey);
+      const trackId = globals.currentSearchResults.trackIds[searchIndex];
+      const parentTrackId = getContainingTrackId(globals.state, trackId);
       if (parentTrackId === attrs.trackGroupId) {
         highlightClass = 'flash';
       }

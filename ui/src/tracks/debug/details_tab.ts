@@ -140,14 +140,15 @@ export class DebugSliceDetailsTab extends
 
   private async maybeLoadSlice(
       id: number|undefined, ts: time, dur: duration, table: string|undefined,
-      trackId?: number): Promise<SliceDetails|undefined> {
+      sqlTrackId?: number): Promise<SliceDetails|undefined> {
     if (id === undefined) return undefined;
-    if ((table !== 'slice') && trackId === undefined) return undefined;
+    if ((table !== 'slice') && sqlTrackId === undefined) return undefined;
 
     const slice = await getSlice(this.engine, asSliceSqlId(id));
     if (slice === undefined) return undefined;
     if ((table === 'slice') ||
-        (slice.ts === ts && slice.dur === dur && slice.trackId === trackId)) {
+        (slice.ts === ts && slice.dur === dur &&
+         slice.sqlTrackId === sqlTrackId)) {
       return slice;
     } else {
       return undefined;

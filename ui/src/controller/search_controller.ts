@@ -108,7 +108,7 @@ export class SearchController extends Controller<'main'> {
         tsStarts: new BigInt64Array(0),
         utids: new Float64Array(0),
         sources: [],
-        trackKeys: [],
+        trackIds: [],
         totalResults: 0,
       });
       return;
@@ -206,7 +206,7 @@ export class SearchController extends Controller<'main'> {
         const trackInfo = pluginManager.resolveTrackInfo(track.uri);
         if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
           const cpu = trackInfo?.cpu;
-          cpu && cpuToTrackId.set(cpu, track.key);
+          cpu && cpuToTrackId.set(cpu, track.id);
         }
       }
     }
@@ -268,7 +268,7 @@ export class SearchController extends Controller<'main'> {
       sliceIds: new Float64Array(rows),
       tsStarts: new BigInt64Array(rows),
       utids: new Float64Array(rows),
-      trackKeys: [],
+      trackIds: [],
       sources: [],
       totalResults: 0,
     };
@@ -280,7 +280,7 @@ export class SearchController extends Controller<'main'> {
       if (it.source === 'cpu') {
         trackId = cpuToTrackId.get(it.sourceId);
       } else if (it.source === 'track') {
-        trackId = globals.state.trackKeyByTrackId[it.sourceId];
+        trackId = globals.state.uiTrackIdByTraceTrackId[it.sourceId];
       } else if (it.source === 'log') {
         const logTracks =
             Object.values(globals.state.tracks).filter((track) => {
@@ -288,7 +288,7 @@ export class SearchController extends Controller<'main'> {
               return (trackDesc && trackDesc.kind === 'AndroidLogTrack');
             });
         if (logTracks.length > 0) {
-          trackId = logTracks[0].key;
+          trackId = logTracks[0].id;
         }
       }
 
@@ -298,7 +298,7 @@ export class SearchController extends Controller<'main'> {
       }
 
       const i = searchResults.totalResults++;
-      searchResults.trackKeys.push(trackId);
+      searchResults.trackIds.push(trackId);
       searchResults.sources.push(it.source);
       searchResults.sliceIds[i] = it.sliceId;
       searchResults.tsStarts[i] = it.ts;

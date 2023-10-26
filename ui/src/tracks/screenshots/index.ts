@@ -88,10 +88,10 @@ class ScreenshotsPlugin implements Plugin {
       uri: 'perfetto.Screenshots',
       displayName: 'Screenshots',
       kind: ScreenshotsTrack.kind,
-      track: ({trackKey}) => {
+      track: ({trackInstanceId}) => {
         return new ScreenshotsTrack({
           engine: ctx.engine,
-          trackKey,
+          trackId: trackInstanceId,
         });
       },
     });

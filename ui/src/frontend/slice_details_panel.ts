@@ -206,23 +206,23 @@ export class SliceDetailsPanel extends SlicePanel {
       return;
     }
 
-    let trackKey: string|number|undefined;
+    let trackId: string|number|undefined;
     for (const track of Object.values(globals.state.tracks)) {
       const trackDesc = pluginManager.resolveTrackInfo(track.uri);
       // TODO(stevegolton): Handle v2.
       if (trackDesc && trackDesc.kind === THREAD_STATE_TRACK_KIND &&
           trackDesc.utid === threadInfo.utid) {
-        trackKey = track.key;
+        trackId = track.id;
       }
     }
 
-    if (trackKey && sliceInfo.threadStateId) {
+    if (trackId && sliceInfo.threadStateId) {
       globals.makeSelection(Actions.selectThreadState({
         id: sliceInfo.threadStateId,
-        trackKey: trackKey.toString(),
+        trackId: trackId.toString(),
       }));
 
-      scrollToTrackAndTs(trackKey, sliceInfo.ts, true);
+      scrollToTrackAndTs(trackId, sliceInfo.ts, true);
     }
   }
 

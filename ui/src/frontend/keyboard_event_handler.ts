@@ -172,11 +172,12 @@ function moveByFocusedFlow(direction: Direction): void {
   for (const flow of globals.connectedFlows) {
     if (flow.id === flowId) {
       const flowPoint = (direction === 'Backward' ? flow.begin : flow.end);
-      const trackKey = globals.state.trackKeyByTrackId[flowPoint.trackId];
-      if (trackKey) {
+      const uiTrackId =
+          globals.state.uiTrackIdByTraceTrackId[flowPoint.trackId];
+      if (uiTrackId) {
         globals.makeSelection(Actions.selectChromeSlice({
           id: flowPoint.sliceId,
-          trackKey,
+          trackId: uiTrackId,
           table: 'slice',
           scroll: true,
         }));
@@ -189,8 +190,8 @@ function lockSliceSpan(persistent = false) {
   const range = globals.findTimeRangeOfSelection();
   if (range.start !== -1n && range.end !== -1n &&
       globals.state.currentSelection !== null) {
-    const tracks = globals.state.currentSelection.trackKey ?
-        [globals.state.currentSelection.trackKey] :
+    const tracks = globals.state.currentSelection.trackId ?
+        [globals.state.currentSelection.trackId] :
         [];
     const area: Area = {start: range.start, end: range.end, tracks};
     globals.dispatch(Actions.markArea({area, persistent}));
@@ -206,7 +207,7 @@ export function findCurrentSelection() {
     focusHorizontalRange(range.start, range.end);
   }
 
-  if (selection.trackKey) {
-    verticalScrollToTrack(selection.trackKey, true);
+  if (selection.trackId) {
+    verticalScrollToTrack(selection.trackId, true);
   }
 }

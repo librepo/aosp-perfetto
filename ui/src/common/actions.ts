@@ -79,7 +79,7 @@ import {
 type StateDraft = Draft<State>;
 
 export interface AddTrackArgs {
-  key?: string;
+  id?: string;
   uri: string;
   name: string;
   labels?: string[];
@@ -134,15 +134,15 @@ function generateNextId(draft: StateDraft): string {
 // A helper to clean the state for a given removeable track.
 // This is not exported as action to make it clear that not all
 // tracks are removeable.
-function removeTrack(state: StateDraft, trackKey: string) {
-  const track = state.tracks[trackKey];
+function removeTrack(state: StateDraft, trackId: string) {
+  const track = state.tracks[trackId];
   if (track === undefined) {
     return;
   }
-  delete state.tracks[trackKey];
+  delete state.tracks[trackId];
 
   const removeTrackId = (arr: string[]) => {
-    const index = arr.indexOf(trackKey);
+    const index = arr.indexOf(trackId);
     if (index !== -1) arr.splice(index, 1);
   };
 
@@ -154,7 +154,7 @@ function removeTrack(state: StateDraft, trackKey: string) {
       removeTrackId(trackGroup.tracks);
     }
   }
-  state.pinnedTracks = state.pinnedTracks.filter((key) => key !== trackKey);
+  state.pinnedTracks = state.pinnedTracks.filter((id) => id !== trackId);
 }
 
 let statusTraceEvent: TraceEventScope|undefined;
@@ -206,14 +206,15 @@ export const StateActions = {
   },
 
   fillUiTrackIdByTraceTrackId(
-      state: StateDraft, trackState: TrackState, trackKey: string) {
-    const setTrackKey = (trackId: number, trackKey: string) => {
-      if (state.trackKeyByTrackId[trackId] !== undefined &&
-          state.trackKeyByTrackId[trackId] !== trackKey) {
+      state: StateDraft, trackState: TrackState, uiTrackId: string) {
+    const setUiTrackId = (trackId: number, uiTrackId: string) => {
+      if (state.uiTrackIdByTraceTrackId[trackId] !== undefined &&
+          state.uiTrackIdByTraceTrackId[trackId] !== uiTrackId) {
         throw new Error(`Trying to map track id ${trackId} to UI track ${
-            trackKey}, already mapped to ${state.trackKeyByTrackId[trackId]}`);
+            uiTrackId}, already mapped to ${
+            state.uiTrackIdByTraceTrackId[trackId]}`);
       }
-      state.trackKeyByTrackId[trackId] = trackKey;
+      state.uiTrackIdByTraceTrackId[trackId] = uiTrackId;
     };
 
     const {uri} = trackState;
@@ -223,7 +224,7 @@ export const StateActions = {
       const trackInfo = pluginManager.resolveTrackInfo(uri);
       if (trackInfo?.trackIds) {
         for (const trackId of trackInfo.trackIds) {
-          setTrackKey(trackId, trackKey);
+          setUiTrackId(trackId, uiTrackId);
         }
       }
     }
@@ -231,11 +232,10 @@ export const StateActions = {
 
   addTracks(state: StateDraft, args: {tracks: AddTrackArgs[]}) {
     args.tracks.forEach((track) => {
-      const trackKey =
-          track.key === undefined ? generateNextId(state) : track.key;
+      const id = track.id === undefined ? generateNextId(state) : track.id;
       const name = track.name;
-      state.tracks[trackKey] = {
-        key: trackKey,
+      state.tracks[id] = {
+        id,
         name,
         trackSortKey: track.trackSortKey,
         trackGroup: track.trackGroup,
@@ -243,13 +243,13 @@ export const StateActions = {
         uri: track.uri,
         params: track.params,
       };
-      this.fillUiTrackIdByTraceTrackId(state, track as TrackState, trackKey);
+      this.fillUiTrackIdByTraceTrackId(state, track as TrackState, id);
       if (track.trackGroup === SCROLLING_TRACK_GROUP) {
-        state.scrollingTracks.push(trackKey);
+        state.scrollingTracks.push(id);
       } else if (track.trackGroup !== undefined) {
         const group = state.trackGroups[track.trackGroup];
         if (group !== undefined) {
-          group.tracks.push(trackKey);
+          group.tracks.push(id);
         }
       }
     });
@@ -262,9 +262,9 @@ export const StateActions = {
   // E.g. Once debug tracks have been moved to a plugin, it makes no sense to
   // keep the "removeDebugTrack()" action, as the core should have no concept of
   // what debug tracks are.
-  removeTracks(state: StateDraft, args: {trackKeys: string[]}) {
-    for (const trackKey of args.trackKeys) {
-      removeTrack(state, trackKey);
+  removeTracks(state: StateDraft, args: {trackInstanceIds: string[]}) {
+    for (const trackInstanceId of args.trackInstanceIds) {
+      removeTrack(state, trackInstanceId);
     }
   },
 
@@ -282,14 +282,14 @@ export const StateActions = {
       // Define ID in action so a track group can be referred to without running
       // the reducer.
       args: {
-        name: string; id: string; summaryTrackKey: string; collapsed: boolean;
+        name: string; id: string; summaryTrackId: string; collapsed: boolean;
         fixedOrdering?: boolean;
       }): void {
     state.trackGroups[args.id] = {
       name: args.name,
       id: args.id,
       collapsed: args.collapsed,
-      tracks: [args.summaryTrackKey],
+      tracks: [args.summaryTrackId],
       fixedOrdering: args.fixedOrdering,
     };
   },
@@ -402,21 +402,21 @@ export const StateActions = {
     moveWithinTrackList(state.scrollingTracks);
   },
 
-  toggleTrackPinned(state: StateDraft, args: {trackKey: string}): void {
-    const key = args.trackKey;
-    const isPinned = state.pinnedTracks.includes(key);
-    const trackGroup = assertExists(state.tracks[key]).trackGroup;
+  toggleTrackPinned(state: StateDraft, args: {trackId: string}): void {
+    const id = args.trackId;
+    const isPinned = state.pinnedTracks.includes(id);
+    const trackGroup = assertExists(state.tracks[id]).trackGroup;
 
     if (isPinned) {
-      state.pinnedTracks.splice(state.pinnedTracks.indexOf(key), 1);
+      state.pinnedTracks.splice(state.pinnedTracks.indexOf(id), 1);
       if (trackGroup === SCROLLING_TRACK_GROUP) {
-        state.scrollingTracks.unshift(key);
+        state.scrollingTracks.unshift(id);
       }
     } else {
       if (trackGroup === SCROLLING_TRACK_GROUP) {
-        state.scrollingTracks.splice(state.scrollingTracks.indexOf(key), 1);
+        state.scrollingTracks.splice(state.scrollingTracks.indexOf(id), 1);
       }
-      state.pinnedTracks.push(key);
+      state.pinnedTracks.push(id);
     }
   },
 
@@ -638,26 +638,27 @@ export const StateActions = {
 
   selectSlice(
       state: StateDraft,
-      args: {id: number, trackKey: string, scroll?: boolean}): void {
+      args: {id: number, trackId: string, scroll?: boolean}): void {
     state.currentSelection = {
       kind: 'SLICE',
       id: args.id,
-      trackKey: args.trackKey,
+      trackId: args.trackId,
     };
     state.pendingScrollId = args.scroll ? args.id : undefined;
   },
 
   selectCounter(
       state: StateDraft,
-      args: {leftTs: time, rightTs: time, id: number, trackKey: string}): void {
-    state.currentSelection = {
-      kind: 'COUNTER',
-      leftTs: args.leftTs,
-      rightTs: args.rightTs,
-      id: args.id,
-      trackKey: args.trackKey,
-    };
-  },
+      args: {leftTs: time, rightTs: time, id: number, trackId: string}):
+      void {
+        state.currentSelection = {
+          kind: 'COUNTER',
+          leftTs: args.leftTs,
+          rightTs: args.rightTs,
+          id: args.id,
+          trackId: args.trackId,
+        };
+      },
 
   selectHeapProfile(
       state: StateDraft,
@@ -752,12 +753,12 @@ export const StateActions = {
 
   selectChromeSlice(
       state: StateDraft,
-      args: {id: number, trackKey: string, table?: string, scroll?: boolean}):
+      args: {id: number, trackId: string, table?: string, scroll?: boolean}):
       void {
         state.currentSelection = {
           kind: 'CHROME_SLICE',
           id: args.id,
-          trackKey: args.trackKey,
+          trackId: args.trackId,
           table: args.table,
         };
         state.pendingScrollId = args.scroll ? args.id : undefined;
@@ -768,7 +769,7 @@ export const StateActions = {
     sqlTableName: string,
     start: time,
     duration: duration,
-    trackKey: string,
+    trackId: string,
     detailsPanelConfig:
         {kind: string, config: GenericSliceDetailsTabConfigBase},
   }): void {
@@ -783,7 +784,7 @@ export const StateActions = {
       sqlTableName: args.sqlTableName,
       start: args.start,
       duration: args.duration,
-      trackKey: args.trackKey,
+      trackId: args.trackId,
       detailsPanelConfig:
           {kind: args.detailsPanelConfig.kind, config: detailsPanelConfig},
     };
@@ -793,25 +794,25 @@ export const StateActions = {
     state.pendingScrollId = undefined;
   },
 
-  selectThreadState(state: StateDraft, args: {id: number, trackKey: string}):
+  selectThreadState(state: StateDraft, args: {id: number, trackId: string}):
       void {
         state.currentSelection = {
           kind: 'THREAD_STATE',
           id: args.id,
-          trackKey: args.trackKey,
+          trackId: args.trackId,
         };
       },
 
   selectLog(
-      state: StateDraft,
-      args: {id: number, trackKey: string, scroll?: boolean}): void {
-    state.currentSelection = {
-      kind: 'LOG',
-      id: args.id,
-      trackKey: args.trackKey,
-    };
-    state.pendingScrollId = args.scroll ? args.id : undefined;
-  },
+      state: StateDraft, args: {id: number, trackId: string, scroll?: boolean}):
+      void {
+        state.currentSelection = {
+          kind: 'LOG',
+          id: args.id,
+          trackId: args.trackId,
+        };
+        state.pendingScrollId = args.scroll ? args.id : undefined;
+      },
 
   deselect(state: StateDraft, _: {}): void {
     state.currentSelection = null;
@@ -1017,8 +1018,8 @@ export const StateActions = {
   clearAllPinnedTracks(state: StateDraft, _: {}) {
     const pinnedTracks = state.pinnedTracks.slice();
     for (let index = pinnedTracks.length-1; index >= 0; index--) {
-      const trackKey = pinnedTracks[index];
-      this.toggleTrackPinned(state, {trackKey});
+      const trackId = pinnedTracks[index];
+      this.toggleTrackPinned(state, {trackId});
     }
   },
 

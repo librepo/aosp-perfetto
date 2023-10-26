@@ -102,7 +102,7 @@ export abstract class CustomSqlTableSliceTrack<
     if (selection.kind !== 'GENERIC_SLICE') {
       return false;
     }
-    return selection.trackKey === this.trackKey;
+    return selection.trackId === this.trackId;
   }
 
   onSliceClick(args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>) {
@@ -116,7 +116,7 @@ export abstract class CustomSqlTableSliceTrack<
       sqlTableName: this.tableName,
       start: args.slice.ts,
       duration: args.slice.dur,
-      trackKey: this.trackKey,
+      trackId: this.trackId,
       detailsPanelConfig: {
         kind: detailsPanelConfig.kind,
         config: detailsPanelConfig.config,

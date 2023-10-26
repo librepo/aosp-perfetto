@@ -44,9 +44,9 @@ class TracksImpl {
       const tags = {
         name: track.name,
       };
-      if (predicate(tags) && !this.isPinned(track.key)) {
+      if (predicate(tags) && !this.isPinned(track.id)) {
         globals.dispatch(Actions.toggleTrackPinned({
-          trackKey: track.key,
+          trackId: track.id,
         }));
       }
     }
@@ -58,9 +58,9 @@ class TracksImpl {
       const tags = {
         name: track.name,
       };
-      if (predicate(tags) && this.isPinned(track.key)) {
+      if (predicate(tags) && this.isPinned(track.id)) {
         globals.dispatch(Actions.toggleTrackPinned({
-          trackKey: track.key,
+          trackId: track.id,
         }));
       }
     }

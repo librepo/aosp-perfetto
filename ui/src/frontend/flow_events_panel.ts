@@ -44,10 +44,11 @@ export class FlowEventsPanel implements m.ClassComponent {
     }
 
     const flowClickHandler = (sliceId: number, trackId: number) => {
-      const trackKey = globals.state.trackKeyByTrackId[trackId];
-      if (trackKey) {
+      const uiTrackId = globals.state.uiTrackIdByTraceTrackId[trackId];
+      if (uiTrackId) {
         globals.makeSelection(
-            Actions.selectChromeSlice({id: sliceId, trackKey, table: 'slice'}),
+            Actions.selectChromeSlice(
+                {id: sliceId, trackId: uiTrackId, table: 'slice'}),
             {tab: 'bound_flows'});
       }
     };

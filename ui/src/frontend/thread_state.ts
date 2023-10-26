@@ -149,7 +149,7 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
       const trackInfo = pluginManager.resolveTrackInfo(track.uri);
       if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
         if (trackInfo?.cpu === cpu) {
-          trackId = track.key;
+          trackId = track.id;
           break;
         }
       }
@@ -158,7 +158,7 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
   if (trackId === undefined) {
     return;
   }
-  globals.makeSelection(Actions.selectSlice({id, trackKey: trackId}));
+  globals.makeSelection(Actions.selectSlice({id, trackId}));
   scrollToTrackAndTs(trackId, ts);
 }
 
@@ -178,23 +178,23 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
         {
           icon: Icons.UpdateSelection,
           onclick: () => {
-            let trackKey: string|number|undefined;
+            let trackId: string|number|undefined;
             for (const track of Object.values(globals.state.tracks)) {
               const trackDesc = pluginManager.resolveTrackInfo(track.uri);
               // TODO(stevegolton): Handle v2.
               if (trackDesc && trackDesc.kind === THREAD_STATE_TRACK_KIND &&
                   trackDesc.utid === vnode.attrs.utid) {
-                trackKey = track.key;
+                trackId = track.id;
               }
             }
 
-            if (trackKey) {
+            if (trackId) {
               globals.makeSelection(Actions.selectThreadState({
                 id: vnode.attrs.id,
-                trackKey: trackKey.toString(),
+                trackId: trackId.toString(),
               }));
 
-              scrollToTrackAndTs(trackKey, vnode.attrs.ts, true);
+              scrollToTrackAndTs(trackId, vnode.attrs.ts, true);
             }
           },
         },

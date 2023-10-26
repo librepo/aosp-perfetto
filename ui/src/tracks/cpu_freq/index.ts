@@ -538,10 +538,10 @@ class CpuFreq implements Plugin {
           displayName: `Cpu ${cpu} Frequency`,
           kind: CPU_FREQ_TRACK_KIND,
           cpu,
-          track: ({trackKey}) => {
+          track: ({trackInstanceId}) => {
             return new TrackWithControllerAdapter<Config, Data>(
                 engine,
-                trackKey,
+                trackInstanceId,
                 {
                   cpu,
                   maximumValue: maxCpuFreq,

@@ -288,8 +288,7 @@ class ThreadStateTrack extends TrackAdapter<Config, Data> {
     const index = search(data.starts, time.toTime());
     if (index === -1) return false;
     const id = data.ids[index];
-    globals.makeSelection(
-        Actions.selectThreadState({id, trackKey: this.trackKey}));
+    globals.makeSelection(Actions.selectThreadState({id, trackId: this.id}));
     return true;
   }
 }
@@ -334,10 +333,10 @@ class ThreadState implements Plugin {
         displayName,
         kind: THREAD_STATE_TRACK_KIND,
         utid: utid,
-        track: ({trackKey}) => {
+        track: ({trackInstanceId}) => {
           return new TrackWithControllerAdapter<Config, Data>(
               ctx.engine,
-              trackKey,
+              trackInstanceId,
               {utid},
               ThreadStateTrack,
               ThreadStateTrackController);
@@ -349,10 +348,10 @@ class ThreadState implements Plugin {
         displayName,
         kind: THREAD_STATE_TRACK_V2_KIND,
         utid,
-        track: ({trackKey}) => {
+        track: ({trackInstanceId}) => {
           const track = ThreadStateTrackV2.create({
             engine: ctx.engine,
-            trackKey,
+            trackId: trackInstanceId,
           });
           track.config = {utid};
           return track;

@@ -237,10 +237,10 @@ class HeapProfilePlugin implements Plugin {
         displayName: 'Heap Profile',
         kind: HEAP_PROFILE_TRACK_KIND,
         upid,
-        track: ({trackKey}) => {
+        track: ({trackInstanceId}) => {
           return new TrackWithControllerAdapter(
               ctx.engine,
-              trackKey,
+              trackInstanceId,
               {upid},
               HeapProfileTrack,
               HeapProfileTrackController);

@@ -59,7 +59,7 @@ export class TopLevelScrollTrack extends
 
     ScrollJankPluginState.getInstance().registerTrack({
       kind: TopLevelScrollTrack.kind,
-      trackKey: this.trackKey,
+      trackId: this.trackId,
       tableName: this.tableName,
       detailsPanelConfig: this.getDetailsPanel(),
     });

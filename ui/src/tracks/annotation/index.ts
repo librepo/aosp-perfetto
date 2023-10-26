@@ -63,11 +63,11 @@ class AnnotationPlugin implements Plugin {
         tags: {
           metric: true,
         },
-        track: (({trackKey}) => {
+        track: (({trackInstanceId}) => {
           return new ChromeSliceTrack(
               engine,
               0,
-              trackKey,
+              trackInstanceId,
               id,
               'annotation',
           );

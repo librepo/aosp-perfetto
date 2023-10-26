@@ -22,7 +22,7 @@ export interface CurrentSearchResults {
   sliceIds: Float64Array;
   tsStarts: BigInt64Array;
   utids: Float64Array;
-  trackKeys: string[];
+  trackIds: string[];
   sources: string[];
   totalResults: number;
 }

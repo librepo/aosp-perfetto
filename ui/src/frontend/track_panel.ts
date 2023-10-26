@@ -106,8 +106,8 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     let highlightClass = '';
     const searchIndex = globals.state.searchIndex;
     if (searchIndex !== -1) {
-      const trackKey = globals.currentSearchResults.trackKeys[searchIndex];
-      if (trackKey === attrs.trackState.key) {
+      const trackId = globals.currentSearchResults.trackIds[searchIndex];
+      if (trackId === attrs.trackState.id) {
         highlightClass = 'flash';
       }
     }
@@ -140,12 +140,12 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           m(TrackButton, {
             action: () => {
               globals.dispatch(
-                  Actions.toggleTrackPinned({trackKey: attrs.trackState.key}));
+                  Actions.toggleTrackPinned({trackId: attrs.trackState.id}));
             },
             i: Icons.Pin,
-            filledIcon: isPinned(attrs.trackState.key),
-            tooltip: isPinned(attrs.trackState.key) ? 'Unpin' : 'Pin to top',
-            showButton: isPinned(attrs.trackState.key),
+            filledIcon: isPinned(attrs.trackState.id),
+            tooltip: isPinned(attrs.trackState.id) ? 'Unpin' : 'Pin to top',
+            showButton: isPinned(attrs.trackState.id),
             fullHeight: true,
           }),
           globals.state.currentSelection !== null &&
@@ -153,12 +153,12 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
               m(TrackButton, {
                 action: (e: MouseEvent) => {
                   globals.dispatch(Actions.toggleTrackSelection(
-                      {id: attrs.trackState.key, isTrackGroup: false}));
+                      {id: attrs.trackState.id, isTrackGroup: false}));
                   e.stopPropagation();
                 },
-                i: isSelected(attrs.trackState.key) ? Icons.Checkbox :
-                                                      Icons.BlankCheckbox,
-                tooltip: isSelected(attrs.trackState.key) ?
+                i: isSelected(attrs.trackState.id) ? Icons.Checkbox :
+                                                     Icons.BlankCheckbox,
+                tooltip: isSelected(attrs.trackState.id) ?
                     'Remove track' :
                     'Add track to selection',
                 showButton: true,
@@ -171,7 +171,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     if (dataTransfer === null) return;
     this.dragging = true;
     raf.scheduleFullRedraw();
-    dataTransfer.setData('perfetto/track', `${this.attrs!.trackState.key}`);
+    dataTransfer.setData('perfetto/track', `${this.attrs!.trackState.id}`);
     dataTransfer.setDragImage(new Image(), 0, 0);
   }
 
@@ -210,7 +210,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     if (dataTransfer === null) return;
     raf.scheduleFullRedraw();
     const srcId = dataTransfer.getData('perfetto/track');
-    const dstId = this.attrs!.trackState.key;
+    const dstId = this.attrs!.trackState.id;
     globals.dispatch(Actions.moveTrack({srcId, op: this.dropping, dstId}));
     this.dropping = undefined;
   }
@@ -289,7 +289,7 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
           style: {
             height: `${Math.max(18, attrs.track.getHeight())}px`,
           },
-          id: 'track_' + attrs.trackState.key,
+          id: 'track_' + attrs.trackState.id,
         },
         [
           m(TrackShell, {track: attrs.track, trackState: attrs.trackState}),
@@ -298,9 +298,9 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
   }
 
   oncreate({attrs}: m.CVnode<TrackComponentAttrs>) {
-    if (globals.frontendLocalState.scrollToTrackKey === attrs.trackState.key) {
-      verticalScrollToTrack(attrs.trackState.key);
-      globals.frontendLocalState.scrollToTrackKey = undefined;
+    if (globals.frontendLocalState.scrollToTrackId === attrs.trackState.id) {
+      verticalScrollToTrack(attrs.trackState.id);
+      globals.frontendLocalState.scrollToTrackId = undefined;
     }
   }
 }
@@ -332,7 +332,7 @@ export class TrackButton implements m.ClassComponent<TrackButtonAttrs> {
 }
 
 interface TrackPanelAttrs {
-  trackKey: string;
+  id: string;
   selectable: boolean;
 }
 
@@ -344,22 +344,22 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   private trackState: TrackState|undefined;
 
   private tryLoadTrack(vnode: m.CVnode<TrackPanelAttrs>) {
-    const trackKey = vnode.attrs.trackKey;
-    const trackState = globals.state.tracks[trackKey];
+    const trackId = vnode.attrs.id;
+    const trackState = globals.state.tracks[trackId];
 
     if (!trackState) return;
 
-    const {uri, params} = trackState;
+    const {id, uri, params} = trackState;
 
     const trackCtx: TrackContext = {
-      trackKey,
+      trackInstanceId: id,
       mountStore: <T>(migrate: Migrate<T>) => {
         const {store, state} = globals;
-        const migratedState = migrate(state.tracks[trackKey].state);
+        const migratedState = migrate(state.tracks[trackId].state);
         globals.store.edit((draft) => {
-          draft.tracks[trackKey].state = migratedState;
+          draft.tracks[trackId].state = migratedState;
         });
-        return store.createProxy<T>(['tracks', trackKey, 'state']);
+        return store.createProxy<T>(['tracks', trackId, 'state']);
       },
       params,
     };
@@ -409,7 +409,7 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     }
     const selectedArea = globals.state.areas[selection.areaId];
     const selectedAreaDuration = selectedArea.end - selectedArea.start;
-    if (selectedArea.tracks.includes(trackState.key)) {
+    if (selectedArea.tracks.includes(trackState.id)) {
       ctx.fillStyle = SELECTION_FILL_COLOR;
       ctx.fillRect(
           visibleTimeScale.timeToPx(selectedArea.start) + TRACK_SHELL_WIDTH,

@@ -336,14 +336,14 @@ export class App implements m.ClassComponent {
                                      .find(({uri}) => uri === selectedUri);
               if (firstTrack) {
                 console.log(firstTrack);
-                verticalScrollToTrack(firstTrack.key, true);
+                verticalScrollToTrack(firstTrack.id, true);
                 const traceTime = globals.stateTraceTimeTP();
                 globals.makeSelection(
                     Actions.selectArea({
                       area: {
                         start: traceTime.start,
                         end: traceTime.end,
-                        tracks: [firstTrack.key],
+                        tracks: [firstTrack.id],
                       },
                     }),
                 );

@@ -49,7 +49,7 @@ export class ScrollJankV3Track extends
     super(args);
     ScrollJankPluginState.getInstance().registerTrack({
       kind: ScrollJankV3Track.kind,
-      trackKey: this.trackKey,
+      trackId: this.trackId,
       tableName: this.tableName,
       detailsPanelConfig: this.getDetailsPanel(),
     });

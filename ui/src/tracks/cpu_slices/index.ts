@@ -461,7 +461,7 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
     const index = search(data.starts, time.toTime());
     const id = index === -1 ? undefined : data.ids[index];
     if (!id || this.utidHoveredInThisTrack === -1) return false;
-    globals.makeSelection(Actions.selectSlice({id, trackKey: this.trackKey}));
+    globals.makeSelection(Actions.selectSlice({id, trackId: this.id}));
     return true;
   }
 }
@@ -485,10 +485,10 @@ class CpuSlices implements Plugin {
         displayName: name,
         kind: CPU_SLICE_TRACK_KIND,
         cpu,
-        track: ({trackKey}) => {
+        track: ({trackInstanceId}) => {
           return new TrackWithControllerAdapter<Config, Data>(
               ctx.engine,
-              trackKey,
+              trackInstanceId,
               config,
               CpuSliceTrack,
               CpuSliceTrackController);
