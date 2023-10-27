@@ -1186,3 +1186,72 @@ class Android(TestSuite):
           }
         }
         """))
+
+  def test_android_dvfs_counter_stats(self):
+      return DiffTestBlueprint(
+          trace=TextProto(r"""
+          packet {
+            ftrace_events {
+              cpu: 0
+              event {
+                timestamp: 200001000000
+                pid: 2
+                clock_set_rate {
+                  name : "domain@1"
+                  state: 400000
+                }
+              }
+              event {
+                timestamp: 200001000000
+                pid: 2
+                clock_set_rate {
+                name : "bus_throughput"
+                state: 1014000
+                }
+              }
+              event {
+                timestamp: 200003000000
+                pid: 2
+                clock_set_rate {
+                  name: "domain@1"
+                  state: 1024000
+                }
+              }
+              event {
+                timestamp: 200003000000
+                pid: 2
+                clock_set_rate {
+                  name: "bus_throughput"
+                  state: 553000
+                }
+              }
+              event {
+                timestamp: 200005000000
+                pid: 2
+                clock_set_rate {
+                  name: "domain@1"
+                  state: 1024000
+                }
+              }
+              event {
+                timestamp: 200005000000
+                pid: 527
+                clock_set_rate {
+                  name: "bus_throughput"
+                  state: 553000
+                }
+              }
+            }
+            trusted_uid: 9999
+            trusted_packet_sequence_id: 2
+          }
+         """),
+         query="""
+         SELECT IMPORT('android.dvfs');
+         SELECT * FROM dvfs_counter_stats;
+         """,
+         out=Csv("""
+         "counter_name","counter_max","counter_min","counter_dur","counter_weighted_avg"
+         "bus_throughput Frequency",1014000.000000,553000.000000,4000000,783499.942375
+         "domain@1 Frequency",1024000.000000,400000.000000,4000000,712000.078000
+         """))
