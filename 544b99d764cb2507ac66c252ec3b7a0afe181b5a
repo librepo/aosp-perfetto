@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b681ee5f_53a147a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-27T14:53:58Z",
+      "side": 1,
+      "message": "Ah i forgot about this. We got bitten several times by this type of issue.\nIMHO easier if we just prefix them with perfetto_, i.e. perfetto_pkg_config",
+      "revId": "544b99d764cb2507ac66c252ec3b7a0afe181b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0740057_6f800b23",
+        "filename": "gn/pkg_config.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-27T14:53:58Z",
+      "side": 1,
+      "message": "I think it\u0027s a bit more future-proof if either:\n\n1. You wrap them in if (!defined(pkg_config)) (same for the other one)\n2. You prefix them with perfetto_ (perfetto_pkg_config)\n\nThere are other contextes where perfetto is build with GN, e.g. as part of the v8 standalone build.\n\nGiven that you are retaining the same semantic I\u0027d be up for 1.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "544b99d764cb2507ac66c252ec3b7a0afe181b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
