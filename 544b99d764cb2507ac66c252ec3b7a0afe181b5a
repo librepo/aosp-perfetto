@@ -87,6 +87,30 @@
       },
       "revId": "544b99d764cb2507ac66c252ec3b7a0afe181b5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d2f64e9_7a5a9985",
+        "filename": "gn/pkg_config.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-27T15:10:07Z",
+      "side": 1,
+      "message": "NVM to that because it seems pretty risky (in terms of breaking one of the various configs) and in that world we would probably want to select between chrome\u0027s pkg_config.gni and a standalone one which doesn\u0027t make sense because we don\u0027t use pkg_config for the chromium perfetto build.",
+      "parentUuid": "f0491590_d973bf7e",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "544b99d764cb2507ac66c252ec3b7a0afe181b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
