@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08b6fb0b_3addd2d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-27T19:03:33Z",
+      "side": 1,
+      "message": "GN is doing something really weird with the variables and still fails even with the checks, but I was able to verify this stops the errors.",
+      "revId": "af663c68fd8f62a1b226e8451652fdb52b6eb7d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
