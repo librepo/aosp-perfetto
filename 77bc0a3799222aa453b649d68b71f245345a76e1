@@ -107,6 +107,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5af172df_f048ab80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-27T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a57aa30c_f6ed2c9a",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce7a338f_23dc4035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-27T09:38:43Z",
+      "side": 1,
+      "message": "Updated to take option 2B.",
+      "parentUuid": "a324c26d_13ba34d2",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c8a595_edc9bbde",
@@ -142,6 +178,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d0b27a_189d3169",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-27T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03abb7fd_1d4de927",
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff97c44_e4c5e10e",
@@ -155,6 +209,30 @@
       "writtenOn": "2023-10-20T12:36:56Z",
       "side": 1,
       "message": "Can you please add a comment?\n\nhttps://google.github.io/styleguide/cppguide.html#Class_Comments",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 24
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "338e7490_37b8a80a",
+        "filename": "include/perfetto/ext/base/client_identities.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-27T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff97c44_e4c5e10e",
       "range": {
         "startLine": 27,
         "startChar": 0,
@@ -283,6 +361,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14957ba4_1d936cba",
+        "filename": "src/tracing/core/trace_buffer.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-27T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7d471eb_7aa3c506",
+      "range": {
+        "startLine": 456,
+        "startChar": 32,
+        "endLine": 456,
+        "endChar": 33
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39aa5ade_a35b0356",
@@ -296,6 +398,30 @@
       "writtenOn": "2023-10-20T12:36:56Z",
       "side": 1,
       "message": "Can we keep the const?",
+      "range": {
+        "startLine": 170,
+        "startChar": 26,
+        "endLine": 170,
+        "endChar": 27
+      },
+      "revId": "77bc0a3799222aa453b649d68b71f245345a76e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e1ffb98_72f9464f",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-27T09:38:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39aa5ade_a35b0356",
       "range": {
         "startLine": 170,
         "startChar": 26,

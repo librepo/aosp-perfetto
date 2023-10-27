@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b09c2c5b_220d0282",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-27T09:38:43Z",
+      "side": 1,
+      "message": "I found it not too bad if we make ClientIdentity independent of ClientInfo: there is only one place that we need to construct ClientIdentity from ClientInfo data fields when calling ConnectProducer() in ProducerIPCService.",
+      "revId": "6865f5de964d533a007f8c64b68f99da7a473ac3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
