@@ -1078,6 +1078,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f108eb16_1ff8adfb",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.h",
+        "patchSetId": 37
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-27T15:13:57Z",
+      "side": 1,
+      "message": "I will fix it in the follow up",
+      "parentUuid": "72bda8f0_fc2fd451",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 35
+      },
+      "revId": "26eae33e53fe422830fc89ea28d2eeaffc111606",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d04620f_912bc904",
