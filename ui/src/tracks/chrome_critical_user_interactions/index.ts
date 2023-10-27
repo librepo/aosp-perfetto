@@ -36,7 +36,7 @@ import {
 import {CriticalUserInteractionDetailsPanel} from './details_panel';
 
 export const CRITICAL_USER_INTERACTIONS_KIND =
-    'org.chromium.TopLevelScrolls.scrolls';
+    'org.chromium.CriticalUserInteractions.track';
 
 export class CriticalUserInteractionTrack extends
     CustomSqlTableSliceTrack<NamedSliceTrackTypes> {

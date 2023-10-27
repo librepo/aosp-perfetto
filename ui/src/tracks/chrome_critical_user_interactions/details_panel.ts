@@ -14,9 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
-import {exists} from '../../base/utils';
-import {LONG, LONG_NULL, NUM, STR} from '../../common/query_result';
+import {STR} from '../../common/query_result';
 import {raf} from '../../core/raf_scheduler';
 import {
   BottomTab,
@@ -26,55 +24,25 @@ import {
 import {
   GenericSliceDetailsTabConfig,
 } from '../../frontend/generic_slice_details_tab';
-import {sqlValueToString} from '../../frontend/sql_utils';
-import {Timestamp} from '../../frontend/widgets/timestamp';
-import {Anchor} from '../../widgets/anchor';
-import {DetailsShell} from '../../widgets/details_shell';
-import {DurationWidget} from '../../widgets/duration';
-import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
-import {Section} from '../../widgets/section';
-import {SqlRef} from '../../widgets/sql_ref';
-import {dictToTreeNodes, Tree} from '../../widgets/tree';
+import {
+  InteractionDetailsFactory,
+  InteractionType,
+} from './interaction_details_factory';
 
-interface PageLoadMetrics {
-  url: string;
-  navigationId: number;
-  fcpDuration?: duration;
-  lcpDuration?: duration;
-  fcpTs: time, lcpTs?: time,
-}
-
-enum CriticalUserJourneyType {
-  UNKNOWN = 'Unknown',
-  PAGE_LOAD = 'PageLoad',
-}
-
-function convertToCriticalUserJourneyType(cujType: string):
-    CriticalUserJourneyType {
-  switch (cujType) {
-    case CriticalUserJourneyType.PAGE_LOAD:
-      return CriticalUserJourneyType.PAGE_LOAD;
+function convertToInteractionType(cuiType: string): InteractionType {
+  switch (cuiType) {
+    case InteractionType.PAGE_LOAD:
+      return InteractionType.PAGE_LOAD;
     default:
-      return CriticalUserJourneyType.UNKNOWN;
+      return InteractionType.UNKNOWN;
   }
-}
-
-interface Data {
-  name: string;
-  // Timestamp of the beginning of this slice in nanoseconds.
-  ts: time;
-  // Duration of this slice in nanoseconds.
-  dur: duration;
-  type: CriticalUserJourneyType;
-  tableName: string;
-  // Metrics for |type| = CriticalUserJourney.PAGE_LOAD
-  pageLoadMetrics?: PageLoadMetrics;
 }
 
 export class CriticalUserInteractionDetailsPanel extends
     BottomTab<GenericSliceDetailsTabConfig> {
   static readonly kind = 'org.perfetto.CriticalUserInteractionDetailsPanel';
-  data: Data|undefined;
+  name = 'Interaction';
+  details: m.Child;
   loaded = false;
 
   static create(args: NewBottomTabArgs): CriticalUserInteractionDetailsPanel {
@@ -83,145 +51,34 @@ export class CriticalUserInteractionDetailsPanel extends
 
   constructor(args: NewBottomTabArgs) {
     super(args);
-    this.loadData();
+    this.loadDetails();
   }
 
-  private async loadData() {
+  private async loadDetails() {
     const queryResult = await this.engine.query(`
       SELECT
-        name,
-        ts,
-        dur,
-        type AS tableName
+        name
       FROM chrome_interactions
       WHERE scoped_id = ${this.config.id}`);
 
     const iter = queryResult.firstRow({
       name: STR,
-      ts: LONG,
-      dur: LONG,
-      tableName: STR,
     });
 
-    this.data = {
-      name: iter.name,
-      ts: Time.fromRaw(iter.ts),
-      dur: iter.dur,
-      type: convertToCriticalUserJourneyType(iter.name),
-      tableName: iter.tableName,
-    };
-
-    await this.loadMetrics();
-
+    this.name = iter.name;
+    const detailsBuilder = InteractionDetailsFactory.createInteractionDetails(
+        convertToInteractionType(this.name), this.engine, this.config.id);
+    this.details = await detailsBuilder.loadDetails();
     this.loaded = true;
     raf.scheduleFullRedraw();
   }
 
-  private async loadMetrics() {
-    if (exists(this.data)) {
-      switch (this.data.type) {
-        case CriticalUserJourneyType.PAGE_LOAD:
-          await this.loadPageLoadMetrics();
-          break;
-        default:
-          break;
-      }
-    }
-  }
-
-  private async loadPageLoadMetrics() {
-    if (exists(this.data)) {
-      const queryResult = await this.engine.query(`
-      SELECT
-        navigation_id AS navigationId,
-        url,
-        fcp AS fcpDuration,
-        lcp AS lcpDuration,
-        fcp_ts AS fcpTs,
-        lcp_ts AS lcpTs
-      FROM chrome_page_loads
-      WHERE navigation_id = ${this.config.id}`);
-
-      const iter = queryResult.firstRow({
-        navigationId: NUM,
-        url: STR,
-        fcpDuration: LONG_NULL,
-        lcpDuration: LONG_NULL,
-        fcpTs: LONG,
-        lcpTs: LONG,
-      });
-
-      this.data.pageLoadMetrics = {
-        navigationId: iter.navigationId,
-        url: iter.url,
-        fcpTs: Time.fromRaw(iter.fcpTs),
-      };
-
-      if (exists(iter.fcpDuration)) {
-        this.data.pageLoadMetrics.fcpDuration = iter.fcpDuration;
-      }
-
-      if (exists(iter.lcpDuration)) {
-        this.data.pageLoadMetrics.lcpDuration = iter.lcpDuration;
-      }
-
-      if (Number(iter.lcpTs) != 0) {
-        this.data.pageLoadMetrics.lcpTs = Time.fromRaw(iter.lcpTs);
-      }
-    }
-  }
-
-  private renderDetailsDictionary(): m.Child[] {
-    const details: {[key: string]: m.Child} = {};
-    if (exists(this.data)) {
-      details['Name'] = sqlValueToString(this.data.name);
-      details['Timestamp'] = m(Timestamp, {ts: this.data.ts});
-      if (exists(this.data.pageLoadMetrics)) {
-        details['FCP Timestamp'] =
-            m(Timestamp, {ts: this.data.pageLoadMetrics.fcpTs});
-        if (exists(this.data.pageLoadMetrics.fcpDuration)) {
-          details['FCP Duration'] =
-              m(DurationWidget, {dur: this.data.pageLoadMetrics.fcpDuration});
-        }
-        if (exists(this.data.pageLoadMetrics.lcpTs)) {
-          details['LCP Timestamp'] =
-              m(Timestamp, {ts: this.data.pageLoadMetrics.lcpTs});
-        }
-        if (exists(this.data.pageLoadMetrics.lcpDuration)) {
-          details['LCP Duration'] =
-              m(DurationWidget, {dur: this.data.pageLoadMetrics.lcpDuration});
-        }
-        details['Navigation ID'] = this.data.pageLoadMetrics.navigationId;
-        const url = this.data.pageLoadMetrics.url;
-        details['URL'] =
-            m(Anchor, {href: url, target: '_blank', icon: 'open_in_new'}, url);
-      }
-      details['SQL ID'] =
-          m(SqlRef, {table: 'chrome_interactions', id: this.config.id});
-    }
-
-    return dictToTreeNodes(details);
-  }
-
   viewTab() {
-    if (this.data === undefined) {
+    if (this.details === undefined) {
       return m('h2', 'Loading');
     }
 
-    return m(
-        DetailsShell,
-        {
-          title: this.getTitle(),
-        },
-        m(GridLayout,
-          m(
-              GridLayoutColumn,
-              m(
-                  Section,
-                  {title: 'Details'},
-                  m(Tree, this.renderDetailsDictionary()),
-                  ),
-              )));
+    return this.details;
   }
 
   getTitle(): string {
