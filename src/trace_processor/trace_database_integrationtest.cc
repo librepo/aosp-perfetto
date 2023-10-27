@@ -398,25 +398,71 @@ TEST_F(TraceProcessorIntegrationTest, MAYBE_Clusterfuzz28766) {
   ASSERT_TRUE(LoadTrace("clusterfuzz_28766", 4096).ok());
 }
 
-TEST_F(TraceProcessorIntegrationTest, RestoreInitialTables) {
+TEST_F(TraceProcessorIntegrationTest, RestoreInitialTablesInvariant) {
   ASSERT_TRUE(LoadTrace("android_sched_and_ps.pb").ok());
+  uint64_t first_restore = RestoreInitialTables();
+  ASSERT_EQ(RestoreInitialTables(), first_restore);
+}
+
+TEST_F(TraceProcessorIntegrationTest, RestoreInitialTablesWithQueries) {
+  ASSERT_TRUE(LoadTrace("android_sched_and_ps.pb").ok());
+  RestoreInitialTables();
 
   for (int repeat = 0; repeat < 3; repeat++) {
     ASSERT_EQ(RestoreInitialTables(), 0u);
-
-    auto it = Query("CREATE TABLE user1(unused text);");
-    it.Next();
-    ASSERT_TRUE(it.Status().ok());
-
-    it = Query("CREATE TEMPORARY TABLE user2(unused text);");
-    it.Next();
-    ASSERT_TRUE(it.Status().ok());
-
-    it = Query("CREATE VIEW user3 AS SELECT * FROM stats;");
-    it.Next();
-    ASSERT_TRUE(it.Status().ok());
-
-    ASSERT_EQ(RestoreInitialTables(), 3u);
+    {
+      auto it = Query("CREATE TABLE user1(unused text);");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("CREATE PERFETTO TABLE user2 AS SELECT 1 AS col;");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("CREATE TEMPORARY TABLE user3(unused text);");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("CREATE VIEW user4 AS SELECT * FROM stats;");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("CREATE PERFETTO FUNCTION user5() RETURNS INT AS 1;");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query(
+          "CREATE PERFETTO FUNCTION user6() RETURNS TABLE(col INT) AS SELECT 1 "
+          "AS col;");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("INCLUDE PERFETTO MODULE common.timestamps;");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("SELECT trace_start();");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("CREATE PERFETTO MACRO foo(a Expr) returns Expr AS $a;");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    {
+      auto it = Query("foo!(SELECT 1);");
+      it.Next();
+      ASSERT_TRUE(it.Status().ok());
+    }
+    RestoreInitialTables();
   }
 }
 
