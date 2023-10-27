@@ -39,6 +39,30 @@
       },
       "revId": "544b99d764cb2507ac66c252ec3b7a0afe181b5a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573a0d22_5a743973",
+        "filename": "gn/pkg_config.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-27T14:58:49Z",
+      "side": 1,
+      "message": "(1.) sounds good to me.",
+      "parentUuid": "b0740057_6f800b23",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 29
+      },
+      "revId": "544b99d764cb2507ac66c252ec3b7a0afe181b5a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
