@@ -70,6 +70,24 @@
       "parentUuid": "81f6a70f_39dc706e",
       "revId": "b9427042fa9302148ed7594213fe96bb5142d3d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48eac7c0_1fae330c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-10-27T04:26:21Z",
+      "side": 1,
+      "message": "see https://b.corp.google.com/issues/273701290#comment5",
+      "parentUuid": "a7ef8eca_534a2ee4",
+      "revId": "b9427042fa9302148ed7594213fe96bb5142d3d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
