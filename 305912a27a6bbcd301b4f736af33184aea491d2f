@@ -33,6 +33,29 @@
       "message": "Please fix the CI issues",
       "revId": "305912a27a6bbcd301b4f736af33184aea491d2f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f9310fb_9b950111",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-27T13:33:49Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good way to think about. I would just call it dvfs_counters or sth like that - duration is a common enough thing to add to counters.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "305912a27a6bbcd301b4f736af33184aea491d2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
