@@ -118,6 +118,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d91678f_3252a945",
+        "filename": "src/trace_processor/importers/perf/perf_data_parser.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-27T09:03:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "f4d0f259_488da4c3",
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e582128_68cba240",
@@ -303,6 +321,30 @@
       "side": 1,
       "message": "Yes for the MVP that should be fine. Was just an FYI.",
       "parentUuid": "47c4448a_77168bca",
+      "range": {
+        "startLine": 27,
+        "startChar": 26,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "90d51a56d5820d2cd2ed0149070105fb0778176e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cbee4f_17b1e97d",
+        "filename": "src/trace_processor/importers/perf/perf_data_tracker.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-27T09:03:28Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "8285bead_b2f8f54d",
       "range": {
         "startLine": 27,
         "startChar": 26,
