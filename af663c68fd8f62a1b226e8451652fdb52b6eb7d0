@@ -34,6 +34,24 @@
       "tag": "mailMessageId\u003d\u003cCA+yH71fF_KhuEe7mNbmaqqTLjSWCJ+Hv6KK6P_jCdAqJmyvKqA@mail.gmail.com\u003e",
       "revId": "af663c68fd8f62a1b226e8451652fdb52b6eb7d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f44c2bf_4abb46fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1299283
+      },
+      "writtenOn": "2023-10-27T19:12:09Z",
+      "side": 1,
+      "message": "It looks like most of the OWNERS are in AUS or LON. oysteine@ was the only one I could find.",
+      "parentUuid": "a99597cb_d236c28f",
+      "revId": "af663c68fd8f62a1b226e8451652fdb52b6eb7d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
