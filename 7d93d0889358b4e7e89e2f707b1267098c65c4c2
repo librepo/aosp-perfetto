@@ -279,6 +279,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8684f994_8f6a8803",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-27T13:32:24Z",
+      "side": 1,
+      "message": "@hjd@google.com Yes, uri is staying at least for the sake of this CL.",
+      "parentUuid": "8314ee89_3c6f0ff0",
+      "range": {
+        "startLine": 260,
+        "startChar": 46,
+        "endLine": 260,
+        "endChar": 49
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcfb5cff_e2d55e6b",
@@ -410,6 +434,30 @@
       "writtenOn": "2023-10-23T23:22:27Z",
       "side": 1,
       "message": "Could we add comments to this class? I think we need to talk about the distinction between \"track instances\" and \"track types\" or whatever we decide to call them.",
+      "range": {
+        "startLine": 314,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 34
+      },
+      "revId": "7d93d0889358b4e7e89e2f707b1267098c65c4c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dff72c5e_3bdef9b3",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-27T13:32:24Z",
+      "side": 1,
+      "message": "This has been changed to `TrackRef` and I\u0027ve added a comment.",
+      "parentUuid": "59e926ac_21a6a165",
       "range": {
         "startLine": 314,
         "startChar": 0,

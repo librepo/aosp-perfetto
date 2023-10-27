@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53306f4d_9a1ec53a",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-27T13:32:24Z",
+      "side": 1,
+      "message": "Not in the current model.\n\nTrack impls only exist for as long as they are visible on-screen. Kinds might be required for all tracks including those that are not on screen.\n\nIf/when we pivot to eternal tracks, then we can move it.",
+      "parentUuid": "5ab06d9d_33a80f22",
+      "range": {
+        "startLine": 199,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 0
+      },
+      "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0dd3ef5_7de5a701",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-10-26T12:51:31Z",
       "side": 1,
       "message": "Could you help me understand why all of those are on TrackDescriptor rather than TrackRef?",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "d29ef3c5555d9a8d8beb4db97dc50abe505eaf7f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d80b6f3_bf747de7",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-10-27T13:32:24Z",
+      "side": 1,
+      "message": "If we assume we\u0027re moving towards a world where the `TrackDescriptor` fully describes a track, it makes sense for these properties to live here.\n\nIf we assume we\u0027re sticking with the current model, the purpose of putting these properties on `TrackRef` would be to deliver custom values for these properties per instance of a dynamic track. AFAICT these properties (traditionally passed in track configs) were not used anywhere for any of the existing dynamic tracks.\n\nRegardless of the model we end up choosing, I don\u0027t think it makes a lot of sense to store these values on `TrackRef` (and presumably also on `TrackState`) as these values are put into persistent state. We should at least turn them into a function which can operate on params from `TrackRef`, rather than just hard-code them into the `TrackRef` itself.",
+      "parentUuid": "d0dd3ef5_7de5a701",
       "range": {
         "startLine": 205,
         "startChar": 0,
