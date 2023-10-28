@@ -16,6 +16,23 @@
       "message": "yes",
       "revId": "126d0f7df793e9a1e50ce7e8983f4c13d5116409",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04181b15_dc6484cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2062294
+      },
+      "writtenOn": "2023-10-28T15:36:19Z",
+      "side": 1,
+      "message": "Add traced_perf example config",
+      "revId": "126d0f7df793e9a1e50ce7e8983f4c13d5116409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
