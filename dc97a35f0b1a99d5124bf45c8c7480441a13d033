@@ -281,6 +281,30 @@
       },
       "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e5eac41_e689942c",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/tests.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-30T12:08:58Z",
+      "side": 1,
+      "message": "It\u0027s just the preferred way now, we migrated from SELECT IMPORT, but didn\u0027t deprecate it",
+      "parentUuid": "49e056f7_07f1e11e",
+      "range": {
+        "startLine": 880,
+        "startChar": 16,
+        "endLine": 880,
+        "endChar": 38
+      },
+      "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
