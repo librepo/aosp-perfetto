@@ -14,8 +14,8 @@
 
 import {Disposable, Trash} from '../base/disposable';
 import {assertFalse} from '../base/logging';
-import {ViewerImpl, ViewerProxy} from '../common/viewer';
 import {globals} from '../frontend/globals';
+import {runQueryInNewTab} from '../frontend/query_result_tab';
 import {
   Command,
   EngineProxy,
@@ -30,10 +30,11 @@ import {
   Track,
   TrackContext,
   TrackDescriptor,
+  TrackPredicate,
   TrackRef,
-  Viewer,
 } from '../public';
 
+import {Actions} from './actions';
 import {Engine} from './engine';
 import {Registry} from './registry';
 
@@ -45,26 +46,45 @@ export class PluginContextImpl implements PluginContext, Disposable {
   private trash = new Trash();
   private alive = true;
 
+  readonly sidebar = {
+    hide() {
+      globals.dispatch(Actions.setSidebar({
+        visible: false,
+      }));
+    },
+    show() {
+      globals.dispatch(Actions.setSidebar({
+        visible: true,
+      }));
+    },
+    isVisible() {
+      return globals.state.sidebarVisible;
+    },
+  };
+
+  readonly commands = {
+    addCommand: (cmd: Command) => {
+      // Silently ignore if context is dead.
+      if (!this.alive) return;
+
+      const {id} = cmd;
+      assertFalse(this.commandRegistry.has(id));
+      this.commandRegistry.set(id, cmd);
+
+      this.trash.add({
+        dispose: () => {
+          this.commandRegistry.delete(id);
+        },
+      });
+    },
+    run(id: string, ...args: any[]) {
+      globals.commandManager.runCommand(id, ...args);
+    },
+  };
+
   constructor(
-      readonly pluginId: string, readonly viewer: ViewerProxy,
-      private commandRegistry: Map<string, Command>) {
-    this.trash.add(viewer);
-  }
-
-  addCommand(cmd: Command): void {
-    // Silently ignore if context is dead.
-    if (!this.alive) return;
-
-    const {id} = cmd;
-    assertFalse(this.commandRegistry.has(id));
-    this.commandRegistry.set(id, cmd);
-
-    this.trash.add({
-      dispose: () => {
-        this.commandRegistry.delete(id);
-      },
-    });
-  }
+      readonly pluginId: string,
+      private commandRegistry: Map<string, Command>) {}
 
   dispose(): void {
     this.trash.dispose();
@@ -88,59 +108,93 @@ class TracePluginContextImpl implements PluginContextTrace, Disposable {
     this.trash.add(engine);
   }
 
-  addCommand(cmd: Command): void {
-    // Silently ignore if context is dead.
-    if (!this.alive) return;
+  readonly commands = {
+    addCommand: (cmd: Command) => {
+      // Silently ignore if context is dead.
+      if (!this.alive) return;
 
-    const {id} = cmd;
-    assertFalse(this.commandRegistry.has(id));
-    this.commandRegistry.set(id, cmd);
+      const {id} = cmd;
+      assertFalse(this.commandRegistry.has(id));
+      this.commandRegistry.set(id, cmd);
 
-    this.trash.add({
-      dispose: () => {
-        this.commandRegistry.delete(id);
-      },
-    });
+      this.trash.add({
+        dispose: () => {
+          this.commandRegistry.delete(id);
+        },
+      });
+    },
+    run(id: string, ...args: any[]) {
+      globals.commandManager.runCommand(id, ...args);
+    },
+  };
+
+  get sidebar() {
+    return this.ctx.sidebar;
   }
 
-  get viewer(): Viewer {
-    return this.ctx.viewer;
-  }
+  readonly tabs = {
+    openQuery: runQueryInNewTab,
+  };
 
   get pluginId(): string {
     return this.ctx.pluginId;
   }
 
-  // Register a new track in this context.
-  // All tracks registered through this method are removed when this context is
-  // destroyed, i.e. when the trace is unloaded.
-  registerTrack(trackDesc: TrackDescriptor): void {
-    // Silently ignore if context is dead.
-    if (!this.alive) return;
+  readonly tracks = {
+    registerTrack: (trackDesc: TrackDescriptor) => {
+      // Silently ignore if context is dead.
+      if (!this.alive) return;
+      this.trackRegistry.set(trackDesc.uri, trackDesc);
+      this.trash.addCallback(() => this.trackRegistry.delete(trackDesc.uri));
+    },
 
-    this.trackRegistry.set(trackDesc.uri, trackDesc);
-    this.trash.addCallback(() => this.trackRegistry.delete(trackDesc.uri));
-  }
+    pin(predicate: TrackPredicate) {
+      const tracks = Object.values(globals.state.tracks);
+      for (const track of tracks) {
+        const tags = {
+          name: track.name,
+        };
+        if (predicate(tags) && !isPinned(track.key)) {
+          globals.dispatch(Actions.toggleTrackPinned({
+            trackKey: track.key,
+          }));
+        }
+      }
+    },
 
-  addDefaultTrack(track: TrackRef): void {
-    // Silently ignore if context is dead.
-    if (!this.alive) return;
+    unpin(predicate: TrackPredicate) {
+      const tracks = Object.values(globals.state.tracks);
+      for (const track of tracks) {
+        const tags = {
+          name: track.name,
+        };
+        if (predicate(tags) && isPinned(track.key)) {
+          globals.dispatch(Actions.toggleTrackPinned({
+            trackKey: track.key,
+          }));
+        }
+      }
+    },
 
-    this.defaultTracks.add(track);
-    this.trash.addCallback(() => this.defaultTracks.delete(track));
-  }
+    addDefaultTrack:
+        (track: TrackRef) => {
+          this.defaultTracks.add(track);
+          this.trash.addCallback(() => this.defaultTracks.delete(track));
+        },
 
-  registerStaticTrack(track: TrackDescriptor&TrackRef): void {
-    this.registerTrack(track);
+    registerStaticTrack(track: TrackDescriptor&TrackRef):
+        void {
+          this.registerTrack(track);
 
-    // TODO(stevegolton): Once we've sorted out track_decider, we should also
-    // add this track to the default track list here. E.g.
-    // this.addDefaultTrack({
-    //   uri: trackDetails.uri,
-    //   displayName: trackDetails.displayName,
-    //   sortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-    // });
-  }
+          // TODO(stevegolton): Once we've sorted out track_decider, we should
+          // also add this track to the suggested track list here. E.g.
+          // this.suggestTrack({
+          //   uri: trackDetails.uri,
+          //   displayName: trackDetails.displayName,
+          //   sortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+          // });
+        },
+  };
 
   dispose(): void {
     this.trash.dispose();
@@ -162,6 +216,10 @@ class TracePluginContextImpl implements PluginContextTrace, Disposable {
     // Return proxy store for this plugin
     return globalStore.createProxy<T>(['plugins', this.pluginId]);
   }
+}
+
+function isPinned(trackId: string): boolean {
+  return globals.state.pinnedTracks.includes(trackId);
 }
 
 // 'Static' registry of all known plugins.
@@ -209,7 +267,7 @@ export class PluginManager {
     this.plugins = new Map();
   }
 
-  activatePlugin(id: string, viewer: ViewerImpl): void {
+  activatePlugin(id: string): void {
     if (this.isActive(id)) {
       return;
     }
@@ -217,9 +275,7 @@ export class PluginManager {
     const pluginInfo = this.registry.get(id);
     const plugin = makePlugin(pluginInfo);
 
-    const viewerProxy = viewer.getProxy(id);
-    const context =
-        new PluginContextImpl(id, viewerProxy, this.commandRegistry);
+    const context = new PluginContextImpl(id, this.commandRegistry);
 
     plugin.onActivate && plugin.onActivate(context);
 
