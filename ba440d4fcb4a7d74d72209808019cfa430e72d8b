@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e26531_17beb297",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2062708
+      },
+      "writtenOn": "2023-10-30T00:51:03Z",
+      "side": 1,
+      "message": "I have submitted a change to libc++ to remove the redundant include in `\u003cstring\u003e`: https://github.com/llvm/llvm-project/pull/70613",
+      "revId": "ba440d4fcb4a7d74d72209808019cfa430e72d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
