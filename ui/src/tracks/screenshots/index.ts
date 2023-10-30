@@ -14,6 +14,7 @@
 
 import {AddTrackArgs} from '../../common/actions';
 import {Engine} from '../../common/engine';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
@@ -48,7 +49,8 @@ class ScreenshotsTrack extends CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
     };
   }
 
-  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+  getDetailsPanel(_args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>):
+      CustomSqlDetailsPanelConfig {
     return {
       kind: ScreenshotTab.kind,
       config: {
