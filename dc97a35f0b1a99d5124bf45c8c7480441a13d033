@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfa094e_cee8772a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-10-30T11:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5c0beae_d58641f1",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4f89c0c_a0088984",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-10-30T11:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a731d16_c54a7fcb",
+      "range": {
+        "startLine": 22,
+        "startChar": 7,
+        "endLine": 22,
+        "endChar": 11
+      },
+      "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87b13345_53b26ae2",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-30T09:45:00Z",
       "side": 1,
       "message": "There is no need to specify `counter_` at the beginning of each column - it is implied",
+      "range": {
+        "startLine": 24,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6daa004c_9b6b7861",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-10-30T11:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87b13345_53b26ae2",
       "range": {
         "startLine": 24,
         "startChar": 24,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "353956c2_24de6194",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-10-30T11:56:29Z",
+      "side": 1,
+      "message": "\u003e Is this view going to be used often? \nI think yes.\n\n\u003eThe goal of the standard library was to provide tables/views which can be used for further aggregation. \u003eThe first table is definitely a good idea for stdlib, but the further two are not - if they are the end \u003egoal view, and not a substrate.\n\nFurther aggregation may not be necessary but I would like to use it with filter to get specific component frequency statistics.",
+      "parentUuid": "0635d31f_5a52ff83",
+      "range": {
+        "startLine": 70,
+        "startChar": 12,
+        "endLine": 70,
+        "endChar": 38
+      },
+      "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b46415a_93c808e4",
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "367f52ab_2210d98d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/dvfs.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-10-30T11:56:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b46415a_93c808e4",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 33
+      },
+      "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c9f0ebe_bfabbd78",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-10-30T09:45:00Z",
       "side": 1,
       "message": "INCLUDE PERFETTO MODULE android.dvfs; Here and below",
+      "range": {
+        "startLine": 880,
+        "startChar": 16,
+        "endLine": 880,
+        "endChar": 38
+      },
+      "revId": "dc97a35f0b1a99d5124bf45c8c7480441a13d033",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e056f7_07f1e11e",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/tests.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 880,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-10-30T11:56:29Z",
+      "side": 1,
+      "message": "Done. But I don\u0027t know the difference. Basically, this CL is based on aosp/2651884.",
+      "parentUuid": "8c9f0ebe_bfabbd78",
       "range": {
         "startLine": 880,
         "startChar": 16,
