@@ -840,3 +840,47 @@ class AndroidStdlib(TestSuite):
         /system/bin/servicemanager (0x0)
         /system/bin/storaged (0x0)
         """))
+
+  def test_android_cpu_idle_stats(self):
+      return DiffTestBlueprint(
+          trace=TextProto(r"""
+          packet {
+            ftrace_events {
+              cpu: 0
+              event {
+                timestamp: 200001000001
+                pid: 2
+                clock_set_rate {
+                name : "bus_throughput"
+                state: 1014000
+                }
+              }
+              event {
+                timestamp: 200003000001
+                pid: 2
+                clock_set_rate {
+                  name: "bus_throughput"
+                  state: 553000
+                }
+              }
+              event {
+                timestamp: 200005000000
+                pid: 527
+                clock_set_rate {
+                  name: "bus_throughput"
+                  state: 553000
+                }
+              }
+            }
+            trusted_uid: 9999
+            trusted_packet_sequence_id: 2
+          }
+         """),
+         query="""
+         SELECT IMPORT('android.cpu_idle');
+         SELECT * FROM android_cpu_idle_stats;
+         """,
+         out=Csv("""
+         "cpu","idle_state","idle_count","idle_dur_ms","idle_pct","idle_avg_dur"
+         """))
+
