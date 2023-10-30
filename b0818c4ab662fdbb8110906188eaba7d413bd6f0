@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0a2db42_3b7c01ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-30T03:47:19Z",
+      "side": 1,
+      "message": "lgtm, thanks for the fix!",
+      "revId": "b0818c4ab662fdbb8110906188eaba7d413bd6f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9889759b_9f9c92cf",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6042,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-30T03:47:19Z",
+      "side": 1,
+      "message": "Since you need this in the following test too, how about extracing it into a WaitForReconnection() helper?",
+      "range": {
+        "startLine": 6042,
+        "startChar": 7,
+        "endLine": 6042,
+        "endChar": 18
+      },
+      "revId": "b0818c4ab662fdbb8110906188eaba7d413bd6f0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
