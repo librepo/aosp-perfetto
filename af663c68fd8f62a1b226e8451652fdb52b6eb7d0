@@ -52,6 +52,23 @@
       "parentUuid": "a99597cb_d236c28f",
       "revId": "af663c68fd8f62a1b226e8451652fdb52b6eb7d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46837d3b_4b794522",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-30T11:09:59Z",
+      "side": 1,
+      "message": "Thanks for the fix!\n\nSubmitting this to try and unblock the autoroller.",
+      "revId": "af663c68fd8f62a1b226e8451652fdb52b6eb7d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
