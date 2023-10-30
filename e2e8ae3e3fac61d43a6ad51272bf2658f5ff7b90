@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4633071_b6a35df3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-10-30T11:33:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8b0c758_e77d7da5",
+      "revId": "e2e8ae3e3fac61d43a6ad51272bf2658f5ff7b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37d72f3a_e00b6e28",
@@ -31,6 +49,24 @@
       "writtenOn": "2023-10-30T08:51:37Z",
       "side": 1,
       "message": "Do we still need this? (IIUC you removed the target.)",
+      "revId": "e2e8ae3e3fac61d43a6ad51272bf2658f5ff7b90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2db6beed_b8299d7c",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-10-30T11:33:28Z",
+      "side": 1,
+      "message": "yes, we don\u0027t need this. Removed.",
+      "parentUuid": "37d72f3a_e00b6e28",
       "revId": "e2e8ae3e3fac61d43a6ad51272bf2658f5ff7b90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
