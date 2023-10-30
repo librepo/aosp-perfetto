@@ -46,6 +46,7 @@
 #include "src/trace_processor/tables/slice_tables_py.h"
 #include "src/trace_processor/tables/trace_proto_tables_py.h"
 #include "src/trace_processor/tables/track_tables_py.h"
+#include "src/trace_processor/tables/v8_tables_py.h"
 #include "src/trace_processor/tables/winscope_tables_py.h"
 #include "src/trace_processor/types/variadic.h"
 #include "src/trace_processor/views/slice_views.h"
@@ -713,6 +714,37 @@ class TraceStorage {
     return &actual_frame_timeline_slice_table_;
   }
 
+  const tables::V8CodeTable& v8_code_table() const { return v8_code_table_; }
+  tables::V8CodeTable* mutable_v8_code_table() { return &v8_code_table_; }
+  const tables::V8FunctionTable& v8_function_table() const {
+    return v8_function_table_;
+  }
+  tables::V8FunctionTable* mutable_v8_function_table() {
+    return &v8_function_table_;
+  }
+  const tables::V8CodeDataTable& v8_code_data_table() const {
+    return v8_code_data_table_;
+  }
+  tables::V8CodeDataTable* mutable_v8_code_data_table() {
+    return &v8_code_data_table_;
+  }
+  const tables::V8IsolateTable& v8_isolate_table() const {
+    return v8_isolate_table_;
+  }
+  tables::V8IsolateTable* mutable_v8_isolate_table() {
+    return &v8_isolate_table_;
+  }
+  const tables::V8StackFrameTable& v8_stack_frame_table() const {
+    return v8_stack_frame_table_;
+  }
+  tables::V8StackFrameTable* mutable_v8_stack_frame_table() {
+    return &v8_stack_frame_table_;
+  }
+  const tables::V8ScriptTable& v8_script_table() const {
+    return v8_script_table_;
+  }
+  tables::V8ScriptTable* mutable_v8_script_table() { return &v8_script_table_; }
+
   const tables::SurfaceFlingerLayersSnapshotTable&
   surfaceflinger_layers_snapshot_table() const {
     return surfaceflinger_layers_snapshot_table_;
@@ -989,6 +1021,14 @@ class TraceStorage {
   tables::ActualFrameTimelineSliceTable actual_frame_timeline_slice_table_{
       &string_pool_, &slice_table_};
 
+  // V8 tables
+  tables::V8CodeTable v8_code_table_{&string_pool_};
+  tables::V8FunctionTable v8_function_table_{&string_pool_};
+  tables::V8CodeDataTable v8_code_data_table_{&string_pool_};
+  tables::V8IsolateTable v8_isolate_table_{&string_pool_};
+  tables::V8StackFrameTable v8_stack_frame_table_{&string_pool_};
+  tables::V8ScriptTable v8_script_table_{&string_pool_};
+
   // Winscope tables
   tables::SurfaceFlingerLayersSnapshotTable
       surfaceflinger_layers_snapshot_table_{&string_pool_};
@@ -1040,6 +1080,12 @@ struct std::hash<::perfetto::trace_processor::FrameId>
 template <>
 struct std::hash<::perfetto::trace_processor::tables::HeapGraphObjectTable::Id>
     : std::hash<::perfetto::trace_processor::BaseId> {};
+template <>
+struct std::hash<::perfetto::trace_processor::tables::V8CodeDataTable::Id>
+    : std::hash<::perfetto::trace_processor::BaseId> {};
+template <>
+struct std::hash<::perfetto::trace_processor::tables::V8ScriptTable::Id>
+    : std::hash<::perfetto::trace_processor::BaseId> {};
 
 template <>
 struct std::hash<
@@ -1085,6 +1131,39 @@ struct std::hash<
            std::hash<int64_t>{}(r.start) ^ std::hash<int64_t>{}(r.end) ^
            std::hash<int64_t>{}(r.load_bias) ^
            std::hash<::perfetto::trace_processor::StringId>{}(r.name);
+  }
+};
+
+template <>
+struct std::hash<::perfetto::trace_processor::tables::V8StackFrameTable::Row> {
+  using argument_type =
+      ::perfetto::trace_processor::tables::V8StackFrameTable::Row;
+  using result_type = size_t;
+
+  result_type operator()(const argument_type& r) const {
+    return std::hash<::perfetto::trace_processor::tables::
+                         StackProfileFrameTable::Id>{}(
+               r.stack_profile_frame_id) ^
+           std::hash<
+               ::perfetto::trace_processor::tables::V8CodeDataTable::Id>{}(
+               r.v8_code_data_id);
+  }
+};
+
+template <>
+struct std::hash<::perfetto::trace_processor::tables::V8FunctionTable::Row> {
+  using argument_type =
+      ::perfetto::trace_processor::tables::V8FunctionTable::Row;
+  using result_type = size_t;
+
+  result_type operator()(const argument_type& r) const {
+    return std::hash<std::optional<::perfetto::trace_processor::StringId>>{}(
+               r.name) ^
+           std::hash<std::optional<
+               ::perfetto::trace_processor::tables::V8ScriptTable::Id>>{}(
+               r.v8_script_id) ^
+           std::hash<std::optional<uint32_t>>{}(r.line) ^
+           std::hash<std::optional<uint32_t>>{}(r.column);
   }
 };
 

@@ -5107,6 +5107,155 @@ message ChromeEventBundle {
 
 // End of protos/perfetto/trace/chrome/chrome_trace_event.proto
 
+// Begin of protos/perfetto/trace/chrome/v8.proto
+
+// These are the protos for the V8 data source
+//
+// Currenlty most of the events related to code generation are covered, but we
+// plan to add more event in the future.enum
+//
+// All events are associated to a V8 isolate instance. There can be multiple
+// instances associated to a given thread, although this is rare.
+//
+// Generated code in V8 is allocated in the V8 heap (in a special executeable
+// section), this means that code can be garbage collected (when no longer used)
+// or can be moved around (e.g. during heap compactation). This means that a
+// given callsite might correspond to function `A` at one point in time and to
+// function `B` later on.
+// In addition V8 code has various levels of optimization, so a function might
+// have multiple associated code snippets.
+//
+// V8 does not track code deletion, so we have to indirectly infer it by
+// detecting code overlaps, if a newer code creation event overlaps with older
+// code we need to asume that the old code was deleted. Code moves are logged,
+// and there is an event to track those.
+
+// Represents a script that was compiled to generate code. Some V8 code is
+// generated out of scripts and will references a V8Script other types of code
+// will not (e.g. builtins)
+message V8Script {
+  optional uint64 iid = 1;
+  // Unique in a given isolate
+  optional int32 script_id = 2;
+
+  enum Kind {
+    KIND_UNKNOWN = 0;
+    KIND_JS_NORMAL = 1;
+    KIND_JS_EVAL = 2;
+    KIND_JS_MODULE = 3;
+    KIND_WASAM = 4;
+    KIND_JS_NATIVE = 5;
+    KIND_JS_EXTENSION = 6;
+    KIND_JS_INSPECTOR = 7;
+  }
+
+  optional Kind kind = 3;
+  optional string name = 4;
+  // Actual source of the script
+  optional bytes source = 5;
+}
+
+// V8 function:
+// - Corresponds to a SharedFunctionInfo for JavaScript functions
+// - This is also used for naming V8 builtins
+message V8Function {
+  enum Kind {
+    KIND_UNKNOWN = 0;
+    KIND_INTERNAL = 1;
+    // This is the function for the top level script
+    KIND_JS_SCRIPT = 2;
+    // This for any JS function
+    KIND_JS_FUNCTION = 3;
+  }
+
+  optional uint64 iid = 1;
+  optional uint64 name_iid = 2;
+
+  optional Kind kind = 3;
+  // Set if the function is type is one of KIND_JS_SCRIPT, KIND_JS_FUNCTION,
+  // KIND_JS_EVAL
+  optional uint64 script_iid = 4;
+  // Where in the script source this function is defined.
+  optional uint32 line_num = 5;
+  optional uint32 column_num = 6;
+}
+
+// A V8 Isolate instance. A V8 Isolate represents an isolated instance of the V8
+// engine.
+message V8Isolate {
+  optional uint64 iid = 1;
+
+  // Process this instance was created on.
+  optional uint32 pid = 2;
+  // Process unique isolate id.
+  optional int32 isolate_id = 3;
+
+  // A code range is a virtual memory cage that may contain executable code.
+  // Depending on the Isolate settings the Isolate might have one or not.
+  // See:
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/code-range.h
+  // If the isolate defines code range this will be tracked here.
+  message CodeRange {
+    optional uint64 base_address = 1;
+    optional uint64 size = 2;
+    // Used when short builtin calls are enabled, where embedded builtins are
+    // copied into the CodeRange so calls can be nearer.
+    optional uint64 embedded_blob_code_copy_start_address = 3;
+  }
+  optional CodeRange code_range = 4;
+  // The embedded blob holds code for built in functions that are precompiled in
+  // the V8 library.
+  optional uint64 embedded_blob_code_start_address = 5;
+  optional uint64 embedded_blob_code_size = 6;
+}
+
+// Some V8 code was loaded into memory and is ready to be executed.
+// Note that there is no unload event (V8 does not track this), if a later load
+// event overlaps with existing code we can assume the overlapped code was
+// unloaded.
+message V8CodeCreate {
+  optional uint64 isolate_iid = 1;
+  optional uint64 function_iid = 2;
+
+  // Type of code.
+  enum Kind {
+    KIND_UNKNOWN = 0;
+    KIND_BYTECODE_HANDLER = 1;
+    KIND_FOR_TESTING = 2;
+    KIND_BUILTIN = 3;
+    KIND_REGEXP = 4;
+    KIND_WASM_FUNCTION = 5;
+    KIND_WASM_TO_CAPI_FUNCTION = 6;
+    KIND_WASM_TO_JS_FUNCTION = 7;
+    KIND_JS_TO_WASM_FUNCTION = 8;
+    KIND_JS_TO_JS_FUNCTION = 9;
+    KIND_C_WASM_ENTRY = 10;
+    KIND_INTERPRETED_FUNCTION = 11;
+    KIND_BASELINE = 12;
+    KIND_MAGLEV = 13;
+    KIND_TURBOFAN = 14;
+  }
+  optional Kind kind = 3;
+
+  optional uint64 instruction_start = 4;
+  optional uint64 instruction_size_bytes = 5;
+  // Actual code (could be machine code, bytecode or ... depending on kind).
+  optional bytes instructions = 6;
+}
+
+// Move event for V8 code that was relocated in memory by V8's GC.
+message V8CodeMove {
+  optional uint64 isolate_iid = 1;
+
+  optional uint64 from_instruction_start_address = 2;
+  optional uint64 to_instruction_start_address = 3;
+  optional uint64 instruction_size_bytes = 4;
+  // Actual code (could be machine code, bytecode or ... depending on kind).
+  optional bytes to_instructions = 5;
+}
+
+// End of protos/perfetto/trace/chrome/v8.proto
+
 // Begin of protos/perfetto/trace/clock_snapshot.proto
 
 // A snapshot of clock readings to allow for trace alignment.
@@ -11310,7 +11459,7 @@ message EventName {
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 31.
+// Next id: 35.
 message InternedData {
   // TODO(eseckler): Replace iid fields inside interned messages with
   // map<iid, message> type fields in InternedData.
@@ -11374,6 +11523,11 @@ message InternedData {
 
   // Interned packet context for android.network_packets.
   repeated NetworkPacketContext packet_context = 30;
+
+  repeated V8Function v8_function = 31;
+  repeated InternedString v8_function_name = 32;
+  repeated V8Script v8_script = 33;
+  repeated V8Isolate v8_isolate = 34;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -13246,7 +13400,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 96.
+// Next id: 98.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -13368,6 +13522,9 @@ message TracePacket {
 
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;
+
+    V8CodeCreate v8_code_create = 96;
+    V8CodeMove v8_code_move = 97;
 
     // This field is only used for testing.
     // In previous versions of this proto this field had the id 268435455

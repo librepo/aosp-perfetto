@@ -607,6 +607,13 @@ TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
   RegisterStaticTable(storage->expected_frame_timeline_slice_table());
   RegisterStaticTable(storage->actual_frame_timeline_slice_table());
 
+  RegisterStaticTable(storage->v8_code_table());
+  RegisterStaticTable(storage->v8_function_table());
+  RegisterStaticTable(storage->v8_code_data_table());
+  RegisterStaticTable(storage->v8_isolate_table());
+  RegisterStaticTable(storage->v8_stack_frame_table());
+  RegisterStaticTable(storage->v8_script_table());
+
   RegisterStaticTable(storage->surfaceflinger_layers_snapshot_table());
   RegisterStaticTable(storage->surfaceflinger_layer_table());
   RegisterStaticTable(storage->surfaceflinger_transactions_table());
