@@ -46,6 +46,30 @@
       },
       "revId": "b832514d0813c29fc239cdfb16f6c4c779eacfb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea0a472e_3f42952f",
+        "filename": "test/trace_processor/diff_tests/parser/graphics/actual_frame_timeline_events.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-30T09:36:38Z",
+      "side": 1,
+      "message": "Those shorter files should have been inlined. Diff testing should be more similar to unittesting/integration testing than to comparing golden and it\u0027s an ongoing process to make this change. Editor of the test should not really use `--rebase`, we just don\u0027t want to deprecate this functionality just yet. Even this test - all lines should make sense and contribute something to understanding what the test is doing. \n\nIt\u0027s also strongly encouraged to use comments and create your own functions if it would increase test readability.",
+      "parentUuid": "970b881f_1c5cfec9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 101
+      },
+      "revId": "b832514d0813c29fc239cdfb16f6c4c779eacfb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
