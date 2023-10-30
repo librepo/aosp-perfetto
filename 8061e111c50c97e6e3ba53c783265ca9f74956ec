@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7156fd2b_ba335b7a",
+        "filename": "protos/perfetto/common/data_source_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-10-30T13:29:57Z",
+      "side": 1,
+      "message": "It would be nice to do the opposite, for consistency with the above flags (something like `handles_flush`), but I suppose we can\u0027t for backwards compatibility, right?",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "8061e111c50c97e6e3ba53c783265ca9f74956ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bd08eb9_7005bbec",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
