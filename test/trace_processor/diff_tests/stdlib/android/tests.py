@@ -1000,3 +1000,4 @@ class AndroidStdlib(TestSuite):
          "bus_throughput Frequency",553000.000000,2000000,50.000000
          "bus_throughput Frequency",1014000.000000,2000000,50.000000
          """))
+
