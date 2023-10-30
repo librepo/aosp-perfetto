@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_PERFETTO_SQL_ENGINE_PERFETTO_SQL_ENGINE_H_
 #define SRC_TRACE_PROCESSOR_PERFETTO_SQL_ENGINE_PERFETTO_SQL_ENGINE_H_
 
+#include <cstddef>
 #include <memory>
 #include <optional>
 
@@ -101,7 +102,7 @@ class PerfettoSqlEngine {
   base::Status RegisterStaticFunction(
       const char* name,
       int argc,
-      std::unique_ptr<typename Function::Context> ctx,
+      std::unique_ptr<typename Function::Context> ctx = nullptr,
       bool deterministic = true);
 
   // Registers a function with the prototype |prototype| which returns a value
@@ -141,6 +142,15 @@ class PerfettoSqlEngine {
     return modules_.Find(name);
   }
 
+  // Returns the count of all objects created as a result of using trace
+  // processor shell.
+  uint64_t RegisteredObjectsCount() {
+    return static_table_count_ + static_table_function_count_ +
+           static_function_count_ + runtime_function_count_ +
+           runtime_table_fn_states_.size() + runtime_tables_.size() +
+           macros_.size();
+  }
+
  private:
   base::StatusOr<SqlSource> ExecuteCreateFunction(
       const PerfettoSqlParser::CreateFunction&,
@@ -156,8 +166,21 @@ class PerfettoSqlEngine {
 
   base::Status ExecuteCreateMacro(const PerfettoSqlParser::CreateMacro&);
 
+  template <typename Function>
+  base::Status RegisterFunctionWithSqlite(
+      const char* name,
+      int argc,
+      std::unique_ptr<typename Function::Context> ctx = nullptr,
+      bool deterministic = true);
+
   std::unique_ptr<QueryCache> query_cache_;
   StringPool* pool_ = nullptr;
+
+  uint64_t static_table_count_ = 0;
+  uint64_t static_table_function_count_ = 0;
+  uint64_t static_function_count_ = 0;
+  uint64_t runtime_function_count_ = 0;
+
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTableFunction::State>>
       runtime_table_fn_states_;
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTable>> runtime_tables_;
@@ -232,6 +255,7 @@ base::Status PerfettoSqlEngine::RegisterStaticFunction(
     int argc,
     typename Function::Context* ctx,
     bool deterministic) {
+  static_function_count_++;
   return engine_->RegisterFunction(
       name, argc, perfetto_sql_internal::WrapSqlFunction<Function>, ctx,
       nullptr, deterministic);
@@ -239,6 +263,17 @@ base::Status PerfettoSqlEngine::RegisterStaticFunction(
 
 template <typename Function>
 base::Status PerfettoSqlEngine::RegisterStaticFunction(
+    const char* name,
+    int argc,
+    std::unique_ptr<typename Function::Context> user_data,
+    bool deterministic) {
+  static_function_count_++;
+  return RegisterFunctionWithSqlite<Function>(name, argc, std::move(user_data),
+                                              deterministic);
+}
+
+template <typename Function>
+base::Status PerfettoSqlEngine::RegisterFunctionWithSqlite(
     const char* name,
     int argc,
     std::unique_ptr<typename Function::Context> user_data,
