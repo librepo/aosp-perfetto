@@ -207,8 +207,19 @@ RangeOrBitVector NumericStorage::Search(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
-  if (is_sorted_)
+
+  if (is_sorted_ && op == FilterOp::kNe) {
+    RowMap::Range r = BinarySearchIntrinsic(FilterOp::kEq, value, range);
+    BitVector bv(r.start, true);
+    bv.Resize(r.end);
+    bv.Resize(range.end, true);
+    return RangeOrBitVector(std::move(bv));
+  }
+
+  if (is_sorted_) {
     return RangeOrBitVector(BinarySearchIntrinsic(op, value, range));
+  }
+
   return RangeOrBitVector(LinearSearchInternal(op, value, range));
 }
 
