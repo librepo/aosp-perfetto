@@ -70,6 +70,30 @@
       },
       "revId": "b832514d0813c29fc239cdfb16f6c4c779eacfb5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8b2669d_00938569",
+        "filename": "test/trace_processor/diff_tests/parser/graphics/actual_frame_timeline_events.out",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-10-30T22:20:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea0a472e_3f42952f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 101
+      },
+      "revId": "b832514d0813c29fc239cdfb16f6c4c779eacfb5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
