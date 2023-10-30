@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "465970e1_085f76f3",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18aeaeca_cd07d96e",
+      "range": {
+        "startLine": 28,
+        "startChar": 58,
+        "endLine": 28,
+        "endChar": 66
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ebc699d0_388166de",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d708838_37846831",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Not sure what you mean A is a function name added tics to make it clearer.",
+      "parentUuid": "ebc699d0_388166de",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f1a8fa2_59084d08",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 11
@@ -60,6 +108,30 @@
       "writtenOn": "2023-10-24T09:52:59Z",
       "side": 1,
       "message": "nit: upper case V8",
+      "range": {
+        "startLine": 66,
+        "startChar": 3,
+        "endLine": 66,
+        "endChar": 5
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b187cdaa_1622c8db",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f1a8fa2_59084d08",
       "range": {
         "startLine": 66,
         "startChar": 3,
@@ -116,6 +188,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98a8b520_9bec9e7a",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f00f960c_62e69c95",
+      "range": {
+        "startLine": 91,
+        "startChar": 26,
+        "endLine": 91,
+        "endChar": 78
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "525b3584_cf4062e7",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "139bde45_e430d04f",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 7
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "87c72e88_ea578293",
@@ -152,6 +272,54 @@
       "writtenOn": "2023-10-24T09:52:59Z",
       "side": 1,
       "message": "I\u0027d drop \"jit\" here since it can be any code.",
+      "range": {
+        "startLine": 119,
+        "startChar": 11,
+        "endLine": 119,
+        "endChar": 14
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3573fe1a_576ef421",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87c72e88_ea578293",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 10
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5350c2d8_7feac45f",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56ae846a_8679f632",
       "range": {
         "startLine": 119,
         "startChar": 11,
@@ -231,6 +399,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9bd716ec_0fcaf616",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b57cec8_cc045c31",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ba3eec_ad7ad437",
@@ -254,6 +446,53 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bbbc953_bc077c03",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ba3eec_ad7ad437",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d0e897_f88db72e",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Lalit, I have enums being stored as strings everywhere else. Is this the way to go? I was wondering if it would not be a bit better to have a V8CodeKindTable that maps ids to string representations. So we would store the enum int value instead of a string. That would give us a bit more of type safety and an easier way to query what the possible values for the enum are. thoughts?",
+      "range": {
+        "startLine": 61,
+        "startChar": 17,
+        "endLine": 61,
+        "endChar": 33
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "98507217_2e3cf48b",
@@ -267,6 +506,30 @@
       "writtenOn": "2023-10-19T10:48:48Z",
       "side": 1,
       "message": "Here and below: It\u0027s very misleading to have a Lookup function which inserts into the table IMO. Can we call this something which makes clear that it does insertions.",
+      "range": {
+        "startLine": 288,
+        "startChar": 27,
+        "endLine": 288,
+        "endChar": 42
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6e43a5_1934d684",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Mmmm, what is the opposite of intern? WDYT about ResolveV8Isolate? I have seen FindOrInsert used somewhere else, but we said Insert is misleading too and went with Intern.\n\nFindOrIntern is also kind of misleading given that we pass a iid in.",
+      "parentUuid": "98507217_2e3cf48b",
       "range": {
         "startLine": 288,
         "startChar": 27,
@@ -300,6 +563,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3696c1f2_6ccd8a61",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cccbed11_389572d0",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e493ea5_6994c886",
@@ -313,6 +600,30 @@
       "writtenOn": "2023-10-19T10:48:48Z",
       "side": 1,
       "message": "nit: please don\u0027t :: qualify anything: we don\u0027t do that in trace processor.",
+      "range": {
+        "startLine": 102,
+        "startChar": 25,
+        "endLine": 102,
+        "endChar": 37
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefad8c5_8bcc2335",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e493ea5_6994c886",
       "range": {
         "startLine": 102,
         "startChar": 25,
@@ -346,6 +657,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b0e20fd_83cdf053",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d51da0_7d3d4a90",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 20
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bebe4fb_0a29fde4",
@@ -359,6 +694,30 @@
       "writtenOn": "2023-10-24T10:04:10Z",
       "side": 1,
       "message": "nit: I guess this should be updated?",
+      "range": {
+        "startLine": 259,
+        "startChar": 7,
+        "endLine": 259,
+        "endChar": 21
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d64014_d12ec2c9",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "xD yes it should.",
+      "parentUuid": "0bebe4fb_0a29fde4",
       "range": {
         "startLine": 259,
         "startChar": 7,

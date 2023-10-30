@@ -230,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3778b79_552c437b",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a945e1ad_43d61c8e",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 24
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e080dc9a_c74c49fd",
@@ -315,6 +339,30 @@
       "side": 1,
       "message": "- we could definitely change the isolate_id to start at 1\n- Given that the isolate is referenced from a lot of events it would have been nice to just be able to use the isolate\u0027s address or the isolate_id without having to do a further lookup.",
       "parentUuid": "d474535e_8faba1aa",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39e6d29e_ed1c9c9b",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "We could do the change in the coming V8 fixes. As of lookups this here is the ingestion proto. So it does not matter. If you are referring to making the V8IsolateTable:Id \u003d\u003d isolate_id that will sadly not work. The table Ids must start at 0 and have consecutive incremental values (implementation wise the rows are stored in a \"vector\" like structure and having such id makes lookups super fast), I like to think of V8IsolateTable:Id more like a RowId really (not sure why that name was not chosen instead)",
+      "parentUuid": "32ffede2_fff0bdb6",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -480,6 +528,30 @@
       "side": 1,
       "message": "Yeah, maybe we could refactor it that way, not sure it\u0027s fully worth it if we only do this once per isolate though.",
       "parentUuid": "33f06a76_0ec331ee",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b60f5c_53824301",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "I meant to send the function names and offsets here instead of separate V8CodeCreate events",
+      "parentUuid": "fdb7ab4c_c1555daa",
       "range": {
         "startLine": 65,
         "startChar": 18,
@@ -998,6 +1070,30 @@
       "writtenOn": "2023-10-05T11:03:36Z",
       "side": 1,
       "message": "Should we mention that this might not be precise?\nMaybe `max_alive_ts` or so?\n\nObject addresses might not get reused immediately, so there will be a time where the logging doesn\u0027t give you any clue whether a CodeObject os alive or not.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 65
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe2d1c61_803f6d3b",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-10-30T12:36:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae2fc301_f74a3101",
       "range": {
         "startLine": 177,
         "startChar": 0,
