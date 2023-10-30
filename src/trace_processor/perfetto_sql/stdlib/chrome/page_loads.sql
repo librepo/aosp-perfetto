@@ -20,27 +20,29 @@
 INCLUDE PERFETTO MODULE common.slices;
 
 -- Chrome page loads, including associated high-level metrics and properties.
---
--- @column navigation_id             ID of the navigation associated with the
---                                   page load (i.e. the cross-document
---                                   navigation in primary main frame which
---                                   created this page's main document). Also
---                                   note that navigation_id is specific to a
---                                   given Chrome browser process, and not
---                                   globally unique.
--- @column navigation_start_ts       Timestamp of the start of navigation.
--- @column fcp                       Duration between the navigation start and
---                                   the first contentful paint event
---                                   (web.dev/fcp).
--- @column fcp_ts                    Timestamp of the first contentful paint.
--- @column lcp                       Duration between the navigation start and
---                                   the largest contentful paint event
---                                   (web.dev/lcp).
--- @column lcp_ts                    Timestamp of the largest contentful paint.
--- @column url                       URL at the page load event.
--- @column browser_upid              The unique process id (upid) of the browser
---                                   process where the page load occurred.
-CREATE PERFETTO TABLE chrome_page_loads AS
+CREATE PERFETTO TABLE chrome_page_loads(
+  -- ID of the navigation associated with the page load (i.e. the cross-document
+  -- navigation in primary main frame which created this page's main document).
+  -- Also note that navigation_id is specific to a given Chrome browser process,
+  -- and not globally unique.
+  navigation_id INT,
+  -- Timestamp of the start of navigation.
+  navigation_start_ts INT,
+  -- Duration between the navigation start and the first contentful paint event
+  -- (web.dev/fcp).
+  fcp INT,
+  -- Timestamp of the first contentful paint.
+  fcp_ts INT,
+  -- Duration between the navigation start and the largest contentful paint event
+  -- (web.dev/lcp).
+  lcp INT,
+  -- Timestamp of the largest contentful paint.
+  lcp_ts INT,
+  -- URL at the page load event.
+  url STRING,
+  -- The unique process id (upid) of the browser process where the page load occurred.
+  browser_upid INT
+) AS
 WITH fcp AS (
   SELECT
     ts,
