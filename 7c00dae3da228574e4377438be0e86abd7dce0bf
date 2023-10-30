@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "399940a5_0793ebc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-30T14:31:29Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7c00dae3da228574e4377438be0e86abd7dce0bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c185887e_eb5a5c5e",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Breaking down an instant event doesn\u0027t make much sense (as there is nothing to break down) and we do not render the subtree to avoid the visual noise, so I think we can do the same here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/frontend/slice_details.ts;l\u003d98;drc\u003da6d4c8f3ab3760fef240e332707cb6ca61b2b3e9",
       "parentUuid": "c185887e_eb5a5c5e",
+      "range": {
+        "startLine": 251,
+        "startChar": 20,
+        "endLine": 251,
+        "endChar": 21
+      },
+      "revId": "7c00dae3da228574e4377438be0e86abd7dce0bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60290ee5_4a5f4f31",
+        "filename": "ui/src/frontend/chrome_slice_details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-10-30T14:31:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "faa6d42d_5bc54f37",
       "range": {
         "startLine": 251,
         "startChar": 20,
