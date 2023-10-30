@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0f15e75_a6b39f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-10-30T09:57:09Z",
+      "side": 1,
+      "message": "Thanks for the review.\n\nI\u0027ll update the next CL in chain and prepare for manual rev to chromium for the incompatible change.",
+      "revId": "aa974c4a691e66d34fef79bd7e24eebdbd1a60c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
