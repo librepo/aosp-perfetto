@@ -758,6 +758,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c568aef_fa9b2eaf",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-10-30T12:26:27Z",
+      "side": 1,
+      "message": "Closing this comment - I have implemented two possible approaches here (currently WIP, will switch to in-review once we are happy with the approach).\n\n*aosp/2809573\n*aosp/2808074",
+      "parentUuid": "e02628dc_8c7b6e27",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 0
+      },
+      "revId": "c8ca723d3e207f0b0b9c8f1a787196ea26b2c26d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8ea01dc_a9ace26e",
