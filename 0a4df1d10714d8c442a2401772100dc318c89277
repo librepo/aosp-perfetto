@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32a8045b_fed5b245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-30T00:05:21Z",
+      "side": 1,
+      "message": "lgtm, thanks for the fix!",
+      "revId": "0a4df1d10714d8c442a2401772100dc318c89277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a3e939_0ff24ab1",
+        "filename": "src/tracing/internal/tracing_muxer_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1711,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-10-30T00:05:21Z",
+      "side": 1,
+      "message": "This could maybe use a comment like in the patch description to remind why we\u0027re checking this.",
+      "range": {
+        "startLine": 1711,
+        "startChar": 2,
+        "endLine": 1711,
+        "endChar": 4
+      },
+      "revId": "0a4df1d10714d8c442a2401772100dc318c89277",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
