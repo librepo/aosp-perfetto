@@ -22,6 +22,7 @@
 
 #include "perfetto/base/logging.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/null_term_string_view.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -132,19 +133,45 @@ struct IsNotNull {
   }
 };
 
+uint32_t LowerBoundIntrinsic(StringPool* pool,
+                             const StringPool::Id* data,
+                             NullTermStringView val,
+                             RowMap::Range search_range) {
+  Less comp{pool};
+  auto lower =
+      std::lower_bound(data + search_range.start, data + search_range.end, val,
+                       [comp](StringPool::Id id, NullTermStringView val) {
+                         return comp(id, val);
+                       });
+  return static_cast<uint32_t>(std::distance(data, lower));
+}
+
+uint32_t UpperBoundIntrinsic(StringPool* pool,
+                             const StringPool::Id* data,
+                             NullTermStringView val,
+                             RowMap::Range search_range) {
+  Greater comp{pool};
+  auto upper =
+      std::upper_bound(data + search_range.start, data + search_range.end, val,
+                       [comp](NullTermStringView val, StringPool::Id id) {
+                         return comp(id, val);
+                       });
+  return static_cast<uint32_t>(std::distance(data, upper));
+}
+
 }  // namespace
 
-RangeOrBitVector StringStorage::Search(FilterOp op,
-                                       SqlValue sql_val,
-                                       RowMap::Range range) const {
+BitVector StringStorage::LinearSearchInternal(FilterOp op,
+                                              SqlValue sql_val,
+                                              RowMap::Range range) const {
   if (sql_val.is_null() &&
       (op != FilterOp::kIsNotNull && op != FilterOp::kIsNull)) {
-    return RangeOrBitVector(Range());
+    return BitVector();
   }
 
   if (sql_val.type != SqlValue::kString &&
       (op == FilterOp::kGlob || op == FilterOp::kRegex)) {
-    return RangeOrBitVector(Range());
+    return BitVector();
   }
 
   StringPool::Id val =
@@ -153,7 +180,7 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
           : string_pool_->InternString(base::StringView(sql_val.AsString()));
   const StringPool::Id* start = data_ + range.start;
   PERFETTO_TP_TRACE(
-      metatrace::Category::DB, "StringStorage::Search",
+      metatrace::Category::DB, "StringStorage::LinearSearch",
       [range, op, &sql_val](metatrace::Record* r) {
         r->AddArg("Start", std::to_string(range.start));
         r->AddArg("End", std::to_string(range.end));
@@ -240,14 +267,14 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
       utils::LinearSearchWithComparator(val, start, IsNotNull(), builder);
   }
 
-  return RangeOrBitVector(std::move(builder).Build());
+  return std::move(builder).Build();
 }
 
-RangeOrBitVector StringStorage::IndexSearch(FilterOp op,
-                                            SqlValue sql_val,
-                                            uint32_t* indices,
-                                            uint32_t indices_size,
-                                            bool) const {
+RangeOrBitVector StringStorage::IndexSearchInternal(FilterOp op,
+                                                    SqlValue sql_val,
+                                                    uint32_t* indices,
+                                                    uint32_t indices_size,
+                                                    bool) const {
   if (sql_val.is_null() &&
       (op != FilterOp::kIsNotNull && op != FilterOp::kIsNull)) {
     return RangeOrBitVector(Range());
@@ -323,6 +350,62 @@ RangeOrBitVector StringStorage::IndexSearch(FilterOp op,
   }
 
   return RangeOrBitVector(std::move(builder).Build());
+}
+
+RowMap::Range StringStorage::BinarySearchIntrinsic(
+    FilterOp op,
+    SqlValue sql_val,
+    RowMap::Range search_range) const {
+  if (sql_val.is_null() &&
+      (op != FilterOp::kIsNotNull && op != FilterOp::kIsNull)) {
+    return Range();
+  }
+
+  if (sql_val.type != SqlValue::kString &&
+      (op == FilterOp::kGlob || op == FilterOp::kRegex)) {
+    return Range();
+  }
+
+  if (op == FilterOp::kIsNotNull)
+    return search_range;
+
+  StringPool::Id val =
+      (op == FilterOp::kIsNull || op == FilterOp::kIsNotNull)
+          ? StringPool::Id::Null()
+          : string_pool_->InternString(base::StringView(sql_val.AsString()));
+  NullTermStringView val_str = string_pool_->Get(val);
+
+  switch (op) {
+    case FilterOp::kEq:
+      return RowMap::Range(
+          LowerBoundIntrinsic(string_pool_, data_, val_str, search_range),
+          UpperBoundIntrinsic(string_pool_, data_, val_str, search_range));
+    case FilterOp::kLe: {
+      return RowMap::Range(
+          search_range.start,
+          UpperBoundIntrinsic(string_pool_, data_, val_str, search_range));
+    }
+    case FilterOp::kLt:
+      return RowMap::Range(
+          search_range.start,
+          LowerBoundIntrinsic(string_pool_, data_, val_str, search_range));
+    case FilterOp::kGe:
+      return RowMap::Range(
+          LowerBoundIntrinsic(string_pool_, data_, val_str, search_range),
+          search_range.end);
+    case FilterOp::kGt:
+      return RowMap::Range(
+          UpperBoundIntrinsic(string_pool_, data_, val_str, search_range),
+          search_range.end);
+
+    case FilterOp::kNe:
+    case FilterOp::kIsNull:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+      return RowMap::Range();
+  }
+  return RowMap::Range();
 }
 
 RowMap::Range StringStorage::BinarySearchExtrinsic(FilterOp,
