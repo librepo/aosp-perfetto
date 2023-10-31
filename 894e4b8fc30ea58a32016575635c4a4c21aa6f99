@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c102f0fe_5c546abc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T13:47:35Z",
+      "side": 1,
+      "message": "Instead of putting this in the android module, can we create a new linux module for this? Nothing here is particularily specific to Android really and can be applied even to normal Linux systems",
+      "range": {
+        "startLine": 23,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "894e4b8fc30ea58a32016575635c4a4c21aa6f99",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
