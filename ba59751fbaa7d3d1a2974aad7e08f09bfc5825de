@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed1c731d_9863fcc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2023-10-31T00:33:46Z",
+      "side": 1,
+      "message": "I found a way to get debug tracks working from the plugin. If you\u0027d rather have me wait until the official API is available, I\u0027m not in a rush.",
+      "revId": "ba59751fbaa7d3d1a2974aad7e08f09bfc5825de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
