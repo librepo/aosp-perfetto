@@ -237,6 +237,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9393ad0c_144295d3",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T15:01:16Z",
+      "side": 1,
+      "message": "Ahh I see. it\u0027s fine honestly let\u0027s not over-complicate this.",
+      "parentUuid": "676dcf0a_fed7d20e",
+      "range": {
+        "startLine": 327,
+        "startChar": 32,
+        "endLine": 327,
+        "endChar": 35
+      },
+      "revId": "6ee192851d3ac351b6b5f0a0e2da3b9479e8a3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fddab05c_a28a0aa9",
