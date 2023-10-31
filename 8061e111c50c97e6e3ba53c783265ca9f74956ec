@@ -90,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d717ec15_58b1cddb",
+        "filename": "protos/perfetto/common/data_source_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T22:43:34Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s the reason why I did it negative. THe default must be false. And we don\u0027t support other default\u003dtrue (it has too many subtle implications across the stack)",
+      "parentUuid": "7156fd2b_ba335b7a",
+      "range": {
+        "startLine": 61,
+        "startChar": 16,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "8061e111c50c97e6e3ba53c783265ca9f74956ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0bd08eb9_7005bbec",
         "filename": "src/tracing/core/tracing_service_impl.cc",
         "patchSetId": 1
