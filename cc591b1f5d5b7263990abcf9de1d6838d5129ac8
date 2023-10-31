@@ -1245,6 +1245,30 @@
       },
       "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e959e8d9_e0f244f1",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-31T13:53:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0bfe628a_3c437aa7",
+      "range": {
+        "startLine": 194,
+        "startChar": 16,
+        "endLine": 194,
+        "endChar": 40
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
