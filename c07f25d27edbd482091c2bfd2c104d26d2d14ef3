@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c76e252_ef38fef9",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-31T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75cffd9d_d64b7177",
+      "range": {
+        "startLine": 187,
+        "startChar": 11,
+        "endLine": 187,
+        "endChar": 32
+      },
+      "revId": "c07f25d27edbd482091c2bfd2c104d26d2d14ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c15492cf_c7687244",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-31T13:43:38Z",
       "side": 1,
       "message": "RegisterMetric does not use engine_ except for adding the list of metrics to the trace_metrics table. We should separate that the same way the metric proto functions are separated.",
+      "range": {
+        "startLine": 900,
+        "startChar": 64,
+        "endLine": 912,
+        "endChar": 3
+      },
+      "revId": "c07f25d27edbd482091c2bfd2c104d26d2d14ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc45ff74_9634d5a0",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 912,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-31T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c15492cf_c7687244",
       "range": {
         "startLine": 900,
         "startChar": 64,

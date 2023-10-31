@@ -118,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9873762d_d3a3dc55",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-31T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a6b6a39_147b039b",
+      "range": {
+        "startLine": 633,
+        "startChar": 25,
+        "endLine": 633,
+        "endChar": 46
+      },
+      "revId": "41d71c54dc98ee1fd98541554d1a735b81478dd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac6f6f91_d391ba30",
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "Where should it be? it\u0027s registering the metric with engine_",
       "parentUuid": "ac6f6f91_d391ba30",
+      "range": {
+        "startLine": 884,
+        "startChar": 66,
+        "endLine": 894,
+        "endChar": 3
+      },
+      "revId": "41d71c54dc98ee1fd98541554d1a735b81478dd7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4dd1f5c8_a514f66d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-31T14:25:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f498ed_16db15b1",
       "range": {
         "startLine": 884,
         "startChar": 66,
