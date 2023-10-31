@@ -373,6 +373,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81be0ba4_26e7462e",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-31T10:13:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "39e6d29e_ed1c9c9b",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b3a1af0_0160ee88",
@@ -552,6 +576,30 @@
       "side": 1,
       "message": "I meant to send the function names and offsets here instead of separate V8CodeCreate events",
       "parentUuid": "fdb7ab4c_c1555daa",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 46
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22159a62_fbbf4b38",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-31T10:13:54Z",
+      "side": 1,
+      "message": "Would this be much more efficient? Since we definitely need the V8CodeCreate events later on as well.\n\nWould there be a way to just send a single (batched?) trace with nested V8CodeCreate events basically?",
+      "parentUuid": "e7b60f5c_53824301",
       "range": {
         "startLine": 65,
         "startChar": 18,
@@ -1052,6 +1100,30 @@
         "startChar": 17,
         "endLine": 122,
         "endChar": 40
+      },
+      "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f5d8f9_b893f986",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2023-10-31T10:13:54Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a1d7f7cd_38ad0c6f",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 45
       },
       "revId": "cc591b1f5d5b7263990abcf9de1d6838d5129ac8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
