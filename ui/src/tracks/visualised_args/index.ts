@@ -107,9 +107,8 @@ export class VisualisedArgsTrack extends ChromeSliceTrack {
 
 class VisualisedArgsPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
-    ctx.registerTrack({
+    ctx.tracks.registerTrack({
       uri: VISUALISED_ARGS_SLICE_TRACK_URI,
       tags: {
         metric: true,  // TODO(stevegolton): Is this track really a metric?

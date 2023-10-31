@@ -32,35 +32,6 @@ export {
   STR_NULL,
 } from '../trace_processor/query_result';
 
-
-// An imperative API for plugins to change the UI.
-export interface Viewer {
-  // Control of the sidebar.
-  sidebar: {
-    // Show the sidebar.
-    show(): void;
-    // Hide the sidebar.
-    hide(): void;
-    // Returns true if the sidebar is visble.
-    isVisible(): boolean;
-  }
-
-  // Tracks
-  tracks: {
-    pin(predicate: TrackPredicate): void;
-    unpin(predicate: TrackPredicate): void;
-  }
-
-  // Control over the bottom details pane.
-  tabs: {
-    // Creates a new tab running the provided query.
-    openQuery(query: string, title: string): void;
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  commands: {run(name: string, ...args: any[]): void;}
-}
-
 export interface Command {
   // A unique id for this command.
   id: string;
@@ -118,11 +89,26 @@ export interface PluginContext {
   // The unique ID for this plugin.
   readonly pluginId: string;
 
-  // The viewer API, used to interface with Perfetto.
-  readonly viewer: Viewer;
+  // Control of the sidebar.
+  sidebar: {
+    // Show the sidebar.
+    show(): void;
 
-  // Add a command.
-  addCommand(command: Command): void;
+    // Hide the sidebar.
+    hide(): void;
+
+    // Returns true if the sidebar is visible.
+    isVisible(): boolean;
+  }
+
+  commands: {
+    // Register a command which can be called from the command palette.
+    addCommand(command: Command): void;
+
+    // Run a command using its ID, optionally passing some args.
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    run(id: string, ...args: any[]): void;
+  }
 }
 
 export type Migrate<State> = (init: unknown) => State;
@@ -166,7 +152,7 @@ export interface TrackDescriptor {
   // A unique identifier for this track.
   uri: string;
 
-  // A factory function returning a track object.
+  // A factory function returning the track object.
   track: (ctx: TrackContext) => Track;
 
   // The track "kind", used by various subsystems e.g. aggregation controllers.
@@ -230,23 +216,38 @@ export enum PrimaryTrackSortKey {
 export interface PluginContextTrace extends PluginContext {
   readonly engine: EngineProxy;
 
-  // Register a new track against a unique key known as a URI.
-  // Once a track is registered it can be referenced multiple times on the
-  // timeline.
-  registerTrack(trackDesc: TrackDescriptor): void;
+  tracks: {
 
-  // Add a new entry to the pool of default tracks. Default tracks are a list of
-  // track references that describe the list of tracks that should be added to
-  // the main timeline on startup.
-  // Default tracks are only used when a trace is first loaded, not when loading
-  // from a permalink, where the existing list of tracks from the shared state
-  // is used instead.
-  addDefaultTrack(track: TrackRef): void;
+    // Pin all track that match a predicate.
+    pin(predicate: TrackPredicate): void;
 
-  // Simultaneously register a track and add it as a default track in one go.
-  // This is simply a helper which calls registerTrack() then addDefaultTrack()
-  // with the same URI.
-  registerStaticTrack(track: TrackDescriptor&TrackRef): void;
+    // Unpin all tracks that match a predicate.
+    unpin(predicate: TrackPredicate): void;
+
+    // Register a new track against a unique key known as a URI.
+    // Once a track is registered it can be referenced multiple times on the
+    // timeline with different params to allow customising each instance.
+    registerTrack(trackDesc: TrackDescriptor): void;
+
+    // Add a new entry to the pool of default tracks. Default tracks are a list
+    // of track references that describe the list of tracks that should be added
+    // to the main timeline on startup.
+    // Default tracks are only used when a trace is first loaded, not when
+    // loading from a permalink, where the existing list of tracks from the
+    // shared state is used instead.
+    addDefaultTrack(track: TrackRef): void;
+
+    // Simultaneously register a track and add it as a default track in one go.
+    // This is simply a helper which calls registerTrack() and addDefaultTrack()
+    // with the same URI.
+    registerStaticTrack(track: TrackDescriptor&TrackRef): void;
+  }
+
+  // Control over the bottom details pane.
+  tabs: {
+    // Creates a new tab running the provided query.
+    openQuery(query: string, title: string): void;
+  }
 
   // Create a store mounted over the top of this plugin's persistent state.
   mountStore<T>(migrate: Migrate<T>): Store<T>;
