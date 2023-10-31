@@ -22,6 +22,30 @@
       },
       "revId": "97679cb6f9dc263f44f03cae04edc9c32fa613dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d876cdd5_2178af74",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu_idle.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-10-31T14:50:05Z",
+      "side": 1,
+      "message": "Percentage of non suspend time (C-states + P-states).\n\nUpdated the comment",
+      "parentUuid": "c24c0704_08f0f620",
+      "range": {
+        "startLine": 72,
+        "startChar": 73,
+        "endLine": 72,
+        "endChar": 80
+      },
+      "revId": "97679cb6f9dc263f44f03cae04edc9c32fa613dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
