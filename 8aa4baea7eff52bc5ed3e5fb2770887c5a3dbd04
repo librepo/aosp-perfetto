@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4aa80bff_23530ec3",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-31T13:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9250dc57_f8906ed6",
+      "range": {
+        "startLine": 211,
+        "startChar": 20,
+        "endLine": 211,
+        "endChar": 39
+      },
+      "revId": "8aa4baea7eff52bc5ed3e5fb2770887c5a3dbd04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed5eda63_fed3e6e1",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-30T17:06:03Z",
       "side": 1,
       "message": "Can you move this inside the IsSorted branch?",
+      "range": {
+        "startLine": 210,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "8aa4baea7eff52bc5ed3e5fb2770887c5a3dbd04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afaf3a0f_a6d43cc6",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-31T13:40:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed5eda63_fed3e6e1",
       "range": {
         "startLine": 210,
         "startChar": 0,
