@@ -29,11 +29,11 @@ class DebugTrackPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
-    ctx.registerTrack({
+    ctx.tracks.registerTrack({
       uri: DEBUG_SLICE_TRACK_URI,
       track: ({trackKey}) => new DebugTrackV2(ctx.engine, trackKey),
     });
-    ctx.registerTrack({
+    ctx.tracks.registerTrack({
       uri: DEBUG_COUNTER_TRACK_URI,
       track: ({trackKey}) => new DebugCounterTrack(ctx.engine, trackKey),
     });

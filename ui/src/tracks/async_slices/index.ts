@@ -206,7 +206,7 @@ class AsyncSlicePlugin implements Plugin {
       //   scrollJankRendered = true;
       // }
 
-      ctx.registerStaticTrack({
+      ctx.tracks.registerStaticTrack({
         uri: `perfetto.AsyncSlices#${rawName}`,
         displayName,
         trackIds,
@@ -274,7 +274,7 @@ class AsyncSlicePlugin implements Plugin {
       const displayName =
           getTrackName({name: trackName, upid, pid, processName, kind});
 
-      ctx.registerStaticTrack({
+      ctx.tracks.registerStaticTrack({
         uri: `perfetto.AsyncSlices#process.${pid}${rawTrackIds}`,
         displayName,
         trackIds,

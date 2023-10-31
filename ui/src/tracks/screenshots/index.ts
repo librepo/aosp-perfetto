@@ -84,7 +84,7 @@ class ScreenshotsPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
-    ctx.registerStaticTrack({
+    ctx.tracks.registerStaticTrack({
       uri: 'perfetto.Screenshots',
       displayName: 'Screenshots',
       kind: ScreenshotsTrack.kind,

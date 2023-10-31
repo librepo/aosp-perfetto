@@ -86,7 +86,7 @@ export function addCriticalUserInteractionTrack() {
 
 class CriticalUserInteractionPlugin implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
-    ctx.registerStaticTrack({
+    ctx.tracks.registerStaticTrack({
       uri: CriticalUserInteractionTrack.kind,
       kind: CriticalUserInteractionTrack.kind,
       displayName: 'Chrome Interactions',
@@ -96,7 +96,7 @@ class CriticalUserInteractionPlugin implements Plugin {
   }
 
   onActivate(ctx: PluginContext): void {
-    ctx.addCommand({
+    ctx.commands.addCommand({
       id: 'perfetto.CriticalUserInteraction.AddInteractionTrack',
       name: 'Add Chrome Interactions track',
       callback: () => addCriticalUserInteractionTrack(),
