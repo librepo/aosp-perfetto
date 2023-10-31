@@ -215,6 +215,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "676dcf0a_fed7d20e",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 4
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-10-31T04:42:33Z",
+      "side": 1,
+      "message": "Sorry, should have been `Union[List[str], GlobList[str]]` in the type annotation 😊",
+      "parentUuid": "93189525_3cd0293e",
+      "range": {
+        "startLine": 327,
+        "startChar": 32,
+        "endLine": 327,
+        "endChar": 35
+      },
+      "revId": "6ee192851d3ac351b6b5f0a0e2da3b9479e8a3e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fddab05c_a28a0aa9",
         "filename": "tools/gen_bazel",
         "patchSetId": 4
