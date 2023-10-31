@@ -22,6 +22,7 @@
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/storage/storage.h"
 #include "src/trace_processor/db/storage/types.h"
+#include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -32,18 +33,51 @@ class StringStorage final : public Storage {
  public:
   StringStorage(StringPool* string_pool,
                 const StringPool::Id* data,
-                uint32_t data_size)
-      : data_(data), size_(data_size), string_pool_(string_pool) {}
+                uint32_t data_size,
+                bool is_sorted = false)
+      : data_(data),
+        size_(data_size),
+        string_pool_(string_pool),
+        is_sorted_(is_sorted) {}
 
   RangeOrBitVector Search(FilterOp op,
                           SqlValue value,
-                          RowMap::Range range) const override;
+                          RowMap::Range range) const override {
+    PERFETTO_TP_TRACE(metatrace::Category::DB, "StringStorage::LinearSearch",
+                      [&range, op](metatrace::Record* r) {
+                        r->AddArg("Start", std::to_string(range.start));
+                        r->AddArg("End", std::to_string(range.end));
+                        r->AddArg("Op",
+                                  std::to_string(static_cast<uint32_t>(op)));
+                      });
+
+    if (is_sorted_) {
+      if (op != FilterOp::kNe) {
+        return RangeOrBitVector(BinarySearchIntrinsic(op, value, range));
+      }
+      // Not equal is a special operation on binary search, as it doesn't define
+      // a range, and rather just `not` range returned with `equal` operation.
+      RowMap::Range r = BinarySearchIntrinsic(FilterOp::kEq, value, range);
+      BitVector bv(r.start, true);
+      bv.Resize(r.end);
+      bv.Resize(range.end, true);
+      return RangeOrBitVector(std::move(bv));
+    }
+    return RangeOrBitVector(LinearSearchInternal(op, value, range));
+  }
 
   RangeOrBitVector IndexSearch(FilterOp op,
                                SqlValue value,
                                uint32_t* indices,
                                uint32_t indices_count,
-                               bool sorted = false) const override;
+                               bool sorted = false) const override {
+    if (sorted) {
+      return RangeOrBitVector(
+          BinarySearchExtrinsic(op, value, indices, indices_count));
+    }
+    return RangeOrBitVector(
+        IndexSearchInternal(op, value, indices, indices_count, sorted));
+  }
 
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 
@@ -52,17 +86,28 @@ class StringStorage final : public Storage {
   uint32_t size() const override { return size_; }
 
  private:
-  BitVector LinearSearch(FilterOp, SqlValue, RowMap::Range) const;
+  BitVector LinearSearchInternal(FilterOp, SqlValue, RowMap::Range) const;
+
+  RangeOrBitVector IndexSearchInternal(FilterOp op,
+                                       SqlValue sql_val,
+                                       uint32_t* indices,
+                                       uint32_t indices_size,
+                                       bool) const;
 
   RowMap::Range BinarySearchExtrinsic(FilterOp,
                                       SqlValue,
                                       uint32_t*,
                                       uint32_t) const;
 
+  RowMap::Range BinarySearchIntrinsic(FilterOp op,
+                                      SqlValue val,
+                                      RowMap::Range search_range) const;
+
   const StringPool::Id* data_ = nullptr;
   const uint32_t size_ = 0;
 
   StringPool* string_pool_ = nullptr;
+  const bool is_sorted_ = false;
 };
 
 }  // namespace storage
