@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620bcd92_4ca4acdc",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T12:28:55Z",
+      "side": 1,
+      "message": "Why are all of these prefixed with dump? Seems quite a change prefix? Can we change it to something more meaningful?",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab83015e_6a2bba93",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T12:28:55Z",
+      "side": 1,
+      "message": "Can we move this (and below) out of this file into a different file?",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad5a2bcd_b6b605e5",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T12:28:55Z",
+      "side": 1,
+      "message": "Can we use the format [1] function of SQLite here and below to make all of this more readable?\n\n[1] https://www.sqlite.org/lang_corefunc.html#format",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "841d82d9_f0937862",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T12:28:55Z",
+      "side": 1,
+      "message": "Can we move all of this out of this file?",
+      "range": {
+        "startLine": 655,
+        "startChar": 35,
+        "endLine": 805,
+        "endChar": 13
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
