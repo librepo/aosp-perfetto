@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2041c49_923f2156",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T18:18:25Z",
+      "side": 1,
+      "message": "should this be \u003d kDefaultMachineId?",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f18af0e7_824b2fe3",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T18:18:25Z",
+      "side": 1,
+      "message": "this needs update",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81bbfbc7_cb7610f5",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T18:18:25Z",
+      "side": 1,
+      "message": "cliffhanger 😊",
+      "range": {
+        "startLine": 61,
+        "startChar": 34,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54730752_5020e349",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 13478,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T18:18:25Z",
+      "side": 1,
+      "message": "Add a go/ link to your vm tracing doc (doesn\u0027t matter if it\u0027s not public, better than nothing)",
+      "range": {
+        "startLine": 13478,
+        "startChar": 11,
+        "endLine": 13478,
+        "endChar": 12
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55c17377_577954d9",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T18:18:25Z",
+      "side": 1,
+      "message": "I think in the case of inet6 you need to strip the square brackets also []",
+      "range": {
+        "startLine": 746,
+        "startChar": 21,
+        "endLine": 746,
+        "endChar": 27
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f4d974_157c4565",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T18:18:25Z",
+      "side": 1,
+      "message": "Putting this code here is too risky:\n - Makes testing harder and bugs harder to repro\n - This is not thread safe anf will misbehave if 2 threads call this\n \nI can see two options:\n\n1. DOn\u0027t use any map and return a hash here (without storing)\n2. Moving this code to some other layer in tracing/core or tracing/ipc where we can host the map in some instance (HostImpl or the like)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
