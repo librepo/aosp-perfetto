@@ -22,6 +22,53 @@
       },
       "revId": "3e127b7eec120ccba4cc6707f0847f267f081105",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc80c2a_8a3d935b",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T17:48:22Z",
+      "side": 1,
+      "message": "Discussed offline:\n- OnFLush is very recent\n- THe unlikely breakage is resolvable with a one line change\n\nI think it\u0027s fine as long as you add a comment.",
+      "parentUuid": "e9fa05f7_541786f4",
+      "range": {
+        "startLine": 457,
+        "startChar": 33,
+        "endLine": 457,
+        "endChar": 59
+      },
+      "revId": "3e127b7eec120ccba4cc6707f0847f267f081105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ae066de_388bace3",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T17:48:22Z",
+      "side": 1,
+      "message": "can we define these in the anon namepsace (it\u0027s fine to ahve a section just above the test).\nI think inner classes are really a GCC extension (which clang supports) but might break msvc.",
+      "range": {
+        "startLine": 4681,
+        "startChar": 0,
+        "endLine": 4687,
+        "endChar": 0
+      },
+      "revId": "3e127b7eec120ccba4cc6707f0847f267f081105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
