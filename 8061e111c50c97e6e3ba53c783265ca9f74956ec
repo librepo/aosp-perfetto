@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5df4b992_238a973b",
+        "filename": "protos/perfetto/common/data_source_descriptor.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T16:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9869911c_014ba06e",
+      "range": {
+        "startLine": 60,
+        "startChar": 33,
+        "endLine": 60,
+        "endChar": 34
+      },
+      "revId": "8061e111c50c97e6e3ba53c783265ca9f74956ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7156fd2b_ba335b7a",
@@ -87,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "121db41f_4a87112b",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1789,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T16:13:56Z",
+      "side": 1,
+      "message": "Ah right, need to get used to it. Done.",
+      "parentUuid": "0bd08eb9_7005bbec",
+      "range": {
+        "startLine": 1789,
+        "startChar": 19,
+        "endLine": 1789,
+        "endChar": 21
+      },
+      "revId": "8061e111c50c97e6e3ba53c783265ca9f74956ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e3c331e_ad71c754",
@@ -100,6 +148,30 @@
       "writtenOn": "2023-10-30T10:24:42Z",
       "side": 1,
       "message": "Nit: `/*no_flush\u003d*/`",
+      "range": {
+        "startLine": 2658,
+        "startChar": 67,
+        "endLine": 2658,
+        "endChar": 68
+      },
+      "revId": "8061e111c50c97e6e3ba53c783265ca9f74956ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b305c8e_99cbebff",
+        "filename": "src/tracing/core/tracing_service_impl_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2658,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-10-31T16:13:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3c331e_ad71c754",
       "range": {
         "startLine": 2658,
         "startChar": 67,
