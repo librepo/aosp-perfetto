@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b852dad2_7e2cffdc",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T13:52:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7d708838_37846831",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 51
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f1a8fa2_59084d08",
@@ -578,6 +602,30 @@
       "side": 1,
       "message": "Mmmm, what is the opposite of intern? WDYT about ResolveV8Isolate? I have seen FindOrInsert used somewhere else, but we said Insert is misleading too and went with Intern.\n\nFindOrIntern is also kind of misleading given that we pass a iid in.",
       "parentUuid": "98507217_2e3cf48b",
+      "range": {
+        "startLine": 288,
+        "startChar": 27,
+        "endLine": 288,
+        "endChar": 42
+      },
+      "revId": "8aa5f14db271e728cd0b318b4e0a6f84ef335cb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06aeb82d_6ebf7674",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T13:52:25Z",
+      "side": 1,
+      "message": "FindOrInsert or GetOrInsert seems reasonable to me. Realistically this function is also doing an Intern operation just with extra layer of caching - it\u0027s just confusing to use Intern though because we are also working with InternedData at the same time.",
+      "parentUuid": "2b6e43a5_1934d684",
       "range": {
         "startLine": 288,
         "startChar": 27,

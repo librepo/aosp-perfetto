@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95d8ca2a_83696fea",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-10-31T13:52:25Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 236,
+        "startChar": 68,
+        "endLine": 236,
+        "endChar": 69
+      },
+      "revId": "665c888ce952277183b2ae65a14ec6b7dfe204b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
