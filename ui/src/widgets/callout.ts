@@ -18,18 +18,18 @@ import {Icon} from './icon';
 
 interface CalloutAttrs {
   icon?: string;
-  // Remaining attributes forwarded to the underlying HTML <button>.
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  [htmlAttrs: string]: any;
+  className?: string;
 }
 
 export class Callout implements m.ClassComponent<CalloutAttrs> {
   view({attrs, children}: m.CVnode<CalloutAttrs>) {
-    const {icon, ...htmlAttrs} = attrs;
+    const {icon, className} = attrs;
 
     return m(
         '.pf-callout',
-        {...htmlAttrs},
+        {
+          className,
+        },
         icon && m(Icon, {className: 'pf-left-icon', icon}),
         children,
     );

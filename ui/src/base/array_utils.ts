@@ -32,9 +32,7 @@ export function allUnique(x: string[]): boolean {
   return x.length == new Set(x).size;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function arrayEquals(a: any[]|undefined, b: any[]|undefined): boolean {
-  if (a === undefined || b === undefined) return false;
+export function arrayEquals<T>(a: T[], b: T[]): boolean {
   if (a.length !== b.length) return false;
   for (let i = 0; i < a.length; i++) {
     if (a[i] !== b[i]) return false;

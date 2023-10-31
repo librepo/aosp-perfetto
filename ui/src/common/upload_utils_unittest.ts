@@ -13,9 +13,9 @@
 // limitations under the License.
 
 import {
-  deserializeStateObject,
+  deserializeObject,
   isSerializedBigint,
-  serializeStateObject,
+  serializeObject,
 } from './upload_utils';
 
 describe('isSerializedBigint', () => {
@@ -52,7 +52,7 @@ describe('serializeStateObject', () => {
       c: 3,
     };
     const expectedJson = `{"a":1,"b":2,"c":3}`;
-    expect(serializeStateObject(object)).toEqual(expectedJson);
+    expect(serializeObject(object)).toEqual(expectedJson);
   });
 
   it('should serialize a bigint', () => {
@@ -61,7 +61,7 @@ describe('serializeStateObject', () => {
     };
     const expectedJson =
         `{"a":{"__kind":"bigint","value":"123456789123456789"}}`;
-    expect(serializeStateObject(object)).toEqual(expectedJson);
+    expect(serializeObject(object)).toEqual(expectedJson);
   });
 
   it('should not serialize a non-serializable property', () => {
@@ -72,7 +72,7 @@ describe('serializeStateObject', () => {
       nonSerializableState: 4,
     };
     const expectedJson = `{"a":1,"b":2,"c":3}`;
-    expect(serializeStateObject(object)).toEqual(expectedJson);
+    expect(serializeObject(object)).toEqual(expectedJson);
   });
 });
 
@@ -84,7 +84,7 @@ describe('deserializeStateObject', () => {
       b: 2,
       c: 3,
     };
-    expect(deserializeStateObject(json)).toEqual(expectedObject);
+    expect(deserializeObject(json)).toEqual(expectedObject);
   });
 
   it('should deserialize a bigint', () => {
@@ -92,7 +92,7 @@ describe('deserializeStateObject', () => {
     const expectedObject = {
       a: 123456789123456789n,
     };
-    expect(deserializeStateObject(json)).toEqual(expectedObject);
+    expect(deserializeObject(json)).toEqual(expectedObject);
   });
 
   it('should deserialize a null', () => {
@@ -100,6 +100,6 @@ describe('deserializeStateObject', () => {
     const expectedObject = {
       a: null,
     };
-    expect(deserializeStateObject(json)).toEqual(expectedObject);
+    expect(deserializeObject(json)).toEqual(expectedObject);
   });
 });

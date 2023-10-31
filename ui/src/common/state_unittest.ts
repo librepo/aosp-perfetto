@@ -16,7 +16,7 @@ import {PrimaryTrackSortKey} from '../public';
 
 import {createEmptyState} from './empty_state';
 import {getContainingTrackId, State} from './state';
-import {deserializeStateObject, serializeStateObject} from './upload_utils';
+import {deserializeObject, serializeObject} from './upload_utils';
 
 test('createEmptyState', () => {
   const state: State = createEmptyState();
@@ -46,14 +46,13 @@ test('getContainingTrackId', () => {
 });
 
 test('state is serializable', () => {
-  const state: State = createEmptyState();
-  const json = serializeStateObject(state);
-  const restored: State = deserializeStateObject(json);
+  const state = createEmptyState();
+  const json = serializeObject(state);
+  const restored = deserializeObject<State>(json);
 
-  // Remove nonSerializableState from original
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const serializableState: any = state as any;
-  delete serializableState['nonSerializableState'];
+  // Remove nonSerializableState from original state object
+  const serializableState: {[key: string]: unknown} = {...state};
+  serializableState.nonSerializableState = undefined;
 
   // Remove any undefined values from original as JSON doesn't serialize them
   for (const key in serializableState) {

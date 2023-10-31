@@ -56,7 +56,7 @@ export function isSerializedBigint(value: unknown): value is SerializedBigint {
   return false;
 }
 
-export function serializeStateObject(object: unknown): string {
+export function serializeObject(object: unknown): string {
   const json = JSON.stringify(object, (key, value) => {
     if (typeof value === 'bigint') {
       return {
@@ -69,20 +69,19 @@ export function serializeStateObject(object: unknown): string {
   return json;
 }
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function deserializeStateObject(json: string): any {
+export function deserializeObject<T>(json: string): T {
   const object = JSON.parse(json, (_key, value) => {
     if (isSerializedBigint(value)) {
       return BigInt(value.value);
     }
     return value;
   });
-  return object;
+  return object as T;
 }
 
 export async function saveState(stateOrConfig: State|
                                 RecordConfig): Promise<string> {
-  const text = serializeStateObject(stateOrConfig);
+  const text = serializeObject(stateOrConfig);
   const hash = await toSha256(text);
   const url = 'https://www.googleapis.com/upload/storage/v1/b/' +
       `${BUCKET_NAME}/o?uploadType=media` +

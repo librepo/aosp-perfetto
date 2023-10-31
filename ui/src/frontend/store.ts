@@ -15,7 +15,7 @@
 import produce, {Draft} from 'immer';
 
 import {Disposable} from '../base/disposable';
-import {lookupPath, Path} from '../base/object_utils';
+import {lookupPath, Path, StateObject} from '../base/object_utils';
 import {exists} from '../base/utils';
 
 export class StoreError extends Error {
@@ -69,12 +69,12 @@ export interface Store<T> extends Disposable {
 
 // Factory method to create a new store, which lets the underlying store
 // implementation change arbitrarily.
-export function createStore<T>(initialState: T) {
+export function createStore<T extends StateObject>(initialState: T) {
   return new StoreImpl<T>(initialState);
 }
 
 // Root store implementaiton.
-class StoreImpl<T> implements Store<T> {
+class StoreImpl<T extends StateObject> implements Store<T> {
   private _state: T;
   private subscriptions = new Set<SubscriptionCallback<T>>();
 
@@ -136,7 +136,7 @@ class StoreImpl<T> implements Store<T> {
 // disposed of properly by calling dispose() to avoid leaks.
 // All edits are modified to operate on the subtree and passed back to the root
 // store.
-export class ProxyStoreImpl<RootT, T> implements Store<T> {
+export class ProxyStoreImpl<RootT extends StateObject, T> implements Store<T> {
   private subscriptions = new Set<SubscriptionCallback<T>>();
   private rootSubscription;
   private rootStore?: Store<RootT>;
@@ -155,8 +155,8 @@ export class ProxyStoreImpl<RootT, T> implements Store<T> {
   }
 
   private rootUpdateHandler = (newState: RootT, oldState: RootT) => {
-    const newSubState = lookupPath<T, RootT>(newState, this.path);
-    const oldSubState = lookupPath<T, RootT>(oldState, this.path);
+    const newSubState = lookupPath<T>(newState, this.path);
+    const oldSubState = lookupPath<T>(oldState, this.path);
     if (exists(newSubState) && exists(oldSubState) &&
         newSubState != oldSubState) {
       this.subscriptions.forEach((subscription) => {
@@ -170,7 +170,7 @@ export class ProxyStoreImpl<RootT, T> implements Store<T> {
       throw new StoreError('Proxy store is no longer useable');
     }
 
-    const state = lookupPath<T, RootT>(this.rootStore.state, this.path);
+    const state = lookupPath<T>(this.rootStore.state, this.path);
     if (state === undefined) {
       throw new StoreError(`No such subtree: ${this.path}`);
     }
@@ -195,7 +195,7 @@ export class ProxyStoreImpl<RootT, T> implements Store<T> {
     const rootEdits = edits.map(
         (edit) => (state: Draft<RootT>) => {
           // Extract subtree and apply edits to it.
-          const subtree = lookupPath<Draft<T>, Draft<RootT>>(state, this.path);
+          const subtree = lookupPath<Draft<T>>(state, this.path);
           if (subtree === undefined) {
             throw new StoreError(
                 `Unable to edit missing subtree: ${this.path}`);

@@ -15,20 +15,29 @@
 export type PathKey = string|number;
 export type Path = PathKey[];
 
+// This any should be an unknown instead. However, due to a quirk in TS, this
+// must be an any in order to support interfaces being passed into lookupPath.
+// This issue is discussed here:
+// https://github.com/microsoft/TypeScript/issues/15300 and here:
+// https://stackoverflow.com/questions/37006008/typescript-index-signature-is-missing-in-type
+export type StateObject = {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  [key: PathKey]: any
+};
+
 // Given an object, return a ref to the object or item at at a given path.
 // A path is defined using an array of path-like elements: I.e. [string|number].
 // Returns undefined if the path doesn't exist.
-export function lookupPath<SubT, T>(value: T, path: Path): SubT|undefined {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  let o: any = value;
+export function lookupPath<T>(value: StateObject, path: Path): T|undefined {
+  let o = value;
   for (const p of path) {
     if (p in o) {
-      o = o[p];
+      o = o[p] as StateObject;
     } else {
       return undefined;
     }
   }
-  return o;
+  return o as T;
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
