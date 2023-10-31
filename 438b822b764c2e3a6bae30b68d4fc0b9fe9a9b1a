@@ -187,6 +187,30 @@
       },
       "revId": "438b822b764c2e3a6bae30b68d4fc0b9fe9a9b1a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e98607_11da0c7a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/cpu_idle.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-10-31T10:22:59Z",
+      "side": 1,
+      "message": "pct is not common enough to be used in stdlib, there are no current usages. We use `percent`, `percentage` and `percentile`.",
+      "parentUuid": "ac247931_fab9bd31",
+      "range": {
+        "startLine": 71,
+        "startChar": 73,
+        "endLine": 71,
+        "endChar": 76
+      },
+      "revId": "438b822b764c2e3a6bae30b68d4fc0b9fe9a9b1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
