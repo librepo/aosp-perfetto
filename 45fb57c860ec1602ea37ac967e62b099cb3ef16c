@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc26b66_6bdc38d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-01T10:02:52Z",
+      "side": 1,
+      "message": "This revision adds machine_id_hint to the SetPeerIdentity message:\n1. kernel boot_id\n2. pseudo unique boot_id: hash(kernel boot up time + utsname)\n\nTODO:\n* testing\n* other unresolved review comments.",
+      "revId": "45fb57c860ec1602ea37ac967e62b099cb3ef16c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

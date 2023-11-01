@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f2e0ac2_6efd7310",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-01T10:02:52Z",
+      "side": 1,
+      "message": "The nondefault ctor is called only in HostImpl::OnInvokeMethod() and ::OnDisconnect() that will provide the machine ID. As there is no call site that passes 2 args. It doesn\u0027t make much difference providing a default value here.\n\nIt does matter whether we provide the default machine ID for ClientIdentity: it\u0027s used in ConnectProducer() calls and this affects chromium. As machine ID is unused in the chromium, it makes sense if we provide an overload or default machine ID value so we only need to break autoroll to chromium once in landing the parent CL that introduces ClientIdentity.",
+      "parentUuid": "d2041c49_923f2156",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f18af0e7_824b2fe3",
         "filename": "include/perfetto/ext/ipc/client_info.h",
         "patchSetId": 10
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-31T18:18:25Z",
       "side": 1,
       "message": "this needs update",
+      "range": {
+        "startLine": 40,
+        "startChar": 56,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb1e770_4a314562",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-01T10:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f18af0e7_824b2fe3",
       "range": {
         "startLine": 40,
         "startChar": 56,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3960278_752bf9bb",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-01T10:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81bbfbc7_cb7610f5",
+      "range": {
+        "startLine": 61,
+        "startChar": 34,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54730752_5020e349",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-31T18:18:25Z",
       "side": 1,
       "message": "Add a go/ link to your vm tracing doc (doesn\u0027t matter if it\u0027s not public, better than nothing)",
+      "range": {
+        "startLine": 13478,
+        "startChar": 11,
+        "endLine": 13478,
+        "endChar": 12
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b92eb69c_076d1765",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 13478,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-01T10:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54730752_5020e349",
       "range": {
         "startLine": 13478,
         "startChar": 11,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21d2baf2_4e59fc72",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-01T10:02:52Z",
+      "side": 1,
+      "message": "This also applies to vsock://, but that leaves only an integer for vsock addresses.",
+      "parentUuid": "55c17377_577954d9",
+      "range": {
+        "startLine": 746,
+        "startChar": 21,
+        "endLine": 746,
+        "endChar": 27
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d4f4d974_157c4565",
         "filename": "src/ipc/host_impl.cc",
         "patchSetId": 10
@@ -129,6 +249,30 @@
       "writtenOn": "2023-10-31T18:18:25Z",
       "side": 1,
       "message": "Putting this code here is too risky:\n - Makes testing harder and bugs harder to repro\n - This is not thread safe anf will misbehave if 2 threads call this\n \nI can see two options:\n\n1. DOn\u0027t use any map and return a hash here (without storing)\n2. Moving this code to some other layer in tracing/core or tracing/ipc where we can host the map in some instance (HostImpl or the like)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e356cb52_f0847a35",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-01T10:02:52Z",
+      "side": 1,
+      "message": "2. looks good. We want this to be monotonic counters to save in trace packets.",
+      "parentUuid": "d4f4d974_157c4565",
       "range": {
         "startLine": 55,
         "startChar": 0,
