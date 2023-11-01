@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "814cee69_94d06013",
+        "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-11-01T16:11:36Z",
+      "side": 1,
+      "message": "Thanks! Looks good",
+      "parentUuid": "a3e0d496_08cff5b0",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "700bf8348cbe5140774556be71e423d975123334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e88d783a_e3f3ee4a",
