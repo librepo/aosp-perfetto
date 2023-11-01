@@ -70,6 +70,30 @@
       },
       "revId": "d34818cb538fb3884d241ea2b6277ccf22612881",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac9d3dc1_cc8de78a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu_idle.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-01T11:29:39Z",
+      "side": 1,
+      "message": "idle_percent LGTM. Let\u0027s land this.",
+      "parentUuid": "189d5ba3_1cca4918",
+      "range": {
+        "startLine": 72,
+        "startChar": 73,
+        "endLine": 72,
+        "endChar": 80
+      },
+      "revId": "d34818cb538fb3884d241ea2b6277ccf22612881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
