@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a3e0d496_08cff5b0",
+        "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2009590
+      },
+      "writtenOn": "2023-11-01T02:49:59Z",
+      "side": 1,
+      "message": "We don\u0027t want to count a slice twice if it has two descendants that meets our requirement, so I updated the queries to:\n1. create a table (`slices_and_descendants`) with slices LEFT JOIN descendant_slices\n2. create a view (`slices_id_with_modification_descendants`) that is filter out from 1 with the distinct ids that have interesting descendants\n3. SELECT the slices we want using shade_list_builder_build_list_slices.id IN the view (`slices_id_with_modification_descendants`) we created in 2\n\nPlease take a look at the updated code and let me know how do you think about it, and any other thing that we can do to optimize the Query Performance. Thanks!",
+      "parentUuid": "61e24d7f_d54b4d35",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 16
+      },
+      "revId": "700bf8348cbe5140774556be71e423d975123334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e88d783a_e3f3ee4a",
         "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_slices.sql",
         "patchSetId": 4
