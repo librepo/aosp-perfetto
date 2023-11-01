@@ -41,7 +41,9 @@ TraceBlob TraceBlob::Allocate(size_t size) {
 // static
 TraceBlob TraceBlob::CopyFrom(const void* src, size_t size) {
   TraceBlob blob = Allocate(size);
-  memcpy(blob.data_, src, size);
+  if (size != 0) {
+    memcpy(blob.data_, src, size);
+  }
   return blob;
 }
 
