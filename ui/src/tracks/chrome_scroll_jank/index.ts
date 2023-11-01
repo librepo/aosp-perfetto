@@ -21,6 +21,7 @@ import {
 } from '../../common/internal_layout_utils';
 import {ObjectByKey} from '../../common/state';
 import {
+  NUM,
   Plugin,
   PluginContext,
   PluginContextTrace,
@@ -155,10 +156,53 @@ class ChromeScrollJankPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    // Initialise the chrome_tasks_delaying_input_processing table. It will be
+    // used in the sql table above.
+    // TODO(stevegolton): Use viewer.tabs.openQuery().
+    await ctx.engine.query(`
+      select RUN_METRIC(
+        'chrome/chrome_tasks_delaying_input_processing.sql',
+        'duration_causing_jank_ms',
+        /* duration_causing_jank_ms = */ '8');`);
+
     await this.addChromeScrollJankTrack(ctx);
     await this.addTopLevelScrollTrack(ctx);
     await this.addEventLatencyTrack(ctx);
     await this.addScrollJankV3ScrollTrack(ctx);
+
+    if (!ENABLE_CHROME_SCROLL_JANK_PLUGIN.get()) {
+      return;
+    }
+
+    const queryResult = await ctx.engine.query(`
+      select utid, upid
+      from thread
+      where name='CrBrowserMain'
+      `);
+
+    const it = queryResult.iter({
+      utid: NUM,
+      upid: NUM,
+    });
+
+    if (!it.valid()) {
+      return;
+    }
+
+    const query = `
+       select
+         s1.full_name,
+         s1.duration_ms,
+         s1.slice_id,
+         s1.thread_dur_ms,
+         s2.id,
+         s2.ts,
+         s2.dur,
+         s2.track_id
+       from chrome_tasks_delaying_input_processing s1
+       join slice s2 on s1.slice_id=s2.id
+       `;
+    ctx.viewer.tabs.openQuery(query, 'Scroll Jank: long tasks');
   }
 
   private async addChromeScrollJankTrack(ctx: PluginContextTrace):
