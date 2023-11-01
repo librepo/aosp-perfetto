@@ -22,6 +22,30 @@
       },
       "revId": "90e3f5ca276b659884bfa191f7a8a73ef9d4fc76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474436bb_4964d6ea",
+        "filename": "src/trace_processor/trace_blob.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2023-11-01T22:21:04Z",
+      "side": 1,
+      "message": "This is hit in your own tests. 😊\nhttps://luci-milo.appspot.com/ui/inv/build-8765617819970059569/test-results?q\u003dFuchsiaTraceParserTest+\u0026sortby\u003d\u0026groupby\u003d\n\nI don\u0027t know the context behind this code, but I think, generally, the empty array is a perfectly valid array, and that functions which take slices should gracefully handle it.\n\nIt\u0027s frustrating that C messed this up, so anyone using `memcpy` needs to work around this language bug, but we\u0027re stuck with it. C++ functions don\u0027t have this problem, but I figured this was a bit tedious:\n\n```\n  std::copy(static_cast\u003cconst uint8_t*\u003e(src),\n            static_cast\u003cconst uint8_t*\u003e(src) + size,\n            blob.data_);\n```\n\nHappy to switch to that if you prefer.",
+      "parentUuid": "2bcb6735_cc6988ba",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "90e3f5ca276b659884bfa191f7a8a73ef9d4fc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
