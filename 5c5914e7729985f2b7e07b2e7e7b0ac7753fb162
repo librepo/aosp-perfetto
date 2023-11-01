@@ -63,6 +63,30 @@
       },
       "revId": "5c5914e7729985f2b7e07b2e7e7b0ac7753fb162",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0621854b_c619ff71",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-01T11:29:02Z",
+      "side": 1,
+      "message": "Except clarity and surprise factor is more important than that and in this case, given we always do op \u003d\u003d x, it\u0027s very surprising that it\u0027s op !\u003d x.",
+      "parentUuid": "f6e72f91_6f70c456",
+      "range": {
+        "startLine": 72,
+        "startChar": 63,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "5c5914e7729985f2b7e07b2e7e7b0ac7753fb162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
