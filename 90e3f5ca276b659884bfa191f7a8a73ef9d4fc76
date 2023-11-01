@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bcb6735_cc6988ba",
+        "filename": "src/trace_processor/trace_blob.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-01T22:16:40Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me when this would ever be hit. If there\u0027s some test doing this, then we should fix it there rather than adding the fix here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "90e3f5ca276b659884bfa191f7a8a73ef9d4fc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
