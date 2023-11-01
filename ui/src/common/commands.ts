@@ -42,12 +42,12 @@ export class CommandManager {
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  runCommand(id: string, ...args: any[]): void {
+  runCommand(id: string, ...args: any[]): any {
     const cmd = this.commands.find((cmd) => cmd.id === id);
     if (cmd) {
-      cmd.callback(...args);
+      return cmd.callback(...args);
     } else {
-      console.error(`No such command: ${id}`);
+      throw Error(`No such command: ${id}`);
     }
   }
 
