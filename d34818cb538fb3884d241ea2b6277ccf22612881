@@ -46,6 +46,30 @@
       },
       "revId": "d34818cb538fb3884d241ea2b6277ccf22612881",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189d5ba3_1cca4918",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/linux/cpu_idle.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-01T10:35:58Z",
+      "side": 1,
+      "message": "Don\u0027t worry about it, it\u0027s a flake.\n\nCI will rerun on each new patchset in the CL, so it\u0027s enough to just change slightly the CL message. You can open CI on https://ci.perfetto.dev/.",
+      "parentUuid": "31325416_5e3abc8b",
+      "range": {
+        "startLine": 72,
+        "startChar": 73,
+        "endLine": 72,
+        "endChar": 80
+      },
+      "revId": "d34818cb538fb3884d241ea2b6277ccf22612881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
