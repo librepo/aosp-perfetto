@@ -636,6 +636,13 @@ message ChromeConfig {
 
 // End of protos/perfetto/config/chrome/chrome_config.proto
 
+// Begin of protos/perfetto/config/etw/etw_config.proto
+
+message ETWConfig {
+  repeated string etw_trace_events = 1;
+}
+// End of protos/perfetto/config/etw/etw_config.proto
+
 // Begin of protos/perfetto/config/ftrace/ftrace_config.proto
 
 // Next id: 26.
@@ -2825,6 +2832,9 @@ message DataSourceConfig {
   // Introduced in Android 14 (U) QPR1.
   optional AndroidSdkSyspropGuardConfig android_sdk_sysprop_guard_config = 124
       [lazy = true];
+
+  // Data source name: windows.etw
+  optional EtwtraceConfig etw_trace_config = 125 [lazy = true];
 
   // This is a fallback mechanism to send a free-form text config to the
   // producer. In theory this should never be needed. All the code that
