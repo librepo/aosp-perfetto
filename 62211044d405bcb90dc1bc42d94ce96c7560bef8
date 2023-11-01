@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29a82482_6b3a04ea",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-01T16:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484b8bcb_65d6cd6c",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "62211044d405bcb90dc1bc42d94ce96c7560bef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b0f692d_2b527cb2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-01T12:01:26Z",
       "side": 1,
       "message": "I think `timeline` make more sense than `tracks` here, as it separates the concept of registered tracks from that tracks on the timeline. If we combine these concepts as discussed in the future, we can rethink this, but I think it fits the current model quite well.\n\nSemantically, while `tracks.add()` makes sense I\u0027m not sure `tracks.pin()` really makes a lot of sense. I find `timeline.pinTrack()` makes a lot more sense.",
+      "range": {
+        "startLine": 255,
+        "startChar": 2,
+        "endLine": 255,
+        "endChar": 10
+      },
+      "revId": "62211044d405bcb90dc1bc42d94ce96c7560bef8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cefc9da3_20cea5c0",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-01T16:29:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b0f692d_2b527cb2",
       "range": {
         "startLine": 255,
         "startChar": 2,
