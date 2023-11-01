@@ -74,7 +74,7 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
 
   if (sql_val.AsLong() > std::numeric_limits<uint32_t>::max() ||
       sql_val.AsLong() < std::numeric_limits<uint32_t>::min())
-    return RangeOrBitVector(BitVector(size_, false));
+    return RangeOrBitVector(BitVector(size_, true));
 
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
   BitVector ret(range.start, false);
