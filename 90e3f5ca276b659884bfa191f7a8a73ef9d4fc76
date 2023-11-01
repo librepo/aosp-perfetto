@@ -46,6 +46,30 @@
       },
       "revId": "90e3f5ca276b659884bfa191f7a8a73ef9d4fc76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e5cd0bd_d482cff7",
+        "filename": "src/trace_processor/trace_blob.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1031048
+      },
+      "writtenOn": "2023-11-01T22:22:28Z",
+      "side": 1,
+      "message": "Also happy to do:\n```\n  const uint8_t *src_u8 \u003d static_cast\u003cconst uint8_t*\u003e(src);\n  std::copy(src_u8, src_u8 + size, blob.data_);\n```\n\nPossibly I should have done that. That\u0027s the shortest of each of these.",
+      "parentUuid": "474436bb_4964d6ea",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "90e3f5ca276b659884bfa191f7a8a73ef9d4fc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
