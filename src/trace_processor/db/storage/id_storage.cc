@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/db/storage/id_storage.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -74,7 +75,7 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
 
   if (sql_val.AsLong() > std::numeric_limits<uint32_t>::max() ||
       sql_val.AsLong() < std::numeric_limits<uint32_t>::min())
-    return RangeOrBitVector(BitVector(size_, false));
+    return RangeOrBitVector(Range(0, size_));
 
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
   BitVector ret(range.start, false);
