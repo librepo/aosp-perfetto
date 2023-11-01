@@ -70,6 +70,30 @@
       },
       "revId": "90e3f5ca276b659884bfa191f7a8a73ef9d4fc76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4fedda4_a9383f63",
+        "filename": "src/trace_processor/trace_blob.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-01T22:23:54Z",
+      "side": 1,
+      "message": "Ahhh this is in the Fuchsia tests - we don\u0027t technically own the Fuchsia parser (it\u0027s an external contribution from the Fuchsia team). Switching to std::copy SGTM.",
+      "parentUuid": "2e5cd0bd_d482cff7",
+      "range": {
+        "startLine": 43,
+        "startChar": 34,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "90e3f5ca276b659884bfa191f7a8a73ef9d4fc76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
