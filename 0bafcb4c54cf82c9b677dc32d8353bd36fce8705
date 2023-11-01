@@ -22,6 +22,30 @@
       },
       "revId": "0bafcb4c54cf82c9b677dc32d8353bd36fce8705",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c2c76f_36cbd2db",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-01T10:37:00Z",
+      "side": 1,
+      "message": "This is only in FilterLegacy. There is high overhead of having to create columns on each constraint and it makes sense here. It would not be used for real filter.",
+      "parentUuid": "7ae50cb5_655a67b0",
+      "range": {
+        "startLine": 269,
+        "startChar": 31,
+        "endLine": 272,
+        "endChar": 5
+      },
+      "revId": "0bafcb4c54cf82c9b677dc32d8353bd36fce8705",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
