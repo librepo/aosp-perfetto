@@ -39,6 +39,30 @@
       },
       "revId": "5c5914e7729985f2b7e07b2e7e7b0ac7753fb162",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e72f91_6f70c456",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-01T11:28:06Z",
+      "side": 1,
+      "message": "I thought that when one branch is big and one small, losing one indentation should be the priority",
+      "parentUuid": "4b1e7858_94b762e2",
+      "range": {
+        "startLine": 72,
+        "startChar": 63,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "5c5914e7729985f2b7e07b2e7e7b0ac7753fb162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
