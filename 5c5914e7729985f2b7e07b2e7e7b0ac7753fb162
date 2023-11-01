@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f94b8f74_7ebe058d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-01T11:25:28Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "5c5914e7729985f2b7e07b2e7e7b0ac7753fb162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1e7858_94b762e2",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-01T11:25:28Z",
+      "side": 1,
+      "message": "Can we invert the Ne and not Ne brances? On immediately reading this code, it was very confusing to me.",
+      "range": {
+        "startLine": 72,
+        "startChar": 63,
+        "endLine": 86,
+        "endChar": 42
+      },
+      "revId": "5c5914e7729985f2b7e07b2e7e7b0ac7753fb162",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
