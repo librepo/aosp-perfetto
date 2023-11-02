@@ -2263,6 +2263,7 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
   *has_more = false;
 
   std::vector<TracePacket> packets;
+  size_t skip_compression_of_first_n_packets = 0;
   packets.reserve(1024);  // Just an educated guess to avoid trivial expansions.
 
   if (!tracing_session->initial_clock_snapshot.empty()) {
@@ -2286,6 +2287,12 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
     MaybeEmitUuidAndTraceConfig(tracing_session, &packets);
     MaybeEmitReceivedTriggers(tracing_session, &packets);
   }
+
+  // All packets emitted above will not be compressed, regardless of the config.
+  // This is to allow services that consume the trace on-device to take
+  // decisions based on the metadata of the trace, without having to uncompress.
+  skip_compression_of_first_n_packets = packets.size();
+
   if (!tracing_session->config.builtin_data_sources().disable_system_info())
     MaybeEmitSystemInfo(tracing_session, &packets);
 
@@ -2399,7 +2406,8 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
 
   MaybeFilterPackets(tracing_session, &packets);
 
-  MaybeCompressPackets(tracing_session, &packets);
+  MaybeCompressPackets(tracing_session, &packets,
+                       skip_compression_of_first_n_packets);
 
   if (!*has_more) {
     // We've observed some extremely high memory usage by scudo after
@@ -2459,12 +2467,23 @@ void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
 
 void TracingServiceImpl::MaybeCompressPackets(
     TracingSession* tracing_session,
-    std::vector<TracePacket>* packets) {
-  if (!tracing_session->compress_deflate) {
+    std::vector<TracePacket>* packets,
+    size_t skip_compression_of_first_n_packets) {
+  if (!tracing_session->compress_deflate)
     return;
-  }
 
-  init_opts_.compressor_fn(packets);
+  if (skip_compression_of_first_n_packets == 0)
+    init_opts_.compressor_fn(packets);
+
+  const auto nskip = static_cast<ssize_t>(skip_compression_of_first_n_packets);
+  std::vector<TracePacket> packets_to_compress(
+      std::make_move_iterator(packets->begin() + nskip),
+      std::make_move_iterator(packets->end()));
+  packets->erase(packets->begin() + nskip, packets->end());
+  init_opts_.compressor_fn(&packets_to_compress);
+  packets->insert(packets->end(),
+                  std::make_move_iterator(packets_to_compress.begin()),
+                  std::make_move_iterator(packets_to_compress.end()));
 }
 
 bool TracingServiceImpl::WriteIntoFile(TracingSession* tracing_session,
