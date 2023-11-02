@@ -4,6 +4,8 @@ Unreleased:
     * Added no_flush option to DataSourceDescriptor to avoid unnecessary IPC
       roundtrips to flush data sources like track_event that rely uniquely on
       server-side scraping.
+    * Changed compression logic to always emit trace UUID and trace config
+      uncompressed for metadata inspection by on-device tools.
   Trace Processor:
     *
   UI:
