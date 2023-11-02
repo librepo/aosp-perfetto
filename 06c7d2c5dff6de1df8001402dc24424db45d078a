@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1411c6b9_8c87dec8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-02T17:48:48Z",
+      "side": 1,
+      "message": "Thoughts on this?\nSeems a bit more future-proof for Lalit\u0027s project\n\nThe other option is to introduce a dedicated packet only to echo back unique-session-name and trigger list, but then I fear one day we might want to inspect something else.\n\nThe downside of echoing back the TraceConfig is that we lose compression of the trace_filter, but it\u0027s like 4K overall, so maybe it\u0027s fine.",
+      "revId": "06c7d2c5dff6de1df8001402dc24424db45d078a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
