@@ -85,6 +85,19 @@ const flamegraphViewings:
           ],
         ]
       ],
+      [
+        ProfileType.MIXED_HEAP_PROFILE,
+        [
+          [
+            FlamegraphStateViewingOption.ALLOC_SPACE_MEMORY_ALLOCATED_KEY,
+            'Total allocation size (malloc + java)'
+          ],
+          [
+            FlamegraphStateViewingOption.OBJECTS_ALLOCATED_KEY,
+            'Total allocation count (malloc + java)'
+          ],
+        ]
+      ],
     ]);
 
 export function defaultViewingOption(profileType: ProfileType):
