@@ -621,6 +621,30 @@
       },
       "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55ca156_0c838f4d",
+        "filename": "test/trace_processor/diff_tests/chrome/tests_scroll_jank.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-02T10:52:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d1bbcb_fd817dca",
+      "range": {
+        "startLine": 598,
+        "startChar": 0,
+        "endLine": 598,
+        "endChar": 19
+      },
+      "revId": "2863a4c92d3a13f2e09afc2d9fb6618e8520d79d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
