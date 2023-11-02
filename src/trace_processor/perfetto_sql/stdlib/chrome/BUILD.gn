@@ -18,10 +18,13 @@ perfetto_sql_source_set("chrome_sql") {
   sources = [
     "chrome_scrolls.sql",
     "cpu_powerups.sql",
+    "event_latency_description.sql",
     "histograms.sql",
     "interactions.sql",
     "metadata.sql",
     "page_loads.sql",
+    "scroll_jank/scroll_jank_cause_map.sql",
+    "scroll_jank/scroll_jank_cause_utils.sql",
     "scroll_jank/scroll_jank_intervals.sql",
     "scroll_jank/scroll_jank_v3.sql",
     "scroll_jank/scroll_jank_v3_cause.sql",
