@@ -46,6 +46,7 @@ import {
 import {TimestampFormat, timestampFormat} from '../common/timestamp_format';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
+import {DebugCounterTrackArgs, DebugSliceTrackArgs} from '../public';
 import {Engine} from '../trace_processor/engine';
 
 import {Analytics, initAnalytics} from './analytics';
@@ -838,6 +839,28 @@ class Globals {
     }
 
     return {start, end};
+  }
+
+  // Debug tracks straddle the line between what should be provided by plugins
+  // and what should be provided as a core feature of perfetto.
+  // For now debug tracks are provided by a plugin, so we must invoke them
+  // through a command here, which might seem a little flaky (e.g. this API will
+  // fail when the debug track plugin is disabled, and may break when the debug
+  // track plugin is updated).
+  // In addition, there's nothing stopping us from just running this command
+  // directly wherever we need to add debug tracks, but the benefit of this core
+  // API is to provide some type safety, and to provide a single point to update
+  // if we choose to move debug tracks internal at some point.
+  async addDebugSliceTrack(query: string, args?: DebugSliceTrackArgs):
+      Promise<string> {
+    return await this.commandManager.runCommand(
+        'perfetto.DebugTracks#AddDebugSliceTrack', query, args);
+  }
+
+  async addDebugCounterTrack(query: string, args?: DebugCounterTrackArgs):
+      Promise<string> {
+    return await this.commandManager.runCommand(
+        'perfetto.DebugTracks#AddDebugCounterTrack', query, args);
   }
 }
 

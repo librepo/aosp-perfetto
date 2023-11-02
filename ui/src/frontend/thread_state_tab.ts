@@ -17,7 +17,6 @@ import m from 'mithril';
 import {Duration, time} from '../base/time';
 import {runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
-import {addDebugSliceTrack} from '../tracks/debug/slice_track';
 import {Anchor} from '../widgets/anchor';
 import {Button} from '../widgets/button';
 import {DetailsShell} from '../widgets/details_shell';
@@ -28,6 +27,7 @@ import {SqlRef} from '../widgets/sql_ref';
 import {Tree, TreeNode} from '../widgets/tree';
 
 import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from './bottom_tab';
+import {globals} from './globals';
 import {SchedSqlId, ThreadStateSqlId} from './sql_types';
 import {
   getFullThreadName,
@@ -253,81 +253,91 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
 
     const nameForNextOrPrev = (state: ThreadState) =>
         `${state.state} for ${Duration.humanise(state.dur)}`;
-    return [m(
-        Tree,
-        this.relatedStates.waker && m(TreeNode, {
-          left: 'Waker',
-          right: renderRef(
-              this.relatedStates.waker,
-              getFullThreadName(this.relatedStates.waker.thread)),
-        }),
-        this.relatedStates.prev && m(TreeNode, {
-          left: 'Previous state',
-          right: renderRef(
-              this.relatedStates.prev,
-              nameForNextOrPrev(this.relatedStates.prev)),
-        }),
-        this.relatedStates.next && m(TreeNode, {
-          left: 'Next state',
-          right: renderRef(
-              this.relatedStates.next,
-              nameForNextOrPrev(this.relatedStates.next)),
-        }),
-        this.relatedStates.wakee && this.relatedStates.wakee.length > 0 &&
-            m(TreeNode,
-              {
-                left: 'Woken threads',
-              },
-              this.relatedStates.wakee.map(
-                  (state) => m(TreeNode, ({
-                                 left: m(Timestamp, {
-                                   ts: state.ts,
-                                   display: `Start+${
-                                       Duration.humanise(state.ts - startTs)}`,
-                                 }),
-                                 right: renderRef(
-                                     state, getFullThreadName(state.thread)),
-                  })))),
-      ), m(Button,
-           {
-          label: 'Critical path lite',
-          onclick: () => runQuery(`INCLUDE PERFETTO MODULE experimental.thread_executing_span;`, this.engine)
-              .then(() => addDebugSliceTrack(
-              this.engine,
-                  {
-                    sqlSource:
+    return [
+      m(
+          Tree,
+          this.relatedStates.waker && m(TreeNode, {
+            left: 'Waker',
+            right: renderRef(
+                this.relatedStates.waker,
+                getFullThreadName(this.relatedStates.waker.thread)),
+          }),
+          this.relatedStates.prev && m(TreeNode, {
+            left: 'Previous state',
+            right: renderRef(
+                this.relatedStates.prev,
+                nameForNextOrPrev(this.relatedStates.prev)),
+          }),
+          this.relatedStates.next && m(TreeNode, {
+            left: 'Next state',
+            right: renderRef(
+                this.relatedStates.next,
+                nameForNextOrPrev(this.relatedStates.next)),
+          }),
+          this.relatedStates.wakee && this.relatedStates.wakee.length > 0 &&
+              m(TreeNode,
+                {
+                  left: 'Woken threads',
+                },
+                this.relatedStates.wakee.map(
+                    (state) =>
+                        m(TreeNode, ({
+                            left: m(Timestamp, {
+                              ts: state.ts,
+                              display: `Start+${
+                                  Duration.humanise(state.ts - startTs)}`,
+                            }),
+                            right: renderRef(
+                                state, getFullThreadName(state.thread)),
+                          })))),
+          ),
+      m(
+          Button,
+          {
+            label: 'Critical path lite',
+            onclick: async () => {
+              await runQuery(
+                  `INCLUDE PERFETTO MODULE experimental.thread_executing_span;`,
+                  this.engine,
+              );
+              await globals.addDebugSliceTrack(
                   `
-                    SELECT
-                      cr.id,
-                      cr.utid,
-                      cr.ts,
-                      cr.dur,
-                      thread.name AS thread_name,
-                      process.name AS process_name,
-                      'thread_state' AS table_name
-                    FROM
-                      experimental_thread_executing_span_critical_path(
-                        ${this.state?.thread?.utid},
-                        trace_bounds.start_ts,
-                        trace_bounds.end_ts) cr,
-                      trace_bounds
-                    JOIN thread USING(utid)
-                    JOIN process USING(upid)
-                  `,
-                  columns: sliceLiteColumnNames,
-                  },
-               `${this.state?.thread?.name}`,
-                  sliceLiteColumns,
-                  sliceLiteColumnNames)),
-      },
-      ), m(Button,
-           {
-          label: 'Critical path',
-          onclick: () => runQuery(`INCLUDE PERFETTO MODULE experimental.thread_executing_span;`, this.engine)
-              .then(() => addDebugSliceTrack(
-              this.engine,
+                  SELECT
+                    cr.id,
+                    cr.utid,
+                    cr.ts,
+                    cr.dur,
+                    thread.name AS thread_name,
+                    process.name AS process_name,
+                    'thread_state' AS table_name
+                  FROM
+                    experimental_thread_executing_span_critical_path(
+                      ${this.state?.thread?.utid},
+                      trace_bounds.start_ts,
+                      trace_bounds.end_ts) cr,
+                    trace_bounds
+                  JOIN thread USING(utid)
+                  JOIN process USING(upid)
+                `,
                   {
-                    sqlSource:
+                    columns: sliceLiteColumnNames,
+                    trackName: `${this.state?.thread?.name}`,
+                    columnMapping: sliceLiteColumns,
+                    args: sliceLiteColumnNames,
+                  });
+            },
+          },
+          ),
+      m(
+          Button,
+          {
+            label: 'Critical path',
+            onclick: async () => {
+              await runQuery(
+                  `INCLUDE PERFETTO MODULE experimental.thread_executing_span;`,
+                  this.engine,
+              );
+              await globals.addDebugSliceTrack(
                   `
                     SELECT cr.id, cr.utid, cr.ts, cr.dur, cr.name, cr.table_name
                       FROM
@@ -337,13 +347,17 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
                           trace_bounds.end_ts) cr,
                         trace_bounds WHERE name IS NOT NULL
                   `,
-                  columns: sliceColumnNames,
+                  {
+                    columns: sliceColumnNames,
+                    columnMapping: sliceColumns,
+                    trackName: `${this.state?.thread?.name}`,
+                    args: sliceColumnNames,
                   },
-               `${this.state?.thread?.name}`,
-                  sliceColumns,
-                  sliceColumnNames)),
-      },
-      )];
+              );
+            },
+          },
+          ),
+    ];
   }
 
 

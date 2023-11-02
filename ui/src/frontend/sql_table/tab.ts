@@ -17,10 +17,10 @@ import m from 'mithril';
 import {copyToClipboard} from '../../base/clipboard';
 import {Icons} from '../../base/semantic_icons';
 import {exists} from '../../base/utils';
-import {AddDebugTrackMenu} from '../../tracks/debug/add_debug_track_menu';
 import {Button} from '../../widgets/button';
 import {DetailsShell} from '../../widgets/details_shell';
 import {Popup, PopupPosition} from '../../widgets/popup';
+import {AddDebugTrackMenu} from '../add_debug_track_menu';
 import {BottomTab, bottomTabRegistry, NewBottomTabArgs} from '../bottom_tab';
 
 import {SqlTableState} from './state';
@@ -76,11 +76,8 @@ export class SqlTableTab extends BottomTab<SqlTableTabConfig> {
             position: PopupPosition.Top,
           },
           m(AddDebugTrackMenu, {
-            dataSource: {
-              sqlSource: selectStatement,
-              columns: columns,
-            },
-            engine: this.engine,
+            query: selectStatement,
+            columns: columns,
           }));
 
     return m(
