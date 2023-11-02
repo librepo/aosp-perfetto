@@ -12,15 +12,90 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {CallsiteInfo} from './state';
+import {CallsiteInfo, FlamegraphStateViewingOption, ProfileType} from './state';
 
-export const SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY = 'SPACE';
-export const ALLOC_SPACE_MEMORY_ALLOCATED_KEY = 'ALLOC_SPACE';
-export const OBJECTS_ALLOCATED_NOT_FREED_KEY = 'OBJECTS';
-export const OBJECTS_ALLOCATED_KEY = 'ALLOC_OBJECTS';
-export const PERF_SAMPLES_KEY = 'PERF_SAMPLES';
+const flamegraphViewings:
+    Map<ProfileType, Array<[FlamegraphStateViewingOption, string]>> = new Map([
+      [
+        ProfileType.PERF_SAMPLE,
+        [[FlamegraphStateViewingOption.PERF_SAMPLES_KEY, 'Samples']]
+      ],
+      [
+        ProfileType.JAVA_HEAP_GRAPH,
+        [
+          [
+            FlamegraphStateViewingOption.SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY,
+            'Size'
+          ],
+          [
+            FlamegraphStateViewingOption.OBJECTS_ALLOCATED_NOT_FREED_KEY,
+            'Objects'
+          ],
+        ]
+      ],
+      [
+        ProfileType.HEAP_PROFILE,
+        [
+          [
+            FlamegraphStateViewingOption.SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY,
+            'Unreleased size'
+          ],
+          [
+            FlamegraphStateViewingOption.OBJECTS_ALLOCATED_NOT_FREED_KEY,
+            'Unreleased count'
+          ],
+          [
+            FlamegraphStateViewingOption.ALLOC_SPACE_MEMORY_ALLOCATED_KEY,
+            'Total size'
+          ],
+          [FlamegraphStateViewingOption.OBJECTS_ALLOCATED_KEY, 'Total count'],
+        ]
+      ],
+      [
+        ProfileType.NATIVE_HEAP_PROFILE,
+        [
+          [
+            FlamegraphStateViewingOption.SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY,
+            'Unreleased malloc size'
+          ],
+          [
+            FlamegraphStateViewingOption.OBJECTS_ALLOCATED_NOT_FREED_KEY,
+            'Unreleased malloc count'
+          ],
+          [
+            FlamegraphStateViewingOption.ALLOC_SPACE_MEMORY_ALLOCATED_KEY,
+            'Total malloc size'
+          ],
+          [
+            FlamegraphStateViewingOption.OBJECTS_ALLOCATED_KEY,
+            'Total malloc count'
+          ],
+        ]
+      ],
+      [
+        ProfileType.JAVA_HEAP_SAMPLES,
+        [
+          [
+            FlamegraphStateViewingOption.ALLOC_SPACE_MEMORY_ALLOCATED_KEY,
+            'Total allocation size'
+          ],
+          [
+            FlamegraphStateViewingOption.OBJECTS_ALLOCATED_KEY,
+            'Total allocation count'
+          ],
+        ]
+      ],
+    ]);
 
-export const DEFAULT_VIEWING_OPTION = SPACE_MEMORY_ALLOCATED_NOT_FREED_KEY;
+export function defaultViewingOption(profileType: ProfileType):
+    FlamegraphStateViewingOption {
+  return flamegraphViewings.get(profileType)![0][0];
+}
+
+export function viewingOptions(profileType: ProfileType):
+    Array<[FlamegraphStateViewingOption, string]> {
+  return flamegraphViewings.get(profileType)!;
+}
 
 export function expandCallsites(
     data: CallsiteInfo[], clickedCallsiteIndex: number): CallsiteInfo[] {
