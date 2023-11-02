@@ -198,6 +198,30 @@
       },
       "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcf56b3_8c8dc445",
+        "filename": "src/traced_relay/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-02T16:31:13Z",
+      "side": 1,
+      "message": "yeah maye I\u0027d give it a go with a dedicated service still exposed on the producer port (or we can open a new socket if necessary, shouln\u0027t be a huge deal, the code decouples the socket from the service quite nicely, so that\u0027s easier to move around",
+      "parentUuid": "3fefee48_19856279",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
