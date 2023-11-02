@@ -20,6 +20,7 @@
 #include <stddef.h>
 #include <memory>
 #include <tuple>
+#include <vector>
 
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
@@ -85,6 +86,8 @@ class PERFETTO_EXPORT_COMPONENT TracePacket {
   // fields. ConsumerIPCClientImpl::OnReadBuffersResponse() relies on
   // std::move(TracePacket) to clear up the moved-from instance.
 };
+
+using PacketVectorIter = std::vector<TracePacket>::iterator;
 
 }  // namespace perfetto
 

@@ -69,6 +69,7 @@ using ::testing::InSequence;
 using ::testing::Invoke;
 using ::testing::InvokeWithoutArgs;
 using ::testing::IsEmpty;
+using ::testing::IsTrue;
 using ::testing::Mock;
 using ::testing::Ne;
 using ::testing::Not;
@@ -154,6 +155,15 @@ std::vector<protos::gen::TracePacket> DecompressTrace(
   return decompressed;
 }
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
+
+testing::Matcher<const protos::gen::TracePacket&> PacketIsCompressed() {
+  using GenTracePacket = protos::gen::TracePacket;
+  return AnyOf(Property(&GenTracePacket::has_compressed_packets, IsTrue()),
+               Property(&GenTracePacket::has_trace_uuid, IsTrue()),
+               Property(&GenTracePacket::has_trace_config, IsTrue()),
+               Property(&GenTracePacket::has_synchronization_marker, IsTrue()),
+               Property(&GenTracePacket::has_clock_snapshot, IsTrue()));
+}
 
 }  // namespace
 
@@ -1985,9 +1995,16 @@ TEST_F(TracingServiceImplTest, CompressionReadIpc) {
   std::vector<protos::gen::TracePacket> compressed_packets =
       consumer->ReadBuffers();
   EXPECT_THAT(compressed_packets, Not(IsEmpty()));
-  EXPECT_THAT(compressed_packets,
-              Each(Property(&protos::gen::TracePacket::compressed_packets,
-                            Not(IsEmpty()))));
+  EXPECT_THAT(compressed_packets, Each(PacketIsCompressed()));
+
+  // Test that the trace config is NOT compressed and can be decoded properly.
+  EXPECT_THAT(
+      compressed_packets,
+      Contains(Property(&protos::gen::TracePacket::trace_config,
+                        Property(&protos::gen::TraceConfig::compression_type,
+                                 Eq(TraceConfig::COMPRESSION_TYPE_DEFLATE)))));
+
+  // Decompress the trace and check the contents of the compressed packets.
   std::vector<protos::gen::TracePacket> decompressed_packets =
       DecompressTrace(compressed_packets);
   EXPECT_THAT(decompressed_packets,
@@ -2050,9 +2067,7 @@ TEST_F(TracingServiceImplTest, CompressionWriteIntoFile) {
   protos::gen::Trace trace;
   ASSERT_TRUE(trace.ParseFromString(trace_raw));
   EXPECT_THAT(trace.packet(), Not(IsEmpty()));
-  EXPECT_THAT(trace.packet(),
-              Each(Property(&protos::gen::TracePacket::compressed_packets,
-                            Not(IsEmpty()))));
+  EXPECT_THAT(trace.packet(), Each(PacketIsCompressed()));
   std::vector<protos::gen::TracePacket> decompressed_packets =
       DecompressTrace(trace.packet());
   EXPECT_THAT(decompressed_packets,
@@ -2129,9 +2144,7 @@ TEST_F(TracingServiceImplTest, CloneSessionWithCompression) {
   std::vector<protos::gen::TracePacket> compressed_packets =
       consumer2->ReadBuffers();
   EXPECT_THAT(compressed_packets, Not(IsEmpty()));
-  EXPECT_THAT(compressed_packets,
-              Each(Property(&protos::gen::TracePacket::compressed_packets,
-                            Not(IsEmpty()))));
+  EXPECT_THAT(compressed_packets, Each(PacketIsCompressed()));
 }
 
 #endif  // PERFETTO_BUILDFLAG(PERFETTO_ZLIB)
