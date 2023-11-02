@@ -28,13 +28,17 @@ import {renderArguments} from '../../frontend/slice_args';
 import {renderDetails} from '../../frontend/slice_details';
 import {getSlice, SliceDetails, sliceRef} from '../../frontend/sql/slice';
 import {asSliceSqlId} from '../../frontend/sql_types';
-import {NUM} from '../../trace_processor/query_result';
+import {NUM, STR} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
 import {MultiParagraphText, TextParagraph} from '../../widgets/text_paragraph';
 import {Tree, TreeNode} from '../../widgets/tree';
 
+import {
+  buildWidgetForScrollJankCauses,
+  getScrollJankCauseStage,
+} from './scroll_jank_cause_link_utils';
 import {
   getScrollJankSlices,
   getSliceForTrack,
@@ -47,9 +51,12 @@ export class EventLatencySliceDetailsPanel extends
   static readonly kind = 'dev.perfetto.EventLatencySliceDetailsPanel';
 
   private loaded = false;
+  private name = '';
 
   private sliceDetails?: SliceDetails;
   private jankySlice?: ScrollJankSlice;
+
+  private causeWidget?: m.Child;
 
   static create(args: NewBottomTabArgs): EventLatencySliceDetailsPanel {
     return new EventLatencySliceDetailsPanel(args);
@@ -62,8 +69,21 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   async loadData() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        name
+      FROM ${this.config.sqlTableName}
+      WHERE id = ${this.config.id}
+      `);
+
+    const iter = queryResult.firstRow({
+      name: STR,
+    });
+
+    this.name = iter.name;
+
     await this.loadSlice();
-    await this.loadJankSlice();
+    await this.loadJankDetails();
     this.loaded = true;
   }
 
@@ -73,7 +93,12 @@ export class EventLatencySliceDetailsPanel extends
     raf.scheduleRedraw();
   }
 
-  async loadJankSlice() {
+  // Slices for the EventLatency track may include top-level EventLatency, and
+  // sub-stages (descendants). They may also include EventLatencies where jank
+  // did not occur. If jank occurred during a specific EventLatency, we want to
+  // be able to jump to the jank interval, or cause processes/threads easily,
+  // from any EventLatency/descendant slice.
+  async loadJankDetails() {
     if (exists(this.sliceDetails)) {
       // Get the id for the top-level EventLatency slice (this or parent), as
       // this id is used in the ScrollJankV3 track to identify the corresponding
@@ -103,7 +128,19 @@ export class EventLatencySliceDetailsPanel extends
       // jank occurred.
       if (possibleSlices.length > 0) {
         this.jankySlice = possibleSlices[0];
+
+        // Using the eventLatencyId, we can also get the cause and possible
+        // subcause of jank.
+        await this.loadScrollJankCause(eventLatencyId);
       }
+    }
+  }
+
+  private async loadScrollJankCause(eventLatencyId: number) {
+    const cause = await getScrollJankCauseStage(this.engine, eventLatencyId);
+    if (exists(cause)) {
+      this.causeWidget =
+          await buildWidgetForScrollJankCauses(this.engine, cause);
     }
   }
 
@@ -162,21 +199,28 @@ export class EventLatencySliceDetailsPanel extends
   viewTab() {
     if (exists(this.sliceDetails)) {
       const slice = this.sliceDetails;
+
+      const rightSideWidgets: m.Child[] = [];
+      rightSideWidgets.push(
+          m(Section,
+            {title: 'Description'},
+            m('.div', this.getDescriptionText())));
+      if (exists(this.causeWidget)) {
+        rightSideWidgets.push(this.causeWidget);
+      }
+      rightSideWidgets.push(this.getLinksSection());
+
       return m(
           DetailsShell,
           {
             title: 'Slice',
-            description: slice.name,
+            description: this.name,
           },
           m(GridLayout,
             m(GridLayoutColumn,
               renderDetails(slice),
               renderArguments(this.engine, slice)),
-            m(GridLayoutColumn,
-              m(Section,
-                {title: 'Description'},
-                m('.div', this.getDescriptionText())),
-              this.getLinksSection())),
+            m(GridLayoutColumn, rightSideWidgets)),
       );
     } else {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
