@@ -173,6 +173,8 @@ export class FlamegraphDetailsPanel implements m.ClassComponent {
 
   private getTitle(): string {
     switch (this.profileType!) {
+      case ProfileType.MIXED_HEAP_PROFILE:
+        return 'Mixed heap profile:';
       case ProfileType.HEAP_PROFILE:
         return 'Heap profile:';
       case ProfileType.NATIVE_HEAP_PROFILE:
@@ -202,6 +204,7 @@ export class FlamegraphDetailsPanel implements m.ClassComponent {
         } else {
           return RENDER_SELF_AND_TOTAL;
         }
+      case ProfileType.MIXED_HEAP_PROFILE:
       case ProfileType.HEAP_PROFILE:
       case ProfileType.NATIVE_HEAP_PROFILE:
       case ProfileType.JAVA_HEAP_SAMPLES:
