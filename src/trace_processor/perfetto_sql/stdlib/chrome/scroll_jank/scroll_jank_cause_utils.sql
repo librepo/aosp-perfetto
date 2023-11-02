@@ -14,6 +14,56 @@
 
 INCLUDE PERFETTO MODULE common.thread;
 
+-- Function to retrieve the chrome process ID for a surfaceflinger, as these are
+-- attributed to the GPU but are recorded on a different data source (and track
+-- group).
+-- @column pid INT             The process id for the surfaceflinger thread.
+CREATE PERFETTO FUNCTION chrome_get_process_id_for_surfaceflinger()
+RETURNS TABLE (
+    upid INT
+) AS
+SELECT
+ DISTINCT upid
+FROM thread
+WHERE name = 'surfaceflinger';
+
+-- Function to retrieve the chrome process ID for a specific process type.
+-- @arg type STRING            The process type: one of 'BROWSER', 'RENDERER' or
+--                             'GPU'.
+-- @column pid INT             The process id for the prcess type.
+CREATE PERFETTO FUNCTION chrome_get_process_id_by_type(type STRING)
+RETURNS TABLE (
+    upid INT
+) AS
+SELECT
+ DISTINCT upid
+FROM process
+WHERE
+  ($type = 'BROWSER' AND
+    (name = 'Browser' OR name = 'org.chromium.chrome')
+  )
+  OR ($type = 'RENDERER' AND
+    (name = 'Renderer' OR
+     name GLOB 'org.chromium.chrome:sandboxed_process0:org.chromium.content.app.SandboxedProcessService*')
+  )
+  OR ($type = 'GPU' AND
+    (name = 'Gpu' OR name GLOB 'org.chromium.chrome:privileged_process*')
+  );
+
+-- Function to retrieve the chrome process ID that a given EventLatency slice
+-- occurred on.
+-- @arg id INT                 The slice id for an EventLatency slice.
+-- @column pid INT             The process id for the EventLatency.
+CREATE PERFETTO FUNCTION chrome_get_process_id_for_event_latency(id INT)
+RETURNS TABLE (
+    upid INT
+) AS
+SELECT
+ DISTINCT pt.upid
+FROM slice s
+ JOIN process_track pt ON s.track_id = pt.id
+WHERE s.id = $id;
+
 -- Function to retrieve the track id of the thread on a particular process if
 -- there are any slices during a particular EventLatency slice duration; this
 -- upid/thread combination refers to a cause of Scroll Jank.
