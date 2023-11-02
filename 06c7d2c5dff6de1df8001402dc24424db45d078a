@@ -16,6 +16,24 @@
       "message": "Thoughts on this?\nSeems a bit more future-proof for Lalit\u0027s project\n\nThe other option is to introduce a dedicated packet only to echo back unique-session-name and trigger list, but then I fear one day we might want to inspect something else.\n\nThe downside of echoing back the TraceConfig is that we lose compression of the trace_filter, but it\u0027s like 4K overall, so maybe it\u0027s fine.",
       "revId": "06c7d2c5dff6de1df8001402dc24424db45d078a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7cb833_2c7e5abd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-02T20:10:37Z",
+      "side": 1,
+      "message": "Overall very much in favour but keep in mind this solution will only work for future builds: existing builds will not have this. Maybe that\u0027s fine as we probably don\u0027t need this except on Droidfood.\n\n\u003e The downside of echoing back the TraceConfig is that we lose compression of the trace_filter, but it\u0027s like 4K overall, so maybe it\u0027s fine.\n\nIsn\u0027t the filter highly compressed anyway? Will it be further compressible?",
+      "parentUuid": "1411c6b9_8c87dec8",
+      "revId": "06c7d2c5dff6de1df8001402dc24424db45d078a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
