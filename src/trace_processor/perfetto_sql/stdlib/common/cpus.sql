@@ -45,8 +45,8 @@ WINDOW win AS (ORDER BY maxfreq);
 -- to map a given CPU index onto the relevant descriptor. For
 -- homogeneous systems this returns NULL.
 --
--- @arg cpu_index INT   Index of the CPU whose size we will guess.
--- @ret STRING          A descriptive size ('little', 'mid', 'big', etc) or NULL if we have insufficient information.
+-- @arg cpu_index INT  Index of the CPU whose size we will guess.
+-- @ret STRING         A descriptive size ('little', 'mid', 'big', etc) or NULL if we have insufficient information.
 CREATE PERFETTO FUNCTION guess_cpu_size(cpu_index INT)
 RETURNS STRING AS
 SELECT
@@ -54,3 +54,13 @@ SELECT
 FROM internal_ranked_cpus
 LEFT JOIN internal_cpu_sizes USING(n)
 WHERE cpu = $cpu_index;
+
+
+-- A list of CPUs with their sizes.
+-- @column cpu_index  Index of the CPU.
+-- @column size       A descriptive size ('little', 'mid', 'big', etc) or NULL if we have insufficient information.
+CREATE PERFETTO TABLE cpus AS
+SELECT
+  cpu as cpu_index,
+  guess_cpu_size(cpu) AS size
+FROM internal_ranked_cpus;
