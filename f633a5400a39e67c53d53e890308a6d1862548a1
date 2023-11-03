@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cde9d9a4_14ce8f42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-03T11:56:25Z",
+      "side": 1,
+      "message": "Hi Steve, I was just wondering if you had any suggestions on how to make this look prettier.\n\n* Would it be possible to use an icon as the label of a popup button? Maybe a warning triangle?\n* The popup message is displayed in a very narrow window, is there a way to make it stretch more horizontally?\n\nOr do you have any other suggestions on how to make it look better?\n\nThanks!",
+      "revId": "f633a5400a39e67c53d53e890308a6d1862548a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
