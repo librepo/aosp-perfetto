@@ -34,6 +34,52 @@
       "parentUuid": "1411c6b9_8c87dec8",
       "revId": "06c7d2c5dff6de1df8001402dc24424db45d078a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f9e8e00_12d4ffbf",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2477,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-03T14:02:52Z",
+      "side": 1,
+      "message": "`return;` inside the if branch",
+      "range": {
+        "startLine": 2475,
+        "startChar": 0,
+        "endLine": 2477,
+        "endChar": 0
+      },
+      "revId": "06c7d2c5dff6de1df8001402dc24424db45d078a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c77c4b0d_6c81171f",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2487,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-03T14:02:52Z",
+      "side": 1,
+      "message": "How about instead (different proposals):\n\n1. We keep the packets in two separate vectors in ReadBuffers(). This might not be super efficient and also it might be easy to forget, for example, to filter packets.\n2. We pass skip_compression_of_first_n_packets to compressor_fn().\n\nI would go with 2",
+      "range": {
+        "startLine": 2478,
+        "startChar": 2,
+        "endLine": 2487,
+        "endChar": 0
+      },
+      "revId": "06c7d2c5dff6de1df8001402dc24424db45d078a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
