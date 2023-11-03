@@ -270,6 +270,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8331ad71_de56588f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-03T07:10:15Z",
+      "side": 1,
+      "message": "Updated to reflect a few of the top causes, and removed platform per offline discussions.",
+      "parentUuid": "2ea99153_01b0ceae",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "086669a74de3f87250702db49df6f078ed766391",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da71f704_1fc08f1c",
