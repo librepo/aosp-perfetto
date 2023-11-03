@@ -154,24 +154,27 @@ void MaybeReleaseAllocatorMemToOS() {
 }
 
 uint32_t GetSysPageSize() {
-  ignore_result(kPageSize);  // Just to keep the amalgamated build happy.
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-  static std::atomic<uint32_t> page_size{0};
   // This function might be called in hot paths. Avoid calling getpagesize() all
   // the times, in many implementations getpagesize() calls sysconf() which is
   // not cheap.
-  uint32_t cached_value = page_size.load(std::memory_order_relaxed);
-  if (PERFETTO_UNLIKELY(cached_value == 0)) {
-    cached_value = static_cast<uint32_t>(getpagesize());
-    page_size.store(cached_value, std::memory_order_relaxed);
-  }
-  return cached_value;
+  static std::atomic<uint32_t> cached_value{0};
+  uint32_t page_size = cached_value.load(std::memory_order_relaxed);
+  if (page_size != 0)
+    return page_size;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+  page_size = static_cast<uint32_t>(getpagesize());
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-  return static_cast<uint32_t>(vm_page_size);
+  page_size = static_cast<uint32_t>(vm_page_size);
 #else
-  return 4096;
+  page_size = 4096;
 #endif
+
+  // Races here are fine because any thread will write the same value.
+  PERFETTO_CHECK(page_size > 0 && page_size % 4096 == 0);
+  cached_value.store(page_size, std::memory_order_relaxed);
+  return page_size;
 }
 
 uid_t GetCurrentUserId() {
