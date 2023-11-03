@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e9f526_b5f6a82c",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "nit: IdStorage",
+      "range": {
+        "startLine": 103,
+        "startChar": 46,
+        "endLine": 103,
+        "endChar": 60
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5e90bee_b30e5fef",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "PERFETTO_UNLIKELY",
+      "range": {
+        "startLine": 109,
+        "startChar": 21,
+        "endLine": 110,
+        "endChar": 26
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4a2d864_6ca77f3c",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 64
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66e04e44_a6e1090e",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 64
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcc9b801_64dba7ad",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "Don\u0027t you need to do the same as below here?",
+      "range": {
+        "startLine": 152,
+        "startChar": 26,
+        "endLine": 153,
+        "endChar": 30
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33779b59_8780d590",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "PERFETTO_UNLIKELY",
+      "range": {
+        "startLine": 165,
+        "startChar": 23,
+        "endLine": 166,
+        "endChar": 26
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6833c03_b29b8a99",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 64
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdd1fa74_0c1e03af",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-03T13:35:02Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 180,
+        "endChar": 64
+      },
+      "revId": "5ba18a8a70eb87f2c3c502834338828267303d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
