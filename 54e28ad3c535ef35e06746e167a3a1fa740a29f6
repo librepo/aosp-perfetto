@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e299fbf5_1fe4a143",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-03T18:36:44Z",
+      "side": 1,
+      "message": "A few nits but LGTM!",
+      "revId": "54e28ad3c535ef35e06746e167a3a1fa740a29f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fb6778_1eabdcb2",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-03T18:36:44Z",
+      "side": 1,
+      "message": "Why not import from your new uuid.ts file?",
+      "revId": "54e28ad3c535ef35e06746e167a3a1fa740a29f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "875c4426_cf18b3f0",
+        "filename": "ui/src/tracks/sched/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-03T18:36:44Z",
+      "side": 1,
+      "message": "I\u0027d probably just drop the `kind` here, I made it optional in a commit that merged probably after you started this one!",
+      "revId": "54e28ad3c535ef35e06746e167a3a1fa740a29f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f31cf1b0_6d570b59",
+        "filename": "ui/src/tracks/sched/index.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-03T18:36:44Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "54e28ad3c535ef35e06746e167a3a1fa740a29f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
