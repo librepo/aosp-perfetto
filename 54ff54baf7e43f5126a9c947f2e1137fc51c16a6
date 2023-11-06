@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02ff5898_ff1a5865",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-06T17:37:53Z",
+      "side": 1,
+      "message": "Nit: You don\u0027t actually need the list here, you can just pass in any number of child vnodes after the tag. I.e.\n\n```\nm(\u0027div.title\u0027, [a, b, c]);\n```\n\nIs equivalent to:\n\n```\nm(\u0027div.title\u0027, a, b, c);\n```\n\nAlso I\u0027m not convinced you need to wrap this.getTitle() and \u0027:\u0027 in span elements.\n\n\n```suggestion\n                    this.getTitle(),\n                    (this.profileType \u003d\u003d\u003d ProfileType.MIXED_HEAP_PROFILE) \u0026\u0026\n                          m(Popup,\n                            {\n                              trigger: m(Button, {label: \u0027?\u0027}),\n                            },\n                            \u0027This is a mixed java/native heap profile, free()s are not visualized. To visualize free()s, remove \"all_heaps: true\" from the config.\u0027),\n                    \u0027:\u0027,\n                    ),\n```",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "54ff54baf7e43f5126a9c947f2e1137fc51c16a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94feb47_da31d651",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-06T17:37:53Z",
+      "side": 1,
+      "message": "Nit: Do we need this newline?",
+      "revId": "54ff54baf7e43f5126a9c947f2e1137fc51c16a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -16,6 +16,24 @@
       "message": "Hi Steve, I was just wondering if you had any suggestions on how to make this look prettier.\n\n* Would it be possible to use an icon as the label of a popup button? Maybe a warning triangle?\n* The popup message is displayed in a very narrow window, is there a way to make it stretch more horizontally?\n\nOr do you have any other suggestions on how to make it look better?\n\nThanks!",
       "revId": "f633a5400a39e67c53d53e890308a6d1862548a1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaafd6f5_c2f87b79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-06T17:37:53Z",
+      "side": 1,
+      "message": "\u003e Would it be possible to use an icon as the label of a popup button? Maybe a warning triangle?\n\nYes! You can put anything you like as the trigger of the popup as long as it\u0027s a single vnode.\n\nSomething like this:\n\n```\ntrigger: m(Icon, {icon: \u0027question_mark\u0027}),\n```\n\nor even an anchor which might look better?\n\n```\ntrigger: m(Anchor, \u0027?\u0027),\n```\n\n\u003e The popup message is displayed in a very narrow window, is there a way to make it stretch more horizontally?\n\nAh OK I see. Let me have a play around and get back to you.",
+      "parentUuid": "cde9d9a4_14ce8f42",
+      "revId": "f633a5400a39e67c53d53e890308a6d1862548a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
