@@ -35,16 +35,20 @@ import {Section} from '../../widgets/section';
 import {MultiParagraphText, TextParagraph} from '../../widgets/text_paragraph';
 import {Tree, TreeNode} from '../../widgets/tree';
 
+import {JANKY_LATENCY_NAME} from './event_latency_track';
 import {
   buildWidgetForScrollJankCauses,
   getScrollJankCauseStage,
 } from './scroll_jank_cause_link_utils';
+import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {
   getScrollJankSlices,
   getSliceForTrack,
   ScrollJankSlice,
 } from './scroll_jank_slice';
 import {ScrollJankV3Track} from './scroll_jank_v3_track';
+
+const EVENT_LATENCY_SLICE_NAME = 'EventLatency';
 
 export class EventLatencySliceDetailsPanel extends
     BottomTab<GenericSliceDetailsTabConfig> {
@@ -104,14 +108,14 @@ export class EventLatencySliceDetailsPanel extends
       // this id is used in the ScrollJankV3 track to identify the corresponding
       // janky interval.
       let eventLatencyId = -1;
-      if (this.sliceDetails.name == 'EventLatency') {
+      if (this.sliceDetails.name == EVENT_LATENCY_SLICE_NAME) {
         eventLatencyId = this.sliceDetails.id;
       } else {
         const queryResult = await this.engine.query(`
           SELECT
             id
           FROM ancestor_slice(${this.sliceDetails.id})
-          WHERE name = 'EventLatency'
+          WHERE name = '${EVENT_LATENCY_SLICE_NAME}'
         `);
         const it = queryResult.iter({
           id: NUM,
@@ -171,29 +175,38 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   private getDescriptionText(): m.Child {
-    return m(
-        MultiParagraphText,
-        m(TextParagraph, {
-          text: `EventLatency tracks the latency of handling a given input event
+    if (this.name == EVENT_LATENCY_SLICE_NAME ||
+        this.name == JANKY_LATENCY_NAME) {
+      return m(
+          MultiParagraphText,
+          m(TextParagraph, {
+            text:
+                `EventLatency tracks the latency of handling a given input event
                  (Scrolls, Touches, Taps, etc). Ideally from when the input was
                  read by the hardware to when it was reflected on the screen.`,
-        }),
-        m(TextParagraph, {
-          text:
-              `Note however the concept of coalescing or terminating early. This
-               occurs when we receive multiple events or handle them quickly by
-               converting them into a different event. Such as a TOUCH_MOVE
-               being converted into a GESTURE_SCROLL_UPDATE type, or a multiple
-               GESTURE_SCROLL_UPDATE events being formed into a single frame at
-               the end of the RendererCompositorQueuingDelay.`,
-        }),
-        m(TextParagraph, {
-          text:
-              `*Important:* On some platforms (MacOS) we do not get feedback on
-               when something is presented on the screen so the timings are only
-               accurate for what we know on a given platform.`,
-        }),
-    );
+          }),
+          m(TextParagraph, {
+            text: `Note however the concept of coalescing or terminating early.
+                 This occurs when we receive multiple events or handle them
+                 quickly by converting them into a different event. Such as a
+                 TOUCH_MOVE being converted into a GESTURE_SCROLL_UPDATE type,
+                 or a multiple GESTURE_SCROLL_UPDATE events being formed into a
+                 single frame at the end of the
+                 RendererCompositorQueuingDelay.`,
+          }),
+          m(TextParagraph, {
+            text: `*Important:* On some platforms (MacOS) we do not get feedback
+                 on when something is presented on the screen so the timings are
+                 only accurate for what we know on a given platform.`,
+          }),
+      );
+    } else {
+      const eventLatencyDetails =
+          ScrollJankCauseMap.getEventLatencyDetails(this.name);
+      return m(TextParagraph, {
+        text: eventLatencyDetails.description,
+      });
+    }
   }
 
   viewTab() {
