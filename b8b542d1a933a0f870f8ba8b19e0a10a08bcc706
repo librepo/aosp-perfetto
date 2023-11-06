@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e81ddaa_bc60f298",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-06T14:15:09Z",
+      "side": 1,
+      "message": "data[range.start]",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "b8b542d1a933a0f870f8ba8b19e0a10a08bcc706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822bbac4_5a448bd4",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-06T14:15:09Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 48,
+        "startChar": 44,
+        "endLine": 48,
+        "endChar": 56
+      },
+      "revId": "b8b542d1a933a0f870f8ba8b19e0a10a08bcc706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad7100aa_5304a477",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-06T14:15:09Z",
+      "side": 1,
+      "message": "Can you explain why this is UpperBound? An example here would really help",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 51,
+        "endChar": 46
+      },
+      "revId": "b8b542d1a933a0f870f8ba8b19e0a10a08bcc706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6106cf9a_fcb1ddbe",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-06T14:15:09Z",
+      "side": 1,
+      "message": "Why is this not implemented?",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 0
+      },
+      "revId": "b8b542d1a933a0f870f8ba8b19e0a10a08bcc706",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
