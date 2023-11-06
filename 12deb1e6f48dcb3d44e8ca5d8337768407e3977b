@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90df5266_2739a50c",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-06T11:06:53Z",
+      "side": 1,
+      "message": "I\u0027d rather add i.e and no brackets than a long text in brackets",
+      "range": {
+        "startLine": 109,
+        "startChar": 42,
+        "endLine": 109,
+        "endChar": 44
+      },
+      "revId": "12deb1e6f48dcb3d44e8ca5d8337768407e3977b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a28b75_de8fcb71",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-06T11:06:53Z",
+      "side": 1,
+      "message": "It can be a second sentence, no need for brackets. Or NOTE",
+      "range": {
+        "startLine": 117,
+        "startChar": 60,
+        "endLine": 117,
+        "endChar": 63
+      },
+      "revId": "12deb1e6f48dcb3d44e8ca5d8337768407e3977b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a2c088_6c287c14",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-06T11:06:53Z",
+      "side": 1,
+      "message": "X, X and X statements inside",
+      "range": {
+        "startLine": 25,
+        "startChar": 63,
+        "endLine": 25,
+        "endChar": 143
+      },
+      "revId": "12deb1e6f48dcb3d44e8ca5d8337768407e3977b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
