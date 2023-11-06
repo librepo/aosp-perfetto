@@ -39,6 +39,30 @@
       },
       "revId": "7570fd28ef2e56ff74d3449c08bb9c4415efc00c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056cdc64_c7d1494a",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-06T20:43:58Z",
+      "side": 1,
+      "message": "I think that this patch is fine, but given that you asked about my mental model on how this should work, here we go :).\n\nOverall I don\u0027t particularly like how `addDebugSliceTrack` currently works:\n\n- From the UX perspective, the fact that we run the `create table` query before we run results in a (potentially significant) delta between when the function was called (~ when the user has clicked on a button) and when the track is added.\n\n- Currently there is no real UX around handling incorrect queries. The traditional flow relies on showing the `add debug track` only when the query has executed successfully, but it\u0027s not particularly robust when passing an arbitrary query which we haven\u0027t run before.\n\n- Having to pass the exact column list explicitly is not particularly good idea when it comes to an API surface.\n  (note, however, that we have to deal with stuff like \n   ```\n    select * \n    from slice\n    join thread_track on slice.track_id \u003d thread_track.id\n    join thread using (utid)\n    join process using (upid)\n   ```\n   where we have selected multiple `id` columns and\n   ```\n     select id + 1 from slice\n   ```\n   where the column name can be `id + 1`, if we are not careful).\n\n- We actually never delete the table (even when the track is closed).\n\n\nIn the longer term, the ideal answer to these problems would actually be to remove `addDebugSliceTrack` function and just move the logic inside the `DebugSliceTrack` impl:\n\n- If we move the table creation into track\u0027s init method, then we can show the track immediately (and just show \"loading\" or something similar while we are running the query).\n- We can gracefully handle the errors inside the track (similarly, showing \"error\" instead of a track).\n- The disposables that Hector added, make it quite easy to destroy the table when needed.\n\nA couple of gotchas: \n- The biggest problem that prevents us from just doing this is that the tracks are destroyed and recreated when we pin them :) (which is something that I think someone maybe is doing something about?).\n\n- The second problem is the column names: the ideal solution here would probably be to add an RPC to the trace processor to parse the query and return the list of columns (it\u0027s cheap, TP / SQLite already have APIs to get a list of columns from the query without running it, do we just need to a bit of plumbing) and move this logic inside the track impl.\n\nFor now, I would actually recommend exposing a simpler API, which would just take the query (and have the version with columns to be a private one for the \"add debug track\" button only).\n\nP. S. there is a use case of passing a list of columns to the track to be used in the details panel, but it\u0027s different from requiring an explicit list of columns.",
+      "parentUuid": "1b463700_94e36315",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "7570fd28ef2e56ff74d3449c08bb9c4415efc00c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

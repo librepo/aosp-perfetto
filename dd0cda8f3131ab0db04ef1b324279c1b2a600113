@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f600e71f_32d32b9a",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-06T20:43:58Z",
+      "side": 0,
+      "message": "Could we keep this comment?",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "dd0cda8f3131ab0db04ef1b324279c1b2a600113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
