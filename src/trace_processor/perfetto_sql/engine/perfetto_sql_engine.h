@@ -191,6 +191,11 @@ class PerfettoSqlEngine {
       const std::vector<sql_argument::ArgumentDefinition>& schema,
       const char* operator_name);
 
+  base::Status IncludeModuleFileImpl(
+      sql_modules::RegisteredModule::ModuleFile& module,
+      const std::string& key,
+      const PerfettoSqlParser& parser);
+
   std::unique_ptr<QueryCache> query_cache_;
   StringPool* pool_ = nullptr;
 

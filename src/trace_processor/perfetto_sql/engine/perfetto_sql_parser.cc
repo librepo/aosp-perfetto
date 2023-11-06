@@ -80,7 +80,13 @@ bool IsValidModuleWord(const std::string& word) {
 }
 
 bool ValidateModuleName(const std::string& name) {
+  // Consider wildcard to be a valid name.
+  if (name == "*") {
+    return true;
+  }
+
   std::vector<std::string> packages = base::SplitString(name, ".");
+
   return std::find_if(packages.begin(), packages.end(),
                       std::not_fn(IsValidModuleWord)) == packages.end();
 }
@@ -223,8 +229,8 @@ bool PerfettoSqlParser::ParseIncludePerfettoModule(
 
   if (!ValidateModuleName(key)) {
     base::StackString<1024> err(
-        "Only alphanumeric characters, dots and underscores allowed in include "
-        "keys: '%s'",
+        "Only alphanumeric characters, dots, underscores allowed in include "
+        "keys (last symbol also can be a wildcard): '%s'",
         key.c_str());
     return ErrorAtToken(tok, err.c_str());
   }
