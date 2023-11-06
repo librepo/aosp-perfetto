@@ -110,6 +110,29 @@
       },
       "revId": "46d87f0be8d55da5ef860b2d730b570304e3036a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157eb2ff_fad23104",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_intervals.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-06T14:47:09Z",
+      "side": 1,
+      "message": "table name should be chrome_scroll_stats, as this breaks the scroll jank plugin. aosp/2817304 to fix.",
+      "range": {
+        "startLine": 87,
+        "startChar": 21,
+        "endLine": 87,
+        "endChar": 40
+      },
+      "revId": "46d87f0be8d55da5ef860b2d730b570304e3036a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
