@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a71838a1_294c37e8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-06T12:34:56Z",
+      "side": 1,
+      "message": "Yeah, let me do this in a follow-up.",
+      "parentUuid": "52023a2b_0949ea46",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 42
+      },
+      "revId": "46d87f0be8d55da5ef860b2d730b570304e3036a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2780330_b8a333a8",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-06T10:55:16Z",
       "side": 1,
       "message": "An",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "46d87f0be8d55da5ef860b2d730b570304e3036a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca08bf0a_ebea7f7b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/statsd.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-06T12:34:56Z",
+      "side": 1,
+      "message": "It seems that \"a\" is correct here: https://www.scribbr.co.uk/faqs/an-unique-or-a-unique\n\n(TIL)",
+      "parentUuid": "b2780330_b8a333a8",
       "range": {
         "startLine": 43,
         "startChar": 5,
