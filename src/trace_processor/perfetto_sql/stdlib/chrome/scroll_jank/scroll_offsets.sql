@@ -55,13 +55,45 @@ WHERE is_coalesced = False;
 -- this trace event, the deltas recorded represent the true (read "original")
 -- values that the Browser receives from Android, and the only processing is
 -- scaling and translation.
-CREATE PERFETTO TABLE internal_scroll_deltas AS
+CREATE PERFETTO TABLE internal_translate_and_scale_scroll_deltas AS
 SELECT
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS scroll_update_id,
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.original_delta_y') AS delta_y,
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.original_delta_y') IS NOT NULL AS is_coalesced
+  EXTRACT_ARG(slice.arg_set_id, 'scroll_deltas.trace_id') AS scroll_update_id,
+  EXTRACT_ARG(slice.arg_set_id, 'scroll_deltas.original_delta_y') AS delta_y,
+  EXTRACT_ARG(slice.arg_set_id, 'scroll_deltas.original_delta_y') IS NOT NULL AS is_coalesced,
+  EXTRACT_ARG(descendant.arg_set_id, 'chrome_latency_info.trace_id') AS latency_info_trace_id
 FROM slice
-WHERE name = "TranslateAndScaleWebInputEvent";
+  JOIN ANCESTOR_SLICE(slice.id) AS ancestor
+    ON ancestor.name="PassthroughTouchEventQueue::ProcessTouchAck"
+  JOIN DESCENDANT_SLICE(ancestor.id) AS descendant
+    ON descendant.name = "LatencyInfo.Flow"
+      AND descendant.parent_stack_id = ancestor.stack_id
+WHERE slice.name = "TranslateAndScaleWebInputEvent";
+
+-- The timestamps of touch moves, which can be associated with a
+-- 'TranslateAndScaleWebInputEvent' with the latency info trace id.
+CREATE PERFETTO VIEW internal_touch_move_timestamps AS
+SELECT
+  ts,
+  EXTRACT_ARG(slice.arg_set_id, 'chrome_latency_info.trace_id') AS latency_info_trace_id
+FROM slice
+WHERE name = "InputLatency::TouchMove";
+
+CREATE PERFETTO VIEW internal_touch_move_scroll_deltas AS
+SELECT
+  ts,
+  scroll_update_id,
+  delta_y,
+  is_coalesced
+FROM internal_translate_and_scale_scroll_deltas
+  JOIN internal_touch_move_timestamps USING(latency_info_trace_id);
+
+CREATE PERFETTO VIEW internal_scroll_deltas AS
+SELECT
+ t.ts,
+ t.scroll_update_id,
+ t.delta_y,
+ t.is_coalesced
+FROM internal_touch_move_scroll_deltas t;
 
 -- Associate the raw (original) deltas (internal_scroll_deltas) with the
 -- corresponding non-coalesced scroll updates
@@ -71,7 +103,7 @@ WHERE name = "TranslateAndScaleWebInputEvent";
 CREATE PERFETTO VIEW internal_non_coalesced_deltas AS
 SELECT
   scroll_update_id,
-  ts,
+  internal_scroll_deltas.ts,
   delta_y
 FROM internal_non_coalesced_scrolls
 INNER JOIN internal_scroll_deltas
@@ -98,7 +130,7 @@ WHERE name = "WebCoalescedInputEvent::CoalesceWith" AND
 CREATE PERFETTO VIEW internal_coalesced_deltas AS
 SELECT
   internal_scroll_update_coalesce_info.coalesced_to_scroll_update_id AS scroll_update_id,
-  ts,
+  internal_scroll_deltas.ts,
   internal_scroll_deltas.delta_y AS delta_y,
   TRUE AS is_coalesced
 FROM internal_scroll_update_coalesce_info
