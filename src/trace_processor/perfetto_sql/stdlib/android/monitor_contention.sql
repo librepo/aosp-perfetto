@@ -16,7 +16,7 @@
 
 -- Extracts the blocking thread from a slice name
 --
--- @ret STRING              Blocking thread
+-- @ret Blocking thread
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_blocking_thread(
   -- Name of slice
   slice_name STRING
@@ -26,7 +26,7 @@ SELECT STR_SPLIT(STR_SPLIT($slice_name, "with owner ", 1), " (", 0);
 
 -- Extracts the blocking thread tid from a slice name
 --
--- @ret INT                 Blocking thread tid
+-- @ret Blocking thread tid
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_blocking_tid(
   -- Name of slice
   slice_name STRING
@@ -36,7 +36,7 @@ SELECT CAST(STR_SPLIT(STR_SPLIT($slice_name, " (", 1), ")", 0) AS INT);
 
 -- Extracts the blocking method from a slice name
 --
--- @ret STRING              Blocking thread
+-- @ret Blocking thread
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_blocking_method(
   -- Name of slice
   slice_name STRING
@@ -50,7 +50,7 @@ SELECT STR_SPLIT(STR_SPLIT($slice_name, ") at ", 1), "(", 0)
 -- The shortened form discards the parameter and return
 -- types.
 --
--- @ret STRING              Blocking thread
+-- @ret Blocking thread
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_short_blocking_method(
   -- Name of slice
   slice_name STRING
@@ -61,7 +61,7 @@ SELECT
 
 -- Extracts the monitor contention blocked method from a slice name
 --
--- @ret STRING              Blocking thread
+-- @ret Blocking thread
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_blocked_method(
   -- Name of slice
   slice_name STRING
@@ -75,7 +75,7 @@ SELECT STR_SPLIT(STR_SPLIT($slice_name, "blocking from ", 1), "(", 0)
 -- from a slice name. The shortened form discards the parameter and return
 -- types.
 --
--- @ret STRING              Blocking thread
+-- @ret Blocking thread
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_short_blocked_method(
   -- Name of slice
   slice_name STRING
@@ -86,7 +86,7 @@ SELECT
 
 -- Extracts the number of waiters on the monitor from a slice name
 --
--- @ret INT                 Count of waiters on the lock
+-- @ret Count of waiters on the lock
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_waiter_count(
   -- Name of slice
   slice_name STRING
@@ -96,7 +96,7 @@ SELECT CAST(STR_SPLIT(STR_SPLIT($slice_name, "waiters=", 1), " ", 0) AS INT);
 
 -- Extracts the monitor contention blocking source location from a slice name
 --
--- @ret STRING              Blocking thread
+-- @ret Blocking thread
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_blocking_src(
   -- Name of slice
   slice_name STRING
@@ -106,7 +106,7 @@ SELECT STR_SPLIT(STR_SPLIT($slice_name, ")(", 1), ")", 0);
 
 -- Extracts the monitor contention blocked source location from a slice name
 --
--- @ret STRING              Blocking thread
+-- @ret Blocking thread
 CREATE PERFETTO FUNCTION android_extract_android_monitor_contention_blocked_src(
   -- Name of slice
   slice_name STRING

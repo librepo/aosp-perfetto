@@ -237,7 +237,7 @@ CREATE PERFETTO FUNCTION android_slices_for_startup_and_slice_name(
   -- Glob of the slice.
   slice_name STRING)
 RETURNS TABLE(
--- Name of the slice.
+  -- Name of the slice.
   slice_name STRING,
   -- Timestamp of start of the slice.
   slice_ts INT,
@@ -287,11 +287,9 @@ WHERE startup_id = $startup_id
   AND slice_name GLOB "binder transaction"
   AND slice_dur > $threshold;
 
--- Returns duration of startup for slice name.
---
 -- Sums duration of all slices of startup with provided name.
 --
--- @ret INT               Sum of duration.
+-- @ret Sum of duration.
 CREATE PERFETTO FUNCTION android_sum_dur_for_startup_and_slice(
   -- Startup id.
   startup_id LONG,
@@ -307,7 +305,7 @@ WHERE startup_id = $startup_id
 --
 -- Sums duration of all slices of startup with provided name only on main thread.
 --
--- @ret INT               Sum of duration.
+-- @ret Sum of duration.
 CREATE PERFETTO FUNCTION android_sum_dur_on_main_thread_for_startup_and_slice(
   -- Startup id.
   startup_id LONG,

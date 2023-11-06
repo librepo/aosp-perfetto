@@ -94,6 +94,11 @@ class DocsExtractor:
         continue
 
       # This line is an annotation: find its name and add a new entry
-      annotation, rest = stripped.split(' ', 1)
-      extract.annotations.append(DocsExtractor.Annotation(annotation, rest))
+      split = stripped.split(' ', 1)
+      if len(split) == 1:
+        # If the line contains only the annotation, add it with None as value.
+        extract.annotations.append(DocsExtractor.Annotation(split[0], None))
+      else:
+        annotation, rest = split
+        extract.annotations.append(DocsExtractor.Annotation(annotation, rest))
     return extract

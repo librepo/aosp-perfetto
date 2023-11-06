@@ -54,7 +54,7 @@ SELECT 1;
 -- Second line.
 -- @arg utid INT              Utid of thread.
 -- @arg name STRING           String name.
--- @ret BOOL Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn(utid INT, name STRING)
 RETURNS BOOL
 AS
@@ -156,7 +156,7 @@ SELECT 1;
 --
 -- @arg utid2 INT             Uint.
 -- @arg name STRING           String name.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn(utid INT, name STRING)
 RETURNS BOOL
 AS
@@ -174,7 +174,7 @@ SELECT 1;
 --
 -- @arg utid INT
 -- @arg name STRING           String name.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn(utid INT, name STRING)
 RETURNS BOOL
 AS
@@ -190,7 +190,7 @@ SELECT 1;
         'foo/bar.sql', f'''
 -- Comment
 --
--- @ret BOOL
+-- @ret
 CREATE PERFETTO FUNCTION foo_fn()
 RETURNS BOOL
 AS
@@ -211,7 +211,7 @@ SELECT TRUE;
 -- long
 --
 -- description.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn()
 RETURNS BOOL
 AS
@@ -234,7 +234,7 @@ SELECT 1;
 -- @arg name STRING            String name
 --                             which spans across multiple lines
 -- inconsistently.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn(utid INT, name STRING)
 RETURNS BOOL
 AS
@@ -256,7 +256,7 @@ SELECT 1;
     res = parse_file(
         'foo/bar.sql', f'''
 -- Function comment.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_SnakeCase()
 RETURNS BOOL
 AS
@@ -312,7 +312,7 @@ SELECT 1;
     res = parse_file(
         'foo/bar.sql', f'''
 -- Function foo.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn(
     -- Utid of thread.
     utid INT,
@@ -339,7 +339,7 @@ SELECT 1;
     res = parse_file(
         'foo/bar.sql', f'''
 -- Function foo.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn(
     -- Multi
     -- line
@@ -367,7 +367,7 @@ SELECT 1;
 -- Table.
 CREATE OR REPLACE PERFETTO TABLE foo(
     -- Column.
-    x INT,
+    x INT
 )
 RETURNS BOOL
 AS
@@ -383,7 +383,7 @@ SELECT 1;
 -- Table.
 CREATE OR REPLACE PERFETTO VIEW foo(
     -- Column.
-    x INT,
+    x INT
 )
 RETURNS BOOL
 AS
@@ -397,7 +397,7 @@ SELECT 1;
     res = parse_file(
         'foo/bar.sql', f'''
 -- Function foo.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE OR REPLACE PERFETTO FUNCTION foo_fn()
 RETURNS BOOL
 AS
@@ -410,7 +410,7 @@ SELECT 1;
     res = parse_file(
         'foo/bar.sql', f'''
 -- Function foo.
--- @ret BOOL                  Exists.
+-- @ret Exists.
 CREATE PERFETTO FUNCTION foo_fn(
     -- Utid of thread (important).
     utid INT)

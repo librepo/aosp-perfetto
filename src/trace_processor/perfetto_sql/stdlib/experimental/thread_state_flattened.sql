@@ -107,27 +107,6 @@ WHERE
 -- The concept of a "flat slice" is to take the data in the slice table and
 -- remove all notion of nesting. For more information, read the description
 -- of experimental_slice_flattened.
---
--- @arg slice_id LONG                  Id of the slice of interest.
---
--- @column Uninterruptible_Sleep_nonIO Time (ns) spent in Uninterruptible Sleep (non-IO)
--- @column Uninterruptible_Sleep_IO    Time (ns) spent in Uninterruptible Sleep (IO)
--- @column Runnable                    Time (ns) spent in Runnable
--- @column Sleeping                    Time (ns) spent in Sleeping
--- @column Stopped                     Time (ns) spent in Stopped
--- @column Traced                      Time (ns) spent in Traced
--- @column Exit_Dead                   Time (ns) spent in Exit (Dead)
--- @column Exit_Zombie                 Time (ns) spent in Exit (Zombie)
--- @column Task_Dead                   Time (ns) spent in Task Dead
--- @column Wake_Kill                   Time (ns) spent in Wake Kill
--- @column Waking                      Time (ns) spent in Waking
--- @column Parked                      Time (ns) spent in Parked
--- @column No_Load                     Time (ns) spent in No Load
--- @column Runnable_Preempted          Time (ns) spent in Runnable (Preempted)
--- @column Running                     Time (ns) spent in Running
--- @column Idle                        Time (ns) spent in Idle
--- @column dur                         Total duration of the slice
--- @column depth                       Depth of the slice in Perfetto
 CREATE PERFETTO FUNCTION experimental_get_flattened_thread_state_aggregated(
   -- Slice id.
   slice_id LONG,
@@ -139,23 +118,41 @@ RETURNS
     slice_id LONG,
     -- Name of the slice.
     slice_name STRING,
+    -- Time (ns) spent in Uninterruptible Sleep (non-IO)
     Uninterruptible_Sleep_nonIO LONG,
+    -- Time (ns) spent in Uninterruptible Sleep (IO)
     Uninterruptible_Sleep_IO LONG,
+    -- Time (ns) spent in Runnable
     Runnable LONG,
+    -- Time (ns) spent in Sleeping
     Sleeping LONG,
+    -- Time (ns) spent in Stopped
     Stopped LONG,
+    -- Time (ns) spent in Traced
     Traced LONG,
+    -- Time (ns) spent in Exit (Dead)
     Exit_Dead LONG,
+    -- Time (ns) spent in Exit (Zombie)
     Exit_Zombie LONG,
+    -- Time (ns) spent in Task Dead
     Task_Dead LONG,
+    -- Time (ns) spent in Wake Kill
     Wake_Kill LONG,
+    -- Time (ns) spent in Waking
     Waking LONG,
+    -- Time (ns) spent in Parked
     Parked LONG,
+    -- Time (ns) spent in No Load
     No_Load LONG,
+    -- Time (ns) spent in Runnable (Preempted)
     Runnable_Preempted LONG,
+    -- Time (ns) spent in Running
     Running LONG,
+    -- Time (ns) spent in Idle
     Idle LONG,
+    -- Total duration of the slice
     dur LONG,
+    -- Depth of the slice in Perfetto
     depth LONG)
 AS
 WITH

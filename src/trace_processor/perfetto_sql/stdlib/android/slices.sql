@@ -21,7 +21,7 @@
 --  - DrawFrames/ooFrame. The name also includes the frame number.
 --  - Apk/oat/dex loading: The name of the apk is removed
 --
--- @ret STRING        Simplified name.
+-- @ret Simplified name.
 CREATE PERFETTO FUNCTION android_standardize_slice_name(
   -- The raw slice name.
   name STRING)

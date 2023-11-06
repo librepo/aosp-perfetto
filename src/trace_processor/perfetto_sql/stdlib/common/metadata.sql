@@ -15,7 +15,7 @@
 
 -- Extracts an int value with the given name from the metadata table.
 --
--- @ret LONG int_value for the given name. NULL if there's no such entry.
+-- @ret int_value for the given name. NULL if there's no such entry.
 CREATE PERFETTO FUNCTION extract_int_metadata(
   -- The name of the metadata entry.
   name STRING)

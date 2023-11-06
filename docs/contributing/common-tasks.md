@@ -32,7 +32,7 @@ Files inside the standard library have to be formatted in a very specific way, a
   - **Scalar Functions**: each has to have a function description, list of arguments (names, types, description) and description of return value in this order.
     - Function description is any text above argument comments.
     - For each argument there has to be a comment line `-- @arg {arg name} {arg type} {arg description}`. Arg name should follow `[a-z_]*`, arg type has to be exactly the same as specified in the function, so `[A-Z]*`.
-    - Return comment is `-- @ret {return type} {return description}`. Return type should be exactly the same as specified in the function, so `[A-Z]*`.
+    - Return comment is `-- @ret {return description}`.
   - **Table Functions**: each has to have a function description, list of arguments (names, types, description) and list of columns.
     - Function description is any text above argument comments.
     - For each argument there has to be a comment line `-- @arg {arg name} {arg type} {arg description}`. Arg name should follow `[a-z_]*`, arg type has to be exactly the same as specified in the function, so `[A-Z]*`.
@@ -70,7 +70,7 @@ Example of function in module `common`:
 -- Extracts an int value with the given name from the metadata table.
 --
 -- @arg name STRING The name of the metadata entry.
--- @ret LONG int_value for the given name. NULL if there's no such entry.
+-- @ret int_value for the given name. NULL if there's no such entry.
 CREATE PERFETTO FUNCTION extract_int_metadata(name STRING)
 RETURNS LONG
 AS SELECT int_value FROM metadata WHERE name = ($name)

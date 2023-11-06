@@ -138,7 +138,7 @@ JOIN process USING (upid);
 
 -- Checks if slice has an ancestor with provided name.
 --
--- @ret BOOL                Whether `parent_name` is a name of an ancestor slice.
+-- @ret Whether `parent_name` is a name of an ancestor slice.
 CREATE PERFETTO FUNCTION has_parent_slice_with_name(
   -- Id of the slice to check parents of.
   id INT,
@@ -154,7 +154,7 @@ SELECT EXISTS(
 
 -- Checks if slice has a descendant with provided name.
 --
--- @ret BOOL Whether `descendant_name` is a name of an descendant slice.
+-- @ret Whether `descendant_name` is a name of an descendant slice.
 CREATE PERFETTO FUNCTION has_descendant_slice_with_name(
   -- Id of the slice to check descendants of.
   id INT,
@@ -171,7 +171,7 @@ SELECT EXISTS(
 
 -- Count slices with specified name.
 --
--- @ret INT               Number of slices with the name.
+-- @ret Number of slices with the name.
 CREATE PERFETTO FUNCTION slice_count(
   -- Name of the slices to counted.
   slice_glob STRING)
@@ -182,7 +182,7 @@ SELECT COUNT(1) FROM slice WHERE name GLOB $slice_glob;;
 -- If there are multiple descendants with a given name, the function will return the
 -- first one, so it's most useful when working with a timeline broken down into phases,
 -- where each subphase can happen only once.
--- @ret INT end timestamp of the child or NULL if it doesn't exist.
+-- @ret end timestamp of the child or NULL if it doesn't exist.
 CREATE PERFETTO FUNCTION descendant_slice_end(
   -- Id of the parent slice.
   parent_id INT,
@@ -247,7 +247,7 @@ WHERE parent_id = $parent_id;
 
 -- Given a slice id, returns the name of the slice.
 -- @arg id LONG the slice id which we need the name for.
--- @ret STRING the name of slice with the given id.
+-- @ret the name of slice with the given id.
 CREATE PERFETTO FUNCTION slice_name_from_id(
   id LONG
 )

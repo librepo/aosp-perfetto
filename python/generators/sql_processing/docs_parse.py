@@ -23,7 +23,6 @@ from python.generators.sql_processing.docs_extractor import DocsExtractor
 from python.generators.sql_processing.utils import ANY_PATTERN, ARG_DEFINITION_PATTERN, ObjKind
 from python.generators.sql_processing.utils import ARG_ANNOTATION_PATTERN
 from python.generators.sql_processing.utils import NAME_AND_TYPE_PATTERN
-from python.generators.sql_processing.utils import FUNCTION_RETURN_PATTERN
 from python.generators.sql_processing.utils import COLUMN_ANNOTATION_PATTERN
 
 
@@ -161,26 +160,16 @@ class AbstractDocParser(ABC):
             f'Arg "{arg}" is documented but not found in function definition.')
     return args
 
-  def _parse_ret(self, ans: List[DocsExtractor.Annotation],
-                 sql_ret_type: str) -> Tuple[str, str]:
+  def _parse_function_ret(
+      self, ans: List[DocsExtractor.Annotation]) -> Tuple[str, str]:
     rets = [a.value for a in ans if a.key == '@ret']
     if len(rets) != 1:
       self._error('Return value is not documentated with @ret')
       return '', ''
-
-    ret = rets[0]
-    m = re.match(FUNCTION_RETURN_PATTERN, ret)
-    if not m:
-      self._error(
-          f'@ret {ret} does not match pattern {FUNCTION_RETURN_PATTERN}')
+    if rets[0] is None:
+      self._error('@ret annotation is present but has no text')
       return '', ''
-
-    ret_type, ret_desc = m.group(1), m.group(2)
-    if ret_type != sql_ret_type:
-      self._error(
-          f'@ret {ret_type} does not match SQL return type {sql_ret_type}')
-      return '', ''
-    return ret_type, ret_desc.strip()
+    return rets[0].strip()
 
   # Parse function argument definition list or a table schema, e.g.
   # arg1 INT, arg2 STRING, including their comments.
@@ -280,7 +269,7 @@ class FunctionDocParser(AbstractDocParser):
     super().__init__(path, module)
 
   def parse(self, doc: DocsExtractor.Extract) -> Optional[Function]:
-    or_replace, self.name, args, ret = doc.obj_match
+    or_replace, self.name, args, ret_type = doc.obj_match
 
     if or_replace is not None:
       self._error(
@@ -292,7 +281,7 @@ class FunctionDocParser(AbstractDocParser):
 
     self._validate_only_contains_annotations(doc.annotations, {'@arg', '@ret'})
 
-    ret_type, ret_desc = self._parse_ret(doc.annotations, ret)
+    ret_desc = self._parse_function_ret(doc.annotations)
     name = self._parse_name()
 
     if not is_snake_case(name):

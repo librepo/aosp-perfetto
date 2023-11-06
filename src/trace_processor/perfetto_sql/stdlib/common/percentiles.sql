@@ -90,7 +90,7 @@ FROM counter_percentiles_for_time_range(
 
 -- Value for specific percentile (range 1-100) for counter track ID in time range.
 --
--- @ret DOUBLE               Value for the percentile.
+-- @ret Value for the percentile.
 CREATE PERFETTO FUNCTION counter_track_percentile_for_time(
   -- Id of the counter track.
   counter_track_id INT,
@@ -107,7 +107,7 @@ WHERE percentile = $percentile;
 
 -- Value for specific percentile (range 1-100) for counter track ID.
 --
--- @ret DOUBLE               Value for the percentile.
+-- @ret Value for the percentile.
 CREATE PERFETTO FUNCTION counter_track_percentile(
   -- Id of the counter track.
   counter_track_id INT,

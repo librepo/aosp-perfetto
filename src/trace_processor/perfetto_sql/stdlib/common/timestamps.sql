@@ -18,26 +18,26 @@
 --
 
 -- Fetch start of the trace.
--- @ret LONG  Start of the trace in nanoseconds.
+-- @ret Start of the trace in nanoseconds.
 CREATE PERFETTO FUNCTION trace_start()
 RETURNS LONG AS
 SELECT start_ts FROM trace_bounds;
 
 -- Fetch end of the trace.
--- @ret LONG  End of the trace in nanoseconds.
+-- @ret End of the trace in nanoseconds.
 CREATE PERFETTO FUNCTION trace_end()
 RETURNS LONG AS
 SELECT end_ts FROM trace_bounds;
 
 -- Fetch duration of the trace.
--- @ret LONG  Duration of the trace in nanoseconds.
+-- @ret Duration of the trace in nanoseconds.
 CREATE PERFETTO FUNCTION trace_dur()
 RETURNS LONG AS
 SELECT trace_end() - trace_start();
 
 -- Checks whether two spans are overlapping.
 --
--- @ret BOOL          Whether two spans are overlapping.
+-- @ret Whether two spans are overlapping.
 CREATE PERFETTO FUNCTION is_spans_overlapping(
   -- Start of first span.
   ts1 LONG,
@@ -51,10 +51,10 @@ RETURNS BOOL AS
 SELECT (IIF($ts1 < $ts2, $ts2, $ts1)
       < IIF($ts_end1 < $ts_end2, $ts_end1, $ts_end2));
 
---Return the overlapping duration between two spans.
---If either duration is less than 0 or there's no intersection, 0 is returned
+-- Return the overlapping duration between two spans.
+-- If either duration is less than 0 or there's no intersection, 0 is returned
 --
--- @ret INT               Overlapping duration
+-- @ret Overlapping duration
 CREATE PERFETTO FUNCTION spans_overlapping_dur(
   -- Timestamp of first slice start.
   ts1 LONG,
@@ -82,7 +82,7 @@ SELECT
 
 -- Converts a duration in seconds to nanoseconds, which is the default representation
 -- of time durations in trace processor. Provided for consisensy with other functions.
--- @ret INT        Time duration in nanoseconds.
+-- @ret Time duration in nanoseconds.
 CREATE PERFETTO FUNCTION ns(
   -- Time duration in nanoseconds.
   nanos INT
@@ -91,7 +91,7 @@ SELECT $nanos;
 
 -- Converts a duration in microseconds to nanoseconds, which is the default
 -- representation of time durations in trace processor.
--- @ret INT         Time duration in nanoseconds.
+-- @ret Time duration in nanoseconds.
 CREATE PERFETTO FUNCTION us(
   -- Time duration in microseconds.
   micros INT
@@ -100,7 +100,7 @@ SELECT $micros * 1000;
 
 -- Converts a duration in millseconds to nanoseconds, which is the default
 -- representation of time durations in trace processor.
--- @ret INT         Time duration in nanoseconds.
+-- @ret Time duration in nanoseconds.
 CREATE PERFETTO FUNCTION ms(
   -- Time duration in milliseconds.
   millis INT
@@ -109,7 +109,7 @@ SELECT $millis * 1000 * 1000;
 
 -- Converts a duration in seconds to nanoseconds, which is the default
 -- representation of time durations in trace processor.
--- @ret INT          Time duration in nanoseconds.
+-- @ret Time duration in nanoseconds.
 CREATE PERFETTO FUNCTION seconds(
   -- Time duration in seconds.
   seconds INT
@@ -118,7 +118,7 @@ SELECT $seconds * 1000 * 1000 * 1000;
 
 -- Converts a duration in minutes to nanoseconds, which is the default
 -- representation of time durations in trace processor.
--- @ret INT          Time duration in nanoseconds.
+-- @ret Time duration in nanoseconds.
 CREATE PERFETTO FUNCTION minutes(
   -- Time duration in minutes.
   minutes INT
@@ -127,7 +127,7 @@ SELECT $minutes * 60 * 1000 * 1000 * 1000;
 
 -- Converts a duration in hours to nanoseconds, which is the default
 -- representation of time durations in trace processor.
--- @ret INT        Time duration in nanoseconds.
+-- @ret Time duration in nanoseconds.
 CREATE PERFETTO FUNCTION hours(
   -- Time duration in hours.
   hours INT
@@ -136,7 +136,7 @@ SELECT $hours * 60 * 60 * 1000 * 1000 * 1000;
 
 -- Converts a duration in days to nanoseconds, which is the default
 -- representation of time durations in trace processor.
--- @ret INT       Time duration in nanoseconds.
+-- @ret Time duration in nanoseconds.
 CREATE PERFETTO FUNCTION days(
 -- @arg days INT  Time duration in days.
   days INT

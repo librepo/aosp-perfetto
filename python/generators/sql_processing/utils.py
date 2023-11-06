@@ -80,8 +80,6 @@ ARG_ANNOTATION_PATTERN = fr'\s*{NAME_AND_TYPE_PATTERN}\s+({ANY_WORDS})'
 
 ARG_DEFINITION_PATTERN = update_pattern(ARG_PATTERN)
 
-FUNCTION_RETURN_PATTERN = update_pattern(fr'^ ({TYPE})\s+({ANY_WORDS})')
-
 ANY_PATTERN = r'(?:\s|.)*'
 
 
