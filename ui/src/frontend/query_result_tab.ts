@@ -19,14 +19,14 @@ import {assertExists} from '../base/logging';
 import {QueryResponse, runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
 import {QueryError} from '../trace_processor/query_result';
-import {
-  AddDebugTrackMenu,
-  uuidToViewName,
-} from '../tracks/debug/add_debug_track_menu';
 import {Button} from '../widgets/button';
 import {PopupMenu2} from '../widgets/menu';
 import {PopupPosition} from '../widgets/popup';
 
+import {
+  AddDebugTrackMenu,
+  uuidToViewName,
+} from './add_debug_track_menu';
 import {
   addTab,
   BottomTab,
@@ -116,11 +116,8 @@ export class QueryResultTab extends BottomTab<QueryResultTabConfig> {
                 popupPosition: PopupPosition.Top,
               },
               m(AddDebugTrackMenu, {
-                dataSource: {
-                  sqlSource: `select * from ${this.sqlViewName}`,
-                  columns: assertExists(this.queryResponse).columns,
-                },
-                engine: this.engine,
+                query: `select * from ${this.sqlViewName}`,
+                columns: assertExists(this.queryResponse).columns,
               })),
       ],
     });

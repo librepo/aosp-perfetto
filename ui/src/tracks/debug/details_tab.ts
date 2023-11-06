@@ -16,6 +16,7 @@ import m from 'mithril';
 
 import {duration, Time, time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
+import {ARG_PREFIX} from '../../frontend/add_debug_track_menu';
 import {
   BottomTab,
   bottomTabRegistry,
@@ -61,8 +62,6 @@ import {
   Tree,
   TreeNode,
 } from '../../widgets/tree';
-
-import {ARG_PREFIX} from './add_debug_track_menu';
 
 function sqlValueToNumber(value?: ColumnType): number|undefined {
   if (typeof value === 'bigint') return Number(value);

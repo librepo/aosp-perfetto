@@ -21,7 +21,6 @@ import {runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
 import {EngineProxy} from '../trace_processor/engine';
 import {LONG, LONG_NULL, NUM, STR_NULL} from '../trace_processor/query_result';
-import {addDebugSliceTrack} from '../tracks/debug/slice_track';
 import {Button} from '../widgets/button';
 import {DetailsShell} from '../widgets/details_shell';
 import {DurationWidget} from '../widgets/duration';
@@ -111,51 +110,54 @@ const ITEMS: ContextMenuItem[] = [
       `,
           engine)
           .then(
-              () => addDebugSliceTrack(
-                  engine,
+              () => globals.addDebugSliceTrack(
+                  `
+                  WITH merged AS (
+                    SELECT s.ts, s.dur, tx.aidl_name AS name, 0 AS depth
+                    FROM android_binder_txns tx
+                    JOIN slice s
+                      ON tx.binder_txn_id = s.id
+                    JOIN thread_track
+                      ON s.track_id = thread_track.id
+                    JOIN thread
+                      USING (utid)
+                    JOIN process
+                      USING (upid)
+                    WHERE pid = ${getPidFromSlice(slice)}
+                          AND tid = ${getTidFromSlice(slice)}
+                          AND aidl_name IS NOT NULL
+                    UNION ALL
+                    SELECT
+                      s.ts,
+                      s.dur,
+                      short_blocked_method 
+                        || ' -> ' 
+                        || blocking_thread_name 
+                        || ':' 
+                        || short_blocking_method AS name,
+                      1 AS depth
+                    FROM android_binder_txns tx
+                    JOIN android_monitor_contention m
+                      ON m.binder_reply_tid = tx.server_tid
+                        AND m.binder_reply_ts = tx.server_ts
+                    JOIN slice s
+                      ON tx.binder_txn_id = s.id
+                    JOIN thread_track
+                      ON s.track_id = thread_track.id
+                    JOIN thread ON thread.utid = thread_track.utid
+                    JOIN process ON process.upid = thread.upid
+                    WHERE process.pid = ${getPidFromSlice(slice)}
+                          AND thread.tid = ${getTidFromSlice(slice)}
+                          AND short_blocked_method IS NOT NULL
+                    ORDER BY depth
+                  ) SELECT ts, dur, name FROM merged
+                `,
                   {
-                    sqlSource: `
-                                WITH merged AS (
-                                  SELECT s.ts, s.dur, tx.aidl_name AS name, 0 AS depth
-                                  FROM android_binder_txns tx
-                                  JOIN slice s
-                                    ON tx.binder_txn_id = s.id
-                                  JOIN thread_track
-                                    ON s.track_id = thread_track.id
-                                  JOIN thread
-                                    USING (utid)
-                                  JOIN process
-                                    USING (upid)
-                                  WHERE pid = ${getPidFromSlice(slice)}
-                                        AND tid = ${getTidFromSlice(slice)}
-                                        AND aidl_name IS NOT NULL
-                                  UNION ALL
-                                  SELECT
-                                    s.ts,
-                                    s.dur,
-                                    short_blocked_method || ' -> ' || blocking_thread_name || ':' || short_blocking_method AS name,
-                                    1 AS depth
-                                  FROM android_binder_txns tx
-                                  JOIN android_monitor_contention m
-                                    ON m.binder_reply_tid = tx.server_tid AND m.binder_reply_ts = tx.server_ts
-                                  JOIN slice s
-                                    ON tx.binder_txn_id = s.id
-                                  JOIN thread_track
-                                    ON s.track_id = thread_track.id
-                                  JOIN thread ON thread.utid = thread_track.utid
-                                  JOIN process ON process.upid = thread.upid
-                                  WHERE process.pid = ${getPidFromSlice(slice)}
-                                        AND thread.tid = ${
-                        getTidFromSlice(slice)}
-                                        AND short_blocked_method IS NOT NULL
-                                  ORDER BY depth
-                                ) SELECT ts, dur, name FROM merged`,
-                    columns: ['ts', 'dur', 'name'],
+                    trackName:
+                        `Binder names (${getProcessNameFromSlice(slice)}:${
+                            getThreadNameFromSlice(slice)})`,
+                    columnMapping: {ts: 'ts', dur: 'dur', name: 'name'},
                   },
-                  `Binder names (${getProcessNameFromSlice(slice)}:${
-                      getThreadNameFromSlice(slice)})`,
-                  {ts: 'ts', dur: 'dur', name: 'name'},
-                  [],
                   ));
     },
   },

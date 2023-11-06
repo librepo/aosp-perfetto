@@ -12,10 +12,17 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {v4 as uuidv4} from 'uuid';
+
 // Return true if value is not nullish - i.e. not null or undefined
 // Allows doing the following
 //   exists(val) && m('div', val)
 // Even if val is a non-nullish falsey value like 0 or ''
 export function exists<T>(value: T): value is NonNullable<T> {
   return value !== undefined && value !== null;
+}
+
+// Return a new SQL friendly uuid (only alphanumerical & underscores).
+export function sqlFriendlyUuid() {
+  return uuidv4().replace(/[^a-zA-Z0-9_]+/g, '_');
 }
