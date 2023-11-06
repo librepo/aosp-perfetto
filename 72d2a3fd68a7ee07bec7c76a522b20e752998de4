@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e757df50_76f048b2",
+        "filename": "test/test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-06T10:00:38Z",
+      "side": 1,
+      "message": "`on_all_ds_started_callback_` is left in a valid but unspecified state. Should we explicitly reset it?",
+      "range": {
+        "startLine": 327,
+        "startChar": 14,
+        "endLine": 327,
+        "endChar": 41
+      },
+      "revId": "72d2a3fd68a7ee07bec7c76a522b20e752998de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
