@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {Duration, duration} from '../base/time';
+import {TimestampFormat, timestampFormat} from '../common/timestamp_format';
 
 interface DurationWidgetAttrs {
   dur: duration;
@@ -22,6 +23,24 @@ interface DurationWidgetAttrs {
 
 export class DurationWidget implements m.ClassComponent<DurationWidgetAttrs> {
   view(vnode: m.Vnode<DurationWidgetAttrs>) {
-    return Duration.format(vnode.attrs.dur);
+    return renderTimestamp(vnode.attrs.dur);
+  }
+}
+
+function renderTimestamp(dur: duration): m.Children {
+  const fmt = timestampFormat();
+  switch (fmt) {
+    case TimestampFormat.UTC:
+    case TimestampFormat.Timecode:
+      return Duration.format(dur);
+    case TimestampFormat.Raw:
+      return dur.toString();
+    case TimestampFormat.RawLocale:
+      return dur.toLocaleString();
+    case TimestampFormat.Seconds:
+      return Duration.formatSeconds(dur);
+    default:
+      const x: never = fmt;
+      throw new Error(`Invalid format ${x}`);
   }
 }
