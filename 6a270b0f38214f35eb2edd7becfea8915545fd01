@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c74471_31a44900",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-06T13:06:14Z",
+      "side": 1,
+      "message": "It\u0027s similar, modulo using a different pattern, different error message and not using an allowlist.",
+      "parentUuid": "ceae32de_5fcf67df",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 0
+      },
+      "revId": "6a270b0f38214f35eb2edd7becfea8915545fd01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "983badf2_f7aaf734",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-06T11:27:12Z",
       "side": 1,
       "message": "nit: please separate into multiple lines (for Google3)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 69
+      },
+      "revId": "6a270b0f38214f35eb2edd7becfea8915545fd01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88e210b7_8ceddca4",
+        "filename": "tools/check_sql_metrics.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-06T13:06:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983badf2_f7aaf734",
       "range": {
         "startLine": 29,
         "startChar": 0,
