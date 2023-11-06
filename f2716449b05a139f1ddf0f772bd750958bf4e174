@@ -16,6 +16,24 @@
       "message": "I\u0027d appreciate feedback on typescript best practices, which I don\u0027t know much about :-)",
       "revId": "f2716449b05a139f1ddf0f772bd750958bf4e174",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d1ad8f_5b4501cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T12:53:18Z",
+      "side": 1,
+      "message": "Thanks! This is great, much cleaner!\nI\u0027ve left a few small comments but in general seems great 😊\nSorry for the slow review!",
+      "parentUuid": "5a013e15_d18b9deb",
+      "revId": "f2716449b05a139f1ddf0f772bd750958bf4e174",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d9391a_acf797f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T12:53:18Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9bdcb9_064717ed",
+        "filename": "ui/src/common/flamegraph_util.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T12:53:18Z",
+      "side": 1,
+      "message": "nit: global variables are normally SHOUTY_SNAKE_CASE",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a5d739_f963131d",
+        "filename": "ui/src/common/flamegraph_util.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T12:53:18Z",
+      "side": 1,
+      "message": "nit: Two changes which might make this a little more idiomatic for TypeScript (although truly it\u0027s fine as is).\n\n1. Using a switch statement rather than a map\n2. Using objects `{option: FlamegraphStateViewingOption, name: string}` rather tuples `[FlamegraphStateViewingOption, string]`\n\nFor example here you could do:\n\nView\n\ninterface ViewingOption {\n  option: FlamegraphStateViewingOption;\n  name: string;\n}\n\n```\nfunction viewingOptions(profileType: ProfileType):\n    Array\u003cViewingOption\u003e {\n  switch (profileType) {\n    case ProfileType.JAVA_HEAP_SAMPLES:\n      return [\n        {\n          option: FlamegraphStateViewingOption.OBJECTS_ALLOCATED_KEY,\n          name: \u0027Total allocation size\u0027,\n        }\n        // ...\n      ];\n    // ...\n    default:\n      const exhaustiveCheck: never \u003d profileType;\n      throw new Error(`Unhandled case: ${exhaustiveCheck}`);\n  }\n}\n```\n\nThe advantage of 1. is that TypeScript will check that you exhaustively covered all the cases of the enum (which is not the case with the map), on the downside you allocate the object every time, but it\u0027s JavaScript, it\u0027s pretty hard to avoid.\n\nFor 2. it\u0027s more of a style thing, TypeScript/JS has lots of support for add hoc definition of \u0027structs\u0027 so they tend to be more common than tuples - but either works.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 46
+      },
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5737350_af5d4982",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T12:53:18Z",
+      "side": 1,
+      "message": "Now this is an enum we can check we cover every case here by adding:\n```\n    default:\n      const exhaustiveCheck: never \u003d example;\n      throw new Error(`Unhandled case: ${exhaustiveCheck}`);\n```\n\nSee https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/ui/src/frontend/widgets_page.ts;l\u003d224?q\u003df:ts%20never\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20branch:main%20f:external%2Fperfetto\n\n```\nfunction getExampleData(example: DataExample) {\n  switch (example) {\n    case DataExample.English:\n      return DATA_ENGLISH_LETTER_FREQUENCY;\n    case DataExample.Polish:\n      return DATA_POLISH_LETTER_FREQUENCY;\n    case DataExample.Empty:\n      return DATA_EMPTY;\n    default:\n      const exhaustiveCheck: never \u003d example;\n      throw new Error(`Unhandled case: ${exhaustiveCheck}`);\n  }\n}\n```",
+      "range": {
+        "startLine": 330,
+        "startChar": 0,
+        "endLine": 330,
+        "endChar": 14
+      },
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8d3f3d6_cddc1463",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T12:53:18Z",
+      "side": 1,
+      "message": "nit: const (TypeScript const is like the refrence is const, you can\u0027t rebind the variable, you can still mutate contents of an array/object via the const refrence)",
+      "range": {
+        "startLine": 325,
+        "startChar": 4,
+        "endLine": 325,
+        "endChar": 7
+      },
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba167008_58175136",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T12:53:18Z",
+      "side": 1,
+      "message": "nit: here you could use destructuring: \n\n`let [a, b] of viewingOptions(profileType)`\n\nbut up to you :)",
+      "range": {
+        "startLine": 326,
+        "startChar": 13,
+        "endLine": 326,
+        "endChar": 19
+      },
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
