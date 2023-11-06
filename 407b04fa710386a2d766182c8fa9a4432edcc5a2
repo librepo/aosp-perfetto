@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a5ab2a1_865abbc2",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-06T13:48:25Z",
+      "side": 1,
+      "message": "Can we integrate this into the CREATE PEFETTO TABLE documentation and create a new section explicitly for views.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 20
+      },
+      "revId": "407b04fa710386a2d766182c8fa9a4432edcc5a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
