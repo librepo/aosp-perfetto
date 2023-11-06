@@ -281,6 +281,30 @@
       },
       "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f900e39d_e2adbc7d",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-06T09:23:17Z",
+      "side": 1,
+      "message": "We want machine ID to be a monotonic counter. 0 is reserved for the host producers and non-zero values for guests. It\u0027s designed in this way to preserve compatibility with single-machine traces while supporting multi-machine traces with minimal impact to TracePacket size increase.\n\n1. If we are going to use a hash, uint32_t may be too small (base::Hasher returns uint64_t). We may need to detect collisions and handle them. And we also need special treatment for the reserved 0 for host traces.\n\n2. Storing the map in HostImpl doesn\u0027t work because there are multiple instances of it, one for each producer port. Multiple HostImpl instances will emit machine ID \u003d\u003d 1 for their first connected client.\n\nAs there is very little intersection between the ipc and tracing core layers, HostImpl can only pass the info over (via ClientInfo) to other layers that can handle the info. I can think of\n\n2.1: Pack HostImpl instance into machine ID (uint32_t \u003d\u003e (uint16_t, uint16_t) for max 65536 producer ports, each with a max of 65536 machines). Then TracingServiceImpl maps the packet machine ID to a monotonic counter.\n2.2: Don\u0027t perform the map of string (machine_id_hint, which is host addr or kernel boot ID) to the monotonic counter. HostImpl store the string and pass over the const char* in ClientIdentity all the way to TracingServiceImpl and map the string to monotonic machine ID here.",
+      "parentUuid": "e356cb52_f0847a35",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
