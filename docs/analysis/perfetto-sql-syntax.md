@@ -101,3 +101,23 @@ SELECT *
 FROM slice
 WHERE name = 'foo';
 ```
+
+## Table/view schema
+
+PerfettoSQL allows the user to explicitly specify the schema of a table or
+a view when creating one. The schema syntax is the same as the function
+argument or returned-from-a-function table, i.e. comma-separated list of
+(column name, colum type) pairs in parenthesis after table or view name.
+
+```sql
+CREATE PERFETTO TABLE foo(x INT, y STRING) AS
+SELECT 1 as x, 'test' as y
+```
+
+Views with schemas can be created via `CREATE PERFETTO VIEW`. With the
+exception of the schema, they behave exactly the same as regular SQLite views.
+
+```sql
+CREATE PERFETTO VIEW foo(x INT, y STRING) AS
+SELECT 1 as x, 'test' as y
+```
