@@ -251,6 +251,30 @@
       },
       "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "719f27d9_6b3ad116",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-06T14:53:36Z",
+      "side": 1,
+      "message": "There is actually syntax-sugar for object destructuring also:\n\n```\n$ const foo \u003d {a: 123, b: \"bar\"};\n$ const {a, b} \u003d foo;\n$ console.log(a);\n\u003e 123\n$ console.log(b);\n\u0027bar\u0027\n```\n\nSo:\n```\nfor (let {name, option} of viewingOptions(profileType)) {\n```\nor similar.",
+      "parentUuid": "7f8eee31_db829fa4",
+      "range": {
+        "startLine": 326,
+        "startChar": 13,
+        "endLine": 326,
+        "endChar": 19
+      },
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
