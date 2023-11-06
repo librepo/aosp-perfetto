@@ -15,6 +15,7 @@
 --
 
 INCLUDE PERFETTO MODULE common.timestamps;
+INCLUDE PERFETTO MODULE common.slices;
 
 -- Count Binder transactions per process.
 --
@@ -507,3 +508,139 @@ WITH clients AS (
   WHERE server_oom_score BETWEEN $min_server_oom_score AND $max_server_oom_score
 ) SELECT EXPERIMENTAL_PROFILE(stack, 'duration', 'ns', server_dur) AS pprof
   FROM servers;
+
+CREATE TABLE internal_binder_parent
+AS
+SELECT binder_txn.id, binder_reply.binder_txn_id AS parent_id
+FROM slice binder_txn
+LEFT JOIN ancestor_slice(binder_txn.id) anc
+  ON anc.name = 'binder reply'
+LEFT JOIN android_binder_txns binder_reply
+  ON binder_reply.binder_reply_id = anc.id
+WHERE binder_txn.name = 'binder transaction'
+GROUP BY binder_txn.id
+HAVING anc.depth IS NULL OR anc.depth = MIN(anc.depth);
+
+CREATE OR REPLACE
+  PERFETTO MACRO resolve_binder(x TableOrSubquery)
+RETURNS TableOrSubquery
+AS (
+  WITH
+    resolved_binder AS MATERIALIZED(
+      SELECT
+        txn_start.ts AS original_binder_txn_ts,
+        txn_start.dur AS original_binder_txn_dur,
+        txn_start.id AS original_binder_txn_id,
+        txn_start.utid AS original_binder_txn_utid,
+        binder_reply.*,
+        internal_binder_parent.*
+      FROM $x txn_start
+      JOIN FOLLOWING_FLOW(txn_start.id) f
+      JOIN slice reply_slice
+        ON reply_slice.id = f.slice_in
+      JOIN android_binder_txns binder_reply
+        ON binder_reply.binder_reply_id = reply_slice.id
+      LEFT JOIN internal_binder_parent
+        ON internal_binder_parent.id = binder_reply.binder_txn_id
+      WHERE binder_reply.server_dur > 0
+    ),
+    begins AS (
+      SELECT
+        client_ts AS ts,
+        original_binder_txn_ts,
+        original_binder_txn_dur,
+        original_binder_txn_id,
+        original_binder_txn_utid,
+        binder_txn_id,
+        client_process,
+        server_process,
+        client_thread,
+        aidl_name,
+        client_utid AS critical_path_utid
+      FROM resolved_binder
+    ),
+    ends AS (
+      SELECT
+        current.client_ts + current.client_dur AS ts,
+        current.original_binder_txn_ts,
+        current.original_binder_txn_dur,
+        current.original_binder_txn_id,
+        current.original_binder_txn_utid,
+        IFNULL(parent.binder_txn_id, current.original_binder_txn_id) AS binder_txn_id,
+        parent.client_process,
+        parent.server_process,
+        parent.client_thread,
+        parent.aidl_name,
+        IFNULL(parent.client_utid, current.original_binder_txn_utid) AS critical_path_utid
+      FROM resolved_binder CURRENT
+      LEFT JOIN resolved_binder parent
+        ON current.parent_id = parent.id
+    ),
+    events AS (
+      SELECT * FROM begins
+      UNION ALL
+      SELECT * FROM ends
+    ),
+    data AS (
+      SELECT
+        binder_txn_id AS id,
+        events.ts,
+        LEAD(events.ts)
+          OVER (PARTITION BY events.original_binder_txn_id ORDER BY events.ts) - events.ts AS dur,
+        events.original_binder_txn_ts,
+        events.original_binder_txn_dur,
+        events.original_binder_txn_id,
+        binder_txn_id,
+        events.original_binder_txn_utid,
+        client_process,
+        server_process,
+        client_thread,
+        aidl_name,
+        critical_path_utid
+      FROM events
+    ),
+    result AS (
+      SELECT * FROM data WHERE dur > 0
+    ),
+    only_start AS (
+      SELECT
+        original_binder_txn_id AS id,
+        original_binder_txn_ts AS ts,
+        MIN(ts) - original_binder_txn_ts AS dur,
+        original_binder_txn_ts,
+        original_binder_txn_dur,
+        original_binder_txn_id,
+        original_binder_txn_id AS binder_txn_id,
+        original_binder_txn_utid,
+        NULL AS client_process,
+        NULL AS server_process,
+        NULL AS client_thread,
+        NULL AS aidl_name,
+        original_binder_txn_utid AS critical_path_utid
+      FROM result
+      GROUP BY original_binder_txn_id
+    ),
+    only_end AS (
+      SELECT
+        original_binder_txn_id AS id,
+        MAX(ts + dur) AS ts,
+        original_binder_txn_ts + original_binder_txn_dur - MAX(ts + dur) AS dur,
+        original_binder_txn_ts,
+        original_binder_txn_dur,
+        original_binder_txn_id,
+        original_binder_txn_id AS binder_txn_id,
+        original_binder_txn_utid,
+        NULL AS client_process,
+        NULL AS server_process,
+        NULL AS client_thread,
+        NULL AS aidl_name,
+        original_binder_txn_utid AS critical_path_utid
+      FROM result
+      GROUP BY original_binder_txn_id
+    )
+  SELECT *, 'slice' AS table_name FROM result
+  UNION ALL
+  SELECT *, 'slice' AS table_name FROM only_start
+  UNION ALL
+  SELECT *, 'slice' AS table_name FROM only_end
+);
