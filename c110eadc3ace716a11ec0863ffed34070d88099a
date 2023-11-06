@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e367f7_356c3461",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-11-06T06:16:37Z",
+      "side": 1,
+      "message": "still lgtm for `src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql`",
+      "revId": "c110eadc3ace716a11ec0863ffed34070d88099a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
