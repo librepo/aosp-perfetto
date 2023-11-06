@@ -22,6 +22,30 @@
       },
       "revId": "72d2a3fd68a7ee07bec7c76a522b20e752998de4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65e6a0b6_78533718",
+        "filename": "test/test_helper.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-06T10:50:52Z",
+      "side": 1,
+      "message": "I used the same pattern that we use elsewhere in this file.\nBut you are right, this is techncially wrong.\nIn practice this is pure documentation, because IIRC the std::move of a std::function does nothing at all.\nBUt we should fix this. I spotted some other cases in the codebase.\nI\u0027ll send a separate patch.",
+      "parentUuid": "e757df50_76f048b2",
+      "range": {
+        "startLine": 327,
+        "startChar": 14,
+        "endLine": 327,
+        "endChar": 41
+      },
+      "revId": "72d2a3fd68a7ee07bec7c76a522b20e752998de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
