@@ -103,9 +103,15 @@ let debugTrackCount = 0;
 export interface SqlDataSource {
   // SQL source selecting the necessary data.
   sqlSource: string;
+  // Optional: Rename columns from the query result.
+  // If the view has clashing names (e.g. "name" coming from joining two
+  // different tables, we will see names like "name_1", "name_2", but they won't
+  // be addressable from the SQL. So we explicitly name them through a list of
+  // columns passed to CTE.
   // The caller is responsible for ensuring that the number of items in this
   // list matches the number of columns returned by sqlSource.
-  columns: string[];
+  // If omitted, the original names are used instead.
+  columns?: string[];
 }
 
 export async function addDebugSliceTrack(
@@ -119,10 +125,6 @@ export async function addDebugSliceTrack(
   const debugTrackId = ++debugTrackCount;
   const sqlTableName = `__debug_slice_${debugTrackId}`;
 
-  // If the view has clashing names (e.g. "name" coming from joining two
-  // different tables, we will see names like "name_1", "name_2", but they won't
-  // be addressable from the SQL. So we explicitly name them through a list of
-  // columns passed to CTE.
   const dataColumns =
       data.columns !== undefined ? `(${data.columns.join(', ')})` : '';
 
