@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, TrackBase} from '../../frontend/track';
 import {PrimaryTrackSortKey} from '../../public';
@@ -44,7 +45,12 @@ export class TopLevelScrollTrack extends
     };
   }
 
-  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+  getDetailsPanel(_args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>):
+      CustomSqlDetailsPanelConfig {
+    return this.getDetailsPanelImpl();
+  }
+
+  private getDetailsPanelImpl(): CustomSqlDetailsPanelConfig {
     return {
       kind: ScrollDetailsPanel.kind,
       config: {
@@ -61,7 +67,7 @@ export class TopLevelScrollTrack extends
       kind: TopLevelScrollTrack.kind,
       trackKey: this.trackKey,
       tableName: this.tableName,
-      detailsPanelConfig: this.getDetailsPanel(),
+      detailsPanelConfig: this.getDetailsPanelImpl(),
     });
   }
 
