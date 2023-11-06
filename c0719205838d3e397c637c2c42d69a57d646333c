@@ -275,6 +275,30 @@
       },
       "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e02eacf_bc1c1263",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-06T16:49:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "719f27d9_6b3ad116",
+      "range": {
+        "startLine": 326,
+        "startChar": 13,
+        "endLine": 326,
+        "endChar": 19
+      },
+      "revId": "c0719205838d3e397c637c2c42d69a57d646333c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
