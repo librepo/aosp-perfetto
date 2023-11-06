@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5263a255_deb58783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-06T15:02:39Z",
+      "side": 1,
+      "message": "PTAL, thanks!",
+      "revId": "7570fd28ef2e56ff74d3449c08bb9c4415efc00c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b463700_94e36315",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-06T15:02:39Z",
+      "side": 1,
+      "message": "The crux of this CL making this field optional. The rest is fallout from this change.\n\nI need to make this optional so that your proposed interface for `PluginContext.addDebugTrack()` may follow your suggested format (i.e. which did not include `columns`) and still use this method `addDebugSliceTrack`.\n\nMaking this optional just makes sense, as simple sql data sources don\u0027t need to remap column names, and the columns are tricky to get right so they should not be required IMO.\n\n@altimin@google.com This being undefined is handled in code (line 129), so I feel like this was your original intention?\n\nLet me know if this fits your mental model of how `addDebugSliceTrack` should work.",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "7570fd28ef2e56ff74d3449c08bb9c4415efc00c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
