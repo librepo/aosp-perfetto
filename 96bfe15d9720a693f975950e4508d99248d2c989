@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a9b0f4_68d5face",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T15:13:50Z",
+      "side": 1,
+      "message": "Should it be `threads` for consistency?",
+      "range": {
+        "startLine": 25,
+        "startChar": 5,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8b7c6d0_534bcc5b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T15:13:50Z",
+      "side": 1,
+      "message": "Returns an error if there are multiple threads in the given process with the same name?",
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a8410fb_1956d132",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T15:13:50Z",
+      "side": 1,
+      "message": "No need to return a table here, so let\u0027s just use `RETURNS INT`?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 2
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1059f9b1_e6b6aaa4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T15:13:50Z",
+      "side": 1,
+      "message": "Let\u0027s use inline comments here:\n\n```suggestion\nCREATE PERFETTO FUNCTION find_utid_by_upid_and_name(\n  -- Unique process id\n  upid INT,\n  -- The name of the thread\n  thread_name STRING)\n-- Unique thread id.\nRETURNS INT AS\nSELECT\n```",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034c3b7a_5c10da8d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T15:13:50Z",
+      "side": 1,
+      "message": "Why do we need to query `thread_slice` here — wouldn\u0027t querying `thread` be enough?",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
