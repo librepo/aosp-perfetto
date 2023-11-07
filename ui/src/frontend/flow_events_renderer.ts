@@ -214,8 +214,14 @@ export class FlowEventsRenderer {
       endDir = endYConnection.y > beginYConnection.y ? 'DOWN' : 'UP';
     }
 
+    // The flow is reversed if the end slice starts before the begin slice.
+    // In this case, we would want to start rendering the arrow at the begin
+    // of the start slice rather than its end.
+    const reverseFlow = flow.end.sliceStartTs > flow.begin.sliceEndTs;
+
     const begin = {
-      x: this.getXCoordinate(flow.begin.sliceEndTs),
+      x: this.getXCoordinate(
+          reverseFlow ? flow.begin.sliceStartTs : flow.begin.sliceEndTs),
       y: beginYConnection.y,
       dir: beginDir,
     };
