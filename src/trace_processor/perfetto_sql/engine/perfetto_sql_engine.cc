@@ -153,8 +153,6 @@ PerfettoSqlEngine::~PerfettoSqlEngine() {
   // Destroying the sqlite engine should also destroy all the created table
   // functions.
   engine_.reset();
-  PERFETTO_CHECK(runtime_table_fn_states_.size() == 0);
-  PERFETTO_CHECK(runtime_tables_.size() == 0);
 }
 
 void PerfettoSqlEngine::RegisterStaticTable(const Table& table,

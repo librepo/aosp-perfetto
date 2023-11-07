@@ -664,92 +664,86 @@ void TraceProcessorImpl::EnableMetatrace(MetatraceConfig config) {
 
 void TraceProcessorImpl::InitPerfettoSqlEngine() {
   engine_.reset(new PerfettoSqlEngine(context_.storage->mutable_string_pool()));
-  sqlite3_str_split_init(engine_->sqlite_engine()->db());
+  PerfettoSqlEngine* engine_ptr = engine_.get();
+  sqlite3* db_ptr = engine_->sqlite_engine()->db();
+
+  PERFETTO_CHECK(engine_->AllRegisteredObjectsCount() == 0);
+
+  sqlite3_str_split_init(db_ptr);
   RegisterAdditionalModules(&context_);
 
   // Register SQL functions only used in local development instances.
   if (config_.enable_dev_features) {
-    RegisterFunction<WriteFile>(engine_.get(), "WRITE_FILE", 2);
+    RegisterFunction<WriteFile>(engine_ptr, "WRITE_FILE", 2);
   }
-  RegisterFunction<Glob>(engine_.get(), "glob", 2);
-  RegisterFunction<Hash>(engine_.get(), "HASH", -1);
-  RegisterFunction<Base64Encode>(engine_.get(), "BASE64_ENCODE", 1);
-  RegisterFunction<Demangle>(engine_.get(), "DEMANGLE", 1);
-  RegisterFunction<SourceGeq>(engine_.get(), "SOURCE_GEQ", -1);
-  RegisterFunction<ExportJson>(engine_.get(), "EXPORT_JSON", 1,
+  RegisterFunction<Glob>(engine_ptr, "glob", 2);
+  RegisterFunction<Hash>(engine_ptr, "HASH", -1);
+  RegisterFunction<Base64Encode>(engine_ptr, "BASE64_ENCODE", 1);
+  RegisterFunction<Demangle>(engine_ptr, "DEMANGLE", 1);
+  RegisterFunction<SourceGeq>(engine_ptr, "SOURCE_GEQ", -1);
+  RegisterFunction<ExportJson>(engine_ptr, "EXPORT_JSON", 1,
                                context_.storage.get(), false);
-  RegisterFunction<ExtractArg>(engine_.get(), "EXTRACT_ARG", 2,
+  RegisterFunction<ExtractArg>(engine_ptr, "EXTRACT_ARG", 2,
                                context_.storage.get());
-  RegisterFunction<AbsTimeStr>(engine_.get(), "ABS_TIME_STR", 1,
+  RegisterFunction<AbsTimeStr>(engine_ptr, "ABS_TIME_STR", 1,
                                context_.clock_converter.get());
-  RegisterFunction<Reverse>(engine_.get(), "REVERSE", 1);
-  RegisterFunction<ToMonotonic>(engine_.get(), "TO_MONOTONIC", 1,
+  RegisterFunction<Reverse>(engine_ptr, "REVERSE", 1);
+  RegisterFunction<ToMonotonic>(engine_ptr, "TO_MONOTONIC", 1,
                                 context_.clock_converter.get());
-  RegisterFunction<ToRealtime>(engine_.get(), "TO_REALTIME", 1,
+  RegisterFunction<ToRealtime>(engine_ptr, "TO_REALTIME", 1,
                                context_.clock_converter.get());
-  RegisterFunction<ToTimecode>(engine_.get(), "TO_TIMECODE", 1);
-  RegisterFunction<CreateFunction>(engine_.get(), "CREATE_FUNCTION", 3,
-                                   engine_.get());
-  RegisterFunction<CreateViewFunction>(engine_.get(), "CREATE_VIEW_FUNCTION", 3,
-                                       engine_.get());
-  RegisterFunction<ExperimentalMemoize>(engine_.get(), "EXPERIMENTAL_MEMOIZE",
-                                        1, engine_.get());
+  RegisterFunction<ToTimecode>(engine_ptr, "TO_TIMECODE", 1);
+  RegisterFunction<CreateFunction>(engine_ptr, "CREATE_FUNCTION", 3,
+                                   engine_ptr);
+  RegisterFunction<CreateViewFunction>(engine_ptr, "CREATE_VIEW_FUNCTION", 3,
+                                       engine_ptr);
+  RegisterFunction<ExperimentalMemoize>(engine_ptr, "EXPERIMENTAL_MEMOIZE", 1,
+                                        engine_ptr);
   RegisterFunction<Import>(
-      engine_.get(), "IMPORT", 1,
-      std::unique_ptr<Import::Context>(new Import::Context{engine_.get()}));
+      engine_ptr, "IMPORT", 1,
+      std::unique_ptr<Import::Context>(new Import::Context{engine_ptr}));
   RegisterFunction<ToFtrace>(
-      engine_.get(), "TO_FTRACE", 1,
+      engine_ptr, "TO_FTRACE", 1,
       std::unique_ptr<ToFtrace::Context>(new ToFtrace::Context{
           context_.storage.get(), SystraceSerializer(&context_)}));
 
   if constexpr (regex::IsRegexSupported()) {
-    RegisterFunction<Regex>(engine_.get(), "regexp", 2);
+    RegisterFunction<Regex>(engine_ptr, "regexp", 2);
   }
   // Old style function registration.
   // TODO(lalitm): migrate this over to using RegisterFunction once aggregate
   // functions are supported.
-  RegisterLastNonNullFunction(engine_->sqlite_engine()->db());
-  RegisterValueAtMaxTsFunction(engine_->sqlite_engine()->db());
-  {
-    base::Status status = RegisterStackFunctions(engine_.get(), &context_);
-    if (!status.ok())
-      PERFETTO_ELOG("%s", status.c_message());
-  }
-  {
-    base::Status status =
-        PprofFunctions::Register(engine_->sqlite_engine()->db(), &context_);
-    if (!status.ok())
-      PERFETTO_ELOG("%s", status.c_message());
-  }
-  {
-    base::Status status =
-        LayoutFunctions::Register(engine_->sqlite_engine()->db(), &context_);
-    if (!status.ok())
-      PERFETTO_ELOG("%s", status.c_message());
-  }
-  {
-    base::Status status = RegisterMathFunctions(*engine_.get());
-    if (!status.ok())
-      PERFETTO_ELOG("%s", status.c_message());
-  }
+  RegisterLastNonNullFunction(db_ptr);
+  RegisterValueAtMaxTsFunction(db_ptr);
+
+  if (auto status = RegisterStackFunctions(engine_ptr, &context_); status.ok())
+    PERFETTO_ELOG("%s", status.c_message());
+
+  if (auto status = PprofFunctions::Register(db_ptr, &context_); !status.ok())
+    PERFETTO_ELOG("%s", status.c_message());
+
+  if (auto status = LayoutFunctions::Register(db_ptr, &context_); !status.ok())
+    PERFETTO_ELOG("%s", status.c_message());
+
+  if (base::Status status = RegisterMathFunctions(*engine_ptr); !status.ok())
+    PERFETTO_ELOG("%s", status.c_message());
 
   const TraceStorage* storage = context_.storage.get();
 
   // Operator tables.
   engine_->sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
-      "span_join", engine_.get(), SqliteTable::TableType::kExplicitCreate,
+      "span_join", engine_ptr, SqliteTable::TableType::kExplicitCreate, false);
+  engine_->sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
+      "span_left_join", engine_ptr, SqliteTable::TableType::kExplicitCreate,
       false);
   engine_->sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
-      "span_left_join", engine_.get(), SqliteTable::TableType::kExplicitCreate,
-      false);
-  engine_->sqlite_engine()->RegisterVirtualTableModule<SpanJoinOperatorTable>(
-      "span_outer_join", engine_.get(), SqliteTable::TableType::kExplicitCreate,
+      "span_outer_join", engine_ptr, SqliteTable::TableType::kExplicitCreate,
       false);
   engine_->sqlite_engine()->RegisterVirtualTableModule<WindowOperatorTable>(
       "window", storage, SqliteTable::TableType::kExplicitCreate, true);
 
   // Initalize the tables and views in the prelude.
-  InitializePreludeTablesViews(engine_->sqlite_engine()->db());
+  InitializePreludeTablesViews(db_ptr);
 
   auto stdlib_modules = GetStdlibModules();
   for (auto module_it = stdlib_modules.GetIterator(); module_it; ++module_it) {
@@ -764,20 +758,19 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   // functions are supported.
   {
     auto ret = sqlite3_create_function_v2(
-        engine_->sqlite_engine()->db(), "RepeatedField", 1, SQLITE_UTF8,
-        nullptr, nullptr, metrics::RepeatedFieldStep,
-        metrics::RepeatedFieldFinal, nullptr);
+        db_ptr, "RepeatedField", 1, SQLITE_UTF8, nullptr, nullptr,
+        metrics::RepeatedFieldStep, metrics::RepeatedFieldFinal, nullptr);
     if (ret)
       PERFETTO_FATAL("Error initializing RepeatedField");
   }
 
-  RegisterFunction<metrics::NullIfEmpty>(engine_.get(), "NULL_IF_EMPTY", 1);
-  RegisterFunction<metrics::UnwrapMetricProto>(engine_.get(),
+  RegisterFunction<metrics::NullIfEmpty>(engine_ptr, "NULL_IF_EMPTY", 1);
+  RegisterFunction<metrics::UnwrapMetricProto>(engine_ptr,
                                                "UNWRAP_METRIC_PROTO", 2);
   RegisterFunction<metrics::RunMetric>(
-      engine_.get(), "RUN_METRIC", -1,
+      engine_ptr, "RUN_METRIC", -1,
       std::unique_ptr<metrics::RunMetric::Context>(
-          new metrics::RunMetric::Context{engine_.get(), &sql_metrics_}));
+          new metrics::RunMetric::Context{engine_ptr, &sql_metrics_}));
 
   // Legacy tables.
   engine_->sqlite_engine()->RegisterVirtualTableModule<SqlStatsTable>(
@@ -911,12 +904,11 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
           &storage->thread_slice_view(), views::ThreadSliceView::Name())));
 
   // Metrics.
-  RegisterAllProtoBuilderFunctions(&pool_, engine_.get(), this);
+  RegisterAllProtoBuilderFunctions(&pool_, engine_ptr, this);
 
   for (const auto& metric : sql_metrics_) {
     if (metric.proto_field_name) {
-      InsertIntoTraceMetricsTable(engine_->sqlite_engine()->db(),
-                                  *metric.proto_field_name);
+      InsertIntoTraceMetricsTable(db_ptr, *metric.proto_field_name);
     }
   }
 }
