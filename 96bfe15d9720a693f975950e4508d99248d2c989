@@ -111,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6354fb82_6408c274",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-07T16:25:44Z",
+      "side": 1,
+      "message": "As a follow-up - I just spoke with Alexander and we will move this to a subquery in the Chromium code instead of calling a this function. Will abandon this patch accordingly.",
+      "parentUuid": "426e74fd_5e5b61ad",
+      "range": {
+        "startLine": 20,
+        "startChar": 60,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a8410fb_1956d132",
