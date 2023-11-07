@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "426e74fd_5e5b61ad",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-07T16:12:07Z",
+      "side": 1,
+      "message": "Can you clarify a bit more what you mean here and what the alternative would be? I\u0027m assuming this isn\u0027t about the current syntax, and rather the functionality. @altimin, woud you also be able to advise here?\n\nFor some context, the original patch for this work is aosp/2759327; we are replacing that work in favor of submitting the chrome SQL via Chromium instead. This code would be called by the Chromium code.\n\nThe function here was explicitly requested per these comments:\n* https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2759327/comment/e7ed0cbe_1d6ced65/\n\n* https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2759327/comment/214ee5a6_498012ce/",
+      "parentUuid": "782047e4_3d537a2e",
+      "range": {
+        "startLine": 20,
+        "startChar": 60,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a8410fb_1956d132",
         "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
         "patchSetId": 2
