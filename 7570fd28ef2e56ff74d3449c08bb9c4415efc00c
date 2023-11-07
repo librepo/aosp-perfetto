@@ -63,6 +63,30 @@
       },
       "revId": "7570fd28ef2e56ff74d3449c08bb9c4415efc00c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131da952_6adacc4e",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-07T08:43:51Z",
+      "side": 1,
+      "message": "Thanks for the detailed explanation. FWIW I wholeheartedly agree with all of the above.\n\n\u003e the ideal solution here would probably be to add an RPC to the trace processor to parse the query and return the list of columns (it\u0027s cheap, TP / SQLite already have APIs to get a list of columns from the query without running it, do we just need to a bit of plumbing) and move this logic inside the track impl.\n\nThis is a really interesting idea, thanks for pointing it out.\n\nI think, for now, allowing users to provide the list of columns is a necessary workaround that I would like to have in the plugin API too. However, I was thinking of decoupling it from `sqlSource` and making it optional (hence why this CL is the first step) so we can quietly deprecate it if and when we have the above feature in TP.",
+      "parentUuid": "056cdc64_c7d1494a",
+      "range": {
+        "startLine": 114,
+        "startChar": 9,
+        "endLine": 114,
+        "endChar": 10
+      },
+      "revId": "7570fd28ef2e56ff74d3449c08bb9c4415efc00c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

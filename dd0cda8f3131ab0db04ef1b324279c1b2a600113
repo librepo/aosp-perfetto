@@ -22,6 +22,30 @@
       },
       "revId": "dd0cda8f3131ab0db04ef1b324279c1b2a600113",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ec608f_168f84f4",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-07T08:43:51Z",
+      "side": 0,
+      "message": "I moved it to where columns was defined in `SqlDataSource` above, but I\u0027ve moved it back in the most recent patch.",
+      "parentUuid": "f600e71f_32d32b9a",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "dd0cda8f3131ab0db04ef1b324279c1b2a600113",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
