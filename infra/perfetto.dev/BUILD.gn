@@ -153,7 +153,7 @@ md_to_html("gen_index") {
 }
 
 nodejs_script("style_scss") {
-  script = "node_modules/.bin/node-sass"
+  script = "node_modules/.bin/sass"
   input = "src/assets/style.scss"
   inputs = [ input ]
   output = "${perfetto_website_out_dir}/assets/style.css"
