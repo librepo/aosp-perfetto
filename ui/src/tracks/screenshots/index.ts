@@ -13,6 +13,8 @@
 // limitations under the License.
 
 import {AddTrackArgs} from '../../common/actions';
+'../../trace_processor/engine';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
@@ -24,7 +26,6 @@ import {
   PluginDescriptor,
   PrimaryTrackSortKey,
 } from '../../public';
-import {Engine} from '../../trace_processor/engine';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
@@ -34,6 +35,7 @@ import {
 import {
   ScreenshotTab,
 } from './screenshot_panel';
+import {Engine} from '../../trace_processor/engine';
 
 class ScreenshotsTrack extends CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
   static readonly kind = 'dev.perfetto.ScreenshotsTrack';
@@ -48,7 +50,8 @@ class ScreenshotsTrack extends CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
     };
   }
 
-  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+  getDetailsPanel(_args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>):
+      CustomSqlDetailsPanelConfig {
     return {
       kind: ScreenshotTab.kind,
       config: {

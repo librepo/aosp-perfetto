@@ -15,6 +15,7 @@
 import {
   getColorForSlice,
 } from '../../common/colorizer';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
 import {
   NamedSliceTrackTypes,
@@ -58,7 +59,7 @@ export class EventLatencyTrack extends
       kind: EventLatencyTrack.kind,
       trackKey: this.trackKey,
       tableName: this.tableName,
-      detailsPanelConfig: this.getDetailsPanel(),
+      detailsPanelConfig: this.getDetailsPanelImpl(),
     });
   }
 
@@ -71,7 +72,12 @@ export class EventLatencyTrack extends
     return `SELECT * FROM ${this.config.baseTable}`;
   }
 
-  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+  getDetailsPanel(_args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>):
+      CustomSqlDetailsPanelConfig {
+    return this.getDetailsPanelImpl();
+  }
+
+  private getDetailsPanelImpl(): CustomSqlDetailsPanelConfig {
     return {
       kind: EventLatencySliceDetailsPanel.kind,
       config: {title: '', sqlTableName: this.tableName},
