@@ -39,6 +39,30 @@
       },
       "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55011042_af2f3b22",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-07T16:52:40Z",
+      "side": 1,
+      "message": "But it\u0027s the plugin\u0027s context; it\u0027s the context for a plugin.\n\nIf we drop plugin from the name then it\u0027s just `ContextTrace` which makes no sense. `TraceContext` makes sense, but it doesn\u0027t work because it\u0027s not a trace context, it\u0027s a plugin context.\n\nA descriptive name would be `PluginContextWithTraceRelevantPropertiesAndMethods` but that\u0027s slightly more of a mouthful.\n\nThink of it like `m.Vnode` vs `m.VnodeDOM` in mithril.",
+      "parentUuid": "08232235_f79b3cc7",
+      "range": {
+        "startLine": 252,
+        "startChar": 17,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
