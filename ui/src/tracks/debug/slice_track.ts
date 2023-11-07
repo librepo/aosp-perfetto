@@ -18,6 +18,7 @@ import {v4 as uuidv4} from 'uuid';
 import {Disposable} from '../../base/disposable';
 import {Actions} from '../../common/actions';
 import {SCROLLING_TRACK_GROUP} from '../../common/state';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
 import {
   NamedSliceTrackTypes,
@@ -72,7 +73,8 @@ export class DebugTrackV2 extends CustomSqlTableSliceTrack<DebugTrackV2Types> {
     };
   }
 
-  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+  getDetailsPanel(_args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>):
+      CustomSqlDetailsPanelConfig {
     return {
       kind: DebugSliceDetailsTab.kind,
       config: {
