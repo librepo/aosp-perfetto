@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bc3a28e5_3f0a7fdf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T15:20:42Z",
+      "side": 1,
+      "message": "Not needed, stdlib knows it\u0027s a function",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8b7c6d0_534bcc5b",
         "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
         "patchSetId": 2
