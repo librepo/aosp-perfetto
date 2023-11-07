@@ -430,9 +430,16 @@ base::Status PerfettoSqlEngine::RegisterRuntimeTable(std::string name,
   runtime_tables_.Insert(name, std::move(table));
   base::StackString<1024> create("CREATE VIRTUAL TABLE %s USING runtime_table",
                                  name.c_str());
-  return Execute(
-             SqlSource::FromTraceProcessorImplementation(create.ToStdString()))
-      .status();
+  base::Status status =
+      Execute(SqlSource::FromTraceProcessorImplementation(create.ToStdString()))
+          .status();
+
+  // If we didn't manage to succesfully create a table, we should remove it from
+  // |runtime_tables_|.
+  if (!status.ok()) {
+    runtime_tables_.Erase(name);
+  }
+  return status;
 }
 
 base::Status PerfettoSqlEngine::ExecuteCreateView(
@@ -586,9 +593,9 @@ base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
     // This will cause |OnTableFunctionDestroyed| below to be executed.
     base::StackString<1024> drop("DROP TABLE %s",
                                  state.prototype.function_name.c_str());
-    auto res = Execute(
-        SqlSource::FromTraceProcessorImplementation(drop.ToStdString()));
-    RETURN_IF_ERROR(res.status());
+    RETURN_IF_ERROR(
+        Execute(SqlSource::FromTraceProcessorImplementation(drop.ToStdString()))
+            .status());
   }
 
   auto it_and_inserted = runtime_table_fn_states_.Insert(
