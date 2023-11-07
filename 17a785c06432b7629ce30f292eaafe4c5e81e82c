@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08232235_f79b3cc7",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T16:29:28Z",
+      "side": 1,
+      "message": "Hot take: given that it\u0027s a plugin API anyway, maybe we can drop `Plugin` from the name — and just call this `Trace`?\n\n(`PluginContextTrace` is a bit of a mouthful and hard to parse)",
+      "range": {
+        "startLine": 252,
+        "startChar": 17,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
