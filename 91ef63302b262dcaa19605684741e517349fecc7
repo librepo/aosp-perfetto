@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "804ad687_ec1b6188",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-07T15:05:42Z",
+      "side": 1,
+      "message": "Are we going to support module wildcards as well (e.g. `android.*`)",
+      "revId": "91ef63302b262dcaa19605684741e517349fecc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9c05eda_528efa11",
