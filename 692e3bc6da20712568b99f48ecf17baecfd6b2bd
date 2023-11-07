@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15866de8_33b30cb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-07T19:19:21Z",
+      "side": 1,
+      "message": "I think Steve had a discussion with someone on Github about this issue.",
+      "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9f27cdd_d4258cf9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-07T19:19:21Z",
+      "side": 1,
+      "message": "Can we create a new top-level directory for this function? As discussed, want to avoid adding stuff to common.",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 36
+      },
+      "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
