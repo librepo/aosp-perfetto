@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b988174f_95ed6b5f",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 693,
+        "startChar": 19,
+        "endLine": 693,
+        "endChar": 46
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b4de10b_9bf8b233",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "Some columns might be hidden, so maybe we shouldn\u0027t expose the number, and just say that some of the columns don\u0027t have name?",
+      "range": {
+        "startLine": 703,
+        "startChar": 29,
+        "endLine": 704,
+        "endChar": 45
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "585307be_cb6f4cdc",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "Maybe we should split it into two `if`s to make errors more specific?",
+      "range": {
+        "startLine": 706,
+        "startChar": 8,
+        "endLine": 707,
+        "endChar": 62
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93013fba_d6c4a498",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 709,
+        "startChar": 22,
+        "endLine": 709,
+        "endChar": 24
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36f4f6d7_e566900a",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "Bad formatting",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 56
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a6e1cf_f815740c",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "const?",
+      "range": {
+        "startLine": 719,
+        "startChar": 32,
+        "endLine": 719,
+        "endChar": 51
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b342a49_5e65d06f",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "Please mention why this check exist - when do we expect the schema to be present.",
+      "range": {
+        "startLine": 723,
+        "startChar": 5,
+        "endLine": 723,
+        "endChar": 80
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2021ec7_35f3868c",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "as above (col count)",
+      "range": {
+        "startLine": 728,
+        "startChar": 12,
+        "endLine": 729,
+        "endChar": 67
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f85e722_284aa29a",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "as above (col count)",
+      "range": {
+        "startLine": 735,
+        "startChar": 0,
+        "endLine": 736,
+        "endChar": 69
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c426e07b_f74f48b0",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 743,
+        "startChar": 44,
+        "endLine": 743,
+        "endChar": 46
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "679e1e23_99d674b3",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand what operator_name, at least not a first glance. Can you change it so something more descriptive or add a comment explaining it?",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4218ab30_e17e551f",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "As I understand - this is going to return the column names of the table, if the table is the result of the statement? If yes, I would add it to the comment or change the name.",
+      "range": {
+        "startLine": 183,
+        "startChar": 43,
+        "endLine": 183,
+        "endChar": 70
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b8c183_f00d8bf8",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/android_battery_stats_state.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-07T10:37:55Z",
+      "side": 1,
+      "message": "Can you maybe inline it if you are already here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 46
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
