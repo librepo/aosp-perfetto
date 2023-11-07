@@ -43,6 +43,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "782047e4_3d537a2e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-07T15:18:49Z",
+      "side": 1,
+      "message": "Having discussed this with @mayzner, I think we don\u0027t want to define functions like this. You very quickly end up finding you\u0027ve reinvented a worse version of SQL.",
+      "range": {
+        "startLine": 20,
+        "startChar": 60,
+        "endLine": 21,
+        "endChar": 52
+      },
+      "revId": "96bfe15d9720a693f975950e4508d99248d2c989",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8a8410fb_1956d132",
         "filename": "src/trace_processor/perfetto_sql/stdlib/common/thread.sql",
         "patchSetId": 2
