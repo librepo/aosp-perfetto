@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "939acfad_744e07f7",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b988174f_95ed6b5f",
+      "range": {
+        "startLine": 693,
+        "startChar": 19,
+        "endLine": 693,
+        "endChar": 46
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b4de10b_9bf8b233",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-07T10:37:55Z",
       "side": 1,
       "message": "Some columns might be hidden, so maybe we shouldn\u0027t expose the number, and just say that some of the columns don\u0027t have name?",
+      "range": {
+        "startLine": 703,
+        "startChar": 29,
+        "endLine": 704,
+        "endChar": 45
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a06a236_01499fca",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Hm, can the resulting columns of the select statement be hidden -- I thought it applies only to the tables?\n\nIn general \"a column doesn\u0027t have a name can be quite a frustrating message, especially if you deal with ~20 columns, so it helps to be more precise.",
+      "parentUuid": "9b4de10b_9bf8b233",
       "range": {
         "startLine": 703,
         "startChar": 29,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cfff30d_8b4bd356",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "585307be_cb6f4cdc",
+      "range": {
+        "startLine": 706,
+        "startChar": 8,
+        "endLine": 707,
+        "endChar": 62
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93013fba_d6c4a498",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-07T10:37:55Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 709,
+        "startChar": 22,
+        "endLine": 709,
+        "endChar": 24
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3ce984b_7bfd6695",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 709,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93013fba_d6c4a498",
       "range": {
         "startLine": 709,
         "startChar": 22,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89544c9_241c0e58",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36f4f6d7_e566900a",
+      "range": {
+        "startLine": 710,
+        "startChar": 0,
+        "endLine": 711,
+        "endChar": 56
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31a6e1cf_f815740c",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-11-07T10:37:55Z",
       "side": 1,
       "message": "const?",
+      "range": {
+        "startLine": 719,
+        "startChar": 32,
+        "endLine": 719,
+        "endChar": 51
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c453c588_98904d9a",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a6e1cf_f815740c",
       "range": {
         "startLine": 719,
         "startChar": 32,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cc541b6_3610b422",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b342a49_5e65d06f",
+      "range": {
+        "startLine": 723,
+        "startChar": 5,
+        "endLine": 723,
+        "endChar": 80
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2021ec7_35f3868c",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-11-07T10:37:55Z",
       "side": 1,
       "message": "as above (col count)",
+      "range": {
+        "startLine": 728,
+        "startChar": 12,
+        "endLine": 729,
+        "endChar": 67
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da791ff9_81468ec8",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a2021ec7_35f3868c",
       "range": {
         "startLine": 728,
         "startChar": 12,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d2a4f4_4add1e80",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5f85e722_284aa29a",
+      "range": {
+        "startLine": 735,
+        "startChar": 0,
+        "endLine": 736,
+        "endChar": 69
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c426e07b_f74f48b0",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-11-07T10:37:55Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 743,
+        "startChar": 44,
+        "endLine": 743,
+        "endChar": 46
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd86f978_5311f329",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 743,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c426e07b_f74f48b0",
       "range": {
         "startLine": 743,
         "startChar": 44,
@@ -256,6 +496,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74fb0a8b_35c427d8",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "We need to provide some context for the error messages, either \"CREATE PERFETTO VIEW\" or \"CREATE PERFETTO TABLE\". Not sure about what a better name here would be.",
+      "parentUuid": "679e1e23_99d674b3",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4218ab30_e17e551f",
         "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
         "patchSetId": 2
@@ -267,6 +531,30 @@
       "writtenOn": "2023-11-07T10:37:55Z",
       "side": 1,
       "message": "As I understand - this is going to return the column names of the table, if the table is the result of the statement? If yes, I would add it to the comment or change the name.",
+      "range": {
+        "startLine": 183,
+        "startChar": 43,
+        "endLine": 183,
+        "endChar": 70
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a113bc22_b85db54d",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "It doesn\u0027t have to be a table, it works with any SELECT statement — I can rename it to GetColumnNamesFromSelectStatement.",
+      "parentUuid": "4218ab30_e17e551f",
       "range": {
         "startLine": 183,
         "startChar": 43,
@@ -290,6 +578,30 @@
       "writtenOn": "2023-11-07T10:37:55Z",
       "side": 1,
       "message": "Can you maybe inline it if you are already here?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 46
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc85da53_45aa8e47",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/android_battery_stats_state.out",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-07T20:07:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81b8c183_f00d8bf8",
       "range": {
         "startLine": 1,
         "startChar": 0,
