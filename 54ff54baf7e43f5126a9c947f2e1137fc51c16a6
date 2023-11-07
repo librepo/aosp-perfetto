@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d44e86_ce915016",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-07T15:35:59Z",
+      "side": 1,
+      "message": "Thanks for both suggestions, done!",
+      "parentUuid": "02ff5898_ff1a5865",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "54ff54baf7e43f5126a9c947f2e1137fc51c16a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d94feb47_da31d651",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-06T17:37:53Z",
       "side": 1,
       "message": "Nit: Do we need this newline?",
+      "revId": "54ff54baf7e43f5126a9c947f2e1137fc51c16a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "561d633c_099cbdf4",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-07T15:35:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d94feb47_da31d651",
       "revId": "54ff54baf7e43f5126a9c947f2e1137fc51c16a6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
