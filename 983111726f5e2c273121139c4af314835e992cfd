@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c76c18c6_8d5afac4",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-08T09:33:54Z",
+      "side": 1,
+      "message": "I have no idea what happens if you select * from table with hidden columns. I\u0027ll ask lalit",
+      "parentUuid": "5a06a236_01499fca",
+      "range": {
+        "startLine": 703,
+        "startChar": 29,
+        "endLine": 704,
+        "endChar": 45
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "585307be_cb6f4cdc",
         "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
         "patchSetId": 2
@@ -508,6 +532,30 @@
       "side": 1,
       "message": "We need to provide some context for the error messages, either \"CREATE PERFETTO VIEW\" or \"CREATE PERFETTO TABLE\". Not sure about what a better name here would be.",
       "parentUuid": "679e1e23_99d674b3",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "876a38f6_571628a7",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-08T09:33:54Z",
+      "side": 1,
+      "message": "If there are only two options, maybe it\u0027s better to make it an enum/bool, and just pass it, not the full string. Current impl is making using this function more difficult than it should be.",
+      "parentUuid": "74fb0a8b_35c427d8",
       "range": {
         "startLine": 182,
         "startChar": 6,
