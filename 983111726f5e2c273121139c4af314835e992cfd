@@ -566,6 +566,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ed803d2_98e3b667",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T23:23:06Z",
+      "side": 1,
+      "message": "I don\u0027t think that we should bother with an enum or bool, given that it\u0027s just a string that will be used as a part of the error message and we would ultimately have to convert it back to string.\n\nRenamed it to `tag`, which might be a slightly better name.",
+      "parentUuid": "876a38f6_571628a7",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 19
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4218ab30_e17e551f",
