@@ -154,6 +154,190 @@
       },
       "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "894d4a09_af5cc878",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "Here and elsewhere: could we use `SliceSqlId` alias?",
+      "range": {
+        "startLine": 50,
+        "startChar": 31,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fea8da8_8d5d8704",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "If we use `SqlSliceId` instead of `number` (which makes it clear that it\u0027s sliceId), then we can just call it `eventLatencyId`, I think. (We can probably omit this given that we have an explicit slice named \"EventLatency\" here).",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3095e7_a9dc3106",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "Could we merge these two queries into a single one? It should simplify the logic quite a bit here:\n\n```\nSELECT\n  cause_of_jank,\n  subcause_of_jank,\n  substage.ts,\n  substage.dur\nFROM chrome_janky_frame_presentation_intervals\nJOIN descendant_slice(event_latency_id) substage\nWHERE event_latency_id \u003d ${eventLatencyId}\n  AND substage.name \u003d COALESCE(cause_of_jank, subcause_of_jank)\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861a6ff5_ce5abbc6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "We should not pass mithil nodes (i.e. m.Child) across the async boundary — could we separate this into the \"fetching the data\" (async) and \"rendering the data\" (sync) stages?",
+      "range": {
+        "startLine": 107,
+        "startChar": 49,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ad89ab4_a871992a",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "Instead of using `Table` here, could we use `SqlTable`?\n\nYou should be able to pass the underlying query and the column descriptions and then it should take of the rest for you (including fetching the data).",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "049e9038_7734eac2",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "I\u0027ve just noticed that it doesn\u0027t quite do the right thing when the thread has multiple track ids associated with it.\n\nI would recommend actually passing down the utid (rather than track_id) here and then select all the tracks which match the provided utid.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 60
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54b6d32d_4ffa98a8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "Do we really need to do this? The selected area should be highlighted and then the user can switch it to a permanent selection with shift-m.",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a9fe771_cd4fff09",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:49:26Z",
+      "side": 1,
+      "message": "Do we have to do it separately? \n\nI would have thought that we should be able to push this down to SQL (e.g. join by cause name), so that the UI would just have to do a single select statement.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
