@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b930d2f1_088448fc",
+        "filename": "protos/perfetto/common/etw_descriptor.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-11-08T18:17:46Z",
+      "side": 1,
+      "message": "Removed\nDone",
+      "parentUuid": "262a50b7_68f5ab7c",
+      "range": {
+        "startLine": 21,
+        "startChar": 23,
+        "endLine": 31,
+        "endChar": 1
+      },
+      "revId": "0692ee6d595d543a6d5c1c369cbc4fb962b8af13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7341ce8_f899c489",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef9103ad_c032ef01",
+        "filename": "protos/perfetto/config/etw/etw_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-11-08T18:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7341ce8_f899c489",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "0692ee6d595d543a6d5c1c369cbc4fb962b8af13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ae82493_2873f59d",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-10-31T21:51:39Z",
       "side": 1,
       "message": "What are these events going to be? Feels a bit weird for them to be bare strings: do they have some structured format?\nPlease add some comments here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 23,
+        "endChar": 38
+      },
+      "revId": "0692ee6d595d543a6d5c1c369cbc4fb962b8af13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "995f1db2_f1f23cf7",
+        "filename": "protos/perfetto/config/etw/etw_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-11-08T18:17:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ae82493_2873f59d",
       "range": {
         "startLine": 22,
         "startChar": 19,
