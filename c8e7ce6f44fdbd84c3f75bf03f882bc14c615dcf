@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac07d21_b45522a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T16:27:22Z",
+      "side": 1,
+      "message": "Looks good to me % nits 😊",
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4441b8c_8adc44c5",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T16:27:22Z",
+      "side": 1,
+      "message": "Nice 😊",
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b56919_f72f7aeb",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T16:27:22Z",
+      "side": 1,
+      "message": "Nit: Prefer `let` over `const` and use a semicolon at the end of the line.",
+      "range": {
+        "startLine": 680,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 27
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5760a553_4501bd7e",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T16:27:22Z",
+      "side": 1,
+      "message": "Nit: I don\u0027t think you need the bang here.",
+      "range": {
+        "startLine": 198,
+        "startChar": 40,
+        "endLine": 198,
+        "endChar": 41
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff6cb265_8b235b25",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T16:27:22Z",
+      "side": 1,
+      "message": "Nit: I know this isn\u0027t part of the the CL but this should be const (eslint is giving me a warning).",
+      "range": {
+        "startLine": 332,
+        "startChar": 9,
+        "endLine": 332,
+        "endChar": 12
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b9128bd_b1859559",
+        "filename": "ui/src/tracks/heap_profile/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T16:27:22Z",
+      "side": 1,
+      "message": "Nit: Prefer `let` over `var` \u0026 use a semicolon",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 9
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
