@@ -63,6 +63,30 @@
       },
       "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e76b4f98_b90adfdf",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T11:24:00Z",
+      "side": 1,
+      "message": "What I was trying to say is that the `PluginContext` and `PluginContextTrace` names make a lot of sense from the `core/` perspective, but are less useful from the plugin perspective itself: as far as a plugin is concerned, the entities they work with are \"perfetto ui\" and \"trace\", so I was thinking about whether naming them as such (`UI` and `Trace`) would be both shorter and clearer (as far as plugins themselves are concerned).",
+      "parentUuid": "55011042_af2f3b22",
+      "range": {
+        "startLine": 252,
+        "startChar": 17,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
