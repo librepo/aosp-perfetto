@@ -16,6 +16,23 @@
       "message": "Updated carry over a hash (of type uint64_t) in ClientInfo and ClientIdentity unitil the machine ID hash goes to the core service (TraingServiceImpl) and is about to be emitted. Then the hash is mapped to a monotonic uint32_t machine ID to be emitted to trace packets.\n\nThe downside of this approach is that it\u0027s harder to reason about why we need xthe mapping of (host name or machine_id_hint from the relay service) \u003d\u003e hashed \u003d\u003e machine ID hint \u003d\u003e carried over from the IPC layer to the core tracing layer \u003d\u003e mapped to monotonic uint32_t machine IDs to be emitted.",
       "revId": "850ce1f96f0cd1765ce6976312cb470bcd9f5ac8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fbcf7f9_2a3f649b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-08T09:57:34Z",
+      "side": 1,
+      "message": "TODO: add tests.",
+      "revId": "850ce1f96f0cd1765ce6976312cb470bcd9f5ac8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
