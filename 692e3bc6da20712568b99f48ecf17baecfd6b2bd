@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9b4813c_aa1a6c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T09:03:11Z",
+      "side": 1,
+      "message": "Looks good % Lalit\u0027s comment.\n\nThe github issue Lalit mentioned is here: https://github.com/google/perfetto/issues/590. I tried out some ideas but wasn\u0027t particularly satisfied with any of them.\n\nOne small nit I noticed is when the start and end of the arrow are close in the horizontal, no arrow head is drawn. This is because the logic to remove the arrow head only takes into account the horizontal distance - see https://screenshot.googleplex.com/4H3QdQi7F38o6Qy.png.\nThis is not a problem with this CL per-se but if we are going to start drawing more arrows that are relatively short in the horizontal we might want to take into account the vertical distance as well and draw arrows only when both are small.\n\nOr we could not just not bother and just leave the arrows headless, but I feel like it could indicate to some folks that headless arrows represent a different relationship.",
+      "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9f27cdd_d4258cf9",
@@ -37,6 +54,23 @@
         "endLine": 273,
         "endChar": 36
       },
+      "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7882e9_9032e2a3",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T09:03:11Z",
+      "side": 1,
+      "message": "Nit: Left over comment.",
       "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
