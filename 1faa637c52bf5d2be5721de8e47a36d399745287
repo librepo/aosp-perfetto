@@ -22,6 +22,30 @@
       },
       "revId": "1faa637c52bf5d2be5721de8e47a36d399745287",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff9b80a_c3391632",
+        "filename": "python/tools/check_ratchet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-08T16:50:36Z",
+      "side": 1,
+      "message": "Function: https://perfetto.dev/docs/analysis/perfetto-sql-syntax#defining-functions\nMacros are not documented yet.",
+      "parentUuid": "e13c42b8_95645169",
+      "range": {
+        "startLine": 64,
+        "startChar": 95,
+        "endLine": 64,
+        "endChar": 100
+      },
+      "revId": "1faa637c52bf5d2be5721de8e47a36d399745287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
