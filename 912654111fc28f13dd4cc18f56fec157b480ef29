@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "43143249_d28cb6c9",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-08T09:55:11Z",
+      "side": 1,
+      "message": "This is updated to use MachineIDHash.",
+      "parentUuid": "2f2e0ac2_6efd7310",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f18af0e7_824b2fe3",
         "filename": "include/perfetto/ext/ipc/client_info.h",
         "patchSetId": 10
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "81bbfbc7_cb7610f5",
+      "range": {
+        "startLine": 61,
+        "startChar": 34,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6278aae7_9e0f2fec",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-08T09:55:11Z",
+      "side": 1,
+      "message": "Ah, this comment needs an update since it\u0027s now a hash.",
+      "parentUuid": "c3960278_752bf9bb",
       "range": {
         "startLine": 61,
         "startChar": 34,
@@ -236,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11506bdd_0aee76f4",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 746,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-08T09:55:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d2baf2_4e59fc72",
+      "range": {
+        "startLine": 746,
+        "startChar": 21,
+        "endLine": 746,
+        "endChar": 27
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4f4d974_157c4565",
@@ -297,6 +369,30 @@
       "side": 1,
       "message": "We want machine ID to be a monotonic counter. 0 is reserved for the host producers and non-zero values for guests. It\u0027s designed in this way to preserve compatibility with single-machine traces while supporting multi-machine traces with minimal impact to TracePacket size increase.\n\n1. If we are going to use a hash, uint32_t may be too small (base::Hasher returns uint64_t). We may need to detect collisions and handle them. And we also need special treatment for the reserved 0 for host traces.\n\n2. Storing the map in HostImpl doesn\u0027t work because there are multiple instances of it, one for each producer port. Multiple HostImpl instances will emit machine ID \u003d\u003d 1 for their first connected client.\n\nAs there is very little intersection between the ipc and tracing core layers, HostImpl can only pass the info over (via ClientInfo) to other layers that can handle the info. I can think of\n\n2.1: Pack HostImpl instance into machine ID (uint32_t \u003d\u003e (uint16_t, uint16_t) for max 65536 producer ports, each with a max of 65536 machines). Then TracingServiceImpl maps the packet machine ID to a monotonic counter.\n2.2: Don\u0027t perform the map of string (machine_id_hint, which is host addr or kernel boot ID) to the monotonic counter. HostImpl store the string and pass over the const char* in ClientIdentity all the way to TracingServiceImpl and map the string to monotonic machine ID here.",
       "parentUuid": "e356cb52_f0847a35",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b76add61_88c17e66",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-08T09:55:11Z",
+      "side": 1,
+      "message": "This map is moved to the core service (tracing_service_impl.cc). The downside is that ClientIdeitity and ClientInfo now carries base::MachineIDHash, which is less obvious for the readers of this code to reason about what this \"hash\" is and how to generate it (from HostImpl). I chose to use the full uint64_t from base:Hasher since copying a uint64_t isn\u0027t much more expensive than copying an uint32_t.",
+      "parentUuid": "f900e39d_e2adbc7d",
       "range": {
         "startLine": 55,
         "startChar": 0,
