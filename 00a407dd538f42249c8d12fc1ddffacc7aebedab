@@ -16,6 +16,29 @@
       "message": "Hello! Found this bug while testing startups.",
       "revId": "00a407dd538f42249c8d12fc1ddffacc7aebedab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cba71fd1_40c2381c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/interactions.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T17:54:45Z",
+      "side": 1,
+      "message": "Hm, having both `id` and `scoped_id` is confusing. \n\nGiven that the `scoped_id` is supposed to be unique for a given `type`, I wonder if we could push this down one level and generate truly-unique ids for `chrome_navigations`?\n\nOtherwise we will end up in a messy situation where we have to reason about different subsets of columns as ids for different interactions types. \n\nAlso this should allow us to avoid including `upid`, which might not be present for all interactions.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "00a407dd538f42249c8d12fc1ddffacc7aebedab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
