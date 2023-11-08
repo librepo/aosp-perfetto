@@ -1,0 +1,5 @@
+import("../../../gn/proto_library.gni")
+
+perfetto_proto_library("@TYPE@") {
+  sources = [ "simpleperf.proto" ]
+}
