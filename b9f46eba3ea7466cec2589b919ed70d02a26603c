@@ -16,6 +16,47 @@
       "message": "Since the slice title is just the name, opting to use that rather than defining new extension of BASE_SLICE_ROW or NAMED_SLICE_ROW.",
       "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7e9493f_d4dea2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T16:57:37Z",
+      "side": 1,
+      "message": "Hm, could we actually get the underlying type and use it?\n\nIt would be good to keep the title and the type separate, as we would likely want to iterate on the display names (i.e. somehow highlight whether we have LCP or just FCP for the page load, etc) and it would be much simpler if we don\u0027t have to deal with updating the name \u003d\u003e type mapping.",
+      "parentUuid": "0cb32252_5cd16fa5",
+      "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adad0208_18a8a544",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T16:57:37Z",
+      "side": 1,
+      "message": "Do we really need a separate getDetailsPanelImpl? Btw, JavaScript allows you to ignore the arguments, so just keeping the old code here should work, I think?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
