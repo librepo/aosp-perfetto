@@ -16,6 +16,29 @@
       "message": "PTAnL,\nThanks",
       "revId": "df2812ded3db0960691f0bde649921bd21a5c499",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ab7d983_f8af5962",
+        "filename": "protos/perfetto/config/etw/etw_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-08T18:19:01Z",
+      "side": 1,
+      "message": "nit: please describe the format of these events. Maybe pointing some documentation describing the schema of these strings?",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "df2812ded3db0960691f0bde649921bd21a5c499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
