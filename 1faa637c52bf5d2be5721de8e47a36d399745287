@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e13c42b8_95645169",
+        "filename": "python/tools/check_ratchet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-08T16:17:25Z",
+      "side": 1,
+      "message": "If you have a URL I should put let me know.",
+      "range": {
+        "startLine": 64,
+        "startChar": 95,
+        "endLine": 64,
+        "endChar": 100
+      },
+      "revId": "1faa637c52bf5d2be5721de8e47a36d399745287",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
