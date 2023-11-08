@@ -636,6 +636,25 @@ message ChromeConfig {
 
 // End of protos/perfetto/config/chrome/chrome_config.proto
 
+// Begin of protos/perfetto/config/etw/etw_config.proto
+
+message EtwConfig {
+  repeated string etw_trace_events = 1;
+
+  // The KernelFlag represent list of kernel flags that we are intrested in.
+  // To get a more extensive list run 'xperf -providers k'.
+  enum KernelFlag {
+    C_SWITCH = 0;
+    IDLE_STATES = 1;
+  }
+
+  // The kernel_flags determines the flags that will be used by the etw tracing
+  // session. These kernel flags have been built to expose the useful events
+  // captured from the kernel mode only.
+  repeated KernelFlag kernel_flags = 2;
+}
+// End of protos/perfetto/config/etw/etw_config.proto
+
 // Begin of protos/perfetto/config/ftrace/ftrace_config.proto
 
 // Next id: 26.
@@ -2825,6 +2844,9 @@ message DataSourceConfig {
   // Introduced in Android 14 (U) QPR1.
   optional AndroidSdkSyspropGuardConfig android_sdk_sysprop_guard_config = 124
       [lazy = true];
+
+  // Data source name: windows.etw
+  optional EtwtraceConfig etw_trace_config = 125 [lazy = true];
 
   // This is a fallback mechanism to send a free-form text config to the
   // producer. In theory this should never be needed. All the code that
