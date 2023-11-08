@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb32252_5cd16fa5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-08T09:15:32Z",
+      "side": 1,
+      "message": "Since the slice title is just the name, opting to use that rather than defining new extension of BASE_SLICE_ROW or NAMED_SLICE_ROW.",
+      "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
