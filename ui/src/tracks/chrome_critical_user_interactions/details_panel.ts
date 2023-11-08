@@ -41,7 +41,8 @@ interface PageLoadMetrics {
   navigationId: number;
   fcpDuration?: duration;
   lcpDuration?: duration;
-  fcpTs: time, lcpTs?: time,
+  fcpTs: time;
+  lcpTs?: time,
 }
 
 enum CriticalUserJourneyType {
@@ -60,6 +61,7 @@ function convertToCriticalUserJourneyType(cujType: string):
 }
 
 interface Data {
+  scopedId: number;
   name: string;
   // Timestamp of the beginning of this slice in nanoseconds.
   ts: time;
@@ -67,6 +69,7 @@ interface Data {
   dur: duration;
   type: CriticalUserJourneyType;
   tableName: string;
+  upid: number;
   // Metrics for |type| = CriticalUserJourney.PAGE_LOAD
   pageLoadMetrics?: PageLoadMetrics;
 }
@@ -89,26 +92,32 @@ export class CriticalUserInteractionDetailsPanel extends
   private async loadData() {
     const queryResult = await this.engine.query(`
       SELECT
+        scoped_id AS scopedId,
         name,
         ts,
         dur,
-        type AS tableName
+        type AS tableName,
+        upid
       FROM chrome_interactions
-      WHERE scoped_id = ${this.config.id}`);
+      WHERE id = ${this.config.id}`);
 
     const iter = queryResult.firstRow({
+      scopedId: NUM,
       name: STR,
       ts: LONG,
       dur: LONG,
       tableName: STR,
+      upid: NUM,
     });
 
     this.data = {
+      scopedId: iter.scopedId,
       name: iter.name,
       ts: Time.fromRaw(iter.ts),
       dur: iter.dur,
       type: convertToCriticalUserJourneyType(iter.name),
       tableName: iter.tableName,
+      upid: iter.upid,
     };
 
     await this.loadMetrics();
@@ -140,7 +149,9 @@ export class CriticalUserInteractionDetailsPanel extends
         fcp_ts AS fcpTs,
         lcp_ts AS lcpTs
       FROM chrome_page_loads
-      WHERE navigation_id = ${this.config.id}`);
+      WHERE navigation_id = ${this.data.scopedId}
+        AND browser_upid = ${this.data.upid};
+      `);
 
       const iter = queryResult.firstRow({
         navigationId: NUM,

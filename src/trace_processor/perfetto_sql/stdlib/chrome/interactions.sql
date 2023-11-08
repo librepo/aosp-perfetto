@@ -21,6 +21,8 @@ INCLUDE PERFETTO MODULE chrome.page_loads;
 -- All critical user interaction events, including type and table with
 -- associated metrics.
 CREATE PERFETTO TABLE chrome_interactions(
+  -- Unique identifier for each row, as interactions may share scoped ids.
+  id INT,
   -- Identifier of the interaction; this is not guaranteed to be unique to the table -
   -- rather, it is unique within an individual interaction type. Combine with type to get
   -- a unique identifier in this table.
@@ -35,12 +37,16 @@ CREATE PERFETTO TABLE chrome_interactions(
   -- Timestamp of the CUI event.
   ts INT,
   -- Duration of the CUI event.
-  dur INT
+  dur INT,
+  -- upid of the CUI event.
+  upid INT
 ) AS
 SELECT
+  ROW_NUMBER() OVER(ORDER BY navigation_start_ts) AS id,
   navigation_id AS scoped_id,
   'chrome_page_loads' AS type,
   'PageLoad' AS name,
   navigation_start_ts AS ts,
-  IFNULL(lcp, fcp) AS dur
+  IFNULL(lcp, fcp) AS dur,
+  browser_upid AS upid
 FROM chrome_page_loads;

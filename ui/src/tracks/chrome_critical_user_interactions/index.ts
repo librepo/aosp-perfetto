@@ -48,7 +48,7 @@ export class CriticalUserInteractionTrack extends
 
   getSqlDataSource(): CustomSqlTableDefConfig {
     return {
-      columns: ['scoped_id AS id', 'name', 'ts', 'dur', 'type'],
+      columns: ['id', 'scoped_id', 'name', 'ts', 'dur', 'type'],
       sqlTableName: 'chrome_interactions',
     };
   }
