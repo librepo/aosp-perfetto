@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15433c99_b858c9a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-08T17:15:42Z",
+      "side": 1,
+      "message": "We should test a native heap dump, a perf prof",
+      "revId": "d11ec2da341c00c744cc2a345b490730d7b8f0b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd0a9c4d_b07ae9a8",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-08T17:15:42Z",
+      "side": 1,
+      "message": "Nit: this can be declared `constexpr` and can be called from the other one. (`constexpr` doesn\u0027t mean this function **needs** to be executed at compile time, it means it **may** be executed at compile time).",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 6
+      },
+      "revId": "d11ec2da341c00c744cc2a345b490730d7b8f0b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b392f473_3430f65d",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-08T17:15:42Z",
+      "side": 1,
+      "message": "Discussed offline: this could be inline?",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "d11ec2da341c00c744cc2a345b490730d7b8f0b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46c906b1_62ef0fb2",
+        "filename": "src/base/utils.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-08T17:15:42Z",
+      "side": 1,
+      "message": "Discussed offline: let\u0027s just default to 4096 if getpagesize() doesn\u0027t work",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 176,
+        "endChar": 2
+      },
+      "revId": "d11ec2da341c00c744cc2a345b490730d7b8f0b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
