@@ -16,6 +16,29 @@
       "message": "Thanks a lot for your help!",
       "revId": "adabbd211d73d07d231aeaf4e9a6d6c85bc7a3b1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac042a7_be29c204",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-08T16:20:17Z",
+      "side": 1,
+      "message": "I think the easiest thing would be to just wrap this inside a div and set the width manually.\n\n```\nm(\u0027\u0027, {style: {width: \u0027300px\u0027}}, \u0027This is a mixed java ...\u0027)\n```\n\nBy default popups shrink to fit their content which makes sense for things like menus and multi-selects. One day it would be nice to have a tooltip widget perhaps with several preconfigured sizes (i.e. narrow, medium, wide), but this doesn\u0027t exist today 😞",
+      "range": {
+        "startLine": 103,
+        "startChar": 26,
+        "endLine": 103,
+        "endChar": 163
+      },
+      "revId": "adabbd211d73d07d231aeaf4e9a6d6c85bc7a3b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
