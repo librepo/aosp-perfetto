@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a688eb9a_4e055d64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:32:04Z",
+      "side": 1,
+      "message": "One top-level question: why don\u0027t we stick the this cause links to the details of the \"Chrome Scroll Jank\" track, as it\u0027s going to be more discoverable there?\n\nCurrently it\u0027s shown on all janky EventLatencies and its subslices, which is a bit confusing when the user selects a different substage of the janky event latency (as the cause linking is still shown for the janky stage).",
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a83d53_7a439e2c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:32:04Z",
+      "side": 1,
+      "message": "Do we expect to be able to return multiple values here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3848b2f_e167a9c4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:32:04Z",
+      "side": 1,
+      "message": "Hm, what would happen if we have multiple renderer processes?\n\nGiven that EventLatency is emitted in the renderer process, we probably should link to the same renderer process even if we have multiple.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0eb210_5ab4f581",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:32:04Z",
+      "side": 1,
+      "message": "For the browser and gpu processes we\u0027d probably run into the same issues here as with page loads when we have multiple Chrome / WebView instances, so we would (eventually) want a chrome_instance_id here. Could we add a TODO with a link to the tracking bug here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc276ffc_3ed44ff9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:32:04Z",
+      "side": 1,
+      "message": "Could we use SQL\u0027s CASE operator here?",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5a20e9_20b48028",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:32:04Z",
+      "side": 1,
+      "message": "Here and elsewhere: could we invert these checks to early out (as it would reduce the nesting level and would make code easier to read)?\n\n```\nif (!this.sliceDetails)\n  return;\n```\n\nAlso, I think we can skip using `exists` here if we know the type — `exists` is mostly for the cases where we don\u0027t know the type (and e.g. need to be careful about distinguishing `0` and `null` and `undefined`).",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0277aa56_34c399ac",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-08T20:32:04Z",
+      "side": 1,
+      "message": "Could we move this logic into a helper (getOldestAncestorSliceId?)?",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 53
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
