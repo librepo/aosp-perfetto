@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c95f3c0_f988b35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-09T12:56:13Z",
+      "side": 1,
+      "message": "Will verify presubmit, then add reviewers back to the attention set.",
+      "revId": "c8317632358cc4560922c1cb52ac5939d1bd3d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

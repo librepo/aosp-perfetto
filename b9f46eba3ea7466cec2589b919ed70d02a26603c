@@ -123,6 +123,30 @@
       },
       "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f4a56c3_46942b8e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-09T12:56:13Z",
+      "side": 1,
+      "message": "The error I get is with _args specified as a parameter to the method; I have included this parameter, as I understood the underscore is needed to indicate that the parameter isn\u0027t used, and this syntax is used here: https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/common/actions.ts;l\u003d194?q\u003dperfetto%20%22_args%22%20language:ts, and in other patches \n\nI wanted to keep the parameter to be extra clear about the inheritance.\n\n```\nAn argument for \u0027_args\u0027 was not provided.\n```\n\nNot specifying any parameter at all works fine (the entire old code); I was trying to be more explicit with the parameters. Apologies, I should have been more clear.\n\nI have opted to remove it accordingly.",
+      "parentUuid": "e23d0567_a29ef5ed",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
