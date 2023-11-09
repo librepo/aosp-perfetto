@@ -68,6 +68,52 @@
       "message": "It seems like the check_sql_modules presubmit check is failing due to `Error while parsing documentation for \"chrome_calculate_avg_vsync_interval\" in /ci/ramdisk/src/src/trace_processor/perfetto_sql/stdlib/chrome/vsync_intervals.sql: Function \"chrome_calculate_avg_vsync_interval\": return description is missing`.\n\nI think this change was made after I synced the Chromium repo, I\u0027ll resync it and try again.\n\nWe do run the check_sql_modules.py script in Chromium but it just outputs a message without failing the presubmit check - I can change this to an error to prevent submitting breaking changes on the chrome side.",
       "revId": "2ebdaf1c37ca6f30495db549f04fe064028302f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1a2923_425ee92b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_v3_cause.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T12:29:13Z",
+      "side": 1,
+      "message": "We should copy this change to the Chrome stdlib.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "2ebdaf1c37ca6f30495db549f04fe064028302f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2884fd_810d43eb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/vsync_intervals.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T12:29:13Z",
+      "side": 1,
+      "message": "(same here as well)",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "2ebdaf1c37ca6f30495db549f04fe064028302f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
