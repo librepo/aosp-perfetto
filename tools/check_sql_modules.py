@@ -30,6 +30,7 @@ from python.generators.sql_processing.docs_parse import parse_file
 from python.generators.sql_processing.utils import check_banned_create_table_as
 from python.generators.sql_processing.utils import check_banned_create_view_as
 from python.generators.sql_processing.utils import check_banned_words
+from python.generators.sql_processing.utils import check_banned_include_all
 
 CREATE_TABLE_ALLOWLIST = {
     '/src/trace_processor/perfetto_sql/stdlib/android/binder.sql': [
@@ -117,6 +118,7 @@ def main():
                                            path.split(ROOT_DIR)[1],
                                            CREATE_TABLE_ALLOWLIST)
     errors += check_banned_create_view_as(sql, path.split(ROOT_DIR)[1])
+    errors += check_banned_include_all(sql, path.split(ROOT_DIR)[1])
 
   if errors:
     sys.stderr.write("\n".join(errors))
