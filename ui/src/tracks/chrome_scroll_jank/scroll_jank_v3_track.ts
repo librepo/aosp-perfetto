@@ -15,6 +15,7 @@
 import {
   getColorForSlice,
 } from '../../common/colorizer';
+import {OnSliceClickArgs} from '../../frontend/base_slice_track';
 import {globals} from '../../frontend/globals';
 import {NamedSliceTrackTypes} from '../../frontend/named_slice_track';
 import {NewTrackArgs, TrackBase} from '../../frontend/track';
@@ -51,7 +52,9 @@ export class ScrollJankV3Track extends
       kind: ScrollJankV3Track.kind,
       trackKey: this.trackKey,
       tableName: this.tableName,
-      detailsPanelConfig: this.getDetailsPanel(),
+      detailsPanelConfig: this.getDetailsPanel(
+          undefined as unknown as
+          OnSliceClickArgs<NamedSliceTrackTypes['slice']>),
     });
   }
 
@@ -72,7 +75,8 @@ export class ScrollJankV3Track extends
     };
   }
 
-  getDetailsPanel(): CustomSqlDetailsPanelConfig {
+  getDetailsPanel(_args: OnSliceClickArgs<NamedSliceTrackTypes['slice']>):
+      CustomSqlDetailsPanelConfig {
     return {
       kind: ScrollJankV3DetailsPanel.kind,
       config: {
