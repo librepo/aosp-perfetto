@@ -99,6 +99,30 @@
       },
       "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23d0567_a29ef5ed",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T11:53:50Z",
+      "side": 1,
+      "message": "Hm, could you share the error message you get?",
+      "parentUuid": "09da0726_d2b549d3",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
