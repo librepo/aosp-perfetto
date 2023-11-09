@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f92747f4_8e715d16",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T12:13:07Z",
+      "side": 1,
+      "message": "nit: this should be INCLUDE PERFETTO MODULE as above.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 35
+      },
+      "revId": "ae1ed0a6a9c6048eaf448e74b8154f32f7873244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af6b0830_9c5cbd48",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T12:13:07Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 48,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "ae1ed0a6a9c6048eaf448e74b8154f32f7873244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b092f9d_cde11ddf",
+        "filename": "src/trace_processor/metrics/sql/android/startup/slow_start_reasons.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T12:13:07Z",
+      "side": 1,
+      "message": "Here and below: you\u0027ll need to do `CREATE OR REPLACE PERFETTO FUNCTION` as if this file is RUN_METRICed multiple times, you\u0027d get failures otherwise.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 58
+      },
+      "revId": "ae1ed0a6a9c6048eaf448e74b8154f32f7873244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
