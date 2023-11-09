@@ -33,6 +33,7 @@
 
 #include "perfetto/tracing.h"
 #include "test/gtest_and_gmock.h"
+#include "test/test_helper.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <Windows.h>  // For CreateFile().
@@ -6793,6 +6794,76 @@ TEST(PerfettoApiInitTest, SeparateInitializations) {
   }
   perfetto::test::TracingMuxerImplInternalsForTest::
       ClearDataSourceTlsStateOnReset<CustomDataSource>();
+
+  perfetto::Tracing::ResetForTesting();
+}
+
+namespace {
+
+using ::perfetto::base::UnixSocket;
+
+class UnixSocketEventListener : private UnixSocket::EventListener {
+ public:
+  UnixSocketEventListener(perfetto::base::TaskRunner* task_runner,
+                          const std::string& name,
+                          perfetto::ProducerSocketCallback callback)
+      : task_runner_(task_runner),
+        socket_name_(name),
+        callback_(std::move(callback)) {}
+  ~UnixSocketEventListener() override = default;
+
+  void Connect() {
+    if (!task_runner_->RunsTasksOnCurrentThread()) {
+      task_runner_->PostTask([self = this]() { self->Connect(); });
+      return;
+    }
+    socket_ = UnixSocket::Connect(socket_name_, this, task_runner_,
+                                  perfetto::base::SockFamily::kUnix,
+                                  perfetto::base::SockType::kStream);
+  }
+
+ private:
+  void OnConnect(UnixSocket* self, bool connected) override {
+    ASSERT_TRUE(self == socket_.get());
+    ASSERT_TRUE(connected);
+    std::move(callback_)(self->ReleaseSocket().ReleaseFd().release());
+    delete this;
+  }
+
+  perfetto::base::TaskRunner* task_runner_;
+  std::string socket_name_;
+  std::unique_ptr<UnixSocket> socket_;
+  perfetto::ProducerSocketCallback callback_;
+};
+
+}  // Anonymous namespace
+
+TEST(PerfettoApiInitTest, AsyncSocket) {
+  auto system_service = perfetto::test::SystemService::Start();
+  // If the system backend isn't supported, skip
+  if (!system_service.valid()) {
+    GTEST_SKIP();
+  }
+
+  EXPECT_FALSE(perfetto::Tracing::IsInitialized());
+
+  TracingInitArgs args;
+  args.backends = perfetto::kSystemBackend;
+  args.tracing_policy = g_test_tracing_policy;
+  args.create_socket_async =
+      [task_runner = system_service.GetProducerTaskRunner()](
+          const std::string& name, perfetto::ProducerSocketCallback cb) {
+        auto* connect_listener =
+            new UnixSocketEventListener(task_runner, name, std::move(cb));
+        connect_listener->Connect();
+      };
+
+  perfetto::Tracing::Initialize(args);
+
+  perfetto::test::SyncProducers();
+  EXPECT_TRUE(perfetto::Tracing::NewTrace(perfetto::kSystemBackend)
+                  ->QueryServiceStateBlocking()
+                  .success);
 
   perfetto::Tracing::ResetForTesting();
 }

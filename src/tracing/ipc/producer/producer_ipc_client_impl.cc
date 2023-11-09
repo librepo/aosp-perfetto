@@ -102,8 +102,6 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
       task_runner_(task_runner),
       receive_shmem_fd_cb_fuchsia_(
           std::move(conn_args.receive_shmem_fd_cb_fuchsia)),
-      ipc_channel_(
-          ipc::Client::CreateInstance(std::move(conn_args), task_runner)),
       producer_port_(
           new protos::gen::ProducerPortProxy(this /* event_listener */)),
       shared_memory_(std::move(shm)),
@@ -124,7 +122,21 @@ ProducerIPCClientImpl::ProducerIPCClientImpl(
     shared_buffer_page_size_kb_ = shared_memory_page_size_hint_bytes_ / 1024;
   }
 
-  ipc_channel_->BindService(producer_port_->GetWeakPtr());
+  if (conn_args.create_socket_async) {
+    conn_args.create_socket_async(conn_args.socket_name, [this](int fd) {
+      task_runner_->PostTask([fd, this] {
+        base::ScopedSocketHandle handle(fd);
+        ipc::Client::ConnArgs args(std::move(handle));
+        ipc_channel_ =
+            ipc::Client::CreateInstance(std::move(args), task_runner_);
+        ipc_channel_->BindService(producer_port_->GetWeakPtr());
+      });
+    });
+  } else {
+    ipc_channel_ =
+        ipc::Client::CreateInstance(std::move(conn_args), task_runner);
+    ipc_channel_->BindService(producer_port_->GetWeakPtr());
+  }
   PERFETTO_DCHECK_THREAD(thread_checker_);
 }
 

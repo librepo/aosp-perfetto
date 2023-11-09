@@ -152,6 +152,9 @@ struct TracingInitArgs {
   // event tracks for the same thread.
   bool disallow_merging_with_system_tracks = false;
 
+  std::function<void(const std::string&, ProducerSocketCallback)>
+      create_socket_async;
+
  protected:
   friend class Tracing;
   friend class internal::TracingMuxerImpl;
