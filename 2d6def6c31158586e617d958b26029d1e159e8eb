@@ -62,6 +62,30 @@
       },
       "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcc9cb03_be5d21e0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/binder.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T11:37:14Z",
+      "side": 1,
+      "message": "I have been thinking about this and I don\u0027t think that it\u0027s a good idea, because SQLite itself is primarily concerns with column ordering rather than the column names (for operations like `UNION ALL`, for example).\n\nSo allowing the order of columns in the schema to be different from the actual order of columns is a recipe for a downstream surprise and dynamically changing the order of columns to match the schema is really unpleasant to implement for views.",
+      "parentUuid": "dc18b87d_9b4218a5",
+      "range": {
+        "startLine": 171,
+        "startChar": 56,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
