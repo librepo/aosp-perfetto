@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "163953c0_5545f4c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-09T14:21:18Z",
+      "side": 1,
+      "message": "Thanks for reviewing this!",
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f4441b8c_8adc44c5",
         "filename": "ui/src/controller/flamegraph_controller.ts",
         "patchSetId": 4
@@ -58,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eab9fe7_344c60e6",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 680,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-09T14:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4b56919_f72f7aeb",
+      "range": {
+        "startLine": 680,
+        "startChar": 4,
+        "endLine": 680,
+        "endChar": 27
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5760a553_4501bd7e",
@@ -71,6 +112,30 @@
       "writtenOn": "2023-11-08T16:27:22Z",
       "side": 1,
       "message": "Nit: I don\u0027t think you need the bang here.",
+      "range": {
+        "startLine": 198,
+        "startChar": 40,
+        "endLine": 198,
+        "endChar": 41
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0677417_10fcff02",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-09T14:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5760a553_4501bd7e",
       "range": {
         "startLine": 198,
         "startChar": 40,
@@ -104,6 +169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc64fdb4_c4aa9c1f",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-09T14:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff6cb265_8b235b25",
+      "range": {
+        "startLine": 332,
+        "startChar": 9,
+        "endLine": 332,
+        "endChar": 12
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b9128bd_b1859559",
@@ -117,6 +206,30 @@
       "writtenOn": "2023-11-08T16:27:22Z",
       "side": 1,
       "message": "Nit: Prefer `let` over `var` \u0026 use a semicolon",
+      "range": {
+        "startLine": 89,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 9
+      },
+      "revId": "c8e7ce6f44fdbd84c3f75bf03f882bc14c615dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d008ad3_a267dc94",
+        "filename": "ui/src/tracks/heap_profile/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-09T14:21:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b9128bd_b1859559",
       "range": {
         "startLine": 89,
         "startChar": 6,
