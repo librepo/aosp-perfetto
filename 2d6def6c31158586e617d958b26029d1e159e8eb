@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28e00cb5_c8c49308",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery_stats.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T12:10:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13427a84_1c1dff0b",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc18b87d_9b4218a5",
@@ -120,6 +144,30 @@
       "side": 1,
       "message": "I have been thinking about this and I don\u0027t think that it\u0027s a good idea, because SQLite itself is primarily concerns with column ordering rather than the column names (for operations like `UNION ALL`, for example).\n\nSo allowing the order of columns in the schema to be different from the actual order of columns is a recipe for a downstream surprise and dynamically changing the order of columns to match the schema is really unpleasant to implement for views.",
       "parentUuid": "dc18b87d_9b4218a5",
+      "range": {
+        "startLine": 171,
+        "startChar": 56,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46334d53_66d48d20",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/binder.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T12:10:44Z",
+      "side": 1,
+      "message": "So UNION ALL is one of the only operations which cares about column ordering. I\u0027d argue in almost all cases with some small exceptions, we don\u0027t actually care about column ordering.\n\nWe\u0027re trading off here surprise factor between people not realising that column sets are not ordered vs annoyance of always having to match the VIEW schema to the select statement. Personally, I\u0027d take the small and rare surprise factor as fixing it is just a matter of changing `SELECT *` to `SELECT \u003cexplicit columns\u003e` and the problem would go away. In any case, it\u0027s bad practice to do `SELECT *` in cases where the order matters as you can never rely on the order underneath not changing.",
+      "parentUuid": "bcc9cb03_be5d21e0",
       "range": {
         "startLine": 171,
         "startChar": 56,
