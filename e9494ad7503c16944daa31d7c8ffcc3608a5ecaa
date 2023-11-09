@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa66ee68_f6a9de97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-09T15:34:04Z",
+      "side": 1,
+      "message": "Hi Eric, Ching-lin, can you please PTAL and say if this is the correct approach?",
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
