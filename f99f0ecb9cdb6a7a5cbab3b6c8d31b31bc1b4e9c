@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7b3087_83a408a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-09T22:58:21Z",
+      "side": 1,
+      "message": "Daniele mind taking another pass to PS 2..7 ?",
+      "revId": "f99f0ecb9cdb6a7a5cbab3b6c8d31b31bc1b4e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
