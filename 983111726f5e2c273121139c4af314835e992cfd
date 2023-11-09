@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76491c0b_bce1f461",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T00:46:22Z",
+      "side": 1,
+      "message": "Hidden columns are excluded from `SELECT *` statements. You need to explicitly specify them. As it stands, I think this check is fine.",
+      "parentUuid": "c76c18c6_8d5afac4",
+      "range": {
+        "startLine": 703,
+        "startChar": 29,
+        "endLine": 704,
+        "endChar": 45
+      },
+      "revId": "983111726f5e2c273121139c4af314835e992cfd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "585307be_cb6f4cdc",

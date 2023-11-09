@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b6a149_289c5c13",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T00:46:22Z",
+      "side": 1,
+      "message": "Can we have a couple of tests for failures of mismatching columns for CREATE PERFETTO VIEW and CREATE PERFETTO TABLE?",
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6640b2a0_d1e61e7e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery_stats.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T00:46:22Z",
+      "side": 1,
+      "message": "I think we want to keep what we had before and rename the columns in the select statements.",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc18b87d_9b4218a5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/binder.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-09T00:46:22Z",
+      "side": 1,
+      "message": "Looking at this I realise, checking the order of the schema matching may be a bit to strict. Columns should be treated \"sets\": the order of the doesn\u0027t (and shouldn\u0027t) actually matter. Can we maybe relax the strictness of the check?",
+      "range": {
+        "startLine": 171,
+        "startChar": 56,
+        "endLine": 215,
+        "endChar": 22
+      },
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
