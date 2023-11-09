@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e0fe86_054d7953",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/page_loads.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T12:58:35Z",
+      "side": 0,
+      "message": "Hm, would just lcp.ts + lcp.dur work? It should result in getting a NULL value automatically if the `dur` is null?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 51
+      },
+      "revId": "83842b4fdb6c681624ee31d42d5a261975c7e0b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
