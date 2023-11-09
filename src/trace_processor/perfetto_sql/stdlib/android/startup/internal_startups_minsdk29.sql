@@ -48,7 +48,7 @@ WHERE name = 'MetricsLogger:launchObserverNotifyActivityLaunchFinished';
 
 -- Use the starting event package name. The finish event package name
 -- is not reliable in the case of failed startups.
-INSERT INTO internal_all_startups
+CREATE PERFETTO_TABLE internal_startups_maxsdk29 AS
 SELECT
   "minsdk29",
   lpart.startup_id,

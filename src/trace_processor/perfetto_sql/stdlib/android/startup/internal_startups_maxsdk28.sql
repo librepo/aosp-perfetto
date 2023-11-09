@@ -13,8 +13,7 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
-
-INSERT INTO internal_all_startups
+CREATE PERFETTO_TABLE internal_startups_maxsdk28 AS
 SELECT
   "maxsdk28",
   ROW_NUMBER() OVER(ORDER BY ts) AS startup_id,

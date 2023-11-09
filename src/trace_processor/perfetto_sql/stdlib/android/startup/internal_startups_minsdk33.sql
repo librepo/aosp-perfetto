@@ -47,7 +47,7 @@ FROM (
 )
 GROUP BY 1, 2, 3;
 
-INSERT INTO internal_all_startups
+CREATE PERFETTO_TABLE internal_startups_maxsdk33 AS
 SELECT
   "minsdk33",
   startup_id,
