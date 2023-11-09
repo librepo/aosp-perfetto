@@ -65,13 +65,26 @@ std::unique_ptr<ProducerEndpoint> SystemProducerTracingBackend::ConnectProducer(
         shm.get(), shmem_page_size_hint, SharedMemoryABI::ShmemMode::kDefault);
   }
 
-  auto endpoint = ProducerIPCClient::Connect(
-      GetProducerSocket(), args.producer, args.producer_name, args.task_runner,
-      TracingService::ProducerSMBScrapingMode::kEnabled, shmem_size_hint,
-      shmem_page_size_hint, std::move(shm), std::move(arbiter),
-      ProducerIPCClient::ConnectionFlags::kRetryIfUnreachable);
-  PERFETTO_CHECK(endpoint);
-  return endpoint;
+  if (args.create_socket_async) {
+    ipc::Client::ConnArgs conn_args(GetProducerSocket(), true);
+    conn_args.create_socket_async = args.create_socket_async;
+    auto endpoint = ProducerIPCClient::Connect(
+        std::move(conn_args), args.producer, args.producer_name,
+        args.task_runner, TracingService::ProducerSMBScrapingMode::kEnabled,
+        shmem_size_hint, shmem_page_size_hint, std::move(shm),
+        std::move(arbiter));
+    PERFETTO_CHECK(endpoint);
+    return endpoint;
+  } else {
+    auto endpoint = ProducerIPCClient::Connect(
+        GetProducerSocket(), args.producer, args.producer_name,
+        args.task_runner, TracingService::ProducerSMBScrapingMode::kEnabled,
+        shmem_size_hint, shmem_page_size_hint, std::move(shm),
+        std::move(arbiter),
+        ProducerIPCClient::ConnectionFlags::kRetryIfUnreachable);
+    PERFETTO_CHECK(endpoint);
+    return endpoint;
+  }
 }
 
 // static

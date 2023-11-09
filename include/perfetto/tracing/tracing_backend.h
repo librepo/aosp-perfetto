@@ -17,6 +17,7 @@
 #ifndef INCLUDE_PERFETTO_TRACING_TRACING_BACKEND_H_
 #define INCLUDE_PERFETTO_TRACING_TRACING_BACKEND_H_
 
+#include <functional>
 #include <memory>
 #include <string>
 
@@ -42,6 +43,8 @@ class Consumer;
 class ConsumerEndpoint;
 class Producer;
 class ProducerEndpoint;
+
+using ProducerSocketCallback = std::function<void(int)>;
 
 // Responsible for connecting to the producer.
 class PERFETTO_EXPORT_COMPONENT TracingProducerBackend {
@@ -74,6 +77,8 @@ class PERFETTO_EXPORT_COMPONENT TracingProducerBackend {
     // it to the service when connecting.
     // It's used in startup tracing.
     bool use_producer_provided_smb = false;
+    std::function<void(const std::string&, ProducerSocketCallback)>
+        create_socket_async;
   };
 
   virtual std::unique_ptr<ProducerEndpoint> ConnectProducer(

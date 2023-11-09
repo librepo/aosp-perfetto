@@ -27,6 +27,8 @@
 
 namespace perfetto {
 
+using ProducerSocketCallback = std::function<void(int)>;
+
 namespace base {
 class TaskRunner;
 }  // namespace base
@@ -63,6 +65,8 @@ class Client {
     const char* socket_name = nullptr;
     bool retry = false;  // Only for connecting with |socket_name|.
     std::function<int(void)> receive_shmem_fd_cb_fuchsia;
+    std::function<void(const std::string&, ProducerSocketCallback)>
+        create_socket_async;
   };
 
   static std::unique_ptr<Client> CreateInstance(ConnArgs, base::TaskRunner*);

@@ -53,6 +53,10 @@ class InProcessSystemService {
 
   void Restart() { test_helper_.RestartService(); }
 
+  base::TaskRunner* GetProducerTaskRunner() {
+    return test_helper_.producer_thread(0);
+  }
+
  private:
   perfetto::base::TestTaskRunner task_runner_;
   perfetto::TestHelper test_helper_;
@@ -120,6 +124,10 @@ SystemService& SystemService::operator=(SystemService&& other) noexcept {
   valid_ = other.valid_;
   other.valid_ = false;
   return *this;
+}
+
+base::TaskRunner* SystemService::GetProducerTaskRunner() {
+  return g_system_service->GetProducerTaskRunner();
 }
 
 int32_t GetCurrentProcessId() {
