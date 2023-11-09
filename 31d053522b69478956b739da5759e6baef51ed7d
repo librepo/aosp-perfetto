@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdb03f4_d4005288",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 11
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T19:20:11Z",
+      "side": 1,
+      "message": "I didn\u0027t want to put it outside of the comment as it\u0027s technically not a description of PerfettoSQL, so I thought that a comment in the example would be more appropriate.",
+      "parentUuid": "84d22fa7_255bf53f",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 63
+      },
+      "revId": "31d053522b69478956b739da5759e6baef51ed7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "057d76a4_fabd4764",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-09T15:23:37Z",
       "side": 1,
       "message": "2023",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "31d053522b69478956b739da5759e6baef51ed7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baf2e5fe_ffa1a0aa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/internal_startup_events.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T19:20:11Z",
+      "side": 1,
+      "message": "Oops, sorry, missed it: aosp/2825050.",
+      "parentUuid": "057d76a4_fabd4764",
       "range": {
         "startLine": 2,
         "startChar": 13,
