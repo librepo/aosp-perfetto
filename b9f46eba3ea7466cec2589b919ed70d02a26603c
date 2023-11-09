@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef4feb7e_a03a0785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-09T10:41:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7e9493f_d4dea2a0",
+      "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "adad0208_18a8a544",
@@ -49,6 +67,30 @@
       "writtenOn": "2023-11-08T16:57:37Z",
       "side": 1,
       "message": "Do we really need a separate getDetailsPanelImpl? Btw, JavaScript allows you to ignore the arguments, so just keeping the old code here should work, I think?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "b9f46eba3ea7466cec2589b919ed70d02a26603c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09da0726_d2b549d3",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-09T10:41:27Z",
+      "side": 1,
+      "message": "Unfortunately this doesn\u0027t compile when I call ui/run-dev-server with the old code.\n\nHowever, I have updated this remove the impl methods.",
+      "parentUuid": "adad0208_18a8a544",
       "range": {
         "startLine": 80,
         "startChar": 0,
