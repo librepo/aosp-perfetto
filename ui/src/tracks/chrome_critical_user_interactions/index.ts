@@ -87,7 +87,17 @@ export class CriticalUserInteractionTrack extends
 
   getSqlDataSource(): CustomSqlTableDefConfig {
     return {
-      columns: ['scoped_id AS id', 'name', 'ts', 'dur', 'type'],
+      columns: [
+        // The scoped_id is not a unique identifier within the table; inject
+        // an arbitrary unique row id to index into the table for slice
+        // selection.
+        'ROW_NUMBER() OVER(ORDER BY ts) AS id',
+        'scoped_id',
+        'name',
+        'ts',
+        'dur',
+        'type',
+      ],
       sqlTableName: 'chrome_interactions',
     };
   }
