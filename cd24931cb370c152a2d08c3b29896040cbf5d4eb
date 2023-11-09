@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1776f264_6752fa75",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-11-09T05:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620bcd92_4ca4acdc",
+      "range": {
+        "startLine": 90,
+        "startChar": 25,
+        "endLine": 90,
+        "endChar": 37
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab83015e_6a2bba93",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-10-31T12:28:55Z",
       "side": 1,
       "message": "Can we move this (and below) out of this file into a different file?",
+      "range": {
+        "startLine": 88,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 0
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c16e9e_db183b2c",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-11-09T05:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab83015e_6a2bba93",
       "range": {
         "startLine": 88,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea94009_026d1f7e",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-11-09T05:17:17Z",
+      "side": 1,
+      "message": "Acknowledged, can we move to format() later? Android Studio Profiles team did this for the slow start reasons they are interested in for now, the plan is to redesign the details from a simple String to a proto that would apply to more/all slow start reasons. I tried to replace all the dump with formatted string, but the strings I ended up getting are not exactly the same as using \"||\" since the numbers are displayed in different format depends on if \"%d\" or \"%f\" is used.",
+      "parentUuid": "ad5a2bcd_b6b605e5",
+      "range": {
+        "startLine": 103,
+        "startChar": 17,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "841d82d9_f0937862",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-10-31T12:28:55Z",
       "side": 1,
       "message": "Can we move all of this out of this file?",
+      "range": {
+        "startLine": 655,
+        "startChar": 35,
+        "endLine": 805,
+        "endChar": 13
+      },
+      "revId": "cd24931cb370c152a2d08c3b29896040cbf5d4eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b7e06b4_4b59475a",
+        "filename": "src/trace_processor/metrics/sql/android/android_startup.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2023-11-09T05:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "841d82d9_f0937862",
       "range": {
         "startLine": 655,
         "startChar": 35,
