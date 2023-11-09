@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794c3a3c_01e6b98b",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T12:06:21Z",
+      "side": 1,
+      "message": "For the `CREATE PERFETTO TABLE` I\u0027ve already added a test in the previous patch (aosp/2818640).\n\nAdded a test for the the views as well.",
+      "parentUuid": "a4b6a149_289c5c13",
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6640b2a0_d1e61e7e",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-09T00:46:22Z",
       "side": 1,
       "message": "I think we want to keep what we had before and rename the columns in the select statements.",
+      "range": {
+        "startLine": 168,
+        "startChar": 20,
+        "endLine": 172,
+        "endChar": 15
+      },
+      "revId": "2d6def6c31158586e617d958b26029d1e159e8eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13427a84_1c1dff0b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/battery_stats.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-09T12:06:21Z",
+      "side": 1,
+      "message": "Given that it\u0027s used elsewhere, we should do this in a separate patch.\n(I\u0027m already worried about this patch blowing something up with stricter checks, even with the smoke tests importing the entire stdlib).",
+      "parentUuid": "6640b2a0_d1e61e7e",
       "range": {
         "startLine": 168,
         "startChar": 20,
