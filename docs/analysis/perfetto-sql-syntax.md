@@ -42,6 +42,11 @@ SELECT *
 FROM android_startups;
 ```
 
+For interactive development, the key can contain a wildcards:
+```sql
+INCLUDE PERFETTO MODULE android.*;
+```
+
 ## Defining functions
 `CREATE PEFETTO FUNCTION` allows functions to be defined in SQL. The syntax is
 similar to the syntax in PostgreSQL or GoogleSQL.
