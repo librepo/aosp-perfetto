@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012f0c03_bd48dc81",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-10T12:04:52Z",
+      "side": 1,
+      "message": "Can you add some commentary here about what this file is, the fact that serialization of trace processor is not stable etc.\n\nBasically I\u0027m thinking something similar to https://source.corp.google.com/piper///depot/google3/third_party/perfetto/protos/perfetto/trace_processor/trace_processor.proto;l\u003d24",
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650ed8c2_65c84dbb",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-10T12:04:52Z",
+      "side": 1,
+      "message": "SerializedColumn would be better TBH because this is in the global perfetto scope.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d836d2c_4664631c",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-10T12:04:52Z",
+      "side": 1,
+      "message": "Are we not using oneofs for overlays just like we do for storage? If you don\u0027t know, just remove the overlay field and message and we can add it when you have a better idea of what it will look like.",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efea1daa_afd06b08",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-10T12:04:52Z",
+      "side": 1,
+      "message": "All of these should probably be nested inside of Column.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
