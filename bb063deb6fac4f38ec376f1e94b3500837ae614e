@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "694bbc79_f01d472e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-11-10T15:24:12Z",
+      "side": 1,
+      "message": "I have https://chromium-review.googlesource.com/c/chromium/src/+/5018210 to fix the diff test failures for this patch. Thanks!",
+      "revId": "bb063deb6fac4f38ec376f1e94b3500837ae614e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
