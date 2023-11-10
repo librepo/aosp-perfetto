@@ -46,6 +46,8 @@ class DummyStorage final : public Storage {
   void Sort(uint32_t*, uint32_t) const override;
 
   uint32_t size() const override;
+
+  void Serialize(protos::pbzero::Column::Storage*) const override;
 };
 
 }  // namespace storage

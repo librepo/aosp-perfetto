@@ -34,8 +34,8 @@ class StringStorage final : public Storage {
                 const StringPool::Id* data,
                 uint32_t data_size,
                 bool is_sorted = false)
-      : data_(data),
-        size_(data_size),
+      : size_(data_size),
+        data_(data),
         string_pool_(string_pool),
         is_sorted_(is_sorted) {}
 
@@ -54,6 +54,8 @@ class StringStorage final : public Storage {
 
   uint32_t size() const override { return size_; }
 
+  void Serialize(protos::pbzero::Column::Storage*) const override;
+
  private:
   BitVector LinearSearchInternal(FilterOp, SqlValue, RowMap::Range) const;
 
@@ -71,10 +73,11 @@ class StringStorage final : public Storage {
   RowMap::Range BinarySearchIntrinsic(FilterOp op,
                                       SqlValue val,
                                       RowMap::Range search_range) const;
-
-  const StringPool::Id* data_ = nullptr;
+  // Data definition
   const uint32_t size_ = 0;
+  const StringPool::Id* data_ = nullptr;
 
+  // Metadata
   StringPool* string_pool_ = nullptr;
   const bool is_sorted_ = false;
 };

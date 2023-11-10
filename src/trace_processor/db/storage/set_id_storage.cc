@@ -225,6 +225,15 @@ void SetIdStorage::Sort(uint32_t*, uint32_t) const {
   PERFETTO_ELOG("Not implemented");
 }
 
+void SetIdStorage::Serialize(protos::pbzero::Column::Storage* storage) const {
+  storage->set_kind(protos::pbzero::Column::Storage::Kind::SET_ID);
+
+  protos::pbzero::SetIdStorage* set_id_storage = storage->set_set_id_storage();
+  set_id_storage->set_size(size_);
+  set_id_storage->set_data(reinterpret_cast<const uint8_t*>(data_),
+                           sizeof(SetId) * size_);
+}
+
 }  // namespace storage
 }  // namespace trace_processor
 }  // namespace perfetto

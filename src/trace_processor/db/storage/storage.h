@@ -17,6 +17,7 @@
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_STORAGE_H_
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -56,6 +57,8 @@ class Storage {
 
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;
+
+  virtual void Serialize(protos::pbzero::Column::Storage*) const;
 };
 
 }  // namespace storage

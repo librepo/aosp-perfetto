@@ -48,6 +48,8 @@ class SetIdStorage final : public Storage {
 
   uint32_t size() const override { return size_; }
 
+  void Serialize(protos::pbzero::Column::Storage*) const override;
+
  private:
   BitVector IndexSearch(FilterOp, SqlValue, uint32_t*, uint32_t) const;
   RowMap::Range BinarySearchIntrinsic(FilterOp op,
