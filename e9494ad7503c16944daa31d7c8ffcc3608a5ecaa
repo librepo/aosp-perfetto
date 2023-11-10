@@ -85,6 +85,64 @@
       },
       "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8c8cf5f_15ef3a8f",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-11-10T10:03:08Z",
+      "side": 1,
+      "message": "Do we even need the \"if/else\" at all?\n\ni.e. AFAICT this should work for both the case where create_socket_async is set and for the case it\u0027s not (it\u0027ll just set conn_args.create_socket_async to null):\n\n```\n  ipc::Client::ConnArgs conn_args(GetProducerSocket(), true);\n  conn_args.create_socket_async \u003d args.create_socket_async;\n  auto endpoint \u003d ProducerIPCClient::Connect(\n      std::move(conn_args), ...);\n  PERFETTO_CHECK(endpoint);\n  return endpoint;\n```\n\nThis should be equivalent to `ProducerIPCClient::Connect(GetProducerSocket(), ..., kRetryIfUnreachable)` if conn_args.create_socket_async is null, right?",
+      "parentUuid": "9ea6d6a4_2af11ff2",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c10790_92cbb6d0",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6856,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-11-10T10:03:08Z",
+      "side": 1,
+      "message": "// Will delete itself via UnixSocketEventListener::OnConnect().",
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f86e6ac_462d8a09",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-11-10T10:03:08Z",
+      "side": 1,
+      "message": "Could we also add a test with startup tracing + async socket connection? I\u0027m mainly wondering if there is any additional subtlety when the SMB already has a commit request buffered when the producer gets created. The way I\u0027d test this is by resolving the ProducerSocketCallback only after writing \u003e1 chunk of data into a startup tracing session.",
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
