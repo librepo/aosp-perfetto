@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b969c09_e0d9c6a5",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-10T08:52:29Z",
+      "side": 1,
+      "message": "We still need to sync CLOCK_BOOTTIME and CLOCK_MONOTONIC separately: offset(BOOT) isn\u0027t always \u003d\u003d offset(MONO) because the guest may suspend and resume: when the host suspended and then resumed, the guest need to adjust CLOCK_MONOTONIC to make it appear that the CLOCK_MONOTONIC doesn\u0027t tick during suspend. Otherwise android apps will get ANR. So CLOCK_BOOTTIME and CLOCK_MONOTONIC both need to the synced.",
+      "parentUuid": "e9c792f3_532f798e",
+      "range": {
+        "startLine": 365,
+        "startChar": 0,
+        "endLine": 365,
+        "endChar": 33
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5dd1a7f_6f953769",
         "filename": "protos/perfetto/ipc/producer_port.proto",
         "patchSetId": 1
