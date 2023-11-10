@@ -39,6 +39,30 @@
       },
       "revId": "e9f6528710e875280346f459cc42521c8c53c4de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7486d693_bc3251a9",
+        "filename": "ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1996085
+      },
+      "writtenOn": "2023-11-10T15:34:11Z",
+      "side": 1,
+      "message": "Alternate suggestion (no strong opinion): `perfetto-webui` (shorter and closer to the original name).",
+      "parentUuid": "6c546e70_cc13cc95",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e9f6528710e875280346f459cc42521c8c53c4de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
