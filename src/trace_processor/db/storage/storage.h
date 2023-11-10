@@ -17,6 +17,7 @@
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_STORAGE_H_
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -53,6 +54,9 @@ class Storage {
   // Stable sorts |rows| in ascending order with the comparator:
   // data[rows[a]] < data[rows[b]].
   virtual void StableSort(uint32_t* rows, uint32_t rows_size) const = 0;
+
+  // Serializes storage data to proto format.
+  virtual void Serialize(protos::pbzero::Column::Storage*) const = 0;
 
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;

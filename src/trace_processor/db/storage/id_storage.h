@@ -45,6 +45,8 @@ class IdStorage final : public Storage {
 
   void Sort(uint32_t* rows, uint32_t rows_size) const override;
 
+  void Serialize(protos::pbzero::Column::Storage*) const override;
+
   uint32_t size() const override { return size_; }
 
  private:
@@ -52,6 +54,7 @@ class IdStorage final : public Storage {
   RowMap::Range BinarySearchIntrinsic(FilterOp op,
                                       SqlValue val,
                                       RowMap::Range search_range) const;
+
   const uint32_t size_ = 0;
 };
 

@@ -477,6 +477,16 @@ void StringStorage::Sort(uint32_t* indices, uint32_t indices_size) const {
             });
 }
 
+void StringStorage::Serialize(protos::pbzero::Column::Storage* storage) const {
+  storage->set_kind(protos::pbzero::Column::Storage::Kind::STRING);
+
+  protos::pbzero::StringStorage* string_storage = storage->set_string_storage();
+  string_storage->set_size(size_);
+  string_storage->set_data(reinterpret_cast<const uint8_t*>(data_),
+                           sizeof(StringPool::Id) * size_);
+  string_storage->set_is_sorted(is_sorted_);
+}
+
 }  // namespace storage
 }  // namespace trace_processor
 }  // namespace perfetto

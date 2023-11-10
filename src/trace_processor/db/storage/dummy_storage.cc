@@ -44,6 +44,10 @@ uint32_t DummyStorage::size() const {
   return 0;
 }
 
+void DummyStorage::Serialize(protos::pbzero::Column::Storage*) const {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
 }  // namespace storage
 }  // namespace trace_processor
 }  // namespace perfetto

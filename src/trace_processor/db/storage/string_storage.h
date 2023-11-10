@@ -34,8 +34,8 @@ class StringStorage final : public Storage {
                 const StringPool::Id* data,
                 uint32_t data_size,
                 bool is_sorted = false)
-      : data_(data),
-        size_(data_size),
+      : size_(data_size),
+        data_(data),
         string_pool_(string_pool),
         is_sorted_(is_sorted) {}
 
@@ -51,6 +51,8 @@ class StringStorage final : public Storage {
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 
   void Sort(uint32_t* rows, uint32_t rows_size) const override;
+
+  void Serialize(protos::pbzero::Column::Storage*) const override;
 
   uint32_t size() const override { return size_; }
 
@@ -72,9 +74,8 @@ class StringStorage final : public Storage {
                                       SqlValue val,
                                       RowMap::Range search_range) const;
 
-  const StringPool::Id* data_ = nullptr;
   const uint32_t size_ = 0;
-
+  const StringPool::Id* data_ = nullptr;
   StringPool* string_pool_ = nullptr;
   const bool is_sorted_ = false;
 };
