@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab2463e_73fc5bef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-10T15:43:50Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "d9dec8cef3a22e9d7230db3fe7213971e1977bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b8a5ea4_2c4cf5f7",
+        "filename": "include/perfetto/ext/base/utils.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-10T15:43:50Z",
+      "side": 1,
+      "message": "Nit: I would remove the TODO. If the alignment is known at compile time, at least we have the static assert.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 0
+      },
+      "revId": "d9dec8cef3a22e9d7230db3fe7213971e1977bdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
