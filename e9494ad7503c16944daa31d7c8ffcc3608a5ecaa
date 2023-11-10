@@ -16,6 +16,75 @@
       "message": "Hi Eric, Ching-lin, can you please PTAL and say if this is the correct approach?",
       "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be06b06a_d5a862f7",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-10T08:39:09Z",
+      "side": 1,
+      "message": "Should we use platform-independent base::SocketHandle instead?",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "553317cd_c3b2610d",
+        "filename": "include/perfetto/tracing/tracing_backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-10T08:39:09Z",
+      "side": 1,
+      "message": "base::SocketHandle?",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ea6d6a4_2af11ff2",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-10T08:39:09Z",
+      "side": 1,
+      "message": "nit: don\u0027t need the else {} since the if block returns.",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
