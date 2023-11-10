@@ -226,9 +226,9 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoTable) {
       "CREATE PERFETTO TABLE foo AS SELECT 42 AS bar");
   PerfettoSqlParser parser(res, macros_);
   ASSERT_TRUE(parser.Next());
-  ASSERT_EQ(
-      parser.statement(),
-      Statement(CreateTable{"foo", FindSubstr(res, "SELECT 42 AS bar"), {}}));
+  ASSERT_EQ(parser.statement(),
+            Statement(CreateTable{
+                false, "foo", FindSubstr(res, "SELECT 42 AS bar"), {}}));
   ASSERT_FALSE(parser.Next());
 }
 
@@ -238,6 +238,7 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoTableWithSchema) {
   PerfettoSqlParser parser(res, macros_);
   ASSERT_TRUE(parser.Next());
   ASSERT_EQ(parser.statement(), Statement(CreateTable{
+                                    false,
                                     "foo",
                                     FindSubstr(res, "SELECT 42 AS bar"),
                                     {{"$bar", sql_argument::Type::kInt}},
@@ -250,9 +251,9 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoTableAndOther) {
       "CREATE PERFETTO TABLE foo AS SELECT 42 AS bar; select 1");
   PerfettoSqlParser parser(res, macros_);
   ASSERT_TRUE(parser.Next());
-  ASSERT_EQ(
-      parser.statement(),
-      Statement(CreateTable{"foo", FindSubstr(res, "SELECT 42 AS bar"), {}}));
+  ASSERT_EQ(parser.statement(),
+            Statement(CreateTable{
+                false, "foo", FindSubstr(res, "SELECT 42 AS bar"), {}}));
   ASSERT_TRUE(parser.Next());
   ASSERT_EQ(parser.statement(), Statement(SqliteSql{}));
   ASSERT_EQ(parser.statement_sql(), FindSubstr(res, "select 1"));
@@ -267,6 +268,7 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoView) {
   ASSERT_EQ(
       parser.statement(),
       Statement(CreateView{
+          false,
           "foo",
           SqlSource::FromExecuteQuery("SELECT 42 AS bar"),
           SqlSource::FromExecuteQuery("CREATE VIEW foo AS SELECT 42 AS bar"),
@@ -282,6 +284,7 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoViewAndOther) {
   ASSERT_EQ(
       parser.statement(),
       Statement(CreateView{
+          false,
           "foo",
           SqlSource::FromExecuteQuery("SELECT 42 AS bar"),
           SqlSource::FromExecuteQuery("CREATE VIEW foo AS SELECT 42 AS bar"),
@@ -300,6 +303,7 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoViewWithSchema) {
   ASSERT_TRUE(parser.Next());
   ASSERT_EQ(parser.statement(),
             Statement(CreateView{
+                false,
                 "foo",
                 SqlSource::FromExecuteQuery("SELECT 'a' as foo, 42 AS bar"),
                 SqlSource::FromExecuteQuery(
