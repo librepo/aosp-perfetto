@@ -1,7 +1,7 @@
 {
-  "name": "perfetto-ui",
+  "name": "perfetto-ui-webapp",
   "version": "1.0.0",
-  "description": "Perfetto UI",
+  "description": "Perfetto UI Web App",
   "repository": "https://android.googlesource.com/platform/external/perfetto",
   "main": "main.js",
   "author": "Perfetto Team",
