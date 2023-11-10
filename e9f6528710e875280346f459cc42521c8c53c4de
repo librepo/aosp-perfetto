@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "e9f6528710e875280346f459cc42521c8c53c4de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c546e70_cc13cc95",
+        "filename": "ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-10T14:31:34Z",
+      "side": 1,
+      "message": "This name feels like a js library to manipulate traces.\nCan we call this perfetto-ui-webapp ?",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e9f6528710e875280346f459cc42521c8c53c4de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
