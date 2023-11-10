@@ -1,0 +1,78 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+message Column {
+  message Overlay {
+    enum Kind {
+      ARRANGEMENT = 1;
+      NULLABLE = 2;
+      SELECTOR = 3;
+    }
+    optional Kind kind = 1;
+    optional bytes data = 2;
+  }
+  message Storage {
+    enum Kind {
+      DUMMY = 1;
+      ID = 2;
+      NUMERIC = 3;
+      SET_ID = 4;
+      STRING = 5;
+    }
+    optional Kind kind = 1;
+    oneof data {
+      DummyStorage dummy_storage = 2;
+      IdStorage id_storage = 3;
+      NumericStorage numeric_storage = 4;
+      SetIdStorage set_id_storage = 5;
+      StringStorage string_storage = 6;
+    }
+  }
+
+  optional string table_name = 1;
+  optional string column_name = 2;
+
+  optional Storage storage = 3;
+  repeated Overlay overlay = 4;
+}
+
+message DummyStorage {}
+
+message IdStorage {
+  optional uint64 size = 1;
+}
+
+message NumericStorage {
+  optional uint64 size = 1;
+  optional bytes data = 2;
+  optional bool is_sorted = 3;
+  optional uint32 column_type = 4;
+}
+
+message SetIdStorage {
+  optional uint64 size = 1;
+  optional bytes data = 2;
+}
+
+message StringStorage {
+  optional uint64 size = 1;
+  optional bytes data = 2;
+  optional bool is_sorted = 3;
+}
