@@ -26,8 +26,12 @@ message Column {
       SELECTOR = 3;
     }
     optional Kind kind = 1;
-    optional bytes data = 2;
+    oneof data {
+      Vector vector = 2;
+      BitVector bit_vector = 3;
+    }
   }
+
   message Storage {
     enum Kind {
       DUMMY = 1;
@@ -75,4 +79,15 @@ message StringStorage {
   optional uint64 size = 1;
   optional bytes data = 2;
   optional bool is_sorted = 3;
+}
+
+message Vector {
+  optional uint64 size = 1;
+  optional bytes data = 2;
+}
+
+message BitVector {
+  optional bytes words = 1;
+  optional bytes counts = 2;
+  optional uint32 size = 3;
 }

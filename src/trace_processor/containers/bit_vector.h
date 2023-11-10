@@ -27,6 +27,7 @@
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -393,6 +394,14 @@ class BitVector {
     // The two main things making up a BitVector is the cost of the blocks of
     // bits and the cost of the counts vector.
     return BlockCount(n) * Block::kBits + BlockCount(n) * sizeof(uint32_t);
+  }
+
+  void Serialize(protos::pbzero::BitVector* msg) const {
+    msg->set_words(reinterpret_cast<const uint8_t*>(words_.data()),
+                   sizeof(uint64_t) * words_.size());
+    msg->set_counts(reinterpret_cast<const uint8_t*>(counts_.data()),
+                    sizeof(uint32_t) * counts_.size());
+    msg->set_size(size_);
   }
 
  private:

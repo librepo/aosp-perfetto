@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_OVERLAYS_STORAGE_OVERLAY_H_
 #define SRC_TRACE_PROCESSOR_DB_OVERLAYS_STORAGE_OVERLAY_H_
 
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/db/overlays/types.h"
 
 namespace perfetto {
@@ -86,6 +87,9 @@ class StorageOverlay {
   // Estimates the per-row costs of the methods of this class. Allows for
   // deciding which algorithm to use to search/sort the storage.
   virtual CostEstimatePerRow EstimateCostPerRow(OverlayOp) const = 0;
+
+  // Serializes the contents of the overlay.
+  virtual void Serialize(protos::pbzero::Column::Overlay*) const = 0;
 };
 
 }  // namespace overlays
