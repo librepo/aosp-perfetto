@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41b280f7_4006f6ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-11-10T12:14:06Z",
+      "side": 1,
+      "message": "Looks like this check is used in check_sql_metrics.py as well. Is it okay to change the allowlist there to be relative to the metrics directory too?",
+      "revId": "9e2d9951a873e1af47da5c175654dc12146cb147",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
