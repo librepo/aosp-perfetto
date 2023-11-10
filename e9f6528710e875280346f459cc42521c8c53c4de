@@ -63,6 +63,30 @@
       },
       "revId": "e9f6528710e875280346f459cc42521c8c53c4de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4efa9b04_af7e7a7f",
+        "filename": "ui/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-10T17:07:00Z",
+      "side": 1,
+      "message": "I like that. deal",
+      "parentUuid": "7486d693_bc3251a9",
+      "range": {
+        "startLine": 2,
+        "startChar": 19,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "e9f6528710e875280346f459cc42521c8c53c4de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
