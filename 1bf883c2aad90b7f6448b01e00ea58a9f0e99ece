@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f724457_3d6e3160",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-10T12:10:54Z",
+      "side": 1,
+      "message": "Can we avoid adding more visit? It makes stack-traces very unfun to read. Please just use get_if here.",
+      "range": {
+        "startLine": 403,
+        "startChar": 35,
+        "endLine": 410,
+        "endChar": 56
+      },
+      "revId": "1bf883c2aad90b7f6448b01e00ea58a9f0e99ece",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
