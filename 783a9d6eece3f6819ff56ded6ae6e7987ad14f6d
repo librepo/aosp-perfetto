@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3d0dbc_9026ba27",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-10T15:08:38Z",
+      "side": 1,
+      "message": "We should return an error here if replace is not set.",
+      "range": {
+        "startLine": 370,
+        "startChar": 23,
+        "endLine": 374,
+        "endChar": 18
+      },
+      "revId": "783a9d6eece3f6819ff56ded6ae6e7987ad14f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b7580b_5d718d38",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-10T15:08:38Z",
+      "side": 1,
+      "message": "Can we add some OR REPLACE tests here?",
+      "range": {
+        "startLine": 296,
+        "startChar": 1,
+        "endLine": 298,
+        "endChar": 61
+      },
+      "revId": "783a9d6eece3f6819ff56ded6ae6e7987ad14f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
