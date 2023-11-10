@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd237388_2012c859",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-10T16:26:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c3d0dbc_9026ba27",
+      "range": {
+        "startLine": 370,
+        "startChar": 23,
+        "endLine": 374,
+        "endChar": 18
+      },
+      "revId": "783a9d6eece3f6819ff56ded6ae6e7987ad14f6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b7580b_5d718d38",
