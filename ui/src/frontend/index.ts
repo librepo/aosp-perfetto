@@ -62,11 +62,9 @@ import {WidgetsPage} from './widgets_page';
 const EXTENSION_ID = 'lfmkphfpdbjijhpomgecfikhfohaoine';
 
 class FrontendApi {
-  constructor() {
-    globals.store.subscribe(this.handleStoreUpdate);
-  }
+  private oldState?: State;
 
-  private handleStoreUpdate = (state: State, oldState: State) => {
+  private handleStoreUpdate(state: State, oldState: State|undefined) {
     // If the visible time in the global state has been updated more
     // recently than the visible time handled by the frontend @ 60fps,
     // update it. This typically happens when restoring the state from a
@@ -76,8 +74,8 @@ class FrontendApi {
     // Only redraw if something other than the frontendLocalState changed.
     let key: keyof State;
     for (key in state) {
-      if (key !== 'frontendLocalState' && key !== 'visibleTracks' &&
-          oldState[key] !== state[key]) {
+      if (key !== 'frontendLocalState' && key !== 'visibleTracks' && oldState &&
+          (oldState[key] !== state[key])) {
         raf.scheduleFullRedraw();
         break;
       }
@@ -98,7 +96,15 @@ class FrontendApi {
         args: flattenArgs(action.args),
       });
     });
-    globals.store.edit(edits);
+
+    const store = globals.store;
+
+    store.edit(edits);
+
+    if (this.oldState !== store.state) {
+      this.handleStoreUpdate(store.state, this.oldState);
+      this.oldState = store.state;
+    }
   }
 }
 
