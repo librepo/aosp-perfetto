@@ -29,6 +29,7 @@ import {Migrate, Track, TrackContext} from '../public';
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
 import {Panel, PanelSize} from './panel';
+import {CachedProxyStore} from './store';
 import {renderChips, TrackContent} from './track_panel';
 import {
   drawVerticalLineAtTime,
@@ -59,12 +60,8 @@ export class TrackGroupPanel extends Panel<Attrs> {
     const ctx: TrackContext = {
       trackKey: key,
       mountStore: <T>(migrate: Migrate<T>) => {
-        const {store, state} = globals;
-        const migratedState = migrate(state.trackGroups[groupId].state);
-        store.edit((draft) => {
-          draft.trackGroups[groupId].state = migratedState;
-        });
-        return store.createProxy<T>(['trackGroups', groupId, 'state']);
+        return new CachedProxyStore(
+            globals.store, ['trackGroups', groupId, 'state'], migrate);
       },
       params,
     };
