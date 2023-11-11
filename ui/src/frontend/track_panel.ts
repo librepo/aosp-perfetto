@@ -29,6 +29,7 @@ import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
 import {Panel, PanelSize} from './panel';
 import {verticalScrollToTrack} from './scroll_helper';
+import {CachedProxyStore} from './store';
 import {PxSpan, TimeScale} from './time_scale';
 import {SliceRect} from './track';
 import {
@@ -354,12 +355,8 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     const trackCtx: TrackContext = {
       trackKey,
       mountStore: <T>(migrate: Migrate<T>) => {
-        const {store, state} = globals;
-        const migratedState = migrate(state.tracks[trackKey].state);
-        globals.store.edit((draft) => {
-          draft.tracks[trackKey].state = migratedState;
-        });
-        return store.createProxy<T>(['tracks', trackKey, 'state']);
+        return new CachedProxyStore(
+            globals.store, ['tracks', trackKey, 'state'], migrate);
       },
       params,
     };

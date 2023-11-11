@@ -16,12 +16,12 @@ import m from 'mithril';
 
 import {Hotkey} from '../base/hotkeys';
 import {duration, Span, time} from '../base/time';
-import {Store} from '../frontend/store';
+import {Migrate, Store} from '../frontend/store';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {SliceRect} from '../frontend/track';
 import {EngineProxy} from '../trace_processor/engine';
 
-export {createStore, Store} from '../frontend/store';
+export {createStore, Migrate, Store} from '../frontend/store';
 export {EngineProxy} from '../trace_processor/engine';
 export {
   LONG,
@@ -111,8 +111,6 @@ export interface PluginContext {
     isVisible(): boolean;
   };
 }
-
-export type Migrate<State> = (init: unknown) => State;
 
 export interface TrackContext {
   // This track's key, used for making selections et al.
