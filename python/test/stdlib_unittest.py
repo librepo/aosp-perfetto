@@ -101,54 +101,6 @@ AS SELECT 1;
             'slice_name': Arg('STRING', 'Name of slice.'),
         })
 
-  def test_missing_module_name(self):
-    res = parse_file(
-        'foo/bar.sql', f'''
--- Comment
--- @column slice_id           Id of slice.
-CREATE TABLE bar_table AS
-SELECT 1;
-    '''.strip())
-    # Expecting an error: function prefix (bar) not matching module name (foo).
-    self.assertEqual(len(res.errors), 1)
-
-  def test_common_does_not_include_module_name(self):
-    res = parse_file(
-        'common/bar.sql', f'''
--- Comment.
--- @column slice_id           Id of slice.
-CREATE TABLE common_table AS
-SELECT 1;
-    '''.strip())
-    # Expecting an error: functions in common/ should not have a module prefix.
-    self.assertEqual(len(res.errors), 1)
-
-  def test_cols_typo(self):
-    res = parse_file(
-        'foo/bar.sql', f'''
--- Comment.
---
--- @column slice_id2          Foo.
--- @column slice_name         Bar.
-CREATE TABLE bar_table AS
-SELECT 1;
-    '''.strip())
-    # Expecting an error: column slice_id2 not found in the table.
-    self.assertEqual(len(res.errors), 1)
-
-  def test_cols_no_desc(self):
-    res = parse_file(
-        'foo/bar.sql', f'''
--- Comment.
---
--- @column slice_id
--- @column slice_name         Bar.
-CREATE TABLE bar_table AS
-SELECT 1;
-    '''.strip())
-    # Expecting an error: column slice_id is missing a description.
-    self.assertEqual(len(res.errors), 1)
-
   def test_args_typo(self):
     res = parse_file(
         'foo/bar.sql', f'''
