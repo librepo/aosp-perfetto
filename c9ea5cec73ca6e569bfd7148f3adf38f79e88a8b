@@ -22,6 +22,30 @@
       },
       "revId": "c9ea5cec73ca6e569bfd7148f3adf38f79e88a8b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c6ec0ca_042292f1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-13T23:38:24Z",
+      "side": 1,
+      "message": "Re: 1): we would need to sort out the docs story before moving these files (or allow undocumented tables / views in prelude, which probably is not a good idea).\n\nRe: 2): yeah, done.\n\nRe: 3): done.",
+      "parentUuid": "a66e9d0a_b5a93465",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "c9ea5cec73ca6e569bfd7148f3adf38f79e88a8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
