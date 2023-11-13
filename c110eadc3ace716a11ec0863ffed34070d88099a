@@ -16,6 +16,23 @@
       "message": "still lgtm for `src/trace_processor/perfetto_sql/stdlib/chrome/event_latency_description.sql`",
       "revId": "c110eadc3ace716a11ec0863ffed34070d88099a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "996c1698_c319df01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T10:52:22Z",
+      "side": 1,
+      "message": "This patch is currently being used to test the Chromium autoroller. The code here is up to date with crrev.com/5010032, which has already been submitted.",
+      "revId": "c110eadc3ace716a11ec0863ffed34070d88099a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
