@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36a9445d_465ba785",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-11-13T08:59:01Z",
+      "side": 1,
+      "message": "FYI I have aosp/2826313 to disable the check_android_bp presubmit for chrome stdlib changes, since we decided not to regenerate the Android.bp for the chrome stdlib.",
+      "revId": "bcc8292fcaa8560a6e87c575b6652240bc9cbd4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
