@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 
-import {exists} from '../../base/utils';
 import {raf} from '../../core/raf_scheduler';
 import {
   BottomTab,
@@ -28,13 +27,27 @@ import {renderArguments} from '../../frontend/slice_args';
 import {renderDetails} from '../../frontend/slice_details';
 import {getSlice, SliceDetails, sliceRef} from '../../frontend/sql/slice';
 import {asSliceSqlId} from '../../frontend/sql_types';
-import {NUM} from '../../trace_processor/query_result';
+import {
+  ColumnDescriptor,
+  Table,
+  TableData,
+  widgetColumn,
+} from '../../frontend/tables/table';
+import {NUM, STR} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
 import {MultiParagraphText, TextParagraph} from '../../widgets/text_paragraph';
 import {Tree, TreeNode} from '../../widgets/tree';
 
+import {
+  getCauseLink,
+  getScrollJankCauseStage,
+  getScrollJankCauseTracks,
+  ScrollJankCauseStage,
+  ScrollJankCauseTrack,
+} from './scroll_jank_cause_link_utils';
+import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {
   getScrollJankSlices,
   getSliceForTrack,
@@ -47,9 +60,13 @@ export class EventLatencySliceDetailsPanel extends
   static readonly kind = 'dev.perfetto.EventLatencySliceDetailsPanel';
 
   private loaded = false;
+  private name = '';
 
   private sliceDetails?: SliceDetails;
   private jankySlice?: ScrollJankSlice;
+
+  private scrollJankCause: ScrollJankCauseStage|undefined;
+  private scrollJankCauseTracks: ScrollJankCauseTrack[] = [];
 
   static create(args: NewBottomTabArgs): EventLatencySliceDetailsPanel {
     return new EventLatencySliceDetailsPanel(args);
@@ -62,8 +79,21 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   async loadData() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        name
+      FROM ${this.config.sqlTableName}
+      WHERE id = ${this.config.id}
+      `);
+
+    const iter = queryResult.firstRow({
+      name: STR,
+    });
+
+    this.name = iter.name;
+
     await this.loadSlice();
-    await this.loadJankSlice();
+    await this.loadJankDetails();
     this.loaded = true;
   }
 
@@ -73,38 +103,118 @@ export class EventLatencySliceDetailsPanel extends
     raf.scheduleRedraw();
   }
 
-  async loadJankSlice() {
-    if (exists(this.sliceDetails)) {
-      // Get the id for the top-level EventLatency slice (this or parent), as
-      // this id is used in the ScrollJankV3 track to identify the corresponding
-      // janky interval.
-      let eventLatencyId = -1;
-      if (this.sliceDetails.name == 'EventLatency') {
-        eventLatencyId = this.sliceDetails.id;
-      } else {
-        const queryResult = await this.engine.query(`
-          SELECT
-            id
-          FROM ancestor_slice(${this.sliceDetails.id})
-          WHERE name = 'EventLatency'
-        `);
-        const it = queryResult.iter({
-          id: NUM,
-        });
-        for (; it.valid(); it.next()) {
-          eventLatencyId = it.id;
-          break;
-        }
-      }
-
-      const possibleSlices =
-          await getScrollJankSlices(this.engine, eventLatencyId);
-      // We may not get any slices if the EventLatency doesn't indicate any
-      // jank occurred.
-      if (possibleSlices.length > 0) {
-        this.jankySlice = possibleSlices[0];
-      }
+  // Slices for the EventLatency track may include top-level EventLatency, and
+  // sub-stages (descendants). They may also include EventLatencies where jank
+  // did not occur. If jank occurred during a specific EventLatency, we want to
+  // be able to jump to the jank interval, or cause processes/threads easily,
+  // from any EventLatency/descendant slice.
+  async loadJankDetails() {
+    if (!this.sliceDetails) return;
+    // Get the id for the top-level EventLatency slice (this or parent), as
+    // this id is used in the ScrollJankV3 track to identify the corresponding
+    // janky interval.
+    let eventLatencyId = -1;
+    if (this.sliceDetails.name == 'EventLatency') {
+      eventLatencyId = this.sliceDetails.id;
+    } else {
+      eventLatencyId = await this.getOldestAncestorSliceId();
     }
+
+    const possibleSlices =
+        await getScrollJankSlices(this.engine, eventLatencyId);
+    // We may not get any slices if the EventLatency doesn't indicate any
+    // jank occurred.
+    if (possibleSlices.length > 0) {
+      this.jankySlice = possibleSlices[0];
+
+      // Using the eventLatencyId, we can also get the cause and possible
+      // subcause of jank.
+      await this.loadScrollJankCause(eventLatencyId);
+    }
+  }
+
+  private async getOldestAncestorSliceId(): Promise<number> {
+    let eventLatencyId = -1;
+    if (!this.sliceDetails) return eventLatencyId;
+    const queryResult = await this.engine.query(`
+      SELECT
+        id
+      FROM ancestor_slice(${this.sliceDetails.id})
+      WHERE name = 'EventLatency'
+    `);
+
+    const it = queryResult.iter({
+      id: NUM,
+    });
+
+    for (; it.valid(); it.next()) {
+      eventLatencyId = it.id;
+      break;
+    }
+
+    return eventLatencyId;
+  }
+
+  private async loadScrollJankCause(eventLatencyId: number) {
+    this.scrollJankCause = await getScrollJankCauseStage(
+        this.engine, asSliceSqlId(eventLatencyId));
+    if (!this.scrollJankCause) return;
+    this.scrollJankCauseTracks =
+        await getScrollJankCauseTracks(this.engine, this.scrollJankCause);
+  }
+
+  private getCauseLinks(): m.Child {
+    if (!this.scrollJankCause) return undefined;
+    const causeDetails =
+        ScrollJankCauseMap.getEventLatencyDetails(this.scrollJankCause.name);
+    if (causeDetails === undefined) return undefined;
+
+    const jankDetails: m.Child[] = [];
+    jankDetails.push(m(TextParagraph, {text: causeDetails.description}));
+
+    interface CauseRow {
+      causeThread: m.Child;
+      description: m.Child;
+    }
+
+    const columns: ColumnDescriptor<CauseRow>[] = [
+      widgetColumn<CauseRow>('Cause Thread', (x) => x.causeThread),
+      widgetColumn<CauseRow>('Description', (x) => x.description),
+    ];
+
+    const causeLinks: CauseRow[] = [];
+
+    for (let i = 0; i < this.scrollJankCauseTracks.length; i++) {
+      const causeTrack = this.scrollJankCauseTracks[i];
+      const widget = getCauseLink(
+          causeTrack.trackId,
+          this.scrollJankCause.ts,
+          this.scrollJankCause.dur,
+          causeTrack.thread);
+      let description: m.Child = '';
+      if (i == 0 ||
+          causeTrack.thread != this.scrollJankCauseTracks[i - 1].thread) {
+        description = m(TextParagraph, {text: causeTrack.causeDescription});
+      }
+      causeLinks.push({
+        causeThread: widget,
+        description: description,
+      });
+    }
+
+    const tableData = new TableData(causeLinks);
+
+    if (causeLinks.length > 0) {
+      jankDetails.push(m(Table, {
+        data: tableData,
+        columns: columns,
+      }));
+    }
+
+    return m(
+        Section,
+        {title: `Jank Cause: ${this.scrollJankCause.name}`},
+        jankDetails);
   }
 
   private getLinksSection(): m.Child {
@@ -114,20 +224,20 @@ export class EventLatencySliceDetailsPanel extends
         m(
             Tree,
             m(TreeNode, {
-              left: exists(this.sliceDetails) ?
+              left: this.sliceDetails ?
                   sliceRef(
                       this.sliceDetails,
                       'EventLatency in context of other Input events') :
                   'EventLatency in context of other Input events',
-              right: exists(this.sliceDetails) ? '' : 'N/A',
+              right: this.sliceDetails ? '' : 'N/A',
             }),
             m(TreeNode, {
-              left: exists(this.jankySlice) ? getSliceForTrack(
-                                                  this.jankySlice,
-                                                  ScrollJankV3Track.kind,
-                                                  'Jank Interval') :
-                                              'Jank Interval',
-              right: exists(this.jankySlice) ? '' : 'N/A',
+              left: this.jankySlice ? getSliceForTrack(
+                                          this.jankySlice,
+                                          ScrollJankV3Track.kind,
+                                          'Jank Interval') :
+                                      'Jank Interval',
+              right: this.jankySlice ? '' : 'N/A',
             }),
             ),
     );
@@ -160,23 +270,32 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   viewTab() {
-    if (exists(this.sliceDetails)) {
+    if (this.sliceDetails) {
       const slice = this.sliceDetails;
+
+      const rightSideWidgets: m.Child[] = [];
+      rightSideWidgets.push(
+          m(Section,
+            {title: 'Description'},
+            m('.div', this.getDescriptionText())));
+
+      const causeWidget = this.getCauseLinks();
+      if (causeWidget) {
+        rightSideWidgets.push(causeWidget);
+      }
+      rightSideWidgets.push(this.getLinksSection());
+
       return m(
           DetailsShell,
           {
             title: 'Slice',
-            description: slice.name,
+            description: this.name,
           },
           m(GridLayout,
             m(GridLayoutColumn,
               renderDetails(slice),
               renderArguments(this.engine, slice)),
-            m(GridLayoutColumn,
-              m(Section,
-                {title: 'Description'},
-                m('.div', this.getDescriptionText())),
-              this.getLinksSection())),
+            m(GridLayoutColumn, rightSideWidgets)),
       );
     } else {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
