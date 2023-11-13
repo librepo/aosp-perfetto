@@ -16,6 +16,24 @@
       "message": "FYI I have aosp/2826313 to disable the check_android_bp presubmit for chrome stdlib changes, since we decided not to regenerate the Android.bp for the chrome stdlib.",
       "revId": "bcc8292fcaa8560a6e87c575b6652240bc9cbd4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e34175_e297c12a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-13T09:03:18Z",
+      "side": 1,
+      "message": "Btw, one related request: could we add a helper script for checking the stdlib sources in Chromium? Having to rely on `git cl presubmit` for this is quite slow for the iteration and having to dig up the necessary command-line flags is not particularly fun either.  \n\nI was thinking about something like `tools/tracing/check_stdlib.py`, which will do the right thing (similarly to how you can run `tools/check_sql_modules.py` (while working in the Perfetto repo).",
+      "parentUuid": "36a9445d_465ba785",
+      "revId": "bcc8292fcaa8560a6e87c575b6652240bc9cbd4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
