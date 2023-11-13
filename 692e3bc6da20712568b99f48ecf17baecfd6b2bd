@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4575726c_0c716668",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/slices.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-13T18:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f27cdd_d4258cf9",
+      "range": {
+        "startLine": 256,
+        "startChar": 0,
+        "endLine": 273,
+        "endChar": 36
+      },
+      "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de7882e9_9032e2a3",
@@ -71,6 +95,24 @@
       "writtenOn": "2023-11-08T09:03:11Z",
       "side": 1,
       "message": "Nit: Left over comment.",
+      "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b586e58_776b229b",
+        "filename": "ui/src/frontend/flow_events_renderer.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-13T18:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de7882e9_9032e2a3",
       "revId": "692e3bc6da20712568b99f48ecf17baecfd6b2bd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
