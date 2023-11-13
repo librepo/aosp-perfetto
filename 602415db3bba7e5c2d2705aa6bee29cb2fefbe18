@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9914ccbd_31660d35",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-13T22:07:04Z",
+      "side": 0,
+      "message": "We should change this as discussed. Do you want me to look into this or do you want me to do so?",
+      "range": {
+        "startLine": 70,
+        "startChar": 80,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "602415db3bba7e5c2d2705aa6bee29cb2fefbe18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
