@@ -16,6 +16,24 @@
       "message": "I think b/309955569 might be a better bug, which actually explains why this is being renamed (as opposed to b/298721767 which is just one instance of the problem, and is already closed with a different remedy).",
       "revId": "6f0528f29e1f7e67a901cc76328ecc1d3ce68b07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3201cf30_2294c9a0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-13T11:21:05Z",
+      "side": 1,
+      "message": "thanks :) done.",
+      "parentUuid": "7f975576_6c8bb906",
+      "revId": "6f0528f29e1f7e67a901cc76328ecc1d3ce68b07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
