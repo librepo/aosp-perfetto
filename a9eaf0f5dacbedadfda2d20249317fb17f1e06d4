@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9499092_a430c84a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-13T10:23:23Z",
+      "side": 1,
+      "message": "Updates: a new protocol RemoteSync (probably not a good name though) is created for the exchange between the traced and traced_relay. The service is exposed on the producer port. It\u0027s currently used only for clock synchronization (incomplete yet).\n\nWhat\u0027s in this CL:\n* Relay service opens up a dedicated connection for clock sync.\n* SetPeerIdentity of the clock sync messages\n* The IPC client/service implementation that performs the ping/pong.\n\nTODOs:\n* Calculate the clock offsets.\n* Emit the clock offset trace packets in the core service.",
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
