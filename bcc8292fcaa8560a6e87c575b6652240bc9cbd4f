@@ -34,6 +34,24 @@
       "parentUuid": "36a9445d_465ba785",
       "revId": "bcc8292fcaa8560a6e87c575b6652240bc9cbd4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba99efe5_715a4bdd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-11-13T09:21:09Z",
+      "side": 1,
+      "message": "You can run `third_party/perfetto/tools/check_sql_modules.py --stdlib-sources /usr/local/google/code/clankium/src/third_party/perfetto/../../base/tracing/stdlib` to do this, a simple wrapper target for this would work I think.",
+      "parentUuid": "a0e34175_e297c12a",
+      "revId": "bcc8292fcaa8560a6e87c575b6652240bc9cbd4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
