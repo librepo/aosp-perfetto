@@ -48,6 +48,8 @@ source_set("common") {
     "trace_parser.cc",
     "track_tracker.cc",
     "track_tracker.h",
+    "transition_tracker.cc",
+    "transition_tracker.h",
   ]
   public_deps = [
     ":trace_parser_hdr",
