@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbe0ac71_8a10c8cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "I believe the logical flow that we have planned is that we want to start from an overview and go step by step down to a direct cause.\n\nStep 1: Get scroll overview, jump to scroll jank intervals\nStep 2: Get jank interval overviews, jump to input EventLatency\nStep 2: Get input EventLatency overview with scroll jank causes; jump to EventLatency in context of all latencies, or jump to direct scroll jank cause.\n\nThe idea here is that each step in the process will require more expertise and understanding of how to read a trace. \n\nI can remove the links from the substages that aren\u0027t responsible for jank, but I don\u0027t think we should add this to the janky intervals, because the jank interval will not be what is selected in the trace, and this could also be confusing; the selection duration will correspond with a stage of EventLatency.",
+      "parentUuid": "a688eb9a_4e055d64",
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83a83d53_7a439e2c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
         "patchSetId": 23
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-08T20:32:04Z",
       "side": 1,
       "message": "Do we expect to be able to return multiple values here?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a578112d_bba9b853",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "I don\u0027t thinks so.\n\nThis syntax is for consistency with the other functions so that we can call the following code, in scroll_jank_cause_utils.ts,\n\n```\nSELECT\n upid\nFROM {upid function};\n```\n\nwhich doesn\u0027t appear to work in the perfetto query UI.",
+      "parentUuid": "83a83d53_7a439e2c",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a79a5337_9e84eb2e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "As we already have a function to look this up by EventLatency - chrome_get_process_id_for_event_latency, below, which is directly used for track selection in the Renderer process, I have removed this condition from here accordingly.",
+      "parentUuid": "a3848b2f_e167a9c4",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e0eb210_5ab4f581",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-11-08T20:32:04Z",
       "side": 1,
       "message": "For the browser and gpu processes we\u0027d probably run into the same issues here as with page loads when we have multiple Chrome / WebView instances, so we would (eventually) want a chrome_instance_id here. Could we add a TODO with a link to the tracking bug here?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46587ae2_9c36689e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done. \n\nFor documentation: the current implementation handles multiple processes by adding links for them all, which will also need to then change accordingly.",
+      "parentUuid": "9e0eb210_5ab4f581",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8864ab57_b4fa1146",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc276ffc_3ed44ff9",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5a20e9_20b48028",
@@ -123,6 +237,30 @@
       "writtenOn": "2023-11-08T20:32:04Z",
       "side": 1,
       "message": "Here and elsewhere: could we invert these checks to early out (as it would reduce the nesting level and would make code easier to read)?\n\n```\nif (!this.sliceDetails)\n  return;\n```\n\nAlso, I think we can skip using `exists` here if we know the type — `exists` is mostly for the cases where we don\u0027t know the type (and e.g. need to be careful about distinguishing `0` and `null` and `undefined`).",
+      "range": {
+        "startLine": 102,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 36
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8c3fd60_ee1243d9",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf5a20e9_20b48028",
       "range": {
         "startLine": 102,
         "startChar": 0,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "789cba71_adb0c2c3",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0277aa56_34c399ac",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 53
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "894d4a09_af5cc878",
@@ -169,6 +331,30 @@
       "writtenOn": "2023-11-08T20:49:26Z",
       "side": 1,
       "message": "Here and elsewhere: could we use `SliceSqlId` alias?",
+      "range": {
+        "startLine": 50,
+        "startChar": 31,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11be3cf_edbd19b4",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "894d4a09_af5cc878",
       "range": {
         "startLine": 50,
         "startChar": 31,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472ccf5a_921c3cd3",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fea8da8_8d5d8704",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 52
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d3095e7_a9dc3106",
@@ -215,6 +425,30 @@
       "writtenOn": "2023-11-08T20:49:26Z",
       "side": 1,
       "message": "Could we merge these two queries into a single one? It should simplify the logic quite a bit here:\n\n```\nSELECT\n  cause_of_jank,\n  subcause_of_jank,\n  substage.ts,\n  substage.dur\nFROM chrome_janky_frame_presentation_intervals\nJOIN descendant_slice(event_latency_id) substage\nWHERE event_latency_id \u003d ${eventLatencyId}\n  AND substage.name \u003d COALESCE(cause_of_jank, subcause_of_jank)\n```",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04d6a897_8e08ab91",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d3095e7_a9dc3106",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -248,6 +482,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2323ded_198630b7",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "861a6ff5_ce5abbc6",
+      "range": {
+        "startLine": 107,
+        "startChar": 49,
+        "endLine": 107,
+        "endChar": 65
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ad89ab4_a871992a",
@@ -271,6 +529,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3b94c01_c7055cd7",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "One of the column values is a link to the cause so I don\u0027t think the SqlTable would be the best use case here.",
+      "parentUuid": "6ad89ab4_a871992a",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "049e9038_7734eac2",
@@ -284,6 +566,30 @@
       "writtenOn": "2023-11-08T20:49:26Z",
       "side": 1,
       "message": "I\u0027ve just noticed that it doesn\u0027t quite do the right thing when the thread has multiple track ids associated with it.\n\nI would recommend actually passing down the utid (rather than track_id) here and then select all the tracks which match the provided utid.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 182,
+        "endChar": 60
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0627071b_7898c059",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "Done. SQL utils are updated to get the utid, and then retrieving the track id here instead.",
+      "parentUuid": "049e9038_7734eac2",
       "range": {
         "startLine": 182,
         "startChar": 0,
@@ -319,6 +625,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f82ce417_c37b9685",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "This was specifically requested by @mekk and @nuskos.",
+      "parentUuid": "54b6d32d_4ffa98a8",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a9fe771_cd4fff09",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
         "patchSetId": 23
@@ -330,6 +660,30 @@
       "writtenOn": "2023-11-08T20:49:26Z",
       "side": 1,
       "message": "Do we have to do it separately? \n\nI would have thought that we should be able to push this down to SQL (e.g. join by cause name), so that the UI would just have to do a single select statement.",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e1b7bf2_55a372a7",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-13T14:37:18Z",
+      "side": 1,
+      "message": "This is based on your comment here to let the user do the join explicitly - https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2759327/comment/95166a63_5c49e1eb/\n\nSince comments are conflicting, I\u0027m not clear on what should be done here. I\u0027m happy to add more SQL to do the join, or leave as is here as needed.",
+      "parentUuid": "4a9fe771_cd4fff09",
       "range": {
         "startLine": 94,
         "startChar": 0,
