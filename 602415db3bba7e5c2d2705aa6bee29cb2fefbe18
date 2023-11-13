@@ -22,6 +22,30 @@
       },
       "revId": "602415db3bba7e5c2d2705aa6bee29cb2fefbe18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9d02e8_8c4c3487",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-13T22:12:48Z",
+      "side": 0,
+      "message": "Reverted this bit for now in favour of explicitly allow-listing prelude/.",
+      "parentUuid": "9914ccbd_31660d35",
+      "range": {
+        "startLine": 70,
+        "startChar": 80,
+        "endLine": 78,
+        "endChar": 75
+      },
+      "revId": "602415db3bba7e5c2d2705aa6bee29cb2fefbe18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
