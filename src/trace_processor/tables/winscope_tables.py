@@ -67,9 +67,26 @@ SURFACE_FLINGER_TRANSACTIONS_TABLE = Table(
             'arg_set_id': 'Extra args parsed from the proto message',
         }))
 
+SHELL_TRANSITIONS_TABLE = Table(
+    python_module=__file__,
+    class_name='ShellTransitionsTable',
+    sql_name='shell_transitions',
+    columns=[
+        C('transition_id', CppInt64()),
+        C('arg_set_id', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='Shell Transitions',
+        group='Winscope',
+        columns={
+            'transition_id': 'The id of the transition',
+            'arg_set_id': 'Extra args parsed from the proto message',
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
     SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE,
     SURFACE_FLINGER_LAYER_TABLE,
     SURFACE_FLINGER_TRANSACTIONS_TABLE,
+    SHELL_TRANSITIONS_TABLE,
 ]
