@@ -1396,6 +1396,8 @@ perfetto_filegroup(
         "src/trace_processor/importers/common/trace_parser.cc",
         "src/trace_processor/importers/common/track_tracker.cc",
         "src/trace_processor/importers/common/track_tracker.h",
+        "src/trace_processor/importers/common/transition_tracker.cc",
+        "src/trace_processor/importers/common/transition_tracker.h",
     ],
 )
 

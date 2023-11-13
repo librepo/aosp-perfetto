@@ -1,0 +1,347 @@
+packet {
+  trusted_uid: 9999
+  clock_snapshot {
+    clocks {
+      clock_id: 6
+      timestamp: 74525766270
+    }
+    clocks {
+      clock_id: 2
+      timestamp: 1699440240320000036
+    }
+    clocks {
+      clock_id: 4
+      timestamp: 74521433670
+    }
+    clocks {
+      clock_id: 1
+      timestamp: 1699440240324333410
+    }
+    clocks {
+      clock_id: 3
+      timestamp: 74525767206
+    }
+    clocks {
+      clock_id: 5
+      timestamp: 74525767573
+    }
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+  }
+  trusted_packet_sequence_id: 1
+}
+packet {
+  trusted_uid: 9999
+  clock_snapshot {
+    clocks {
+      clock_id: 6
+      timestamp: 74525910639
+    }
+    clocks {
+      clock_id: 2
+      timestamp: 1699440240320000036
+    }
+    clocks {
+      clock_id: 4
+      timestamp: 74521433670
+    }
+    clocks {
+      clock_id: 1
+      timestamp: 1699440240324477453
+    }
+    clocks {
+      clock_id: 3
+      timestamp: 74525911290
+    }
+    clocks {
+      clock_id: 5
+      timestamp: 74525911535
+    }
+    primary_trace_clock: BUILTIN_CLOCK_BOOTTIME
+  }
+  trusted_packet_sequence_id: 1
+}
+packet {
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+  synchronization_marker: "\202Gzv\262\215B\272\201\33432mW\240y"
+}
+packet {
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+  trace_uuid {
+    msb: 2347690448590409459
+    lsb: 8274529321300516144
+  }
+}
+packet {
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+  trace_config {
+    buffers {
+      size_kb: 63488
+      fill_policy: RING_BUFFER
+    }
+    data_sources {
+      config {
+        name: "com.android.wm.shell.transition"
+      }
+    }
+    duration_ms: 10000
+    enable_extra_guardrails: false
+    statsd_metadata {
+    }
+    unique_session_name: "transitions_tracing"
+    trace_uuid_msb: 2347690448590409459
+    trace_uuid_lsb: 8274529321300516144
+    statsd_logging: STATSD_LOGGING_DISABLED
+  }
+}
+packet {
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+  system_info {
+    utsname {
+      sysname: "Linux"
+      version: "#1 SMP PREEMPT Fri Sep 29 11:08:06 UTC 2023"
+      release: "5.10.177-android13-4-00002-gb4635069ea88-ab10883075"
+      machine: "aarch64"
+    }
+    android_build_fingerprint: "google/cheetah/cheetah:VanillaIceCream/MAIN/eng.pablog.20231107.164557:userdebug/dev-keys"
+    hz: 100
+    tracing_service_version: "Perfetto v38.0 (N/A)"
+    android_sdk_version: 34
+    page_size: 4096
+    timezone_off_mins: 60
+  }
+}
+packet {
+  trusted_uid: 9999
+  timestamp: 74525888788
+  trusted_packet_sequence_id: 1
+  service_event {
+    tracing_started: true
+  }
+}
+packet {
+  trusted_uid: 9999
+  timestamp: 74528231440
+  trusted_packet_sequence_id: 1
+  service_event {
+    all_data_sources_started: true
+  }
+}
+packet {
+  trusted_uid: 9999
+  timestamp: 84535213785
+  trusted_packet_sequence_id: 1
+  service_event {
+    all_data_sources_flushed: true
+  }
+}
+packet {
+  trusted_uid: 9999
+  timestamp: 84538219075
+  trusted_packet_sequence_id: 1
+  service_event {
+    tracing_disabled: true
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 2
+  previous_packet_dropped: true
+  trusted_pid: 1305
+  first_packet_on_sequence: true
+  shell_transition {
+    id: 7
+    create_time_ns: 76799049027
+    send_time_ns: 76875395422
+    start_transaction_id: 5604932321952
+    finish_transaction_id: 5604932321954
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 2
+  trusted_pid: 1305
+  shell_transition {
+    id: 10
+    create_time_ns: 77854865352
+    send_time_ns: 77894307328
+    start_transaction_id: 5604932322158
+    finish_transaction_id: 5604932322159
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 2
+  trusted_pid: 1305
+  shell_transition {
+    id: 11
+    create_time_ns: 82498121051
+    send_time_ns: 82535513345
+    start_transaction_id: 5604932322346
+    finish_transaction_id: 5604932322347
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 3
+  previous_packet_dropped: true
+  trusted_pid: 1305
+  first_packet_on_sequence: true
+  shell_transition {
+    id: 8
+    create_time_ns: 76955664017
+    send_time_ns: 77277756832
+    start_transaction_id: 5604932322028
+    finish_transaction_id: 5604932322029
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 4
+  previous_packet_dropped: true
+  trusted_pid: 1305
+  first_packet_on_sequence: true
+  shell_transition {
+    id: 7
+    starting_window_remove_time_ns: 77706603918
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 5
+  previous_packet_dropped: true
+  trusted_pid: 1305
+  first_packet_on_sequence: true
+  shell_transition {
+    id: 9
+    create_time_ns: 77825423417
+    send_time_ns: 77843436723
+    start_transaction_id: 5604932322137
+    finish_transaction_id: 5604932322138
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 5
+  trusted_pid: 1305
+  shell_transition {
+    id: 9
+    finish_time_ns: 77873935462
+  }
+}
+packet {
+  trusted_uid: 1000
+  trusted_packet_sequence_id: 5
+  trusted_pid: 1305
+  shell_transition {
+    id: 10
+    finish_time_ns: 78621610429
+  }
+}
+packet {
+  trusted_uid: 10241
+  trusted_packet_sequence_id: 6
+  previous_packet_dropped: true
+  trusted_pid: 2528
+  first_packet_on_sequence: true
+  shell_transition {
+    id: 7
+    dispatch_time_ns: 76879063147
+    handler: 2
+  }
+}
+packet {
+  trusted_uid: 10241
+  trusted_packet_sequence_id: 6
+  trusted_pid: 2528
+  shell_transition {
+    id: 8
+    merge_time_ns: 77278725500
+    merge_target: 7
+  }
+}
+packet {
+  trusted_uid: 10241
+  trusted_packet_sequence_id: 6
+  trusted_pid: 2528
+  shell_transition {
+    id: 8
+    dispatch_time_ns: 77320527177
+    handler: 3
+  }
+}
+packet {
+  trusted_uid: 10241
+  trusted_packet_sequence_id: 6
+  trusted_pid: 2528
+  shell_transition {
+    id: 9
+    dispatch_time_ns: 77876414832
+    handler: 3
+  }
+}
+packet {
+  trusted_uid: 10241
+  trusted_packet_sequence_id: 6
+  trusted_pid: 2528
+  shell_transition {
+    id: 10
+    dispatch_time_ns: 77899001013
+    handler: 4
+  }
+}
+packet {
+  trusted_uid: 10241
+  trusted_packet_sequence_id: 6
+  trusted_pid: 2528
+  shell_transition {
+    id: 11
+    dispatch_time_ns: 82536817137
+    handler: 2
+  }
+}
+packet {
+  trusted_uid: 10241
+  trusted_packet_sequence_id: 6
+  trusted_pid: 2528
+  shell_transition {
+    id: 12
+    merge_time_ns: 82697060749
+    merge_target: 11
+  }
+}
+packet {
+  trusted_uid: 9999
+  timestamp: 84542388346
+  trusted_packet_sequence_id: 1
+  service_event {
+    read_tracing_buffers_completed: true
+  }
+}
+packet {
+  trusted_uid: 9999
+  trusted_packet_sequence_id: 1
+  trace_stats {
+    buffer_stats {
+      bytes_written: 20480
+      chunks_written: 5
+      buffer_size: 65011712
+    }
+    producers_connected: 12
+    producers_seen: 14
+    data_sources_registered: 32
+    data_sources_seen: 2
+    tracing_sessions: 1
+    total_buffers: 1
+    chunks_discarded: 0
+    patches_discarded: 0
+    invalid_packets: 0
+    flushes_requested: 1
+    flushes_succeeded: 1
+    flushes_failed: 0
+    final_flush_outcome: FINAL_FLUSH_SUCCEEDED
+  }
+}
