@@ -67,15 +67,6 @@ class AbstractDocParser(ABC):
     module_pattern = f"^{self.module}_.*"
     if upper:
       module_pattern = module_pattern.upper()
-    starts_with_module_name = re.match(module_pattern, self.name, re.IGNORECASE)
-    if self.module == "common":
-      if starts_with_module_name:
-        self._error('Names of tables/views/functions in the "common" module '
-                    f'should not start with {module_pattern}')
-      return self.name
-    if not starts_with_module_name:
-      self._error('Names of tables/views/functions should be prefixed with the '
-                  f'module name (i.e. should start with {module_pattern})')
     return self.name.strip()
 
   def _parse_desc_not_empty(self, desc: str):
