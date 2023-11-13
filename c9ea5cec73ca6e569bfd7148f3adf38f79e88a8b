@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66e9d0a_b5a93465",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-13T22:20:35Z",
+      "side": 1,
+      "message": "Can we do a few things since we\u0027re doing this:\n1) can you move these files here too? [1] \n2) We need to change the docs parsing code to put N/A for prelude include key [2]\n3) Can you either add a short section in the top of the stdlib docs page explaining people about the concept of the preude *or* leave a TODO for me to do it?\n\n[1] https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/prelude/\n[2] https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/tools/gen_stdlib_docs_json.py;l\u003d71?q\u003df:perfetto%20f:docs%20import_key\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20b:main",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 79
+      },
+      "revId": "c9ea5cec73ca6e569bfd7148f3adf38f79e88a8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
