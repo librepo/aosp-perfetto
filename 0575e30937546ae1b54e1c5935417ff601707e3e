@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a52b1c2d_8753ec74",
+        "filename": "src/trace_processor/importers/common/transition_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-11-14T09:57:27Z",
+      "side": 1,
+      "message": "seems like you can remove this",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb22f9d6_7cc0e8f8",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-11-14T09:57:27Z",
+      "side": 1,
+      "message": "I think you can remove the `timestamp` here (just leave `int64_t`) and remove the `(void) timestamp;` below",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f63c99c1_03738cc5",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-11-14T09:57:27Z",
+      "side": 1,
+      "message": "nit: or just `if (row_id_opt)`",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74d0121e_c90156e4",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-11-14T09:57:27Z",
+      "side": 1,
+      "message": "what do you want to achieve with this `const`?",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a270cb9a_02e0add2",
+        "filename": "test/trace_processor/diff_tests/parser/android/shell_transitions.textproto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2023-11-14T09:57:27Z",
+      "side": 1,
+      "message": "there are a bunch of packets here that I think are not needed for your test. They just add noise, so let\u0027s get rid of them.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
