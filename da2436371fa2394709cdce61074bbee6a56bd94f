@@ -165,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58e30df7_347d595d",
+        "filename": "src/trace_processor/importers/common/transition_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T17:44:26Z",
+      "side": 1,
+      "message": "Moved to `winscope` directory",
+      "parentUuid": "9222cf8b_854111e1",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbc5a898_a816573a",
@@ -235,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06e0b841_b9175126",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T17:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3f6593b_771b0000",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "574b0c58_6e0b5762",
@@ -258,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d69f5d9_ade305be",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T17:44:26Z",
+      "side": 1,
+      "message": "Done as discussed offline.",
+      "parentUuid": "574b0c58_6e0b5762",
+      "range": {
+        "startLine": 70,
+        "startChar": 79,
+        "endLine": 71,
+        "endChar": 70
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2127eed9_18f5ccab",
@@ -271,6 +343,30 @@
       "writtenOn": "2023-11-14T13:58:01Z",
       "side": 1,
       "message": "This should be a destructible like below.",
+      "range": {
+        "startLine": 107,
+        "startChar": 52,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8b1327_9e965229",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T17:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2127eed9_18f5ccab",
       "range": {
         "startLine": 107,
         "startChar": 52,
