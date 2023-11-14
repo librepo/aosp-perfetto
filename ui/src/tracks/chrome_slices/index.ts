@@ -160,7 +160,6 @@ class ChromeSlicesPlugin implements Plugin {
                       'is_root_in_scope') as isDefaultTrackForScope,
           tid,
           thread.name as threadName,
-          max(slice.depth) as maxDepth,
           process.upid as upid
         from slice
         join thread_track on slice.track_id = thread_track.id
@@ -176,7 +175,6 @@ class ChromeSlicesPlugin implements Plugin {
       isDefaultTrackForScope: NUM_NULL,
       tid: NUM_NULL,
       threadName: STR_NULL,
-      maxDepth: NUM,
       upid: NUM_NULL,
     });
 
@@ -186,7 +184,6 @@ class ChromeSlicesPlugin implements Plugin {
       const trackName = it.trackName;
       const tid = it.tid;
       const threadName = it.threadName;
-      const maxDepth = it.maxDepth;
 
       const displayName = getTrackName({
         name: trackName,
@@ -196,26 +193,12 @@ class ChromeSlicesPlugin implements Plugin {
         kind: 'Slices',
       });
 
-      ctx.registerStaticTrack({
-        uri: `perfetto.ChromeSlices#${trackId}`,
-        displayName,
-        trackIds: [trackId],
-        kind: SLICE_TRACK_KIND,
-        track: ({trackKey}) => {
-          return new ChromeSliceTrack(
-              engine,
-              maxDepth,
-              trackKey,
-              trackId,
-          );
-        },
-      });
-
       // trackIds can only be registered by one track at a time.
       // TODO(hjd): Move trackIds to only be on V2.
       ctx.registerStaticTrack({
         uri: `perfetto.ChromeSlices#${trackId}.v2`,
         displayName,
+        trackIds: [trackId],
         kind: SLICE_TRACK_KIND,
         track: ({trackKey}) => {
           const track = GenericSliceTrack.create({
