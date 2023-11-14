@@ -60,10 +60,27 @@ SURFACE_FLINGER_TRANSACTIONS_TABLE = Table(
         C('arg_set_id', CppUint32()),
     ],
     tabledoc=TableDoc(
-        doc='SurfaceFlinger transactions. Each row contains a set of transactions that SurfaceFlinger committed together.',
+        doc='SurfaceFlinger transactions. Each row contains a set of ' + 
+            'transactions that SurfaceFlinger committed together.',
         group='Winscope',
         columns={
             'ts': 'Timestamp of the transactions commit',
+            'arg_set_id': 'Extra args parsed from the proto message',
+        }))
+
+SHELL_TRANSITIONS_TABLE = Table(
+    python_module=__file__,
+    class_name='ShellTransitionsTable',
+    sql_name='shell_transitions',
+    columns=[
+        C('transition_id', CppInt64()),
+        C('arg_set_id', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='Shell Transitions',
+        group='Winscope',
+        columns={
+            'transition_id': 'The id of the transition',
             'arg_set_id': 'Extra args parsed from the proto message',
         }))
 
@@ -72,4 +89,5 @@ ALL_TABLES = [
     SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE,
     SURFACE_FLINGER_LAYER_TABLE,
     SURFACE_FLINGER_TRANSACTIONS_TABLE,
+    SHELL_TRANSITIONS_TABLE,
 ]
