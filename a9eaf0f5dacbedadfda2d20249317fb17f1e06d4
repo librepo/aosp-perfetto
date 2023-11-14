@@ -16,6 +16,92 @@
       "message": "Updates: a new protocol RemoteSync (probably not a good name though) is created for the exchange between the traced and traced_relay. The service is exposed on the producer port. It\u0027s currently used only for clock synchronization (incomplete yet).\n\nWhat\u0027s in this CL:\n* Relay service opens up a dedicated connection for clock sync.\n* SetPeerIdentity of the clock sync messages\n* The IPC client/service implementation that performs the ping/pong.\n\nTODOs:\n* Calculate the clock offsets.\n* Emit the clock offset trace packets in the core service.",
       "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ae29cb2_ba8281a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-14T13:25:20Z",
+      "side": 1,
+      "message": "Okay I like where this is going. I think i\u0027d settle on this direction (also +ddiproietto FYI to keep him on the loop).\n\nFor the name, I\u0027d probably go with RelayPort. In my mind the semantic of this port is: \"every time you have a remote system that does tracing against traced, you need some sort of trusted control port to deal with handshake/management operations that affect the whole remote machine (e.g. clock sync), in a way that is orthogonal to individual producers\"\n\nLet me discuss quickly offline with daniele and see if we can come with a better name.\nNaming-aside, I like the direction btw. thansk so much for iterating patiently on this",
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4b2f61b_404b4cf8",
+        "filename": "protos/perfetto/ipc/remote_sync.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-14T13:25:20Z",
+      "side": 1,
+      "message": "purely a naming thing, I\u0027d call this RelayPort, for consistency with ProducerPort and ConsumerPort.\nTHe rest holds.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab1a152_f6072cea",
+        "filename": "src/traced_relay/relay_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-14T13:25:20Z",
+      "side": 1,
+      "message": "maybe nicer if we call this RelayClient:\n- It\u0027s symmetrical with the RelayService below\n- Makes it imho clearer that this is the client part that connects to traced, while the one below is the listening part that pretends to be a producer.",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f59ab9b4_170b1afb",
+        "filename": "src/tracing/ipc/producer/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-14T13:25:20Z",
+      "side": 1,
+      "message": "I\u0027d call this: relay_ipc_{client,service}",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
