@@ -22,6 +22,30 @@
       },
       "revId": "4565e36207d5469c00ea16af79f65710afc75e79",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd9ba148_d20891eb",
+        "filename": "protos/perfetto/trace/android/shell_transition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T14:26:17Z",
+      "side": 1,
+      "message": "Added comments for each of the fields. Hope they are clear enough.",
+      "parentUuid": "04eba5ce_7b075cf2",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "4565e36207d5469c00ea16af79f65710afc75e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
