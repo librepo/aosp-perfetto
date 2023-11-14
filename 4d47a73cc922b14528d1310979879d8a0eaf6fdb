@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "233088b3_d1e9d34f",
+        "filename": "protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 2009590
+      },
+      "writtenOn": "2023-11-14T18:28:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b1e9d5_0aeea423",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "4d47a73cc922b14528d1310979879d8a0eaf6fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88115159_385191dd",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d9cd3162_3eb2e675",
+        "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 2009590
+      },
+      "writtenOn": "2023-11-14T18:28:40Z",
+      "side": 1,
+      "message": "Because I would like to separate the queries that makes the middle-stage data tables and those that creates the metric. Is there any pushback with this structure?",
+      "parentUuid": "88115159_385191dd",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "4d47a73cc922b14528d1310979879d8a0eaf6fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "17affcf1_46d3ef7c",
         "filename": "test/trace_processor/diff_tests/metrics/android/sysui_notif_shade_list_builder_metric.out",
         "patchSetId": 6
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-14T10:51:47Z",
       "side": 1,
       "message": "is it expected the name is always this? shoulnd\u0027t there be something like `HybridGroupManager#inflateHybridView` anywhere in this output?",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "4d47a73cc922b14528d1310979879d8a0eaf6fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fe54761_1b83152f",
+        "filename": "test/trace_processor/diff_tests/metrics/android/sysui_notif_shade_list_builder_metric.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 2009590
+      },
+      "writtenOn": "2023-11-14T18:28:40Z",
+      "side": 1,
+      "message": "Added suffix in the latest patch set, thanks!",
+      "parentUuid": "17affcf1_46d3ef7c",
       "range": {
         "startLine": 27,
         "startChar": 12,
