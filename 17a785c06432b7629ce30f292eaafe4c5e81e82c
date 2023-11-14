@@ -87,6 +87,30 @@
       },
       "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543df6cc_560186b1",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 18
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-14T10:41:22Z",
+      "side": 1,
+      "message": "Oh I see where you\u0027re coming from.\n\nI quite like that `onTraceLoad` only takes on arg which it can use as a launching point to do everything. Under your suggestion we would need to pass two args, because the plugin still needs to be able to do UI things within `onTraceLoad()`.\n\n```\nonActivate(ui: UI): void;\nonTraceLoad(ui: UI, trace: Trace): void;\n```\n\nIt\u0027s a valid option. Resolving here because this is a topic for another CL.",
+      "parentUuid": "e76b4f98_b90adfdf",
+      "range": {
+        "startLine": 252,
+        "startChar": 17,
+        "endLine": 252,
+        "endChar": 35
+      },
+      "revId": "17a785c06432b7629ce30f292eaafe4c5e81e82c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
