@@ -53,6 +53,8 @@ class SystemService {
   // used.
   bool valid() const { return valid_; }
 
+  base::TaskRunner* GetProducerTaskRunner();
+
   void Clean();
 
   // Restarts this SystemService. Producer and consumers will be disconnected.
