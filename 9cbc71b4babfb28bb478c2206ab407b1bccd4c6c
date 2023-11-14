@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7d65437_c2d2819e",
+        "filename": "src/trace_processor/importers/common/transition_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T18:03:52Z",
+      "side": 1,
+      "message": "Doesn\u0027t this need to be deleted?",
+      "revId": "9cbc71b4babfb28bb478c2206ab407b1bccd4c6c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
