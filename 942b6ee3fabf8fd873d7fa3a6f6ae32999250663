@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afdaf41_a2bbe3dd",
+        "filename": "protos/perfetto/metrics/android/slice_performance_info.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T18:53:14Z",
+      "side": 1,
+      "message": "As in the other CL, this is far too generic a name to live in the top level of the protos directory. Please rename to something more specific to the metrics you are building.",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 28
+      },
+      "revId": "942b6ee3fabf8fd873d7fa3a6f6ae32999250663",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
