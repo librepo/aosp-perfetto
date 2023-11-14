@@ -34,6 +34,24 @@
       "parentUuid": "ee6de4b7_f2be9142",
       "revId": "9482e4f4e8c3a338a00dd7358258133c27a2966f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a71e2b5_830904ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141797
+      },
+      "writtenOn": "2023-11-14T18:44:39Z",
+      "side": 1,
+      "message": "Yes, there is an autoroller we can set up for this, and we could also get this repo into the trybots for the recipe_engine (so if we make a change that ends up breaking something in this repo, we\u0027ll see it)",
+      "parentUuid": "a8e63ef5_d3289f6d",
+      "revId": "9482e4f4e8c3a338a00dd7358258133c27a2966f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
