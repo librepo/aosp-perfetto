@@ -100,6 +100,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "45202332_0319d704",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-14T16:12:01Z",
+      "side": 1,
+      "message": "Discussed offline: we found that we should close fd even if weak_this is null. Maybe we should just move `base::ScopedSocketHandle handle(fd);` above",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 29
+      },
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "65f2f5c6_518d9d43",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 3
