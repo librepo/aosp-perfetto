@@ -16,6 +16,120 @@
       "message": "Very nice, thanks! 😊",
       "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4ec2e97_a43a6553",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-14T15:43:59Z",
+      "side": 1,
+      "message": "Alternative idea:\n\nWe pass the callback from TracingMuxerImpl -\u003e Producer -\u003e IpcClient.\n\nHave you considered handling everything at the TracingMuxerImpl level? Maybe we can keep `RegisteredProducerBackend::producer` as nullptr until the callback has finished, but then we\u0027d have to properly handle the case where that is nullptr.",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2afe416a_0a7d92b4",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-14T15:43:59Z",
+      "side": 1,
+      "message": "This is not producer specific, so maybe we should use another name? Maybe we should define this inside `struct ConnArgs`?\n\nAlso, we already have another perfetto::ProducerSocketCallback in include/perfetto/tracing/tracing_backend.h",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3544c336_70a802df",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-14T15:43:59Z",
+      "side": 1,
+      "message": "Can we expand the comment to include the new way of creating the socket?",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d90db1b_1b88a289",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-14T15:43:59Z",
+      "side": 1,
+      "message": "Idea (for a future cl?): maybe we can remove this and use create_socket_async in the callers?",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65f2f5c6_518d9d43",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-14T15:43:59Z",
+      "side": 1,
+      "message": "As explained by the comment below, we try to avoid pulling any other perfetto non public header here.\n\nCan we test the async part by simply spawning a thread?\n\nAnd can we avoid using UnixSocket::EventListener?",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d1b3222_71b99ffc",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6960,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-14T15:43:59Z",
+      "side": 1,
+      "message": "Maybe we should add a test to check that the callback works in case of disconnect and reconnect? We recently found a TracingMuxerImpl bug on reconnection (that I introduced some time ago).",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
