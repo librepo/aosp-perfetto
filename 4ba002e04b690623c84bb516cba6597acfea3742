@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0e811b_a0269910",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-11-14T22:35:14Z",
+      "side": 1,
+      "message": "Presubmits pass 🎉! Just need a re-stamp, thanks!",
+      "revId": "4ba002e04b690623c84bb516cba6597acfea3742",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
