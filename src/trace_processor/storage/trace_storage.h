@@ -738,6 +738,13 @@ class TraceStorage {
     return &surfaceflinger_transactions_table_;
   }
 
+  const tables::ShellTransitionsTable& shell_transitions_table() const {
+    return transition_table_;
+  }
+  tables::ShellTransitionsTable* mutable_shell_transitions_table() {
+    return &transition_table_;
+  }
+
   const tables::ExperimentalProtoPathTable& experimental_proto_path_table()
       const {
     return experimental_proto_path_table_;
@@ -995,6 +1002,7 @@ class TraceStorage {
   tables::SurfaceFlingerLayerTable surfaceflinger_layer_table_{&string_pool_};
   tables::SurfaceFlingerTransactionsTable surfaceflinger_transactions_table_{
       &string_pool_};
+  tables::ShellTransitionsTable transition_table_{&string_pool_};
 
   tables::ExperimentalProtoPathTable experimental_proto_path_table_{
       &string_pool_};
