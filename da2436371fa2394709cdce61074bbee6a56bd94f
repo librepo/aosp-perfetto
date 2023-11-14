@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ae6d83_2c51d549",
+        "filename": "protos/perfetto/trace/android/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "This should be in the previous patch.",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0175b1b5_193c963b",
+        "filename": "src/trace_processor/importers/common/transition_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "This is not the code-style we follow in Perfetto. We do not follow the Android  framework codestyle but Google-wide codestyle. Therefore, here and below, funciton names should be CamelCase (i.e. NewTransition).",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 29,
+        "endChar": 68
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2af8ce_90461892",
+        "filename": "src/trace_processor/importers/common/transition_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "Please run `git cl format` to format this code properly. This is not the correct TP formatting.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9222cf8b_854111e1",
+        "filename": "src/trace_processor/importers/common/transition_tracker.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "Why is this in common? common is only for things which are used across different trace types (i.e. proto/json/fuchsia etc. I don\u0027t think there\u0027s any reason for this to be there.",
+      "range": {
+        "startLine": 27,
+        "startChar": 46,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbc5a898_a816573a",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "nit: \n```suggestion\nvoid ShellTransitionsParser::Parse(int64_t, protozero::ConstBytes blob) {\n  protos::pbzero::ShellTransition::Decoder transition(blob);\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 73,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f6593b_771b0000",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "Why not just simplify this into a single `InternTransition` function instead? That is a very common thing to do in trace processor.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "574b0c58_6e0b5762",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "This should live in additional_modules *not* here.",
+      "range": {
+        "startLine": 70,
+        "startChar": 79,
+        "endLine": 71,
+        "endChar": 70
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2127eed9_18f5ccab",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:58:01Z",
+      "side": 1,
+      "message": "This should be a destructible like below.",
+      "range": {
+        "startLine": 107,
+        "startChar": 52,
+        "endLine": 108,
+        "endChar": 56
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
