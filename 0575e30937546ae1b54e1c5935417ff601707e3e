@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48c9d9b_8856f6e2",
+        "filename": "src/trace_processor/importers/common/transition_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T13:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a52b1c2d_8753ec74",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 44
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb22f9d6_7cc0e8f8",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-14T09:57:27Z",
       "side": 1,
       "message": "I think you can remove the `timestamp` here (just leave `int64_t`) and remove the `(void) timestamp;` below",
+      "range": {
+        "startLine": 37,
+        "startChar": 43,
+        "endLine": 37,
+        "endChar": 52
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "543aaf29_6b1416e8",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T13:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb22f9d6_7cc0e8f8",
       "range": {
         "startLine": 37,
         "startChar": 43,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44407e2d_4336c2d9",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T13:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63c99c1_03738cc5",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 28
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "74d0121e_c90156e4",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01a72058_332c137f",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T13:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74d0121e_c90156e4",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a270cb9a_02e0add2",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-11-14T09:57:27Z",
       "side": 1,
       "message": "there are a bunch of packets here that I think are not needed for your test. They just add noise, so let\u0027s get rid of them.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 6
+      },
+      "revId": "0575e30937546ae1b54e1c5935417ff601707e3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "568c02bf_fae3e336",
+        "filename": "test/trace_processor/diff_tests/parser/android/shell_transitions.textproto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T13:30:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a270cb9a_02e0add2",
       "range": {
         "startLine": 1,
         "startChar": 0,
