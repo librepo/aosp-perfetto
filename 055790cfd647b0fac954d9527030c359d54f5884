@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d33b052_7e62df0d",
+        "filename": "protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T18:41:27Z",
+      "side": 1,
+      "message": "These are too generically named to be at the top level: please put these inside the metric message.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "055790cfd647b0fac954d9527030c359d54f5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
