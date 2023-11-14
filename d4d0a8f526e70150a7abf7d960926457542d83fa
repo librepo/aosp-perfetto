@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7afb55ba_470e2901",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-14T20:43:34Z",
+      "side": 1,
+      "message": "Hm, this is a good point. \n\nMy feeling here is that step 3 is too overcrowded and it\u0027s difficult to find (physically and mentally) the right substep, but it\u0027s true that we are showing the jank as \"delay\" duration and linking directly from it might be confusing.\n\nSo yeah, for now removing the linking from other stages and having the links on the top-level EventLatency slice lgtm.",
+      "parentUuid": "dbe0ac71_8a10c8cc",
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83a83d53_7a439e2c",
         "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
         "patchSetId": 23
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "I don\u0027t thinks so.\n\nThis syntax is for consistency with the other functions so that we can call the following code, in scroll_jank_cause_utils.ts,\n\n```\nSELECT\n upid\nFROM {upid function};\n```\n\nwhich doesn\u0027t appear to work in the perfetto query UI.",
       "parentUuid": "83a83d53_7a439e2c",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de282f18_96a60cb6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-14T20:43:34Z",
+      "side": 1,
+      "message": "Ah, we should be able to use non-table (scalar) functions as a part of the expression where we need them, e.g. `chrome_get_process_id_for_surfaceflinger()`.\n\nCould you look at functions below and think about which functions would need to return a single value?",
+      "parentUuid": "a578112d_bba9b853",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -649,6 +691,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "29f9e7f7_548a19fa",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-14T20:43:34Z",
+      "side": 1,
+      "message": "Yeah, sorry, but it\u0027s too surprising (I claim that the users don\u0027t generally expect that clicking on a button would make persistent selection) and given that how easy it is to make the selection persistent (just one hotkey), it\u0027s not worth going there.\n\nWould be happy to talk to Omar and Stephen and tell them no :) (jokes aside, we might want to talk to them to understand the UX requirements more, but I\u0027m convinced that the persistent selection is not the right way to address the problem).",
+      "parentUuid": "f82ce417_c37b9685",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4a9fe771_cd4fff09",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
         "patchSetId": 23
@@ -684,6 +750,30 @@
       "side": 1,
       "message": "This is based on your comment here to let the user do the join explicitly - https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2759327/comment/95166a63_5c49e1eb/\n\nSince comments are conflicting, I\u0027m not clear on what should be done here. I\u0027m happy to add more SQL to do the join, or leave as is here as needed.",
       "parentUuid": "4a9fe771_cd4fff09",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "786f191a_beb7804c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-14T20:43:34Z",
+      "side": 1,
+      "message": "Ah, sorry for the confusion — I meant something in the middle:\n\n- As far as creating the storage tables is concerned, I think we should store the cause map as a separate SQL table (as it makes it more flexible, easier to reuse across the different use-cases and I have a dream that we would be able to move it into an .md file at some point and make the SQL auto-generatable based on that).\n\n- When rendering, I think that querying these tables and doing the necessary joins in SQL would be the simplest option, as it should save us a bunch of boilerplate in TypeScript.",
+      "parentUuid": "3e1b7bf2_55a372a7",
       "range": {
         "startLine": 94,
         "startChar": 0,
