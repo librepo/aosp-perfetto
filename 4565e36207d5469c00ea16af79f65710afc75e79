@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04eba5ce_7b075cf2",
+        "filename": "protos/perfetto/trace/android/shell_transition.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T13:53:30Z",
+      "side": 1,
+      "message": "If this is the source of truth for this file, there should be comments here describing each field so that people not in your team can know what these fields mean.\n\nIf this is not the source of truth, please link to it.",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "4565e36207d5469c00ea16af79f65710afc75e79",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
