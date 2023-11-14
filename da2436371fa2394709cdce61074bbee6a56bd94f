@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6472f484_70e015f0",
+        "filename": "protos/perfetto/trace/android/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T15:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53ae6d83_2c51d549",
+      "range": {
+        "startLine": 30,
+        "startChar": 26,
+        "endLine": 31,
+        "endChar": 29
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0175b1b5_193c963b",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b604a3b_63333936",
+        "filename": "src/trace_processor/importers/common/transition_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T15:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0175b1b5_193c963b",
+      "range": {
+        "startLine": 29,
+        "startChar": 55,
+        "endLine": 29,
+        "endChar": 68
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc2af8ce_90461892",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-14T13:58:01Z",
       "side": 1,
       "message": "Please run `git cl format` to format this code properly. This is not the correct TP formatting.",
+      "range": {
+        "startLine": 26,
+        "startChar": 27,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f69de87_1d4a5f0a",
+        "filename": "src/trace_processor/importers/common/transition_tracker.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T15:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2af8ce_90461892",
       "range": {
         "startLine": 26,
         "startChar": 27,
@@ -106,6 +178,30 @@
       "writtenOn": "2023-11-14T13:58:01Z",
       "side": 1,
       "message": "nit: \n```suggestion\nvoid ShellTransitionsParser::Parse(int64_t, protozero::ConstBytes blob) {\n  protos::pbzero::ShellTransition::Decoder transition(blob);\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 73,
+        "endLine": 38,
+        "endChar": 75
+      },
+      "revId": "da2436371fa2394709cdce61074bbee6a56bd94f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33afd765_a85b3be6",
+        "filename": "src/trace_processor/importers/proto/winscope/shell_transitions_parser.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-14T15:07:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbc5a898_a816573a",
       "range": {
         "startLine": 37,
         "startChar": 73,
