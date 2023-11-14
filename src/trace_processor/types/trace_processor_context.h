@@ -56,6 +56,7 @@ class HeapGraphTracker;
 class HeapProfileTracker;
 class PerfSampleTracker;
 class MetadataTracker;
+class TransitionTracker;
 class PacketAnalyzer;
 class ProtoImporterModule;
 class TrackEventModule;
@@ -104,6 +105,7 @@ class TraceProcessorContext {
   std::unique_ptr<PerfSampleTracker> perf_sample_tracker;
   std::unique_ptr<GlobalStackProfileTracker> global_stack_profile_tracker;
   std::unique_ptr<MetadataTracker> metadata_tracker;
+  std::unique_ptr<TransitionTracker> transition_tracker;
 
   // These fields are stored as pointers to Destructible objects rather than
   // their actual type (a subclass of Destructible), as the concrete subclass
@@ -123,6 +125,7 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> i2c_tracker;             // I2CTracker
   std::unique_ptr<Destructible> perf_data_tracker;       // PerfDataTracker
   std::unique_ptr<Destructible> content_analyzer;
+  std::unique_ptr<Destructible> shell_transitions_tracker;
 
   // These fields are trace readers which will be called by |forwarding_parser|
   // once the format of the trace is discovered. They are placed here as they
