@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03ef3e2d_b0f7fdb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-11-14T19:46:41Z",
+      "side": 1,
+      "message": "Fix for the gen_android_bp to use globs for the chrome stdlib. Thanks! 😊",
+      "revId": "c3634b4d7b55c3ae6860146e85e2fa1744213ea7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
