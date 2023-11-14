@@ -81,7 +81,12 @@ export class PageLoadDetailsPanel extends
         mark_fully_visible_ts AS markFullyVisibleTs,
         mark_interactive_ts AS markInteractiveTs
       FROM chrome_page_loads
-      WHERE navigation_id = ${this.config.id};`);
+      WHERE navigation_id IN (
+        SELECT DISTINCT 
+          scoped_id 
+        FROM ${this.config.sqlTableName} 
+        WHERE id = ${this.config.id}
+      );`);
 
     const iter = queryResult.firstRow({
       navigationId: NUM,

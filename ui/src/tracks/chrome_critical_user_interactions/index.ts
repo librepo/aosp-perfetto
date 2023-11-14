@@ -41,6 +41,7 @@ import {
 } from '../custom_sql_table_slices';
 
 import {PageLoadDetailsPanel} from './page_load_details_panel';
+import {StartupDetailsPanel} from './startup_details_panel';
 
 export const CRITICAL_USER_INTERACTIONS_KIND =
     'org.chromium.CriticalUserInteraction.track';
@@ -65,6 +66,7 @@ export interface CriticalUserInteractionSliceTrackTypes extends
 enum CriticalUserInteractionType {
   UNKNOWN = 'Unknown',
   PAGE_LOAD = 'chrome_page_loads',
+  STARTUP = 'chrome_startups',
 }
 
 function convertToCriticalUserInteractionType(cujType: string):
@@ -72,6 +74,8 @@ function convertToCriticalUserInteractionType(cujType: string):
   switch (cujType) {
     case CriticalUserInteractionType.PAGE_LOAD:
       return CriticalUserInteractionType.PAGE_LOAD;
+    case CriticalUserInteractionType.STARTUP:
+      return CriticalUserInteractionType.STARTUP;
     default:
       return CriticalUserInteractionType.UNKNOWN;
   }
@@ -87,7 +91,17 @@ export class CriticalUserInteractionTrack extends
 
   getSqlDataSource(): CustomSqlTableDefConfig {
     return {
-      columns: ['scoped_id AS id', 'name', 'ts', 'dur', 'type'],
+      columns: [
+        // The scoped_id is not a unique identifier within the table; inject
+        // an arbitrary unique row id to index into the table for slice
+        // selection.
+        'ROW_NUMBER() OVER(ORDER BY ts) AS id',
+        'scoped_id',
+        'name',
+        'ts',
+        'dur',
+        'type',
+      ],
       sqlTableName: 'chrome_interactions',
     };
   }
@@ -110,6 +124,15 @@ export class CriticalUserInteractionTrack extends
           config: {
             sqlTableName: this.tableName,
             title: 'Chrome Page Load',
+          },
+        };
+        break;
+      case CriticalUserInteractionType.STARTUP:
+        detailsPanel = {
+          kind: StartupDetailsPanel.kind,
+          config: {
+            sqlTableName: this.tableName,
+            title: 'Chrome Startup',
           },
         };
         break;
