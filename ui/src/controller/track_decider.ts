@@ -1185,33 +1185,18 @@ class TrackDecider {
 
       const kind = SLICE_TRACK_KIND;
       const name = getTrackName({name: trackName, utid, tid, threadName, kind});
-      if (showV1()) {
-        this.tracksToAdd.push({
-          uri: `perfetto.ChromeSlices#${trackId}`,
-          name,
-          trackGroup: uuid,
-          trackSortKey: {
-            utid,
-            priority: isDefaultTrackForScope ?
-                InThreadTrackSortKey.DEFAULT_TRACK :
-                InThreadTrackSortKey.ORDINARY,
-          },
-        });
-      }
 
-      if (showV2()) {
-        this.tracksToAdd.push({
-          uri: `perfetto.ChromeSlices#${trackId}.v2`,
-          name,
-          trackGroup: uuid,
-          trackSortKey: {
-            utid,
-            priority: isDefaultTrackForScope ?
-                InThreadTrackSortKey.DEFAULT_TRACK :
-                InThreadTrackSortKey.ORDINARY,
-          },
-        });
-      }
+      this.tracksToAdd.push({
+        uri: `perfetto.ChromeSlices#${trackId}.v2`,
+        name,
+        trackGroup: uuid,
+        trackSortKey: {
+          utid,
+          priority: isDefaultTrackForScope ?
+              InThreadTrackSortKey.DEFAULT_TRACK :
+              InThreadTrackSortKey.ORDINARY,
+        },
+      });
     }
   }
 
