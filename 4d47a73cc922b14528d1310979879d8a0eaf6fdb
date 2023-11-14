@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22b1e9d5_0aeea423",
+        "filename": "protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-11-14T10:51:47Z",
+      "side": 1,
+      "message": "optinal nit: `ms` is easier to understand when plotted, but `ns` is more precise if you need to add alerts on fast slices. Do you need both? if so, it\u0027s ok",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "4d47a73cc922b14528d1310979879d8a0eaf6fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88115159_385191dd",
+        "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-11-14T10:51:47Z",
+      "side": 1,
+      "message": "Why keeping this in another file instead of including it just here?",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 71
+      },
+      "revId": "4d47a73cc922b14528d1310979879d8a0eaf6fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17affcf1_46d3ef7c",
+        "filename": "test/trace_processor/diff_tests/metrics/android/sysui_notif_shade_list_builder_metric.out",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2023-11-14T10:51:47Z",
+      "side": 1,
+      "message": "is it expected the name is always this? shoulnd\u0027t there be something like `HybridGroupManager#inflateHybridView` anywhere in this output?",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "4d47a73cc922b14528d1310979879d8a0eaf6fdb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
