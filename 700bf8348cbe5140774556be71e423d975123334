@@ -87,6 +87,24 @@
       "message": "Is there any reason to not include this in the metric?",
       "revId": "700bf8348cbe5140774556be71e423d975123334",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbe0bc66_48c70ae0",
+        "filename": "src/trace_processor/metrics/sql/android/sysui_notif_shade_list_builder_slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2009590
+      },
+      "writtenOn": "2023-11-14T04:32:04Z",
+      "side": 1,
+      "message": "Added in the latest pathset",
+      "parentUuid": "e88d783a_e3f3ee4a",
+      "revId": "700bf8348cbe5140774556be71e423d975123334",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
