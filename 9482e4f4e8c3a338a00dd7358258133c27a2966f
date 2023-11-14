@@ -16,6 +16,24 @@
       "message": "Hi!\n\nOur LUCI bots report an error:\n\n```\nError in build protocol: Expected a terminal build status, got STATUS_UNSPECIFIED, while top level status is SUCCESS.\n```\n\nI hope this fixes it. I\u0027ve seen mention of an autoroller for this: should we set that up as well?\n\nThanks!",
       "revId": "9482e4f4e8c3a338a00dd7358258133c27a2966f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e63ef5_d3289f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-14T18:35:53Z",
+      "side": 1,
+      "message": "Re autoroller: yes in theory but I\u0027m not sure it\u0027s worth the overhead of maintaining +1 thing given how rarely this breaks.",
+      "parentUuid": "ee6de4b7_f2be9142",
+      "revId": "9482e4f4e8c3a338a00dd7358258133c27a2966f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
