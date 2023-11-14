@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b2dc83_e2547e23",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-14T12:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be06b06a_d5a862f7",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 53
+      },
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "553317cd_c3b2610d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-10T08:39:09Z",
       "side": 1,
       "message": "base::SocketHandle?",
+      "range": {
+        "startLine": 47,
+        "startChar": 50,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7e78ae_b5dcdfca",
+        "filename": "include/perfetto/tracing/tracing_backend.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-14T12:59:42Z",
+      "side": 1,
+      "message": "Note base::SocketHandle wasn\u0027t part of public Perfetto headers, so I had to move it. Hopefully this is OK.",
+      "parentUuid": "553317cd_c3b2610d",
       "range": {
         "startLine": 47,
         "startChar": 50,
@@ -111,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6696922b_74a35248",
+        "filename": "src/tracing/internal/system_tracing_backend.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-14T12:59:42Z",
+      "side": 1,
+      "message": "True, thanks for the suggestion!",
+      "parentUuid": "d8c8cf5f_15ef3a8f",
+      "range": {
+        "startLine": 78,
+        "startChar": 3,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40c10790_92cbb6d0",
@@ -128,6 +200,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f16b29e1_3d0231ff",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6856,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-14T12:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c10790_92cbb6d0",
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f86e6ac_462d8a09",
@@ -141,6 +231,24 @@
       "writtenOn": "2023-11-10T10:03:08Z",
       "side": 1,
       "message": "Could we also add a test with startup tracing + async socket connection? I\u0027m mainly wondering if there is any additional subtlety when the SMB already has a commit request buffered when the producer gets created. The way I\u0027d test this is by resolving the ProducerSocketCallback only after writing \u003e1 chunk of data into a startup tracing session.",
+      "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6c4695_0e3faed9",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6870,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-14T12:59:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f86e6ac_462d8a09",
       "revId": "e9494ad7503c16944daa31d7c8ffcc3608a5ecaa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
