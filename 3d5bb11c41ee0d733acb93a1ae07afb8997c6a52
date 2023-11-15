@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc047951_6715f7f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-15T10:51:42Z",
+      "side": 1,
+      "message": "Discussed this offline. The alternative should be possible, but it requires a special treatment of a startup tracing case. I think there are fewer corner cases in the current implementation. I suggest sticking with the current one, unless we find a serious flaw in it.",
+      "parentUuid": "e4ec2e97_a43a6553",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2afe416a_0a7d92b4",
@@ -48,6 +66,30 @@
       "writtenOn": "2023-11-14T15:43:59Z",
       "side": 1,
       "message": "This is not producer specific, so maybe we should use another name? Maybe we should define this inside `struct ConnArgs`?\n\nAlso, we already have another perfetto::ProducerSocketCallback in include/perfetto/tracing/tracing_backend.h",
+      "range": {
+        "startLine": 30,
+        "startChar": 6,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2fadd0f_c471c600",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-15T10:51:42Z",
+      "side": 1,
+      "message": "Renamed to CreateSocketCallback, and also removed the changes in client.h altogether. I think the new callback doesn\u0027t belong to ConnArgs. It\u0027s being processed in ProducerIPCClientImpl, so it should be passed to ProducerIPCClientImpl as an argument.",
+      "parentUuid": "2afe416a_0a7d92b4",
       "range": {
         "startLine": 30,
         "startChar": 6,
@@ -75,6 +117,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46309158_e7f5ae03",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-15T10:51:42Z",
+      "side": 1,
+      "message": "Done (see the comments in tracing.h).",
+      "parentUuid": "3544c336_70a802df",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d90db1b_1b88a289",
@@ -98,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc3dfa51_f917bac5",
+        "filename": "include/perfetto/ext/ipc/client.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-15T10:51:42Z",
+      "side": 1,
+      "message": "I refactored code a little, so changes to ConnArgs are no longer necessary.",
+      "parentUuid": "1d90db1b_1b88a289",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 0
+      },
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45202332_0319d704",
@@ -111,6 +195,30 @@
       "writtenOn": "2023-11-14T16:12:01Z",
       "side": 1,
       "message": "Discussed offline: we found that we should close fd even if weak_this is null. Maybe we should just move `base::ScopedSocketHandle handle(fd);` above",
+      "range": {
+        "startLine": 131,
+        "startChar": 12,
+        "endLine": 131,
+        "endChar": 29
+      },
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "833d9554_014a247b",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-15T10:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45202332_0319d704",
       "range": {
         "startLine": 131,
         "startChar": 12,
@@ -156,6 +264,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f1704f6_4f6d3770",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-15T10:51:42Z",
+      "side": 1,
+      "message": "Done. I\u0027m now using raw posix API to create/connect to a socket.\n\nRe socket name: it\u0027s passed to the create_socket_async function as an argument. I added comments describing how it should be used, see tracing.h.",
+      "parentUuid": "65f2f5c6_518d9d43",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d1b3222_71b99ffc",
@@ -169,6 +295,24 @@
       "writtenOn": "2023-11-14T15:43:59Z",
       "side": 1,
       "message": "Maybe we should add a test to check that the callback works in case of disconnect and reconnect? We recently found a TracingMuxerImpl bug on reconnection (that I introduced some time ago).",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db1f973c_8664b018",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6960,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-15T10:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1b3222_71b99ffc",
       "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
