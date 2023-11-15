@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd17cb38_137667ec",
+        "filename": "include/perfetto/base/platform_handle.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-15T13:19:49Z",
+      "side": 1,
+      "message": "Nit: extra are?",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 26
+      },
+      "revId": "faed06571cdecd13811b87ee13256a414bbd850e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4215ad7c_6c77c5a9",
         "filename": "include/perfetto/tracing/tracing.h",
         "patchSetId": 4
@@ -31,6 +54,52 @@
       "writtenOn": "2023-11-15T12:29:17Z",
       "side": 1,
       "message": "nit: revert",
+      "revId": "faed06571cdecd13811b87ee13256a414bbd850e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bd6cfd2_3422bd0f",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-15T13:19:49Z",
+      "side": 1,
+      "message": "Maybe a comment that explains what happens when create_socket_async is set/unset?",
+      "range": {
+        "startLine": 56,
+        "startChar": 24,
+        "endLine": 56,
+        "endChar": 61
+      },
+      "revId": "faed06571cdecd13811b87ee13256a414bbd850e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41bf36b9_4771b71d",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6898,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-15T13:19:49Z",
+      "side": 1,
+      "message": "IIUC, this second .Wait() shouldn\u0027t have any effect because once the WaitableTestEvent has been notified by the first callback execution, it will stay notified.\n\nMy suggestion would be to use a MockFunction to change the callback and use two different WaitableTestEvent, like\n\n```\nMockFunction\u003cvoid(const std::string\u0026, perfetto::CreateSocketCallback)\u003e mock_cb;\n\nargs.create_socket_async \u003d mock_cb.AsStdFunction();\n\nEXPECT_CALL(mock_cb, Call).WillOnce(Invoke([\u0026socket_name, \u0026socket_callback, \u0026create_socket_called](){\n        socket_name \u003d name;\n        socket_callback \u003d cb;\n        create_socket_called1.Notify();\n}));\n\nperfetto::Tracing::Initialize(args);\ncreate_socket_called1.Wait();\n\n// ...\n\nEXPECT_CALL(mock_cb, Call).WillOnce(Invoke([\u0026socket_name, \u0026socket_callback, \u0026create_socket_called](){\n        socket_name \u003d name;\n        socket_callback \u003d cb;\n        create_socket_called2.Notify();\n}));\ncreate_socket_called2.Wait();\n```\n\n\nBut maybe we can do something easier?",
+      "range": {
+        "startLine": 6898,
+        "startChar": 2,
+        "endLine": 6898,
+        "endChar": 30
+      },
       "revId": "faed06571cdecd13811b87ee13256a414bbd850e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
