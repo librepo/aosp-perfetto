@@ -16,6 +16,23 @@
       "message": "This change is ready for review.",
       "revId": "ef88f71a6469c6ec0d6f52699e5609319e64d8f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012c3651_404749e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-15T12:59:35Z",
+      "side": 1,
+      "message": "Just a note, this CL also fixes https://github.com/google/perfetto/issues/577",
+      "revId": "ef88f71a6469c6ec0d6f52699e5609319e64d8f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
