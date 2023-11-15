@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4215ad7c_6c77c5a9",
+        "filename": "include/perfetto/tracing/tracing.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-11-15T12:29:17Z",
+      "side": 1,
+      "message": "Should we mention that it\u0027s not yet supported for consumer connections?",
+      "revId": "faed06571cdecd13811b87ee13256a414bbd850e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e1019b_513594cf",
+        "filename": "src/tracing/ipc/producer/producer_ipc_client_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-11-15T12:29:17Z",
+      "side": 1,
+      "message": "nit: revert",
+      "revId": "faed06571cdecd13811b87ee13256a414bbd850e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
