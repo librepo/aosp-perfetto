@@ -12,6 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Time, time} from '../../base/time';
+import {exists} from '../../base/utils';
 import {
   Plugin,
   PluginContext,
@@ -170,6 +172,27 @@ const coreCommands: Plugin = {
         ctx.timeline.unpinTracksByPredicate((_) => {
           return true;
         });
+      },
+    });
+
+    ctx.registerCommand({
+      id: 'dev.perfetto.CoreCommands#RevealTimestamp',
+      name: 'Reveal Timestamp',
+      callback: (ts?: time) => {
+        if (!exists(ts)) {
+          const tsStr = window.prompt('Enter a timestamp');
+          if (exists(tsStr)) {
+            try {
+              ts = Time.fromRaw(BigInt(tsStr));
+            } catch {
+              window.alert(`${tsStr} is not parsable to a bigint`);
+            }
+          }
+        }
+
+        if (exists(ts)) {
+          ctx.timeline.revealTimestamp(ts);
+        }
       },
     });
   },
