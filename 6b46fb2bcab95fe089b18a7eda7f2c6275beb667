@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ff357e9_b2519d35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-15T12:57:43Z",
+      "side": 1,
+      "message": "The CI appears to be failing as `tools/gen_all` has not been run (see https://perfetto.dev/docs/contributing/common-tasks#new-metric)\n\nPlease fix.",
+      "revId": "6b46fb2bcab95fe089b18a7eda7f2c6275beb667",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
