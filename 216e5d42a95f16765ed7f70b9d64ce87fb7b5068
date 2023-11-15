@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fe9491b_c218f16c",
+        "filename": "protos/perfetto/metrics/android/slice_performance_info.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-15T12:58:22Z",
+      "side": 1,
+      "message": "Please rename this file to match.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "216e5d42a95f16765ed7f70b9d64ce87fb7b5068",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
