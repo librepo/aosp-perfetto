@@ -30,10 +30,17 @@ namespace base {
 //    in Windows.h take an int, not a HANDLE.
 // 2. Handles returned by old-school WINAPI like CreateFile, CreateEvent etc.
 //    These are proper HANDLE(s). PlatformHandle should be used here.
+//
+// On Windows, sockets are have their own type (SOCKET) which is neither a
+// HANDLE nor an int. However Windows SOCKET(s) can have a event HANDLE attached
+// to them (which in Perfetto is a PlatformHandle), and that can be used in
+// WaitForMultipleObjects, hence in base::TaskRunner.AddFileDescriptorWatch().
+// On POSIX OSes, a SocketHandle is really just an int (a file descriptor).
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-// Windows.h typedefs HANDLE to void*. We use void* here to avoid leaking
-// Windows.h through our headers.
+// Windows.h typedefs HANDLE to void*, and SOCKET to uintptr_t. We use their
+// types to avoid leaking Windows.h through our headers.
 using PlatformHandle = void*;
+using SocketHandle = uintptr_t;
 
 // On Windows both nullptr and 0xffff... (INVALID_HANDLE_VALUE) are invalid.
 struct PlatformHandleChecker {
@@ -43,6 +50,7 @@ struct PlatformHandleChecker {
 };
 #else
 using PlatformHandle = int;
+using SocketHandle = int;
 struct PlatformHandleChecker {
   static inline bool IsValid(PlatformHandle h) { return h >= 0; }
 };
