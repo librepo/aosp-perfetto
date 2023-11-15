@@ -278,6 +278,8 @@ export interface PluginContextTrace extends PluginContext {
 
     // Retrieve a list of tracks on the timeline.
     tracks: TrackRef[];
+
+    revealTimestamp(ts: time): void;
   }
 
   // Control over the bottom details pane.
