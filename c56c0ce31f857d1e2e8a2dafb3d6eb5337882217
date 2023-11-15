@@ -16,6 +16,29 @@
       "message": "Just updated the commit message.",
       "revId": "c56c0ce31f857d1e2e8a2dafb3d6eb5337882217",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7ad9295_1785c0ad",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-15T13:02:08Z",
+      "side": 1,
+      "message": "This name is a bit unintuitive for me (it makes me that timestamps are \"hidden\" rather than just panned out). Can we maybe call this panToTimestamp or similar?",
+      "range": {
+        "startLine": 282,
+        "startChar": 4,
+        "endLine": 282,
+        "endChar": 19
+      },
+      "revId": "c56c0ce31f857d1e2e8a2dafb3d6eb5337882217",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
