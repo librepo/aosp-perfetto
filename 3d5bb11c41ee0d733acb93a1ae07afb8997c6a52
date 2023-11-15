@@ -140,6 +140,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f43ae73e_788395ea",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-15T03:54:49Z",
+      "side": 1,
+      "message": "Good point. And this brings another question: how should the user of this new feature connect to the socket given that the producer socket name is in the non-public header (perfetto::GetProducerSocket() is in perfetto/ext/tracing/ipc/default_socket.h)? This sounds like we need to expose the producer socket name as part of the API.",
+      "parentUuid": "65f2f5c6_518d9d43",
+      "revId": "3d5bb11c41ee0d733acb93a1ae07afb8997c6a52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9d1b3222_71b99ffc",
         "filename": "src/tracing/test/api_integrationtest.cc",
         "patchSetId": 3
