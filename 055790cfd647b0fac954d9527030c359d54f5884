@@ -22,6 +22,30 @@
       },
       "revId": "055790cfd647b0fac954d9527030c359d54f5884",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3afaa2f4_376c30cd",
+        "filename": "protos/perfetto/metrics/android/sysui_notif_shade_list_builder_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 2009590
+      },
+      "writtenOn": "2023-11-15T00:28:55Z",
+      "side": 1,
+      "message": "Thanks, already moved",
+      "parentUuid": "5d33b052_7e62df0d",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "055790cfd647b0fac954d9527030c359d54f5884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
