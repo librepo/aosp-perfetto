@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c26f3102_f8e53aee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T17:07:22Z",
+      "side": 1,
+      "message": "Negative regexes frighten and confuse me (and I\u0027m someone who likes regexes generally...)",
+      "parentUuid": "c3c6ad3f_75c628bd",
+      "revId": "ab0f79fd7e6376601eb139576e29b56ef93236ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f46d2dc_f6e6bf09",
@@ -65,6 +83,30 @@
       "writtenOn": "2023-11-16T12:36:38Z",
       "side": 1,
       "message": "tweak rational here and below",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 46
+      },
+      "revId": "ab0f79fd7e6376601eb139576e29b56ef93236ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8607777d_15d542e0",
+        "filename": "python/tools/check_imports.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T17:07:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f46d2dc_f6e6bf09",
       "range": {
         "startLine": 292,
         "startChar": 9,
