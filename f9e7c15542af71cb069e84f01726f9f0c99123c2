@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5314e1e2_5112b15e",
+        "filename": "src/trace_processor/sqlite/sqlite_engine.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-16T10:45:20Z",
+      "side": 1,
+      "message": "I think it would be cleaner to always use quotes (double or single) for names/statements/anything custom. Here and below. I\u0027m not sure how valuable the colon is.",
+      "range": {
+        "startLine": 110,
+        "startChar": 51,
+        "endLine": 110,
+        "endChar": 53
+      },
+      "revId": "f9e7c15542af71cb069e84f01726f9f0c99123c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
