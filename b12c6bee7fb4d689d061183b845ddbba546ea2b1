@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2840828_109bf589",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-16T11:52:08Z",
+      "side": 1,
+      "message": "LGTM overall, thanks! Deferring to Steve for owner approval.",
+      "revId": "b12c6bee7fb4d689d061183b845ddbba546ea2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f4b0bd_c2fd9160",
+        "filename": "ui/src/tracks/debug/details_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-16T11:52:08Z",
+      "side": 1,
+      "message": "Minor nit on readability - this looks very cool in a single line return statement; it might also be easier to read if the condition + adding this TreeNode are done separately before - not sure if something like could the following could also work?\n\ne.g. \n```\nnodes: {[key: string]: m.Child} \u003d {\n  \u0027Name\u0027: this.slice.name,\n  \u0027Thread\u0027: getThreadName(this.slice.thread),\n  \u0027Process\u0027: getProcessName(this.slice.process)\n  ...\n}\n\nif (exists(this.slice.args) \u0026\u0026 this.slice.args.length \u003e 0) {\n   nodes[\u0027Args\u0027] \u003d renderArguments(...);\n}\n\nreturn m(\n  TreeNode,\n    {\n       left: sliceRef(this.slice, \u0027Slice\u0027),\n       right: \u0027\u0027,\n    },\n  renderTreeContents(nodes));\n```",
+      "range": {
+        "startLine": 179,
+        "startChar": 8,
+        "endLine": 184,
+        "endChar": 57
+      },
+      "revId": "b12c6bee7fb4d689d061183b845ddbba546ea2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
