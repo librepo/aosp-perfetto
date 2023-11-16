@@ -223,6 +223,13 @@ void IdStorage::Sort(uint32_t* indices, uint32_t indices_size) const {
   std::sort(indices, indices + indices_size);
 }
 
+void IdStorage::Serialize(
+    protos::pbzero::SerializedColumn::Storage* storage) const {
+  storage->set_kind(protos::pbzero::SerializedColumn::Storage::Kind::ID);
+  auto* id_storage = storage->set_id_storage();
+  id_storage->set_size(size_);
+}
+
 }  // namespace storage
 }  // namespace trace_processor
 }  // namespace perfetto
