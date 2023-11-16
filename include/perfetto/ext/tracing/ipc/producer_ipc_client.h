@@ -25,6 +25,7 @@
 #include "perfetto/ext/tracing/core/shared_memory.h"
 #include "perfetto/ext/tracing/core/shared_memory_arbiter.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
+#include "perfetto/tracing/tracing_backend.h"
 
 namespace perfetto {
 
@@ -84,6 +85,7 @@ class PERFETTO_EXPORT_COMPONENT ProducerIPCClient {
       Producer*,
       const std::string& producer_name,
       base::TaskRunner*,
+      CreateSocketAsync create_socket_async,
       TracingService::ProducerSMBScrapingMode smb_scraping_mode =
           TracingService::ProducerSMBScrapingMode::kDefault,
       size_t shared_memory_size_hint_bytes = 0,
