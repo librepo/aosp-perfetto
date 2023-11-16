@@ -81,6 +81,14 @@ bool PerfDataDecoder::ReadBytes(size_t size, ::protozero::ConstBytes& bytes) {
   return true;
 }
 
+bool PerfDataDecoder::Advance(size_t size) {
+  if (bytes_left() < size) {
+    return false;
+  }
+  current_ += size;
+  return true;
+}
+
 bool PerfDataDecoder::ReadRecord(PerfRecordData& data) {
   static_assert(
       std::has_unique_object_representations_v<decltype(data.header)>);

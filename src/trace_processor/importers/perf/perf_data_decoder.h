@@ -51,6 +51,7 @@ class PerfDataDecoder {
     return Read(&value, sizeof(value));
   }
 
+  bool Advance(size_t size);
   bool ReadBytes(size_t size, ::protozero::ConstBytes& bytes);
   bool ReadChars(size_t size, ::protozero::ConstChars& chars);
   bool AppendBytes(size_t size, std::vector<uint8_t>& out);
