@@ -18,6 +18,8 @@ from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.public import TableDoc
 from python.generators.trace_processor_table.public import CppTableId
 from python.generators.trace_processor_table.public import CppUint32
+from python.generators.trace_processor_table.public import CppInt64
+from python.generators.trace_processor_table.public import CppOptional
 
 from src.trace_processor.tables.slice_tables import SLICE_TABLE
 
@@ -28,6 +30,7 @@ FLOW_TABLE = Table(
     columns=[
         C('slice_out', CppTableId(SLICE_TABLE)),
         C('slice_in', CppTableId(SLICE_TABLE)),
+        C('trace_id', CppOptional(CppInt64())),
         C('arg_set_id', CppUint32()),
     ],
     tabledoc=TableDoc(
@@ -36,7 +39,8 @@ FLOW_TABLE = Table(
         columns={
             'arg_set_id': '''''',
             'slice_out': '''''',
-            'slice_in': ''''''
+            'slice_in': '''''',
+            'trace_id': '''''',
         }))
 
 # Keep this list sorted.
