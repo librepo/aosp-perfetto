@@ -152,6 +152,13 @@ CostEstimatePerRow NullOverlay::EstimateCostPerRow(OverlayOp op) const {
   return res;
 }
 
+void NullOverlay::Serialize(
+    protos::pbzero::SerializedColumn::Overlay* message) const {
+  message->set_kind(protos::pbzero::SerializedColumn::Overlay::Kind::NULLABLE);
+  auto* bv_message = message->set_bit_vector();
+  non_null_->Serialize(bv_message);
+}
+
 }  // namespace overlays
 }  // namespace trace_processor
 }  // namespace perfetto

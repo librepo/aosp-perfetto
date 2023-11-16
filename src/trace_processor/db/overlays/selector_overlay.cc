@@ -103,6 +103,13 @@ CostEstimatePerRow SelectorOverlay::EstimateCostPerRow(OverlayOp) const {
   return estimate;
 }
 
+void SelectorOverlay::Serialize(
+    protos::pbzero::SerializedColumn::Overlay* message) const {
+  message->set_kind(protos::pbzero::SerializedColumn::Overlay::Kind::NULLABLE);
+  auto* bv_message = message->set_bit_vector();
+  selected_->Serialize(bv_message);
+}
+
 }  // namespace overlays
 }  // namespace trace_processor
 }  // namespace perfetto
