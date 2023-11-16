@@ -395,6 +395,25 @@ void NumericStorage::StableSort(uint32_t* rows, uint32_t rows_size) const {
 
 void NumericStorage::Sort(uint32_t*, uint32_t) const {}
 
+void NumericStorage::Serialize(
+    protos::pbzero::SerializedColumn::Storage* storage) const {
+  storage->set_kind(protos::pbzero::SerializedColumn::Storage::Kind::NUMERIC);
+
+  auto* numeric_storage = storage->set_numeric_storage();
+  auto* values_msg = numeric_storage->set_values();
+  values_msg->set_size(size_);
+  std::visit(
+      [this, values_msg](auto val_data) {
+        using T = decltype(val_data);
+        values_msg->set_data(static_cast<const uint8_t*>(data_),
+                             sizeof(T) * size_);
+      },
+      *GetNumericTypeVariant(type_, SqlValue::Long(0)));
+  numeric_storage->set_is_sorted(is_sorted_);
+  numeric_storage->set_column_type(static_cast<uint32_t>(type_));
+  return;
+}
+
 }  // namespace storage
 }  // namespace trace_processor
 }  // namespace perfetto
