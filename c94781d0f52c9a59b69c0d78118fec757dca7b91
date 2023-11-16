@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7df797f2_5a8ce8d1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-16T20:42:51Z",
+      "side": 1,
+      "message": "Should this be `trace_id`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "c94781d0f52c9a59b69c0d78118fec757dca7b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93a00285_a3845284",
         "filename": "src/trace_processor/tables/flow_tables.py",
         "patchSetId": 2
