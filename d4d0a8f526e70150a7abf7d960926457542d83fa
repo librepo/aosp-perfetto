@@ -54,6 +54,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "615f9b75_b9316107",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-16T17:28:39Z",
+      "side": 1,
+      "message": "Great, thank you! I will mark this as resolved accordingly.",
+      "parentUuid": "7afb55ba_470e2901",
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83a83d53_7a439e2c",
@@ -115,6 +133,30 @@
       "side": 1,
       "message": "Ah, we should be able to use non-table (scalar) functions as a part of the expression where we need them, e.g. `chrome_get_process_id_for_surfaceflinger()`.\n\nCould you look at functions below and think about which functions would need to return a single value?",
       "parentUuid": "a578112d_bba9b853",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1c8f08d_914dc2d9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-16T17:28:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de282f18_96a60cb6",
       "range": {
         "startLine": 22,
         "startChar": 0,
@@ -713,6 +755,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07928af8_93f7fc2c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-16T17:28:39Z",
+      "side": 1,
+      "message": "Sounds good! I have gone and removed this accordingly.",
+      "parentUuid": "29f9e7f7_548a19fa",
+      "range": {
+        "startLine": 205,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 68
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a9fe771_cd4fff09",
@@ -774,6 +840,30 @@
       "side": 1,
       "message": "Ah, sorry for the confusion — I meant something in the middle:\n\n- As far as creating the storage tables is concerned, I think we should store the cause map as a separate SQL table (as it makes it more flexible, easier to reuse across the different use-cases and I have a dream that we would be able to move it into an .md file at some point and make the SQL auto-generatable based on that).\n\n- When rendering, I think that querying these tables and doing the necessary joins in SQL would be the simplest option, as it should save us a bunch of boilerplate in TypeScript.",
       "parentUuid": "3e1b7bf2_55a372a7",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 0
+      },
+      "revId": "d4d0a8f526e70150a7abf7d960926457542d83fa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f058264c_d044778e",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_map.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-16T17:28:39Z",
+      "side": 1,
+      "message": "Got it, thank you for clarifying! Fixed accordingly.",
+      "parentUuid": "786f191a_beb7804c",
       "range": {
         "startLine": 94,
         "startChar": 0,
