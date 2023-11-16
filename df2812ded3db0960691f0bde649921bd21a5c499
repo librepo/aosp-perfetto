@@ -39,6 +39,30 @@
       },
       "revId": "df2812ded3db0960691f0bde649921bd21a5c499",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c1f290_5620c8e9",
+        "filename": "protos/perfetto/config/etw/etw_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2023-11-16T19:06:12Z",
+      "side": 1,
+      "message": "Removed not needed for now\nDone",
+      "parentUuid": "9ab7d983_f8af5962",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 39
+      },
+      "revId": "df2812ded3db0960691f0bde649921bd21a5c499",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
