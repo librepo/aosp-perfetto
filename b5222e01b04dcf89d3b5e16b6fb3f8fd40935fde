@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3928ebc3_15a406d1",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T16:34:29Z",
+      "side": 1,
+      "message": "it is",
+      "range": {
+        "startLine": 23,
+        "startChar": 3,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "b5222e01b04dcf89d3b5e16b6fb3f8fd40935fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba6eaa4d_7cebbee2",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T16:34:29Z",
+      "side": 1,
+      "message": "nit: packet (in practice no one uses this).",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "b5222e01b04dcf89d3b5e16b6fb3f8fd40935fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86d68b35_9128f854",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T16:34:29Z",
+      "side": 1,
+      "message": "I\u0027d honestly just omit this entirely.",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "b5222e01b04dcf89d3b5e16b6fb3f8fd40935fde",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
