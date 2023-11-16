@@ -16,6 +16,52 @@
       "message": "This is awesome, thanks!",
       "revId": "fc64d8d2279d6f67cd604515696a7dfaf9a89540",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a65247af_64e4ee9e",
+        "filename": "src/trace_processor/tables/flow_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T21:25:24Z",
+      "side": 1,
+      "message": "Specifically the raw id which comes from the trace itself.",
+      "range": {
+        "startLine": 47,
+        "startChar": 20,
+        "endLine": 48,
+        "endChar": 34
+      },
+      "revId": "fc64d8d2279d6f67cd604515696a7dfaf9a89540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbdb6b1c_6eeb1511",
+        "filename": "src/trace_processor/tables/flow_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T21:25:24Z",
+      "side": 1,
+      "message": "I\u0027d also mention it can be NULL if the flow was \"implicitlty created\" e.g. came from trace processor inferring a link between binder transaction slices.",
+      "range": {
+        "startLine": 48,
+        "startChar": 66,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "fc64d8d2279d6f67cd604515696a7dfaf9a89540",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
