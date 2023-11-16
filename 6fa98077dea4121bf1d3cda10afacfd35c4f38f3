@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd19065b_6e975605",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-16T12:14:06Z",
+      "side": 1,
+      "message": "Tested with the android 15s example and it appears to work just fine.",
+      "revId": "6fa98077dea4121bf1d3cda10afacfd35c4f38f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
