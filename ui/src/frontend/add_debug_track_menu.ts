@@ -14,25 +14,21 @@
 
 import m from 'mithril';
 
-import {findRef} from '../../base/dom_utils';
-import {raf} from '../../core/raf_scheduler';
-import {EngineProxy} from '../../trace_processor/engine';
-import {Form, FormLabel} from '../../widgets/form';
-import {Select} from '../../widgets/select';
-import {TextInput} from '../../widgets/text_input';
+import {findRef} from '../base/dom_utils';
+import {raf} from '../core/raf_scheduler';
+import {Form, FormLabel} from '../widgets/form';
+import {Select} from '../widgets/select';
+import {TextInput} from '../widgets/text_input';
 
-import {addDebugCounterTrack} from './counter_track';
-import {addDebugSliceTrack, SqlDataSource} from './slice_track';
-
-export const ARG_PREFIX = 'arg_';
+import {globals} from './globals';
 
 export function uuidToViewName(uuid: string): string {
   return `view_${uuid.split('-').join('_')}`;
 }
 
 interface AddDebugTrackMenuAttrs {
-  dataSource: Required<SqlDataSource>;
-  engine: EngineProxy;
+  sqlSource: string;
+  columns: string[];
 }
 
 const TRACK_NAME_FIELD_REF = 'TRACK_NAME_FIELD';
@@ -51,7 +47,7 @@ export class AddDebugTrackMenu implements
   renderParams: {ts: string; dur: string; name: string; value: string;};
 
   constructor(vnode: m.Vnode<AddDebugTrackMenuAttrs>) {
-    this.columns = [...vnode.attrs.dataSource.columns];
+    this.columns = [...vnode.attrs.columns];
 
     const chooseDefaultOption = (name: string) => {
       for (const column of this.columns) {
@@ -153,23 +149,27 @@ export class AddDebugTrackMenu implements
           onSubmit: () => {
             switch (this.trackType) {
               case 'slice':
-                addDebugSliceTrack(
-                    vnode.attrs.engine,
-                    vnode.attrs.dataSource,
-                    this.name,
-                    {
-                      ts: this.renderParams.ts,
-                      dur: this.renderParams.dur,
-                      name: this.renderParams.name,
-                    },
-                    this.columns);
+                globals.addDebugSliceTrack({
+                  sql: vnode.attrs.sqlSource,
+                  title: this.name,
+                  columns: vnode.attrs.columns,
+                  ts: this.renderParams.ts,
+                  dur: this.renderParams.dur,
+                  name: this.renderParams.name,
+                  args: Object.fromEntries(
+                      this.columns.map((name) => [name, {}])),
+                });
                 break;
               case 'counter':
-                addDebugCounterTrack(
-                    vnode.attrs.engine, vnode.attrs.dataSource, this.name, {
-                      ts: this.renderParams.ts,
-                      value: this.renderParams.value,
-                    });
+                globals.addDebugCounterTrack({
+                  sql: vnode.attrs.sqlSource,
+                  title: this.name,
+                  columns: vnode.attrs.columns,
+                  args: Object.fromEntries(
+                      this.columns.map((name) => [name, {}])),
+                  ts: this.renderParams.ts,
+                  value: this.renderParams.value,
+                });
                 break;
             }
           },

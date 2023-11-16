@@ -78,7 +78,7 @@ export interface SqlDataSource {
   sqlSource: string;
   // The caller is responsible for ensuring that the number of items in this
   // list matches the number of columns returned by sqlSource.
-  columns: string[];
+  columns?: string[];
 }
 
 export async function addDebugCounterTrack(
