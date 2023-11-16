@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93a00285_a3845284",
+        "filename": "src/trace_processor/tables/flow_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-16T16:56:04Z",
+      "side": 1,
+      "message": "Please be a good citizen and document things like this as you see them being bad 😊",
+      "range": {
+        "startLine": 39,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "c94781d0f52c9a59b69c0d78118fec757dca7b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
