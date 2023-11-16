@@ -34,7 +34,10 @@ message SerializedColumn {
       SELECTOR = 3;
     }
     optional Kind kind = 1;
-    optional bytes data = 2;
+    oneof data {
+      Vector vector = 2;
+      BitVector bit_vector = 3;
+    }
   }
   // A schema for serialization of any of the descendants of |storage::Storage|.
   message Storage {
@@ -95,4 +98,15 @@ message SerializedColumn {
 
   optional Storage storage = 3;
   repeated Overlay overlay = 4;
+}
+
+message Vector {
+  optional uint64 size = 1;
+  optional bytes data = 2;
+}
+
+message BitVector {
+  optional bytes words = 1;
+  optional bytes counts = 2;
+  optional uint32 size = 3;
 }
