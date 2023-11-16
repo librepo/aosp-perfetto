@@ -16,6 +16,46 @@
       "message": "PTAL thanks!",
       "revId": "ab0f79fd7e6376601eb139576e29b56ef93236ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c6ad3f_75c628bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-16T12:36:38Z",
+      "side": 1,
+      "message": "you could write a negative regex but this is probably better tbh",
+      "revId": "ab0f79fd7e6376601eb139576e29b56ef93236ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f46d2dc_f6e6bf09",
+        "filename": "python/tools/check_imports.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-16T12:36:38Z",
+      "side": 1,
+      "message": "tweak rational here and below",
+      "range": {
+        "startLine": 292,
+        "startChar": 9,
+        "endLine": 292,
+        "endChar": 46
+      },
+      "revId": "ab0f79fd7e6376601eb139576e29b56ef93236ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
