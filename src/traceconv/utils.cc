@@ -80,7 +80,11 @@ bool ReadTraceUnfinalized(trace_processor::TraceProcessor* tp,
     if (rsize <= 0)
       break;
     file_size += static_cast<uint64_t>(rsize);
-    tp->Parse(std::move(buf), static_cast<size_t>(rsize));
+    base::Status status = tp->Parse(std::move(buf), static_cast<size_t>(rsize));
+    if (!status.ok()) {
+      PERFETTO_ELOG("%s", status.c_message());
+      return false;
+    }
   }
 
   fprintf(stderr, "Loaded trace%c", kProgressChar);

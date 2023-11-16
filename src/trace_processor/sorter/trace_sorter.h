@@ -29,6 +29,7 @@
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/perf/perf_record.h"
 #include "src/trace_processor/importers/systrace/systrace_line.h"
 #include "src/trace_processor/sorter/trace_token_buffer.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -170,6 +171,15 @@ class TraceSorter {
     UpdateAppendMaxTs(queue);
   }
 
+  inline void PushPerfRecord(PerfRecord record) {
+    uint32_t cpu = record.cpu;
+    int64_t timestamp = record.timestamp;
+    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(record));
+    auto* queue = GetQueue(cpu + 1);
+    queue->Append(timestamp, TimestampedEvent::Type::kPerfRecord, id);
+    UpdateAppendMaxTs(queue);
+  }
+
   void ExtractEventsForced() {
     BumpAllocator::AllocId end_id = token_buffer_.PastTheEndAllocId();
     SortAndExtractEventsUntilAllocId(end_id);
@@ -209,7 +219,8 @@ class TraceSorter {
       kFuchsiaRecord,
       kTrackEvent,
       kSystraceLine,
-      kMax = kSystraceLine,
+      kPerfRecord,
+      kMax = kPerfRecord,
     };
 
     // Number of bits required to store the max element in |Type|.

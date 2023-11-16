@@ -21,6 +21,7 @@
 #include "perfetto/base/compiler.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/perf/perf_record.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/util/bump_allocator.h"
@@ -201,6 +202,7 @@ void TraceSorter::ParseTracePacket(const TimestampedEvent& event) {
       parser_->ParseSystraceLine(event.ts,
                                  token_buffer_.Extract<SystraceLine>(id));
       return;
+    case TimestampedEvent::Type::kPerfRecord:
     case TimestampedEvent::Type::kInlineSchedSwitch:
     case TimestampedEvent::Type::kInlineSchedWaking:
     case TimestampedEvent::Type::kFtraceEvent:
@@ -224,6 +226,9 @@ void TraceSorter::ParseFtracePacket(uint32_t cpu,
     case TimestampedEvent::Type::kFtraceEvent:
       parser_->ParseFtraceEvent(cpu, event.ts,
                                 token_buffer_.Extract<TracePacketData>(id));
+      return;
+    case TimestampedEvent::Type::kPerfRecord:
+      parser_->ParsePerfRecord(token_buffer_.Extract<PerfRecord>(id));
       return;
     case TimestampedEvent::Type::kTrackEvent:
     case TimestampedEvent::Type::kSystraceLine:
@@ -266,6 +271,9 @@ void TraceSorter::ExtractAndDiscardTokenizedObject(
       return;
     case TimestampedEvent::Type::kFtraceEvent:
       base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
+      return;
+    case TimestampedEvent::Type::kPerfRecord:
+      base::ignore_result(token_buffer_.Extract<PerfRecord>(id));
       return;
   }
   PERFETTO_FATAL("For GCC");
