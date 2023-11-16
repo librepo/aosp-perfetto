@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0d4c7e6_4a6a05f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-16T13:47:30Z",
+      "side": 1,
+      "message": "PTAL (One day I\u0027ll be done tweaking the popup padding!) Thanks!",
+      "revId": "dab30c8e4872a6f8ff70a82720f292499f253ea0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
