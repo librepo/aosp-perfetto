@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "495ba2f0_1528aee1",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-16T13:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "012f0c03_bd48dc81",
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "650ed8c2_65c84dbb",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-10T12:04:52Z",
       "side": 1,
       "message": "SerializedColumn would be better TBH because this is in the global perfetto scope.",
+      "range": {
+        "startLine": 21,
+        "startChar": 8,
+        "endLine": 21,
+        "endChar": 14
+      },
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630dc221_c04b44d9",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-16T13:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "650ed8c2_65c84dbb",
       "range": {
         "startLine": 21,
         "startChar": 8,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a60a45_9118d377",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-16T13:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d836d2c_4664631c",
+      "range": {
+        "startLine": 28,
+        "startChar": 27,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efea1daa_afd06b08",
@@ -77,6 +143,30 @@
       "writtenOn": "2023-11-10T12:04:52Z",
       "side": 1,
       "message": "All of these should probably be nested inside of Column.",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 0
+      },
+      "revId": "9e7b150c5b3a1bba4ee06a4e1b5a392c3fb5462c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b6fa748_bb77a409",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-16T13:40:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efea1daa_afd06b08",
       "range": {
         "startLine": 55,
         "startChar": 0,
