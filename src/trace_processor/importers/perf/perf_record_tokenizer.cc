@@ -177,7 +177,7 @@ util::Status PerfRecordTokenizer::ParseSample(const PerfRecordData& data) {
 
   if (sample_type & PERF_SAMPLE_IDENTIFIER) {
     if (!decoder.ReadInteger(perf_record.id)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_IDENTIFIER field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_IDENTIFIER field");
     }
     found_id = true;
     attr = attributes_.Find(perf_record.id);
@@ -191,26 +191,28 @@ util::Status PerfRecordTokenizer::ParseSample(const PerfRecordData& data) {
   if (sample_type & PERF_SAMPLE_IP) {
     uint64_t tmp;
     if (!decoder.ReadInteger(tmp)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_IP field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_IP field");
     }
     ip = tmp;
   }
 
   if (!(sample_type & PERF_SAMPLE_TID)) {
-    base::ErrStatus("Can not parse samples with no PERF_SAMPLE_TID field");
+    return base::ErrStatus(
+        "Can not parse samples with no PERF_SAMPLE_TID field");
   }
   if (!decoder.ReadInteger(perf_record.pid) ||
       !decoder.ReadInteger(perf_record.tid)) {
-    base::ErrStatus("Failed to read PERF_SAMPLE_TID field");
+    return base::ErrStatus("Failed to read PERF_SAMPLE_TID field");
   }
 
   if (!(sample_type & PERF_SAMPLE_TIME)) {
-    base::ErrStatus("Can not parse samples with no PERF_SAMPLE_TIME field");
+    return base::ErrStatus(
+        "Can not parse samples with no PERF_SAMPLE_TIME field");
   }
   {
     uint64_t time;
     if (!decoder.ReadInteger(time)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_TIME field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_TIME field");
     }
     perf_record.timestamp = static_cast<int64_t>(time);
   }
@@ -218,14 +220,14 @@ util::Status PerfRecordTokenizer::ParseSample(const PerfRecordData& data) {
   if (sample_type & PERF_SAMPLE_ADDR) {
     uint64_t unused;
     if (!decoder.ReadInteger(unused)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_ADDR field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_ADDR field");
     }
   }
 
   if (sample_type & PERF_SAMPLE_ID) {
     uint64_t new_id;
     if (!decoder.ReadInteger(new_id)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_ID field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_ID field");
     }
 
     if (!found_id) {
@@ -246,24 +248,24 @@ util::Status PerfRecordTokenizer::ParseSample(const PerfRecordData& data) {
   if (sample_type & PERF_SAMPLE_STREAM_ID) {
     uint64_t stream_id;
     if (!decoder.ReadInteger(stream_id)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_STREAM_ID field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_STREAM_ID field");
     }
   }
 
-  if (!(sample_type & PERF_SAMPLE_CPU)) {
-    base::ErrStatus("Can not parse samples with no PERF_SAMPLE_CPU field");
-  }
-  {
+  if (sample_type & PERF_SAMPLE_CPU) {
     uint32_t unused;
     if (!decoder.ReadInteger(perf_record.cpu) || !decoder.ReadInteger(unused)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_CPU field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_CPU field");
     }
+  } else {
+    // TODO: Is this supposed to happen? Should cpu be set elsewhere?
+    perf_record.cpu = 0;
   }
 
   if (sample_type & PERF_SAMPLE_PERIOD) {
     perf_record.period.emplace(0);
     if (!decoder.ReadInteger(*perf_record.period)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_PERIOD field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_PERIOD field");
     }
   }
 
@@ -273,14 +275,14 @@ util::Status PerfRecordTokenizer::ParseSample(const PerfRecordData& data) {
           "No attr available to read PERF_SAMPLE_READ field");
     }
     if (!ParseSampleRead(decoder, attr->read_format, perf_record.read)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_READ field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_READ field");
     }
   }
 
   if (sample_type & PERF_SAMPLE_CALLCHAIN) {
     std::vector<PerfFrame> callchain;
     if (!ParseSampleCallchain(decoder, perf_record.cpu_mode, callchain)) {
-      base::ErrStatus("Failed to read PERF_SAMPLE_CALLCHAIN field");
+      return base::ErrStatus("Failed to read PERF_SAMPLE_CALLCHAIN field");
     }
     perf_record.callsite_id =
         callsites_.AddCallchain(perf_record.pid, callchain);

@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #include "src/trace_processor/read_trace_internal.h"
 
 #include "perfetto/base/logging.h"

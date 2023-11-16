@@ -13,7 +13,6 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-
 #include "src/trace_processor/importers/perf/features.h"
 
 #include <utility>
@@ -140,9 +139,17 @@ util::Status FeatureEventDescription::Parse(
   descriptions.resize(nr);
 
   for (auto& desc : descriptions) {
+    // Skip attr_size.
+    // TODO: Do we need to parse the attr instead?
+    if (!decoder.Advance(attr_size)) {
+      return util::ErrStatus("Failed to advance attr_size for PERF_EVENT_DESC");
+    }
+
     uint32_t nr_ids;
     if (!decoder.ReadInteger(nr_ids) ||
         !decoder.ReadString(desc.event_string)) {
+      return util::ErrStatus(
+          "Failed to parse descriptor header for  PERF_EVENT_DESC");
     }
 
     desc.ids.resize(nr_ids);
