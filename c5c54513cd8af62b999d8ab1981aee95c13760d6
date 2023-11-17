@@ -22,6 +22,30 @@
       },
       "revId": "c5c54513cd8af62b999d8ab1981aee95c13760d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d6c58a8_87300f18",
+        "filename": "src/android_internal/health_hal.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1998165
+      },
+      "writtenOn": "2023-11-17T14:30:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffd4e3d1_efe87cf6",
+      "range": {
+        "startLine": 22,
+        "startChar": 42,
+        "endLine": 23,
+        "endChar": 23
+      },
+      "revId": "c5c54513cd8af62b999d8ab1981aee95c13760d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
