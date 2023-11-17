@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14341e7f_d2923e77",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-17T11:29:44Z",
+      "side": 1,
+      "message": "BTW I just realised, can we rename these tables to include some prefix specfic to Winscope/SF etc? Right now, the prefix \"shell\" is very confusing in terms of the context (for example, what I think of first is Unix shell which this is very much *not*).",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 11
+      },
+      "revId": "7c8a7bd9829c0c63948f58aa5f5cbb28e989888e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
