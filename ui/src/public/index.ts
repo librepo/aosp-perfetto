@@ -211,39 +211,49 @@ export enum PrimaryTrackSortKey {
   ORDINARY_TRACK,
 }
 
-export interface SliceTrackColNames {
-  ts: string;
-  name: string;
-  dur: string;
-}
+export interface AddDebugTrackParams {
+  // Title of the track.
+  title: string;
 
-export interface DebugSliceTrackArgs {
-  // Title of the track. If omitted a placeholder name will be chosen instead.
-  trackName?: string;
+  // SQL expression, whose last statement will be used as a source of data for
+  // the debug track.
+  sql: string;
 
-  // Mapping definitions of the 'ts', 'dur', and 'name' columns.
-  // By default, columns called ts, dur and name will be used.
-  // If dur is assigned the value '0', all slices shall be instant events.
-  columnMapping?: Partial<SliceTrackColNames>;
-
-  // Any extra columns to be used as args.
-  args?: string[];
-
-  // Optional renaming of columns.
   columns?: string[];
+
+  // Name of the column that will be used as slice timestamp. `ts` by default.
+  ts?: string;
+
+  // Name of the column that will be used as slice duration. `dur` by default.
+  dur?: string;
+
+  // Name of the column that will be used as slice name. `name` by default.
+  name?: string;
+
+  // List of additional columns from `sql` to show as a arguments in the details
+  // panel. If empty, all columns will be shown.
+  args?: {[name: string]: {}};
 }
 
-export interface CounterTrackColNames {
-  ts: string;
-  value: string;
-}
+export interface AddDebugCounterTrackParams {
+  // Title of the track.
+  title: string;
 
-export interface DebugCounterTrackArgs {
-  // Title of the track. If omitted a placeholder name will be chosen instead.
-  trackName?: string;
+  // SQL expression, whose last statement will be used as a source of data for
+  // the debug track.
+  sql: string;
 
-  // Mapping definitions of the ts and value columns.
-  columnMapping?: Partial<CounterTrackColNames>;
+  columns?: string[];
+
+  // Name of the column that will be used as timestamp. `ts` by default.
+  ts?: string;
+
+  // Name of the column that will be used as value. `value` by default.
+  value?: string;
+
+  // List of additional columns from `sql` to show as a arguments in the details
+  // panel. If empty, all columns will be shown.
+  args?: {[name: string]: {}};
 }
 
 // Similar to PluginContext but with additional methods to operate on the
@@ -281,6 +291,12 @@ export interface PluginContextTrace extends PluginContext {
 
     // Bring a timestamp into view.
     panToTimestamp(ts: time): void;
+
+    // Add a "slice" type debug track, returning the newly created track key.
+    addDebugSliceTrack(params: AddDebugTrackParams): Promise<string>;
+
+    // Add a "counter" type debug track, returning the newly created track key.
+    addDebugCounterTrack(params: AddDebugCounterTrackParams): Promise<string>;
   }
 
   // Control over the bottom details pane.

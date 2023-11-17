@@ -15,6 +15,7 @@
 import {
   Plugin,
   PluginContext,
+  PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
 
@@ -25,6 +26,36 @@ class ExampleSimpleCommand implements Plugin {
       id: 'dev.perfetto.ExampleSimpleCommand#LogHelloWorld',
       name: 'Log "Hello, world!"',
       callback: () => console.log('Hello, world!'),
+    });
+  }
+
+  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    ctx.registerCommand({
+      id: 'dev.perfetto.ExampleSimpleCommand#AddDebugTrackForASlices',
+      name: 'Add debug track showing all slices that start with the letter A',
+      callback: () => {
+        ctx.timeline.addDebugSliceTrack({
+          sql: 'select * from slice where name like \'A%\'',
+          title: 'Slices that start with the letter A',
+        });
+      },
+    });
+
+    ctx.registerCommand({
+      id: 'dev.perfetto.ExampleSimpleCommand#AddRandomCounterTrack',
+      name: 'Add random counter track',
+      callback: () => {
+        const query = `
+          SELECT *
+          FROM counter
+          WHERE track_id =
+            (SELECT track_id FROM counter ORDER BY RANDOM() LIMIT 1)
+        `;
+        ctx.timeline.addDebugCounterTrack({
+          sql: query,
+          title: 'A random counter',
+        });
+      },
     });
   }
 }

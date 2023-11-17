@@ -21,7 +21,6 @@ import {runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
 import {EngineProxy} from '../trace_processor/engine';
 import {LONG, LONG_NULL, NUM, STR_NULL} from '../trace_processor/query_result';
-import {addDebugSliceTrack} from '../tracks/debug/slice_track';
 import {Button} from '../widgets/button';
 import {DetailsShell} from '../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../widgets/grid_layout';
@@ -110,10 +109,9 @@ const ITEMS: ContextMenuItem[] = [
       `,
           engine)
           .then(
-              () => addDebugSliceTrack(
-                  engine,
+              () => globals.addDebugSliceTrack(
                   {
-                    sqlSource: `
+                    sql: `
                                 WITH merged AS (
                                   SELECT s.ts, s.dur, tx.aidl_name AS name, 0 AS depth
                                   FROM android_binder_txns tx
@@ -149,11 +147,12 @@ const ITEMS: ContextMenuItem[] = [
                                         AND short_blocked_method IS NOT NULL
                                   ORDER BY depth
                                 ) SELECT ts, dur, name FROM merged`,
+                    title: `Binder names (${getProcessNameFromSlice(slice)}:${
+                        getThreadNameFromSlice(slice)})`,
+                    ts: 'ts',
+                    dur: 'dur',
+                    name: 'name',
                   },
-                  `Binder names (${getProcessNameFromSlice(slice)}:${
-                      getThreadNameFromSlice(slice)})`,
-                  {ts: 'ts', dur: 'dur', name: 'name'},
-                  [],
                   ));
     },
   },

@@ -12,15 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {exists} from '../../base/utils';
 import {
+  AddDebugCounterTrackParams,
+  AddDebugTrackParams,
   Plugin,
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
 
-import {DebugCounterTrack} from './counter_track';
-import {DebugTrackV2} from './slice_track';
+import {addDebugCounterTrack, DebugCounterTrack} from './counter_track';
+import {addDebugSliceTrack, DebugTrackV2} from './slice_track';
 
 export const DEBUG_SLICE_TRACK_URI = 'perfetto.DebugSlices';
 export const DEBUG_COUNTER_TRACK_URI = 'perfetto.DebugCounter';
@@ -37,6 +40,71 @@ class DebugTrackPlugin implements Plugin {
       uri: DEBUG_COUNTER_TRACK_URI,
       track: ({trackKey}) => new DebugCounterTrack(ctx.engine, trackKey),
     });
+
+    ctx.registerCommand({
+      id: 'perfetto.DebugTracks#AddDebugSliceTrack',
+      name: 'Add debug slice track',
+      callback: async (paramsRaw?: AddDebugTrackParams) => {
+        const params = maybePromptQuery(paramsRaw);
+        if (!exists(params)) return;
+
+        const {
+          sql,
+          ts = 'ts',
+          dur = 'dur',
+          name = 'name',
+          title,
+          args = {},
+          columns,
+        } = params;
+
+        return await addDebugSliceTrack(
+            ctx.engine,
+            {sqlSource: sql, columns},
+            title,
+            {ts, dur, name},
+            Object.keys(args));
+      },
+    });
+
+    ctx.registerCommand({
+      id: 'perfetto.DebugTracks#AddDebugCounterTrack',
+      name: 'Add debug counter track',
+      callback: async (paramsRaw?: AddDebugCounterTrackParams) => {
+        const params = maybePromptQuery(paramsRaw);
+        if (!exists(params)) return;
+
+        const {
+          sql,
+          ts = 'ts',
+          value = 'value',
+          title,
+          columns,
+        } = params;
+
+        return await addDebugCounterTrack(
+            ctx.engine, {sqlSource: sql, columns}, title, {ts, value});
+      },
+    });
+  }
+}
+
+function maybePromptQuery<T extends {sql: string, title: string}>(
+    params: T|undefined): T|undefined {
+  if (exists(params)) {
+    return params;
+  } else {
+    const sql = prompt('Query');
+    if (sql === null) {
+      return undefined;
+    }
+
+    const title = prompt('Track title');
+    if (title === null) {
+      return undefined;
+    }
+
+    return {sql, title} as T;
   }
 }
 
