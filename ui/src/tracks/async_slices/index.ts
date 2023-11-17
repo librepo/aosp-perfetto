@@ -131,7 +131,7 @@ class AsyncSlicePlugin implements Plugin {
   onActivate(_ctx: PluginContext) {}
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
-    await this.addGlobalAsyncTracks(ctx);
+    // await this.addGlobalAsyncTracks(ctx);
     await this.addProcessAsyncSliceTracks(ctx);
   }
 
