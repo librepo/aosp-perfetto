@@ -18,6 +18,7 @@ from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.public import CppTableId
 from python.generators.trace_processor_table.public import TableDoc
 from python.generators.trace_processor_table.public import CppUint32
+from python.generators.trace_processor_table.public import CppString
 
 SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE = Table(
     python_module=__file__,
@@ -84,10 +85,27 @@ SHELL_TRANSITIONS_TABLE = Table(
             'arg_set_id': 'Extra args parsed from the proto message',
         }))
 
+SHELL_HANDLERS_TABLE = Table(
+    python_module=__file__,
+    class_name='ShellHandlersTable',
+    sql_name='shell_handlers',
+    columns=[
+        C('handler_id', CppInt64()),
+        C('handler_name', CppString()),
+    ],
+    tabledoc=TableDoc(
+        doc='Shell Handlers',
+        group='Winscope',
+        columns={
+            'handler_id': 'The id of the handler',
+            'handler_name': 'The name of the handler',
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
     SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE,
     SURFACE_FLINGER_LAYER_TABLE,
     SURFACE_FLINGER_TRANSACTIONS_TABLE,
     SHELL_TRANSITIONS_TABLE,
+    SHELL_HANDLERS_TABLE,
 ]

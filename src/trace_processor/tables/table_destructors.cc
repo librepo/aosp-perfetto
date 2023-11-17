@@ -121,6 +121,7 @@ SurfaceFlingerLayersSnapshotTable::~SurfaceFlingerLayersSnapshotTable() =
 SurfaceFlingerLayerTable::~SurfaceFlingerLayerTable() = default;
 SurfaceFlingerTransactionsTable::~SurfaceFlingerTransactionsTable() = default;
 ShellTransitionsTable::~ShellTransitionsTable() = default;
+ShellHandlersTable::~ShellHandlersTable() = default;
 
 }  // namespace tables
 
