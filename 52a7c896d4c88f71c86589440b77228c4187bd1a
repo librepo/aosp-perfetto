@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bd6bb89_b9e40cad",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-17T17:51:54Z",
+      "side": 1,
+      "message": "Let\u0027s fix this properly as discussed.",
+      "range": {
+        "startLine": 169,
+        "startChar": 69,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "52a7c896d4c88f71c86589440b77228c4187bd1a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
