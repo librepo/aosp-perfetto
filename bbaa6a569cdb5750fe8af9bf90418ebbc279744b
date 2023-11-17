@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9fc53d_71f38a81",
+        "filename": "src/trace_processor/db/storage/string_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-17T14:26:10Z",
+      "side": 1,
+      "message": "Don\u0027t you need the same TODO here as well?",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "bbaa6a569cdb5750fe8af9bf90418ebbc279744b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
