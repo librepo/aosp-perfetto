@@ -62,7 +62,7 @@ import {
   TreeNode,
 } from '../../widgets/tree';
 
-import {ARG_PREFIX} from './add_debug_track_menu';
+import {ARG_PREFIX} from './common';
 
 function sqlValueToNumber(value?: ColumnType): number|undefined {
   if (typeof value === 'bigint') return Number(value);

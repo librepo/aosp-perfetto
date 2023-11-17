@@ -19,6 +19,8 @@ import {assertFalse} from '../base/logging';
 import {time} from '../base/time';
 import {globals} from '../frontend/globals';
 import {
+  AddDebugCounterTrackParams,
+  AddDebugTrackParams,
   Command,
   EngineProxy,
   MetricVisualisation,
@@ -247,9 +249,18 @@ class TracePluginContextImpl implements PluginContextTrace, Disposable {
                                       return predicate(tags);
                                     })
                                     .map((trackState) => trackState.key);
-
       globals.dispatch(Actions.removeTracks({trackKeys: trackKeysToRemove}));
     },
+
+    async addDebugSliceTrack(params: AddDebugTrackParams):
+        Promise<string> {
+          return await globals.addDebugSliceTrack(params);
+        },
+
+    async addDebugCounterTrack(params: AddDebugCounterTrackParams):
+        Promise<string> {
+          return await globals.addDebugCounterTrack(params);
+        },
 
     get tracks():
         TrackRef[] {

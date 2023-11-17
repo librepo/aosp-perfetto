@@ -32,7 +32,7 @@ import {
 } from '../custom_sql_table_slices';
 
 import {DEBUG_SLICE_TRACK_URI} from '.';
-import {ARG_PREFIX} from './add_debug_track_menu';
+import {ARG_PREFIX} from './common';
 import {DebugSliceDetailsTab} from './details_tab';
 
 // Names of the columns of the underlying view to be used as ts / dur / name.
@@ -166,4 +166,6 @@ export async function addDebugSliceTrack(
     }),
     Actions.toggleTrackPinned({trackKey}),
   ]);
+
+  return trackKey;
 }
