@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591089a2_e4711885",
+        "filename": "protos/perfetto/trace/android/shell_transition.proto",
+        "patchSetId": 16
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-17T13:00:22Z",
+      "side": 1,
+      "message": "Please nest this inside ShellTransition because this is goo generic a name to have at the top level.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "646484a5768a3b8504bfe3bbb323cae7a485e025",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
