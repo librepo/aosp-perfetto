@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e504c602_dab3dcbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-17T10:20:13Z",
+      "side": 1,
+      "message": "Updates in PS#3:\n\n* Renames. Way more interim type and variable names 😊\n* Implement the phase in the client and host.\n\nTODO\n* Decide how to emit the offsets in trace packets.",
+      "revId": "db6b77e65d296a434317bef710141f228dd51f6e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
