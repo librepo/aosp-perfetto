@@ -28,6 +28,7 @@ import {
 } from '../common/canvas_utils';
 import {
   colorCompare,
+  colorForThreadIdleSlice,
   UNEXPECTED_PINK_COLOR,
 } from '../common/colorizer';
 import {Selection, SelectionKind} from '../common/state';
@@ -438,6 +439,24 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       }
     }
 
+    // Pass 2.5: Draw fillRatio.
+    lastColor = undefined;
+    for (const slice of vizSlicesByColor) {
+      const color = colorForThreadIdleSlice(
+          slice.baseColor.h, slice.baseColor.s, slice.baseColor.l, false);
+      if (color !== lastColor) {
+        lastColor = color;
+        ctx.fillStyle = color;
+      }
+      const y = padding + slice.depth * (sliceHeight + rowSpacing);
+      if (slice.flags === 0 && slice.fillRatio !== 1) {
+        const drawWidth = Math.max(slice.w, SLICE_MIN_WIDTH_PX);
+        const w = drawWidth * (1 - slice.fillRatio);
+        const x = slice.x + (drawWidth * slice.fillRatio);
+        ctx.fillRect(x, y, w, sliceHeight);
+      }
+    }
+
     // Third pass, draw the titles (e.g., process name for sched slices).
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'center';
@@ -734,6 +753,7 @@ export abstract class BaseSliceTrack<T extends BaseSliceTrackTypes =
       depth: row.depth,
       title: '',
       subTitle: '',
+      fillRatio: 1,
 
       // The derived class doesn't need to initialize these. They are
       // rewritten on every renderCanvas() call. We just need to initialize

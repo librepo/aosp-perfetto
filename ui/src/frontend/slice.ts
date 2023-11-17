@@ -27,6 +27,12 @@ export interface Slice {
   readonly depth: number;
   readonly flags: number;
 
+  // Each slice can represent some extra ratio information by rendering a darker
+  // color for the first |fillRatio| of its length, followed by a lighter color
+  // for the remaining length.
+  // fillRatio should be normalized between 0 and 1.
+  readonly fillRatio: number;
+
   // These can be changed by the Impl.
   title: string;
   subTitle: string;
