@@ -856,6 +856,7 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   RegisterStaticTable(storage->surfaceflinger_transactions_table());
 
   RegisterStaticTable(storage->shell_transitions_table());
+  RegisterStaticTable(storage->shell_handlers_table());
 
   RegisterStaticTable(storage->metadata_table());
   RegisterStaticTable(storage->cpu_table());
