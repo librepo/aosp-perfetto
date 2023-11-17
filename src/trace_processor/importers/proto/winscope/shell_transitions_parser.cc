@@ -29,11 +29,13 @@ namespace trace_processor {
 
 ShellTransitionsParser::ShellTransitionsParser(TraceProcessorContext* context)
     : context_(context), args_parser_{pool_} {
+  PERFETTO_ELOG("Creating ShellTransitionsParser");
   pool_.AddFromFileDescriptorSet(kWinscopeDescriptor.data(),
                                  kWinscopeDescriptor.size());
 }
 
-void ShellTransitionsParser::Parse(int64_t, protozero::ConstBytes blob) {
+void ShellTransitionsParser::ParseTransition(protozero::ConstBytes blob) {
+  PERFETTO_ELOG("ParseTransition");
   protos::pbzero::ShellTransition::Decoder transition(blob);
 
   auto row_id =
@@ -47,6 +49,23 @@ void ShellTransitionsParser::Parse(int64_t, protozero::ConstBytes blob) {
   if (!status.ok()) {
     context_->storage->IncrementStats(
         stats::winscope_shell_transitions_parse_errors);
+  }
+}
+
+void ShellTransitionsParser::ParseHandlerMappings(protozero::ConstBytes blob) {
+  PERFETTO_ELOG("ParseHandlerMappings");
+  auto* shell_handlers_table =
+      context_->storage->mutable_shell_handlers_table();
+
+  protos::pbzero::ShellHandlerMappings::Decoder handler_mappings(blob);
+  for (auto it = handler_mappings.mapping(); it; ++it) {
+    protos::pbzero::ShellHandlerMapping::Decoder mapping(it.field().as_bytes());
+
+    tables::ShellHandlersTable::Row row;
+    row.handler_id = mapping.id();
+    row.handler_name = context_->storage->InternString(
+        base::StringView(mapping.name().ToStdString()));
+    shell_handlers_table->Insert(row);
   }
 }
 
