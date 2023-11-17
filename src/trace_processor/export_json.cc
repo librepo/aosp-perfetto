@@ -913,7 +913,7 @@ class JsonExporter {
         }
         writer_.WriteCommonEvent(event);
       } else if (is_child_track ||
-                 (legacy_chrome_track && track_args->isMember("source_id"))) {
+                 (legacy_chrome_track && track_args->isMember("trace_id"))) {
         // Async event slice.
         auto opt_process_row = process_track.id().IndexOf(TrackId{track_id});
         if (legacy_chrome_track) {
@@ -929,16 +929,16 @@ class JsonExporter {
 
           // Preserve original event IDs for legacy tracks. This is so that e.g.
           // memory dump IDs show up correctly in the JSON trace.
-          PERFETTO_DCHECK(track_args->isMember("source_id"));
-          PERFETTO_DCHECK(track_args->isMember("source_id_is_process_scoped"));
+          PERFETTO_DCHECK(track_args->isMember("trace_id"));
+          PERFETTO_DCHECK(track_args->isMember("trace_id_is_process_scoped"));
           PERFETTO_DCHECK(track_args->isMember("source_scope"));
           uint64_t source_id =
-              static_cast<uint64_t>((*track_args)["source_id"].asInt64());
+              static_cast<uint64_t>((*track_args)["trace_id"].asInt64());
           std::string source_scope = (*track_args)["source_scope"].asString();
           if (!source_scope.empty())
             event["scope"] = source_scope;
           bool source_id_is_process_scoped =
-              (*track_args)["source_id_is_process_scoped"].asBool();
+              (*track_args)["trace_id_is_process_scoped"].asBool();
           if (source_id_is_process_scoped) {
             event["id2"]["local"] = base::Uint64ToHexString(source_id);
           } else {
@@ -1263,15 +1263,15 @@ class JsonExporter {
           current_sample->second.callsite_id() == callsite_id) {
         current_sample->second.UpdateWithNewSample(ts);
         return current_sample->second.event_id();
-      } else {
-        if (current_sample != current_events_.end())
-          current_events_.erase(current_sample);
-
-        auto new_entry = current_events_.emplace(
-            std::piecewise_construct, std::forward_as_tuple(utid),
-            std::forward_as_tuple(writer_, callsite_id, ts, event));
-        return new_entry.first->second.event_id();
       }
+
+      if (current_sample != current_events_.end())
+        current_events_.erase(current_sample);
+
+      auto new_entry = current_events_.emplace(
+          std::piecewise_construct, std::forward_as_tuple(utid),
+          std::forward_as_tuple(writer_, callsite_id, ts, event));
+      return new_entry.first->second.event_id();
     }
 
     static uint64_t GenerateNewEventId() {
@@ -1300,7 +1300,8 @@ class JsonExporter {
 
       ~Sample() {
         // No point writing a merged event if we only got a single sample
-        // as ExportCpuProfileSamples will already be writing the instant event.
+        // as ExportCpuProfileSamples will already be writing the instant
+        // event.
         if (sample_count_ == 1)
           return;
 
@@ -1324,8 +1325,8 @@ class JsonExporter {
 
       void UpdateWithNewSample(int64_t ts) {
         // We assume samples for a given thread will appear in timestamp
-        // order; if this assumption stops holding true, we'll have to sort the
-        // samples first.
+        // order; if this assumption stops holding true, we'll have to sort
+        // the samples first.
         if (ts < end_ts_ || begin_ts_ > ts) {
           PERFETTO_ELOG(
               "Got an timestamp out of sequence while merging stack samples "
@@ -1437,8 +1438,8 @@ class JsonExporter {
       event["args"]["process_priority"] = samples.process_priority()[i];
 
       // TODO(oysteine): Used for backwards compatibility with the memlog
-      // pipeline, should remove once we've switched to looking directly at the
-      // tid.
+      // pipeline, should remove once we've switched to looking directly at
+      // the tid.
       event["args"]["thread_id"] = Json::Int(pid_and_tid.second);
 
       // Emit duration events for adjacent samples with the same callsite.
@@ -1614,8 +1615,8 @@ class JsonExporter {
         }
 
         const auto& smaps_table = storage_->profiler_smaps_table();
-        // Do not create vm_regions without memory maps, since catapult expects
-        // to have rows.
+        // Do not create vm_regions without memory maps, since catapult
+        // expects to have rows.
         Json::Value* smaps =
             smaps_table.row_count() > 0
                 ? &event["args"]["dumps"]["process_mmaps"]["vm_regions"]
@@ -1683,9 +1684,9 @@ class JsonExporter {
         uint32_t pid = UpidToPid(process_snapshots.upid()[process_index]);
 
         // Shared memory nodes are imported into a fake process with pid 0.
-        // Catapult expects them to be associated with one of the real processes
-        // of the snapshot, so we choose the first one we can find and replace
-        // the pid.
+        // Catapult expects them to be associated with one of the real
+        // processes of the snapshot, so we choose the first one we can find
+        // and replace the pid.
         if (pid == 0) {
           for (uint32_t i = 0; i < process_snapshots.row_count(); ++i) {
             if (process_snapshots.snapshot_id()[i].value != snapshot_id)
@@ -1853,7 +1854,8 @@ class JsonExporter {
                     counter_table.ts().IsColumnType<int64_t>());
     // The timestamp column is sorted, so we can binary search for a matching
     // timestamp. Note that we don't use RowMap operations like FilterInto()
-    // here because they bloat trace processor's binary size in Chrome too much.
+    // here because they bloat trace processor's binary size in Chrome too
+    // much.
     auto it = std::lower_bound(begin, end, ts,
                                [](const SqlValue& value, int64_t expected_ts) {
                                  return value.AsLong() < expected_ts;
@@ -1871,10 +1873,10 @@ class JsonExporter {
   ArgsBuilder args_builder_;
   TraceFormatWriter writer_;
 
-  // If a pid/tid is duplicated between two or more  different processes/threads
-  // (pid/tid reuse), we export the subsequent occurrences with different
-  // pids/tids that is visibly different from regular pids/tids - counting down
-  // from uint32_t max.
+  // If a pid/tid is duplicated between two or more  different
+  // processes/threads (pid/tid reuse), we export the subsequent occurrences
+  // with different pids/tids that is visibly different from regular pids/tids
+  // - counting down from uint32_t max.
   uint32_t next_exported_pid_or_tid_for_duplicates_ =
       std::numeric_limits<uint32_t>::max();
 
