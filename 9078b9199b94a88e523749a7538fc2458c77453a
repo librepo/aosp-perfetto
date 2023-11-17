@@ -51,6 +51,24 @@
       "parentUuid": "0dfba0b9_65d16d84",
       "revId": "9078b9199b94a88e523749a7538fc2458c77453a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7219ff14_04b37362",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-11-17T13:56:51Z",
+      "side": 1,
+      "message": "Yes, this should go in Chromium, thanks!",
+      "parentUuid": "94dd7085_aa28de5a",
+      "revId": "9078b9199b94a88e523749a7538fc2458c77453a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
