@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e4f06f_a46810c6",
+        "filename": "src/trace_processor/db/storage/numeric_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-17T13:35:58Z",
+      "side": 1,
+      "message": "Can we keep this as NumericStorage and change the below to TypedNumericStorage instead?",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 24
+      },
+      "revId": "f5782964ce248aae94121c527a6c12089726466e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
