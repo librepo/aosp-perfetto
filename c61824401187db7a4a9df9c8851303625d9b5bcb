@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d87937a_f42e207e",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-17T11:36:28Z",
+      "side": 1,
+      "message": "As pointed out in the other CL, can we change the table/class name to reference the fact that this is Winscope/Android/SF specific? Shell is too generic a prefix as it stands.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "c61824401187db7a4a9df9c8851303625d9b5bcb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
