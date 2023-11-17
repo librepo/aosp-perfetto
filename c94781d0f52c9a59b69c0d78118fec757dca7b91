@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbed199_facf107f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-17T10:50:02Z",
+      "side": 1,
+      "message": "No, flow id would be too confusing (too similar to e.g track_id), and this value is coming from the trace so it\u0027s a trace_id",
+      "parentUuid": "7df797f2_5a8ce8d1",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "c94781d0f52c9a59b69c0d78118fec757dca7b91",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93a00285_a3845284",
