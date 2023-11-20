@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9c5032a_1d7527cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-20T18:18:14Z",
+      "side": 1,
+      "message": "Not sure we\u0027re landing this but if we are, see below.",
+      "revId": "9741fb6ea3be694dfb34a65fb55ceb464d92e098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c130f12_f3155cb2",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-20T18:18:14Z",
+      "side": 1,
+      "message": "This can be rewritten as:\n```suggestion\n      uint32_t end \u003d UpperBoundIntrinsic(values_-\u003edata(), val, range);\n      return Range(std::min(start, end), end);\n```",
+      "range": {
+        "startLine": 199,
+        "startChar": 70,
+        "endLine": 203,
+        "endChar": 21
+      },
+      "revId": "9741fb6ea3be694dfb34a65fb55ceb464d92e098",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
