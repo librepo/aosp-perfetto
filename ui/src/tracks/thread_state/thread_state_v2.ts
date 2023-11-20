@@ -37,27 +37,23 @@ export const THREAD_STATE_ROW = {
 };
 export type ThreadStateRow = typeof THREAD_STATE_ROW;
 
-
-export interface ThreadStateTrackConfig {
-  utid: number;
-}
-
 export interface ThreadStateTrackTypes extends BaseSliceTrackTypes {
   row: ThreadStateRow;
-  config: ThreadStateTrackConfig;
 }
 
 export const THREAD_STATE_TRACK_V2_KIND = 'ThreadStateTrackV2';
 
 export class ThreadStateTrack extends BaseSliceTrack<ThreadStateTrackTypes> {
-  static create(args: NewTrackArgs) {
-    return new ThreadStateTrack(args);
+  static create(args: NewTrackArgs, utid: number) {
+    return new ThreadStateTrack(args, utid);
   }
 
+  private utid: number;
   protected sliceLayout: SliceLayout = {...SLICE_LAYOUT_FLAT_DEFAULTS};
 
-  constructor(args: NewTrackArgs) {
+  constructor(args: NewTrackArgs, utid: number) {
     super(args);
+    this.utid = utid;
   }
 
   // This is used by the base class to call iter().
@@ -78,7 +74,7 @@ export class ThreadStateTrack extends BaseSliceTrack<ThreadStateTrackTypes> {
         0 as depth
       from thread_state
       where
-        utid = ${this.config.utid} and
+        utid = ${this.utid} and
         state != 'x' and
         state != 'S'
     `;

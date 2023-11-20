@@ -355,11 +355,12 @@ class ThreadState implements Plugin {
         kind: THREAD_STATE_TRACK_V2_KIND,
         utid,
         track: ({trackKey}) => {
-          const track = ThreadStateTrackV2.create({
-            engine: ctx.engine,
-            trackKey,
-          });
-          track.config = {utid};
+          const track = ThreadStateTrackV2.create(
+              {
+                engine: ctx.engine,
+                trackKey,
+              },
+              utid);
           return track;
         },
       });
