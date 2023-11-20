@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1146e86c_fce7421b",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-20T23:30:45Z",
+      "side": 1,
+      "message": "ultra-nit: generate a unique id from type and scoped_id on the fly to use for slice selection?",
+      "range": {
+        "startLine": 98,
+        "startChar": 70,
+        "endLine": 99,
+        "endChar": 61
+      },
+      "revId": "3320833fc34d2e9e5d9e4ac0c5098c8b604e406d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
