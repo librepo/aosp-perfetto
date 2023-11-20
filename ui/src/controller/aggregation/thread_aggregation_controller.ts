@@ -19,7 +19,7 @@ import {translateState} from '../../common/thread_state';
 import {globals} from '../../frontend/globals';
 import {Engine} from '../../trace_processor/engine';
 import {NUM, NUM_NULL, STR_NULL} from '../../trace_processor/query_result';
-import {THREAD_STATE_TRACK_KIND} from '../../tracks/thread_state';
+import {THREAD_STATE_TRACK_V2_KIND} from '../../tracks/thread_state';
 
 import {AggregationController} from './aggregation_controller';
 
@@ -33,7 +33,7 @@ export class ThreadAggregationController extends AggregationController {
       // Track will be undefined for track groups.
       if (track?.uri) {
         const trackInfo = pluginManager.resolveTrackInfo(track.uri);
-        if (trackInfo?.kind === THREAD_STATE_TRACK_KIND) {
+        if (trackInfo?.kind === THREAD_STATE_TRACK_V2_KIND) {
           trackInfo.utid && this.utids.push(trackInfo.utid);
         }
       }

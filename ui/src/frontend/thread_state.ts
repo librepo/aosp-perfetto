@@ -27,7 +27,7 @@ import {translateState} from '../common/thread_state';
 import {EngineProxy} from '../trace_processor/engine';
 import {LONG, NUM, NUM_NULL, STR_NULL} from '../trace_processor/query_result';
 import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices';
-import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
+import {THREAD_STATE_TRACK_V2_KIND} from '../tracks/thread_state';
 import {Anchor} from '../widgets/anchor';
 
 import {globals} from './globals';
@@ -110,7 +110,7 @@ export async function getThreadStateFromConstraints(
     const ioWait = it.ioWait === null ? undefined : it.ioWait > 0;
     const wakerUtid = asUtid(it.wakerUtid || undefined);
 
-    // TODO(altimin): Consider fetcing thread / process info using a single
+    // TODO(altimin): Consider fetching thread / process info using a single
     // query instead of one per row.
     result.push({
       threadStateSqlId: it.threadStateSqlId as ThreadStateSqlId,
@@ -181,8 +181,7 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
             let trackKey: string|number|undefined;
             for (const track of Object.values(globals.state.tracks)) {
               const trackDesc = pluginManager.resolveTrackInfo(track.uri);
-              // TODO(stevegolton): Handle v2.
-              if (trackDesc && trackDesc.kind === THREAD_STATE_TRACK_KIND &&
+              if (trackDesc && trackDesc.kind === THREAD_STATE_TRACK_V2_KIND &&
                   trackDesc.utid === vnode.attrs.utid) {
                 trackKey = track.key;
               }
