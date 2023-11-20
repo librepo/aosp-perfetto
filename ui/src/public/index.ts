@@ -16,6 +16,7 @@ import m from 'mithril';
 
 import {Hotkey} from '../base/hotkeys';
 import {duration, Span, time} from '../base/time';
+import {Color} from '../common/colorizer';
 import {Store} from '../frontend/store';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {SliceRect} from '../frontend/track';
@@ -31,6 +32,25 @@ export {
   STR,
   STR_NULL,
 } from '../trace_processor/query_result';
+
+export interface Slice {
+  // These properties are updated only once per query result when the Slice
+  // object is created and don't change afterwards.
+  readonly id: number;
+  readonly startNsQ: time;
+  readonly endNsQ: time;
+  readonly durNsQ: duration;
+  readonly ts: time;
+  readonly dur: duration;
+  readonly depth: number;
+  readonly flags: number;
+
+  // These can be changed by the Impl.
+  title: string;
+  subTitle: string;
+  baseColor: Color;
+  color: Color;
+}
 
 export interface Command {
   // A unique id for this command.
