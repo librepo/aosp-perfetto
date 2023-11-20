@@ -36,8 +36,9 @@ export interface CounterDebugTrackConfig {
   columns: CounterColumns;
 }
 
-export class DebugCounterTrack extends
-    BaseCounterTrack<CounterDebugTrackConfig> {
+export class DebugCounterTrack extends BaseCounterTrack {
+  private config?: CounterDebugTrackConfig;
+
   constructor(engine: EngineProxy, trackKey: string) {
     super({
       engine,
@@ -67,7 +68,7 @@ export class DebugCounterTrack extends
   }
 
   getSqlSource(): string {
-    return `select * from ${this.config.sqlTableName}`;
+    return `select * from ${this.config!.sqlTableName}`;
   }
 }
 

@@ -52,8 +52,9 @@ export interface ActiveCPUCountTrackConfig {
   cpuType?: string;
 }
 
-export class ActiveCPUCountTrack extends
-    BaseCounterTrack<ActiveCPUCountTrackConfig> {
+export class ActiveCPUCountTrack extends BaseCounterTrack {
+  private config?: ActiveCPUCountTrackConfig;
+
   static readonly kind = 'dev.perfetto.Sched.ActiveCPUCount';
 
   constructor(args: NewTrackArgs) {
@@ -87,10 +88,10 @@ export class ActiveCPUCountTrack extends
   }
 
   getSqlSource() {
-    const sourceTable = this.config.cpuType === undefined ?
+    const sourceTable = this.config!.cpuType === undefined ?
         'sched_active_cpu_count' :
         `sched_active_cpu_count_for_core_type(${
-            sqliteString(this.config.cpuType)})`;
+            sqliteString(this.config!.cpuType)})`;
     return `
     select
       ts,
