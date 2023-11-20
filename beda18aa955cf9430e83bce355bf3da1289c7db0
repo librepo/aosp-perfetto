@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "671cf626_e173fdda",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/startup_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-20T20:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff625f20_da4fbc7d",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 28
+      },
+      "revId": "beda18aa955cf9430e83bce355bf3da1289c7db0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f052b8e_e6f2102a",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-17T14:15:19Z",
       "side": 1,
       "message": "Left a comment on the SQL bits: we would need to differentiate between \"activity id\" and \"chrome_startups.id\".",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "beda18aa955cf9430e83bce355bf3da1289c7db0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "900d9c6d_6eacd70a",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/startup_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-20T20:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f052b8e_e6f2102a",
       "range": {
         "startLine": 96,
         "startChar": 0,
