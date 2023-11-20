@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2972b74_6ec835b4",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-20T14:31:15Z",
+      "side": 1,
+      "message": "Please add some comments explaining why you\u0027re doing this.",
+      "range": {
+        "startLine": 197,
+        "startChar": 25,
+        "endLine": 202,
+        "endChar": 69
+      },
+      "revId": "a3290a71adcac2185d59708a87b22c0a50e62376",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
