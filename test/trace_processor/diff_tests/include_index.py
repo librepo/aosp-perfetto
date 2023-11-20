@@ -120,6 +120,7 @@ from diff_tests.tables.tests_sched import TablesSched
 
 sys.path.pop()
 
+
 def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
   parser_tests = [
       *AndroidBugreport(index_path, 'parser/android',
