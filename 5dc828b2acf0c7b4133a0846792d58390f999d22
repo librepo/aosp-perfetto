@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bf963752_be682a4e",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-20T17:46:54Z",
+      "side": 1,
+      "message": "No it\u0027s a straight conversion without the perception based brightness weighting that HSLuv applies. It\u0027s only used for `colorIsLight()`",
+      "parentUuid": "92b34b10_865f450e",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "5dc828b2acf0c7b4133a0846792d58390f999d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5c4fe73_c65b3cfe",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-20T16:31:19Z",
       "side": 1,
       "message": "Do you want to do both here?",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 50
+      },
+      "revId": "5dc828b2acf0c7b4133a0846792d58390f999d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dad71e1b_172a1d59",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-20T17:46:54Z",
+      "side": 1,
+      "message": "Oops, good catch. Left that in from when I was playing around with outlining text.",
+      "parentUuid": "e5c4fe73_c65b3cfe",
       "range": {
         "startLine": 506,
         "startChar": 0,
