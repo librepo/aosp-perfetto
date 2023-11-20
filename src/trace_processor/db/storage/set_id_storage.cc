@@ -32,16 +32,19 @@ namespace {
 using Range = RowMap::Range;
 using SetId = SetIdStorage::SetId;
 
-uint32_t UpperBoundIntrinsic(const SetId* data, SetId id, RowMap::Range range) {
+uint32_t UpperBoundIntrinsic(const SetId* data, SetId id, Range range) {
   if (id >= range.end) {
     return range.end;
   }
-  auto upper =
-      std::upper_bound(data + std::max(range.start, id), data + range.end, id);
-  return static_cast<uint32_t>(std::distance(data, upper));
+  for (uint32_t i = std::max(range.start, id); i < range.end; i++) {
+    if (data[i] > id) {
+      return i;
+    }
+  }
+  return range.end;
 }
 
-uint32_t LowerBoundIntrinsic(const SetId* data, SetId id, RowMap::Range range) {
+uint32_t LowerBoundIntrinsic(const SetId* data, SetId id, Range range) {
   if (data[range.start] == id) {
     return range.start;
   }
@@ -191,9 +194,13 @@ Range SetIdStorage::BinarySearchIntrinsic(FilterOp op,
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
 
   switch (op) {
-    case FilterOp::kEq:
-      return Range(LowerBoundIntrinsic(values_->data(), val, range),
+    case FilterOp::kEq: {
+      if (values_->data()[val] != val) {
+        return Range();
+      }
+      return Range(std::max(val, range.start),
                    UpperBoundIntrinsic(values_->data(), val, range));
+    }
     case FilterOp::kLe: {
       return Range(range.start,
                    UpperBoundIntrinsic(values_->data(), val, range));
