@@ -32,16 +32,19 @@ namespace {
 using Range = RowMap::Range;
 using SetId = SetIdStorage::SetId;
 
-uint32_t UpperBoundIntrinsic(const SetId* data, SetId id, RowMap::Range range) {
+uint32_t UpperBoundIntrinsic(const SetId* data, SetId id, Range range) {
   if (id >= range.end) {
     return range.end;
   }
-  auto upper =
-      std::upper_bound(data + std::max(range.start, id), data + range.end, id);
-  return static_cast<uint32_t>(std::distance(data, upper));
+  for (uint32_t i = range.start; i < range.end; i++) {
+    if (data[i] > id) {
+      return i;
+    }
+  }
+  return range.end;
 }
 
-uint32_t LowerBoundIntrinsic(const SetId* data, SetId id, RowMap::Range range) {
+uint32_t LowerBoundIntrinsic(const SetId* data, SetId id, Range range) {
   if (data[range.start] == id) {
     return range.start;
   }
