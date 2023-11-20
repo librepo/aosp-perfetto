@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47ee8da2_10a06bee",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-20T11:43:14Z",
+      "side": 1,
+      "message": "`fetch`, if you can change it now",
+      "range": {
+        "startLine": 204,
+        "startChar": 3,
+        "endLine": 204,
+        "endChar": 18
+      },
+      "revId": "f031dda5d09db0a83751121a6b9fe492e0f0794b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
