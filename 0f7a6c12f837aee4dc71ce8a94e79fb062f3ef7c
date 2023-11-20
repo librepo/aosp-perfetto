@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecec1d70_c22e5ed2",
+        "filename": "test/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-20T13:13:21Z",
+      "side": 1,
+      "message": "Could you also add a data/chrome/README.md, outlining the nature of this directory and how to work with it?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "0f7a6c12f837aee4dc71ce8a94e79fb062f3ef7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29964fab_86043970",
+        "filename": "test/trace_processor/diff_tests/include_index.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-20T13:13:21Z",
+      "side": 1,
+      "message": "Could you move Chrome tests into a separate list (at least)?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 230,
+        "endChar": 0
+      },
+      "revId": "0f7a6c12f837aee4dc71ce8a94e79fb062f3ef7c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
