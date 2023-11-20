@@ -22,6 +22,30 @@
       },
       "revId": "7c8a7bd9829c0c63948f58aa5f5cbb28e989888e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec8077f_e2a5d386",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-11-20T18:10:03Z",
+      "side": 1,
+      "message": "renamed to add a `window_manager` prefix",
+      "parentUuid": "14341e7f_d2923e77",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 11
+      },
+      "revId": "7c8a7bd9829c0c63948f58aa5f5cbb28e989888e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
