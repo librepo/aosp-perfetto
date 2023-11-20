@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ced894ed_2488d357",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-20T16:31:19Z",
+      "side": 1,
+      "message": "generally great, to minor comments",
+      "revId": "5dc828b2acf0c7b4133a0846792d58390f999d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92b34b10_865f450e",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-20T16:31:19Z",
+      "side": 1,
+      "message": "Is this the same as `hsluvToRgb` from https://github.com/hsluv/hsluv-javascript?",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "5dc828b2acf0c7b4133a0846792d58390f999d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5c4fe73_c65b3cfe",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-20T16:31:19Z",
+      "side": 1,
+      "message": "Do you want to do both here?",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 507,
+        "endChar": 50
+      },
+      "revId": "5dc828b2acf0c7b4133a0846792d58390f999d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
