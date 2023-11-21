@@ -33,6 +33,24 @@
       "message": "So.. no thread time for the first 50ms of tracing? Seems .. unfortunate 😊\n\nShould we call this method during Tracing::Initialize() to ensure we start the countdown early?",
       "revId": "78d1300c58d768955410c7a54ea71534a471e02e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b041e4c_8f5dd688",
+        "filename": "src/base/time.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-11-21T21:53:24Z",
+      "side": 1,
+      "message": "\u003e So.. no thread time for the first 50ms of tracing\nAt least this isn\u0027t a regression as long as we start as early as possible.\n\n\u003e Should we call this method during Tracing::Initialize() to ensure we start the countdown early?\nDone.",
+      "parentUuid": "a713089f_650f4445",
+      "revId": "78d1300c58d768955410c7a54ea71534a471e02e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
