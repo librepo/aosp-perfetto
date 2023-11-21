@@ -284,8 +284,8 @@ class ChromeScrollJankPlugin implements Plugin {
         ls.dur,
         ls.name,
         depth + (
-          (SELECT depth FROM event_latencies
-          WHERE id = ls.parent_id LIMIT 1) * 3) AS depth
+          IFNULL((SELECT depth FROM event_latencies
+          WHERE id = ls.parent_id LIMIT 1), 0) * 3) AS depth
       FROM latency_stages ls;`;
 
     await ctx.engine.query(
