@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80ea4e96_5bbd08bb",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2023-11-21T22:40:39Z",
+      "side": 1,
+      "message": "nit: Do we need to add the word `Severity` to each one?",
+      "range": {
+        "startLine": 167,
+        "startChar": 43,
+        "endLine": 167,
+        "endChar": 51
+      },
+      "revId": "20091e081feaeca00fcafc46c89703e095f54d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2f5653_928c178c",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1388190
+      },
+      "writtenOn": "2023-11-21T22:40:39Z",
+      "side": 1,
+      "message": "nit: explicitly set to unknown",
+      "revId": "20091e081feaeca00fcafc46c89703e095f54d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
