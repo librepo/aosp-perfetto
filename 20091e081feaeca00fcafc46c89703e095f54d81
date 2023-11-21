@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcc3f656_dff9f03f",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-21T23:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df9a5528_86f8a7c1",
+      "range": {
+        "startLine": 167,
+        "startChar": 43,
+        "endLine": 167,
+        "endChar": 51
+      },
+      "revId": "20091e081feaeca00fcafc46c89703e095f54d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df2f5653_928c178c",
@@ -61,6 +85,24 @@
       "writtenOn": "2023-11-21T22:40:39Z",
       "side": 1,
       "message": "nit: explicitly set to unknown",
+      "revId": "20091e081feaeca00fcafc46c89703e095f54d81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8facb73_5acb6c4b",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-21T23:07:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df2f5653_928c178c",
       "revId": "20091e081feaeca00fcafc46c89703e095f54d81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
