@@ -219,12 +219,7 @@ class ChromeSlicesPlugin implements Plugin {
         trackIds: [trackId],
         kind: SLICE_TRACK_KIND,
         track: ({trackKey}) => {
-          const track = GenericSliceTrack.create({
-            engine: ctx.engine,
-            trackKey,
-          });
-          track.config = {sqlTrackId: trackId};
-          return track;
+          return new GenericSliceTrack({engine: ctx.engine, trackKey}, trackId);
         },
       });
     }
