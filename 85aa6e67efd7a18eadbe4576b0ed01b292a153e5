@@ -22,6 +22,30 @@
       },
       "revId": "85aa6e67efd7a18eadbe4576b0ed01b292a153e5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f0d5373_d1d35c30",
+        "filename": "src/websocket_bridge/websocket_bridge.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1086373
+      },
+      "writtenOn": "2023-11-21T13:36:11Z",
+      "side": 1,
+      "message": "The ADB_SERVER_SOCKET environment variable is sourced from the commandline.cpp file in the ADB module of the Android platform. You can find more information about it at the following link: https://android.googlesource.com/platform/packages/modules/adb/+/refs/heads/main/client/commandline.cpp\nThe ADB_SERVER_SOCKET environment variable value, for example, is tcp:localhost:5037 or tcp:10.52.8.53:5037.\nFollow patch set 4, testing that adb_server_socket !\u003d nullptr.",
+      "parentUuid": "ae93899b_579a7977",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "85aa6e67efd7a18eadbe4576b0ed01b292a153e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
