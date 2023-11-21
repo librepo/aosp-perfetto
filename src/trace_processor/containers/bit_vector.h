@@ -23,10 +23,12 @@
 
 #include <algorithm>
 #include <array>
+#include <cstring>
 #include <optional>
 #include <vector>
 
 #include "perfetto/base/logging.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -394,6 +396,13 @@ class BitVector {
     // bits and the cost of the counts vector.
     return BlockCount(n) * Block::kBits + BlockCount(n) * sizeof(uint32_t);
   }
+
+  // Serialize internals of BitVector to proto.
+  void Serialize(protos::pbzero::SerializedColumn::BitVector* msg) const;
+
+  // Deserialize BitVector from proto.
+  void Deserialize(
+      const protos::pbzero::SerializedColumn::BitVector::Decoder& bv_msg);
 
  private:
   friend class internal::BaseIterator;

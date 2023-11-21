@@ -108,6 +108,13 @@ CostEstimatePerRow ArrangementOverlay::EstimateCostPerRow(OverlayOp) const {
   return estimate;
 }
 
+void ArrangementOverlay::Serialize(OverlayProto* msg) const {
+  auto* vector = msg->set_arrangement_overlay()->set_vector();
+  vector->set_size(arrangement_->size());
+  vector->set_data(reinterpret_cast<const uint8_t*>(arrangement_->data()),
+                   sizeof(uint32_t) * arrangement_->size());
+}
+
 }  // namespace overlays
 }  // namespace trace_processor
 }  // namespace perfetto
