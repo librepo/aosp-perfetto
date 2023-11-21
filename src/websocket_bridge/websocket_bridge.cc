@@ -18,6 +18,7 @@
 
 #include <stdint.h>
 
+#include <cstdlib>
 #include <map>
 #include <memory>
 #include <vector>
@@ -71,8 +72,17 @@ void WSBridge::Main(int, char**) {
 #else
   const auto kTracedFamily = base::SockFamily::kUnix;
 #endif
+  const char* kAdbServerSocket = std::getenv("ADB_SERVER_SOCKET");
+  if (kAdbServerSocket == nullptr) {
+      kAdbServerSocket = "127.0.0.1:5037";
+  } else {
+      kAdbServerSocket =  strchr(kAdbServerSocket, ':');
+      PERFETTO_CHECK(kAdbServerSocket == nullptr);
+      kAdbServerSocket++;
+  }
+  PERFETTO_LOG("[WSBridge] adb server socket is:%s", kAdbServerSocket);
   endpoints_.push_back({"/traced", GetConsumerSocket(), kTracedFamily});
-  endpoints_.push_back({"/adb", "127.0.0.1:5037", base::SockFamily::kInet});
+  endpoints_.push_back({"/adb", kAdbServerSocket, base::SockFamily::kInet});
 
   base::HttpServer srv(&task_runner_, this);
   srv.AddAllowedOrigin("http://localhost:10000");
