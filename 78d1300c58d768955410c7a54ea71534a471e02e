@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "78d1300c58d768955410c7a54ea71534a471e02e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a713089f_650f4445",
+        "filename": "src/base/time.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-11-21T21:01:21Z",
+      "side": 1,
+      "message": "So.. no thread time for the first 50ms of tracing? Seems .. unfortunate 😊\n\nShould we call this method during Tracing::Initialize() to ensure we start the countdown early?",
+      "revId": "78d1300c58d768955410c7a54ea71534a471e02e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
