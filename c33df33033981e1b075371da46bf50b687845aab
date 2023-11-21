@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9949c269_07d8fa57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2023-11-21T06:03:04Z",
+      "side": 1,
+      "message": "Ah, merge conflicts. Moving forward in https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2840295",
+      "revId": "c33df33033981e1b075371da46bf50b687845aab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
