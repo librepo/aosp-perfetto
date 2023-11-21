@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09bf520d_911504c3",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-21T10:17:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bf963752_be682a4e",
+      "range": {
+        "startLine": 240,
+        "startChar": 0,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "5dc828b2acf0c7b4133a0846792d58390f999d22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5c4fe73_c65b3cfe",
