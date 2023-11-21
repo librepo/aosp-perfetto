@@ -212,6 +212,7 @@ ACTUAL_FRAME_TIMELINE_SLICE_TABLE = Table(
         C('on_time_finish', CppInt32()),
         C('gpu_composition', CppInt32()),
         C('jank_type', CppString()),
+        C('jank_severity_type', CppString()),
         C('prediction_type', CppString()),
         C('jank_tag', CppString()),
     ],
@@ -228,6 +229,7 @@ ACTUAL_FRAME_TIMELINE_SLICE_TABLE = Table(
             'on_time_finish': '''''',
             'gpu_composition': '''''',
             'jank_type': '''''',
+            'jank_severity_type': '''''',
             'prediction_type': '''''',
             'jank_tag': ''''''
         }))
