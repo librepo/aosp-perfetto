@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae93899b_579a7977",
+        "filename": "src/websocket_bridge/websocket_bridge.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-11-21T13:19:20Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t understand this logic. Can you please comment on what the expected input and output here is.\n\nSpecfically, why are we testing that adb_server_socket \u003d\u003d nullptr and then incrementing that pointer? Seems a bit weird.",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "85aa6e67efd7a18eadbe4576b0ed01b292a153e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
