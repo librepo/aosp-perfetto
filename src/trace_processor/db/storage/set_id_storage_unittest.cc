@@ -36,6 +36,16 @@ TEST(SetIdStorageUnittest, SearchEqSimple) {
   ASSERT_EQ(range.end, 6u);
 }
 
+TEST(SetIdStorageUnittest, SearchEqFalse) {
+  std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
+  SetIdStorage storage(&storage_data);
+
+  Range range = storage.Search(FilterOp::kEq, SqlValue::Long(5), Range(4, 10))
+                    .TakeIfRange();
+
+  ASSERT_EQ(range.size(), 0u);
+}
+
 TEST(SetIdStorageUnittest, SearchEqOnRangeBoundary) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
@@ -110,6 +120,21 @@ TEST(SetIdStorageUnittest, SearchGt) {
                     .TakeIfRange();
   ASSERT_EQ(range.start, 9u);
   ASSERT_EQ(range.end, 10u);
+}
+
+TEST(SetIdStorageUnittest, IndexSearchEqFalse) {
+  std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
+  SetIdStorage storage(&storage_data);
+
+  // {0, 3, 3, 6, 9, 9, 0, 3}
+  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kEq, SqlValue::Long(5),
+                                  indices.data(), 8, false)
+                     .TakeIfBitVector();
+
+  ASSERT_EQ(bv.CountSetBits(), 0u);
 }
 
 TEST(SetIdStorageUnittest, IndexSearchEqSimple) {
