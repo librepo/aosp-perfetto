@@ -16,6 +16,230 @@
       "message": "Hi Primiano and Daniele,\n\nCan I have your review of this change? Thanks.",
       "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b3890d_4ab440d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "Few comments but looks quite good.\nTo be honest the only thing I am wondering if we should really add the boilerplate in TracignServiceImpl to derive a small MachineID from the hash, or just not bother and always emit extra 3 bytes per packet coming from a guest.\n\nThe downside is that the map that you have in TracingServiceImpl is doomed to grow unbounded. Practically is not a problem (probably) because we are not going to see too many hosts within the lifetime of traced.\n\nBut also I feel that having the raw machine ID in the trace could be useful for debugging.\n\nMaybe I would do that (i.e. only use RawMachineID even at the TracePacket level) and leave this as an optimization for the future if we really need it\n\nDaniele: thoguhts on this?",
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f743760d_d747054b",
+        "filename": "include/perfetto/ext/tracing/core/basic_types.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "Can you add:\n\nUnlike base::RawMachineId (Which is a hash of bootid/hostname), MachineID is a counter (aimed at minimizing the size of the vaint) and is only unique within the context of a tracing session, is not guaranteed to be unique across two tracing sessions from the same machine.",
+      "range": {
+        "startLine": 101,
+        "startChar": 57,
+        "endLine": 101,
+        "endChar": 58
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65bc89b_1d954ad6",
+        "filename": "protos/perfetto/ipc/wire_protocol.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "can you add a comment explain how this hint looks like in practice?\nIs this the boot id or hostname?",
+      "range": {
+        "startLine": 79,
+        "startChar": 63,
+        "endLine": 79,
+        "endChar": 64
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f98870ba_f593f2f0",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "+ by the tracing service",
+      "range": {
+        "startLine": 328,
+        "startChar": 24,
+        "endLine": 328,
+        "endChar": 26
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d322bd_42c71c2f",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "this function seems a partial duplication of what MakeSockAddr and GetSockAddr.\nCan\u0027t this be done with a union of\n\n- start with the sockaddr\n- Call MakeSockAddr(GetSockFamily(sockname), sockname)\n- That will return a SockaddrAny (which is a wrapper around struct sockaddr)\n- Now you can call GetSockAddr on it\n\nThe only change needed is that today GetSockAddr operates on a UnixSocketRaw, but that can be easily fixed splitting the upper part of GetSockAddr (which calls getsockname) from the rest that does the stringification.\n\nI\u0027d do that rather than having an extra piece of code to maintain separately",
+      "range": {
+        "startLine": 739,
+        "startChar": 12,
+        "endLine": 739,
+        "endChar": 27
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdbed387_24a2e7e0",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "here i\u0027d just do:\n\n```\nbase::Hasher hasher;\nhasher.Update(key);\nuint64_t digest \u003d hasher.digest();\ndigest \u003d digest ? digest : 1\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4624ecb1_423f2d1f",
+        "filename": "src/ipc/host_impl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "do we need optional here? Can\u0027t we just use the empty string as no-hint?",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 17
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c27d931f_38b6d52f",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "do you need to distinguish empty vs null? if not drop the optional",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 26
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29e2bb78_aa3c2d09",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "note: on android this will not work because getutent (or any variant with the x) just returns nullptr:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/bionic/utmp.cpp;l\u003d37?q\u003dgetutent%20f:bionic%20f:%5C.c\n\n\nTHe internet suggests that one of the easy ways to get the uptime in absolute numbers is to stat `/proc` or `/dev` and look at the time there",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0990a47_6e0dffaf",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 3849,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-22T12:58:09Z",
+      "side": 1,
+      "message": "you don\u0027t need to do a find+insert.\nJust insert() does that for you.\nI think this can be just\n\n```\nauto it_and_inserted \u003d machine_id_map_.insert(raw_machine_id, 0);\nif (it_and_inserted.second) {\n  // The entry has been just added now. Fix the 0\n  *it_and_inserted.first \u003d ++last_machine_id_;\n} else {\n  // The entry exists already.\n  DCHECK(it_and_inserted.first !\u003d 0)\n}\n\nreturn *it_and_inserted.first;\n```",
+      "range": {
+        "startLine": 3842,
+        "startChar": 0,
+        "endLine": 3849,
+        "endChar": 25
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
