@@ -33,6 +33,24 @@
       "message": "https://screenshot.googleplex.com/3NadEdt6KY3fkn3",
       "revId": "2bd393c4804dbe4c8c11117a948e9b0a7ed5dabd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e5b3b0_4130d228",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-11-22T20:06:52Z",
+      "side": 1,
+      "message": "Very nice!\n\nOne suggestion: could we flip the order from the query-error to error-query? Queries are often multi-line and the error is the first thing you are probably interested in (and it\u0027s a bit hard to spot it quickly when the query is lengthy).",
+      "parentUuid": "afa297c3_161e3a01",
+      "revId": "2bd393c4804dbe4c8c11117a948e9b0a7ed5dabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
