@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2f2c3e1_6ae5ec1f",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-22T19:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8f1bf9a_a1514087",
+      "range": {
+        "startLine": 301,
+        "startChar": 31,
+        "endLine": 302,
+        "endChar": 75
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0021cb3_c17fb4d0",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-22T11:15:41Z",
       "side": 1,
       "message": "Here and below - add an inline comment (like /* word */) for what is hiding under |jank_severity_type_ids_[0]| and 1.",
+      "range": {
+        "startLine": 305,
+        "startChar": 12,
+        "endLine": 305,
+        "endChar": 38
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566762c1_c1e6796a",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-22T19:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0021cb3_c17fb4d0",
       "range": {
         "startLine": 305,
         "startChar": 12,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "776462b2_a4e35b96",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-22T19:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64650ab5_6a2f44ea",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 3
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8132eca_c24c1a04",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "328f6d59_9a80e62f",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-22T19:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8132eca_c24c1a04",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 26
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f191b51_eeff602b",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-11-22T11:15:41Z",
       "side": 1,
       "message": "Please, if you are already here, add a comments to those columns.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 30
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30c0abda_de2dea3d",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-22T19:22:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f191b51_eeff602b",
       "range": {
         "startLine": 224,
         "startChar": 0,
