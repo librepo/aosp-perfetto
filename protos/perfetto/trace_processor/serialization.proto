@@ -47,8 +47,8 @@ message SerializedColumn {
 
   // Schema used to store a serialized |BitVector|.
   message BitVector {
-    optional bytes words = 1;
-    optional bytes counts = 2;
+    optional Vector words = 1;
+    optional Vector counts = 2;
     optional uint32 size = 3;
   }
   // A schema for serialization of any of the descendants of

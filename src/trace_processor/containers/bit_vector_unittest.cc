@@ -19,6 +19,8 @@
 #include <bitset>
 #include <random>
 
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector_iterators.h"
 #include "test/gtest_and_gmock.h"
 
@@ -718,6 +720,38 @@ TEST(BitVectorUnittest, QueryStressTest) {
     set_it.Next();
   }
   ASSERT_FALSE(set_it);
+}
+
+TEST(BitVectorUnittest, SerializeSimple) {
+  BitVector bv{1, 0, 1, 0, 1, 0, 1};
+  protozero::HeapBuffered<protos::pbzero::SerializedColumn::BitVector> msg;
+  bv.Serialize(msg.get());
+  auto buffer = msg.SerializeAsArray();
+
+  protos::pbzero::SerializedColumn::BitVector::Decoder dec(buffer.data(),
+                                                           buffer.size());
+  ASSERT_EQ(dec.size(), 7u);
+}
+
+TEST(BitVectorUnittest, SerializeDeserializeSimple) {
+  BitVector bv = BitVector::Range(1, 9, [](uint32_t t) { return t % 3 == 0; });
+
+  protozero::HeapBuffered<protos::pbzero::SerializedColumn::BitVector> msg;
+  bv.Serialize(msg.get());
+  auto buffer = msg.SerializeAsArray();
+
+  protos::pbzero::SerializedColumn::BitVector::Decoder dec(buffer.data(),
+                                                           buffer.size());
+
+  BitVector des;
+  des.Deserialize(dec);
+
+  ASSERT_EQ(des.size(), 9u);
+  ASSERT_FALSE(des.IsSet(0));
+  ASSERT_EQ(des.CountSetBits(), 2u);
+
+  ASSERT_TRUE(des.IsSet(3));
+  ASSERT_TRUE(des.IsSet(6));
 }
 
 }  // namespace
