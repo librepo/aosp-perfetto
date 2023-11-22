@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {duration, time} from '../base/time';
-import {Color} from '../common/colorizer';
+import {ColorPack} from '../common/colorizer';
 
 export interface Slice {
   // These properties are updated only once per query result when the Slice
@@ -42,6 +42,6 @@ export interface Slice {
   // These can be changed by the Impl.
   title: string;
   subTitle: string;
-  baseColor: Color;
-  color: Color;
+  color: ColorPack;
+  isHighlighted: boolean;
 }
