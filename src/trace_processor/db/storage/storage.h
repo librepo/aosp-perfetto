@@ -17,6 +17,7 @@
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_STORAGE_H_
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -25,7 +26,8 @@ namespace perfetto {
 
 namespace protos::pbzero {
 class SerializedColumn_Storage;
-}
+class SerializedColumn_Storage_Decoder;
+}  // namespace protos::pbzero
 
 namespace trace_processor {
 namespace storage {
@@ -34,6 +36,7 @@ namespace storage {
 class Storage {
  public:
   using StorageProto = protos::pbzero::SerializedColumn_Storage;
+  using StorageProtoDecoder = protos::pbzero::SerializedColumn_Storage_Decoder;
 
   virtual ~Storage();
 
@@ -63,6 +66,10 @@ class Storage {
 
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;
+
+  // Deserializes storage data to proto format. Overrides the previous state of
+  // the storage.
+  virtual void Deserialize(const StorageProtoDecoder&) = 0;
 
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;
