@@ -129,7 +129,7 @@ export class AggregationPanel implements
           m('.state',
             {
               style: {
-                background: `hsl(${color.h},${color.s}%,${color.l}%)`,
+                background: color.primary.cssString,
                 color: `${textColor}`,
                 width: `${width}%`,
               },
