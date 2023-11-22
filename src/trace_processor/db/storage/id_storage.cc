@@ -230,6 +230,14 @@ void IdStorage::Serialize(StorageProto* storage) const {
   id_storage->set_size(size_);
 }
 
+void IdStorage::Deserialize(const StorageProtoDecoder& decoder) {
+  PERFETTO_CHECK(decoder.has_id_storage());
+
+  protos::pbzero::SerializedColumn::Storage::IdStorage::Decoder
+      id_storage_decoder(decoder.id_storage());
+  size_ = id_storage_decoder.size();
+}
+
 }  // namespace storage
 }  // namespace trace_processor
 }  // namespace perfetto

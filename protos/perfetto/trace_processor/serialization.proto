@@ -84,7 +84,7 @@ message SerializedColumn {
 
     // A schema for serialization of |storage::IdStorage|.
     message IdStorage {
-      optional uint64 size = 1;
+      optional uint32 size = 1;
     }
 
     // A schema for serialization of |storage::Numeric|.

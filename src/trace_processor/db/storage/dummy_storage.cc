@@ -49,6 +49,10 @@ void DummyStorage::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 
+void DummyStorage::Deserialize(const StorageProtoDecoder&) {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
 }  // namespace storage
 }  // namespace trace_processor
 }  // namespace perfetto

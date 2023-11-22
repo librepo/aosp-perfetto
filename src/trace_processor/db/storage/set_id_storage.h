@@ -52,6 +52,10 @@ class SetIdStorage final : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  void Deserialize(const StorageProtoDecoder&) override {
+    PERFETTO_FATAL("Not implemented");
+  }
+
   uint32_t size() const override {
     return static_cast<uint32_t>(values_->size());
   }
