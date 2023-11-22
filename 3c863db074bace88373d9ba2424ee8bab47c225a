@@ -22,6 +22,30 @@
       },
       "revId": "3c863db074bace88373d9ba2424ee8bab47c225a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21cfb5d5_11d77d8b",
+        "filename": "src/websocket_bridge/websocket_bridge.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1086373
+      },
+      "writtenOn": "2023-11-22T02:05:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "83ea68e8_592d95c0",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 89,
+        "endChar": 77
+      },
+      "revId": "3c863db074bace88373d9ba2424ee8bab47c225a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
