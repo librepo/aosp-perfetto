@@ -12,13 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  getColorForSlice,
-} from '../../common/colorizer';
 import {globals} from '../../frontend/globals';
 import {
+  NamedSliceRow,
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
+import {Slice} from '../../frontend/slice';
 import {NewTrackArgs} from '../../frontend/track';
 import {PrimaryTrackSortKey} from '../../public';
 import {
@@ -33,7 +32,7 @@ import {
   ScrollJankPluginState,
   ScrollJankTracks as DecideTracksResult,
 } from './index';
-import {DEEP_RED_COLOR, RED_COLOR} from './jank_colors';
+import {JANK_COLOR} from './jank_colors';
 
 export const JANKY_LATENCY_NAME = 'Janky EventLatency';
 
@@ -80,17 +79,14 @@ export class EventLatencyTrack extends
     };
   }
 
-  // TODO(stevegolton): The janky event color should be assigned in rowToSlice.
-  // For example:
-
-  // rowToSlice(row: NamedSliceRow): Slice {
-  //   const baseSlice = super.rowToSlice(row);
-  //   if (baseSlice.title === JANKY_LATENCY_NAME) {
-  //     return {...baseSlice, baseColor: RED_COLOR};
-  //   } else {
-  //     return baseSlice;
-  //   }
-  // }
+  rowToSlice(row: NamedSliceRow): Slice {
+    const baseSlice = super.rowToSlice(row);
+    if (baseSlice.title === JANKY_LATENCY_NAME) {
+      return {...baseSlice, color: JANK_COLOR};
+    } else {
+      return baseSlice;
+    }
+  }
 
   onUpdatedSlices(slices: EventLatencyTrackTypes['slice'][]) {
     for (const slice of slices) {
@@ -101,16 +97,7 @@ export class EventLatencyTrack extends
 
       const highlighted = globals.state.highlightedSliceId === slice.id;
       const hasFocus = highlighted || isSelected;
-
-      if (slice.title === JANKY_LATENCY_NAME) {
-        if (hasFocus) {
-          slice.baseColor = DEEP_RED_COLOR;
-        } else {
-          slice.baseColor = RED_COLOR;
-        }
-      } else {
-        slice.baseColor = getColorForSlice(slice.title, hasFocus);
-      }
+      slice.isHighlighted = !!hasFocus;
     }
     super.onUpdatedSlices(slices);
   }
