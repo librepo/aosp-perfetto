@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b26d6b0_34261c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-22T09:42:42Z",
+      "side": 1,
+      "message": "Hi Primiano and Daniele,\n\nCan I have your review of this change? Thanks.",
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -74,6 +74,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d77064f9_d710a4e6",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-22T09:42:42Z",
+      "side": 1,
+      "message": "Renamed to base::RawMachineID.",
+      "parentUuid": "43143249_d28cb6c9",
+      "range": {
+        "startLine": 35,
+        "startChar": 38,
+        "endLine": 35,
+        "endChar": 39
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f18af0e7_824b2fe3",
         "filename": "include/perfetto/ext/ipc/client_info.h",
         "patchSetId": 10
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "Ah, this comment needs an update since it\u0027s now a hash.",
       "parentUuid": "c3960278_752bf9bb",
+      "range": {
+        "startLine": 61,
+        "startChar": 34,
+        "endLine": 61,
+        "endChar": 35
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd1733da_4515925f",
+        "filename": "include/perfetto/ext/ipc/client_info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-22T09:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6278aae7_9e0f2fec",
       "range": {
         "startLine": 61,
         "startChar": 34,
@@ -393,6 +441,30 @@
       "side": 1,
       "message": "This map is moved to the core service (tracing_service_impl.cc). The downside is that ClientIdeitity and ClientInfo now carries base::MachineIDHash, which is less obvious for the readers of this code to reason about what this \"hash\" is and how to generate it (from HostImpl). I chose to use the full uint64_t from base:Hasher since copying a uint64_t isn\u0027t much more expensive than copying an uint32_t.",
       "parentUuid": "f900e39d_e2adbc7d",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "912654111fc28f13dd4cc18f56fec157b480ef29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d97f102_f9d0df62",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-22T09:42:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76add61_88c17e66",
       "range": {
         "startLine": 55,
         "startChar": 0,
