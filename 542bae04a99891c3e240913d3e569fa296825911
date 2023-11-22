@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8f1bf9a_a1514087",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-22T11:15:41Z",
+      "side": 1,
+      "message": "Add this as a note:\n// parse jank severity type\n// NOTE: Older traces don\u0027t have this field. If JANK_NONE use |severity_type| \"None\", and is not present, use \"Unknown\".",
+      "range": {
+        "startLine": 301,
+        "startChar": 31,
+        "endLine": 302,
+        "endChar": 75
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0021cb3_c17fb4d0",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-22T11:15:41Z",
+      "side": 1,
+      "message": "Here and below - add an inline comment (like /* word */) for what is hiding under |jank_severity_type_ids_[0]| and 1.",
+      "range": {
+        "startLine": 305,
+        "startChar": 12,
+        "endLine": 305,
+        "endChar": 38
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64650ab5_6a2f44ea",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-22T11:15:41Z",
+      "side": 1,
+      "message": "I would refactor all of it into\n```suggestion\n  if (event.has_jank_severity_type()) {\n    actual_row.jank_severity_type \u003d jank_severity_type_ids_[static_cast\u003csize_t\u003e(\n        event.jank_severity_type())];\n  } else {\n  // Here you add a note about older traces from above\n  actual_row.jank_severity_type \u003d \n      (event.jank_type() \u003d\u003d FrameTimelineEvent::JANK_NONE)\n          ? jank_severity_type_ids_[1]\n          : jank_severity_type_ids_[0];\n  }\n```",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 3
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8132eca_c24c1a04",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-22T11:15:41Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 518,
+        "startChar": 0,
+        "endLine": 530,
+        "endChar": 26
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f191b51_eeff602b",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-22T11:15:41Z",
+      "side": 1,
+      "message": "Please, if you are already here, add a comments to those columns.",
+      "range": {
+        "startLine": 224,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 30
+      },
+      "revId": "542bae04a99891c3e240913d3e569fa296825911",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
