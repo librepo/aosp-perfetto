@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65710bb1_c4b50ad4",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-22T15:07:35Z",
+      "side": 1,
+      "message": "Question: why are we storing `size` separately?\n\nWhen you read you have to know the type, so just looking at `data.size()` should tell us everything, right?",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715e605d_3de53aa6",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-22T15:07:35Z",
+      "side": 1,
+      "message": "if `counts_` is empty, we can skip this. It should save some bytes.",
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d928a55_0e9d3661",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-22T15:07:35Z",
+      "side": 1,
+      "message": "if `words_` is empty, we can skip this. It should save some bytes.",
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58be4da9_bbfdd638",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-22T15:07:35Z",
+      "side": 1,
+      "message": "I think the expanded version {0,0,0,1,0,0,1,0,0} would be easier to read",
+      "range": {
+        "startLine": 737,
+        "startChar": 17,
+        "endLine": 737,
+        "endChar": 78
+      },
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bfc2122_b9b14a0c",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-22T15:07:35Z",
+      "side": 1,
+      "message": "Can we convert `des` to a std::vector and check with `EXPECT_THAT(..., ElementsAre())` that the elements are the same as above?\n\nI think it would be easier to read",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 755,
+        "endChar": 0
+      },
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04bc77fc_ee2fe79b",
+        "filename": "src/trace_processor/db/overlays/arrangement_overlay.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-22T15:07:35Z",
+      "side": 1,
+      "message": "if `arrangement_` is empty, we can skip this (possibly the whole message). It should save some bytes.",
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
