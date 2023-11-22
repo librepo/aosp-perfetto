@@ -41,14 +41,14 @@ message SerializedTraceProcessorPacket {
 message SerializedColumn {
   // Schema used to store a serialized vector of data.
   message Vector {
-    optional uint64 size = 1;
+    optional uint32 size = 1;
     optional bytes data = 2;
   }
 
   // Schema used to store a serialized |BitVector|.
   message BitVector {
-    optional bytes words = 1;
-    optional bytes counts = 2;
+    optional Vector words = 1;
+    optional Vector counts = 2;
     optional uint32 size = 3;
   }
   // A schema for serialization of any of the descendants of
