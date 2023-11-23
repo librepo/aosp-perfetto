@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61144f33_5cc5dffc",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-23T20:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99422172_2ed642ae",
+      "range": {
+        "startLine": 310,
+        "startChar": 45,
+        "endLine": 310,
+        "endChar": 49
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccba2c94_ec04ce61",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-11-23T11:02:06Z",
       "side": 1,
       "message": "Unknown",
+      "range": {
+        "startLine": 311,
+        "startChar": 45,
+        "endLine": 311,
+        "endChar": 52
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b03c22f2_759489c5",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-23T20:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccba2c94_ec04ce61",
       "range": {
         "startLine": 311,
         "startChar": 45,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81b6e702_7f277f19",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-23T20:37:28Z",
+      "side": 1,
+      "message": "i\u0027m confused, why not add documentation for the table description?",
+      "parentUuid": "9872a099_1dc0c690",
+      "range": {
+        "startLine": 194,
+        "startChar": 74,
+        "endLine": 194,
+        "endChar": 75
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "562ffa83_2d7ff1c6",
         "filename": "src/trace_processor/tables/slice_tables.py",
         "patchSetId": 5
@@ -83,6 +155,30 @@
       "writtenOn": "2023-11-23T11:02:06Z",
       "side": 1,
       "message": "Please capitalise the first word and add a period at the end - this will be used in documentation of this table. \nHere and below",
+      "range": {
+        "startLine": 200,
+        "startChar": 17,
+        "endLine": 200,
+        "endChar": 24
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7d5b6cd_7e1ea8a9",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-23T20:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "562ffa83_2d7ff1c6",
       "range": {
         "startLine": 200,
         "startChar": 17,
@@ -139,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f01d7a61_f53f5ff8",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-23T20:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3d95f7d_0c514964",
+      "range": {
+        "startLine": 259,
+        "startChar": 62,
+        "endLine": 259,
+        "endChar": 64
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45ddb0f7_9742d2e7",
@@ -152,6 +272,30 @@
       "writtenOn": "2023-11-23T11:02:06Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 16,
+        "startChar": 28,
+        "endLine": 16,
+        "endChar": 34
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640242ea_f4dc8ca4",
+        "filename": "test/trace_processor/diff_tests/parser/graphics/actual_frame_timeline_events_test.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-23T20:37:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45ddb0f7_9742d2e7",
       "range": {
         "startLine": 16,
         "startChar": 28,
