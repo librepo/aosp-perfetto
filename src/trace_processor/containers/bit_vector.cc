@@ -18,6 +18,7 @@
 
 #include <limits>
 
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector_iterators.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
@@ -327,6 +328,47 @@ BitVector BitVector::IntersectRange(uint32_t range_start,
   }
 
   return std::move(builder).Build();
+}
+
+void BitVector::Serialize(
+    protos::pbzero::SerializedColumn::BitVector* msg) const {
+  msg->set_size(size_);
+  if (!counts_.empty()) {
+    auto* counts_msg = msg->set_counts();
+    counts_msg->set_size(static_cast<uint32_t>(counts_.size()));
+    counts_msg->set_data(reinterpret_cast<const uint8_t*>(counts_.data()),
+                         sizeof(uint32_t) * counts_.size());
+  }
+  if (!words_.empty()) {
+    auto* words_msg = msg->set_words();
+    words_msg->set_size(static_cast<uint32_t>(words_.size()));
+    words_msg->set_data(reinterpret_cast<const uint8_t*>(words_.data()),
+                        sizeof(uint64_t) * words_.size());
+  }
+}
+
+// Deserialize BitVector from proto.
+void BitVector::Deserialize(
+    const protos::pbzero::SerializedColumn::BitVector::Decoder& bv_msg) {
+  size_ = bv_msg.size();
+  if (bv_msg.has_counts()) {
+    protos::pbzero::SerializedColumn::Vector::Decoder counts_msg(
+        bv_msg.counts());
+    counts_.resize(static_cast<size_t>(counts_msg.size()));
+    memcpy(counts_.data(), counts_msg.data().data,
+           counts_msg.size() * sizeof(uint32_t));
+  } else {
+    counts_.clear();
+  }
+
+  if (bv_msg.has_words()) {
+    protos::pbzero::SerializedColumn::Vector::Decoder words_msg(bv_msg.words());
+    words_.resize(static_cast<size_t>(words_msg.size()));
+    memcpy(words_.data(), words_msg.data().data,
+           words_msg.size() * sizeof(uint32_t));
+  } else {
+    words_.clear();
+  }
 }
 
 }  // namespace trace_processor
