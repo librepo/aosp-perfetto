@@ -212,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab496f06_1e6dfc60",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-23T16:04:21Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "42b11855_ee5655e6",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 755,
+        "endChar": 0
+      },
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04bc77fc_ee2fe79b",
