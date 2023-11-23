@@ -29,7 +29,9 @@ namespace overlays {
 class ArrangementOverlay : public StorageOverlay {
  public:
   explicit ArrangementOverlay(const std::vector<uint32_t>* arrangement)
-      : arrangement_(std::move(arrangement)) {}
+      : arrangement_(std::move(arrangement)) {
+    PERFETTO_DCHECK(!arrangement->empty());
+  }
 
   StorageRange MapToStorageRange(TableRange) const override;
 
@@ -47,6 +49,8 @@ class ArrangementOverlay : public StorageOverlay {
   BitVector IndexSearch(OverlayOp, const TableIndexVector&) const override;
 
   CostEstimatePerRow EstimateCostPerRow(OverlayOp) const override;
+
+  void Serialize(OverlayProto*) const override;
 
  private:
   const std::vector<uint32_t>* arrangement_;
