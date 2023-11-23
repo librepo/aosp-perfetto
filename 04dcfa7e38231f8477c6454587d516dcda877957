@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "717aff56_873319aa",
+        "filename": "protos/perfetto/trace_processor/serialization.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-23T14:15:24Z",
+      "side": 1,
+      "message": "I agree. I\u0027ll change it in followup CL.",
+      "parentUuid": "65710bb1_c4b50ad4",
+      "range": {
+        "startLine": 44,
+        "startChar": 20,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "715e605d_3de53aa6",
@@ -37,6 +61,24 @@
       "writtenOn": "2023-11-22T15:07:35Z",
       "side": 1,
       "message": "if `counts_` is empty, we can skip this. It should save some bytes.",
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4261b5f_5465a75d",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-23T14:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "715e605d_3de53aa6",
       "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +100,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75558334_660d0a67",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-23T14:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d928a55_0e9d3661",
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58be4da9_bbfdd638",
@@ -71,6 +131,30 @@
       "writtenOn": "2023-11-22T15:07:35Z",
       "side": 1,
       "message": "I think the expanded version {0,0,0,1,0,0,1,0,0} would be easier to read",
+      "range": {
+        "startLine": 737,
+        "startChar": 17,
+        "endLine": 737,
+        "endChar": 78
+      },
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bae9908_a06e28e1",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-23T14:15:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58be4da9_bbfdd638",
       "range": {
         "startLine": 737,
         "startChar": 17,
@@ -104,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b11855_ee5655e6",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-23T14:15:24Z",
+      "side": 1,
+      "message": "There is no functionality like (BitVector -\u003e std::vector\u003cbool\u003e)this for BitVector yet and I don\u0027t think implementing it is worth it.",
+      "parentUuid": "4bfc2122_b9b14a0c",
+      "range": {
+        "startLine": 749,
+        "startChar": 0,
+        "endLine": 755,
+        "endChar": 0
+      },
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04bc77fc_ee2fe79b",
@@ -117,6 +225,24 @@
       "writtenOn": "2023-11-22T15:07:35Z",
       "side": 1,
       "message": "if `arrangement_` is empty, we can skip this (possibly the whole message). It should save some bytes.",
+      "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d16562ad_7cb34c0f",
+        "filename": "src/trace_processor/db/overlays/arrangement_overlay.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-23T14:15:24Z",
+      "side": 1,
+      "message": "Arrangement should not be empty though. If it\u0027s empty something went wrong. I\u0027ll add a dcheck",
+      "parentUuid": "04bc77fc_ee2fe79b",
       "revId": "04dcfa7e38231f8477c6454587d516dcda877957",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
