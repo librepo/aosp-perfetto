@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e520620c_17d9adf2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-23T09:00:10Z",
+      "side": 1,
+      "message": "Also note the type of RawMachineID is uint64_t since it\u0027s hashed using base::Hasher. We need to reduce the size to uint32_t (e.g. folding in halves and XOR them?). This increases the chance of collision (but maybe it\u0027s not of much concern and we\u0027ll bump into other limits before needing to worry about collisions).\n\nEmitting RawMachineID sounds a good to me. It\u0027s easier to reason about the code if we don\u0027t need the boot ID (string) \u003d\u003e hashed RawMachineID \u003d\u003e counter MachineID. For host trace packets. If trace packet size is really a concern, we can let TracingService emit the mapping.",
+      "parentUuid": "73b3890d_4ab440d6",
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bbccf8d2_e37978d5",
@@ -198,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f5bb206_67cfe399",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-23T09:00:10Z",
+      "side": 1,
+      "message": "Similarly, should we handle the case that some input happens to hash to 1 to avoid the collision? Or we just ignore this small possibility?",
+      "parentUuid": "fdbed387_24a2e7e0",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 21
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4624ecb1_423f2d1f",
         "filename": "src/ipc/host_impl.h",
         "patchSetId": 14
@@ -278,6 +320,30 @@
       "writtenOn": "2023-11-22T12:58:09Z",
       "side": 1,
       "message": "note: on android this will not work because getutent (or any variant with the x) just returns nullptr:\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:bionic/libc/bionic/utmp.cpp;l\u003d37?q\u003dgetutent%20f:bionic%20f:%5C.c\n\n\nTHe internet suggests that one of the easy ways to get the uptime in absolute numbers is to stat `/proc` or `/dev` and look at the time there",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 44
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fae706a_10210e32",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-23T09:00:10Z",
+      "side": 1,
+      "message": "Android will not fallback to this path and will use /proc/sys/kernel/random/boot_id unless access to the kernel boot ID is disallowed.\n\nThis path is designed for non-Linux Posix OSes (i.e. Mac). But it\u0027s a good idea by using the birth time of /dev (procfs isn\u0027t available on Mac, and I found that /proc doesn\u0027t necessarily have birth time). Also there isn\u0027t a standard way getting birth time from inodes: linux uses statx, and Mac uses stat64.",
+      "parentUuid": "29e2bb78_aa3c2d09",
       "range": {
         "startLine": 156,
         "startChar": 0,
