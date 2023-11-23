@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ab5d321_d34b2fd1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-11-23T18:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bcfd0d5_62921ffd",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7f4ff82_7ca2fda8",
@@ -55,6 +79,24 @@
       "side": 1,
       "message": "Is it a problem in practice?\n\ni.e. assuming the writes to uint64_t are atomic (it\u0027s an assumption, but we could use relaxed atomics if we don\u0027t think that always holds), then the values in the static vars should remain \"valid\", right?\n\n(e.g. if there are races between tsc_initial and perf_counter_initial, they should be for storing very similar numbers)",
       "parentUuid": "a7f4ff82_7ca2fda8",
+      "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d5d11f2_38bc4a7e",
+        "filename": "src/base/time.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-11-23T18:48:26Z",
+      "side": 1,
+      "message": "I think 2 threads racing to write tsc_ticks_per_second isn\u0027t a problem, since we\u0027ll always end up with a valid value. I added a comment.\nAny thread reading a non zero value should also be correct.\nWe can at least use std::atomic to ensure reads/writes themselves are atomic.",
+      "parentUuid": "208345f6_a6b0ca92",
       "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
