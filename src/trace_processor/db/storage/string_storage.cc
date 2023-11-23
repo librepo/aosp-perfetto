@@ -480,8 +480,7 @@ void StringStorage::Sort(uint32_t* indices, uint32_t indices_size) const {
             });
 }
 
-void StringStorage::Serialize(
-    protos::pbzero::SerializedColumn::Storage* msg) const {
+void StringStorage::Serialize(StorageProto* msg) const {
   auto* string_storage = msg->set_string_storage();
   string_storage->set_is_sorted(is_sorted_);
 
