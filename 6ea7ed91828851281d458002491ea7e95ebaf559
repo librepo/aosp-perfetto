@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcfd0d5_62921ffd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-23T15:29:08Z",
+      "side": 1,
+      "message": "GetThreadTimes, I assume?",
+      "range": {
+        "startLine": 10,
+        "startChar": 33,
+        "endLine": 10,
+        "endChar": 53
+      },
+      "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7f4ff82_7ca2fda8",
+        "filename": "src/base/time.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-23T15:29:08Z",
+      "side": 1,
+      "message": "This is not thread safe.\n\n`tsc_ticks_per_second` can be read by one thread while it\u0027s written by another.\n\nAlso, it\u0027s possible that two threads go simultaneously into the part below and try to set tsc_initial and perf_counter_initial to two inconsistent values.\n\nWe could make it safer by using a state machine with atomic compare exchange, but it gets complicated. For a windows only implementation of a feature that\u0027s only used by chromium, I\u0027m not sure it\u0027s worth it.",
+      "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
