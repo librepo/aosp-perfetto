@@ -132,8 +132,17 @@ struct IndexFilterHelper {
 void QueryExecutor::FilterColumn(const Constraint& c,
                                  const SimpleColumn& col,
                                  RowMap* rm) {
+  // Shortpath for already filtered out |rm|.
   if (rm->empty())
     return;
+
+  // Comparison of NULL with any operation apart from |IS_NULL| and
+  // |IS_NOT_NULL| should return no rows.
+  if (c.value.is_null() &&
+      overlays::FilterOpToOverlayOp(c.op) == overlays::OverlayOp::kOther) {
+    rm->Clear();
+    return;
+  }
 
   uint32_t rm_size = rm->size();
   uint32_t rm_first = rm->Get(0);
@@ -285,10 +294,11 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy = use_legacy || (col.overlay().size() != column_size &&
                                 col.overlay().row_map().IsRange());
 
-    // Mismatched types.
-    use_legacy = use_legacy || (overlays::FilterOpToOverlayOp(c.op) ==
-                                    overlays::OverlayOp::kOther &&
-                                col.type() != c.value.type);
+    // Mismatched types, where |c.value| is not null.
+    use_legacy =
+        use_legacy ||
+        (overlays::FilterOpToOverlayOp(c.op) == overlays::OverlayOp::kOther &&
+         col.type() != c.value.type && !c.value.is_null());
 
     // Dense columns.
     use_legacy = use_legacy || col.IsDense();
