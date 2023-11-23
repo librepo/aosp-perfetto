@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f4ed5b_6bf8d1db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-23T10:36:59Z",
+      "side": 1,
+      "message": "Ching-lin, have you been able to test this from Chromium side?",
+      "revId": "8d5dcec5c568f1100b47b38d81191a297fa6f818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
