@@ -39,6 +39,24 @@
       "message": "This is not thread safe.\n\n`tsc_ticks_per_second` can be read by one thread while it\u0027s written by another.\n\nAlso, it\u0027s possible that two threads go simultaneously into the part below and try to set tsc_initial and perf_counter_initial to two inconsistent values.\n\nWe could make it safer by using a state machine with atomic compare exchange, but it gets complicated. For a windows only implementation of a feature that\u0027s only used by chromium, I\u0027m not sure it\u0027s worth it.",
       "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208345f6_a6b0ca92",
+        "filename": "src/base/time.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2023-11-23T17:10:11Z",
+      "side": 1,
+      "message": "Is it a problem in practice?\n\ni.e. assuming the writes to uint64_t are atomic (it\u0027s an assumption, but we could use relaxed atomics if we don\u0027t think that always holds), then the values in the static vars should remain \"valid\", right?\n\n(e.g. if there are races between tsc_initial and perf_counter_initial, they should be for storing very similar numbers)",
+      "parentUuid": "a7f4ff82_7ca2fda8",
+      "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
