@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bb12a48_c5d44521",
+        "filename": "ui/src/common/color.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-23T20:01:11Z",
+      "side": 1,
+      "message": "I\u0027ve added some comments.",
+      "parentUuid": "554e7eb1_f28b9634",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 21
+      },
+      "revId": "2103122a35a6563765e75e20d84d336b76377907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95c2f4ed_70031ab8",
@@ -71,6 +95,30 @@
       "writtenOn": "2023-11-23T11:35:28Z",
       "side": 1,
       "message": "nit: could we document that alpha is 0..1 here",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 55
+      },
+      "revId": "2103122a35a6563765e75e20d84d336b76377907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc24cf0c_eba3b41b",
+        "filename": "ui/src/common/color.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-23T20:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95c2f4ed_70031ab8",
       "range": {
         "startLine": 122,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4832f631_dd87300f",
+        "filename": "ui/src/common/color.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-23T20:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670c791c_765612b0",
+      "range": {
+        "startLine": 137,
+        "startChar": 33,
+        "endLine": 137,
+        "endChar": 57
+      },
+      "revId": "2103122a35a6563765e75e20d84d336b76377907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a558f65a_7106f5c9",
@@ -117,6 +189,30 @@
       "writtenOn": "2023-11-23T11:35:28Z",
       "side": 1,
       "message": "Apparently the `rgba` \u0026 `hsla` formats are legacy now and you can use `rgb(255 122 127 / 80%);` or `rgb(30% 20% 50%);`.\n\nhttps://developer.mozilla.org/en-US/docs/Web/CSS/color_value/rgb\n\nIt\u0027s not like they will ever be removed now and I\u0027m not sure there is any upside to the new format so it probably doesn\u0027t matter either way.",
+      "range": {
+        "startLine": 163,
+        "startChar": 24,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "2103122a35a6563765e75e20d84d336b76377907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d829885_f0f757fc",
+        "filename": "ui/src/common/color.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-23T20:01:11Z",
+      "side": 1,
+      "message": "Good point - switched to using the new formats.",
+      "parentUuid": "a558f65a_7106f5c9",
       "range": {
         "startLine": 163,
         "startChar": 24,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be4d718_d2cc9ac2",
+        "filename": "ui/src/common/colorizer.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-23T20:01:11Z",
+      "side": 1,
+      "message": "Good plan, I\u0027ve included textBase and textVariant.",
+      "parentUuid": "e2a71c69_faa87187",
+      "range": {
+        "startLine": 258,
+        "startChar": 9,
+        "endLine": 258,
+        "endChar": 43
+      },
+      "revId": "2103122a35a6563765e75e20d84d336b76377907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d2881c7_339264b0",
@@ -163,6 +283,30 @@
       "writtenOn": "2023-11-23T11:35:28Z",
       "side": 1,
       "message": "nit: `../common/color`",
+      "range": {
+        "startLine": 15,
+        "startChar": 21,
+        "endLine": 15,
+        "endChar": 24
+      },
+      "revId": "2103122a35a6563765e75e20d84d336b76377907",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72810aa1_754ada00",
+        "filename": "ui/src/tracks/cpu_slices/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-23T20:01:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d2881c7_339264b0",
       "range": {
         "startLine": 15,
         "startChar": 21,
