@@ -35,9 +35,9 @@ function slice(start: number, duration: number): Slice {
     flags: 0,
     title: '',
     subTitle: '',
-    baseColor: GRAY_COLOR,
     color: GRAY_COLOR,
     fillRatio: 1,
+    isHighlighted: false,
   };
 }
 

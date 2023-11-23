@@ -13,91 +13,167 @@
 // limitations under the License.
 
 import {hsl} from 'color-convert';
-import {hsluvToRgb} from 'hsluv';
 
-import {clamp} from '../base/math_utils';
 import {hash} from '../common/hash';
-import {cachedHsluvToHex} from '../frontend/hsluv_cache';
 
-export interface Color {
-  h: number;
-  s: number;
-  l: number;
-  a?: number;
+import {Color, HSLColor, HSLuvColor} from './color';
+
+// This file defines some opinionated colors and provides functions to access
+// random but predictable colors based on string ids, as well as standardized
+// ways to access colors for for core objects such as slices and thread states.
+
+// We actually have four different color palettes:
+// - materialColor(string)
+//   - Pre-baked material color palette.
+// - proceduralColor(string)
+//   - Procedurally generated color.
+// - hueForCpu(string)
+//   - Different procedurally generated color.
+// - randomColor()  <-- This one is a bit different as it's not seeded with a
+//                      string but it's using a different palette.
+//
+// It would be nice to combine these into one and just use a single palette in
+// the future. However, Changing colors is difficult as folks get used to
+// certain slices being certain colors.
+
+
+// Defines a collection of colors which can be used for various UI elements.
+// In the future we would expand this pack to include light and dark colors.
+export interface ColorScheme {
+  // The base color to be used for the bulk of the element.
+  readonly base: Color;
+
+  // A variant on the base color, commonly used for highlighting.
+  readonly variant: Color;
 }
 
-const MD_PALETTE: Color[] = [
-  {h: 4, s: 90, l: 58},
-  {h: 340, s: 82, l: 52},
-  {h: 291, s: 64, l: 42},
-  {h: 262, s: 52, l: 47},
-  {h: 231, s: 48, l: 48},
-  {h: 207, s: 90, l: 54},
-  {h: 199, s: 98, l: 48},
-  {h: 187, s: 100, l: 42},
-  {h: 174, s: 100, l: 29},
-  {h: 122, s: 39, l: 49},
-  {h: 88, s: 50, l: 53},
-  {h: 66, s: 70, l: 54},
-  {h: 45, s: 100, l: 51},
-  {h: 36, s: 100, l: 50},
-  {h: 14, s: 100, l: 57},
-  {h: 16, s: 25, l: 38},
-  {h: 200, s: 18, l: 46},
-  {h: 54, s: 100, l: 62},
+const MD_PALETTE_RAW: Color[] = [
+  new HSLColor({h: 4, s: 90, l: 58}),
+  new HSLColor({h: 340, s: 82, l: 52}),
+  new HSLColor({h: 291, s: 64, l: 42}),
+  new HSLColor({h: 262, s: 52, l: 47}),
+  new HSLColor({h: 231, s: 48, l: 48}),
+  new HSLColor({h: 207, s: 90, l: 54}),
+  new HSLColor({h: 199, s: 98, l: 48}),
+  new HSLColor({h: 187, s: 100, l: 42}),
+  new HSLColor({h: 174, s: 100, l: 29}),
+  new HSLColor({h: 122, s: 39, l: 49}),
+  new HSLColor({h: 88, s: 50, l: 53}),
+  new HSLColor({h: 66, s: 70, l: 54}),
+  new HSLColor({h: 45, s: 100, l: 51}),
+  new HSLColor({h: 36, s: 100, l: 50}),
+  new HSLColor({h: 14, s: 100, l: 57}),
+  new HSLColor({h: 16, s: 25, l: 38}),
+  new HSLColor({h: 200, s: 18, l: 46}),
+  new HSLColor({h: 54, s: 100, l: 62}),
 ];
 
-export const GRAY_COLOR: Color = {
+const MD_PALETTE: ColorScheme[] = MD_PALETTE_RAW.map((color) => {
+  return {
+    base: color.lighten(10, 60).desaturate(20),
+    variant: color.lighten(30, 80).desaturate(20),
+  };
+});
+
+// Create a color pack based on a single color, which defines the variant color
+// as a slightly darker and more saturated version of the base color.
+export function makeColorPack(base: Color): ColorScheme {
+  return {
+    base,
+    variant: base.darken(15).saturate(15),
+  };
+}
+
+export const GRAY_COLOR = makeColorPack(new HSLColor({
   h: 0,
   s: 0,
   l: 62,
-};
+}));
 
 // A piece of wisdom from a long forgotten blog post: "Don't make
 // colors you want to change something normal like grey."
-export const UNEXPECTED_PINK_COLOR: Color = {
+export const UNEXPECTED_PINK_COLOR = makeColorPack(new HSLColor({
   h: 330,
-  s: 1.0,
-  l: 0.706,
-};
+  s: 100,
+  l: 70,
+}));
 
-export function hueForCpu(cpu: number): number {
-  return (128 + (32 * cpu)) % 256;
-}
-
-const DESAT_RED: Color = {
+const DESAT_RED = makeColorPack(new HSLColor({
   h: 3,
   s: 30,
   l: 49,
-};
-const DARK_GREEN: Color = {
+}));
+
+const DARK_GREEN = makeColorPack(new HSLColor({
   h: 120,
   s: 44,
   l: 34,
-};
-const LIME_GREEN: Color = {
+}));
+
+const LIME_GREEN = makeColorPack(new HSLColor({
   h: 75,
   s: 55,
   l: 47,
-};
-const TRANSPARENT_WHITE: Color = {
-  h: 0,
-  s: 1,
-  l: 97,
-  a: 0.55,
-};
-const ORANGE: Color = {
+}));
+
+const TRANSPARENT_WHITE = makeColorPack(new HSLColor(
+    {
+      h: 0,
+      s: 1,
+      l: 97,
+    },
+    0.55));
+
+const ORANGE = makeColorPack(new HSLColor({
   h: 36,
   s: 100,
   l: 50,
-};
-const INDIGO: Color = {
+}));
+
+const INDIGO = makeColorPack(new HSLColor({
   h: 231,
   s: 48,
   l: 48,
-};
+}));
 
-export function colorForState(state: string): Readonly<Color> {
+export const DISABLED_GRAY = new HSLColor({h: 0, s: 0, l: 90});
+
+// Selects a predictable color scheme from a palette of material design colors,
+// based on a string seed.
+export function materialColor(seed: string): ColorScheme {
+  const colorIdx = hash(seed, MD_PALETTE.length);
+  return MD_PALETTE[colorIdx];
+}
+
+const proceduralColorCache = new Map<string, ColorScheme>();
+
+// Procedurally generates a predictable color scheme based on a string seed.
+export function proceduralColor(seed: string): ColorScheme {
+  const colorPack = proceduralColorCache.get(seed);
+  if (colorPack) {
+    return colorPack;
+  } else {
+    const hue = hash(seed, 360);
+    // Saturation 100 would give the most differentiation between colors, but
+    // it's garish.
+    const saturation = 80;
+
+    // Prefer using HSLuv, not the browser's built-in vanilla HSL handling. This
+    // is because this function chooses hue/lightness uniform at random, but HSL
+    // is not perceptually uniform.
+    // See https://www.boronine.com/2012/03/26/Color-Spaces-for-Human-Beings/.
+    const primary =
+        new HSLuvColor({h: hue, s: saturation, l: hash(seed + 'x', 40) + 40});
+    const variant = new HSLuvColor({h: hue, s: saturation, l: 30});
+    const colorPack: ColorScheme = {base: primary, variant};
+
+    proceduralColorCache.set(seed, colorPack);
+
+    return colorPack;
+  }
+}
+
+export function colorForState(state: string): ColorScheme {
   if (state === 'Running') {
     return DARK_GREEN;
   } else if (state.startsWith('Runnable')) {
@@ -113,26 +189,21 @@ export function colorForState(state: string): Readonly<Color> {
   return INDIGO;
 }
 
-export function textColorForState(stateCode: string): string {
-  const background = colorForState(stateCode);
-  return background.l > 80 ? '#404040' : '#fff';
+export function colorForTid(tid: number): ColorScheme {
+  return materialColor(tid.toString());
 }
 
-export function colorForString(identifier: string): Color {
-  const colorIdx = hash(identifier, MD_PALETTE.length);
-  return Object.assign({}, MD_PALETTE[colorIdx]);
-}
-
-export function colorForTid(tid: number): Color {
-  return colorForString(tid.toString());
-}
-
-export function colorForThread(thread?: {pid?: number, tid: number}): Color {
+export function colorForThread(thread?: {pid?: number, tid: number}):
+    ColorScheme {
   if (thread === undefined) {
-    return Object.assign({}, GRAY_COLOR);
+    return GRAY_COLOR;
   }
   const tid = thread.pid ? thread.pid : thread.tid;
   return colorForTid(tid);
+}
+
+export function hueForCpu(cpu: number): number {
+  return (128 + (32 * cpu)) % 256;
 }
 
 // 40 different random hues 9 degrees apart.
@@ -141,135 +212,17 @@ export function randomColor(): string {
   return '#' + hsl.hex([hue, 90, 30]);
 }
 
-// Chooses a color uniform at random based on hash(sliceName).  Returns [hue,
-// saturation, lightness].
-//
-// Prefer converting this to an RGB color using hsluv, not the browser's
-// built-in vanilla HSL handling.  This is because this function chooses
-// hue/lightness uniform at random, but HSL is not perceptually uniform.  See
-// https://www.boronine.com/2012/03/26/Color-Spaces-for-Human-Beings/.
-//
-// If isSelected, the color will be particularly dark, making it stand out.
-export function hslForSlice(
-    sliceName: string, isSelected: boolean|null): [number, number, number] {
-  const hue = hash(sliceName, 360);
-  // Saturation 100 would give the most differentiation between colors, but it's
-  // garish.
-  const saturation = 80;
-  const lightness = isSelected ? 30 : hash(sliceName + 'x', 40) + 40;
-  return [hue, saturation, lightness];
-}
-
-// Lightens the color for thread slices to represent wall time.
-export function colorForThreadIdleSlice(
-    hue: number,
-    saturation: number,
-    lightness: number,
-    isSelected: boolean|null): string {
-  // Increase lightness by 80% when selected and 40% otherwise,
-  // without exceeding 88.
-  let newLightness = isSelected ? lightness * 1.8 : lightness * 1.4;
-  newLightness = Math.min(newLightness, 88);
-  return cachedHsluvToHex(hue, saturation, newLightness);
-}
-
-export function colorCompare(x: Color, y: Color): number {
-  return (x.h - y.h) || (x.s - y.s) || (x.l - y.l);
-}
-
-// Return true if two colors have the same value.
-export function colorsEqual(a: Color, b: Color): boolean {
-  return a.h === b.h && a.s === b.s && a.l === b.l && a.a === b.a;
-}
-
-export function getColorForSlice(
-    sliceName: string, hasFocus: boolean|null): Color {
+export function getColorForSlice(sliceName: string): ColorScheme {
   const name = sliceName.replace(/( )?\d+/g, '');
-  const [hue, saturation, lightness] = hslForSlice(name, hasFocus);
-
-  return {
-    h: hue,
-    s: saturation,
-    l: lightness,
-  };
+  return proceduralColor(name);
 }
 
-const LIGHTNESS_MAX = 100;
-const LIGHTNESS_MIN = 0;
+export function textStyleForColor(color: Color): string {
+  // The traditional procedure was to render text as a dark grey when the
+  // background is light, but this doesn't provide very good contrast against a
+  // lot of marginal colors.
+  // I.e. `return color.isLight ? '#404040' : 'white';`
 
-// Lighten color by a percentage.
-export function colorLighten(color: Color, amount: number): Color {
-  return {
-    ...color,
-    l: clamp(color.l + amount, LIGHTNESS_MIN, LIGHTNESS_MAX),
-  };
-}
-
-// Darken color by a percentage.
-export function colorDarken(color: Color, amount: number): Color {
-  return colorLighten(color, -amount);
-}
-
-const SATURATION_MAX = 100;
-const SATURATION_MIN = 0;
-
-// Saturate color by a percentage.
-export function colorSaturate(color: Color, amount: number): Color {
-  return {
-    ...color,
-    s: clamp(color.s + amount, SATURATION_MIN, SATURATION_MAX),
-  };
-}
-
-// Desaturate color by a percentage.
-export function colorDesaturate(color: Color, amount: number): Color {
-  return colorSaturate(color, -amount);
-}
-
-// Convert color to RGB values in the range 0-255
-export function colorToRGB(color: Color): [number, number, number] {
-  const h = color.h;
-  const s = color.s / SATURATION_MAX;
-  const l = color.l / LIGHTNESS_MAX;
-
-  const c = (1 - Math.abs(2 * l - 1)) * s;
-  const x = c * (1 - Math.abs((h / 60) % 2 - 1));
-  const m = l - c / 2;
-
-  let [r, g, b] = [0, 0, 0];
-
-  if (0 <= h && h < 60) {
-    [r, g, b] = [c, x, 0];
-  } else if (60 <= h && h < 120) {
-    [r, g, b] = [x, c, 0];
-  } else if (120 <= h && h < 180) {
-    [r, g, b] = [0, c, x];
-  } else if (180 <= h && h < 240) {
-    [r, g, b] = [0, x, c];
-  } else if (240 <= h && h < 300) {
-    [r, g, b] = [x, 0, c];
-  } else if (300 <= h && h < 360) {
-    [r, g, b] = [c, 0, x];
-  }
-
-  // Convert to 0-255 range
-  r = Math.round((r + m) * 255);
-  g = Math.round((g + m) * 255);
-  b = Math.round((b + m) * 255);
-
-  return [r, g, b];
-}
-
-// Get whether a color should be considered "light" based on its perceived
-// brightness.
-export function colorIsLight(color: Color): boolean {
-  // YIQ calculation from https://24ways.org/2010/calculating-color-contrast
-  // hsluvToRgb returns rgb in range 0..1
-  const [r, g, b] = hsluvToRgb([color.h, color.s, color.l]);
-  const yiq = ((r * 255 * 299) + (g * 255 * 587) + (b * 255 * 114)) / 1000;
-  return yiq >= 128;
-}
-
-export function colorIsDark(color: Color): boolean {
-  return !colorIsLight(color);
+  // Prefer black text on light backgrounds for readability.
+  return color.isLight ? 'black' : 'white';
 }
