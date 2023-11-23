@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "287a13e7_530c5447",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-23T16:09:49Z",
+      "side": 1,
+      "message": "Actually, perfetto CI seems to have spotted a crash (that reproduces also in the next CL). Mind having a quick check?",
+      "revId": "1bee3e97b1a9cada2c87ed623580fdb50ac733fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
