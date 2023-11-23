@@ -16,6 +16,24 @@
       "message": "Actually, perfetto CI seems to have spotted a crash (that reproduces also in the next CL). Mind having a quick check?",
       "revId": "1bee3e97b1a9cada2c87ed623580fdb50ac733fd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45763df5_873c1bda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-23T17:19:30Z",
+      "side": 1,
+      "message": "Yeah, this check should not have been in the constructor. In the current implementation we might create an ArrangementOverlay even with nullptr, this overlay will never be used though.",
+      "parentUuid": "287a13e7_530c5447",
+      "revId": "1bee3e97b1a9cada2c87ed623580fdb50ac733fd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
