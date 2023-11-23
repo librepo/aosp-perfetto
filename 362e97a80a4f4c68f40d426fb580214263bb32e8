@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6c5afe_f488ebce",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-23T20:38:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f0a3e93_ad4a41c7",
+      "range": {
+        "startLine": 194,
+        "startChar": 74,
+        "endLine": 194,
+        "endChar": 75
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "562ffa83_2d7ff1c6",
