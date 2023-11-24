@@ -48,6 +48,8 @@ class DummyStorage final : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  void Deserialize(const StorageProtoDecoder&) override;
+
   uint32_t size() const override;
 };
 
