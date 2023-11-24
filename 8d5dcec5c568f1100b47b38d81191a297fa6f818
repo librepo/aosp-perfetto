@@ -16,6 +16,24 @@
       "message": "Ching-lin, have you been able to test this from Chromium side?",
       "revId": "8d5dcec5c568f1100b47b38d81191a297fa6f818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41e841dd_ddb3f8ed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-24T08:48:02Z",
+      "side": 1,
+      "message": "Yes, I tried this API in https://crrev.com/c/5057031, but I failed to build with `use_perfetto_client_library \u003d true` GN arg.\n\nPassing the producer socket name in one arg to init_args.create_socket_async callback is a problem: `create_socket_async` is necessary in child processes, but the socket is opened in the browser process. It\u0027s a security concern if we pass the socket name over mojo IPC to the browser process: a corrupted renderer may modify the socket name to connect to arbitrary socket name. We need the browser process to be able to get the producer socket name that doesn\u0027t come from the child processes. And I am still relying on perfetto::GetProducerSocket() to get the producer socket name in the browser process.",
+      "parentUuid": "71f4ed5b_6bf8d1db",
+      "revId": "8d5dcec5c568f1100b47b38d81191a297fa6f818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
