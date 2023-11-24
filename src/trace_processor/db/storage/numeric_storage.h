@@ -18,6 +18,7 @@
 
 #include <variant>
 
+#include "perfetto/base/logging.h"
 #include "src/trace_processor/db/storage/storage.h"
 #include "src/trace_processor/db/storage/types.h"
 
@@ -48,6 +49,10 @@ class NumericStorageBase : public Storage {
   void Sort(uint32_t* rows, uint32_t rows_size) const override;
 
   void Serialize(StorageProto*) const override;
+
+  void Deserialize(const StorageProtoDecoder&) override {
+    PERFETTO_FATAL("Not implemented");
+  }
 
   inline uint32_t size() const override { return size_; }
 

@@ -15,6 +15,8 @@
  */
 #include "src/trace_processor/db/storage/id_storage.h"
 
+#include "perfetto/protozero/scattered_heap_buffer.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/db/storage/types.h"
 #include "test/gtest_and_gmock.h"
 
@@ -110,6 +112,21 @@ TEST(IdStorageUnittest, Sort) {
 
   std::vector<uint32_t> sorted_order{1, 3, 4, 5, 6};
   ASSERT_EQ(order, sorted_order);
+}
+
+TEST(IdStorageUnittest, SerializeDeserialize) {
+  IdStorage storage(100);
+
+  protozero::HeapBuffered<protos::pbzero::SerializedColumn::Storage> msg;
+  storage.Serialize(msg.get());
+  auto buffer = msg.SerializeAsArray();
+
+  IdStorage des_storage;
+  protos::pbzero::SerializedColumn::Storage::Decoder dec(buffer.data(),
+                                                         buffer.size());
+  des_storage.Deserialize(dec);
+
+  ASSERT_EQ(des_storage.size(), 100u);
 }
 
 }  // namespace

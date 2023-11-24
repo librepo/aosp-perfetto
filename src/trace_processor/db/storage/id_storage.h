@@ -32,6 +32,7 @@ namespace storage {
 // Storage for Id columns.
 class IdStorage final : public Storage {
  public:
+  IdStorage() = default;
   explicit IdStorage(uint32_t size) : size_(size) {}
 
   RangeOrBitVector Search(FilterOp op,
@@ -50,6 +51,8 @@ class IdStorage final : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  void Deserialize(const StorageProtoDecoder&) override;
+
   uint32_t size() const override { return size_; }
 
  private:
@@ -58,7 +61,7 @@ class IdStorage final : public Storage {
                                       SqlValue val,
                                       RowMap::Range search_range) const;
 
-  const uint32_t size_ = 0;
+  uint32_t size_ = 0;
 };
 
 }  // namespace storage
