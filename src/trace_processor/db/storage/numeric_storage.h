@@ -77,6 +77,10 @@ class NumericStorageBase : public Storage {
                                       uint32_t* indices,
                                       uint32_t indices_count) const;
 
+  bool ValidSqlValueType(SqlValue::Type type) const {
+    return type == SqlValue::kDouble || type == SqlValue::kLong;
+  }
+
   const uint32_t size_ = 0;
   const void* data_ = nullptr;
   const ColumnType type_ = ColumnType::kDummy;

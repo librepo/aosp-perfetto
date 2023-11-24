@@ -80,6 +80,9 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
+  if (sql_val.type != SqlValue::kLong && sql_val.type != SqlValue::kDouble) {
+    return RangeOrBitVector(Range());
+  }
 
   if (op == FilterOp::kNe) {
     if (sql_val.AsLong() > std::numeric_limits<uint32_t>::max() ||

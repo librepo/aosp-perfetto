@@ -15,7 +15,6 @@
  */
 
 #include "src/trace_processor/db/query_executor.h"
-#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/overlays/arrangement_overlay.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
 #include "src/trace_processor/db/overlays/selector_overlay.h"

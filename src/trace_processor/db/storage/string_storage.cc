@@ -174,6 +174,10 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
+  if (!ValidSqlValueType(value.type)) {
+    return RangeOrBitVector(Range());
+  }
+
   if (is_sorted_) {
     if (op != FilterOp::kNe) {
       return RangeOrBitVector(BinarySearchIntrinsic(op, value, range));
@@ -200,6 +204,10 @@ RangeOrBitVector StringStorage::IndexSearch(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
+
+  if (!ValidSqlValueType(value.type)) {
+    return RangeOrBitVector(Range());
+  }
 
   if (sorted) {
     return RangeOrBitVector(

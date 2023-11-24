@@ -202,7 +202,7 @@ void TypedLinearSearch(T typed_val,
 }  // namespace
 
 RangeOrBitVector NumericStorageBase::Search(FilterOp op,
-                                            SqlValue value,
+                                            SqlValue sql_val,
                                             RowMap::Range range) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NumericStorage::Search",
                     [&range, op](metatrace::Record* r) {
@@ -212,24 +212,28 @@ RangeOrBitVector NumericStorageBase::Search(FilterOp op,
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
+  if (!ValidSqlValueType(sql_val.type)) {
+    return RangeOrBitVector(RowMap::Range());
+  }
+
   if (is_sorted_) {
     if (op != FilterOp::kNe) {
-      return RangeOrBitVector(BinarySearchIntrinsic(op, value, range));
+      return RangeOrBitVector(BinarySearchIntrinsic(op, sql_val, range));
     }
     // Not equal is a special operation on binary search, as it doesn't define a
     // range, and rather just `not` range returned with `equal` operation.
-    RowMap::Range r = BinarySearchIntrinsic(FilterOp::kEq, value, range);
+    RowMap::Range r = BinarySearchIntrinsic(FilterOp::kEq, sql_val, range);
     BitVector bv(r.start, true);
     bv.Resize(r.end);
     bv.Resize(range.end, true);
     return RangeOrBitVector(std::move(bv));
   }
 
-  return RangeOrBitVector(LinearSearchInternal(op, value, range));
+  return RangeOrBitVector(LinearSearchInternal(op, sql_val, range));
 }
 
 RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
-                                                 SqlValue value,
+                                                 SqlValue sql_val,
                                                  uint32_t* indices,
                                                  uint32_t indices_count,
                                                  bool sorted) const {
@@ -239,12 +243,16 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
+
+  if (!ValidSqlValueType(sql_val.type)) {
+    return RangeOrBitVector(RowMap::Range());
+  }
   if (sorted) {
     return RangeOrBitVector(
-        BinarySearchExtrinsic(op, value, indices, indices_count));
+        BinarySearchExtrinsic(op, sql_val, indices, indices_count));
   }
   return RangeOrBitVector(
-      IndexSearchInternal(op, value, indices, indices_count));
+      IndexSearchInternal(op, sql_val, indices, indices_count));
 }
 
 BitVector NumericStorageBase::LinearSearchInternal(FilterOp op,

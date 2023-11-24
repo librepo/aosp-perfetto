@@ -68,8 +68,11 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
-
   PERFETTO_DCHECK(range.end <= size());
+
+  if (!ValidSqlValueType(sql_val.type)) {
+    return RangeOrBitVector(Range());
+  }
 
   if (op == FilterOp::kNe) {
     if (sql_val.is_null()) {
@@ -104,6 +107,10 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
     if (op == FilterOp::kIsNotNull) {
       return RangeOrBitVector(Range(indices_count, true));
     }
+    return RangeOrBitVector(Range());
+  }
+
+  if (!ValidSqlValueType(sql_val.type)) {
     return RangeOrBitVector(Range());
   }
 
