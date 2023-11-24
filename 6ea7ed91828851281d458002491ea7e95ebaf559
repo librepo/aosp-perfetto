@@ -99,6 +99,24 @@
       "parentUuid": "208345f6_a6b0ca92",
       "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0763546_0d0519f3",
+        "filename": "src/base/time.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-24T10:24:16Z",
+      "side": 1,
+      "message": "\u003e (e.g. if there are races between tsc_initial and perf_counter_initial, they should be for storing very similar numbers)\n\nAh, that\u0027s right.",
+      "parentUuid": "7d5d11f2_38bc4a7e",
+      "revId": "6ea7ed91828851281d458002491ea7e95ebaf559",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
