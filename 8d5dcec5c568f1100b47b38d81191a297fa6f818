@@ -52,6 +52,24 @@
       "parentUuid": "41e841dd_ddb3f8ed",
       "revId": "8d5dcec5c568f1100b47b38d81191a297fa6f818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37942a7e_9594a5d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-27T14:50:10Z",
+      "side": 1,
+      "message": "\u003e Good point! Using perfetto::GetProducerSocket() sounds fine to me. We can even move it to \"official\" API (not ext/) since it seems like the only way to make system service connections from sandboxed processes work. What do other reviewers think?\n\nMakes sense, thanks.",
+      "parentUuid": "4dd0b868_159ff3b7",
+      "revId": "8d5dcec5c568f1100b47b38d81191a297fa6f818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

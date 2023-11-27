@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6e1b3b_63b7ad7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-27T14:50:10Z",
+      "side": 1,
+      "message": "Perfetto CI shows a test failure on this last patchset (the TSAN build), mind having a look?",
+      "revId": "6584f5e14361aeebd47ee2f6df0a1a03a862e247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f6fe2c9_98d47794",
+        "filename": "include/perfetto/tracing/internal/default_socket.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-27T14:50:10Z",
+      "side": 1,
+      "message": "Also, I think we need to include this in some `BUILD.gn` file (and rerun `tools/gen_all`). Otherwise, as Perfetto CI is showing, the bazel build will not be happy.",
+      "revId": "6584f5e14361aeebd47ee2f6df0a1a03a862e247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a12eba6_298af9c9",
+        "filename": "include/perfetto/tracing/internal/default_socket.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-27T14:50:10Z",
+      "side": 1,
+      "message": "I would expose this without the `internal/` in the path at this point. WDYT?",
+      "revId": "6584f5e14361aeebd47ee2f6df0a1a03a862e247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
