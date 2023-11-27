@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f790bd0_ec001515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-27T16:14:26Z",
+      "side": 1,
+      "message": "I think there\u0027s a problem in startup tracing tests that makes them flaky. \n\nWhen we create a startup tracing session, it causes the producer to reconnect. If we immediately after that create a normal tracing session, the producer might still be in disconnected state. And since StartBlocking only waits for those producers that have already connected, it returns immediately, before datasources have started in the producer. So there\u0027s a race between starting a session and producer connection.\n\nI added a wait for producer connection in all startup tests, this should avoid the flakiness.",
+      "parentUuid": "fc6e1b3b_63b7ad7e",
+      "revId": "6584f5e14361aeebd47ee2f6df0a1a03a862e247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f6fe2c9_98d47794",
@@ -48,6 +66,42 @@
       "writtenOn": "2023-11-27T14:50:10Z",
       "side": 1,
       "message": "I would expose this without the `internal/` in the path at this point. WDYT?",
+      "revId": "6584f5e14361aeebd47ee2f6df0a1a03a862e247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "640bb0e3_1b4049fb",
+        "filename": "include/perfetto/tracing/internal/default_socket.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-27T16:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a12eba6_298af9c9",
+      "revId": "6584f5e14361aeebd47ee2f6df0a1a03a862e247",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10b2c3c_41210f2d",
+        "filename": "include/perfetto/tracing/internal/default_socket.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-27T16:14:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f6fe2c9_98d47794",
       "revId": "6584f5e14361aeebd47ee2f6df0a1a03a862e247",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
