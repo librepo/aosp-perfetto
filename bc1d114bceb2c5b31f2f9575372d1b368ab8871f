@@ -16,6 +16,23 @@
       "message": "Quick rebase.",
       "revId": "bc1d114bceb2c5b31f2f9575372d1b368ab8871f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e638c50_8108b218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-27T12:38:03Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "bc1d114bceb2c5b31f2f9575372d1b368ab8871f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
