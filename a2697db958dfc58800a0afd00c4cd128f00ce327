@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed02e038_abaa6a13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-27T12:18:44Z",
+      "side": 1,
+      "message": "Just looking for some feedback on the approach. LMK if you think I\u0027m in the right ballpark. Thanks!",
+      "revId": "a2697db958dfc58800a0afd00c4cd128f00ce327",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
