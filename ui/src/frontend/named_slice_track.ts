@@ -14,6 +14,7 @@
 
 import {Actions} from '../common/actions';
 import {
+  ColorScheme,
   getColorForSlice,
 } from '../common/colorizer';
 import {STR_NULL} from '../trace_processor/query_result';
@@ -53,12 +54,17 @@ export abstract class NamedSliceTrack<
     return NAMED_ROW;
   }
 
+  // May be overridden by subclasses wishing to customize slice color palette.
+  protected getSliceColor(name: string): ColorScheme {
+    return getColorForSlice(name);
+  }
+
   // Converts a SQL result row to an "Impl" Slice.
   rowToSlice(row: T['row']): T['slice'] {
     const baseSlice = super.rowToSlice(row);
     // Ignore PIDs or numeric arguments when hashing.
     const name = row.name || '';
-    const colorScheme = getColorForSlice(name);
+    const colorScheme = this.getSliceColor(name);
     return {...baseSlice, title: name, colorScheme};
   }
 

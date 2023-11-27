@@ -12,121 +12,70 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {duration, Time, time} from '../../base/time';
-import {BasicAsyncTrack} from '../../common/basic_async_track';
-import {colorForFtrace} from '../../common/colorizer';
-import {LIMIT, TrackData} from '../../common/track_data';
-import {checkerboardExcept} from '../../frontend/checkerboard';
+import {colorForFtrace, ColorScheme} from '../../common/colorizer';
 import {globals} from '../../frontend/globals';
+import {NamedSliceTrack} from '../../frontend/named_slice_track';
+import {
+  SLICE_LAYOUT_FLAT_DEFAULTS,
+  SliceLayout,
+} from '../../frontend/slice_layout';
+import {NewTrackArgs} from '../../frontend/track';
 import {
   EngineProxy,
   Plugin,
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
+  Slice,
 } from '../../public';
-import {LONG, NUM, STR} from '../../trace_processor/query_result';
+import {NUM} from '../../trace_processor/query_result';
 
 export const FTRACE_RAW_TRACK_KIND = 'FtraceRawTrack';
 
-export interface Data extends TrackData {
-  timestamps: BigInt64Array;
-  names: string[];
-}
+export class FtraceTrackV2 extends NamedSliceTrack {
+  protected sliceLayout: SliceLayout = {...SLICE_LAYOUT_FLAT_DEFAULTS};
 
-export interface Config {
-  cpu?: number;
-}
-
-const MARGIN = 2;
-const RECT_HEIGHT = 18;
-const TRACK_HEIGHT = (RECT_HEIGHT) + (2 * MARGIN);
-
-class FtraceRawTrack extends BasicAsyncTrack<Data> {
-  constructor(private engine: EngineProxy, private cpu: number) {
-    super();
+  constructor(args: NewTrackArgs, private cpu: number) {
+    super(args);
   }
 
-  getHeight(): number {
-    return TRACK_HEIGHT;
-  }
-
-  async onBoundsChange(start: time, end: time, resolution: duration):
-      Promise<Data> {
+  getSqlSource(): string {
     const excludeList = Array.from(globals.state.ftraceFilter.excludedNames);
     const excludeListSql = excludeList.map((s) => `'${s}'`).join(',');
-    const cpuFilter = this.cpu === undefined ? '' : `and cpu = ${this.cpu}`;
 
-    const queryRes = await this.engine.query(`
-      select
-        cast(ts / ${resolution} as integer) * ${resolution} as tsQuant,
-        type,
-        name
-      from ftrace_event
-      where
-        name not in (${excludeListSql}) and
-        ts >= ${start} and ts <= ${end} ${cpuFilter}
-      group by tsQuant
-      order by tsQuant limit ${LIMIT};`);
-
-    const rowCount = queryRes.numRows();
-    const result: Data = {
-      start,
-      end,
-      resolution,
-      length: rowCount,
-      timestamps: new BigInt64Array(rowCount),
-      names: [],
-    };
-
-    const it = queryRes.iter(
-        {tsQuant: LONG, type: STR, name: STR},
-    );
-    for (let row = 0; it.valid(); it.next(), row++) {
-      result.timestamps[row] = it.tsQuant;
-      result.names[row] = it.name;
-    }
-    return result;
+    return `select
+      id,
+      ts,
+      0 as dur,
+      0 as depth,
+      ifnull(name, '') as name
+    from ftrace_event
+    where cpu = ${this.cpu} and name not in (${excludeListSql})`;
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D): void {
-    const {
-      visibleTimeScale,
-      windowSpan,
-    } = globals.frontendLocalState;
-
-    const data = this.data;
-
-    if (data === undefined) return;  // Can't possibly draw anything.
-
-    const dataStartPx = visibleTimeScale.timeToPx(data.start);
-    const dataEndPx = visibleTimeScale.timeToPx(data.end);
-    const visibleStartPx = windowSpan.start;
-    const visibleEndPx = windowSpan.end;
-
-    checkerboardExcept(
-        ctx,
-        this.getHeight(),
-        visibleStartPx,
-        visibleEndPx,
-        dataStartPx,
-        dataEndPx);
-
-    const diamondSideLen = RECT_HEIGHT / Math.sqrt(2);
-
-    for (let i = 0; i < data.timestamps.length; i++) {
-      const name = data.names[i];
-      ctx.fillStyle = colorForFtrace(name).base.cssString;
-      const timestamp = Time.fromRaw(data.timestamps[i]);
-      const xPos = Math.floor(visibleTimeScale.timeToPx(timestamp));
-
-      // Draw a diamond over the event
-      ctx.save();
-      ctx.translate(xPos, MARGIN);
-      ctx.rotate(Math.PI / 4);
-      ctx.fillRect(0, 0, diamondSideLen, diamondSideLen);
-      ctx.restore();
+  onUpdatedSlices(slices: Slice[]) {
+    for (const slice of slices) {
+      slice.isHighlighted = (slice === this.hoveredSlice);
     }
+  }
+
+  onSliceClick() {
+    // Purposely override this function and do nothing.
+  }
+
+  protected getSliceColor(name: string): ColorScheme {
+    return colorForFtrace(name);
+  }
+
+  protected drawInstantEvent(
+      ctx: CanvasRenderingContext2D, x: number, y: number, h: number) {
+    // Draw a diamond
+    const sideLen = h / Math.sqrt(2);
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(Math.PI / 4);
+    ctx.fillRect(0, 0, sideLen, sideLen);
+    ctx.restore();
   }
 }
 
@@ -143,8 +92,8 @@ class FtraceRawPlugin implements Plugin {
         displayName: `Ftrace Track for CPU ${cpuNum}`,
         kind: FTRACE_RAW_TRACK_KIND,
         cpu: cpuNum,
-        track: () => {
-          return new FtraceRawTrack(ctx.engine, cpuNum);
+        track: ({trackKey}) => {
+          return new FtraceTrackV2({engine: ctx.engine, trackKey}, cpuNum);
         },
       });
     }
