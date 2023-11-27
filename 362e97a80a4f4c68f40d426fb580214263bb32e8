@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "448e4fea_f96f44ed",
+        "filename": "src/trace_processor/tables/slice_tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-27T17:06:11Z",
+      "side": 1,
+      "message": "Do you mean I should do this here instead:`C(\u0027jank_severity_type\u0027, CppOptional(CppString()))`?",
+      "parentUuid": "6a038ef6_3a16351f",
+      "range": {
+        "startLine": 226,
+        "startChar": 32,
+        "endLine": 226,
+        "endChar": 41
+      },
+      "revId": "362e97a80a4f4c68f40d426fb580214263bb32e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3d95f7d_0c514964",
         "filename": "src/trace_processor/tables/slice_tables.py",
         "patchSetId": 5
