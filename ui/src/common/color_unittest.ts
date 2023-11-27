@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {HSLColor, hslToRGB, HSLuvColor} from './color';
+import {HSLColor, hslToRgb, HSLuvColor} from './color';
 
 describe('HSLColor', () => {
   const col = new HSLColor({h: 123, s: 66, l: 45});
@@ -98,8 +98,8 @@ describe('HSLuvColor', () => {
 
 test('hslToRGB', () => {
   // Pick a few well-known conversions to check we're in the right ballpark.
-  expect(hslToRGB(0, 0, 0)).toEqual([0, 0, 0]);
-  expect(hslToRGB(0, 100, 50)).toEqual([255, 0, 0]);
-  expect(hslToRGB(120, 100, 50)).toEqual([0, 255, 0]);
-  expect(hslToRGB(240, 100, 50)).toEqual([0, 0, 255]);
+  expect(hslToRgb(0, 0, 0)).toEqual([0, 0, 0]);
+  expect(hslToRgb(0, 100, 50)).toEqual([255, 0, 0]);
+  expect(hslToRgb(120, 100, 50)).toEqual([0, 255, 0]);
+  expect(hslToRgb(240, 100, 50)).toEqual([0, 0, 255]);
 });
