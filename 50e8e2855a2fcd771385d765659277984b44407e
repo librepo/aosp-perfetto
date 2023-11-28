@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f2321c8_95c4ce88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-28T13:32:14Z",
+      "side": 1,
+      "message": "See also: https://github.com/google/perfetto/issues/645#issuecomment-1829806395",
+      "revId": "50e8e2855a2fcd771385d765659277984b44407e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
