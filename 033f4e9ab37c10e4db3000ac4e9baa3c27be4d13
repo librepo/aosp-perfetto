@@ -227,6 +227,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19af5a9_3874b0c0",
+        "filename": "ui/src/tracks/expected_frames/expected_frames_track_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2023-11-28T12:54:45Z",
+      "side": 1,
+      "message": "makes sense, sgtm to leave it as is in this CL. Merging makes a lot of sense but yeah let\u0027s do it separately.",
+      "parentUuid": "8c12a888_23df39b2",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf289c4a_cc733bf4",
