@@ -70,6 +70,24 @@
       "parentUuid": "4dd0b868_159ff3b7",
       "revId": "8d5dcec5c568f1100b47b38d81191a297fa6f818",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d021871_acf26f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-28T07:58:33Z",
+      "side": 1,
+      "message": "Thanks! This works on my workstation with crrev/c/5057031/3.\n\nThis is tested with linux chromium build with `use_perfetto_client_library \u003d true\n`. ChromeOS targets still have failures that need migration work. Chrome is started with ```out/Default/chrome --enable-features\u003dEnablePerfettoSystemTracing```. ChromeOS takes the same client library code path except that EnablePerfettoSystemTracing is true by default.",
+      "parentUuid": "37942a7e_9594a5d8",
+      "revId": "8d5dcec5c568f1100b47b38d81191a297fa6f818",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
