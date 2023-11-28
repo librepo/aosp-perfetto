@@ -22,6 +22,30 @@
       },
       "revId": "7b036a7a9b3d6350c027da81b1afc3a2500fe358",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc80573c_6ae1a247",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-28T15:59:45Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to remove the backfill if jank severity type doesn\u0027t exist.\nGiven that Jank type is not optional and has the none type, there\u0027s an argument to be made about having the jank severity type none as well.\nAs for JankSeverityType::Unknown, it is not only for old traces, we will have new traces that we don\u0027t have enough information to categorize them as partial / full. Let me discuss this with my team about what to do with none before I make changes here.",
+      "parentUuid": "f098719b_101cab9e",
+      "range": {
+        "startLine": 306,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 72
+      },
+      "revId": "7b036a7a9b3d6350c027da81b1afc3a2500fe358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
