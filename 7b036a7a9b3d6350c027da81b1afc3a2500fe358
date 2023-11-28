@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f098719b_101cab9e",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-11-28T13:50:18Z",
+      "side": 1,
+      "message": "Now that severity type is an optional, it will be an nullopt by default: shouldn\u0027t we use it in this branch? Maybe we shouldn\u0027t fill it at all, as if JANK_NONE its obv that there is no severity, type, and if it\u0027s not JANK_NONE and the severity type is not filled it means it\u0027s unknown by default. Here and below. And maybe we can remove the \"Unknown\" and \"None\" ids, if they are not needed now.",
+      "range": {
+        "startLine": 306,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 72
+      },
+      "revId": "7b036a7a9b3d6350c027da81b1afc3a2500fe358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
