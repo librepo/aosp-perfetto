@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8f2d0a_0a889e13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-11-28T00:26:16Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "dfadaa4697ec64c07e3148b64e51dea1172b2e37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42acaf2d_d1603d39",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-11-28T00:26:16Z",
+      "side": 1,
+      "message": "Slightly nervous about us assuming the address will always be of the expected format here. Should we add some CHECKs()?",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "dfadaa4697ec64c07e3148b64e51dea1172b2e37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d6f67c_641bf20d",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2023-11-28T00:26:16Z",
+      "side": 1,
+      "message": "nit: add {} please",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "dfadaa4697ec64c07e3148b64e51dea1172b2e37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
