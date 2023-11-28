@@ -51,6 +51,24 @@
       "parentUuid": "486bb10f_7d9099da",
       "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4070f2d9_82149a8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-28T11:39:13Z",
+      "side": 1,
+      "message": "Yes, the main work in this patch is joining everything together in the UI. Note that per [this](https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2717373/comment/54b6d32d_4ffa98a8/) comment, I have removed some selection functionality you and Omar had requested.\n\nCause descriptions were not really part of this patch, and have been submitted to Chromium, and used to validate the autoroller. This patch will also be the last one where SQL (cause process) and UI are submitted together (and I will submit the SQL to chromium separately).\n\nI will mostly need SQL and UI review from Alexander - in particular, the SQL.",
+      "parentUuid": "1fa12dbb_83c4ff80",
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
