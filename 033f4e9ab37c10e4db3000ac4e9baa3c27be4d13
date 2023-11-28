@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44300ebc_b41e06e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-28T12:39:18Z",
+      "side": 1,
+      "message": "Addressed review comments, PTAL, thanks!",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "497e28cb_bbb8b6d4",
@@ -48,6 +65,24 @@
       "writtenOn": "2023-11-28T12:26:25Z",
       "side": 1,
       "message": "nit: TODO(123) or TODO(@ldap)",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79c4cf4f_229bb6e5",
+        "filename": "ui/src/common/color.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-28T12:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "497e28cb_bbb8b6d4",
       "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -69,6 +104,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "327eab22_6c7d2d4d",
+        "filename": "ui/src/tracks/actual_frames/actual_frames_track_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-28T12:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dbfe48bd_a6fccbfb",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fc58549_13b759ae",
@@ -86,6 +139,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a749585_5a45926d",
+        "filename": "ui/src/tracks/expected_frames/expected_frames_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-28T12:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fc58549_13b759ae",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2099b32e_a0264ab8",
@@ -99,6 +170,24 @@
       "writtenOn": "2023-11-28T12:26:25Z",
       "side": 1,
       "message": "nit:",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d3e9d3_3bcab0df",
+        "filename": "ui/src/tracks/expected_frames/expected_frames_track_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-28T12:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2099b32e_a0264ab8",
       "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -122,6 +211,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8c12a888_23df39b2",
+        "filename": "ui/src/tracks/expected_frames/expected_frames_track_v2.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-28T12:39:18Z",
+      "side": 1,
+      "message": "It\u0027s the same color just defined using HSL not hex. I\u0027ll change it to be defined using hex.\n\nI don\u0027t really want to add a dependency between the ExpectedFrames plugin and the ActualFrames plugin, so I\u0027ll just leave it duplicated.\n\nI\u0027m starting to think more and more that these two plugins should be merged into one, then they could happily share dependencies. I think to keep the scope contained in this CL we should just leave it how it is a merge into one in another CL? What do you think?",
+      "parentUuid": "11609af9_6c1b0de7",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf289c4a_cc733bf4",
         "filename": "ui/src/tracks/expected_frames/index.ts",
         "patchSetId": 3
@@ -133,6 +240,24 @@
       "writtenOn": "2023-11-28T12:26:25Z",
       "side": 1,
       "message": "nit:",
+      "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4080ec4a_d96cb05f",
+        "filename": "ui/src/tracks/expected_frames/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-28T12:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf289c4a_cc733bf4",
       "revId": "033f4e9ab37c10e4db3000ac4e9baa3c27be4d13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
