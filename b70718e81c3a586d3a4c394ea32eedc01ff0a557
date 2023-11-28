@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1683a449_3c6028c1",
+        "filename": "include/perfetto/tracing/buffer_exhausted_policy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-28T11:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b200a8d_7acecfb3",
+      "range": {
+        "startLine": 43,
+        "startChar": 62,
+        "endLine": 43,
+        "endChar": 71
+      },
+      "revId": "b70718e81c3a586d3a4c394ea32eedc01ff0a557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4979f406_83bd45d2",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f949c10_c9f2efac",
+        "filename": "include/perfetto/tracing/buffer_exhausted_policy.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-28T11:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4979f406_83bd45d2",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 18
+      },
+      "revId": "b70718e81c3a586d3a4c394ea32eedc01ff0a557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1ee73ec_40d5b5ac",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-11-28T10:35:45Z",
       "side": 1,
       "message": "can we call this something else? Just fearing that in the amalgamated sdk it collides with some platform defines a macro for abort()",
+      "range": {
+        "startLine": 109,
+        "startChar": 7,
+        "endLine": 109,
+        "endChar": 12
+      },
+      "revId": "b70718e81c3a586d3a4c394ea32eedc01ff0a557",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460d169e_6af70987",
+        "filename": "src/tracing/core/shared_memory_arbiter_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-28T11:41:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ee73ec_40d5b5ac",
       "range": {
         "startLine": 109,
         "startChar": 7,
