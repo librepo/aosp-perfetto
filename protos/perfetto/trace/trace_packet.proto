@@ -29,6 +29,7 @@ import "protos/perfetto/trace/android/graphics_frame_event.proto";
 import "protos/perfetto/trace/android/initial_display_state.proto";
 import "protos/perfetto/trace/android/network_trace.proto";
 import "protos/perfetto/trace/android/packages_list.proto";
+import "protos/perfetto/trace/android/protolog.proto";
 import "protos/perfetto/trace/android/shell_transition.proto";
 import "protos/perfetto/trace/android/surfaceflinger_layers.proto";
 import "protos/perfetto/trace/android/surfaceflinger_transactions.proto";
@@ -219,6 +220,7 @@ message TracePacket {
     TransactionTraceEntry surfaceflinger_transactions = 94;
     ShellTransition shell_transition = 96;
     ShellHandlerMappings shell_handler_mappings = 97;
+    ProtoLogMessage proto_log_message = 99;
 
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;

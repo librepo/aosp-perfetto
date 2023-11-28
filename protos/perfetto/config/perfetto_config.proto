@@ -546,6 +546,30 @@ message PackagesListConfig {
 
 // End of protos/perfetto/config/android/packages_list_config.proto
 
+// Begin of protos/perfetto/config/android/protolog_config.proto
+
+// Custom configuration for the "android.tracing.protolog" data source.
+message ProtoLogConfig {
+  repeated ProtoLogGroup group_overrides = 1;
+}
+
+enum LogLevel {
+  UNDEFINED = 0;
+  DEBUG = 1;
+  VERBOSE = 2;
+  INFO = 3;
+  WARN = 4;
+  ERROR = 5;
+  WTF = 6;
+}
+
+message ProtoLogGroup {
+  optional string tag = 1;
+  optional LogLevel log_from = 2;
+}
+
+// End of protos/perfetto/config/android/protolog_config.proto
+
 // Begin of protos/perfetto/config/android/surfaceflinger_layers_config.proto
 
 // Custom configuration for the "android.surfaceflinger.layers" data source.
@@ -3077,6 +3101,9 @@ message DataSourceConfig {
 
   // Data source name: windows.etw
   optional EtwConfig etw_config = 125 [lazy = true];
+
+  // Data source name: android.tracing.protolog
+  optional ProtoLogConfig protolog_config = 126 [lazy = true];
 
   // This is a fallback mechanism to send a free-form text config to the
   // producer. In theory this should never be needed. All the code that

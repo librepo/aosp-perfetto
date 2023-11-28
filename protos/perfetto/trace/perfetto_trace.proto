@@ -546,6 +546,30 @@ message PackagesListConfig {
 
 // End of protos/perfetto/config/android/packages_list_config.proto
 
+// Begin of protos/perfetto/config/android/protolog_config.proto
+
+// Custom configuration for the "android.tracing.protolog" data source.
+message ProtoLogConfig {
+  repeated ProtoLogGroup group_overrides = 1;
+}
+
+enum LogLevel {
+  UNDEFINED = 0;
+  DEBUG = 1;
+  VERBOSE = 2;
+  INFO = 3;
+  WARN = 4;
+  ERROR = 5;
+  WTF = 6;
+}
+
+message ProtoLogGroup {
+  optional string tag = 1;
+  optional LogLevel log_from = 2;
+}
+
+// End of protos/perfetto/config/android/protolog_config.proto
+
 // Begin of protos/perfetto/config/android/surfaceflinger_layers_config.proto
 
 // Custom configuration for the "android.surfaceflinger.layers" data source.
@@ -3078,6 +3102,9 @@ message DataSourceConfig {
   // Data source name: windows.etw
   optional EtwConfig etw_config = 125 [lazy = true];
 
+  // Data source name: android.tracing.protolog
+  optional ProtoLogConfig protolog_config = 126 [lazy = true];
+
   // This is a fallback mechanism to send a free-form text config to the
   // producer. In theory this should never be needed. All the code that
   // is part of the platform (i.e. traced service) is supposed to *not* truncate
@@ -4557,6 +4584,26 @@ message PackagesList {
 }
 
 // End of protos/perfetto/trace/android/packages_list.proto
+
+// Begin of protos/perfetto/trace/android/protolog.proto
+
+/* represents a single log entry */
+message ProtoLogMessage {
+  /* log statement identifier, created from message string and log level. */
+  optional sfixed32 message_hash = 1;
+  /* string parameters passed to the log call. */
+  repeated string str_params = 2;
+  /* integer parameters passed to the log call. */
+  repeated sint64 sint64_params = 3;
+  /* floating point parameters passed to the log call. */
+  repeated double double_params = 4;
+  /* boolean parameters passed to the log call. */
+  repeated int32 boolean_params = 5;
+  /* string parameters passed to the log call that have been interned. */
+  repeated string interned_str_params = 6;
+}
+
+// End of protos/perfetto/trace/android/protolog.proto
 
 // Begin of protos/perfetto/trace/android/shell_transition.proto
 
@@ -11783,6 +11830,9 @@ message InternedData {
 
   // Interned packet context for android.network_packets.
   repeated NetworkPacketContext packet_context = 30;
+
+  // Interned protolog strings args.
+  repeated InternedString protolog_string_args = 31;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -13776,6 +13826,7 @@ message TracePacket {
     TransactionTraceEntry surfaceflinger_transactions = 94;
     ShellTransition shell_transition = 96;
     ShellHandlerMappings shell_handler_mappings = 97;
+    ProtoLogMessage proto_log_message = 99;
 
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;
