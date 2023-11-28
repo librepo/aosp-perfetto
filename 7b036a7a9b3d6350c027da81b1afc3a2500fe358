@@ -70,6 +70,30 @@
       },
       "revId": "7b036a7a9b3d6350c027da81b1afc3a2500fe358",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf91e5e_58627feb",
+        "filename": "src/trace_processor/importers/proto/frame_timeline_event_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-11-28T18:01:44Z",
+      "side": 1,
+      "message": "Hi Anna, here\u0027s what our discussions converge into:\n- Will keep `JankSeverityType::Unknown` because we want to have an explicit label for every legit jank, instead of making it an optional field that is unset.\n- Given jank type is not optional and has JankType::None, will keep `JankSeverityType::None` to be consistent\n- Since we are keeping both `JankSeverityType::None` and `JankSeverityType::Unknown`, it makes sense to \"backfill\" jank severity type of old traces, and make the column required instead of optional.\n\nSo I\u0027ll revert the changes I made yesterday to make the column optional",
+      "parentUuid": "17c42d4f_49592404",
+      "range": {
+        "startLine": 306,
+        "startChar": 4,
+        "endLine": 311,
+        "endChar": 72
+      },
+      "revId": "7b036a7a9b3d6350c027da81b1afc3a2500fe358",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
