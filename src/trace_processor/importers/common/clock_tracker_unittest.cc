@@ -87,6 +87,12 @@ TEST_F(ClockTrackerTest, ClockDomainConversions) {
             static_cast<int64_t>(100000 - 1000 + 1e6));
 }
 
+TEST_F(ClockTrackerTest, ClockWithMultiplierTrivial) {
+  ct_.AddSnapshot(
+      {{/*clock_id*/ REALTIME, /*ts*/ 1, /*unit*/ 1000, true}, {BOOTTIME, 0}});
+  EXPECT_EQ(*ct_.ToTraceTime(REALTIME, 1000), 0);
+}
+
 TEST_F(ClockTrackerTest, ToTraceTimeFromSnapshot) {
   EXPECT_FALSE(ct_.ToTraceTime(REALTIME, 0).ok());
 
