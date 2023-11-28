@@ -118,4 +118,7 @@ message InternedData {
 
   // Interned packet context for android.network_packets.
   repeated NetworkPacketContext packet_context = 30;
+
+  // Interned protolog strings args.
+  repeated InternedString protolog_string_args = 31;
 }
