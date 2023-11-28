@@ -335,6 +335,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7e44da_97599bb8",
+        "filename": "src/base/unix_socket.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-28T10:06:43Z",
+      "side": 1,
+      "message": "This function is moved to host_impl.cc since what we need is an identifier from socket address to identify the host, we don\u0027t care too much about whether there is vsock:// prefix, or even if we need to remove the bracket for ipv6 addresses. \"Hostname\" isn\u0027t the correct abstraction for what we do here ( GetSockAddrNoPortNumber() may be a better abstraction for what it does). But since HostImpl is the only user of it, we don\u0027t want too much burden make it into unix_socket.{h|cc}.",
+      "parentUuid": "7c6d1857_78236a54",
+      "range": {
+        "startLine": 739,
+        "startChar": 12,
+        "endLine": 739,
+        "endChar": 27
+      },
+      "revId": "f4be9f7eb7398cbb2a29c4c857cb0c1cb8f10f4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdbed387_24a2e7e0",

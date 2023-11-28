@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c389fe5b_6ce53689",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-28T10:06:43Z",
+      "side": 1,
+      "message": "CHECK() crashes traced. Added checks against std::string::npos.",
+      "parentUuid": "42acaf2d_d1603d39",
+      "range": {
+        "startLine": 66,
+        "startChar": 31,
+        "endLine": 66,
+        "endChar": 36
+      },
+      "revId": "dfadaa4697ec64c07e3148b64e51dea1172b2e37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06d6f67c_641bf20d",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-11-28T00:26:16Z",
       "side": 1,
       "message": "nit: add {} please",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 10
+      },
+      "revId": "dfadaa4697ec64c07e3148b64e51dea1172b2e37",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f599c2d_0025f13a",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-28T10:06:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d6f67c_641bf20d",
       "range": {
         "startLine": 148,
         "startChar": 4,
