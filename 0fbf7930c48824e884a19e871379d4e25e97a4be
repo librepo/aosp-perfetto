@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9d1d30f_ad27537c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-29T21:52:12Z",
+      "side": 1,
+      "message": "Looks great % a couple of nits. Thanks 😊",
+      "revId": "0fbf7930c48824e884a19e871379d4e25e97a4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b6bf5b9_6d5c8d92",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-29T21:52:12Z",
+      "side": 1,
+      "message": "Nit: Can you refer to these slices as \"Incomplete\" instead of \"Unfinished\", for parity with the rest of the code?",
+      "revId": "0fbf7930c48824e884a19e871379d4e25e97a4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e50639c9_b52a1212",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-29T21:52:12Z",
+      "side": 1,
+      "message": "Nit: Initial assignment may be omitted.",
+      "revId": "0fbf7930c48824e884a19e871379d4e25e97a4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
