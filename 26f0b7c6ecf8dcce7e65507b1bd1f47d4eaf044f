@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7b275028_2e0b35b8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-11-29T14:54:50Z",
+      "side": 1,
+      "message": "Sorry I meant to also think we should have the \"relevant\" threads if we know them. \n\nSo for non-janky slice if we know the threads we should link them as well (aids people learning about the stages as they use the trace).\n\n(but no worries if we don\u0027t know them)",
+      "parentUuid": "98e1e25e_2148aa13",
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ff54d4_99d1afdd",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
         "patchSetId": 28
