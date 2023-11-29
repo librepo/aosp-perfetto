@@ -117,6 +117,30 @@
       },
       "revId": "beda18aa955cf9430e83bce355bf3da1289c7db0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7128c49a_b3c7d060",
+        "filename": "ui/src/tracks/chrome_critical_user_interactions/startup_details_panel.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-29T12:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c752fa_a884bd44",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 51
+      },
+      "revId": "beda18aa955cf9430e83bce355bf3da1289c7db0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f6abd98_987749e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-29T12:43:42Z",
+      "side": 1,
+      "message": "Thanks for reviewing! I will submit this once the Chromium patch is submitted.",
+      "revId": "58edee2cdbb3a3ca9b767feb4b97c41dfe89224f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
