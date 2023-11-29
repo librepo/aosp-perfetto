@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa05526_da7594df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-29T04:13:36Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "7bb95207_865d9d87",
+      "revId": "fc73b7ea6b48b24a952e6b9f31dfae6417f18dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e217b51_12a728d5",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-11-28T10:44:59Z",
       "side": 1,
       "message": "shouldn\u0027t this path return kDefaultMatchineId?",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 14
+      },
+      "revId": "fc73b7ea6b48b24a952e6b9f31dfae6417f18dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e665e4e_4d67c02d",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-29T04:13:36Z",
+      "side": 1,
+      "message": "If it\u0027s SockFamily::kUnix, kDefaultMachineID is returned in the beginning (line 55). And SockFamily::kUnspec results in PERFETTO_FATAL() inside GetSockAddr(). But it\u0027s clear if we return kDefaultMachineID here and don\u0027t rely on the implementation of GetSockAddr().",
+      "parentUuid": "8e217b51_12a728d5",
       "range": {
         "startLine": 80,
         "startChar": 8,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c84d2f_7568b3c8",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-29T04:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9244b49_a62e9d4d",
+      "range": {
+        "startLine": 86,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 71
+      },
+      "revId": "fc73b7ea6b48b24a952e6b9f31dfae6417f18dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "989dcdde_b02077fb",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fe898cd_a0e718b0",
+        "filename": "src/ipc/host_impl.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-29T04:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989dcdde_b02077fb",
+      "range": {
+        "startLine": 90,
+        "startChar": 9,
+        "endLine": 90,
+        "endChar": 21
+      },
+      "revId": "fc73b7ea6b48b24a952e6b9f31dfae6417f18dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca483f1_b9ddcbdb",
@@ -100,6 +190,30 @@
       "writtenOn": "2023-11-28T10:44:59Z",
       "side": 1,
       "message": "500ms is a lot for a u nittest. Can we do just 1ms?",
+      "range": {
+        "startLine": 140,
+        "startChar": 56,
+        "endLine": 140,
+        "endChar": 59
+      },
+      "revId": "fc73b7ea6b48b24a952e6b9f31dfae6417f18dce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ae94957_aeabf4a7",
+        "filename": "src/traced_relay/relay_service_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-29T04:13:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca483f1_b9ddcbdb",
       "range": {
         "startLine": 140,
         "startChar": 56,
