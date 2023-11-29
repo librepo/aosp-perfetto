@@ -16,6 +16,23 @@
       "message": "Sorry, I always forget to run gn check before uploading.\n\nPTAL again!",
       "revId": "ec27380d313815abb6359dcbdbbe444ef11bb288",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "724bcd01_026e7753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2023-11-29T13:29:06Z",
+      "side": 1,
+      "message": "So the test failures show this header is used outside Chromium. I guess we have to keep it then?",
+      "revId": "ec27380d313815abb6359dcbdbbe444ef11bb288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
