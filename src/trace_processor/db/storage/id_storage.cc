@@ -129,6 +129,9 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
+  if (sql_val.type != SqlValue::kLong && sql_val.type != SqlValue::kDouble) {
+    return RangeOrBitVector(Range());
+  }
 
   PERFETTO_DCHECK(search_range.end <= size_);
 

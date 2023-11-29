@@ -126,6 +126,10 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
 
   PERFETTO_DCHECK(search_range.end <= size());
 
+  if (!ValidSqlValueType(sql_val.type)) {
+    return RangeOrBitVector(Range());
+  }
+
   if (op == FilterOp::kNe) {
     // Not equal is a special operation on binary search, as it doesn't define a
     // range, and rather just `not` range returned with `equal` operation.

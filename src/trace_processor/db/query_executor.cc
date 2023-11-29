@@ -24,6 +24,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/status_or.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/overlays/arrangement_overlay.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
@@ -295,11 +296,15 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy = use_legacy || (col.overlay().size() != column_size &&
                                 col.overlay().row_map().IsRange());
 
-    // Mismatched types, where |c.value| is not null.
+    // Comparing ints with doubles and doubles with ints.
+    bool int_with_double =
+        col.type() == SqlValue::kLong && c.value.type == SqlValue::kDouble;
+    bool double_with_int =
+        col.type() == SqlValue::kDouble && c.value.type == SqlValue::kLong;
     use_legacy =
         use_legacy ||
-        (overlays::FilterOpToOverlayOp(c.op) == overlays::OverlayOp::kOther &&
-         col.type() != c.value.type && !c.value.is_null());
+        ((overlays::FilterOpToOverlayOp(c.op) == overlays::OverlayOp::kOther) &&
+         (int_with_double || double_with_int));
 
     // Dense columns.
     use_legacy = use_legacy || col.IsDense();

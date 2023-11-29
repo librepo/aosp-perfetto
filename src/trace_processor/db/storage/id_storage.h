@@ -61,6 +61,9 @@ class IdStorage final : public Storage {
   RowMap::Range BinarySearchIntrinsic(FilterOp op,
                                       SqlValue val,
                                       RowMap::Range search_range) const;
+  bool ValidSqlValueType(SqlValue::Type type) const {
+    return type == SqlValue::kDouble || type == SqlValue::kLong;
+  }
 
   const uint32_t size_ = 0;
 };
