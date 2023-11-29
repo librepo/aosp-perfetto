@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98e1e25e_2148aa13",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-29T14:45:50Z",
+      "side": 1,
+      "message": "Updated the implementation exhibit these behaviors - could you confirm if the UX aligns more with what you\u0027re looking for? Thanks!\n\nNon-janky slice: https://screenshot.googleplex.com/35pC6SXLSu34wzo\nJank slice (cause stage): https://screenshot.googleplex.com/NAXitGD6ZWgV4eo\nTop level Janky EventLatency slice: https://screenshot.googleplex.com/AcNiXZhBRSe2mEa",
+      "parentUuid": "83f93c9f_cedc691f",
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ff54d4_99d1afdd",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
         "patchSetId": 28
