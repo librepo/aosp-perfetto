@@ -17,6 +17,8 @@
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
+#include "src/trace_processor/db/storage/types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -81,6 +83,32 @@ void IndexSearchWithComparator(ValType val,
   for (uint32_t i = 0; i < back_elements; ++i, ++cur_idx) {
     builder.Append(comparator(*(data_ptr + *cur_idx), val));
   }
+}
+
+inline RangeOrBitVector NullSqlValueForIndexSearch(uint32_t bv_size,
+                                                   FilterOp op) {
+  if (op == FilterOp::kIsNotNull) {
+    return RangeOrBitVector(BitVector(bv_size, true));
+  }
+  if (op == FilterOp::kIsNull) {
+    return RangeOrBitVector(BitVector(bv_size, false));
+  }
+  PERFETTO_FATAL(
+      "Invalid path. NULL should only be compared with 'IS NULL' and 'IS NOT "
+      "NULL'");
+}
+
+inline RangeOrBitVector NullSqlValueForSearch(RowMap::Range range,
+                                              FilterOp op) {
+  if (op == FilterOp::kIsNotNull) {
+    return RangeOrBitVector(range);
+  }
+  if (op == FilterOp::kIsNull) {
+    return RangeOrBitVector(RowMap::Range());
+  }
+  PERFETTO_FATAL(
+      "Invalid path. NULL should only be compared with 'IS NULL' and 'IS NOT "
+      "NULL'");
 }
 
 }  // namespace utils

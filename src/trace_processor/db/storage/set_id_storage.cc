@@ -60,16 +60,21 @@ uint32_t LowerBoundIntrinsic(const SetId* data, SetId id, RowMap::Range range) {
 
 RangeOrBitVector SetIdStorage::Search(FilterOp op,
                                       SqlValue sql_val,
-                                      RowMap::Range range) const {
+                                      RowMap::Range search_range) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "SetIdStorage::Search",
-                    [&range, op](metatrace::Record* r) {
-                      r->AddArg("Start", std::to_string(range.start));
-                      r->AddArg("End", std::to_string(range.end));
+                    [&search_range, op](metatrace::Record* r) {
+                      r->AddArg("Start", std::to_string(search_range.start));
+                      r->AddArg("End", std::to_string(search_range.end));
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
-  PERFETTO_DCHECK(range.end <= size());
+  // Branch for NULL checks.
+  if (PERFETTO_UNLIKELY(sql_val.is_null())) {
+    return utils::NullSqlValueForSearch(search_range, op);
+  }
+
+  PERFETTO_DCHECK(search_range.end <= size());
 
   if (op == FilterOp::kNe) {
     if (sql_val.is_null()) {
@@ -78,39 +83,36 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
     // Not equal is a special operation on binary search, as it doesn't define a
     // range, and rather just `not` range returned with `equal` operation.
     RowMap::Range eq_range =
-        BinarySearchIntrinsic(FilterOp::kEq, sql_val, range);
+        BinarySearchIntrinsic(FilterOp::kEq, sql_val, search_range);
     BitVector bv(eq_range.start, true);
     bv.Resize(eq_range.end);
-    bv.Resize(std::min(range.end - 1, eq_range.end), true);
+    bv.Resize(std::min(search_range.end - 1, eq_range.end), true);
     return RangeOrBitVector(std::move(bv));
   }
-  return RangeOrBitVector(BinarySearchIntrinsic(op, sql_val, range));
+  return RangeOrBitVector(BinarySearchIntrinsic(op, sql_val, search_range));
 }
 
 RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
                                            SqlValue sql_val,
                                            uint32_t* indices,
-                                           uint32_t indices_count,
+                                           uint32_t indices_size,
                                            bool) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "SetIdStorage::IndexSearch",
-                    [indices_count, op](metatrace::Record* r) {
-                      r->AddArg("Count", std::to_string(indices_count));
+                    [indices_size, op](metatrace::Record* r) {
+                      r->AddArg("Count", std::to_string(indices_size));
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
-  // Validate sql_val
+  // Branch for NULL checks.
   if (PERFETTO_UNLIKELY(sql_val.is_null())) {
-    if (op == FilterOp::kIsNotNull) {
-      return RangeOrBitVector(Range(indices_count, true));
-    }
-    return RangeOrBitVector(Range());
+    return utils::NullSqlValueForIndexSearch(indices_size, op);
   }
 
   if (PERFETTO_UNLIKELY(sql_val.AsLong() >
                         std::numeric_limits<uint32_t>::max())) {
     if (op == FilterOp::kLe || op == FilterOp::kLt) {
-      return RangeOrBitVector(Range(indices_count, true));
+      return RangeOrBitVector(Range(indices_size, true));
     }
     return RangeOrBitVector(Range());
   }
@@ -118,13 +120,13 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
   if (PERFETTO_UNLIKELY(sql_val.AsLong() <
                         std::numeric_limits<uint32_t>::min())) {
     if (op == FilterOp::kGe || op == FilterOp::kGt) {
-      return RangeOrBitVector(Range(indices_count, true));
+      return RangeOrBitVector(Range(indices_size, true));
     }
     return RangeOrBitVector(Range());
   }
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
 
-  BitVector::Builder builder(indices_count);
+  BitVector::Builder builder(indices_size);
 
   // TODO(mayzner): Instead of utils::IndexSearchWithComparator, use the
   // property of SetId data - that for each index i, data[i] <= i.
@@ -154,7 +156,7 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
                                        std::greater_equal<uint32_t>(), builder);
       break;
     case FilterOp::kIsNotNull:
-      return RangeOrBitVector(Range(0, indices_count));
+      return RangeOrBitVector(Range(0, indices_size));
     case FilterOp::kIsNull:
       return RangeOrBitVector(Range());
     case FilterOp::kGlob:

@@ -22,6 +22,7 @@
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
+#include "src/trace_processor/db/storage/utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
@@ -81,6 +82,19 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
+  // Validate sql_val
+  if (PERFETTO_UNLIKELY(sql_val.is_null())) {
+    if (op == FilterOp::kIsNotNull) {
+      return RangeOrBitVector(range);
+    }
+    if (op == FilterOp::kIsNull) {
+      return RangeOrBitVector(Range());
+    }
+    PERFETTO_FATAL(
+        "Invalid path. NULL should only be compared with 'IS NULL' and 'IS NOT "
+        "NULL'");
+  }
+
   if (op == FilterOp::kNe) {
     if (sql_val.AsLong() > std::numeric_limits<uint32_t>::max() ||
         sql_val.AsLong() < std::numeric_limits<uint32_t>::min())
@@ -108,12 +122,10 @@ RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
-  // Validate sql_val
+
+  // Branch for NULL checks.
   if (PERFETTO_UNLIKELY(sql_val.is_null())) {
-    if (op == FilterOp::kIsNotNull) {
-      return RangeOrBitVector(Range(indices_size, true));
-    }
-    return RangeOrBitVector(Range());
+    return utils::NullSqlValueForIndexSearch(indices_size, op);
   }
 
   if (PERFETTO_UNLIKELY(sql_val.AsLong() >
