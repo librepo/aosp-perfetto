@@ -33,6 +33,24 @@
       "message": "Thanks for this, looks great!\n\nOne thing (and this is completely our fault) we currently have two implementations of slice tracks:\n- slice_track_base.ts\n- base_slice_track.ts\n\nWe\u0027re in the process of switching away from `slice_track_base.ts` in favour of `base_slice_track.ts` (apologies for the similar names).\n\nWould you be able to apply the same treatment to the newer `base_slice_track.ts`. I think it should be much the same process. You can test it by enabling the Tracks V2 flag.\n\nThanks!",
       "revId": "50e8e2855a2fcd771385d765659277984b44407e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99e28f4e_799993f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-11-29T08:22:40Z",
+      "side": 1,
+      "message": "OK, do I still need to keep it in slice_track_base.ts?\n\nI think it can be kept in slice_track_base.ts.",
+      "parentUuid": "80be303e_0068edbc",
+      "revId": "50e8e2855a2fcd771385d765659277984b44407e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
