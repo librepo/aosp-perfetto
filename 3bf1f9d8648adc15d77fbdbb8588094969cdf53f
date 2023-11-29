@@ -33,6 +33,24 @@
       "message": "Hey Mark, thanks for the patch. However I\u0027m afraid that upon submitting this patch we will indeed regress the same way we originally failed symbolizing when this is pushed to pprof...\nI\u0027ve added Daniele (the new owner of this codebase) to the reviewers\u0027 list to weigh in on next steps - but imho we should try to not regress",
       "revId": "3bf1f9d8648adc15d77fbdbb8588094969cdf53f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61477213_30a824a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2023-11-29T22:23:10Z",
+      "side": 1,
+      "message": "Can I get more details (maybe on the bug b/141735056 given the pprof push is an internal google product) about the regression? I don\u0027t quite understand why the solution is to remove the build_id. I have a feeling it\u0027s a problem in the pprof push receiver rather than a problem in the proto generator here.",
+      "parentUuid": "6589be28_42472702",
+      "revId": "3bf1f9d8648adc15d77fbdbb8588094969cdf53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
