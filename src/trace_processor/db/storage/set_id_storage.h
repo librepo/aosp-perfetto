@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_SET_ID_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_SET_ID_STORAGE_H_
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/storage.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -61,6 +62,9 @@ class SetIdStorage final : public Storage {
   RowMap::Range BinarySearchIntrinsic(FilterOp op,
                                       SqlValue val,
                                       RowMap::Range search_range) const;
+  bool ValidSqlValueType(SqlValue::Type type) const {
+    return type == SqlValue::kDouble || type == SqlValue::kLong;
+  }
 
   // TODO(b/307482437): After the migration vectors should be owned by storage,
   // so change from pointer to value.
