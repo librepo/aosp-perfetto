@@ -16,6 +16,23 @@
       "message": "I can\u0027t tell why the presubmit failed",
       "revId": "3bf1f9d8648adc15d77fbdbb8588094969cdf53f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6589be28_42472702",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2023-11-29T18:51:31Z",
+      "side": 1,
+      "message": "Hey Mark, thanks for the patch. However I\u0027m afraid that upon submitting this patch we will indeed regress the same way we originally failed symbolizing when this is pushed to pprof...\nI\u0027ve added Daniele (the new owner of this codebase) to the reviewers\u0027 list to weigh in on next steps - but imho we should try to not regress",
+      "revId": "3bf1f9d8648adc15d77fbdbb8588094969cdf53f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
