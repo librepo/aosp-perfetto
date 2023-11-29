@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fbbec1d_1c12642c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-29T13:03:11Z",
+      "side": 1,
+      "message": "PTAL, just tweaked some names and comments for deprecated classes.",
+      "revId": "a1a33919df9b10cae65c6ce320501903ebc3418c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
