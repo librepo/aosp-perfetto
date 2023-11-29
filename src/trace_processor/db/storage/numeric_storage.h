@@ -18,6 +18,7 @@
 
 #include <variant>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/storage/storage.h"
 #include "src/trace_processor/db/storage/types.h"
 
@@ -76,6 +77,10 @@ class NumericStorageBase : public Storage {
                                       SqlValue val,
                                       uint32_t* indices,
                                       uint32_t indices_count) const;
+
+  bool ValidateSqlValue(SqlValue val) const {
+    return val.type == SqlValue::kLong || val.type == SqlValue::kDouble;
+  }
 
   const uint32_t size_ = 0;
   const void* data_ = nullptr;
