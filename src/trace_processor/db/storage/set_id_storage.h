@@ -58,9 +58,14 @@ class SetIdStorage final : public Storage {
 
  private:
   BitVector IndexSearch(FilterOp, SqlValue, uint32_t*, uint32_t) const;
+
   RowMap::Range BinarySearchIntrinsic(FilterOp op,
                                       SqlValue val,
                                       RowMap::Range search_range) const;
+
+  bool ValidateSqlValue(SqlValue val) {
+    return val.type == SqlValue::kLong || val.type == SqlValue::kDouble;
+  }
 
   // TODO(b/307482437): After the migration vectors should be owned by storage,
   // so change from pointer to value.
