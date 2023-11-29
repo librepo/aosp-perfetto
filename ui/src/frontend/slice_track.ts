@@ -14,11 +14,11 @@
 
 import {duration, Span, Time, time} from '../base/time';
 import {Actions} from '../common/actions';
-import {BasicAsyncTrack} from '../common/basic_async_track';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
 import {getColorForSlice} from '../common/colorizer';
 import {HighPrecisionTime} from '../common/high_precision_time';
 import {TrackData} from '../common/track_data';
+import {TrackHelperLEGACY} from '../common/track_helper';
 import {SliceRect} from '../public';
 
 import {checkerboardExcept} from './checkerboard';
@@ -51,7 +51,9 @@ export interface SliceData extends TrackData {
 // tracks before they are ported to v2.
 // Slice tracks should extend this class and implement the abstract methods,
 // notably onBoundsChange().
-export abstract class SliceTrackBase extends BasicAsyncTrack<SliceData> {
+// Note: This class is deprecated and should not be used for new tracks. Use
+// |BaseSliceTrack| instead.
+export abstract class SliceTrackLEGACY extends TrackHelperLEGACY<SliceData> {
   constructor(
       private maxDepth: number, protected trackKey: string,
       private tableName: string, private namespace?: string) {
