@@ -126,6 +126,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "158616eb_17a18cad",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-29T15:05:43Z",
+      "side": 1,
+      "message": "Thanks for letting me know! I will make the changes accordingly.",
+      "parentUuid": "7b275028_2e0b35b8",
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "06ff54d4_99d1afdd",
         "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
         "patchSetId": 28
