@@ -69,6 +69,46 @@
       "parentUuid": "1fa12dbb_83c4ff80",
       "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83f93c9f_cedc691f",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-11-29T12:12:03Z",
+      "side": 1,
+      "message": "So I think we should instead of limiting this to just janky slices have this on every subslice, and it shouldn\u0027t be based on if its janky or not.\n\nI.E.\nhttps://screenshot.googleplex.com/5LvhxPzJ6H7CBGj",
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06ff54d4_99d1afdd",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-11-29T12:12:03Z",
+      "side": 1,
+      "message": "This doesn\u0027t work well in the presence of atrace events: https://screenshot.googleplex.com/9zCPtQaG2y5GWh3\n\nYou get repeated threads because we split chrome vs atrace tracks: https://screenshot.googleplex.com/7mM9CdG9ZG7hof8\n\nWe should select ideally the chrome one.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 9
+      },
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
