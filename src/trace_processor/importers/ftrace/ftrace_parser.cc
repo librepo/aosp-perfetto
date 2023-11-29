@@ -322,7 +322,8 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       bytes_read_id_end_(context_->storage->InternString("bytes_read_end")),
       android_fs_category_id_(context_->storage->InternString("android_fs")),
       android_fs_data_read_id_(
-          context_->storage->InternString("android_fs_data_read")) {
+          context_->storage->InternString("android_fs_data_read")),
+      thread_id_(context_->storage->InternString("thread_id")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -3121,13 +3122,14 @@ void FtraceParser::ParseAndroidFsDatareadStart(int64_t ts,
       android_fs_category_id_);
   TrackId track_id = context_->async_track_set_tracker->Begin(async_track, pid);
   StringId string_id = context_->storage->InternString(file_path);
-  auto args_inserter = [this, &android_fs_read_begin,
-                        &string_id](ArgsTracker::BoundInserter* inserter) {
+  auto args_inserter = [this, &android_fs_read_begin, &string_id,
+                        &pid](ArgsTracker::BoundInserter* inserter) {
     inserter->AddArg(file_path_id_, Variadic::String(string_id));
     inserter->AddArg(offset_id_start_,
                      Variadic::Integer(android_fs_read_begin.offset()));
     inserter->AddArg(bytes_read_id_start_,
                      Variadic::Integer(android_fs_read_begin.bytes()));
+    inserter->AddArg(thread_id_, Variadic::Integer(pid));
   };
   context_->slice_tracker->Begin(ts, track_id, kNullStringId,
                                  android_fs_data_read_id_, args_inserter);
