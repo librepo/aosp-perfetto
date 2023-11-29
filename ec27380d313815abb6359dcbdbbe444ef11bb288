@@ -33,6 +33,24 @@
       "message": "So the test failures show this header is used outside Chromium. I guess we have to keep it then?",
       "revId": "ec27380d313815abb6359dcbdbbe444ef11bb288",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c23fc48_498da3fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-29T13:48:12Z",
+      "side": 1,
+      "message": "That usage is the only usage of ext/ outside of chromium. I think we can change it. I\u0027ve sent a CL that does that, then we can retry with this.",
+      "parentUuid": "724bcd01_026e7753",
+      "revId": "ec27380d313815abb6359dcbdbbe444ef11bb288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
