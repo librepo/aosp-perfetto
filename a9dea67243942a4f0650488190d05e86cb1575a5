@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2114d48_e08cbed0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-29T18:33:53Z",
+      "side": 1,
+      "message": "Addressed comments on links for each subslice; will address extra atrace links in a subsequent upload.",
+      "revId": "a9dea67243942a4f0650488190d05e86cb1575a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
