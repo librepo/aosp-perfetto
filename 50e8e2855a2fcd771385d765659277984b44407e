@@ -51,6 +51,24 @@
       "parentUuid": "80be303e_0068edbc",
       "revId": "50e8e2855a2fcd771385d765659277984b44407e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c9ba87_83ece4e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-29T10:00:01Z",
+      "side": 1,
+      "message": "Yes keep it in `slice_track_base.ts`. We may delete this file later on but for now it will apply when the TracksV2 flag is disabled.",
+      "parentUuid": "99e28f4e_799993f6",
+      "revId": "50e8e2855a2fcd771385d765659277984b44407e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
