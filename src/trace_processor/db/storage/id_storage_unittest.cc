@@ -15,6 +15,7 @@
  */
 #include "src/trace_processor/db/storage/id_storage.h"
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/storage/types.h"
 #include "test/gtest_and_gmock.h"
 
@@ -100,7 +101,7 @@ TEST(IdStorageUnittest, BinarySearchIntrinsicNeInvalidNum) {
   IdStorage storage(100);
   Range r = storage.Search(FilterOp::kNe, SqlValue::Long(-1), Range(30, 70))
                 .TakeIfRange();
-  ASSERT_EQ(r.size(), 100u);
+  ASSERT_EQ(r.size(), 70u);
 }
 
 TEST(IdStorageUnittest, Sort) {
