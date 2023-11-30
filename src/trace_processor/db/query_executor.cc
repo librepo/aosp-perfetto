@@ -296,16 +296,6 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     use_legacy = use_legacy || (col.overlay().size() != column_size &&
                                 col.overlay().row_map().IsRange());
 
-    // Comparing ints with doubles and doubles with ints.
-    bool int_with_double =
-        col.type() == SqlValue::kLong && c.value.type == SqlValue::kDouble;
-    bool double_with_int =
-        col.type() == SqlValue::kDouble && c.value.type == SqlValue::kLong;
-    use_legacy =
-        use_legacy ||
-        ((overlays::FilterOpToOverlayOp(c.op) == overlays::OverlayOp::kOther) &&
-         (int_with_double || double_with_int));
-
     // Dense columns.
     use_legacy = use_legacy || col.IsDense();
 
