@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1436d74a_33f146cb",
+        "filename": "src/trace_processor/db/query_executor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "This is actually discouraged by the style guide. Do you have a good reason for doing this? (it\u0027s fine to do this, I\u0027m just asking for the reason)\n\nhttps://google.github.io/styleguide/cppguide.html#Inputs_and_Outputs\n\nCan we instead use returning a RowMap and maybe make the param const? Also, if it cannot be nullptr, can we use instead a reference?\n\nAlso, I think this is unrelated to the rest of the commit, can I please ask you to put it in a separate commit?",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f09fd3_dbd6b821",
+        "filename": "src/trace_processor/db/query_executor_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Why is this change required?",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 15
+      },
+      "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

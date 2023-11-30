@@ -1,0 +1,469 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6294765_4fcede23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1b3113_24047da6",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Nit: can we use names like kAllData?\n\nhttps://google.github.io/styleguide/cppguide.html#Enumerator_Names",
+      "range": {
+        "startLine": 75,
+        "startChar": 38,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "386d0309_afbe05a9",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "ValidateSearchResult. I think the type name should reflect the fact that this is specific to search.",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7c92b8a_403750be",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Discussed offline: can we add a comment to the Storage class that says that something like this is undefined behavior?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a04047b_1089b0bf",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "op",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "085758a1_e33f6c78",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Optional: maybe this should be a switch so that if we add a new FilterOp, we get a warning if we don\u0027t handle it here?",
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87781d0c_098299d1",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Ge?",
+      "range": {
+        "startLine": 111,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12c1ea05_43020cf9",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Gt?",
+      "range": {
+        "startLine": 111,
+        "startChar": 47,
+        "endLine": 111,
+        "endChar": 50
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c29448c_86d48682",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Ideally we should add tests to cover all the branches of this function (I assume some of them are already covered, but unless I\u0027m mistaken the Ge and Gt one are not).\n\nAlso for the implementations below",
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25be34e5_ec7de014",
+        "filename": "src/trace_processor/db/storage/id_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "This can be private",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c9ceea_5daead66",
+        "filename": "src/trace_processor/db/storage/id_storage_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Sorry I\u0027m not sure I understand why this has changed :-)",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850ca5b4_29f06232",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "ValidateSearchResult. I think the type name should reflect the fact that this is specific to search.",
+      "range": {
+        "startLine": 195,
+        "startChar": 11,
+        "endLine": 195,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "782be4b6_7172b144",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Nit:\n\nhttps://google.github.io/styleguide/cppguide.html#Enumerator_Names",
+      "range": {
+        "startLine": 195,
+        "startChar": 38,
+        "endLine": 195,
+        "endChar": 46
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e6cc97_c4ed4e2b",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Optional: same as before, maybe this should be a switch?",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a198c744_fcf6a8ba",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "We shouldn\u0027t do any checks here",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee9cf31_2783111e",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "We should check if value is Double. Then it can be too_big or too_small",
+      "range": {
+        "startLine": 240,
+        "startChar": 21,
+        "endLine": 240,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50933edd_43feb8d0",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Same comment as the other ones :-)",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "796babb1_f50bc6bf",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Ge",
+      "range": {
+        "startLine": 95,
+        "startChar": 24,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd40aab8_655cda02",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Gt",
+      "range": {
+        "startLine": 95,
+        "startChar": 47,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4521b5d_4f968aa9",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something, but why if sql_val is null we return an empty range?\n\nCan\u0027t `op` be IsNull?\n\nAlso are all strings in StringStorage guaranteed to be non null?",
+      "range": {
+        "startLine": 178,
+        "startChar": 49,
+        "endLine": 178,
+        "endChar": 66
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c116d5_021e7468",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-11-30T17:49:42Z",
+      "side": 1,
+      "message": "Maybe I\u0027m missing something, but why if sql_val is null we return an empty range?\n\nCan\u0027t `op` be IsNull?\n\nAlso are all strings in StringStorage guaranteed to be non null?",
+      "range": {
+        "startLine": 210,
+        "startChar": 49,
+        "endLine": 210,
+        "endChar": 66
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
