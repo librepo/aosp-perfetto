@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fcf85010_ac8ccc59",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-11-30T07:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b6bf5b9_6d5c8d92",
+      "revId": "0fbf7930c48824e884a19e871379d4e25e97a4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e50639c9_b52a1212",
@@ -48,6 +66,24 @@
       "writtenOn": "2023-11-29T21:52:12Z",
       "side": 1,
       "message": "Nit: Initial assignment may be omitted.",
+      "revId": "0fbf7930c48824e884a19e871379d4e25e97a4be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1d68d04_05692633",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2023-11-30T07:42:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e50639c9_b52a1212",
       "revId": "0fbf7930c48824e884a19e871379d4e25e97a4be",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
