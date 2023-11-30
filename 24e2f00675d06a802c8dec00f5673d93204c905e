@@ -34,6 +34,24 @@
       "parentUuid": "92018018_72036e5a",
       "revId": "24e2f00675d06a802c8dec00f5673d93204c905e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57028176_449dabe2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-11-30T14:05:12Z",
+      "side": 1,
+      "message": "Rather than introducing a timeout (60s is still a lot), reduce the workload by #if-detecting sanitizers and reducing the loop count",
+      "parentUuid": "af615deb_90ec5807",
+      "revId": "24e2f00675d06a802c8dec00f5673d93204c905e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
