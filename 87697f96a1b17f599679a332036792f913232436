@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa77d4bc_cc53fda2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-30T15:24:53Z",
+      "side": 1,
+      "message": "This test now run for ~2 sec on my local arm android emulator, with or without asan.",
+      "revId": "87697f96a1b17f599679a332036792f913232436",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
