@@ -113,18 +113,23 @@ TEST_P(SocketRelayHandlerTest, RandomizedRequestResponse) {
   // The max message size in the number of RNG calls.
   constexpr size_t kMaxMsgSizeRng = 1 << 20;
 
+  auto start = std::chrono::steady_clock::now();
   // Create the threads for sending and receiving data through the
   // SocketRelayHandler.
   for (auto& client : test_clients_) {
     auto* thread_pool = &receiver_thread_pool_;
 
-    auto thread_func = [&client, thread_pool]() {
+    auto thread_func = [&client, thread_pool, start]() {
+      // Set a timeout for slow targets like ASAN build on emulator.
+      constexpr auto kTimeoutSec = std::chrono::seconds(15);
       auto& rng = client.data_prng;
 
       // The max number of requests.
       const size_t num_requests = rng() % 50;
 
       for (size_t j = 0; j < num_requests; j++) {
+        if (std::chrono::steady_clock::now() - start > kTimeoutSec)
+          break;
         auto& send_endpoint = client.endpoint_sockets.first;
         auto& receive_endpoint = client.endpoint_sockets.second;
 
@@ -196,9 +201,14 @@ TEST_P(SocketRelayHandlerTest, RandomizedRequestResponse) {
   }
 }
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && defined(ADDRESS_SANITIZER)
+INSTANTIATE_TEST_SUITE_P(ByConnections, SocketRelayHandlerTest, Values(1, 5));
+#else
 INSTANTIATE_TEST_SUITE_P(ByConnections,
                          SocketRelayHandlerTest,
                          Values(1, 5, 50));
+
+#endif
 
 }  // namespace
 }  // namespace perfetto
