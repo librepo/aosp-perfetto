@@ -33,6 +33,41 @@
       "message": "Two googlers code-review + 2 are required to merge.\n\nAlso, I found some issues in `base_slice_track.ts`, if you are interested, I can create an issue in github describing the issue.",
       "revId": "0d289e6ab1f072404a1a1ddba3bc0444ec26f9cd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a8926d_c9607330",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-30T17:04:59Z",
+      "side": 1,
+      "message": "Hey @hjd@google.com PTAL, thanks!",
+      "revId": "0d289e6ab1f072404a1a1ddba3bc0444ec26f9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c953c834_6ea9a611",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-11-30T17:04:59Z",
+      "side": 1,
+      "message": "I\u0027ve asked Hector to take a look.\n\nRe. the bug in `base_slice_track.ts`, please do raise a bug. Thanks!",
+      "parentUuid": "cd722d5c_c06ccfa4",
+      "revId": "0d289e6ab1f072404a1a1ddba3bc0444ec26f9cd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
