@@ -229,6 +229,30 @@
       },
       "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b95bbf74_73c528f1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-30T16:49:48Z",
+      "side": 1,
+      "message": "The table automatic width formatting seems to be the culprit here; fixed the size of the link/Anchor to prevent the automatic formatting to cause the overlap.\n\nhttps://screenshot.googleplex.com/B5T3iRgwK2ziJPx\n\nIt\u0027s not clear yet whether anything needs to be added to the track api to filter out ATrace.",
+      "parentUuid": "97b20e5e_df71e16d",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 9
+      },
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
