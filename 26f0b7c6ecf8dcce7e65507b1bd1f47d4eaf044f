@@ -181,6 +181,30 @@
       },
       "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385ade56_c8828550",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-11-30T10:12:22Z",
+      "side": 1,
+      "message": "I am following up on how to select atrace vs chrome tracks associated with the same utid. At present, I have revised the current implementation to show one link/row per utid, and select both tracks when the link is selected, per our conversation yesterday.",
+      "parentUuid": "06ff54d4_99d1afdd",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 9
+      },
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
