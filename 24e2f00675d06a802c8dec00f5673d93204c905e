@@ -52,6 +52,24 @@
       "parentUuid": "af615deb_90ec5807",
       "revId": "24e2f00675d06a802c8dec00f5673d93204c905e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e82dc4d4_9c8b858b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-11-30T14:44:37Z",
+      "side": 1,
+      "message": "Even without the sanitizer, the arm emulator is still very slow (50 connections can run for 100+ seoncds). Let\u0027s skip the 50 connections case for Android.",
+      "parentUuid": "57028176_449dabe2",
+      "revId": "24e2f00675d06a802c8dec00f5673d93204c905e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
