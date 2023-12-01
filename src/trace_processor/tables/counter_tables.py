@@ -34,6 +34,7 @@ COUNTER_TABLE = Table(
         C('track_id', CppTableId(COUNTER_TRACK_TABLE)),
         C('value', CppDouble()),
         C('arg_set_id', CppOptional(CppUint32())),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''''',
@@ -43,6 +44,7 @@ COUNTER_TABLE = Table(
             'track_id': '''''',
             'value': '''''',
             'arg_set_id': '''''',
+            'machine': '''''',
         }))
 
 # Keep this list sorted.

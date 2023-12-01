@@ -15,7 +15,7 @@
 
 from python.generators.diff_tests.testing import Path, DataPath, Metric
 from python.generators.diff_tests.testing import Csv, Json, TextProto, BinaryProto
-from python.generators.diff_tests.testing import DiffTestBlueprint
+from python.generators.diff_tests.testing import DiffTestBlueprint, InjectMachineIdToTrace
 from python.generators.diff_tests.testing import TestSuite
 from python.generators.diff_tests.testing import PrintProfileProto
 
@@ -489,4 +489,39 @@ class TablesSched(TestSuite):
         process_name: com.android.providers.media.module (0x0)
         thread_state: S (0x0)
         critical path (0x0)
+        """))
+
+  # Test machine ID of the sched table.
+  def test_android_sched_and_ps_machine_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_sched_and_ps.pb'),
+        trace_modifier=InjectMachineIdToTrace('ftrace_events'),
+        query="""
+        SELECT ts, cpu, machine FROM sched WHERE ts >= 81473797418963 LIMIT 10;
+        """,
+        out=Csv("""
+        "ts","cpu","machine"
+        81473797824982,3,1001
+        81473797942847,3,1001
+        81473798135399,0,1001
+        81473798786857,2,1001
+        81473798875451,3,1001
+        81473799019930,2,1001
+        81473799079982,0,1001
+        81473800089357,3,1001
+        81473800144461,3,1001
+        81473800441805,3,1001
+        """))
+
+  # Test the support of machine ID of the raw table.
+  def test_raw_machine_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_sched_and_ps.pb'),
+        trace_modifier=InjectMachineIdToTrace('ftrace_events'),
+        query="""
+        SELECT count(*) FROM raw WHERE machine is NULL;
+        """,
+        out=Csv("""
+        "count(*)"
+        0
         """))

@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/stack_profile_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"

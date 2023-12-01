@@ -18,9 +18,11 @@
 #define SRC_TRACE_PROCESSOR_TYPES_TRACE_PROCESSOR_CONTEXT_H_
 
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 
 namespace perfetto {
@@ -79,10 +81,11 @@ class TraceProcessorContext {
 
   Config config;
 
-  std::unique_ptr<TraceStorage> storage;
+  std::shared_ptr<TraceStorage> storage;
 
   std::unique_ptr<ChunkedTraceReader> chunk_reader;
-  std::unique_ptr<TraceSorter> sorter;
+  std::unique_ptr<TraceSorter>
+      sorter;  // maintains its own per-machine state. Will be unique.
 
   // Keep the global tracker before the args tracker as we access the global
   // tracker in the destructor of the args tracker. Also keep it before other
@@ -165,6 +168,18 @@ class TraceProcessorContext {
   bool uuid_found_in_trace = false;
 
   TraceType trace_type = kUnknownTraceType;
+
+  // Support multi-machine tracing.
+  std::optional<MachineId> machine_id;
+
+  // For non-default contexts to refer to the primary context.
+  // For the primary context, this refers to itself.
+  TraceProcessorContext* primary_context = this;
+  // Stores non-default contexts. Is only populated in the primary context.
+  std::vector<std::pair<MachineId, TraceProcessorContext>> contexts_by_machine;
+
+  std::function<void(TraceProcessorContext*)> init_machine_context_fn;
+  TraceProcessorContext* GetOrCreateContextForMachine(MachineId);
 };
 
 }  // namespace trace_processor

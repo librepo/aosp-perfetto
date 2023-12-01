@@ -38,6 +38,10 @@ namespace trace_processor {
 // protos are mounted onto a virtual path inside this directory.
 constexpr char kMetricProtoRoot[] = "protos/perfetto/metrics/";
 
+// MachineId is an integral ID emitted from the tracing service for trace
+// packets from producers running in remote machines.
+using MachineId = uint32_t;
+
 // Enum which encodes how trace processor should try to sort the ingested data.
 // Note that these options are only applicable to proto traces; other trace
 // types (e.g. JSON, Fuchsia) use full sorts.
