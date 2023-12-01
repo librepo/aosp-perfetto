@@ -75,12 +75,19 @@ class CpuSliceTrack implements Track {
   private lastRowId = -1;
   private engine: EngineProxy;
   private cpu: number;
+  private machine: number | null;
   private trackKey: string;
 
-  constructor(engine: EngineProxy, trackKey: string, cpu: number) {
+  constructor(
+    engine: EngineProxy,
+    trackKey: string,
+    cpu: number,
+    machine: number | null,
+  ) {
     this.engine = engine;
     this.trackKey = trackKey;
     this.cpu = cpu;
+    this.machine = machine;
   }
 
   // Returns a valid SQL table name with the given prefix that should be unique
@@ -93,6 +100,9 @@ class CpuSliceTrack implements Track {
   }
 
   async onCreate() {
+    const nonSwapperPredicate = await this.engine.getNonSwapperUtidPredicate();
+    const machineClause =
+      this.machine !== null ? `machine = ${this.machine}` : `machine IS NULL`;
     await this.engine.query(`
       create view ${this.tableName('sched')} as
       select
@@ -103,7 +113,7 @@ class CpuSliceTrack implements Track {
         dur = -1 as isIncomplete,
         (case when priority < 100 then 1 else 0 end) as isRealtime
       from sched
-      where cpu = ${this.cpu} and utid != 0
+      where cpu = ${this.cpu} and ${machineClause} and ${nonSwapperPredicate}
     `);
 
     const queryRes = await this.engine.query(`
@@ -538,9 +548,9 @@ class CpuSlices implements Plugin {
     const cpus = await ctx.engine.getCpus();
     const cpuToSize = await this.guessCpuSizes(ctx.engine);
 
-    for (const cpu of cpus) {
+    for (const [cpu, machine] of cpus) {
       const size = cpuToSize.get(cpu);
-      const uri = `perfetto.CpuSlices#cpu${cpu}`;
+      const uri = `perfetto.CpuSlices#cpu${cpu},${machine}`;
       const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
       ctx.registerTrack({
         uri,
@@ -548,7 +558,7 @@ class CpuSlices implements Plugin {
         kind: CPU_SLICE_TRACK_KIND,
         cpu,
         trackFactory: ({trackKey}) => {
-          return new CpuSliceTrack(ctx.engine, trackKey, cpu);
+          return new CpuSliceTrack(ctx.engine, trackKey, cpu, machine);
         },
       });
     }

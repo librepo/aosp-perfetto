@@ -120,11 +120,15 @@ class TrackDecider {
     const cpus = await this.engine.getCpus();
     const cpuToSize = await this.guessCpuSizes();
 
-    for (const cpu of cpus) {
+    for (const [cpu, machine] of cpus) {
       const size = cpuToSize.get(cpu);
-      const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
+      const machineStr = machine !== null ? `, machine ${machine}` : '';
+      const name =
+        size === undefined
+          ? `Cpu ${cpu}${machineStr}`
+          : `Cpu ${cpu}${machineStr} (${size})`;
       this.tracksToAdd.push({
-        uri: `perfetto.CpuSlices#cpu${cpu}`,
+        uri: `perfetto.CpuSlices#cpu${cpu},${machine}`,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
         name,
         trackGroup: SCROLLING_TRACK_GROUP,
@@ -135,7 +139,7 @@ class TrackDecider {
   async addCpuFreqTracks(engine: EngineProxy): Promise<void> {
     const cpus = await this.engine.getCpus();
 
-    for (const cpu of cpus) {
+    for (const [cpu, machine] of cpus) {
       // Only add a cpu freq track if we have
       // cpu freq data.
       // TODO(hjd): Find a way to display cpu idle
@@ -147,19 +151,20 @@ class TrackDecider {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and cpu = ${cpu} and machine = ${machine}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and cpu = ${cpu} and machine = ${machine}
         limit 1;
       `);
 
       if (cpuFreqIdleResult.numRows() > 0) {
+        const machineStr = machine !== null ? `, machine ${machine} ` : '';
         this.tracksToAdd.push({
-          uri: `perfetto.CpuFreq#${cpu}`,
+          uri: `perfetto.CpuFreq#${cpu},${machine}`,
           trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-          name: `Cpu ${cpu} Frequency`,
+          name: `Cpu ${cpu}${machineStr} Frequency`,
           trackGroup: SCROLLING_TRACK_GROUP,
         });
       }
@@ -634,10 +639,10 @@ class TrackDecider {
   }
 
   async addFtraceTrack(engine: EngineProxy): Promise<void> {
-    const query = 'select distinct cpu from ftrace_event';
+    const query = 'select distinct cpu, machine from ftrace_event';
 
     const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+    const it = result.iter({cpu: NUM, machine: NUM_NULL});
 
     let groupUuid = undefined;
     let summaryTrackKey = undefined;
@@ -655,10 +660,11 @@ class TrackDecider {
           key: summaryTrackKey,
         });
       }
+      const machineStr = it.machine !== null ? `, machine ${it.machine}` : '';
       this.tracksToAdd.push({
-        uri: `perfetto.FtraceRaw#cpu${it.cpu}`,
+        uri: `perfetto.FtraceRaw#cpu${it.cpu},${it.machine}`,
         trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-        name: `Ftrace Events Cpu ${it.cpu}`,
+        name: `Ftrace Events Cpu ${it.cpu}${machineStr}`,
         trackGroup: groupUuid,
       });
     }
@@ -766,6 +772,7 @@ class TrackDecider {
   }
 
   async addThreadStateTracks(engine: EngineProxy): Promise<void> {
+    const nonSwapperPredicate = await this.engine.getNonSwapperUtidPredicate();
     const result = await engine.query(`
       select
         utid,
@@ -777,7 +784,7 @@ class TrackDecider {
         thread_state
         left join thread using(utid)
         left join process using(upid)
-      where utid != 0
+      where ${nonSwapperPredicate}
       group by utid`);
 
     const it = result.iter({
@@ -821,6 +828,7 @@ class TrackDecider {
   }
 
   async addThreadCpuSampleTracks(engine: EngineProxy): Promise<void> {
+    const nonSwapperPredicate = await this.engine.getNonSwapperUtidPredicate();
     const result = await engine.query(`
       select
         utid,
@@ -833,7 +841,7 @@ class TrackDecider {
             from cpu_profile_stack_sample group by utid
         ) using(utid)
         left join process using(upid)
-      where utid != 0
+      where ${nonSwapperPredicate}
       group by utid`);
 
     const it = result.iter({
@@ -1420,6 +1428,7 @@ class TrackDecider {
     //  upid
     //  thread name
     //  utid
+    const nonSwapperPredicate = await this.engine.getNonSwapperUtidPredicate();
     const result = await engine.query(`
     select
       the_tracks.upid,
@@ -1444,7 +1453,8 @@ class TrackDecider {
          when 'Gpu' then 2
          when 'Renderer' then 1
          else 0
-      end) as chromeProcessRank
+      end) as chromeProcessRank,
+      process.machine as machine
     from (
       select upid, 0 as utid from process_track
       union
@@ -1473,7 +1483,7 @@ class TrackDecider {
       select upid, sum(thread_total_dur) as total_dur
       from (
         select utid, sum(dur) as thread_total_dur
-        from sched where dur != -1 and utid != 0
+        from sched where dur != -1 and ${nonSwapperPredicate}
         group by utid
       )
       join thread using (utid)
@@ -1517,7 +1527,9 @@ class TrackDecider {
     left join thread using(utid)
     left join process using(upid)
     left join package_list using(uid)
+    where ${nonSwapperPredicate}
     order by
+      process.machine asc,
       chromeProcessRank desc,
       hasHeapProfiles desc,
       perfSampleCount desc,
@@ -1539,6 +1551,7 @@ class TrackDecider {
       hasSched: NUM_NULL,
       hasHeapProfiles: NUM_NULL,
       chromeProcessLabels: STR,
+      machine: NUM_NULL,
     });
     for (; it.valid(); it.next()) {
       const utid = it.utid;
@@ -1551,6 +1564,7 @@ class TrackDecider {
       const hasSched = !!it.hasSched;
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       const hasHeapProfiles = !!it.hasHeapProfiles;
+      const machine = it.machine;
 
       // Group by upid if present else by utid.
       let pUuid =
@@ -1579,6 +1593,7 @@ class TrackDecider {
           threadName,
           tid,
           upid,
+          machine,
         });
         const addTrackGroup = Actions.addTrackGroup({
           summaryTrackKey,

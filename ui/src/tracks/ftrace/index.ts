@@ -15,9 +15,9 @@
 import m from 'mithril';
 
 import {duration, Time, time} from '../../base/time';
-import {colorForFtrace} from '../../core/colorizer';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
+import {colorForFtrace} from '../../core/colorizer';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {FtracePanel} from '../../frontend/ftrace_panel';
 import {globals} from '../../frontend/globals';
@@ -30,7 +30,7 @@ import {
   PluginDescriptor,
   Track,
 } from '../../public';
-import {LONG, NUM, STR} from '../../trace_processor/query_result';
+import {LONG, NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
 
 export const FTRACE_RAW_TRACK_KIND = 'FtraceRawTrack';
 
@@ -41,6 +41,7 @@ export interface Data extends TrackData {
 
 export interface Config {
   cpu?: number;
+  machine?: number | null;
 }
 
 const MARGIN = 2;
@@ -50,7 +51,11 @@ const TRACK_HEIGHT = RECT_HEIGHT + 2 * MARGIN;
 class FtraceRawTrack implements Track {
   private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
 
-  constructor(private engine: EngineProxy, private cpu: number) {}
+  constructor(
+    private engine: EngineProxy,
+    private cpu: number,
+    private machine: number | null,
+  ) {}
 
   async onUpdate(): Promise<void> {
     await this.fetcher.requestDataForCurrentTime();
@@ -71,7 +76,12 @@ class FtraceRawTrack implements Track {
   ): Promise<Data> {
     const excludeList = Array.from(globals.state.ftraceFilter.excludedNames);
     const excludeListSql = excludeList.map((s) => `'${s}'`).join(',');
-    const cpuFilter = this.cpu === undefined ? '' : `and cpu = ${this.cpu}`;
+    const machineClause =
+      this.machine !== null ? `machine = ${this.machine}` : `machine IS NULL`;
+    const cpuFilter =
+      this.cpu === undefined
+        ? ''
+        : `and cpu = ${this.cpu} and ${machineClause}`;
 
     const queryRes = await this.engine.query(`
       select
@@ -145,16 +155,17 @@ class FtraceRawPlugin implements Plugin {
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const cpus = await this.lookupCpuCores(ctx.engine);
-    for (const cpuNum of cpus) {
-      const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
+    for (const [cpuNum, machine] of cpus) {
+      const uri = `perfetto.FtraceRaw#cpu${cpuNum},${machine}`;
+      const machineStr = machine !== null ? `, machine ${machine}` : '';
 
       ctx.registerTrack({
         uri,
-        displayName: `Ftrace Track for CPU ${cpuNum}`,
+        displayName: `Ftrace Track for CPU ${cpuNum}${machineStr}`,
         kind: FTRACE_RAW_TRACK_KIND,
         cpu: cpuNum,
         trackFactory: () => {
-          return new FtraceRawTrack(ctx.engine, cpuNum);
+          return new FtraceRawTrack(ctx.engine, cpuNum, machine);
         },
       });
     }
@@ -179,16 +190,19 @@ class FtraceRawPlugin implements Plugin {
     });
   }
 
-  private async lookupCpuCores(engine: EngineProxy): Promise<number[]> {
-    const query = 'select distinct cpu from ftrace_event';
+  private async lookupCpuCores(
+    engine: EngineProxy,
+  ): Promise<[number, number | null][]> {
+    const query =
+      'select distinct cpu, machine from ftrace_event order by machine, cpu';
 
     const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+    const it = result.iter({cpu: NUM, machine: NUM_NULL});
 
-    const cpuCores: number[] = [];
+    const cpuCores: [number, number | null][] = [];
 
     for (; it.valid(); it.next()) {
-      cpuCores.push(it.cpu);
+      cpuCores.push([it.cpu, it.machine]);
     }
 
     return cpuCores;

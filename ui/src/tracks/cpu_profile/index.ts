@@ -266,6 +266,7 @@ class CpuProfile implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    const nonSwapperPredicate = await ctx.engine.getNonSwapperUtidPredicate();
     const result = await ctx.engine.query(`
       select
         utid,
@@ -278,7 +279,7 @@ class CpuProfile implements Plugin {
             from cpu_profile_stack_sample group by utid
         ) using(utid)
         left join process using(upid)
-      where utid != 0
+      where ${nonSwapperPredicate}
       group by utid`);
 
     const it = result.iter({
