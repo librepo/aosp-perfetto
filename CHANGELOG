@@ -9,6 +9,9 @@ Unreleased:
     * Fixed a long standing bug that caused the last TrackEvent event for each
       thread to be lost during scraping. The fix works with old versions of the
       tracing service.
+    * Added a new data source API to emit packets that are immediately visible
+      to the tracing service without any Flush(). The API works with old
+      versions of the tracing service.
 
 
 v40.0 - 2023-12-04:

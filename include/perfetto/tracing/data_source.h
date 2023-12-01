@@ -40,6 +40,7 @@
 #include "perfetto/tracing/internal/data_source_type.h"
 #include "perfetto/tracing/internal/tracing_muxer.h"
 #include "perfetto/tracing/locked_handle.h"
+#include "perfetto/tracing/trace_packet_wrapper.h"
 #include "perfetto/tracing/trace_writer_base.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -284,8 +285,18 @@ class DataSource : public DataSourceBase {
           tls_inst_->trace_writer->written();
     }
 
+    // Creates a new TracePacket. After the TracePacket is finalized it might
+    // not be immediately visible to the tracing service before an extra packet
+    // is emitted or a Flush is issued on this thread.
     TracePacketHandle NewTracePacket() {
-      return tls_inst_->trace_writer->NewTracePacket();
+      return tls_inst_->trace_writer.get()->NewTracePacket();
+    }
+
+    // Creates a new TracePacket. After the packet is finalized and the returned
+    // wrapper is destroyed, the packet will be immedialy visible to the tracing
+    // service.
+    TracePacketWrapper NewScrapableTracePacket() {
+      return NewTracePacketWrapper(tls_inst_->trace_writer.get());
     }
 
     // Forces a commit of the thread-local tracing data written so far to the
