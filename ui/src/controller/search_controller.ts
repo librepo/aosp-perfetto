@@ -158,7 +158,7 @@ export class SearchController extends Controller<'main'> {
     }
 
     const cpus = await this.engine.getCpus();
-    const maxCpu = Math.max(...cpus, -1);
+    const maxCpu = Math.max(...cpus[0], -1);
 
     const res = await this.query(`
         select

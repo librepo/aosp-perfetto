@@ -90,6 +90,7 @@ class ThreadStateTrack implements Track {
   }
 
   async onCreate() {
+    const nonSwapperClause = await this.engine.getNonSwapperUtidClause();
     await this.engine.query(`
       create view ${this.tableName('thread_state')} as
       select
@@ -100,7 +101,7 @@ class ThreadStateTrack implements Track {
         state,
         io_wait as ioWait
       from thread_state
-      where utid = ${this.utid} and utid != 0
+      where utid = ${this.utid} and ${nonSwapperClause}
     `);
 
     const queryRes = await this.engine.query(`
@@ -314,6 +315,7 @@ class ThreadState implements Plugin {
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const {engine} = ctx;
+    const nonSwapperClause = await engine.getNonSwapperUtidClause();
     const result = await engine.query(`
       select
         utid,
@@ -325,7 +327,7 @@ class ThreadState implements Plugin {
         thread_state
         left join thread using(utid)
         left join process using(upid)
-      where utid != 0
+      where ${nonSwapperClause}
       group by utid`);
 
     const it = result.iter({

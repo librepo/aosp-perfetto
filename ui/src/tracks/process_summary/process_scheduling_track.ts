@@ -90,7 +90,7 @@ export class ProcessSchedulingTrack implements Track {
 
     // A process scheduling track should only exist in a trace that has cpus.
     assertTrue(cpus.length > 0);
-    this.maxCpu = Math.max(...cpus) + 1;
+    this.maxCpu = Math.max(...cpus[0]) + 1;
 
     const result = (await this.engine.query(`
       select ifnull(max(dur), 0) as maxDur, count(1) as count
@@ -202,12 +202,13 @@ export class ProcessSchedulingTrack implements Track {
   }
 
   private async createSchedView() {
+    const nonSwapperClause = await this.engine.getNonSwapperUtidClause();
     await this.engine.query(`
       create view ${this.tableName('process_sched')} as
       select ts, dur, cpu, utid
       from experimental_sched_upid
       where
-        utid != 0 and
+        ${nonSwapperClause} and
         upid = ${this.config.upid}
     `);
   }
