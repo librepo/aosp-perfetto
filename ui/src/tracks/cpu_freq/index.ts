@@ -413,8 +413,10 @@ class CpuFreq implements Plugin {
     `);
     const maxCpuFreq = maxCpuFreqResult.firstRow({freq: NUM}).freq;
 
-    for (const cpu of cpus) {
+    for (const [cpu, machineId] of cpus) {
       // Only add a cpu freq track if we have cpu freq data.
+      const machineClause =
+        machineId !== null ? `machine_id = ${machineId}` : `machine_id IS NULL`;
       const cpuFreqIdleResult = await engine.query(`
         select
           id as cpuFreqId,
@@ -422,11 +424,11 @@ class CpuFreq implements Plugin {
             select id
             from cpu_counter_track
             where name = 'cpuidle'
-            and cpu = ${cpu}
+            and cpu = ${cpu} and ${machineClause}
             limit 1
           ) as cpuIdleId
         from cpu_counter_track
-        where name = 'cpufreq' and cpu = ${cpu}
+        where name = 'cpufreq' and cpu = ${cpu} and ${machineClause}
         limit 1;
       `);
 
@@ -437,6 +439,8 @@ class CpuFreq implements Plugin {
         });
         const freqTrackId = row.cpuFreqId;
         const idleTrackId = row.cpuIdleId === null ? undefined : row.cpuIdleId;
+        const machineStr =
+          machineId !== null ? `, machineId ${machineId} ` : '';
 
         const config = {
           cpu,
@@ -446,8 +450,8 @@ class CpuFreq implements Plugin {
         };
 
         ctx.registerTrack({
-          uri: `perfetto.CpuFreq#${cpu}`,
-          displayName: `Cpu ${cpu} Frequency`,
+          uri: `perfetto.CpuFreq#${cpu},${machineId}`,
+          displayName: `Cpu ${cpu}${machineStr} Frequency`,
           kind: CPU_FREQ_TRACK_KIND,
           cpu,
           trackFactory: (c) => new CpuFreqTrack(config, ctx.engine, c.trackKey),

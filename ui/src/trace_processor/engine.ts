@@ -35,6 +35,7 @@ import {
   LONG,
   LONG_NULL,
   NUM,
+  NUM_NULL,
   QueryError,
   QueryResult,
   STR,
@@ -79,7 +80,9 @@ export interface TraceProcessorConfig {
 // 2. Call onRpcResponseBytes() when response data is received.
 export abstract class Engine {
   abstract readonly id: string;
-  private _cpus?: number[];
+  private _cpus?: [number, number | null][]; // An array of [cpu_id, machine_id].
+  private _maxCpu: number = 0;
+  private _nonSwapperUtidPredicate?: string; // The SQL clause to match the utid of swapper.
   private _numGpus?: number;
   private loadingTracker: LoadingTracker;
   private txSeqId = 0;
@@ -425,18 +428,46 @@ export abstract class Engine {
   }
 
   // TODO(hjd): When streaming must invalidate this somehow.
-  async getCpus(): Promise<number[]> {
+  async getCpus(): Promise<[number, number | null][]> {
     if (!this._cpus) {
-      const cpus = [];
+      const cpus: [number, number | null][] = [];
       const queryRes = await this.query(
-        'select distinct(cpu) as cpu from sched order by cpu;',
+        'select distinct cpu, machine_id from sched order by machine_id, cpu',
       );
-      for (const it = queryRes.iter({cpu: NUM}); it.valid(); it.next()) {
-        cpus.push(it.cpu);
+      for (
+        const it = queryRes.iter({cpu: NUM, machine_id: NUM_NULL});
+        it.valid();
+        it.next()
+      ) {
+        cpus.push([it.cpu, it.machine_id]);
+        this._maxCpu = Math.max(it.cpu, this._maxCpu);
       }
       this._cpus = cpus;
     }
     return this._cpus;
+  }
+
+  async getMaxCpu(): Promise<number> {
+    await this.getCpus();
+    return this._maxCpu;
+  }
+
+  async getNonSwapperUtidPredicate(): Promise<string> {
+    if (!this._nonSwapperUtidPredicate) {
+      const utids: number[] = [];
+      const queryRes = await this.query(
+        `select utid as swapper_utid from thread where tid = 0`,
+      );
+      for (
+        const it = queryRes.iter({swapper_utid: NUM});
+        it.valid();
+        it.next()
+      ) {
+        utids.push(it.swapper_utid);
+      }
+      this._nonSwapperUtidPredicate = `utid not in (${utids.join(',')})`;
+    }
+    return this._nonSwapperUtidPredicate;
   }
 
   async getNumberOfGpus(): Promise<number> {
@@ -543,11 +574,23 @@ export class EngineProxy implements Disposable {
     return this.engine.computeMetric(metrics, format);
   }
 
-  async getCpus(): Promise<number[]> {
+  async getCpus(): Promise<[number, number | null][]> {
     if (!this.isAlive) {
       return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
     }
     return this.engine.getCpus();
+  }
+
+  async getMaxCpu(): Promise<number> {
+    await this.getCpus();
+    return this.engine.getMaxCpu();
+  }
+
+  async getNonSwapperUtidPredicate(): Promise<string> {
+    if (!this.isAlive) {
+      return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
+    }
+    return this.engine.getNonSwapperUtidPredicate();
   }
 
   async getNumberOfGpus(): Promise<number> {
