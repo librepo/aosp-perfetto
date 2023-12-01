@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "369afb57_5bc4ff19",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "ValidateSearchConstraints - this is really what is happening here",
+      "parentUuid": "386d0309_afbe05a9",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5800dc86_05f3e548",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f1b3113_24047da6",
+      "range": {
+        "startLine": 75,
+        "startChar": 38,
+        "endLine": 75,
+        "endChar": 46
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c92b8a_403750be",
@@ -110,6 +158,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe3d1133_2fe02cac",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a04047b_1089b0bf",
+      "range": {
+        "startLine": 87,
+        "startChar": 17,
+        "endLine": 87,
+        "endChar": 21
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "085758a1_e33f6c78",
@@ -123,6 +195,24 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "Optional: maybe this should be a switch so that if we add a new FilterOp, we get a warning if we don\u0027t handle it here?",
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e469915_ac3b9192",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "085758a1_e33f6c78",
       "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -173,6 +263,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca3da1f8_591980bb",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87781d0c_098299d1",
+      "range": {
+        "startLine": 111,
+        "startChar": 24,
+        "endLine": 111,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329609df_68e46e0a",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c1ea05_43020cf9",
+      "range": {
+        "startLine": 111,
+        "startChar": 47,
+        "endLine": 111,
+        "endChar": 50
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2c29448c_86d48682",
@@ -213,6 +351,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "710c1ece_6e74ed45",
+        "filename": "src/trace_processor/db/storage/id_storage.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25be34e5_ec7de014",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "70c9ceea_5daead66",
@@ -226,6 +388,30 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "Sorry I\u0027m not sure I understand why this has changed :-)",
+      "range": {
+        "startLine": 103,
+        "startChar": 22,
+        "endLine": 103,
+        "endChar": 25
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db8723e0_23e9118e",
+        "filename": "src/trace_processor/db/storage/id_storage_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "We were mishandling Ne and returning the size of the storage, not the size of the Range.",
+      "parentUuid": "70c9ceea_5daead66",
       "range": {
         "startLine": 103,
         "startChar": 22,
@@ -282,6 +468,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da153661_9b3db42b",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "850ca5b4_29f06232",
+      "range": {
+        "startLine": 195,
+        "startChar": 11,
+        "endLine": 195,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e7e7d08_f8a9c41e",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782be4b6_7172b144",
+      "range": {
+        "startLine": 195,
+        "startChar": 38,
+        "endLine": 195,
+        "endChar": 46
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8e6cc97_c4ed4e2b",
@@ -295,6 +529,30 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "Optional: same as before, maybe this should be a switch?",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a405567c_ae2a2348",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e6cc97_c4ed4e2b",
       "range": {
         "startLine": 214,
         "startChar": 6,
@@ -328,6 +586,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ee315a0_0319f4e3",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a198c744_fcf6a8ba",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 0
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ee9cf31_2783111e",
@@ -341,6 +623,30 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "We should check if value is Double. Then it can be too_big or too_small",
+      "range": {
+        "startLine": 240,
+        "startChar": 21,
+        "endLine": 240,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d48197e_75a47562",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6ee9cf31_2783111e",
       "range": {
         "startLine": 240,
         "startChar": 21,
@@ -420,6 +726,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28181076_a33fe459",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd40aab8_655cda02",
+      "range": {
+        "startLine": 95,
+        "startChar": 47,
+        "endLine": 95,
+        "endChar": 50
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2738b90_b2fa17fb",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "796babb1_f50bc6bf",
+      "range": {
+        "startLine": 95,
+        "startChar": 24,
+        "endLine": 95,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4521b5d_4f968aa9",
@@ -443,6 +797,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97589bed_3f1e11be",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "There is ! at the beginning - I added a comment to explain",
+      "parentUuid": "e4521b5d_4f968aa9",
+      "range": {
+        "startLine": 178,
+        "startChar": 49,
+        "endLine": 178,
+        "endChar": 66
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5c116d5_021e7468",
@@ -456,6 +834,30 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "Maybe I\u0027m missing something, but why if sql_val is null we return an empty range?\n\nCan\u0027t `op` be IsNull?\n\nAlso are all strings in StringStorage guaranteed to be non null?",
+      "range": {
+        "startLine": 210,
+        "startChar": 49,
+        "endLine": 210,
+        "endChar": 66
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e53048f_10314c09",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f5c116d5_021e7468",
       "range": {
         "startLine": 210,
         "startChar": 49,

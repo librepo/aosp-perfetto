@@ -45,6 +45,30 @@
       },
       "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1faa1ae5_462da74a",
+        "filename": "src/trace_processor/db/query_executor_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-01T15:29:46Z",
+      "side": 1,
+      "message": "So that we mimic the normal behaviour - it\u0027s not possible (in SQL) to have `WHERE ts IS NULL` map to filtering with any other value than `NULL`. Without this change we would test undefined behaviour.",
+      "parentUuid": "81f09fd3_dbd6b821",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 15
+      },
+      "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
