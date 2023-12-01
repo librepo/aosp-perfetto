@@ -40,6 +40,7 @@ class ThreadState implements Plugin {
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const {engine} = ctx;
+    const nonSwapperPredicate = await engine.getNonSwapperUtidPredicate();
     const result = await engine.query(`
       select
         utid,
@@ -51,7 +52,7 @@ class ThreadState implements Plugin {
         thread_state
         left join thread using(utid)
         left join process using(upid)
-      where utid != 0
+      where ${nonSwapperPredicate}
       group by utid`);
 
     const it = result.iter({

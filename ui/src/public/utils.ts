@@ -31,7 +31,8 @@ export function getTrackName(args: Partial<{
   uid: number | null,
   kind: string,
   threadTrack: boolean,
-  uidTrack: boolean
+  uidTrack: boolean,
+  machine: number | null,
 }>) {
   const {
     name,
@@ -46,6 +47,7 @@ export function getTrackName(args: Partial<{
     kind,
     threadTrack,
     uidTrack,
+    machine,
   } = args;
 
   const hasName = name !== undefined && name !== null && name !== '[NULL]';
@@ -60,11 +62,13 @@ export function getTrackName(args: Partial<{
   const hasKind = kind !== undefined;
   const isThreadTrack = threadTrack !== undefined && threadTrack;
   const isUidTrack = uidTrack !== undefined && uidTrack;
+  const hasMachine = machine !== undefined && machine != null;
 
   // If we don't have any useful information (better than
   // upid/utid) we show the track kind to help with tracking
   // down where this is coming from.
   const kindSuffix = hasKind ? ` (${kind})` : '';
+  const machineSuffix = hasMachine ? `, machine ${machine}` : '';
 
   if (isThreadTrack && hasName && hasTid) {
     return `${name} (${tid})`;
@@ -75,9 +79,9 @@ export function getTrackName(args: Partial<{
   } else if (hasName) {
     return `${name}`;
   } else if (hasUpid && hasPid && hasProcessName) {
-    return `${processName} ${pid}`;
+    return `${processName} ${pid}${machineSuffix}`;
   } else if (hasUpid && hasPid) {
-    return `Process ${pid}`;
+    return `Process ${pid}${machineSuffix}`;
   } else if (hasThreadName && hasTid) {
     return `${threadName} ${tid}`;
   } else if (hasTid) {
