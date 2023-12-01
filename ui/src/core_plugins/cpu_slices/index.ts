@@ -69,32 +69,39 @@ class CpuSliceTrack implements Track {
   private lastRowId = -1;
   private engine: Engine;
   private cpu: number;
+  private machineId: number|null;
   private trackKey: string;
   private trackUuid = uuidv4Sql();
 
-  constructor(engine: Engine, trackKey: string, cpu: number) {
+  constructor(
+      engine: Engine, trackKey: string, cpu: number, machineId: number|null) {
     this.engine = engine;
     this.trackKey = trackKey;
     this.cpu = cpu;
+    this.machineId = machineId;
   }
 
   async onCreate() {
+    const nonSwapperPredicate = await this.engine.getNonSwapperUtidPredicate();
+    const machineClause = this.machineId !== null ?
+        `machine_id = ${this.machineId}` :
+        `machine_id IS NULL`;
     await this.engine.query(`
       create virtual table cpu_slice_${this.trackUuid}
       using __intrinsic_slice_mipmap((
         select
-          id,
+          sched.id,
           ts,
           iif(dur = -1, lead(ts, 1, trace_end()) over (order by ts) - ts, dur),
           0 as depth
-        from sched
-        where cpu = ${this.cpu} and utid != 0
+        from sched left join cpu on sched.cpu_id = cpu.id
+        where cpu = ${this.cpu} and ${machineClause} and ${nonSwapperPredicate}
       ));
     `);
     const it = await this.engine.query(`
-      select coalesce(max(id), -1) as lastRowId
-      from sched
-      where cpu = ${this.cpu} and utid != 0
+      select coalesce(max(sched.id), -1) as lastRowId
+      from sched left join cpu on sched.cpu_id = cpu.id
+      where cpu = ${this.cpu} and ${machineClause} and ${nonSwapperPredicate}
     `);
     this.lastRowId = it.firstRow({lastRowId: NUM}).lastRowId;
   }
@@ -466,9 +473,9 @@ class CpuSlices implements Plugin {
     const cpus = await ctx.engine.getCpus();
     const cpuToSize = await this.guessCpuSizes(ctx.engine);
 
-    for (const cpu of cpus) {
+    for (const [cpu, machineId] of cpus) {
       const size = cpuToSize.get(cpu);
-      const uri = `perfetto.CpuSlices#cpu${cpu}`;
+      const uri = `perfetto.CpuSlices#cpu${cpu},${machineId}`;
       const name = size === undefined ? `Cpu ${cpu}` : `Cpu ${cpu} (${size})`;
       ctx.registerTrack({
         uri,
@@ -476,7 +483,7 @@ class CpuSlices implements Plugin {
         kind: CPU_SLICE_TRACK_KIND,
         cpu,
         trackFactory: ({trackKey}) => {
-          return new CpuSliceTrack(ctx.engine, trackKey, cpu);
+          return new CpuSliceTrack(ctx.engine, trackKey, cpu, machineId);
         },
       });
     }

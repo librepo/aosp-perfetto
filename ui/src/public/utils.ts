@@ -20,20 +20,19 @@ import {BottomTab} from '../frontend/bottom_tab';
 import {DetailsPanel, Tab} from '.';
 
 export function getTrackName(
-  args: Partial<{
-    name: string | null;
-    utid: number | null;
-    processName: string | null;
-    pid: number | null;
-    threadName: string | null;
-    tid: number | null;
-    upid: number | null;
-    userName: string | null;
-    uid: number | null;
-    kind: string;
-    threadTrack: boolean;
-    uidTrack: boolean;
-  }>,
+    args: Partial<{
+      name: string | null; utid: number | null; processName: string | null;
+      pid: number | null;
+      threadName: string | null;
+      tid: number | null;
+      upid: number | null;
+      userName: string | null;
+      uid: number | null;
+      kind: string;
+      threadTrack: boolean;
+      uidTrack: boolean;
+      machineId: number | null;
+    }>,
 ) {
   const {
     name,
@@ -48,6 +47,7 @@ export function getTrackName(
     kind,
     threadTrack,
     uidTrack,
+    machineId,
   } = args;
 
   const hasName = name !== undefined && name !== null && name !== '[NULL]';
@@ -62,11 +62,13 @@ export function getTrackName(
   const hasKind = kind !== undefined;
   const isThreadTrack = threadTrack !== undefined && threadTrack;
   const isUidTrack = uidTrack !== undefined && uidTrack;
+  const hasMachine = machineId !== undefined && machineId != null;
 
   // If we don't have any useful information (better than
   // upid/utid) we show the track kind to help with tracking
   // down where this is coming from.
   const kindSuffix = hasKind ? ` (${kind})` : '';
+  const machineSuffix = hasMachine ? `, machine ${machineId}` : '';
 
   if (isThreadTrack && hasName && hasTid) {
     return `${name} (${tid})`;
@@ -77,9 +79,9 @@ export function getTrackName(
   } else if (hasName) {
     return `${name}`;
   } else if (hasUpid && hasPid && hasProcessName) {
-    return `${processName} ${pid}`;
+    return `${processName} ${pid}${machineSuffix}`;
   } else if (hasUpid && hasPid) {
-    return `Process ${pid}`;
+    return `Process ${pid}${machineSuffix}`;
   } else if (hasThreadName && hasTid) {
     return `${threadName} ${tid}`;
   } else if (hasTid) {

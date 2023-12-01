@@ -763,21 +763,31 @@ export class TraceController extends Controller<States> {
         // kicking off the next one. That would interleave an animation frame
         // between each step, slowing down significantly the overall process.
         stepPromises.push(
-          (async () => {
-            const schedResult = await engine.query(
-              `select cast(sum(dur) as float)/${stepSize} as load, cpu from sched ` +
-                `where ts >= ${start} and ts < ${end} and utid != 0 ` +
-                'group by cpu order by cpu',
-            );
-            const schedData: {[key: string]: QuantizedLoad} = {};
-            const it = schedResult.iter({load: NUM, cpu: NUM});
-            for (; it.valid(); it.next()) {
-              const load = it.load;
-              const cpu = it.cpu;
-              schedData[cpu] = {start, end, load};
-            }
-            publishOverviewData(schedData);
-          })(),
+            (async () => {
+              const nonSwapperPredicate =
+                  await engine.getNonSwapperUtidPredicate();
+              const schedResult = await engine.query(
+                  `select cast(sum(dur) as float)/${
+                      stepSize} as load, cpu, machine_id from sched ` +
+                      `left join cpu on sched.cpu_id = cpu.id ` +
+                      `where ts >= ${start} and ts < ${end} and ${
+                          nonSwapperPredicate} ` +
+                      'group by machine_id, cpu order by machine_id, cpu',
+              );
+              const schedData: {[key: string]: QuantizedLoad} = {};
+              const it = schedResult.iter({
+                load: NUM,
+                cpu: NUM,
+                machine_id: NUM_NULL,
+              });
+              for (; it.valid(); it.next()) {
+                const load = it.load;
+                const cpu = it.cpu;
+                const machineId = it.machine_id;
+                schedData[[cpu, machineId].toString()] = {start, end, load};
+              }
+              publishOverviewData(schedData);
+            })(),
         );
       } // for(start = ...)
       await Promise.all(stepPromises);

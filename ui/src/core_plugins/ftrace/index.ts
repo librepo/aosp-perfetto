@@ -14,14 +14,6 @@
 
 import m from 'mithril';
 
-import {FtraceExplorer, FtraceExplorerCache} from './ftrace_explorer';
-import {
-  Engine,
-  Plugin,
-  PluginContextTrace,
-  PluginDescriptor,
-} from '../../public';
-import {NUM} from '../../trace_processor/query_result';
 import {Trash} from '../../base/disposable';
 import {FtraceFilter, FtracePluginState} from './common';
 import {FtraceRawTrack} from './ftrace_track';
@@ -60,16 +52,17 @@ class FtraceRawPlugin implements Plugin {
     this.trash.add(filterStore);
 
     const cpus = await this.lookupCpuCores(ctx.engine);
-    for (const cpuNum of cpus) {
-      const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
+    for (const [cpuNum, machineId] of cpus) {
+      const uri = `perfetto.FtraceRaw#cpu${cpuNum},${machineId}`;
+      const machineStr = machineId !== null ? `, machine ${machineId}` : '';
 
       ctx.registerStaticTrack({
         uri,
         groupName: 'Ftrace Events',
-        displayName: `Ftrace Track for CPU ${cpuNum}`,
+        displayName: `Ftrace Track for CPU ${cpuNum}${machineStr}`,
         cpu: cpuNum,
         trackFactory: () => {
-          return new FtraceRawTrack(ctx.engine, cpuNum, filterStore);
+          return new FtraceRawTrack(ctx.engine, cpuNum, machineId, filterStore);
         },
       });
     }
@@ -108,16 +101,18 @@ class FtraceRawPlugin implements Plugin {
     this.trash.dispose();
   }
 
-  private async lookupCpuCores(engine: Engine): Promise<number[]> {
-    const query = 'select distinct cpu from ftrace_event';
+  private async lookupCpuCores(engine: Engine):
+      Promise<[number, number|null][]> {
+    const query =
+        'select distinct cpu, machine_id from ftrace_event order by machine_id, cpu';
 
     const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+    const it = result.iter({cpu: NUM, machine_id: NUM_NULL});
 
-    const cpuCores: number[] = [];
+    const cpuCores: [number, number|null][] = [];
 
     for (; it.valid(); it.next()) {
-      cpuCores.push(it.cpu);
+      cpuCores.push([it.cpu, it.machine_id]);
     }
 
     return cpuCores;
