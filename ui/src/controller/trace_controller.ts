@@ -858,17 +858,24 @@ export class TraceController extends Controller<States> {
         // between each step, slowing down significantly the overall process.
         stepPromises.push(
           (async () => {
+            const nonSwapperPredicate =
+              await engine.getNonSwapperUtidPredicate();
             const schedResult = await engine.query(
-              `select cast(sum(dur) as float)/${stepSize} as load, cpu from sched ` +
-                `where ts >= ${start} and ts < ${end} and utid != 0 ` +
-                'group by cpu order by cpu',
+              `select cast(sum(dur) as float)/${stepSize} as load, cpu, machine from sched ` +
+                `where ts >= ${start} and ts < ${end} and ${nonSwapperPredicate} ` +
+                'group by machine, cpu order by machine, cpu',
             );
             const schedData: {[key: string]: QuantizedLoad} = {};
-            const it = schedResult.iter({load: NUM, cpu: NUM});
+            const it = schedResult.iter({
+              load: NUM,
+              cpu: NUM,
+              machine: NUM_NULL,
+            });
             for (; it.valid(); it.next()) {
               const load = it.load;
               const cpu = it.cpu;
-              schedData[cpu] = {start, end, load};
+              const machine = it.machine;
+              schedData[[cpu, machine].toString()] = {start, end, load};
             }
             publishOverviewData(schedData);
           })(),
