@@ -72,6 +72,39 @@ class Systrace:
   contents: str
 
 
+@dataclass
+class TraceModifier:
+  trace_modifier: Callable[[object], None]
+
+
+class InjectMachineId:
+
+  def __init__(self, packet_data_types: [str]):
+    self.packet_data_types = packet_data_types
+
+  def modifier(self, proto):
+    for p in proto.packet:
+      for f in self.packet_data_types:
+        if p.HasField(f):
+          p.machine_id = 1001
+          continue
+
+
+# A helper function for injecting machine_id = 1001 to trace packet with
+# speficied packet data types. Example:
+#
+#   DiffTestBlueprint(
+#        trace=Path('...'),
+#        trace_modifier=InjectMachineIdToTrace('ftrace_events', 'sys_stats'),
+#        query='''...''',
+#        out=Csv('''...'''))
+#
+# injects machine_id: 1001 to all trace packets containing 'ftrace_events' or
+# 'sys_stats'.
+def InjectMachineIdToTrace(*packet_data_types):
+  return InjectMachineId([*packet_data_types]).modifier
+
+
 class TestType(Enum):
   QUERY = 1
   METRIC = 2
@@ -86,6 +119,7 @@ class DiffTestBlueprint:
   trace: Union[Path, DataPath, Json, Systrace, TextProto]
   query: Union[str, Path, DataPath, Metric]
   out: Union[Path, DataPath, Json, Csv, TextProto, BinaryProto]
+  trace_modifier: Union[TraceModifier, None] = None
 
   def is_trace_file(self):
     return isinstance(self.trace, Path)

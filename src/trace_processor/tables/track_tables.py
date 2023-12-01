@@ -32,6 +32,7 @@ TRACK_TABLE = Table(
         C("name", CppString()),
         C("parent_id", CppOptional(CppSelfTableId())),
         C("source_arg_set_id", CppOptional(CppUint32())),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -60,6 +61,10 @@ TRACK_TABLE = Table(
                       track orginated from atrace, Chrome tracepoints etc.
                     ''',
                     joinable='args.arg_set_id'),
+            'machine':
+                '''
+                  Machine identifier, non-null for tracks on a remote machine.
+                ''',
         }))
 
 PROCESS_TRACK_TABLE = Table(

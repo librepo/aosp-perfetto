@@ -15,18 +15,25 @@
  */
 
 #include "src/trace_processor/importers/proto/default_modules.h"
+#include "perfetto/base/compiler.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module.h"
 #include "src/trace_processor/importers/proto/chrome_system_probes_module.h"
 #include "src/trace_processor/importers/proto/memory_tracker_snapshot_module.h"
 #include "src/trace_processor/importers/proto/metadata_minimal_module.h"
 #include "src/trace_processor/importers/proto/profile_module.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
+#include "src/trace_processor/importers/proto/proto_importer_module_registry.h"
 #include "src/trace_processor/importers/proto/track_event_module.h"
 
 namespace perfetto {
 namespace trace_processor {
 
 void RegisterDefaultModules(TraceProcessorContext* context) {
+  // Register |RegisterDefaultModules| to supported module factory functions.
+  static bool registered =
+      RegisterProtoImporterModuleFactory(RegisterDefaultModules);
+  base::ignore_result(registered);
+
   context->modules.emplace_back(new FtraceModule());
   // Ftrace module is special, because it has one extra method for parsing
   // ftrace packets. So we need to store a pointer to it separately.

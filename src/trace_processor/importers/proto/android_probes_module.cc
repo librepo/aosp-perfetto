@@ -193,7 +193,8 @@ ModuleResult AndroidProbesModule::TokenizePacket(
     std::vector<uint8_t> vec = data_packet.SerializeAsArray();
     TraceBlob blob = TraceBlob::CopyFrom(vec.data(), vec.size());
     context_->sorter->PushTracePacket(actual_ts, state->current_generation(),
-                                      TraceBlobView(std::move(blob)));
+                                      TraceBlobView(std::move(blob)),
+                                      context_->machine_id);
   }
 
   return ModuleResult::Handled();

@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_TYPES_TRACE_PROCESSOR_CONTEXT_H_
 
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
@@ -73,18 +74,31 @@ class DescriptorPool;
 
 class TraceProcessorContext {
  public:
+  struct InitArgs {
+    Config config;
+    std::shared_ptr<TraceStorage> storage;
+    std::optional<MachineId> machine_id = std::nullopt;
+  };
+
   TraceProcessorContext();
   ~TraceProcessorContext();
 
   TraceProcessorContext(TraceProcessorContext&&) = default;
   TraceProcessorContext& operator=(TraceProcessorContext&&) = default;
 
+  // Initializes the default set of data members.
+  void Init(const InitArgs&);
+
   Config config;
 
-  std::unique_ptr<TraceStorage> storage;
+  // |storage| is shared among multiple contexts in multi-machine tracing.
+  std::shared_ptr<TraceStorage> storage;
 
   std::unique_ptr<ChunkedTraceReader> chunk_reader;
-  std::unique_ptr<TraceSorter> sorter;
+
+  // The sorter is used to sort trace data by timestamp and is shared among
+  // multiple machines.
+  std::shared_ptr<TraceSorter> sorter;
 
   // Keep the global tracker before the args tracker as we access the global
   // tracker in the destructor of the args tracker. Also keep it before other
@@ -171,6 +185,9 @@ class TraceProcessorContext {
   bool uuid_found_in_trace = false;
 
   TraceType trace_type = kUnknownTraceType;
+
+  // Support multi-machine tracing.
+  std::optional<MachineId> machine_id;
 };
 
 }  // namespace trace_processor

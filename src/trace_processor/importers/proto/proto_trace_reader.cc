@@ -25,6 +25,7 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
+#include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
@@ -85,6 +86,20 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
 
   // Any compressed packets should have been handled by the tokenizer.
   PERFETTO_CHECK(!decoder.has_compressed_packets());
+
+  // Handle multi-machine trace data.
+  if (PERFETTO_UNLIKELY(decoder.has_machine_id())) {
+    if (!context_->machine_id) {
+      if (PERFETTO_UNLIKELY(!multi_machine_trace_manager_)) {
+        multi_machine_trace_manager_ =
+            std::make_unique<MultiMachineTraceManager>(context_);
+      }
+      auto* reader =
+          multi_machine_trace_manager_->GetOrCreateReader(decoder.machine_id());
+      return reader->ParsePacket(std::move(packet));
+    }
+    PERFETTO_DCHECK(decoder.machine_id() == *context_->machine_id);
+  }
 
   const uint32_t seq_id = decoder.trusted_packet_sequence_id();
   auto* state = GetIncrementalStateForPacketSequence(seq_id);
@@ -239,7 +254,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   // Use parent data and length because we want to parse this again
   // later to get the exact type of the packet.
   context_->sorter->PushTracePacket(timestamp, state->current_generation(),
-                                    std::move(packet));
+                                    std::move(packet), context_->machine_id);
 
   return util::OkStatus();
 }
@@ -407,6 +422,7 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
         clock_timestamp.timestamp * clock_timestamp.clock.unit_multiplier_ns;
     row.clock_name = GetBuiltinClockNameOrNull(clock_timestamp.clock.id);
     row.snapshot_id = *snapshot_id;
+    row.machine = context_->machine_id;
 
     context_->storage->mutable_clock_snapshot_table()->Insert(row);
   }
