@@ -53,6 +53,7 @@ class ProcessSummaryPlugin implements Plugin {
   private async addProcessTrackGroups(ctx: PluginContextTrace): Promise<void> {
     this.upidToUuid.clear();
     this.utidToUuid.clear();
+    const nonSwapperClause = await ctx.engine.getNonSwapperUtidClause();
 
     // We want to create groups of tracks in a specific order.
     // The tracks should be grouped:
@@ -119,7 +120,7 @@ class ProcessSummaryPlugin implements Plugin {
       select upid, sum(thread_total_dur) as total_dur
       from (
         select utid, sum(dur) as thread_total_dur
-        from sched where dur != -1 and utid != 0
+        from sched where dur != -1 and ${nonSwapperClause}
         group by utid
       )
       join thread using (utid)
