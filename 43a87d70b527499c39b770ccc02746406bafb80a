@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a357658c_7f9faea4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2023-12-01T04:50:51Z",
+      "side": 1,
+      "message": "https://ci.perfetto.dev/#!/cls/2717034. UI REL failure is unrelated to this change.",
+      "revId": "43a87d70b527499c39b770ccc02746406bafb80a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
