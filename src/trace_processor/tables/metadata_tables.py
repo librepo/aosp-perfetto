@@ -43,6 +43,7 @@ PROCESS_TABLE = Table(
         C('android_appid', CppOptional(CppUint32())),
         C('cmdline', CppOptional(CppString())),
         C('arg_set_id', CppUint32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     wrapping_sql_view=WrappingSqlView(view_name='process',),
     tabledoc=TableDoc(
@@ -112,6 +113,7 @@ THREAD_TABLE = Table(
         C('end_ts', CppOptional(CppInt64())),
         C('upid', CppOptional(CppTableId(PROCESS_TABLE))),
         C('is_main_thread', CppOptional(CppUint32())),
+        C('machine', CppOptional(CppUint32())),
     ],
     wrapping_sql_view=WrappingSqlView(view_name='thread',),
     tabledoc=TableDoc(
@@ -170,7 +172,8 @@ RAW_TABLE = Table(
         C('cpu', CppUint32()),
         C('utid', CppTableId(THREAD_TABLE)),
         C('arg_set_id', CppUint32()),
-        C('common_flags', CppUint32())
+        C('common_flags', CppUint32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -324,6 +327,7 @@ CPU_TABLE = Table(
     columns=[
         C('cluster_id', CppUint32()),
         C('processor', CppString()),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -335,7 +339,9 @@ CPU_TABLE = Table(
                 '''the cluster id is shared by CPUs in
 the same cluster''',
             'processor':
-                '''a string describing this core'''
+                '''a string describing this core''',
+            'machine':
+                '''the machine the cpu is on''',
         }))
 
 CPU_FREQ_TABLE = Table(
@@ -345,11 +351,15 @@ CPU_FREQ_TABLE = Table(
     columns=[
         C('cpu_id', CppTableId(CPU_TABLE)),
         C('freq', CppUint32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
-        doc='''''', group='Misc', columns={
+        doc='''''',
+        group='Misc',
+        columns={
             'cpu_id': '''''',
-            'freq': ''''''
+            'freq': '''''',
+            'machine': '''the machine the cpu is on''',
         }))
 
 CLOCK_SNAPSHOT_TABLE = Table(
@@ -362,6 +372,7 @@ CLOCK_SNAPSHOT_TABLE = Table(
         C('clock_name', CppOptional(CppString())),
         C('clock_value', CppInt64()),
         C('snapshot_id', CppUint32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -382,7 +393,9 @@ otherwise.''',
             'clock_value':
                 '''timestamp of the snapshot in clock time.''',
             'snapshot_id':
-                '''the index of this snapshot (only useful for debugging)'''
+                '''the index of this snapshot (only useful for debugging)''',
+            'machine':
+                '''the machine on which the clock snapshot is taken'''
         }))
 
 # Keep this list sorted.

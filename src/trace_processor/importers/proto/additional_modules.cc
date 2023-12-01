@@ -28,6 +28,7 @@
 #include "src/trace_processor/importers/proto/translation_table_module.h"
 #include "src/trace_processor/importers/proto/v8_module.h"
 #include "src/trace_processor/importers/proto/winscope/winscope_module.h"
+#include "src/trace_processor/types/machine_tracker.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -51,6 +52,8 @@ void RegisterAdditionalModules(TraceProcessorContext* context) {
   context->modules.emplace_back(new FtraceModuleImpl(context));
   context->ftrace_module =
       static_cast<FtraceModule*>(context->modules.back().get());
+
+  MachineTracker::SetRegisterAdditionalModulesFn(RegisterAdditionalModules);
 }
 
 }  // namespace trace_processor

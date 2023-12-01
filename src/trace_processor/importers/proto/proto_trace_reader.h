@@ -24,6 +24,7 @@
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/importers/proto/proto_trace_tokenizer.h"
+#include "src/trace_processor/types/machine_tracker.h"
 
 namespace protozero {
 struct ConstBytes;
@@ -99,6 +100,8 @@ class ProtoTraceReader : public ChunkedTraceReader {
 
   StringId skipped_packet_key_id_;
   StringId invalid_incremental_state_key_id_;
+
+  std::unique_ptr<MachineTracker> machine_tracker_;
 };
 
 }  // namespace trace_processor

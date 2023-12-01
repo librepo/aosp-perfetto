@@ -32,6 +32,7 @@ TRACK_TABLE = Table(
         C("name", CppString()),
         C("parent_id", CppOptional(CppSelfTableId())),
         C("source_arg_set_id", CppOptional(CppUint32())),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''

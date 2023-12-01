@@ -15,7 +15,7 @@
 
 from python.generators.diff_tests.testing import Path, DataPath, Metric
 from python.generators.diff_tests.testing import Csv, Json, TextProto
-from python.generators.diff_tests.testing import DiffTestBlueprint
+from python.generators.diff_tests.testing import DiffTestBlueprint, InjectMachineIdToTrace
 from python.generators.diff_tests.testing import TestSuite
 
 
@@ -225,4 +225,33 @@ class ProcessTracking(TestSuite):
         out=Csv("""
         "tid","pid","pname","tname"
         19999,"[NULL]","[NULL]","real_name"
+        """))
+
+  def test_process_tracking_machine_id(self):
+    return DiffTestBlueprint(
+        trace=Path('synth_process_tracking.py'),
+        trace_modifier=InjectMachineIdToTrace('ftrace_events', 'process_tree'),
+        query="""
+        SELECT tid, pid, process.name AS pname, thread.name AS tname,
+               thread.machine as tmachine, process.machine as pmachine
+        FROM thread
+        LEFT JOIN process USING(upid)
+        WHERE tid > 0
+        ORDER BY tid;
+        """,
+        out=Csv("""
+        "tid","pid","pname","tname","tmachine","pmachine"
+        10,10,"process1","p1-t0",1001,1001
+        11,"[NULL]","[NULL]","p1-t1",1001,"[NULL]"
+        12,10,"process1","p1-t2",1001,1001
+        20,20,"process_2","p2-t0",1001,1001
+        21,20,"process_2","p2-t1",1001,1001
+        22,20,"process_2","p2-t2",1001,1001
+        30,30,"process_3","p3-t0",1001,1001
+        31,30,"process_3","p3-t1",1001,1001
+        31,40,"process_4","p4-t1",1001,1001
+        32,30,"process_3","p3-t2",1001,1001
+        33,30,"process_3","p3-t3",1001,1001
+        34,30,"process_3","p3-t4",1001,1001
+        40,40,"process_4","p4-t0",1001,1001
         """))

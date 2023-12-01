@@ -38,6 +38,7 @@ SCHED_SLICE_TABLE = Table(
         C('utid', CppUint32()),
         C('end_state', CppString()),
         C('priority', CppInt32()),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -70,7 +71,9 @@ SCHED_SLICE_TABLE = Table(
                   cleanup).
                 ''',
             'priority':
-                '''The kernel priority that the thread ran at.'''
+                '''The kernel priority that the thread ran at.''',
+            'machine':
+                ''' The machine that the slice executed on.'''
         }))
 
 SPURIOUS_SCHED_WAKEUP_TABLE = Table(
@@ -121,6 +124,7 @@ THREAD_STATE_TABLE = Table(
         C('blocked_function', CppOptional(CppString())),
         C('waker_utid', CppOptional(CppUint32())),
         C('irq_context', CppOptional(CppUint32())),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -155,7 +159,9 @@ THREAD_STATE_TABLE = Table(
                 '''
                   The unique thread id of the thread which caused a wakeup of
                   this thread.
-                '''
+                ''',
+            'machine':
+                ''' The machine that the slice executed on.'''
         }))
 
 # Keep this list sorted.

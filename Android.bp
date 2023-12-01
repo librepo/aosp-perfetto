@@ -12168,6 +12168,7 @@ filegroup {
     srcs: [
         "src/trace_processor/types/destructible.cc",
         "src/trace_processor/types/gfp_flags.cc",
+        "src/trace_processor/types/machine_tracker.cc",
         "src/trace_processor/types/task_state.cc",
     ],
 }

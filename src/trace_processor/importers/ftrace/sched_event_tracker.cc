@@ -246,6 +246,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
     row.cpu = cpu;
     row.utid = curr_utid;
     row.common_flags = common_flags;
+    row.machine = context_->machine_id;
 
     // Add an entry to the raw table.
     RawId id = context_->storage->mutable_ftrace_event_table()->Insert(row).id;
@@ -284,7 +285,13 @@ uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
     // Push the raw event - this is done as the raw ftrace event codepath does
     // not insert sched_switch.
     RawId id = context_->storage->mutable_ftrace_event_table()
-                   ->Insert({ts, sched_switch_id_, cpu, prev_utid})
+                   ->Insert({ts,
+                             sched_switch_id_,
+                             cpu,
+                             prev_utid,
+                             {},
+                             {},
+                             context_->machine_id})
                    .id;
 
     // Note: this ordering is important. The events should be pushed in the same
@@ -310,8 +317,9 @@ uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
   // just switched to. Set the duration to -1, to indicate that the event is not
   // finished. Duration will be updated later after event finish.
   auto* sched = context_->storage->mutable_sched_slice_table();
-  auto row_and_id = sched->Insert(
-      {ts, /* duration */ -1, cpu, next_utid, kNullStringId, next_prio});
+  auto row_and_id =
+      sched->Insert({ts, /* duration */ -1, cpu, next_utid, kNullStringId,
+                     next_prio, context_->machine_id});
   SchedId sched_id = row_and_id.id;
   return *sched->id().IndexOf(sched_id);
 }
