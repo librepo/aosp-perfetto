@@ -98,7 +98,7 @@ class MockSchedEventTracker : public SchedEventTracker {
 
   MOCK_METHOD(void,
               PushSchedSwitch,
-              (uint32_t cpu,
+              (FtraceCpuId cpu_id,
                int64_t timestamp,
                uint32_t prev_pid,
                base::StringView prev_comm,

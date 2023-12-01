@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -36,7 +37,7 @@ class VirtioGpuTracker {
 
   void ParseVirtioGpu(int64_t timestamp,
                       uint32_t field_id,
-                      uint32_t pid,
+                      FtraceTid pid,
                       protozero::ConstBytes blob);
 
  private:
@@ -68,10 +69,10 @@ class VirtioGpuTracker {
   VirtioGpuQueue virtgpu_cursor_queue_;
 
   void ParseVirtioGpuCmdQueue(int64_t timestamp,
-                              uint32_t pid,
+                              FtraceTid pid,
                               protozero::ConstBytes);
   void ParseVirtioGpuCmdResponse(int64_t timestamp,
-                                 uint32_t pid,
+                                 FtraceTid pid,
                                  protozero::ConstBytes blob);
 };
 

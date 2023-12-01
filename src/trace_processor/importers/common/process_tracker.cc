@@ -15,6 +15,8 @@
  */
 
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/stats.h"
 
 #include <cinttypes>
@@ -49,9 +51,10 @@ ProcessTracker::ProcessTracker(TraceProcessorContext* context)
 ProcessTracker::~ProcessTracker() = default;
 
 UniqueTid ProcessTracker::StartNewThread(std::optional<int64_t> timestamp,
-                                         uint32_t tid) {
+                                         FtraceTid tid) {
   tables::ThreadTable::Row row;
-  row.tid = tid;
+  row.tid = tid.tid;
+  row.machine = tid.machine;
   row.start_ts = timestamp;
 
   auto* thread_table = context_->storage->mutable_thread_table();
@@ -62,7 +65,7 @@ UniqueTid ProcessTracker::StartNewThread(std::optional<int64_t> timestamp,
   return new_utid;
 }
 
-void ProcessTracker::EndThread(int64_t timestamp, uint32_t tid) {
+void ProcessTracker::EndThread(int64_t timestamp, FtraceTid tid) {
   auto* thread_table = context_->storage->mutable_thread_table();
   auto* process_table = context_->storage->mutable_process_table();
 
@@ -87,7 +90,8 @@ void ProcessTracker::EndThread(int64_t timestamp, uint32_t tid) {
   vector.erase(std::remove(vector.begin(), vector.end(), utid));
 
   auto opt_upid = thread_table->upid()[utid];
-  if (!opt_upid.has_value() || process_table->pid()[*opt_upid] != tid)
+  if (!opt_upid.has_value() || process_table->pid()[*opt_upid] != tid.tid)
+    // TODO(chinglinyu): check process_table->machine()[*opt_upid] != tid.tid
     return;
 
   // If the process pid and thread tid are equal then, as is the main thread
@@ -97,7 +101,7 @@ void ProcessTracker::EndThread(int64_t timestamp, uint32_t tid) {
   pids_.Erase(tid);
 }
 
-std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(uint32_t tid) {
+std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(FtraceTid tid) {
   auto opt_utid = GetThreadOrNull(tid, std::nullopt);
   if (!opt_utid)
     return std::nullopt;
@@ -106,8 +110,8 @@ std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(uint32_t tid) {
   UniqueTid utid = *opt_utid;
 
   // Ensure that the tid matches the tid we were looking for.
-  PERFETTO_DCHECK(threads->tid()[utid] == tid);
-
+  PERFETTO_DCHECK(threads->tid()[utid] == tid.tid);
+  PERFETTO_DCHECK(threads->machine()[utid] == tid.machine);
   // If the thread is being tracked by the process tracker, it should not be
   // known to have ended.
   PERFETTO_DCHECK(!threads->end_ts()[utid].has_value());
@@ -115,12 +119,12 @@ std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(uint32_t tid) {
   return utid;
 }
 
-UniqueTid ProcessTracker::GetOrCreateThread(uint32_t tid) {
+UniqueTid ProcessTracker::GetOrCreateThread(FtraceTid tid) {
   auto utid = GetThreadOrNull(tid);
   return utid ? *utid : StartNewThread(std::nullopt, tid);
 }
 
-UniqueTid ProcessTracker::UpdateThreadName(uint32_t tid,
+UniqueTid ProcessTracker::UpdateThreadName(FtraceTid tid,
                                            StringId thread_name_id,
                                            ThreadNamePriority priority) {
   auto utid = GetOrCreateThread(tid);
@@ -161,7 +165,9 @@ bool ProcessTracker::IsThreadAlive(UniqueTid utid) {
 
   // If the process has been replaced in |pids_|, this thread is dead.
   uint32_t current_pid = processes->pid()[current_upid];
-  auto pid_it = pids_.Find(current_pid);
+  auto opt_machine_id = processes->machine()[current_upid];
+  MachineId machine_id = opt_machine_id ? *opt_machine_id : kDefaultMachineId;
+  auto pid_it = pids_.Find(FtraceTid(current_pid, machine_id));
   if (pid_it && *pid_it != current_upid)
     return false;
 
@@ -169,8 +175,8 @@ bool ProcessTracker::IsThreadAlive(UniqueTid utid) {
 }
 
 std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(
-    uint32_t tid,
-    std::optional<uint32_t> pid) {
+    FtraceTid tid,
+    std::optional<FtraceTid> pid) {
   auto* threads = context_->storage->mutable_thread_table();
   auto* processes = context_->storage->mutable_process_table();
 
@@ -199,13 +205,13 @@ std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(
 
     // We found a thread that matches both the tid and its parent pid.
     uint32_t current_pid = processes->pid()[*opt_current_upid];
-    if (!pid || current_pid == *pid)
+    if (!pid || current_pid == pid->tid)
       return current_utid;
   }
   return std::nullopt;
 }
 
-UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
+UniqueTid ProcessTracker::UpdateThread(FtraceTid tid, FtraceTid pid) {
   auto* thread_table = context_->storage->mutable_thread_table();
 
   // Try looking for a thread that matches both tid and thread group id (pid).
@@ -213,7 +219,8 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
 
   // If no matching thread was found, create a new one.
   UniqueTid utid = opt_utid ? *opt_utid : StartNewThread(std::nullopt, tid);
-  PERFETTO_DCHECK(thread_table->tid()[utid] == tid);
+  PERFETTO_DCHECK(thread_table->tid()[utid] == tid.tid);
+  PERFETTO_DCHECK(thread_table->machine()[utid] == tid.machine);
 
   // Find matching process or create new one.
   if (!thread_table->upid()[utid].has_value()) {
@@ -269,10 +276,12 @@ std::optional<uint32_t> ProcessTracker::ResolveNamespacedTid(
 
 UniquePid ProcessTracker::StartNewProcess(std::optional<int64_t> timestamp,
                                           std::optional<uint32_t> parent_tid,
+                                          MachineId machine_id,
                                           uint32_t pid,
                                           StringId main_thread_name,
                                           ThreadNamePriority priority) {
-  pids_.Erase(pid);
+  FtraceTid fpid(pid, machine_id);
+  pids_.Erase(fpid);
   // TODO(eseckler): Consider erasing all old entries in |tids_| that match the
   // |pid| (those would be for an older process with the same pid). Right now,
   // we keep them in |tids_| (if they weren't erased by EndThread()), but ignore
@@ -280,18 +289,19 @@ UniquePid ProcessTracker::StartNewProcess(std::optional<int64_t> timestamp,
 
   // Create a new UTID for the main thread, so we don't end up reusing an old
   // entry in case of TID recycling.
-  UniqueTid utid = StartNewThread(timestamp, /*tid=*/pid);
+  UniqueTid utid = StartNewThread(timestamp, /*tid=*/fpid);
   UpdateThreadNameByUtid(utid, main_thread_name, priority);
 
   // Note that we erased the pid above so this should always return a new
   // process.
-  UniquePid upid = GetOrCreateProcess(pid);
+  UniquePid upid = GetOrCreateProcess(fpid);
 
   auto* process_table = context_->storage->mutable_process_table();
   auto* thread_table = context_->storage->mutable_thread_table();
 
   PERFETTO_DCHECK(!process_table->name()[upid].has_value());
   PERFETTO_DCHECK(!process_table->start_ts()[upid].has_value());
+  PERFETTO_DCHECK(!process_table->machine()[upid].has_value());
 
   if (timestamp) {
     process_table->mutable_start_ts()->Set(upid, *timestamp);
@@ -299,7 +309,8 @@ UniquePid ProcessTracker::StartNewProcess(std::optional<int64_t> timestamp,
   process_table->mutable_name()->Set(upid, main_thread_name);
 
   if (parent_tid) {
-    UniqueTid parent_utid = GetOrCreateThread(*parent_tid);
+    UniqueTid parent_utid =
+        GetOrCreateThread(FtraceTid(*parent_tid, machine_id));
     auto opt_parent_upid = thread_table->upid()[parent_utid];
     if (opt_parent_upid.has_value()) {
       process_table->mutable_parent_upid()->Set(upid, *opt_parent_upid);
@@ -310,16 +321,17 @@ UniquePid ProcessTracker::StartNewProcess(std::optional<int64_t> timestamp,
   return upid;
 }
 
-UniquePid ProcessTracker::SetProcessMetadata(uint32_t pid,
+UniquePid ProcessTracker::SetProcessMetadata(MachineId machine_id,
+                                             uint32_t pid,
                                              std::optional<uint32_t> ppid,
                                              base::StringView name,
                                              base::StringView cmdline) {
   std::optional<UniquePid> pupid;
   if (ppid.has_value()) {
-    pupid = GetOrCreateProcess(ppid.value());
+    pupid = GetOrCreateProcess(FtraceTid(ppid.value(), machine_id));
   }
 
-  UniquePid upid = GetOrCreateProcess(pid);
+  UniquePid upid = GetOrCreateProcess(FtraceTid(pid, machine_id));
   auto* process_table = context_->storage->mutable_process_table();
 
   StringId proc_name_id = context_->storage->InternString(name);
@@ -356,7 +368,7 @@ void ProcessTracker::SetStartTsIfUnset(UniquePid upid,
 }
 
 void ProcessTracker::UpdateThreadNameAndMaybeProcessName(
-    uint32_t tid,
+    FtraceTid tid,
     StringId thread_name,
     ThreadNamePriority priority) {
   auto* thread_table = context_->storage->mutable_thread_table();
@@ -364,13 +376,13 @@ void ProcessTracker::UpdateThreadNameAndMaybeProcessName(
 
   UniqueTid utid = UpdateThreadName(tid, thread_name, priority);
   std::optional<UniquePid> opt_upid = thread_table->upid()[utid];
-  if (opt_upid.has_value() && process_table->pid()[*opt_upid] == tid) {
+  if (opt_upid.has_value() && process_table->pid()[*opt_upid] == tid.tid) {
     PERFETTO_DCHECK(thread_table->is_main_thread()[utid]);
     process_table->mutable_name()->Set(*opt_upid, thread_name);
   }
 }
 
-UniquePid ProcessTracker::GetOrCreateProcess(uint32_t pid) {
+UniquePid ProcessTracker::GetOrCreateProcess(FtraceTid pid) {
   auto* process_table = context_->storage->mutable_process_table();
 
   // If the insertion succeeds, we'll fill the upid below.
@@ -382,7 +394,8 @@ UniquePid ProcessTracker::GetOrCreateProcess(uint32_t pid) {
   }
 
   tables::ProcessTable::Row row;
-  row.pid = pid;
+  row.pid = pid.tid;
+  row.machine = pid.machine;
 
   UniquePid upid = process_table->Insert(row).row;
   *it_and_ins.first = upid;  // Update the newly inserted hashmap entry.
@@ -508,11 +521,14 @@ void ProcessTracker::AssociateThreadToProcess(UniqueTid utid, UniquePid upid) {
 
 void ProcessTracker::SetPidZeroIsUpidZeroIdleProcess() {
   // Create a mapping from (t|p)id 0 -> u(t|p)id 0 for the idle process.
-  tids_.Insert(0, std::vector<UniqueTid>{0});
-  pids_.Insert(0, UniquePid{0});
+  // TODO(chinglinyu): Support MachineId.
+  tids_.Insert(FtraceTid(0, kDefaultMachineId), std::vector<UniqueTid>{0});
+  pids_.Insert(FtraceTid(0, kDefaultMachineId), UniquePid{0});
 
+  // TODO(chinglinyu): how to handle guest swapper?
   auto swapper_id = context_->storage->InternString("swapper");
-  UpdateThreadName(0, swapper_id, ThreadNamePriority::kTraceProcessorConstant);
+  UpdateThreadName(FtraceTid(0, kDefaultMachineId), swapper_id,
+                   ThreadNamePriority::kTraceProcessorConstant);
 }
 
 ArgsTracker::BoundInserter ProcessTracker::AddArgsTo(UniquePid upid) {

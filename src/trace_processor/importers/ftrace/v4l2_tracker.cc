@@ -56,7 +56,7 @@ V4l2Tracker::~V4l2Tracker() = default;
 
 void V4l2Tracker::ParseV4l2Event(uint64_t fld_id,
                                  int64_t timestamp,
-                                 uint32_t pid,
+                                 FtraceTid pid,
                                  const ConstBytes& bytes) {
   switch (fld_id) {
     case FtraceEvent::kV4l2QbufFieldNumber: {
@@ -277,7 +277,7 @@ void V4l2Tracker::ParseV4l2Event(uint64_t fld_id,
 
 std::optional<SliceId> V4l2Tracker::AddSlice(StringId buf_name_id,
                                              int64_t timestamp,
-                                             uint32_t pid,
+                                             FtraceTid pid,
                                              const BufferEvent& evt) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);

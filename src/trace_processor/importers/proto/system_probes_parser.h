@@ -37,9 +37,9 @@ class SystemProbesParser {
 
   explicit SystemProbesParser(TraceProcessorContext*);
 
-  void ParseProcessTree(ConstBytes);
-  void ParseProcessStats(int64_t timestamp, ConstBytes);
-  void ParseSysStats(int64_t ts, ConstBytes);
+  void ParseProcessTree(MachineId, ConstBytes);
+  void ParseProcessStats(int64_t timestamp, MachineId, ConstBytes);
+  void ParseSysStats(int64_t ts, MachineId, ConstBytes);
   void ParseSystemInfo(ConstBytes);
   void ParseCpuInfo(ConstBytes);
 

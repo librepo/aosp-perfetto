@@ -178,8 +178,8 @@ util::Status SystraceTraceParser::Parse(TraceBlobView blob) {
             PERFETTO_ELOG("Could not parse line '%s'", buffer.c_str());
             return util::ErrStatus("Could not parse PROCESS DUMP line");
           }
-          UniqueTid utid =
-              ctx_->process_tracker->UpdateThread(tid.value(), tgid.value());
+          UniqueTid utid = ctx_->process_tracker->UpdateThread(
+              FtraceTid(tid.value()), FtraceTid(tgid.value()));
           ctx_->process_tracker->UpdateThreadNameByUtid(
               utid, cmd_id, ThreadNamePriority::kOther);
         }

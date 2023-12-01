@@ -25,6 +25,7 @@
 
 #include "perfetto/protozero/field.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -51,7 +52,7 @@ class V4l2Tracker : public Destructible {
 
   void ParseV4l2Event(uint64_t fld_id,
                       int64_t timestamp,
-                      uint32_t pid,
+                      FtraceTid pid,
                       const protozero::ConstBytes&);
 
  private:
@@ -160,7 +161,7 @@ class V4l2Tracker : public Destructible {
 
   std::optional<SliceId> AddSlice(StringId buf_name_id,
                                   int64_t timestamp,
-                                  uint32_t pid,
+                                  FtraceTid pid,
                                   const BufferEvent& evt);
 
   void AddArgs(const BufferEvent& evt, ArgsTracker::BoundInserter* inserter);

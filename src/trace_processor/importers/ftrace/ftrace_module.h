@@ -26,15 +26,15 @@ namespace trace_processor {
 
 class FtraceModule : public ProtoImporterModule {
  public:
-  virtual void ParseFtraceEventData(uint32_t cpu,
+  virtual void ParseFtraceEventData(FtraceCpuId cpu_id,
                                     int64_t ts,
                                     const TracePacketData& data);
 
-  virtual void ParseInlineSchedSwitch(uint32_t cpu,
+  virtual void ParseInlineSchedSwitch(FtraceCpuId cpu_id,
                                       int64_t ts,
                                       const InlineSchedSwitch& data);
 
-  virtual void ParseInlineSchedWaking(uint32_t cpu,
+  virtual void ParseInlineSchedWaking(FtraceCpuId cpu_id,
                                       int64_t ts,
                                       const InlineSchedWaking& data);
 };

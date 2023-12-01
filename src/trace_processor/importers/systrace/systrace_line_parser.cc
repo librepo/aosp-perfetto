@@ -55,7 +55,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
   const StringId line_task_id{
       context_->storage->InternString(base::StringView(line.task))};
   auto utid = context_->process_tracker->UpdateThreadName(
-      line.pid,
+      FtraceTid(line.pid),
       // Ftrace doesn't always know the thread name (see ftrace documentation
       // for saved_cmdlines) so some lines name a process "<...>". Don't use
       // this bogus name for thread naming otherwise a real name from a previous
@@ -108,7 +108,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     }
 
     SchedEventTracker::GetOrCreate(context_)->PushSchedSwitch(
-        line.cpu, line.ts, prev_pid.value(), prev_comm, prev_prio.value(),
+        {line.cpu, 0}, line.ts, prev_pid.value(), prev_comm, prev_prio.value(),
         prev_state, next_pid.value(), next_comm, next_prio.value());
   } else if (line.event_name == "tracing_mark_write" ||
              line.event_name == "0" || line.event_name == "print") {
@@ -139,7 +139,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     }
 
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        cpufreq_name_id_, event_cpu.value());
+        cpufreq_name_id_, {event_cpu.value(), kDefaultMachineId});
     context_->event_tracker->PushCounter(line.ts, new_state.value(), track);
   } else if (line.event_name == "cpu_idle") {
     std::optional<uint32_t> event_cpu = base::StringToUInt32(args["cpu_id"]);
@@ -152,7 +152,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     }
 
     TrackId track = context_->track_tracker->InternCpuCounterTrack(
-        cpuidle_name_id_, event_cpu.value());
+        cpuidle_name_id_, {event_cpu.value(), kDefaultMachineId});
     context_->event_tracker->PushCounter(line.ts, new_state.value(), track);
   } else if (line.event_name == "binder_transaction") {
     auto id = base::StringToInt32(args["transaction"]);
@@ -217,7 +217,7 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
       return util::Status("Could not convert offsets size");
     }
     BinderTracker::GetOrCreate(context_)->TransactionAllocBuf(
-        line.ts, line.pid, data_size.value(), offsets_size.value());
+        line.ts, FtraceTid(line.pid), data_size.value(), offsets_size.value());
   } else if (line.event_name == "clock_set_rate" ||
              line.event_name == "clock_enable" ||
              line.event_name == "clock_disable") {
@@ -269,7 +269,8 @@ util::Status SystraceLineParser::ParseLine(const SystraceLine& line) {
     if (!wakee_pid.has_value()) {
       return util::Status("sched_blocked_reason: could not parse wakee_pid");
     }
-    auto wakee_utid = context_->process_tracker->GetOrCreateThread(*wakee_pid);
+    auto wakee_utid =
+        context_->process_tracker->GetOrCreateThread(FtraceTid(*wakee_pid));
     auto io_wait = base::StringToInt32(args["iowait"]);
     if (!io_wait.has_value()) {
       return util::Status("sched_blocked_reason: could not parse io_wait");

@@ -219,7 +219,8 @@ void AndroidBugreportParser::SortAndStoreLogcat() {
 
   // Insert the globally sorted events into the android_logs table.
   for (const auto& e : log_events_) {
-    UniquePid utid = context_->process_tracker->UpdateThread(e.tid, e.pid);
+    UniquePid utid = context_->process_tracker->UpdateThread(FtraceTid(e.tid),
+                                                             FtraceTid(e.pid));
     context_->storage->mutable_android_log_table()->Insert(
         {e.ts, utid, e.prio, e.tag, e.msg});
   }

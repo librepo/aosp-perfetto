@@ -39,7 +39,7 @@ SystraceParser::SystraceParser(TraceProcessorContext* ctx)
 SystraceParser::~SystraceParser() = default;
 
 void SystraceParser::ParsePrintEvent(int64_t ts,
-                                     uint32_t pid,
+                                     FtraceTid pid,
                                      base::StringView event) {
   systrace_utils::SystraceTracePoint point{};
   switch (ParseSystraceTracePoint(event, &point)) {
@@ -56,6 +56,7 @@ void SystraceParser::ParsePrintEvent(int64_t ts,
 }
 
 void SystraceParser::ParseZeroEvent(int64_t ts,
+
                                     uint32_t pid,
                                     int32_t flag,
                                     base::StringView name,
@@ -87,6 +88,7 @@ void SystraceParser::ParseZeroEvent(int64_t ts,
 }
 
 void SystraceParser::ParseKernelTracingMarkWrite(int64_t ts,
+                                                 MachineId machine_id,
                                                  uint32_t pid,
                                                  char trace_type,
                                                  bool trace_begin,
@@ -123,19 +125,20 @@ void SystraceParser::ParseKernelTracingMarkWrite(int64_t ts,
   // but still trust that the tgid value is for a valid process (which will
   // usually fall onto swapper/init or some kthread) to have a
   // process_counter_track for the counter values.
-  ParseSystracePoint(ts, pid, point);
+  ParseSystracePoint(ts, FtraceTid(pid, machine_id), point);
 }
 
 // TODO(rsavitski): try to remove most special casing of tgid 0, as it is valid
 // for kernel systrace points (due to systrace from interrupts).
 void SystraceParser::ParseSystracePoint(
     int64_t ts,
-    uint32_t pid,
+    FtraceTid pid,
     systrace_utils::SystraceTracePoint point) {
   auto get_utid = [pid, &point, this]() {
     if (point.tgid == 0)
       return context_->process_tracker->GetOrCreateThread(pid);
-    return context_->process_tracker->UpdateThread(pid, point.tgid);
+    return context_->process_tracker->UpdateThread(
+        pid, FtraceTid(point.tgid, pid.machine));
   };
 
   switch (point.phase) {

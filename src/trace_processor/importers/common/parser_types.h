@@ -19,12 +19,46 @@
 
 #include <stdint.h>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+struct FtraceCpuId {
+  // TODO(chinglinyu): Make _machine mandatory after the migration.
+  FtraceCpuId(uint32_t _cpu, MachineId _machine)
+      : cpu(_cpu), machine(_machine) {}
+  bool operator==(const FtraceCpuId& other) const {
+    return std::tie(cpu, machine) == std::tie(other.cpu, other.machine);
+  }
+  bool operator<(const FtraceCpuId& other) const {
+    return std::tie(cpu, machine) < std::tie(other.cpu, other.machine);
+  }
+  uint32_t cpu = 0;
+  MachineId machine = kDefaultMachineId;
+};
+
+struct FtraceTid {
+  explicit FtraceTid(uint32_t _tid, MachineId _machine = kDefaultMachineId)
+      : tid(_tid), machine(_machine) {}
+  bool operator==(const FtraceTid& other) const {
+    return std::tie(tid, machine) == std::tie(other.tid, other.machine);
+  }
+  bool operator<(const FtraceTid& other) const {
+    return std::tie(tid, machine) < std::tie(other.tid, other.machine);
+  }
+  uint32_t tid = 0;
+  MachineId machine = kDefaultMachineId;
+
+  struct Hasher {
+    uint64_t operator()(const FtraceTid& _tid) const {
+      return base::Hasher::Combine(_tid.tid, _tid.machine);
+    }
+  };
+};
 
 struct alignas(8) InlineSchedSwitch {
   int64_t prev_state;

@@ -127,7 +127,7 @@ VirtioGpuTracker::VirtioGpuTracker(TraceProcessorContext* context)
 
 void VirtioGpuTracker::ParseVirtioGpu(int64_t timestamp,
                                       uint32_t field_id,
-                                      uint32_t pid,
+                                      FtraceTid pid,
                                       protozero::ConstBytes blob) {
   using protos::pbzero::FtraceEvent;
 
@@ -210,7 +210,7 @@ void VirtioGpuTracker::VirtioGpuQueue::HandleCmdResponse(int64_t timestamp,
 }
 
 void VirtioGpuTracker::ParseVirtioGpuCmdQueue(int64_t timestamp,
-                                              uint32_t /*pid*/,
+                                              FtraceTid /*pid*/,
                                               protozero::ConstBytes blob) {
   protos::pbzero::VirtioGpuCmdQueueFtraceEvent::Decoder evt(blob.data,
                                                             blob.size);
@@ -228,7 +228,7 @@ void VirtioGpuTracker::ParseVirtioGpuCmdQueue(int64_t timestamp,
 }
 
 void VirtioGpuTracker::ParseVirtioGpuCmdResponse(int64_t timestamp,
-                                                 uint32_t /*pid*/,
+                                                 FtraceTid /*pid*/,
                                                  protozero::ConstBytes blob) {
   protos::pbzero::VirtioGpuCmdResponseFtraceEvent::Decoder evt(blob.data,
                                                                blob.size);

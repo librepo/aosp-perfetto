@@ -19,6 +19,7 @@
 
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -34,19 +35,19 @@ class PkvmHypervisorCpuTracker {
 
   static bool IsPkvmHypervisorEvent(uint32_t /*event_id*/);
 
-  void ParseHypEvent(uint32_t cput,
+  void ParseHypEvent(FtraceCpuId ucput,
                      int64_t timestamp,
                      uint32_t event_id,
                      protozero::ConstBytes blob);
 
  private:
-  void ParseHypEnter(uint32_t cpu, int64_t timestamp);
-  void ParseHypExit(uint32_t cpu, int64_t timestamp);
-  void ParseHostHcall(uint32_t cpu, protozero::ConstBytes blob);
-  void ParseHostSmc(uint32_t cpu, protozero::ConstBytes blob);
-  void ParseHostMemAbort(uint32_t cpu, protozero::ConstBytes blob);
+  void ParseHypEnter(FtraceCpuId cpu_id, int64_t timestamp);
+  void ParseHypExit(FtraceCpuId cpu_id, int64_t timestamp);
+  void ParseHostHcall(FtraceCpuId cpu_id, protozero::ConstBytes blob);
+  void ParseHostSmc(FtraceCpuId cpu_id, protozero::ConstBytes blob);
+  void ParseHostMemAbort(FtraceCpuId cpu_id, protozero::ConstBytes blob);
 
-  TrackId GetHypCpuTrackId(uint32_t cpu);
+  TrackId GetHypCpuTrackId(FtraceCpuId cpu_id);
 
   TraceProcessorContext* context_;
   const StringId category_;

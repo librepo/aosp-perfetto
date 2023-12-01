@@ -56,15 +56,16 @@ void SystemProbesModule::ParseTracePacketData(
     int64_t ts,
     const TracePacketData&,
     uint32_t field_id) {
+  auto machine_id = decoder.machine_id();
   switch (field_id) {
     case TracePacket::kProcessTreeFieldNumber:
-      parser_.ParseProcessTree(decoder.process_tree());
+      parser_.ParseProcessTree(machine_id, decoder.process_tree());
       return;
     case TracePacket::kProcessStatsFieldNumber:
-      parser_.ParseProcessStats(ts, decoder.process_stats());
+      parser_.ParseProcessStats(ts, machine_id, decoder.process_stats());
       return;
     case TracePacket::kSysStatsFieldNumber:
-      parser_.ParseSysStats(ts, decoder.sys_stats());
+      parser_.ParseSysStats(ts, machine_id, decoder.sys_stats());
       return;
   }
 }

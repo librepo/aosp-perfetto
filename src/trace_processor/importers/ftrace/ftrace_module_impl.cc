@@ -16,9 +16,11 @@
 
 #include "src/trace_processor/importers/ftrace/ftrace_module_impl.h"
 #include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
 #include "src/trace_processor/importers/ftrace/ftrace_tokenizer.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -39,6 +41,8 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
     int64_t /*packet_timestamp*/,
     PacketSequenceState* seq_state,
     uint32_t field_id) {
+  // Propagate machine ID to PacketSequenceState.
+  seq_state->SetMachineId(decoder.machine_id());
   switch (field_id) {
     case TracePacket::kFtraceEventsFieldNumber: {
       auto ftrace_field = decoder.ftrace_events();
@@ -46,6 +50,7 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
           packet->slice(ftrace_field.data, ftrace_field.size), seq_state,
           decoder.trusted_packet_sequence_id());
     }
+    // TODO(chinglinyu): Should we support machine ID for ftrace stats?
     case TracePacket::kFtraceStatsFieldNumber: {
       parser_.ParseFtraceStats(decoder.ftrace_stats(),
                                decoder.trusted_packet_sequence_id());

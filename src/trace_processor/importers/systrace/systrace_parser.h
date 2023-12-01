@@ -19,6 +19,8 @@
 
 #include <ostream>
 
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 #include "perfetto/base/logging.h"
@@ -289,10 +291,11 @@ class SystraceParser : public Destructible {
   }
   ~SystraceParser() override;
 
-  void ParsePrintEvent(int64_t ts, uint32_t pid, base::StringView event);
+  void ParsePrintEvent(int64_t ts, FtraceTid pid, base::StringView event);
 
   // Parse a kernel event that mimics the systrace format.
   void ParseKernelTracingMarkWrite(int64_t ts,
+                                   MachineId machine_id,
                                    uint32_t pid,
                                    char trace_type,
                                    bool trace_begin,
@@ -302,6 +305,7 @@ class SystraceParser : public Destructible {
 
   // Parse a kernel "systrace/0" event which mimics the systrace format.
   void ParseZeroEvent(int64_t ts,
+                      MachineId machine_id,
                       uint32_t pid,
                       int32_t flag,
                       base::StringView name,
@@ -311,7 +315,7 @@ class SystraceParser : public Destructible {
  private:
   explicit SystraceParser(TraceProcessorContext*);
   void ParseSystracePoint(int64_t ts,
-                          uint32_t pid,
+                          FtraceTid pid,
                           systrace_utils::SystraceTracePoint event);
   void PostProcessSpecialSliceBegin(int64_t ts, base::StringView name);
 
