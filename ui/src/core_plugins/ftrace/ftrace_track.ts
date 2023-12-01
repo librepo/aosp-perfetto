@@ -43,12 +43,14 @@ export class FtraceRawTrack implements Track {
   private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
   private engine: Engine;
   private cpu: number;
+  private machineId?: number | null;
   private store: Store<FtraceFilter>;
   private readonly monitor: Monitor;
 
-  constructor(engine: Engine, cpu: number, store: Store<FtraceFilter>) {
+  constructor(engine: Engine, cpu: number, machineId: number | null, store: Store<FtraceFilter>) {
     this.engine = engine;
     this.cpu = cpu;
+    this.machineId = machineId;
     this.store = store;
 
     this.monitor = new Monitor([() => store.state]);
@@ -77,6 +79,10 @@ export class FtraceRawTrack implements Track {
     const excludeList = Array.from(this.store.state.excludeList);
     const excludeListSql = excludeList.map((s) => `'${s}'`).join(',');
     const cpuFilter = this.cpu === undefined ? '' : `and cpu = ${this.cpu}`;
+    const machineFilter =
+      this.machineId === undefined
+        ? 'and machine_id IS NULL'
+        : `and machine_id = ${this.machineId}`;
 
     const queryRes = await this.engine.query(`
       select
@@ -85,7 +91,7 @@ export class FtraceRawTrack implements Track {
       from ftrace_event
       where
         name not in (${excludeListSql}) and
-        ts >= ${start} and ts <= ${end} ${cpuFilter}
+        ts >= ${start} and ts <= ${end} ${cpuFilter} ${machineFilter}
       group by tsQuant
       order by tsQuant limit ${LIMIT};`);
 
