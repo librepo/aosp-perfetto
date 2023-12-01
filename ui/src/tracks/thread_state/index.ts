@@ -67,6 +67,7 @@ class ThreadStateTrackController extends TrackControllerAdapter<Config, Data> {
   private maxDurNs: duration = 0n;
 
   async onSetup() {
+    const nonSwapperClause = await this.engine.getNonSwapperUtidClause();
     await this.query(`
       create view ${this.tableName('thread_state')} as
       select
@@ -77,7 +78,7 @@ class ThreadStateTrackController extends TrackControllerAdapter<Config, Data> {
         state,
         io_wait as ioWait
       from thread_state
-      where utid = ${this.config.utid} and utid != 0
+      where utid = ${this.config.utid} and ${nonSwapperClause}
     `);
 
     const queryRes = await this.query(`
@@ -296,6 +297,7 @@ class ThreadState implements Plugin {
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const {engine} = ctx;
+    const nonSwapperClause = await engine.getNonSwapperUtidClause();
     const result = await engine.query(`
       select
         utid,
@@ -307,7 +309,7 @@ class ThreadState implements Plugin {
         thread_state
         left join thread using(utid)
         left join process using(upid)
-      where utid != 0
+      where ${nonSwapperClause}
       group by utid`);
 
     const it = result.iter({

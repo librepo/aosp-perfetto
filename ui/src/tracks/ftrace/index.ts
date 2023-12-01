@@ -37,6 +37,7 @@ export interface Data extends TrackData {
 
 export interface Config {
   cpu?: number;
+  machine?: number;
 }
 
 const MARGIN = 2;
@@ -44,7 +45,9 @@ const RECT_HEIGHT = 18;
 const TRACK_HEIGHT = (RECT_HEIGHT) + (2 * MARGIN);
 
 class FtraceRawTrack extends TrackHelperLEGACY<Data> {
-  constructor(private engine: EngineProxy, private cpu: number) {
+  constructor(
+      private engine: EngineProxy, private cpu: number,
+      private machine: number) {
     super();
   }
 
@@ -56,7 +59,9 @@ class FtraceRawTrack extends TrackHelperLEGACY<Data> {
       Promise<Data> {
     const excludeList = Array.from(globals.state.ftraceFilter.excludedNames);
     const excludeListSql = excludeList.map((s) => `'${s}'`).join(',');
-    const cpuFilter = this.cpu === undefined ? '' : `and cpu = ${this.cpu}`;
+    const cpuFilter = this.cpu === undefined ?
+        '' :
+        `and cpu = ${this.cpu} and machine = ${this.machine}`;
 
     const queryRes = await this.engine.query(`
       select
@@ -128,31 +133,34 @@ class FtraceRawPlugin implements Plugin {
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const cpus = await this.lookupCpuCores(ctx.engine);
-    for (const cpuNum of cpus) {
-      const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
+    for (const [cpuNum, machine] of cpus) {
+      const uri = `perfetto.FtraceRaw#cpu${cpuNum},${machine}`;
+      const machineStr = machine > 0 ? `, guest ${machine}` : '';
 
       ctx.registerStaticTrack({
         uri,
-        displayName: `Ftrace Track for CPU ${cpuNum}`,
+        displayName: `Ftrace Track for CPU ${cpuNum}${machineStr}`,
         kind: FTRACE_RAW_TRACK_KIND,
         cpu: cpuNum,
         track: () => {
-          return new FtraceRawTrack(ctx.engine, cpuNum);
+          return new FtraceRawTrack(ctx.engine, cpuNum, machine);
         },
       });
     }
   }
 
-  private async lookupCpuCores(engine: EngineProxy): Promise<number[]> {
-    const query = 'select distinct cpu from ftrace_event';
+  private async lookupCpuCores(engine: EngineProxy):
+      Promise<[number, number][]> {
+    const query =
+        'select distinct cpu, machine from ftrace_event order by machine, cpu';
 
     const result = await engine.query(query);
-    const it = result.iter({cpu: NUM});
+    const it = result.iter({cpu: NUM, machine: NUM});
 
-    const cpuCores: number[] = [];
+    const cpuCores: [number, number][] = [];
 
     for (; it.valid(); it.next()) {
-      cpuCores.push(it.cpu);
+      cpuCores.push([it.cpu, it.machine]);
     }
 
     return cpuCores;
