@@ -47,6 +47,7 @@ base::StatusOr<PerfDataTracker::PerfSample> PerfDataParser::ParseSample(
 }
 
 void PerfDataParser::ParseTraceBlobView(int64_t ts, TraceBlobView tbv) {
+  // TODO(chinglinyu): Support Machine ID.
   auto sample_status = ParseSample(std::move(tbv));
   if (!sample_status.ok()) {
     return;

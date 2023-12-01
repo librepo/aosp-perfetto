@@ -85,6 +85,10 @@ class ProtoTraceReader : public ChunkedTraceReader {
   }
   util::Status ParseExtensionDescriptor(ConstBytes descriptor);
 
+  // Support multi-machine trace data.
+  ProtoTraceReader* GetOrCreateReaderForMachine(MachineId);
+  inline MachineId machine_id() const { return context_->machine_id; }
+
   TraceProcessorContext* context_;
 
   ProtoTraceTokenizer tokenizer_;
@@ -99,6 +103,11 @@ class ProtoTraceReader : public ChunkedTraceReader {
 
   StringId skipped_packet_key_id_;
   StringId invalid_incremental_state_key_id_;
+
+  // Support multi-machine tracing.
+  // Stores non-default reader instances.
+  std::vector<std::pair<MachineId, std::unique_ptr<ProtoTraceReader>>>
+      readers_by_machine_;
 };
 
 }  // namespace trace_processor

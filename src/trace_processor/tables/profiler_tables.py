@@ -257,6 +257,7 @@ PERF_SAMPLE_TABLE = Table(
         C('callsite_id', CppOptional(CppTableId(STACK_PROFILE_CALLSITE_TABLE))),
         C('unwind_error', CppOptional(CppString())),
         C('perf_session_id', CppUint32()),
+        # TODO(chinglinyu): Support machine ID here.
     ],
     tabledoc=TableDoc(
         doc='''

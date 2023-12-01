@@ -18,6 +18,7 @@
 #include "src/trace_processor/storage/stats.h"
 
 #include <cinttypes>
+#include <optional>
 #include <utility>
 
 namespace perfetto {
@@ -32,18 +33,7 @@ ProcessTracker::ProcessTracker(TraceProcessorContext* context)
   // tid0/pid0 to utid0/upid0. If other types of traces refer to tid0/pid0,
   // then they will get their own non-zero utid/upid, so that those threads are
   // still surfaced in embedder UIs.
-  tables::ThreadTable::Row thread_row;
-  thread_row.tid = 0u;
-  thread_row.upid = 0u;
-  thread_row.is_main_thread = true;
-  context_->storage->mutable_thread_table()->Insert(thread_row);
-
-  tables::ProcessTable::Row process_row;
-  process_row.pid = 0u;
-  context_->storage->mutable_process_table()->Insert(process_row);
-
-  // An element to match the reserved tid = 0.
-  thread_name_priorities_.push_back(ThreadNamePriority::kOther);
+  // TODO(chinglinyu): this is moved to SetPidZeroIsUpidZeroIdleProcess().
 }
 
 ProcessTracker::~ProcessTracker() = default;
@@ -52,13 +42,15 @@ UniqueTid ProcessTracker::StartNewThread(std::optional<int64_t> timestamp,
                                          uint32_t tid) {
   tables::ThreadTable::Row row;
   row.tid = tid;
+  row.machine = machine_id();
   row.start_ts = timestamp;
 
   auto* thread_table = context_->storage->mutable_thread_table();
   UniqueTid new_utid = thread_table->Insert(row).row;
   tids_[tid].emplace_back(new_utid);
-  PERFETTO_DCHECK(thread_name_priorities_.size() == new_utid);
-  thread_name_priorities_.push_back(ThreadNamePriority::kOther);
+  // TODO(chinglinyu): should sum up across all ProcessTracker instances.
+  // PERFETTO_DCHECK(thread_name_priorities_.size() == new_utid);
+  thread_name_priorities_[new_utid] = ThreadNamePriority::kOther;
   return new_utid;
 }
 
@@ -107,7 +99,8 @@ std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(uint32_t tid) {
 
   // Ensure that the tid matches the tid we were looking for.
   PERFETTO_DCHECK(threads->tid()[utid] == tid);
-
+  PERFETTO_DCHECK(!threads->machine()[utid] ||
+                  *threads->machine()[utid] == machine_id());
   // If the thread is being tracked by the process tracker, it should not be
   // known to have ended.
   PERFETTO_DCHECK(!threads->end_ts()[utid].has_value());
@@ -161,6 +154,8 @@ bool ProcessTracker::IsThreadAlive(UniqueTid utid) {
 
   // If the process has been replaced in |pids_|, this thread is dead.
   uint32_t current_pid = processes->pid()[current_upid];
+
+  // TODO(chinglinyu): Should we check across all ProcessTracker instances?
   auto pid_it = pids_.Find(current_pid);
   if (pid_it && *pid_it != current_upid)
     return false;
@@ -214,6 +209,7 @@ UniqueTid ProcessTracker::UpdateThread(uint32_t tid, uint32_t pid) {
   // If no matching thread was found, create a new one.
   UniqueTid utid = opt_utid ? *opt_utid : StartNewThread(std::nullopt, tid);
   PERFETTO_DCHECK(thread_table->tid()[utid] == tid);
+  PERFETTO_DCHECK(thread_table->machine()[utid] == machine_id());
 
   // Find matching process or create new one.
   if (!thread_table->upid()[utid].has_value()) {
@@ -383,6 +379,7 @@ UniquePid ProcessTracker::GetOrCreateProcess(uint32_t pid) {
 
   tables::ProcessTable::Row row;
   row.pid = pid;
+  row.machine = machine_id();
 
   UniquePid upid = process_table->Insert(row).row;
   *it_and_ins.first = upid;  // Update the newly inserted hashmap entry.
@@ -507,11 +504,17 @@ void ProcessTracker::AssociateThreadToProcess(UniqueTid utid, UniquePid upid) {
 }
 
 void ProcessTracker::SetPidZeroIsUpidZeroIdleProcess() {
-  // Create a mapping from (t|p)id 0 -> u(t|p)id 0 for the idle process.
-  tids_.Insert(0, std::vector<UniqueTid>{0});
-  pids_.Insert(0, UniquePid{0});
-
   auto swapper_id = context_->storage->InternString("swapper");
+  auto upid = StartNewProcess(std::nullopt, std::nullopt, /*pid=*/0, swapper_id,
+                              ThreadNamePriority::kTraceProcessorConstant);
+  // StartNewProcess() also inserts a new utid to the back of tids_[tid].
+  auto utid = tids_[0].back();
+  // Create a mapping from (t|p)id 0 -> u(t|p)id for the idle process.
+  tids_.Insert(0, std::vector<UniqueTid>{utid});
+  pids_.Insert(0, upid);
+
+  swapper_utid_ = utid;
+
   UpdateThreadName(0, swapper_id, ThreadNamePriority::kTraceProcessorConstant);
 }
 
@@ -525,7 +528,7 @@ void ProcessTracker::NotifyEndOfFile() {
   pids_.Clear();
   pending_assocs_.clear();
   pending_parent_assocs_.clear();
-  thread_name_priorities_.clear();
+  thread_name_priorities_.Clear();
   trusted_pids_.clear();
   namespaced_threads_.clear();
   namespaced_processes_.clear();

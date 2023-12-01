@@ -23,6 +23,7 @@
 #include <vector>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/stack_profile_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -125,6 +126,8 @@ class PacketSequenceState {
 
   int32_t pid() const { return pid_; }
   int32_t tid() const { return tid_; }
+
+  inline MachineId machine_id() const { return context_->machine_id; }
 
   TraceProcessorContext* context() const { return context_; }
 

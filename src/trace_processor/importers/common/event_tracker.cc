@@ -65,6 +65,7 @@ std::optional<CounterId> EventTracker::PushCounter(int64_t timestamp,
   max_timestamp_ = timestamp;
 
   auto* counter_values = context_->storage->mutable_counter_table();
+  // TODO(chinglinyu): Support machine ID for CounterTable.
   return counter_values->Insert({timestamp, track_id, value}).id;
 }
 

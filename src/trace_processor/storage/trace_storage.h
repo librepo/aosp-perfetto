@@ -224,6 +224,18 @@ class TraceStorage {
     return string_pool_.InternString(str);
   }
 
+  StringId InternStringWithMachineId(base::StringView str,
+                                     MachineId machine_id) {
+    if (machine_id == kDefaultMachineId)
+      return InternString(str);
+
+    auto str_and_machine_id = str.ToStdString()
+                                  .append(", machine ")
+                                  .append(std::to_string(machine_id));
+    return InternString(base::StringView(str_and_machine_id.c_str(),
+                                         str_and_machine_id.size()));
+  }
+
   // Example usage: SetStats(stats::android_log_num_failed, 42);
   void SetStats(size_t key, int64_t value) {
     PERFETTO_DCHECK(key < stats::kNumKeys);

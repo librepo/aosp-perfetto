@@ -96,12 +96,12 @@ class TraceSorter {
   ~TraceSorter();
 
   inline void PushTraceBlobView(int64_t timestamp, TraceBlobView tbv) {
-    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(tbv));
+    TraceTokenBuffer::Id id = token_buffer_->Append(std::move(tbv));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTraceBlobView, id);
   }
 
   inline void PushTracePacket(int64_t timestamp, TracePacketData data) {
-    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(data));
+    TraceTokenBuffer::Id id = token_buffer_->Append(std::move(data));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTracePacket, id);
   }
 
@@ -114,25 +114,25 @@ class TraceSorter {
 
   inline void PushJsonValue(int64_t timestamp, std::string json_value) {
     TraceTokenBuffer::Id id =
-        token_buffer_.Append(JsonEvent{std::move(json_value)});
+        token_buffer_->Append(JsonEvent{std::move(json_value)});
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kJsonValue, id);
   }
 
   inline void PushFuchsiaRecord(int64_t timestamp,
                                 FuchsiaRecord fuchsia_record) {
-    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(fuchsia_record));
+    TraceTokenBuffer::Id id = token_buffer_->Append(std::move(fuchsia_record));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kFuchsiaRecord, id);
   }
 
   inline void PushSystraceLine(SystraceLine systrace_line) {
-    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(systrace_line));
+    TraceTokenBuffer::Id id = token_buffer_->Append(std::move(systrace_line));
     AppendNonFtraceEvent(systrace_line.ts,
                          TimestampedEvent::Type::kSystraceLine, id);
   }
 
   inline void PushTrackEventPacket(int64_t timestamp,
                                    TrackEventData track_event) {
-    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(track_event));
+    TraceTokenBuffer::Id id = token_buffer_->Append(std::move(track_event));
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTrackEvent, id);
   }
 
@@ -140,8 +140,8 @@ class TraceSorter {
                               int64_t timestamp,
                               TraceBlobView tbv,
                               RefPtr<PacketSequenceStateGeneration> state) {
-    TraceTokenBuffer::Id id =
-        token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
+    TraceTokenBuffer::Id id = token_buffer_->Append(
+        TracePacketData{std::move(tbv), std::move(state)});
     auto* queue = GetQueue(cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kFtraceEvent, id);
     UpdateAppendMaxTs(queue);
@@ -158,7 +158,7 @@ class TraceSorter {
     // merge-sort fashion
     // // instead.
     TraceTokenBuffer::Id id =
-        token_buffer_.Append(std::move(inline_sched_switch));
+        token_buffer_->Append(std::move(inline_sched_switch));
     auto* queue = GetQueue(cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kInlineSchedSwitch, id);
     UpdateAppendMaxTs(queue);
@@ -168,14 +168,14 @@ class TraceSorter {
                                     int64_t timestamp,
                                     InlineSchedWaking inline_sched_waking) {
     TraceTokenBuffer::Id id =
-        token_buffer_.Append(std::move(inline_sched_waking));
+        token_buffer_->Append(std::move(inline_sched_waking));
     auto* queue = GetQueue(cpu + 1);
     queue->Append(timestamp, TimestampedEvent::Type::kInlineSchedWaking, id);
     UpdateAppendMaxTs(queue);
   }
 
   void ExtractEventsForced() {
-    BumpAllocator::AllocId end_id = token_buffer_.PastTheEndAllocId();
+    BumpAllocator::AllocId end_id = token_buffer_->PastTheEndAllocId();
     SortAndExtractEventsUntilAllocId(end_id);
     for (const auto& queue : queues_) {
       PERFETTO_DCHECK(queue.events_.empty());
@@ -195,7 +195,7 @@ class TraceSorter {
     }
 
     SortAndExtractEventsUntilAllocId(alloc_id_for_extraction_);
-    alloc_id_for_extraction_ = token_buffer_.PastTheEndAllocId();
+    alloc_id_for_extraction_ = token_buffer_->PastTheEndAllocId();
     flushes_since_extraction_ = 0;
   }
 
@@ -323,6 +323,10 @@ class TraceSorter {
 
   inline void UpdateAppendMaxTs(Queue* queue) {
     append_max_ts_ = std::max(append_max_ts_, queue->max_ts_);
+    // The primary sorter keeps track of the global max timestamp over all
+    // machines.
+    if (primary_sorter_ != this)
+      primary_sorter_->UpdateAppendMaxTs(queue);
   }
 
   void ParseTracePacket(const TimestampedEvent&);
@@ -344,12 +348,11 @@ class TraceSorter {
 
   // Buffer for storing tokenized objects while the corresponding events are
   // being sorted.
-  TraceTokenBuffer token_buffer_;
+  std::shared_ptr<TraceTokenBuffer> token_buffer_;
 
   // The AllocId until which events should be extracted. Set based
   // on the AllocId in |OnReadBuffer|.
-  BumpAllocator::AllocId alloc_id_for_extraction_ =
-      token_buffer_.PastTheEndAllocId();
+  BumpAllocator::AllocId alloc_id_for_extraction_;
 
   // The number of flushes which have happened since the last incremental
   // extraction.
@@ -369,6 +372,10 @@ class TraceSorter {
 
   // max(e.ts for e pushed to next stage)
   int64_t latest_pushed_event_ts_ = std::numeric_limits<int64_t>::min();
+
+  // Support multi-machine tracing: allows the secondary instances to update the
+  // primary instance for bookkeeping.
+  TraceSorter* primary_sorter_ = nullptr;
 };
 
 }  // namespace trace_processor

@@ -189,6 +189,8 @@ class ProcessTracker {
                               uint32_t tid,
                               std::vector<uint32_t> nstid);
 
+  UniqueTid swapper_utid() const { return swapper_utid_; }
+
  private:
   // Returns the utid of a thread having |tid| and |pid| as the parent process.
   // pid == std::nullopt matches all processes.
@@ -204,6 +206,8 @@ class ProcessTracker {
   // Writes the association that the passed thread belongs to the passed
   // process.
   void AssociateThreadToProcess(UniqueTid, UniquePid);
+
+  MachineId machine_id() const { return context_->machine_id; }
 
   TraceProcessorContext* const context_;
 
@@ -232,7 +236,7 @@ class ProcessTracker {
   std::vector<std::pair<UniqueTid, UniquePid>> pending_parent_assocs_;
 
   // A mapping from utid to the priority of a thread name source.
-  std::vector<ThreadNamePriority> thread_name_priorities_;
+  base::FlatHashMap<UniqueTid, ThreadNamePriority> thread_name_priorities_;
 
   // A mapping from track UUIDs to trusted pids.
   std::unordered_map<uint64_t, uint32_t> trusted_pids_;
@@ -253,6 +257,8 @@ class ProcessTracker {
   // Keeps track pid-namespaced processes, keyed by root-level pids.
   std::unordered_map<uint32_t /* pid (aka tgid) */, NamespacedProcess>
       namespaced_processes_;
+
+  UniqueTid swapper_utid_ = 0;
 };
 
 }  // namespace trace_processor

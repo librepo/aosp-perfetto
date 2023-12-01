@@ -191,6 +191,8 @@ class TrackTracker {
 
   TrackId InternTrackForGroup(Group group);
 
+  inline MachineId machine_id() const { return context_->machine_id; }
+
   std::array<std::optional<TrackId>, kGroupCount> group_track_ids_;
 
   std::map<UniqueTid, TrackId> thread_tracks_;

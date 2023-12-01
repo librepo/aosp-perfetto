@@ -19,6 +19,8 @@
 #include <utility>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
@@ -38,6 +40,15 @@ TraceSorter::TraceSorter(TraceProcessorContext* context,
   bypass_next_stage_for_testing_ = env && !strcmp(env, "1");
   if (bypass_next_stage_for_testing_)
     PERFETTO_ELOG("TEST MODE: bypassing protobuf parsing stage");
+  if (context->machine_id == kDefaultMachineId) {
+    primary_sorter_ = this;
+    token_buffer_ = std::make_shared<TraceTokenBuffer>();
+  } else {
+    primary_sorter_ = context->primary_context->sorter.get();
+    // Secondary sorters: share the token buffer.
+    token_buffer_ = primary_sorter_->token_buffer_;
+  }
+  alloc_id_for_extraction_ = token_buffer_->PastTheEndAllocId();
 }
 
 TraceSorter::~TraceSorter() {
@@ -96,8 +107,17 @@ void TraceSorter::Queue::Sort() {
 // time in a profiler.
 void TraceSorter::SortAndExtractEventsUntilAllocId(
     BumpAllocator::AllocId limit_alloc_id) {
+  // This should be called on the primary sorter.
+  PERFETTO_DCHECK(primary_sorter_ == this);
+
+  std::vector<TraceSorter*> all_sorters = {this};
+  for (auto& context : context_->primary_context->contexts_by_machine) {
+    all_sorters.push_back(context.second.sorter.get());
+  }
+
   constexpr int64_t kTsMax = std::numeric_limits<int64_t>::max();
   for (;;) {
+    size_t min_sorter_idx = 0;
     size_t min_queue_idx = 0;  // The index of the queue with the min(ts).
 
     // The top-2 min(ts) among all queues.
@@ -107,25 +127,30 @@ void TraceSorter::SortAndExtractEventsUntilAllocId(
     // This loop identifies the queue which starts with the earliest event and
     // also remembers the earliest event of the 2nd queue (in min_queue_ts[1]).
     bool all_queues_empty = true;
-    for (size_t i = 0; i < queues_.size(); i++) {
-      auto& queue = queues_[i];
-      if (queue.events_.empty())
-        continue;
-      all_queues_empty = false;
+    for (size_t s = 0; s < all_sorters.size(); s++) {
+      auto* sorter = all_sorters[s];
+      for (size_t i = 0; i < sorter->queues_.size(); i++) {
+        auto& queue = sorter->queues_[i];
+        if (queue.events_.empty())
+          continue;
+        all_queues_empty = false;
 
-      PERFETTO_DCHECK(queue.max_ts_ <= append_max_ts_);
-      if (queue.min_ts_ < min_queue_ts[0]) {
-        min_queue_ts[1] = min_queue_ts[0];
-        min_queue_ts[0] = queue.min_ts_;
-        min_queue_idx = i;
-      } else if (queue.min_ts_ < min_queue_ts[1]) {
-        min_queue_ts[1] = queue.min_ts_;
+        PERFETTO_DCHECK(queue.max_ts_ <= sorter->append_max_ts_);
+        if (queue.min_ts_ < min_queue_ts[0]) {
+          min_queue_ts[1] = min_queue_ts[0];
+          min_queue_ts[0] = queue.min_ts_;
+          min_queue_idx = i;
+          min_sorter_idx = s;
+        } else if (queue.min_ts_ < min_queue_ts[1]) {
+          min_queue_ts[1] = queue.min_ts_;
+        }
       }
     }
     if (all_queues_empty)
       break;
 
-    Queue& queue = queues_[min_queue_idx];
+    TraceSorter* sorter = all_sorters[min_sorter_idx];
+    Queue& queue = sorter->queues_[min_queue_idx];
     auto& events = queue.events_;
     if (queue.needs_sorting())
       queue.Sort();
@@ -148,7 +173,7 @@ void TraceSorter::SortAndExtractEventsUntilAllocId(
       }
 
       ++num_extracted;
-      MaybeExtractEvent(min_queue_idx, event);
+      sorter->MaybeExtractEvent(min_queue_idx, event);
     }  // for (event: events)
 
     // The earliest event cannot be extracted without going past the limit.
@@ -162,7 +187,7 @@ void TraceSorter::SortAndExtractEventsUntilAllocId(
 
     // Since we likely just removed a bunch of items try to reduce the memory
     // usage of the token buffer.
-    token_buffer_.FreeMemory();
+    token_buffer_->FreeMemory();
 
     // Update the queue timestamps to reflect the bounds after extraction.
     if (events.empty()) {
@@ -179,27 +204,27 @@ void TraceSorter::ParseTracePacket(const TimestampedEvent& event) {
   switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
     case TimestampedEvent::Type::kTraceBlobView:
       parser_->ParseTraceBlobView(event.ts,
-                                  token_buffer_.Extract<TraceBlobView>(id));
+                                  token_buffer_->Extract<TraceBlobView>(id));
       return;
     case TimestampedEvent::Type::kTracePacket:
       parser_->ParseTracePacket(event.ts,
-                                token_buffer_.Extract<TracePacketData>(id));
+                                token_buffer_->Extract<TracePacketData>(id));
       return;
     case TimestampedEvent::Type::kTrackEvent:
       parser_->ParseTrackEvent(event.ts,
-                               token_buffer_.Extract<TrackEventData>(id));
+                               token_buffer_->Extract<TrackEventData>(id));
       return;
     case TimestampedEvent::Type::kFuchsiaRecord:
       parser_->ParseFuchsiaRecord(event.ts,
-                                  token_buffer_.Extract<FuchsiaRecord>(id));
+                                  token_buffer_->Extract<FuchsiaRecord>(id));
       return;
     case TimestampedEvent::Type::kJsonValue:
       parser_->ParseJsonPacket(
-          event.ts, std::move(token_buffer_.Extract<JsonEvent>(id).value));
+          event.ts, std::move(token_buffer_->Extract<JsonEvent>(id).value));
       return;
     case TimestampedEvent::Type::kSystraceLine:
       parser_->ParseSystraceLine(event.ts,
-                                 token_buffer_.Extract<SystraceLine>(id));
+                                 token_buffer_->Extract<SystraceLine>(id));
       return;
     case TimestampedEvent::Type::kInlineSchedSwitch:
     case TimestampedEvent::Type::kInlineSchedWaking:
@@ -215,15 +240,15 @@ void TraceSorter::ParseFtracePacket(uint32_t cpu,
   switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
     case TimestampedEvent::Type::kInlineSchedSwitch:
       parser_->ParseInlineSchedSwitch(
-          cpu, event.ts, token_buffer_.Extract<InlineSchedSwitch>(id));
+          cpu, event.ts, token_buffer_->Extract<InlineSchedSwitch>(id));
       return;
     case TimestampedEvent::Type::kInlineSchedWaking:
       parser_->ParseInlineSchedWaking(
-          cpu, event.ts, token_buffer_.Extract<InlineSchedWaking>(id));
+          cpu, event.ts, token_buffer_->Extract<InlineSchedWaking>(id));
       return;
     case TimestampedEvent::Type::kFtraceEvent:
       parser_->ParseFtraceEvent(cpu, event.ts,
-                                token_buffer_.Extract<TracePacketData>(id));
+                                token_buffer_->Extract<TracePacketData>(id));
       return;
     case TimestampedEvent::Type::kTrackEvent:
     case TimestampedEvent::Type::kSystraceLine:
@@ -241,31 +266,31 @@ void TraceSorter::ExtractAndDiscardTokenizedObject(
   TraceTokenBuffer::Id id = GetTokenBufferId(event);
   switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
     case TimestampedEvent::Type::kTraceBlobView:
-      base::ignore_result(token_buffer_.Extract<TraceBlobView>(id));
+      base::ignore_result(token_buffer_->Extract<TraceBlobView>(id));
       return;
     case TimestampedEvent::Type::kTracePacket:
-      base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
+      base::ignore_result(token_buffer_->Extract<TracePacketData>(id));
       return;
     case TimestampedEvent::Type::kTrackEvent:
-      base::ignore_result(token_buffer_.Extract<TrackEventData>(id));
+      base::ignore_result(token_buffer_->Extract<TrackEventData>(id));
       return;
     case TimestampedEvent::Type::kFuchsiaRecord:
-      base::ignore_result(token_buffer_.Extract<FuchsiaRecord>(id));
+      base::ignore_result(token_buffer_->Extract<FuchsiaRecord>(id));
       return;
     case TimestampedEvent::Type::kJsonValue:
-      base::ignore_result(token_buffer_.Extract<JsonEvent>(id));
+      base::ignore_result(token_buffer_->Extract<JsonEvent>(id));
       return;
     case TimestampedEvent::Type::kSystraceLine:
-      base::ignore_result(token_buffer_.Extract<SystraceLine>(id));
+      base::ignore_result(token_buffer_->Extract<SystraceLine>(id));
       return;
     case TimestampedEvent::Type::kInlineSchedSwitch:
-      base::ignore_result(token_buffer_.Extract<InlineSchedSwitch>(id));
+      base::ignore_result(token_buffer_->Extract<InlineSchedSwitch>(id));
       return;
     case TimestampedEvent::Type::kInlineSchedWaking:
-      base::ignore_result(token_buffer_.Extract<InlineSchedWaking>(id));
+      base::ignore_result(token_buffer_->Extract<InlineSchedWaking>(id));
       return;
     case TimestampedEvent::Type::kFtraceEvent:
-      base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
+      base::ignore_result(token_buffer_->Extract<TracePacketData>(id));
       return;
   }
   PERFETTO_FATAL("For GCC");

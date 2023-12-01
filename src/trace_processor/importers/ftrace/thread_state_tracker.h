@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_THREAD_STATE_TRACKER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_THREAD_STATE_TRACKER_H_
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -27,14 +28,13 @@ namespace trace_processor {
 // waking events and blocking reasons.
 class ThreadStateTracker : public Destructible {
  public:
-  explicit ThreadStateTracker(TraceStorage*);
+  explicit ThreadStateTracker(TraceProcessorContext*);
   ThreadStateTracker(const ThreadStateTracker&) = delete;
   ThreadStateTracker& operator=(const ThreadStateTracker&) = delete;
   ~ThreadStateTracker() override;
   static ThreadStateTracker* GetOrCreate(TraceProcessorContext* context) {
     if (!context->thread_state_tracker) {
-      context->thread_state_tracker.reset(
-          new ThreadStateTracker(context->storage.get()));
+      context->thread_state_tracker.reset(new ThreadStateTracker(context));
     }
     return static_cast<ThreadStateTracker*>(
         context->thread_state_tracker.get());
@@ -88,7 +88,10 @@ class ThreadStateTracker : public Destructible {
     return row_number.ToRowReference(storage_->mutable_thread_state_table());
   }
 
+  inline MachineId machine_id() const { return context_->machine_id; }
+
   TraceStorage* const storage_;
+  TraceProcessorContext* const context_;
 
   // Strings
   StringId running_string_id_;

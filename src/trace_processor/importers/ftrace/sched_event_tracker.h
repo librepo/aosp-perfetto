@@ -109,6 +109,8 @@ class SchedEventTracker : public Destructible {
 
   void ClosePendingSlice(uint32_t slice_idx, int64_t ts, StringId prev_state);
 
+  inline MachineId machine_id() const { return context_->machine_id; }
+
   // Information retained from the preceding sched_switch seen on a given cpu.
   std::vector<PendingSchedInfo> pending_sched_per_cpu_;
 

@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/perf/perf_data_tracker.h"
@@ -39,6 +40,7 @@ class PerfDataParser : public TraceParser {
 
  private:
   base::StatusOr<PerfDataTracker::PerfSample> ParseSample(TraceBlobView);
+  inline MachineId machine_id() const { return context_->machine_id; }
 
   TraceProcessorContext* context_ = nullptr;
   PerfDataTracker* tracker_ = nullptr;

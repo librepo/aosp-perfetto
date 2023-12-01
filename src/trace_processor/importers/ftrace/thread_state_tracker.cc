@@ -1,3 +1,4 @@
+
 /*
  * Copyright (C) 2020 The Android Open Source Project
  *
@@ -14,14 +15,18 @@
  * limitations under the License.
  */
 #include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
+#include <cstdint>
 #include <optional>
+#include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/types/trace_processor_context.h"
 
 namespace perfetto {
 namespace trace_processor {
-ThreadStateTracker::ThreadStateTracker(TraceStorage* storage)
-    : storage_(storage),
-      running_string_id_(storage->InternString("Running")),
-      runnable_string_id_(storage->InternString("R")) {}
+ThreadStateTracker::ThreadStateTracker(TraceProcessorContext* context)
+    : storage_(context->storage.get()),
+      context_(context),
+      running_string_id_(storage_->InternString("Running")),
+      runnable_string_id_(storage_->InternString("R")) {}
 ThreadStateTracker::~ThreadStateTracker() = default;
 
 void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
@@ -125,7 +130,9 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
                                       std::optional<uint16_t> common_flags) {
   // Ignore utid 0 because it corresponds to the swapper thread which doesn't
   // make sense to insert.
-  if (utid == 0)
+  // TODO(chinglinyu): when machine_id != 0, swapper thread won't have utid ==
+  // 0. This needs to be updated.
+  if (utid == context_->process_tracker->swapper_utid())
     return;
 
   // Insert row with unfinished state
@@ -136,6 +143,7 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
   row.dur = -1;
   row.utid = utid;
   row.state = state;
+  row.machine = machine_id();
   if (common_flags.has_value()) {
     row.irq_context = CommonFlagsToIrqContext(*common_flags);
   }

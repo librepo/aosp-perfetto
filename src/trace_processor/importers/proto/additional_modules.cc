@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/additional_modules.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module_impl.h"
 #include "src/trace_processor/importers/proto/android_camera_event_module.h"
 #include "src/trace_processor/importers/proto/android_probes_module.h"
@@ -47,6 +48,9 @@ void RegisterAdditionalModules(TraceProcessorContext* context) {
   context->modules.emplace_back(new FtraceModuleImpl(context));
   context->ftrace_module =
       static_cast<FtraceModule*>(context->modules.back().get());
+
+  if (context->machine_id == kDefaultMachineId)
+    context->init_machine_context_fn = RegisterAdditionalModules;
 }
 
 }  // namespace trace_processor
