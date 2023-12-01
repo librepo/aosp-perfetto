@@ -263,6 +263,7 @@ class CpuProfileTrack implements Track {
 
 class CpuProfile implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
+    const nonSwapperPredicate = await ctx.engine.getNonSwapperUtidPredicate();
     const result = await ctx.engine.query(`
       with thread_cpu_sample as (
         select distinct utid
@@ -275,7 +276,8 @@ class CpuProfile implements Plugin {
         upid,
         thread.name as threadName
       from thread_cpu_sample
-      join thread using(utid)`);
+      join thread using(utid)
+      where ${nonSwapperPredicate}`);
 
     const it = result.iter({
       utid: NUM,
