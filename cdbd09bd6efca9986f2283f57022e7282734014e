@@ -114,6 +114,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e367ad3c_3bf3c453",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-01T16:40:17Z",
+      "side": 1,
+      "message": "My point was that we\u0027re just defining a type `ValidationResult` in the anonymous namespace in `id_storage.cc`. `id_storage.cc` contains things other than search. A type named `ValidationResult` there could be interpreted as too generic.\n\nBut ultimately up to you :-)",
+      "parentUuid": "369afb57_5bc4ff19",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7c92b8a_403750be",
         "filename": "src/trace_processor/db/storage/id_storage.cc",
         "patchSetId": 8

@@ -69,6 +69,30 @@
       },
       "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e7bb0fd_73b94da2",
+        "filename": "src/trace_processor/db/query_executor_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-01T16:40:17Z",
+      "side": 1,
+      "message": "Can you please add a comment to QueryExecutor::Search that says that we expect the Constraints to be SQLite-like and if the constraints don\u0027t make sense it\u0027s undefined behavior?",
+      "parentUuid": "1faa1ae5_462da74a",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 15
+      },
+      "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
