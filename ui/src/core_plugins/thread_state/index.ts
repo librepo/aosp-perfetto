@@ -31,6 +31,7 @@ export const THREAD_STATE_TRACK_KIND = 'ThreadStateTrack';
 class ThreadState implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const {engine} = ctx;
+    const nonSwapperPredicate = await engine.getNonSwapperUtidPredicate();
     const result = await engine.query(`
       select
         utid,
@@ -39,6 +40,7 @@ class ThreadState implements Plugin {
         thread.name as threadName
       from thread
       join _sched_summary using (utid)
+      where ${nonSwapperPredicate}
     `);
 
     const it = result.iter({
