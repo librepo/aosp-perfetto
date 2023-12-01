@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 #include "src/trace_processor/db/storage/id_storage.h"
+#include <limits>
 
 #include "src/trace_processor/db/storage/types.h"
 #include "test/gtest_and_gmock.h"
@@ -54,6 +55,26 @@ TEST(IdStorageUnittest, BinarySearchIntrinsicEqTooBig) {
       storage.Search(FilterOp::kEq, SqlValue::Long(125), Range(10, 20))
           .TakeIfRange();
   ASSERT_EQ(range.size(), 0u);
+}
+
+TEST(IdStorageUnittest, BinarySearchIntrinsicLtNumericMax) {
+  IdStorage storage(100);
+  Range range = storage
+                    .Search(FilterOp::kLt,
+                            SqlValue::Long(std::numeric_limits<int64_t>::max()),
+                            Range(10, 20))
+                    .TakeIfRange();
+  ASSERT_EQ(range.size(), 20u);
+}
+
+TEST(IdStorageUnittest, BinarySearchIntrinsicGtNumericMin) {
+  IdStorage storage(100);
+  Range range = storage
+                    .Search(FilterOp::kGt,
+                            SqlValue::Long(std::numeric_limits<int64_t>::min()),
+                            Range(10, 20))
+                    .TakeIfRange();
+  ASSERT_EQ(range.size(), 20u);
 }
 
 TEST(IdStorageUnittest, BinarySearchIntrinsicLe) {
@@ -100,7 +121,7 @@ TEST(IdStorageUnittest, BinarySearchIntrinsicNeInvalidNum) {
   IdStorage storage(100);
   Range r = storage.Search(FilterOp::kNe, SqlValue::Long(-1), Range(30, 70))
                 .TakeIfRange();
-  ASSERT_EQ(r.size(), 100u);
+  ASSERT_EQ(r.size(), 70u);
 }
 
 TEST(IdStorageUnittest, Sort) {

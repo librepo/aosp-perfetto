@@ -78,10 +78,10 @@ class QueryExecutor {
   }
 
   // Used only in unittests. Exposes private function.
-  static RowMap IndexedColumnFilterForTesting(const Constraint& c,
-                                              const SimpleColumn& col,
-                                              RowMap* rm) {
-    return IndexSearch(c, col, rm);
+  static void IndexedColumnFilterForTesting(const Constraint& c,
+                                            const SimpleColumn& col,
+                                            RowMap* rm) {
+    IndexSearch(c, col, rm);
   }
 
  private:
@@ -94,7 +94,7 @@ class QueryExecutor {
 
   // Filters the column using Index algorithm - finds the indices to filter the
   // storage with.
-  static RowMap IndexSearch(const Constraint&, const SimpleColumn&, RowMap*);
+  static void IndexSearch(const Constraint&, const SimpleColumn&, RowMap*);
 
   std::vector<SimpleColumn> columns_;
 
