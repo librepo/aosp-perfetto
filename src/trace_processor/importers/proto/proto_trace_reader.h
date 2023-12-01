@@ -22,6 +22,7 @@
 #include <memory>
 
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
+#include "src/trace_processor/importers/proto/multi_machine_trace_manager.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/importers/proto/proto_trace_tokenizer.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -100,6 +101,9 @@ class ProtoTraceReader : public ChunkedTraceReader {
 
   StringId skipped_packet_key_id_;
   StringId invalid_incremental_state_key_id_;
+
+  // Manages the contexts for reading trace data emitted from remote machines.
+  std::unique_ptr<MultiMachineTraceManager> multi_machine_trace_manager_;
 };
 
 }  // namespace trace_processor
