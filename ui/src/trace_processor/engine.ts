@@ -79,7 +79,9 @@ export interface TraceProcessorConfig {
 // 2. Call onRpcResponseBytes() when response data is received.
 export abstract class Engine {
   abstract readonly id: string;
-  private _cpus?: number[];
+  private _cpus?: [number, number][];  // An array of [cpu_id, machine_id].
+  private _nonSwapperUtidClause?:
+      string;  // The SQL clause to match the utid of swapper.
   private _numGpus?: number;
   private loadingTracker: LoadingTracker;
   private txSeqId = 0;
@@ -410,17 +412,36 @@ export abstract class Engine {
   }
 
   // TODO(hjd): When streaming must invalidate this somehow.
-  async getCpus(): Promise<number[]> {
+  async getCpus(): Promise<[number, number][]> {
     if (!this._cpus) {
-      const cpus = [];
+      const cpus: [number, number][] = [];
       const queryRes = await this.query(
-        'select distinct(cpu) as cpu from sched order by cpu;');
-      for (const it = queryRes.iter({cpu: NUM}); it.valid(); it.next()) {
-        cpus.push(it.cpu);
+        'select distinct cpu, machine from sched order by machine, cpu');
+      for (const it = queryRes.iter({cpu: NUM, machine: NUM}); it.valid();
+        it.next()) {
+        cpus.push([it.cpu, it.machine]);
       }
       this._cpus = cpus;
     }
     return this._cpus;
+  }
+
+  async getNonSwapperUtidClause(): Promise<string> {
+    if (!this._nonSwapperUtidClause) {
+      const utids: number[] = [];
+      const queryRes = await this.query(
+        'select min(utid) as swapper_utid from sched group by machine');
+      for (const it = queryRes.iter({swapper_utid: NUM}); it.valid();
+        it.next()) {
+        utids.push(it.swapper_utid);
+      }
+      if (utids.length > 1) {
+        this._nonSwapperUtidClause = `utid not in (${utids.join(',')})`;
+      } else {
+        this._nonSwapperUtidClause = `utid != ${utids[0]}`;
+      }
+    }
+    return this._nonSwapperUtidClause;
   }
 
   async getNumberOfGpus(): Promise<number> {
@@ -522,11 +543,18 @@ export class EngineProxy implements Disposable {
     return this.engine.computeMetric(metrics, format);
   }
 
-  async getCpus(): Promise<number[]> {
+  async getCpus(): Promise<[number, number][]> {
     if (!this.isAlive) {
       return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
     }
     return this.engine.getCpus();
+  }
+
+  async getNonSwapperUtidClause(): Promise<string> {
+    if (!this.isAlive) {
+      return Promise.reject(new Error(`EngineProxy ${this.tag} was disposed.`));
+    }
+    return this.engine.getNonSwapperUtidClause();
   }
 
   async getNumberOfGpus(): Promise<number> {
