@@ -71,7 +71,7 @@ export class ProcessSchedulingTrack implements Track {
 
     // A process scheduling track should only exist in a trace that has cpus.
     assertTrue(cpus.length > 0);
-    this.maxCpu = Math.max(...cpus) + 1;
+    this.maxCpu = await this.engine.getMaxCpu();
 
     if (this.config.upid !== null) {
       await this.engine.query(`
