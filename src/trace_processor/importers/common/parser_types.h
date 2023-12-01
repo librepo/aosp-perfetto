@@ -19,12 +19,26 @@
 
 #include <stdint.h>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+struct FtraceCpuId {
+  FtraceCpuId(uint32_t _cpu, uint32_t _machine)
+      : cpu(_cpu), machine(_machine) {}
+  bool operator==(const FtraceCpuId& other) const {
+    return std::tie(cpu, machine) == std::tie(other.cpu, other.machine);
+  }
+  bool operator<(const FtraceCpuId& other) const {
+    return std::tie(cpu, machine) < std::tie(other.cpu, other.machine);
+  }
+  uint32_t cpu = 0;
+  MachineId machine = kDefaultMachineId;
+};
 
 struct alignas(8) InlineSchedSwitch {
   int64_t prev_state;
