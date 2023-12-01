@@ -66,7 +66,7 @@ static void BM_TracingDataSourceLambda(benchmark::State& state) {
 
   while (state.KeepRunning()) {
     BenchmarkDataSource::Trace([&](BenchmarkDataSource::TraceContext ctx) {
-      auto packet = ctx.NewTracePacket();
+      auto packet = ctx.NewScrapableTracePacket();
       packet->set_timestamp(42);
       packet->set_for_testing()->set_str("benchmark");
     });
@@ -103,7 +103,7 @@ static void BM_TracingDataSourceLambdaDifferentPacketSize(
 
   for (auto _ : state) {
     BenchmarkDataSource::Trace([&](BenchmarkDataSource::TraceContext ctx) {
-      auto packet = ctx.NewTracePacket();
+      auto packet = ctx.NewScrapableTracePacket();
       auto* payload = packet->set_for_testing()->set_payload();
       for (size_t i = 0; i < kNumFields; i++) {
         payload->add_str("ABCDEFGH");

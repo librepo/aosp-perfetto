@@ -3840,6 +3840,115 @@ TEST_P(PerfettoApiTest, OneDataSourceOneEvent) {
   EXPECT_TRUE(test_packet_found);
 }
 
+TEST_P(PerfettoApiTest, NewTracePacket) {
+  auto* data_source = &data_sources_["my_data_source"];
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("my_data_source");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+
+  tracing_session->get()->Start();
+  data_source->on_setup.Wait();
+  data_source->on_start.Wait();
+
+  MockDataSource::Trace([](MockDataSource::TraceContext ctx) {
+    {
+      auto packet = ctx.NewTracePacket();
+      packet->set_for_testing()->set_str("event 1");
+    }
+    {
+      // This packet will not be observed.
+      auto packet = ctx.NewTracePacket();
+      packet->set_for_testing()->set_str("event 2");
+    }
+  });
+
+  tracing_session->get()->StopBlocking();
+
+  data_source->on_stop.Wait();
+  tracing_session->on_stop.Wait();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+  bool event1_found = false;
+  bool event2_found = false;
+  for (const auto& packet : trace.packet()) {
+    if (!packet.has_for_testing())
+      continue;
+    if (packet.for_testing().str() == "event 1") {
+      EXPECT_FALSE(event1_found);
+      event1_found = true;
+    } else if (packet.for_testing().str() == "event 2") {
+      EXPECT_FALSE(event2_found);
+      event2_found = true;
+    } else {
+      FAIL();
+    }
+  }
+  EXPECT_TRUE(event1_found);
+  EXPECT_FALSE(event2_found);
+}
+
+TEST_P(PerfettoApiTest, NewScrapableTracePacket) {
+  auto* data_source = &data_sources_["my_data_source"];
+
+  // Setup the trace config.
+  perfetto::TraceConfig cfg;
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("my_data_source");
+
+  // Create a new trace session.
+  auto* tracing_session = NewTrace(cfg);
+
+  tracing_session->get()->Start();
+  data_source->on_setup.Wait();
+  data_source->on_start.Wait();
+
+  MockDataSource::Trace([](MockDataSource::TraceContext ctx) {
+    {
+      auto packet = ctx.NewScrapableTracePacket();
+      packet->set_for_testing()->set_str("event 1");
+    }
+    {
+      auto packet = ctx.NewScrapableTracePacket();
+      packet->set_for_testing()->set_str("event 2");
+    }
+  });
+
+  tracing_session->get()->StopBlocking();
+
+  data_source->on_stop.Wait();
+  tracing_session->on_stop.Wait();
+
+  std::vector<char> raw_trace = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace trace;
+  ASSERT_TRUE(trace.ParseFromArray(raw_trace.data(), raw_trace.size()));
+  bool event1_found = false;
+  bool event2_found = false;
+  for (const auto& packet : trace.packet()) {
+    if (!packet.has_for_testing())
+      continue;
+    if (packet.for_testing().str() == "event 1") {
+      EXPECT_FALSE(event1_found);
+      event1_found = true;
+    } else if (packet.for_testing().str() == "event 2") {
+      EXPECT_FALSE(event2_found);
+      event2_found = true;
+    } else {
+      FAIL();
+    }
+  }
+  EXPECT_TRUE(event1_found);
+  EXPECT_TRUE(event2_found);
+}
+
 TEST_P(PerfettoApiTest, ReentrantTracing) {
   auto* data_source = &data_sources_["my_data_source"];
 
