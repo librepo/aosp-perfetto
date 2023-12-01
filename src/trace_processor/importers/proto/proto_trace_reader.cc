@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 
+#include <algorithm>
 #include <optional>
 #include <string>
 
@@ -25,18 +26,24 @@
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/proto_decoder.h"
 #include "perfetto/protozero/proto_utils.h"
+#include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
+#include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module.h"
+#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
 #include "src/trace_processor/importers/proto/packet_analyzer.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
+#include "src/trace_processor/importers/proto/proto_trace_parser.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/descriptors.h"
 #include "src/trace_processor/util/gzip_utils.h"
 
@@ -54,6 +61,8 @@ namespace trace_processor {
 
 ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
     : context_(ctx),
+      // TODO(chinglinyu): these InternString() should happen on the primary
+      // context.
       skipped_packet_key_id_(ctx->storage->InternString("skipped_packet")),
       invalid_incremental_state_key_id_(
           ctx->storage->InternString("invalid_incremental_state")) {}
@@ -76,6 +85,32 @@ util::Status ProtoTraceReader::ParseExtensionDescriptor(ConstBytes descriptor) {
       /*merge_existing_messages=*/true);
 }
 
+ProtoTraceReader* ProtoTraceReader::GetOrCreateReaderForMachine(
+    MachineId _machine_id) {
+  // This path only happens for the primary context.
+  PERFETTO_DCHECK(!context_->machine_id);
+
+  auto it = std::find_if(
+      readers_by_machine_.begin(), readers_by_machine_.end(),
+      [&](const std::pair<MachineId, std::unique_ptr<ProtoTraceReader>>& item) {
+        return item.first == _machine_id;
+      });
+  if (it != readers_by_machine_.end())
+    return it->second.get();
+
+  TraceProcessorContext* context =
+      context_->GetOrCreateContextForMachine(_machine_id);
+  context->sorter.reset(new TraceSorter(
+      context, std::unique_ptr<TraceParser>(new ProtoTraceParser(context)),
+      TraceSorter::SortingMode::kDefault));
+  context->process_tracker->SetPidZeroIsUpidZeroIdleProcess();
+
+  auto new_reader =
+      std::make_pair(_machine_id, std::make_unique<ProtoTraceReader>(context));
+  readers_by_machine_.push_back(std::move(new_reader));
+  return readers_by_machine_.back().second.get();
+}
+
 util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   protos::pbzero::TracePacket::Decoder decoder(packet.data(), packet.length());
   if (PERFETTO_UNLIKELY(decoder.bytes_left())) {
@@ -85,6 +120,15 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
 
   // Any compressed packets should have been handled by the tokenizer.
   PERFETTO_CHECK(!decoder.has_compressed_packets());
+
+  // Handle multi-machine trace data.
+  if (PERFETTO_UNLIKELY(decoder.has_machine_id())) {
+    if (!context_->machine_id) {
+      auto* reader = GetOrCreateReaderForMachine(decoder.machine_id());
+      return reader->ParsePacket(std::move(packet));
+    }
+    PERFETTO_DCHECK(decoder.machine_id() == *context_->machine_id);
+  }
 
   const uint32_t seq_id = decoder.trusted_packet_sequence_id();
   auto* state = GetIncrementalStateForPacketSequence(seq_id);
@@ -407,6 +451,7 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
         clock_timestamp.timestamp * clock_timestamp.clock.unit_multiplier_ns;
     row.clock_name = GetBuiltinClockNameOrNull(clock_timestamp.clock.id);
     row.snapshot_id = *snapshot_id;
+    row.machine = context_->machine_id;
 
     context_->storage->mutable_clock_snapshot_table()->Insert(row);
   }

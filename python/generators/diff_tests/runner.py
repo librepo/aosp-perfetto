@@ -332,6 +332,20 @@ class TestCaseRunner:
     else:
       trace_path = self.test.trace_path
 
+    # Allow user-provided function to modify the trace data programmatically.
+    if self.test.blueprint.trace_modifier is not None:
+      pass
+      trace_proto = create_message_factory([self.trace_descriptor_path] +
+                                           extension_descriptor_paths,
+                                           'perfetto.protos.Trace')()
+      with open(trace_path, "rb") as f:
+        trace_proto.ParseFromString(f.read())
+      # Modify the trace proto object with user-provided modifier function.
+      self.test.blueprint.trace_modifier(trace_proto)
+      trace_path = tempfile.NamedTemporaryFile(delete=False).name
+      with open(trace_path, "wb") as f:
+        f.write(trace_proto.SerializeToString())
+
     str = f"{self.colors.yellow('[ RUN      ]')} {self.test.name}\n"
 
     if self.test.type == TestType.QUERY:
@@ -344,11 +358,12 @@ class TestCaseRunner:
     else:
       assert False
 
-    if gen_trace_file:
+    if gen_trace_file or self.test.blueprint.trace_modifier is not None:
       if keep_input:
         str += f"Saving generated input trace: {trace_path}\n"
       else:
-        gen_trace_file.close()
+        if gen_trace_file is not None:
+          gen_trace_file.close()
         os.remove(trace_path)
 
     def write_cmdlines():

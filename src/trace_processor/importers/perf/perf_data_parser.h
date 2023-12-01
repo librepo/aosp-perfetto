@@ -20,6 +20,7 @@
 #include <stdint.h>
 
 #include "perfetto/base/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/perf/perf_data_tracker.h"

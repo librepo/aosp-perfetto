@@ -1123,7 +1123,8 @@ class TrackEventParser::EventImporter {
       return util::ErrStatus("raw legacy event without thread association");
 
     RawId id = storage_->mutable_raw_table()
-                   ->Insert({ts_, parser_->raw_legacy_event_id_, 0, *utid_})
+                   ->Insert({ts_, parser_->raw_legacy_event_id_, 0, *utid_, 0,
+                             0, context_->machine_id})
                    .id;
 
     auto inserter = context_->args_tracker->AddArgsTo(id);

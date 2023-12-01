@@ -162,6 +162,8 @@ void TraceProcessorStorageImpl::DestroyContext() {
   context.system_info_tracker = std::move(context_.system_info_tracker);
 
   context_ = std::move(context);
+
+  // TODO(chinglinyu): also need to destroy secondary contextes.
 }
 
 }  // namespace trace_processor
