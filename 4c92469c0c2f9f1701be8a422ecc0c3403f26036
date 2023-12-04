@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4a7d3c_1a6dd9c8",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:09:25Z",
+      "side": 0,
+      "message": "Why remove this?",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "4c92469c0c2f9f1701be8a422ecc0c3403f26036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8d5eafa_cb417a69",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:09:25Z",
+      "side": 1,
+      "message": "OK it\u0027s now very clear to me after reading this that this should be a separate function on Storage and we should actually bubble this up all the way to BestIndex in DbSqliteTable. That way filtering can be fast without running all this logic on every Filter call.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 71
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd851fee_852f1823",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:09:25Z",
+      "side": 1,
+      "message": "Should we have a \"ValidateConstraint\" function on Storage to make it easier to verify that a constraint is valid for a particular implementation of storage?",
+      "range": {
+        "startLine": 33,
+        "startChar": 39,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "230a928c_c22025a7",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:09:25Z",
+      "side": 1,
+      "message": "I\u0027d rephrase this as:\n```\nImplementations are allowed to assume that constraints passed to this function will be well-defined according to SQLite standards. This means, callers must validate any constraints prior to calling this function: passing invalid constraints here is undefined behaviour.\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022a9c95_08cf6a2e",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:09:25Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afc42861_4e93d196",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:09:25Z",
+      "side": 1,
+      "message": "This is incorrect, please change",
+      "range": {
+        "startLine": 169,
+        "startChar": 61,
+        "endLine": 169,
+        "endChar": 73
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc94426_669279aa",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:09:25Z",
+      "side": 1,
+      "message": "This logic doesn\u0027t make sense to me. Are you sure that you want this?",
+      "range": {
+        "startLine": 179,
+        "startChar": 31,
+        "endLine": 181,
+        "endChar": 71
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
