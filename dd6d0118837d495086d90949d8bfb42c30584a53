@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac93f4f8_464cae95",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T12:11:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure we want to support double -\u003e int conversion on id columns. I think it makes sense to keep id columns special and not do this.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "dd6d0118837d495086d90949d8bfb42c30584a53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
