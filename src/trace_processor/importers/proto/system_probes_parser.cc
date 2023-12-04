@@ -22,6 +22,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/traced/sys_stats_counters.h"
 #include "perfetto/protozero/proto_decoder.h"
+#include "protos/perfetto/trace/perfetto_trace.pb.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
@@ -241,8 +242,8 @@ void SystemProbesParser::ParseDiskStats(int64_t ts, ConstBytes blob) {
   prev_flush_time = cur_flush_time;
 }
 
-void SystemProbesParser::ParseSysStats(uint32_t machine_id,
-                                       int64_t ts,
+void SystemProbesParser::ParseSysStats(int64_t ts,
+                                       MachineId machine_id,
                                        ConstBytes blob) {
   protos::pbzero::SysStats::Decoder sys_stats(blob.data, blob.size);
 
@@ -407,7 +408,8 @@ void SystemProbesParser::ParseSysStats(uint32_t machine_id,
   }
 }
 
-void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
+void SystemProbesParser::ParseProcessTree(MachineId machine_id,
+                                          ConstBytes blob) {
   protos::pbzero::ProcessTree::Decoder ps(blob.data, blob.size);
 
   for (auto it = ps.processes(); it; ++it) {
@@ -446,7 +448,7 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
     }
     base::StringView cmdline = base::StringView(cmdline_str);
     UniquePid upid = context_->process_tracker->SetProcessMetadata(
-        pid, ppid, argv0, cmdline);
+        machine_id, pid, ppid, argv0, cmdline);
     if (proc.has_uid()) {
       context_->process_tracker->SetProcessUid(
           upid, static_cast<uint32_t>(proc.uid()));
@@ -457,12 +459,16 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
     protos::pbzero::ProcessTree::Thread::Decoder thd(*it);
     auto tid = static_cast<uint32_t>(thd.tid());
     auto tgid = static_cast<uint32_t>(thd.tgid());
-    context_->process_tracker->UpdateThread(tid, tgid);
+
+    FtraceTid ftid(tid, machine_id);
+    FtraceTid ftgid(tgid, machine_id);
+
+    context_->process_tracker->UpdateThread(ftid, ftgid);
 
     if (thd.has_name()) {
       StringId thread_name_id = context_->storage->InternString(thd.name());
       context_->process_tracker->UpdateThreadName(
-          tid, thread_name_id, ThreadNamePriority::kProcessTree);
+          ftid, thread_name_id, ThreadNamePriority::kProcessTree);
     }
 
     if (thd.has_nstid()) {
@@ -476,7 +482,9 @@ void SystemProbesParser::ParseProcessTree(ConstBytes blob) {
   }
 }
 
-void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
+void SystemProbesParser::ParseProcessStats(int64_t ts,
+                                           MachineId machine_id,
+                                           ConstBytes blob) {
   using Process = protos::pbzero::ProcessStats::Process;
   protos::pbzero::ProcessStats::Decoder stats(blob.data, blob.size);
   const auto kOomScoreAdjFieldNumber =
@@ -534,7 +542,8 @@ void SystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       // Lookup the interned string id from the field name using the
       // pre-cached |proc_stats_process_names_| map.
       const StringId& name = proc_stats_process_names_[field_id];
-      UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+      UniquePid upid = context_->process_tracker->GetOrCreateProcess(
+          FtraceTid(pid, machine_id));
       TrackId track =
           context_->track_tracker->InternProcessCounterTrack(name, upid);
       int64_t value = counter_values[field_id];

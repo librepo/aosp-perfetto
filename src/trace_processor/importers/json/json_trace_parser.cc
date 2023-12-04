@@ -24,6 +24,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
@@ -97,7 +98,7 @@ void JsonTraceParser::ParseJsonPacket(int64_t timestamp,
 
   uint32_t pid = opt_pid.value_or(0);
   uint32_t tid = opt_tid.value_or(pid);
-  UniqueTid utid = procs->UpdateThread(tid, pid);
+  UniqueTid utid = procs->UpdateThread(FtraceTid(tid), FtraceTid(pid));
 
   std::string id = value.isMember("id") ? value["id"].asString() : "";
 
@@ -170,7 +171,8 @@ void JsonTraceParser::ParseJsonPacket(int64_t timestamp,
         context_->storage->IncrementStats(stats::json_parser_failure);
         break;
       }
-      UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+      UniquePid upid =
+          context_->process_tracker->GetOrCreateProcess(FtraceTid(pid));
       int64_t cookie = static_cast<int64_t>(base::Hasher::Combine(id.c_str()));
       StringId scope = kNullStringId;
       TrackId track_id = context_->track_tracker->InternLegacyChromeAsyncTrack(
@@ -255,7 +257,8 @@ void JsonTraceParser::ParseJsonPacket(int64_t timestamp,
           context_->storage->IncrementStats(stats::json_parser_failure);
           break;
         }
-        UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+        UniquePid upid =
+            context_->process_tracker->GetOrCreateProcess(FtraceTid(pid));
         track_id =
             context_->track_tracker->InternLegacyChromeProcessInstantTrack(
                 upid);
@@ -328,14 +331,14 @@ void JsonTraceParser::ParseJsonPacket(int64_t timestamp,
       if (name == "thread_name" && !value["args"]["name"].empty()) {
         const char* thread_name = value["args"]["name"].asCString();
         auto thread_name_id = context_->storage->InternString(thread_name);
-        procs->UpdateThreadName(tid, thread_name_id,
+        procs->UpdateThreadName(FtraceTid(tid), thread_name_id,
                                 ThreadNamePriority::kOther);
         break;
       }
       if (name == "process_name" && !value["args"]["name"].empty()) {
         const char* proc_name = value["args"]["name"].asCString();
-        procs->SetProcessMetadata(pid, std::nullopt, proc_name,
-                                  base::StringView());
+        procs->SetProcessMetadata(kDefaultMachineId, pid, std::nullopt,
+                                  proc_name, base::StringView());
         break;
       }
     }

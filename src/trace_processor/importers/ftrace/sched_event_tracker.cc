@@ -91,7 +91,8 @@ void SchedEventTracker::PushSchedSwitch(FtraceCpuId cpu_id,
 
   StringId next_comm_id = context_->storage->InternString(next_comm);
   UniqueTid next_utid = context_->process_tracker->UpdateThreadName(
-      next_pid, next_comm_id, ThreadNamePriority::kFtrace);
+      FtraceTid(next_pid, cpu_id.machine), next_comm_id,
+      ThreadNamePriority::kFtrace);
 
   // First use this data to close the previous slice.
   bool prev_pid_match_prev_next_pid = false;
@@ -116,7 +117,8 @@ void SchedEventTracker::PushSchedSwitch(FtraceCpuId cpu_id,
   // if the thread changed its name while scheduled.
   StringId prev_comm_id = context_->storage->InternString(prev_comm);
   UniqueTid prev_utid = context_->process_tracker->UpdateThreadName(
-      prev_pid, prev_comm_id, ThreadNamePriority::kFtrace);
+      FtraceTid(prev_pid, cpu_id.machine), prev_comm_id,
+      ThreadNamePriority::kFtrace);
 
   auto new_slice_idx = AddRawEventAndStartSlice(
       cpu_id, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
@@ -151,7 +153,8 @@ void SchedEventTracker::PushSchedSwitchCompact(FtraceCpuId cpu_id,
   context_->event_tracker->UpdateMaxTimestamp(ts);
 
   UniqueTid next_utid = context_->process_tracker->UpdateThreadName(
-      next_pid, next_comm_id, ThreadNamePriority::kFtrace);
+      FtraceTid(next_pid, cpu_id.machine), next_comm_id,
+      ThreadNamePriority::kFtrace);
 
   auto* pending_sched = PendingSchedByCPU(cpu_id);
 
@@ -265,7 +268,8 @@ void SchedEventTracker::PushSchedWakingCompact(FtraceCpuId cpu_id,
   }
 
   // Add a waking entry to the ThreadState table.
-  auto wakee_utid = context_->process_tracker->GetOrCreateThread(wakee_pid);
+  auto wakee_utid = context_->process_tracker->GetOrCreateThread(
+      FtraceTid(wakee_pid, cpu_id.machine));
   ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(
       ts, wakee_utid, curr_utid, common_flags);
 }

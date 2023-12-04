@@ -20,6 +20,7 @@
 
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/field.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
@@ -735,8 +736,9 @@ void GpuEventParser::ParseGpuMemTotalEvent(int64_t ts, ConstBytes blob) {
   if (pid == 0) {
     // Pid 0 is used to indicate the global total
     track = context_->track_tracker->InternGlobalCounterTrack(
-        TrackTracker::Group::kMemory, gpu_mem_total_name_id_, {},
-        gpu_mem_total_unit_id_, gpu_mem_total_global_desc_id_);
+        // TODO(chinglinyu): Fix machine ID.
+        TrackTracker::Group::kMemory, gpu_mem_total_name_id_, kDefaultMachineId,
+        {}, gpu_mem_total_unit_id_, gpu_mem_total_global_desc_id_);
   } else {
     // Process emitting the packet can be different from the pid in the event.
     UniqueTid utid = context_->process_tracker->UpdateThread(pid, pid);

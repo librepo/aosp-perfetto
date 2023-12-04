@@ -24,6 +24,7 @@
 #include "perfetto/base/flat_set.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -70,6 +71,7 @@ class BinderTracker : public Destructible {
   }
 
   void Transaction(int64_t timestamp,
+                   MachineId machine_id,
                    uint32_t tid,
                    int32_t transaction_id,
                    int32_t dest_node,
@@ -78,16 +80,16 @@ class BinderTracker : public Destructible {
                    bool is_reply,
                    uint32_t flags,
                    StringId code);
-  void Locked(int64_t timestamp, uint32_t pid);
-  void Lock(int64_t timestamp, uint32_t dest_pid);
-  void Unlock(int64_t timestamp, uint32_t pid);
+  void Locked(int64_t timestamp, FtraceTid pid);
+  void Lock(int64_t timestamp, FtraceTid dest_pid);
+  void Unlock(int64_t timestamp, FtraceTid pid);
   void TransactionReceived(int64_t timestamp,
-                           uint32_t tid,
+                           FtraceTid tid,
                            int32_t transaction_id);
-  void CommandToKernel(int64_t timestamp, uint32_t tid, uint32_t cmd);
-  void ReturnFromKernel(int64_t timestamp, uint32_t tid, uint32_t cmd);
+  void CommandToKernel(int64_t timestamp, FtraceTid tid, uint32_t cmd);
+  void ReturnFromKernel(int64_t timestamp, FtraceTid tid, uint32_t cmd);
   void TransactionAllocBuf(int64_t timestamp,
-                           uint32_t pid,
+                           FtraceTid pid,
                            uint64_t data_size,
                            uint64_t offsets_size);
 
@@ -121,17 +123,17 @@ class BinderTracker : public Destructible {
 
   // Returns the current state of this thread or nullptr, if the thread doesn't
   // have a binder state.
-  TxnFrame* GetTidTopFrame(uint32_t tid);
+  TxnFrame* GetTidTopFrame(FtraceTid tid);
   // Creates a new frame in the stack for this thread. Note: this might
   // invalidate previously returned TxnFrame*.
-  TxnFrame* PushTidFrame(uint32_t tid);
+  TxnFrame* PushTidFrame(FtraceTid tid);
   // Removes the current frame for this thread. It's an error to call this if
   // the thread didn't have a frame. Note: this might invalidate previously
   // returned TxnFrame*.
-  void PopTidFrame(uint32_t tid);
+  void PopTidFrame(FtraceTid tid);
 
-  base::FlatHashMap<uint32_t, int64_t> attempt_lock_;
-  base::FlatHashMap<uint32_t, int64_t> lock_acquired_;
+  base::FlatHashMap<FtraceTid, int64_t, FtraceTid::Hasher> attempt_lock_;
+  base::FlatHashMap<FtraceTid, int64_t, FtraceTid::Hasher> lock_acquired_;
 
   const StringId binder_category_id_;
   const StringId lock_waiting_id_;

@@ -237,6 +237,7 @@ BinderTracker::BinderTracker(TraceProcessorContext* context)
 BinderTracker::~BinderTracker() = default;
 
 void BinderTracker::Transaction(int64_t ts,
+                                MachineId machine_id,
                                 uint32_t tid,
                                 int32_t transaction_id,
                                 int32_t dest_node,
@@ -245,7 +246,8 @@ void BinderTracker::Transaction(int64_t ts,
                                 bool is_reply,
                                 uint32_t flags,
                                 StringId code) {
-  UniqueTid src_utid = context_->process_tracker->GetOrCreateThread(tid);
+  UniqueTid src_utid =
+      context_->process_tracker->GetOrCreateThread(FtraceTid(tid, machine_id));
   TrackId track_id = context_->track_tracker->InternThreadTrack(src_utid);
 
   auto args_inserter = [this, transaction_id, dest_node, dest_tgid, is_reply,
@@ -266,8 +268,8 @@ void BinderTracker::Transaction(int64_t ts,
   bool is_oneway = (flags & kOneWay) == kOneWay;
   auto insert_slice = [&]() {
     if (is_reply) {
-      UniqueTid utid = context_->process_tracker->GetOrCreateThread(
-          static_cast<uint32_t>(dest_tid));
+      UniqueTid utid =
+          context_->process_tracker->GetOrCreateThread(FtraceTid(dest_tid));
       auto dest_thread_name = context_->storage->thread_table().name()[utid];
       auto dest_args_inserter = [this, dest_tid, &dest_thread_name](
                                     ArgsTracker::BoundInserter* inserter) {
@@ -297,7 +299,8 @@ void BinderTracker::Transaction(int64_t ts,
   transaction.send_track_id = track_id;
   transaction.send_slice_id = insert_slice();
   outstanding_transactions_.Insert(transaction_id, std::move(transaction));
-  auto* frame = GetTidTopFrame(tid);
+  FtraceTid ftid(tid, machine_id);
+  auto* frame = GetTidTopFrame(ftid);
   if (frame) {
     if (frame->state == TxnFrame::kSndAfterBC_TRANSACTION) {
       frame->state = TxnFrame::kSndAfterTransaction;
@@ -307,13 +310,13 @@ void BinderTracker::Transaction(int64_t ts,
       frame->txn_info = {is_oneway, is_reply};
     } else if (frame->state == TxnFrame::kRcvAfterTransactionReceived) {
       // Probably command tracking is disabled. Let's remove the frame.
-      PopTidFrame(tid);
+      PopTidFrame(ftid);
     }
   }
 }
 
 void BinderTracker::TransactionReceived(int64_t ts,
-                                        uint32_t pid,
+                                        FtraceTid pid,
                                         int32_t transaction_id) {
   const OutstandingTransaction* opt_transaction =
       outstanding_transactions_.Find(transaction_id);
@@ -364,7 +367,7 @@ void BinderTracker::TransactionReceived(int64_t ts,
     if (transaction.send_track_id) {
       auto args_inserter = [this, utid,
                             pid](ArgsTracker::BoundInserter* inserter) {
-        inserter->AddArg(dest_thread_, Variadic::UnsignedInteger(pid));
+        inserter->AddArg(dest_thread_, Variadic::UnsignedInteger(pid.tid));
         auto dest_thread_name = context_->storage->thread_table().name()[utid];
         if (dest_thread_name.has_value()) {
           inserter->AddArg(dest_name_, Variadic::String(*dest_thread_name));
@@ -386,7 +389,7 @@ void BinderTracker::TransactionReceived(int64_t ts,
 }
 
 void BinderTracker::CommandToKernel(int64_t /*ts*/,
-                                    uint32_t tid,
+                                    FtraceTid tid,
                                     uint32_t cmd) {
   switch (cmd) {
     case kBC_TRANSACTION:
@@ -408,7 +411,7 @@ void BinderTracker::CommandToKernel(int64_t /*ts*/,
   }
 }
 
-void BinderTracker::ReturnFromKernel(int64_t ts, uint32_t tid, uint32_t cmd) {
+void BinderTracker::ReturnFromKernel(int64_t ts, FtraceTid tid, uint32_t cmd) {
   switch (cmd) {
     case kBR_DEAD_REPLY:
     case kBR_FAILED_REPLY:
@@ -495,7 +498,7 @@ void BinderTracker::ReturnFromKernel(int64_t ts, uint32_t tid, uint32_t cmd) {
   }
 }
 
-void BinderTracker::Lock(int64_t ts, uint32_t pid) {
+void BinderTracker::Lock(int64_t ts, FtraceTid pid) {
   attempt_lock_[pid] = ts;
 
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
@@ -504,7 +507,7 @@ void BinderTracker::Lock(int64_t ts, uint32_t pid) {
                                  lock_waiting_id_);
 }
 
-void BinderTracker::Locked(int64_t ts, uint32_t pid) {
+void BinderTracker::Locked(int64_t ts, FtraceTid pid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
   if (!attempt_lock_.Find(pid))
@@ -519,7 +522,7 @@ void BinderTracker::Locked(int64_t ts, uint32_t pid) {
   attempt_lock_.Erase(pid);
 }
 
-void BinderTracker::Unlock(int64_t ts, uint32_t pid) {
+void BinderTracker::Unlock(int64_t ts, FtraceTid pid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
 
   if (!lock_acquired_.Find(pid))
@@ -532,7 +535,7 @@ void BinderTracker::Unlock(int64_t ts, uint32_t pid) {
 }
 
 void BinderTracker::TransactionAllocBuf(int64_t ts,
-                                        uint32_t pid,
+                                        FtraceTid pid,
                                         uint64_t data_size,
                                         uint64_t offsets_size) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
@@ -549,7 +552,7 @@ void BinderTracker::TransactionAllocBuf(int64_t ts,
   base::ignore_result(ts);
 }
 
-BinderTracker::TxnFrame* BinderTracker::GetTidTopFrame(uint32_t tid) {
+BinderTracker::TxnFrame* BinderTracker::GetTidTopFrame(FtraceTid tid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(tid);
   std::stack<BinderTracker::TxnFrame>* stack = utid_stacks_.Find(utid);
   if (stack == nullptr || stack->empty()) {
@@ -558,14 +561,14 @@ BinderTracker::TxnFrame* BinderTracker::GetTidTopFrame(uint32_t tid) {
   return &stack->top();
 }
 
-BinderTracker::TxnFrame* BinderTracker::PushTidFrame(uint32_t tid) {
+BinderTracker::TxnFrame* BinderTracker::PushTidFrame(FtraceTid tid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(tid);
   auto& stack = utid_stacks_[utid];
   stack.push({});
   return &stack.top();
 }
 
-void BinderTracker::PopTidFrame(uint32_t tid) {
+void BinderTracker::PopTidFrame(FtraceTid tid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(tid);
   std::stack<BinderTracker::TxnFrame>* stack = utid_stacks_.Find(utid);
   PERFETTO_CHECK(stack);

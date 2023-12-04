@@ -19,6 +19,7 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/proto/android_probes_parser.h"
 #include "src/trace_processor/importers/proto/android_probes_tracker.h"
@@ -156,6 +157,7 @@ ModuleResult AndroidProbesModule::TokenizePacket(
         context_->storage->InternString(counter_name.string_view());
     TrackId track = context_->track_tracker->InternGlobalCounterTrack(
         TrackTracker::Group::kPower, counter_name_id,
+        kDefaultMachineId,  // TODO(chinglinyu): Fix machine ID.
         [this, &desc](ArgsTracker::BoundInserter& inserter) {
           StringId raw_name = context_->storage->InternString(desc.rail_name());
           inserter.AddArg(power_rail_raw_name_id_, Variadic::String(raw_name));

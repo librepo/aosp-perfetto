@@ -44,7 +44,7 @@ MaliGpuEventTracker::MaliGpuEventTracker(TraceProcessorContext* context)
 
 void MaliGpuEventTracker::ParseMaliGpuEvent(int64_t ts,
                                             uint32_t field_id,
-                                            uint32_t pid) {
+                                            FtraceTid pid) {
   using protos::pbzero::FtraceEvent;
 
   // It seems like it is not correct to add to add any of these slices

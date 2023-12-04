@@ -33,7 +33,7 @@ class ChromeSystemProbesParser {
 
   explicit ChromeSystemProbesParser(TraceProcessorContext*);
 
-  void ParseProcessStats(int64_t ts, ConstBytes);
+  void ParseProcessStats(int64_t ts, MachineId, ConstBytes);
 
  private:
   TraceProcessorContext* const context_;

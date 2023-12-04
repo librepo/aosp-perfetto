@@ -115,8 +115,10 @@ void PerfDataParser::ParseTraceBlobView(int64_t ts, TraceBlobView tbv) {
     perf_sample_row.cpu = *sample.cpu;
   }
   if (sample.tid) {
-    auto utid = context_->process_tracker->GetOrCreateThread(*sample.tid);
-    context_->process_tracker->GetOrCreateProcess(*sample.pid);
+    // TODO(chinglinyu): Support machine ID.
+    auto utid =
+        context_->process_tracker->GetOrCreateThread(FtraceTid(*sample.tid));
+    context_->process_tracker->GetOrCreateProcess(FtraceTid(*sample.pid));
     perf_sample_row.utid = utid;
   }
   context_->storage->mutable_perf_sample_table()->Insert(perf_sample_row);

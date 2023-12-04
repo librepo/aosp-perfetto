@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACK_TRACKER_H_
 
 #include <optional>
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -86,11 +87,14 @@ class TrackTracker {
   TrackId GetOrCreateTriggerTrack();
 
   // Interns a global counter track into the storage.
-  TrackId InternGlobalCounterTrack(Group group,
-                                   StringId name,
-                                   SetArgsCallback = {},
-                                   StringId unit = kNullStringId,
-                                   StringId description = kNullStringId);
+  TrackId InternGlobalCounterTrack(
+      Group group,
+      StringId name,
+      // TODO(chinglinyu): Make machine Id required after migration.
+      MachineId machine = kDefaultMachineId,
+      SetArgsCallback = {},
+      StringId unit = kNullStringId,
+      StringId description = kNullStringId);
 
   // Interns a counter track associated with a cpu into the storage.
   TrackId InternCpuCounterTrack(StringId name, FtraceCpuId cpu_id);
@@ -194,7 +198,8 @@ class TrackTracker {
   std::map<ChromeTrackTuple, TrackId> chrome_tracks_;
   std::map<UniquePid, TrackId> chrome_process_instant_tracks_;
 
-  std::map<StringId, TrackId> global_counter_tracks_by_name_;
+  std::map<std::pair<StringId, MachineId>, TrackId>
+      global_counter_tracks_by_name_;
   std::map<std::pair<StringId, FtraceCpuId>, TrackId> cpu_counter_tracks_;
   std::map<std::pair<StringId, UniqueTid>, TrackId> utid_counter_tracks_;
   std::map<std::pair<StringId, UniquePid>, TrackId> upid_counter_tracks_;

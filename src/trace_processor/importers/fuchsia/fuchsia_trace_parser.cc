@@ -275,18 +275,17 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             }
           };
 
+      FtraceTid ftid(static_cast<uint32_t>(tinfo.tid));
+      FtraceTid fpid(static_cast<uint32_t>(tinfo.pid));
       switch (event_type) {
         case kInstant: {
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          UniqueTid utid = procs->UpdateThread(ftid, fpid);
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
           slices->Scoped(ts, track_id, cat, name, 0, std::move(insert_args));
           break;
         }
         case kCounter: {
-          UniquePid upid =
-              procs->GetOrCreateProcess(static_cast<uint32_t>(tinfo.pid));
+          UniquePid upid = procs->GetOrCreateProcess(fpid);
           std::string name_str =
               context_->storage->GetString(name).ToStdString();
           uint64_t counter_id;
@@ -349,17 +348,13 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
           break;
         }
         case kDurationBegin: {
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          UniqueTid utid = procs->UpdateThread(ftid, fpid);
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
           slices->Begin(ts, track_id, cat, name, std::move(insert_args));
           break;
         }
         case kDurationEnd: {
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          UniqueTid utid = procs->UpdateThread(ftid, fpid);
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
           // TODO(b/131181693): |cat| and |name| are not passed here so
           // that if two slices end at the same timestep, the slices get
@@ -379,9 +374,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             context_->storage->IncrementStats(stats::fuchsia_invalid_event);
             return;
           }
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          UniqueTid utid = procs->UpdateThread(ftid, fpid);
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
           slices->Scoped(ts, track_id, cat, name, duration,
                          std::move(insert_args));
@@ -393,8 +386,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             context_->storage->IncrementStats(stats::fuchsia_invalid_event);
             return;
           }
-          UniquePid upid =
-              procs->GetOrCreateProcess(static_cast<uint32_t>(tinfo.pid));
+          UniquePid upid = procs->GetOrCreateProcess(fpid);
           TrackId track_id = context_->track_tracker->InternFuchsiaAsyncTrack(
               name, upid, correlation_id);
           slices->Begin(ts, track_id, cat, name, std::move(insert_args));
@@ -406,8 +398,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             context_->storage->IncrementStats(stats::fuchsia_invalid_event);
             return;
           }
-          UniquePid upid =
-              procs->GetOrCreateProcess(static_cast<uint32_t>(tinfo.pid));
+          UniquePid upid = procs->GetOrCreateProcess(fpid);
           TrackId track_id = context_->track_tracker->InternFuchsiaAsyncTrack(
               name, upid, correlation_id);
           slices->Scoped(ts, track_id, cat, name, 0, std::move(insert_args));
@@ -419,8 +410,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             context_->storage->IncrementStats(stats::fuchsia_invalid_event);
             return;
           }
-          UniquePid upid =
-              procs->GetOrCreateProcess(static_cast<uint32_t>(tinfo.pid));
+          UniquePid upid = procs->GetOrCreateProcess(fpid);
           TrackId track_id = context_->track_tracker->InternFuchsiaAsyncTrack(
               name, upid, correlation_id);
           slices->End(ts, track_id, cat, name, std::move(insert_args));
@@ -432,9 +422,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             context_->storage->IncrementStats(stats::fuchsia_invalid_event);
             return;
           }
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          UniqueTid utid = procs->UpdateThread(ftid, fpid);
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
           context_->flow_tracker->Begin(track_id, correlation_id);
           break;
@@ -445,9 +433,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             context_->storage->IncrementStats(stats::fuchsia_invalid_event);
             return;
           }
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          UniqueTid utid = procs->UpdateThread(ftid, fpid);
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
           context_->flow_tracker->Step(track_id, correlation_id);
           break;
@@ -458,9 +444,7 @@ void FuchsiaTraceParser::ParseFuchsiaRecord(int64_t, FuchsiaRecord fr) {
             context_->storage->IncrementStats(stats::fuchsia_invalid_event);
             return;
           }
-          UniqueTid utid =
-              procs->UpdateThread(static_cast<uint32_t>(tinfo.tid),
-                                  static_cast<uint32_t>(tinfo.pid));
+          UniqueTid utid = procs->UpdateThread(ftid, fpid);
           TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
           context_->flow_tracker->End(track_id, correlation_id, true, true);
           break;

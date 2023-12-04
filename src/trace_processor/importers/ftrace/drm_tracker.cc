@@ -54,7 +54,7 @@ DrmTracker::DrmTracker(TraceProcessorContext* context)
 
 void DrmTracker::ParseDrm(int64_t timestamp,
                           uint32_t field_id,
-                          uint32_t pid,
+                          FtraceTid pid,
                           protozero::ConstBytes blob) {
   using protos::pbzero::FtraceEvent;
 
@@ -198,7 +198,7 @@ void DrmTracker::BeginSchedRingSlice(int64_t timestamp, SchedRing& ring) {
 }
 
 void DrmTracker::DrmSchedJob(int64_t timestamp,
-                             uint32_t pid,
+                             FtraceTid pid,
                              base::StringView name,
                              uint64_t job_id) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
@@ -352,7 +352,7 @@ void DrmTracker::DmaFenceSignaled(int64_t timestamp,
 }
 
 void DrmTracker::DmaFenceWaitStart(int64_t timestamp,
-                                   uint32_t pid,
+                                   FtraceTid pid,
                                    uint32_t context,
                                    uint32_t seqno) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
@@ -367,7 +367,7 @@ void DrmTracker::DmaFenceWaitStart(int64_t timestamp,
                                  fence_slice_wait_id_, args_inserter);
 }
 
-void DrmTracker::DmaFenceWaitEnd(int64_t timestamp, uint32_t pid) {
+void DrmTracker::DmaFenceWaitEnd(int64_t timestamp, FtraceTid pid) {
   UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
   TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
 

@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
@@ -62,24 +63,24 @@ class ProcessTracker {
 
   // Called when a task_newtask is observed. This force the tracker to start
   // a new UTID for the thread, which is needed for TID-recycling resolution.
-  UniqueTid StartNewThread(std::optional<int64_t> timestamp, uint32_t tid);
+  UniqueTid StartNewThread(std::optional<int64_t> timestamp, FtraceTid tid);
 
   // Returns whether a thread is considered alive by the process tracker.
   bool IsThreadAlive(UniqueTid utid);
 
   // Called when sched_process_exit is observed. This forces the tracker to
   // end the thread lifetime for the utid associated with the given tid.
-  void EndThread(int64_t timestamp, uint32_t tid);
+  void EndThread(int64_t timestamp, FtraceTid tid);
 
   // Returns the thread utid or std::nullopt if it doesn't exist.
-  std::optional<UniqueTid> GetThreadOrNull(uint32_t tid);
+  std::optional<UniqueTid> GetThreadOrNull(FtraceTid tid);
 
   // Returns the thread utid (or creates a new entry if not present)
-  UniqueTid GetOrCreateThread(uint32_t tid);
+  UniqueTid GetOrCreateThread(FtraceTid tid);
 
   // Assigns the given name to the thread if the new name has a higher priority
   // than the existing one. Returns the utid of the thread.
-  virtual UniqueTid UpdateThreadName(uint32_t tid,
+  virtual UniqueTid UpdateThreadName(FtraceTid tid,
                                      StringId thread_name_id,
                                      ThreadNamePriority priority);
 
@@ -92,7 +93,7 @@ class ProcessTracker {
   // Called when a thread is seen the process tree. Retrieves the matching utid
   // for the tid and the matching upid for the tgid and stores both.
   // Virtual for testing.
-  virtual UniqueTid UpdateThread(uint32_t tid, uint32_t tgid);
+  virtual UniqueTid UpdateThread(FtraceTid tid, FtraceTid tgid);
 
   // Associates trusted_pid with track UUID.
   void UpdateTrustedPid(uint32_t trusted_pid, uint64_t uuid);
@@ -114,6 +115,7 @@ class ProcessTracker {
   // This force the tracker to start both a new UTID and a new UPID.
   UniquePid StartNewProcess(std::optional<int64_t> timestamp,
                             std::optional<uint32_t> parent_tid,
+                            MachineId machine_id,
                             uint32_t pid,
                             StringId main_thread_name,
                             ThreadNamePriority priority);
@@ -121,7 +123,8 @@ class ProcessTracker {
   // Called when a process is seen in a process tree. Retrieves the UniquePid
   // for that pid or assigns a new one.
   // Virtual for testing.
-  virtual UniquePid SetProcessMetadata(uint32_t pid,
+  virtual UniquePid SetProcessMetadata(MachineId machine_id,
+                                       uint32_t pid,
                                        std::optional<uint32_t> ppid,
                                        base::StringView name,
                                        base::StringView cmdline);
@@ -139,24 +142,24 @@ class ProcessTracker {
 
   // Called on a task rename event to set the thread name and possibly process
   // name (if the tid provided is the main thread of the process).
-  void UpdateThreadNameAndMaybeProcessName(uint32_t tid,
+  void UpdateThreadNameAndMaybeProcessName(FtraceTid tid,
                                            StringId thread_name,
                                            ThreadNamePriority priority);
 
   // Called when a process is seen in a process tree. Retrieves the UniquePid
   // for that pid or assigns a new one.
   // Virtual for testing.
-  virtual UniquePid GetOrCreateProcess(uint32_t pid);
+  virtual UniquePid GetOrCreateProcess(FtraceTid pid);
 
   // Returns the upid for a given pid.
-  std::optional<UniquePid> UpidForPidForTesting(uint32_t pid) {
+  std::optional<UniquePid> UpidForPidForTesting(FtraceTid pid) {
     auto it = pids_.Find(pid);
     return it ? std::make_optional(*it) : std::nullopt;
   }
 
   // Returns the bounds of a range that includes all UniqueTids that have the
   // requested tid.
-  UniqueThreadBounds UtidsForTidForTesting(uint32_t tid) {
+  UniqueThreadBounds UtidsForTidForTesting(FtraceTid tid) {
     const auto& deque = tids_[tid];
     return std::make_pair(deque.begin(), deque.end());
   }
@@ -193,8 +196,8 @@ class ProcessTracker {
   // Returns the utid of a thread having |tid| and |pid| as the parent process.
   // pid == std::nullopt matches all processes.
   // Returns std::nullopt if such a thread doesn't exist.
-  std::optional<uint32_t> GetThreadOrNull(uint32_t tid,
-                                          std::optional<uint32_t> pid);
+  std::optional<uint32_t> GetThreadOrNull(FtraceTid tid,
+                                          std::optional<FtraceTid> pid);
 
   // Called whenever we discover that the passed thread belongs to the passed
   // process. The |pending_assocs_| vector is scanned to see if there are any
@@ -215,10 +218,15 @@ class ProcessTracker {
   // simultaneously. This is no longer the case so this should be removed
   // (though it seems like there are subtle things which break in Chrome if this
   // changes).
-  base::FlatHashMap<uint32_t /* tid */, std::vector<UniqueTid>> tids_;
+  base::FlatHashMap<FtraceTid /* tid */,
+                    std::vector<UniqueTid>,
+                    FtraceTid::Hasher>
+      tids_;
 
   // Mapping of the most recently seen pid to the associated upid.
-  base::FlatHashMap<uint32_t /* pid (aka tgid) */, UniquePid> pids_;
+  base::
+      FlatHashMap<FtraceTid /* pid (aka tgid) */, UniquePid, FtraceTid::Hasher>
+          pids_;
 
   // Pending thread associations. The meaning of a pair<ThreadA, ThreadB> in
   // this vector is: we know that A and B belong to the same process, but we

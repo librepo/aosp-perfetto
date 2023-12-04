@@ -228,10 +228,12 @@ TrackId TrackTracker::GetOrCreateTriggerTrack() {
 
 TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
                                                StringId name,
+                                               MachineId machine,
                                                SetArgsCallback callback,
                                                StringId unit,
                                                StringId description) {
-  auto it = global_counter_tracks_by_name_.find(name);
+  auto name_ane_machine = std::make_pair(name, machine);
+  auto it = global_counter_tracks_by_name_.find(name_ane_machine);
   if (it != global_counter_tracks_by_name_.end()) {
     return it->second;
   }
@@ -242,7 +244,7 @@ TrackId TrackTracker::InternGlobalCounterTrack(TrackTracker::Group group,
   row.description = description;
   TrackId track =
       context_->storage->mutable_counter_track_table()->Insert(row).id;
-  global_counter_tracks_by_name_[name] = track;
+  global_counter_tracks_by_name_[name_ane_machine] = track;
   if (callback) {
     auto inserter = context_->args_tracker->AddArgsTo(track);
     callback(inserter);

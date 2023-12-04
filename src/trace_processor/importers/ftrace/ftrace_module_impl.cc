@@ -50,8 +50,9 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
           packet->slice(ftrace_field.data, ftrace_field.size), seq_state,
           decoder.trusted_packet_sequence_id());
     }
+    // TODO(chinglinyu): Should we support machine ID for ftrace stats?
     case TracePacket::kFtraceStatsFieldNumber: {
-      parser_.ParseFtraceStats(decoder.ftrace_stats(), seq_state,
+      parser_.ParseFtraceStats(decoder.ftrace_stats(),
                                decoder.trusted_packet_sequence_id());
       return ModuleResult::Handled();
     }

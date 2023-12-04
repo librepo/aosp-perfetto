@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
+#include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -36,7 +37,7 @@ class DrmTracker {
 
   void ParseDrm(int64_t timestamp,
                 uint32_t field_id,
-                uint32_t pid,
+                FtraceTid pid,
                 protozero::ConstBytes blob);
 
  private:
@@ -54,7 +55,7 @@ class DrmTracker {
   void BeginSchedRingSlice(int64_t timestamp, SchedRing& ring);
 
   void DrmSchedJob(int64_t timestamp,
-                   uint32_t pid,
+                   FtraceTid pid,
                    base::StringView name,
                    uint64_t job_id);
   void DrmRunJob(int64_t timestamp,
@@ -86,10 +87,10 @@ class DrmTracker {
                         uint32_t context,
                         uint32_t seqno);
   void DmaFenceWaitStart(int64_t timestamp,
-                         uint32_t pid,
+                         FtraceTid pid,
                          uint32_t context,
                          uint32_t seqno);
-  void DmaFenceWaitEnd(int64_t timestamp, uint32_t pid);
+  void DmaFenceWaitEnd(int64_t timestamp, FtraceTid pid);
 
   TraceProcessorContext* const context_;
 

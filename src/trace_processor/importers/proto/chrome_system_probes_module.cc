@@ -38,7 +38,8 @@ void ChromeSystemProbesModule::ParseTracePacketData(
     uint32_t field_id) {
   switch (field_id) {
     case TracePacket::kProcessStatsFieldNumber:
-      parser_.ParseProcessStats(ts, decoder.process_stats());
+      parser_.ParseProcessStats(ts, decoder.machine_id(),
+                                decoder.process_stats());
       return;
   }
 }

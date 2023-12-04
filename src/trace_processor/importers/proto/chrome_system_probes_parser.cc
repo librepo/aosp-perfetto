@@ -46,7 +46,9 @@ ChromeSystemProbesParser::ChromeSystemProbesParser(
           context->storage->InternString("chrome.peak_resident_set_kb");
 }
 
-void ChromeSystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
+void ChromeSystemProbesParser::ParseProcessStats(int64_t ts,
+                                                 MachineId machine_id,
+                                                 ConstBytes blob) {
   protos::pbzero::ProcessStats::Decoder stats(blob.data, blob.size);
   for (auto it = stats.processes(); it; ++it) {
     protozero::ProtoDecoder proc(*it);
@@ -58,10 +60,11 @@ void ChromeSystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       }
     }
 
+    FtraceTid fpid(pid, machine_id);
     for (auto fld = proc.ReadField(); fld.valid(); fld = proc.ReadField()) {
       if (fld.id() == protos::pbzero::ProcessStats::Process::
                           kIsPeakRssResettableFieldNumber) {
-        UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+        UniquePid upid = context_->process_tracker->GetOrCreateProcess(fpid);
         context_->process_tracker->AddArgsTo(upid).AddArg(
             is_peak_rss_resettable_id_, Variadic::Boolean(fld.as_bool()));
         continue;
@@ -72,7 +75,7 @@ void ChromeSystemProbesParser::ParseProcessStats(int64_t ts, ConstBytes blob) {
       const StringId& name = proc_stats_process_names_[fld.id()];
       if (name == StringId::Null())
         continue;
-      UniquePid upid = context_->process_tracker->GetOrCreateProcess(pid);
+      UniquePid upid = context_->process_tracker->GetOrCreateProcess(fpid);
       TrackId track =
           context_->track_tracker->InternProcessCounterTrack(name, upid);
       int64_t value = fld.as_int64() * 1024;
