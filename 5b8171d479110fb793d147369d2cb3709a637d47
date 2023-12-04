@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b3f537_796b88f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T11:32:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1ea30c94_608aab59",
+      "revId": "5b8171d479110fb793d147369d2cb3709a637d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e73f0955_7b0fcd62",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c28108f_cfafb9de",
+        "filename": "src/trace_processor/db/storage/id_storage_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T11:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e73f0955_7b0fcd62",
+      "range": {
+        "startLine": 113,
+        "startChar": 50,
+        "endLine": 113,
+        "endChar": 51
+      },
+      "revId": "5b8171d479110fb793d147369d2cb3709a637d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "285e636d_8eae1c54",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-12-01T15:53:03Z",
       "side": 1,
       "message": "Bigger than storage",
+      "range": {
+        "startLine": 125,
+        "startChar": 64,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "5b8171d479110fb793d147369d2cb3709a637d47",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1fa0f1_13ba6253",
+        "filename": "src/trace_processor/db/storage/id_storage_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T11:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "285e636d_8eae1c54",
       "range": {
         "startLine": 125,
         "startChar": 64,
