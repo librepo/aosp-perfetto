@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "564e15ad_66e32441",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 34
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-04T11:18:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d77c793_603bf812",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 113,
+        "endChar": 21
+      },
+      "revId": "756c5a62370ef867e8daa08647ee58edd1c103e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad006055_42eb338e",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-04T10:44:17Z",
       "side": 1,
       "message": "Can you add a comment for why LIMIT 1 works? It\u0027s not ordered, so you expect only one upid? But if yes, you don\u0027t need LIMIT 1 with distinct.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 8
+      },
+      "revId": "756c5a62370ef867e8daa08647ee58edd1c103e2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3490629b_2d1a7fc9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 34
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-04T11:18:40Z",
+      "side": 1,
+      "message": "Thanks for catching this - my understanding is that only one upid is expected, fixed accordingly.",
+      "parentUuid": "ad006055_42eb338e",
       "range": {
         "startLine": 16,
         "startChar": 0,
