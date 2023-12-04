@@ -253,6 +253,30 @@
       },
       "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e561778_47e8f759",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 28
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-04T10:18:50Z",
+      "side": 1,
+      "message": "Figured out a way to filter out the ATrace tracks, we need to query from thread_track and filter ```EXTRACT_ARG(thread_track.source_arg_set_id, \u0027is_root_in_scope\u0027) IS NOT NULL```.\n\nUpdated accordingly",
+      "parentUuid": "b95bbf74_73c528f1",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 9
+      },
+      "revId": "26f0b7c6ecf8dcce7e65507b1bd1f47d4eaf044f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
