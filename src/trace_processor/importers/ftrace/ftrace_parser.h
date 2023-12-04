@@ -291,6 +291,7 @@ class FtraceParser {
   void ParseAndroidFsDatareadStart(int64_t ts,
                                    uint32_t pid,
                                    protozero::ConstBytes);
+  void ParseSchedSwitchWithCtrs(int64_t ts, protozero::ConstBytes);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
@@ -379,6 +380,11 @@ class FtraceParser {
   const StringId bytes_read_id_end_;
   const StringId android_fs_category_id_;
   const StringId android_fs_data_read_id_;
+  const StringId sched_switch_with_ctrs_id_;
+  const StringId cycle_id_;
+  const StringId inst_id_;
+  const StringId stall_backend_mem_id_;
+  const StringId l3_cache_miss_id_;
   std::vector<StringId> syscall_arg_name_ids_;
 
   struct FtraceMessageStrings {
