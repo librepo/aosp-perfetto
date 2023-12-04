@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8303ad2d_fb473d28",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T11:47:58Z",
+      "side": 1,
+      "message": "Do we need this? Isn\u0027t this instantly going to be hit by the below code anyway?",
+      "range": {
+        "startLine": 194,
+        "startChar": 25,
+        "endLine": 197,
+        "endChar": 7
+      },
+      "revId": "a26645100b5753a6e1c0eb88202f313a8b67c69c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
