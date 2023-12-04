@@ -15,7 +15,6 @@
  */
 
 #include "src/trace_processor/db/query_executor.h"
-#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/overlays/arrangement_overlay.h"
 #include "src/trace_processor/db/overlays/null_overlay.h"
 #include "src/trace_processor/db/overlays/selector_overlay.h"
@@ -273,24 +272,6 @@ TEST(QueryExecutor, ArrangmentOverlayIndex) {
   ASSERT_EQ(rm.size(), 2u);
   ASSERT_EQ(rm.Get(0), 0u);
   ASSERT_EQ(rm.Get(1), 4u);
-}
-
-TEST(QueryExecutor, MismatchedTypeNullWithOtherOperations) {
-  std::vector<int64_t> storage_data{0, 1, 2, 3, 0, 1, 2, 3};
-  storage::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
-
-  // Create the column.
-  OverlaysVec overlays_vec;
-  SimpleColumn col{overlays_vec, &storage};
-
-  // Filter.
-  SqlValue null_val;
-  null_val.type = SqlValue::kNull;
-  Constraint c{0, FilterOp::kGe, null_val};
-  QueryExecutor exec({col}, 6);
-  RowMap res = exec.Filter({c});
-
-  ASSERT_TRUE(res.empty());
 }
 
 TEST(QueryExecutor, SingleConstraintWithNullAndSelector) {
@@ -610,6 +591,37 @@ TEST(QueryExecutor, StringSearchNeSorted) {
 
   ASSERT_EQ(res.size(), 3u);
   ASSERT_EQ(res.Get(0), 0u);
+}
+
+TEST(QueryExecutor, MismatchedTypeNullWithOtherOperations) {
+  std::vector<int64_t> storage_data{0, 1, 2, 3, 0, 1, 2, 3};
+  storage::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
+
+  // Create the column.
+  OverlaysVec overlays_vec;
+  SimpleColumn col{overlays_vec, &storage};
+
+  // Filter.
+  SqlValue null_val;
+  null_val.type = SqlValue::kNull;
+  Constraint c{0, FilterOp::kGe, null_val};
+  QueryExecutor exec({col}, 6);
+  RowMap res = exec.Filter({c});
+
+  ASSERT_TRUE(res.empty());
+}
+
+TEST(QueryExecutor, MismatchedTypeIdWithString) {
+  IdStorage storage(5);
+  OverlaysVec overlays_vec;
+  SimpleColumn col{overlays_vec, &storage};
+
+  // Filter.
+  Constraint c{0, FilterOp::kGe, SqlValue::String("cheese")};
+  QueryExecutor exec({col}, 5);
+  RowMap res = exec.Filter({c});
+
+  ASSERT_EQ(res.size(), 0u);
 }
 
 #if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
