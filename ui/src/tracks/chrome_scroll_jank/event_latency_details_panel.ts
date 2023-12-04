@@ -14,7 +14,6 @@
 
 import m from 'mithril';
 
-import {exists} from '../../base/utils';
 import {raf} from '../../core/raf_scheduler';
 import {
   BottomTab,
@@ -28,13 +27,27 @@ import {renderArguments} from '../../frontend/slice_args';
 import {renderDetails} from '../../frontend/slice_details';
 import {getSlice, SliceDetails, sliceRef} from '../../frontend/sql/slice';
 import {asSliceSqlId} from '../../frontend/sql_types';
-import {NUM} from '../../trace_processor/query_result';
+import {
+  ColumnDescriptor,
+  Table,
+  TableData,
+  widgetColumn,
+} from '../../frontend/tables/table';
+import {NUM, STR} from '../../trace_processor/query_result';
 import {DetailsShell} from '../../widgets/details_shell';
 import {GridLayout, GridLayoutColumn} from '../../widgets/grid_layout';
 import {Section} from '../../widgets/section';
 import {MultiParagraphText, TextParagraph} from '../../widgets/text_paragraph';
 import {Tree, TreeNode} from '../../widgets/tree';
 
+import {
+  EventLatencyCauseThreadTrack,
+  EventLatencyStage,
+  getCauseLink,
+  getEventLatencyCauseTracks,
+  getScrollJankCauseStage,
+} from './scroll_jank_cause_link_utils';
+import {ScrollJankCauseMap} from './scroll_jank_cause_map';
 import {
   getScrollJankSlices,
   getSliceForTrack,
@@ -47,9 +60,21 @@ export class EventLatencySliceDetailsPanel extends
   static readonly kind = 'dev.perfetto.EventLatencySliceDetailsPanel';
 
   private loaded = false;
+  private name = '';
+  private topEventLatencyId = -1;
 
   private sliceDetails?: SliceDetails;
   private jankySlice?: ScrollJankSlice;
+
+  // Whether this stage has caused jank. This is also true for top level
+  // EventLatency slices where a descendant is a cause of jank.
+  private isJankStage = false;
+
+  // For top level EventLatency slices - if any descendant is a cause of jank,
+  // this field stores information about that descendant slice. Otherwise, this
+  // is stores information about the current stage;
+  private relevantThreadStage: EventLatencyStage|undefined;
+  private relevantThreadTracks: EventLatencyCauseThreadTrack[] = [];
 
   static create(args: NewBottomTabArgs): EventLatencySliceDetailsPanel {
     return new EventLatencySliceDetailsPanel(args);
@@ -62,8 +87,22 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   async loadData() {
+    const queryResult = await this.engine.query(`
+      SELECT
+        name
+      FROM ${this.config.sqlTableName}
+      WHERE id = ${this.config.id}
+      `);
+
+    const iter = queryResult.firstRow({
+      name: STR,
+    });
+
+    this.name = iter.name;
+
     await this.loadSlice();
     await this.loadJankSlice();
+    await this.loadRelevantThreads();
     this.loaded = true;
   }
 
@@ -74,37 +113,137 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   async loadJankSlice() {
-    if (exists(this.sliceDetails)) {
-      // Get the id for the top-level EventLatency slice (this or parent), as
-      // this id is used in the ScrollJankV3 track to identify the corresponding
-      // janky interval.
-      let eventLatencyId = -1;
-      if (this.sliceDetails.name == 'EventLatency') {
-        eventLatencyId = this.sliceDetails.id;
-      } else {
-        const queryResult = await this.engine.query(`
-          SELECT
-            id
-          FROM ancestor_slice(${this.sliceDetails.id})
-          WHERE name = 'EventLatency'
-        `);
-        const it = queryResult.iter({
-          id: NUM,
-        });
-        for (; it.valid(); it.next()) {
-          eventLatencyId = it.id;
-          break;
-        }
-      }
-
-      const possibleSlices =
-          await getScrollJankSlices(this.engine, eventLatencyId);
-      // We may not get any slices if the EventLatency doesn't indicate any
-      // jank occurred.
-      if (possibleSlices.length > 0) {
-        this.jankySlice = possibleSlices[0];
-      }
+    if (!this.sliceDetails) return;
+    // Get the id for the top-level EventLatency slice (this or parent), as
+    // this id is used in the ScrollJankV3 track to identify the corresponding
+    // janky interval.
+    if (this.sliceDetails.name == 'EventLatency') {
+      this.topEventLatencyId = this.sliceDetails.id;
+    } else {
+      this.topEventLatencyId = await this.getOldestAncestorSliceId();
     }
+
+    const possibleSlices =
+        await getScrollJankSlices(this.engine, this.topEventLatencyId);
+    // We may not get any slices if the EventLatency doesn't indicate any
+    // jank occurred.
+    if (possibleSlices.length > 0) {
+      this.jankySlice = possibleSlices[0];
+    }
+  }
+
+  async loadRelevantThreads() {
+    if (!this.sliceDetails) return;
+
+    // Relevant threads should only be available on a "Janky" EventLatency
+    // slice to allow the user to jump to the possible cause of jank.
+    if (this.sliceDetails.name == 'EventLatency' && !this.jankySlice) return;
+
+    const possibleScrollJankStage = await getScrollJankCauseStage(
+        this.engine, asSliceSqlId(this.topEventLatencyId));
+    if (this.sliceDetails.name == 'EventLatency') {
+      this.isJankStage = true;
+      this.relevantThreadStage = possibleScrollJankStage;
+    } else {
+      if (possibleScrollJankStage &&
+          this.sliceDetails.name == possibleScrollJankStage.name) {
+        this.isJankStage = true;
+      }
+      this.relevantThreadStage = {
+        name: this.sliceDetails.name,
+        eventLatencyId: asSliceSqlId(this.topEventLatencyId),
+        ts: this.sliceDetails.ts,
+        dur: this.sliceDetails.dur,
+      };
+    }
+
+    if (this.relevantThreadStage) {
+      this.relevantThreadTracks = await getEventLatencyCauseTracks(
+          this.engine, this.relevantThreadStage);
+    }
+  }
+
+  private getRelevantLinks(): m.Child {
+    if (!this.sliceDetails) return undefined;
+
+    // Relevant threads should only be available on a "Janky" EventLatency
+    // slice to allow the user to jump to the possible cause of jank.
+    if (this.sliceDetails.name == 'EventLatency' && !this.relevantThreadStage) {
+      return undefined;
+    }
+
+    const name = this.relevantThreadStage ? this.relevantThreadStage.name :
+                                            this.sliceDetails.name;
+    const ts = this.relevantThreadStage ? this.relevantThreadStage.ts :
+                                          this.sliceDetails.ts;
+    const dur = this.relevantThreadStage ? this.relevantThreadStage.dur :
+                                           this.sliceDetails.dur;
+    const stageDetails = ScrollJankCauseMap.getEventLatencyDetails(name);
+    if (stageDetails === undefined) return undefined;
+
+    const childWidgets: m.Child[] = [];
+    childWidgets.push(m(TextParagraph, {text: stageDetails.description}));
+
+    interface RelevantThreadRow {
+      causeThread: m.Child;
+      description: m.Child;
+    }
+
+    const columns: ColumnDescriptor<RelevantThreadRow>[] = [
+      widgetColumn<RelevantThreadRow>('Relevant Thread', (x) => x.causeThread),
+      widgetColumn<RelevantThreadRow>('Description', (x) => x.description),
+    ];
+
+    const trackLinks: RelevantThreadRow[] = [];
+
+    for (let i = 0; i < this.relevantThreadTracks.length; i++) {
+      const track = this.relevantThreadTracks[i];
+      const widget = getCauseLink(track, ts, dur);
+      let description: m.Child = '';
+      if (i == 0 || track.thread != this.relevantThreadTracks[i - 1].thread) {
+        description = m(TextParagraph, {text: track.causeDescription});
+      }
+      trackLinks.push({
+        causeThread: widget,
+        description: description,
+      });
+    }
+
+    const tableData = new TableData(trackLinks);
+
+    if (trackLinks.length > 0) {
+      childWidgets.push(m(Table, {
+        data: tableData,
+        columns: columns,
+      }));
+    }
+
+    return m(
+        Section,
+        {title: this.isJankStage ? `Jank Cause: ${name}` : name},
+        childWidgets);
+  }
+
+  private async getOldestAncestorSliceId(): Promise<number> {
+    let eventLatencyId = -1;
+    if (!this.sliceDetails) return eventLatencyId;
+    const queryResult = await this.engine.query(`
+      SELECT
+        id
+      FROM ancestor_slice(${this.sliceDetails.id})
+      WHERE name = 'EventLatency'
+    `);
+
+    const it = queryResult.iter({
+      id: NUM,
+    });
+
+    for (; it.valid(); it.next()) {
+      eventLatencyId = it.id;
+      break;
+    }
+
+    return eventLatencyId;
   }
 
   private getLinksSection(): m.Child {
@@ -114,20 +253,20 @@ export class EventLatencySliceDetailsPanel extends
         m(
             Tree,
             m(TreeNode, {
-              left: exists(this.sliceDetails) ?
+              left: this.sliceDetails ?
                   sliceRef(
                       this.sliceDetails,
                       'EventLatency in context of other Input events') :
                   'EventLatency in context of other Input events',
-              right: exists(this.sliceDetails) ? '' : 'N/A',
+              right: this.sliceDetails ? '' : 'N/A',
             }),
             m(TreeNode, {
-              left: exists(this.jankySlice) ? getSliceForTrack(
-                                                  this.jankySlice,
-                                                  ScrollJankV3Track.kind,
-                                                  'Jank Interval') :
-                                              'Jank Interval',
-              right: exists(this.jankySlice) ? '' : 'N/A',
+              left: this.jankySlice ? getSliceForTrack(
+                                          this.jankySlice,
+                                          ScrollJankV3Track.kind,
+                                          'Jank Interval') :
+                                      'Jank Interval',
+              right: this.jankySlice ? '' : 'N/A',
             }),
             ),
     );
@@ -160,23 +299,32 @@ export class EventLatencySliceDetailsPanel extends
   }
 
   viewTab() {
-    if (exists(this.sliceDetails)) {
+    if (this.sliceDetails) {
       const slice = this.sliceDetails;
+
+      const rightSideWidgets: m.Child[] = [];
+      rightSideWidgets.push(
+          m(Section,
+            {title: 'Description'},
+            m('.div', this.getDescriptionText())));
+
+      const stageWidget = this.getRelevantLinks();
+      if (stageWidget) {
+        rightSideWidgets.push(stageWidget);
+      }
+      rightSideWidgets.push(this.getLinksSection());
+
       return m(
           DetailsShell,
           {
             title: 'Slice',
-            description: slice.name,
+            description: this.name,
           },
           m(GridLayout,
             m(GridLayoutColumn,
               renderDetails(slice),
               renderArguments(this.engine, slice)),
-            m(GridLayoutColumn,
-              m(Section,
-                {title: 'Description'},
-                m('.div', this.getDescriptionText())),
-              this.getLinksSection())),
+            m(GridLayoutColumn, rightSideWidgets)),
       );
     } else {
       return m(DetailsShell, {title: 'Slice', description: 'Loading...'});
