@@ -314,9 +314,11 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
         col.type() == SqlValue::kLong && c.value.type == SqlValue::kDouble;
     bool double_with_int =
         col.type() == SqlValue::kDouble && c.value.type == SqlValue::kLong;
+    bool double_int_enabled_col_type = col.IsId();
     use_legacy =
         use_legacy ||
-        ((overlays::FilterOpToOverlayOp(c.op) == overlays::OverlayOp::kOther) &&
+        (!double_int_enabled_col_type &&
+         (overlays::FilterOpToOverlayOp(c.op) == overlays::OverlayOp::kOther) &&
          (int_with_double || double_with_int));
 
     // Dense columns.
