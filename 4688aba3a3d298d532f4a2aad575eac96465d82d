@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5b7822_99d37cf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-04T19:35:58Z",
+      "side": 1,
+      "message": "Hi Lalit, do you see any problems with us using the merged protos here?",
+      "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
