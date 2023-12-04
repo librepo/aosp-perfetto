@@ -20,6 +20,7 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_writer.h"
 #include "perfetto/protozero/proto_decoder.h"
+
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/async_track_set_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
@@ -38,6 +39,7 @@
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/softirq_action.h"
 #include "src/trace_processor/types/tcp_state.h"
+
 #include "protos/perfetto/common/gpu_counter_descriptor.pbzero.h"
 #include "protos/perfetto/trace/ftrace/android_fs.pbzero.h"
 #include "protos/perfetto/trace/ftrace/binder.pbzero.h"
@@ -64,6 +66,7 @@
 #include "protos/perfetto/trace/ftrace/mm_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/net.pbzero.h"
 #include "protos/perfetto/trace/ftrace/oom.pbzero.h"
+#include "protos/perfetto/trace/ftrace/perf_trace_counters.pbzero.h"
 #include "protos/perfetto/trace/ftrace/power.pbzero.h"
 #include "protos/perfetto/trace/ftrace/raw_syscalls.pbzero.h"
 #include "protos/perfetto/trace/ftrace/samsung.pbzero.h"
@@ -322,7 +325,14 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       bytes_read_id_end_(context_->storage->InternString("bytes_read_end")),
       android_fs_category_id_(context_->storage->InternString("android_fs")),
       android_fs_data_read_id_(
-          context_->storage->InternString("android_fs_data_read")) {
+          context_->storage->InternString("android_fs_data_read")),
+      sched_switch_with_ctrs_id_(
+          context_->storage->InternString("sched_switch_with_ctrs")),
+      cycle_id_(context_->storage->InternString("cycle")),
+      inst_id_(context_->storage->InternString("inst")),
+      stall_backend_mem_id_(
+          context_->storage->InternString("stall_backend_mem")),
+      l3_cache_miss_id_(context_->storage->InternString("l3 cache miss")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -1060,6 +1070,10 @@ util::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kAndroidFsDatareadStartFieldNumber: {
         ParseAndroidFsDatareadStart(ts, pid, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kSchedSwitchWithCtrsFieldNumber: {
+        ParseSchedSwitchWithCtrs(ts, fld_bytes);
         break;
       }
       default:
@@ -3178,6 +3192,41 @@ StringId FtraceParser::InternedKernelSymbolOrFallback(
     name_id = context_->storage->InternString(slice_name.string_view());
   }
   return name_id;
+}
+
+void FtraceParser::ParseSchedSwitchWithCtrs(int64_t ts,
+                                            protozero::ConstBytes blob) {
+  protos::pbzero::SchedSwitchWithCtrsFtraceEvent::Decoder evt(blob.data,
+                                                              blob.size);
+  const uint32_t pid = static_cast<uint32_t>(evt.prev_pid());
+  
+  // Bypassing swapper because AMU counter may not functional well when cpu
+  // enters idle state.
+  if (pid == 0)
+    return;
+
+  std::optional<UniqueTid> opt_utid =
+      context_->process_tracker->GetThreadOrNull(pid);
+
+  // Some threads' initial states might not be fully captured when recording
+  // trace, skipping incomplete ones for accuracy. 	
+  if (!opt_utid)
+    return;
+
+  auto args_inserter = [this, &evt](ArgsTracker::BoundInserter* inserter) {
+    inserter->AddArg(cycle_id_, Variadic::UnsignedInteger(evt.cyc()));
+    inserter->AddArg(inst_id_, Variadic::UnsignedInteger(evt.inst()));
+    inserter->AddArg(stall_backend_mem_id_,
+                     Variadic::UnsignedInteger(evt.stallbm()));
+    inserter->AddArg(l3_cache_miss_id_, Variadic::UnsignedInteger(evt.l3dm()));
+  };
+
+  TrackId track = context_->track_tracker->InternThreadTrack(*opt_utid);
+  base::StackString<64> str("ipc=%.2f",
+                            static_cast<double>(evt.inst()) / evt.cyc());
+  StringId slice_name_id = context_->storage->InternString(str.string_view());
+  context_->slice_tracker->Scoped(ts, track, sched_switch_with_ctrs_id_,
+                                  slice_name_id, 0, args_inserter);
 }
 
 }  // namespace trace_processor
