@@ -16,6 +16,7 @@
 #include "src/trace_processor/db/storage/id_storage.h"
 #include <limits>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/storage/types.h"
 #include "test/gtest_and_gmock.h"
 
@@ -24,6 +25,25 @@ namespace trace_processor {
 
 inline bool operator==(const RowMap::Range& a, const RowMap::Range& b) {
   return std::tie(a.start, a.end) == std::tie(b.start, b.end);
+}
+
+inline bool operator==(const BitVector& a, const BitVector& b) {
+  return a.size() == b.size() && a.CountSetBits() == b.CountSetBits();
+}
+
+inline bool operator==(const RangeOrBitVector& a, const RangeOrBitVector& b) {
+  if (a.IsBitVector()) {
+    if (!b.IsBitVector()) {
+      return false;
+    }
+    return std::get_if<BitVector>(&a.val) == std::get_if<BitVector>(&a.val);
+  }
+  // a is range
+  if (b.IsBitVector()) {
+    return false;
+  }
+  return std::get_if<RowMap::Range>(&a.val) ==
+         std::get_if<RowMap::Range>(&a.val);
 }
 
 namespace storage {
@@ -304,6 +324,54 @@ TEST(IdStorageUnittest, IndexSearchGt) {
   ASSERT_TRUE(bv.IsSet(3));
   ASSERT_TRUE(bv.IsSet(4));
   ASSERT_TRUE(bv.IsSet(5));
+}
+
+TEST(IdStorageUnittest, SearchWithIdAsDoubleSimple) {
+  IdStorage storage(100);
+  SqlValue double_val = SqlValue::Double(15.0);
+  SqlValue long_val = SqlValue::Long(15);
+
+  ASSERT_EQ(storage.Search(FilterOp::kEq, double_val, Range(10, 20)),
+            storage.Search(FilterOp::kEq, long_val, Range(10, 20)));
+  ASSERT_EQ(storage.Search(FilterOp::kNe, double_val, Range(10, 20)),
+            storage.Search(FilterOp::kNe, long_val, Range(10, 20)));
+  ASSERT_EQ(storage.Search(FilterOp::kLe, double_val, Range(10, 20)),
+            storage.Search(FilterOp::kLe, long_val, Range(10, 20)));
+  ASSERT_EQ(storage.Search(FilterOp::kLt, double_val, Range(10, 20)),
+            storage.Search(FilterOp::kLt, long_val, Range(10, 20)));
+  ASSERT_EQ(storage.Search(FilterOp::kGe, double_val, Range(10, 20)),
+            storage.Search(FilterOp::kGe, long_val, Range(10, 20)));
+  ASSERT_EQ(storage.Search(FilterOp::kGt, double_val, Range(10, 20)),
+            storage.Search(FilterOp::kGt, long_val, Range(10, 20)));
+}
+
+TEST(IdStorageUnittest, SearchWithIdAsDouble) {
+  IdStorage storage(100);
+
+  Range res =
+      storage.Search(FilterOp::kEq, SqlValue::Double(15.5), Range(10, 20))
+          .TakeIfRange();
+  ASSERT_EQ(res, Range());
+
+  res = storage.Search(FilterOp::kNe, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(0, 20));
+
+  res = storage.Search(FilterOp::kLe, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(10, 16));
+
+  res = storage.Search(FilterOp::kLt, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(10, 16));
+
+  res = storage.Search(FilterOp::kGe, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(16, 20));
+
+  res = storage.Search(FilterOp::kGt, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(16, 20));
 }
 
 TEST(IdStorageUnittest, Sort) {
