@@ -26,6 +26,25 @@ inline bool operator==(const RowMap::Range& a, const RowMap::Range& b) {
   return std::tie(a.start, a.end) == std::tie(b.start, b.end);
 }
 
+inline bool operator==(const BitVector& a, const BitVector& b) {
+  return a.size() == b.size() && a.CountSetBits() == b.CountSetBits();
+}
+
+inline bool operator==(const RangeOrBitVector& a, const RangeOrBitVector& b) {
+  if (a.IsBitVector()) {
+    if (!b.IsBitVector()) {
+      return false;
+    }
+    return std::get_if<BitVector>(&a.val) == std::get_if<BitVector>(&a.val);
+  }
+  // a is range
+  if (b.IsBitVector()) {
+    return false;
+  }
+  return std::get_if<RowMap::Range>(&a.val) ==
+         std::get_if<RowMap::Range>(&a.val);
+}
+
 namespace storage {
 namespace {
 
@@ -304,6 +323,36 @@ TEST(IdStorageUnittest, IndexSearchGt) {
   ASSERT_TRUE(bv.IsSet(3));
   ASSERT_TRUE(bv.IsSet(4));
   ASSERT_TRUE(bv.IsSet(5));
+}
+
+TEST(IdStorageUnittest, SearchWithIdAsDoubleSimple) {
+  IdStorage storage(100);
+  SqlValue double_val;
+  double_val.double_value = 15.0;
+  double_val.type = SqlValue::kDouble;
+
+  SqlValue long_val;
+  long_val.long_value = 15;
+  long_val.type = SqlValue::kLong;
+
+  ASSERT_EQ(
+      storage.Search(FilterOp::kEq, SqlValue::Double(15.0), Range(10, 20)),
+      storage.Search(FilterOp::kEq, SqlValue::Double(15.0), Range(10, 20)));
+  ASSERT_EQ(
+      storage.Search(FilterOp::kNe, SqlValue::Double(15.0), Range(10, 20)),
+      storage.Search(FilterOp::kNe, SqlValue::Double(15.0), Range(10, 20)));
+  ASSERT_EQ(
+      storage.Search(FilterOp::kLe, SqlValue::Double(15.0), Range(10, 20)),
+      storage.Search(FilterOp::kLe, SqlValue::Double(15.0), Range(10, 20)));
+  ASSERT_EQ(
+      storage.Search(FilterOp::kLt, SqlValue::Double(15.0), Range(10, 20)),
+      storage.Search(FilterOp::kLt, SqlValue::Double(15.0), Range(10, 20)));
+  ASSERT_EQ(
+      storage.Search(FilterOp::kGe, SqlValue::Double(15.0), Range(10, 20)),
+      storage.Search(FilterOp::kGe, SqlValue::Double(15.0), Range(10, 20)));
+  ASSERT_EQ(
+      storage.Search(FilterOp::kGt, SqlValue::Double(15.0), Range(10, 20)),
+      storage.Search(FilterOp::kGt, SqlValue::Double(15.0), Range(10, 20)));
 }
 
 TEST(IdStorageUnittest, Sort) {

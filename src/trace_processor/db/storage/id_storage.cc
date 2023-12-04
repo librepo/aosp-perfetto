@@ -15,6 +15,8 @@
  */
 
 #include "src/trace_processor/db/storage/id_storage.h"
+#include <algorithm>
+#include <cmath>
 #include <optional>
 
 #include "perfetto/base/logging.h"
@@ -112,17 +114,18 @@ SearchValidationResult ValidateSearchConstraints(SqlValue val, FilterOp op) {
     return SearchValidationResult::kNoData;
   }
 
-  // TODO(b/307482437): Remove after adding support for double
-  PERFETTO_CHECK(val.type != SqlValue::kDouble);
-
   // Bounds of the value.
-  if (PERFETTO_UNLIKELY(val.AsLong() > std::numeric_limits<uint32_t>::max())) {
+  double_t num_val = val.type == SqlValue::kLong
+                         ? static_cast<double_t>(val.AsLong())
+                         : val.AsDouble();
+
+  if (PERFETTO_UNLIKELY(num_val > std::numeric_limits<uint32_t>::max())) {
     if (op == FilterOp::kLe || op == FilterOp::kLt || op == FilterOp::kNe) {
       return SearchValidationResult::kAllData;
     }
     return SearchValidationResult::kNoData;
   }
-  if (PERFETTO_UNLIKELY(val.AsLong() < std::numeric_limits<uint32_t>::min())) {
+  if (PERFETTO_UNLIKELY(num_val < std::numeric_limits<uint32_t>::min())) {
     if (op == FilterOp::kGe || op == FilterOp::kGt || op == FilterOp::kNe) {
       return SearchValidationResult::kAllData;
     }
@@ -130,6 +133,11 @@ SearchValidationResult ValidateSearchConstraints(SqlValue val, FilterOp op) {
   }
 
   return SearchValidationResult::kOk;
+}
+
+bool DoubleSqlValIsUint32_t(double_t val) {
+  return std::equal_to<double_t>()(
+      val, static_cast<double_t>(static_cast<uint32_t>(val)));
 }
 
 }  // namespace
@@ -157,7 +165,48 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
       return RangeOrBitVector(Range());
   }
 
+  // It's a valid filter operation if |sql_val| is a double, although it
+  // requires special logic.
+  if (sql_val.type == SqlValue::kDouble) {
+    if (DoubleSqlValIsUint32_t(sql_val.AsDouble())) {
+      // If double is the same as uint32_t, we should just "cast" the |sql_val|
+      // to be treated as long.
+      sql_val.long_value = static_cast<int64_t>(sql_val.AsDouble());
+      sql_val.type = SqlValue::kLong;
+    } else {
+      // Logic for when the value is a real double.
+      switch (op) {
+        case FilterOp::kEq:
+          // We know no Id is a double, so we should return no data.
+          return RangeOrBitVector(Range());
+        case FilterOp::kNe:
+          // We know no Id is a double, so we should return all the data.
+          return RangeOrBitVector(Range(0, search_range.end));
+        case FilterOp::kLt:
+        case FilterOp::kLe:
+          // kLt with double is the same as kLe of `floor(double)`.
+          sql_val.long_value = static_cast<int64_t>(sql_val.AsDouble());
+          sql_val.type = SqlValue::kLong;
+          op = FilterOp::kLe;
+          break;
+        case FilterOp::kGt:
+        case FilterOp::kGe:
+          // kGt with double is the same as kGe of `ceil(double)`.
+          sql_val.long_value = static_cast<int64_t>(sql_val.AsDouble() + 1);
+          sql_val.type = SqlValue::kLong;
+          op = FilterOp::kGe;
+          break;
+        case FilterOp::kIsNotNull:
+        case FilterOp::kIsNull:
+        case FilterOp::kGlob:
+        case FilterOp::kRegex:
+          PERFETTO_FATAL("Invalid filter operation");
+      }
+    }
+  }
+
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
+
   if (op == FilterOp::kNe) {
     BitVector ret(search_range.start, false);
     ret.Resize(search_range.end, true);
@@ -188,6 +237,46 @@ RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
       return RangeOrBitVector(BitVector(indices_size, true));
     case SearchValidationResult::kNoData:
       return RangeOrBitVector(BitVector(indices_size, false));
+  }
+
+  // It's a valid filter operation if |sql_val| is a double, although it
+  // requires special logic.
+  if (sql_val.type == SqlValue::kDouble) {
+    if (DoubleSqlValIsUint32_t(sql_val.AsDouble())) {
+      // If double is the same as uint32_t, we should just "cast" the |sql_val|
+      // to be treated as long.
+      sql_val.long_value = static_cast<int64_t>(sql_val.AsDouble());
+      sql_val.type = SqlValue::kLong;
+    } else {
+      // Logic for when the value is a real double.
+      switch (op) {
+        case FilterOp::kEq:
+          // We know no Id is a double, so we should return no data.
+          return RangeOrBitVector(BitVector(indices_size, false));
+        case FilterOp::kNe:
+          // We know no Id is a double, so we should return all the data.
+          return RangeOrBitVector(BitVector(indices_size, true));
+        case FilterOp::kLt:
+        case FilterOp::kLe:
+          // kLt with double is the same as kLe of `floor(double)`.
+          sql_val.long_value = static_cast<int64_t>(sql_val.AsDouble());
+          sql_val.type = SqlValue::kLong;
+          op = FilterOp::kLe;
+          break;
+        case FilterOp::kGt:
+        case FilterOp::kGe:
+          // kGt with double is the same as kGe of `ceil(double)`.
+          sql_val.long_value = static_cast<int64_t>(sql_val.AsDouble() + 1);
+          sql_val.type = SqlValue::kLong;
+          op = FilterOp::kGe;
+          break;
+        case FilterOp::kIsNotNull:
+        case FilterOp::kIsNull:
+        case FilterOp::kGlob:
+        case FilterOp::kRegex:
+          PERFETTO_FATAL("Invalid filter operation");
+      }
+    }
   }
 
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
