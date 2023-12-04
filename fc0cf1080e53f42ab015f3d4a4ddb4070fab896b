@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "16afef4a_c4d92079",
+        "filename": "src/trace_processor/db/query_executor.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T10:03:04Z",
+      "side": 1,
+      "message": "I am doing it because RowMap is expensive to copy, so we should avoid it.",
+      "parentUuid": "1436d74a_33f146cb",
+      "range": {
+        "startLine": 97,
+        "startChar": 9,
+        "endLine": 97,
+        "endChar": 13
+      },
+      "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81f09fd3_dbd6b821",
@@ -85,6 +109,30 @@
       "side": 1,
       "message": "Can you please add a comment to QueryExecutor::Search that says that we expect the Constraints to be SQLite-like and if the constraints don\u0027t make sense it\u0027s undefined behavior?",
       "parentUuid": "1faa1ae5_462da74a",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 15
+      },
+      "revId": "fc0cf1080e53f42ab015f3d4a4ddb4070fab896b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d478087_8fae0453",
+        "filename": "src/trace_processor/db/query_executor_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T10:03:04Z",
+      "side": 1,
+      "message": "I added a DCHECK for this. I start to think that maybe this would be cleaner than comments.",
+      "parentUuid": "5e7bb0fd_73b94da2",
       "range": {
         "startLine": 491,
         "startChar": 0,

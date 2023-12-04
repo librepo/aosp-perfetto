@@ -136,6 +136,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f9e5076_34aa88fd",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e367ad3c_3bf3c453",
+      "range": {
+        "startLine": 75,
+        "startChar": 11,
+        "endLine": 75,
+        "endChar": 27
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7c92b8a_403750be",
@@ -149,6 +173,30 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "Discussed offline: can we add a comment to the Storage class that says that something like this is undefined behavior?",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b22faac_549635ba",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7c92b8a_403750be",
       "range": {
         "startLine": 86,
         "startChar": 4,
@@ -348,6 +396,24 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "Ideally we should add tests to cover all the branches of this function (I assume some of them are already covered, but unless I\u0027m mistaken the Ge and Gt one are not).\n\nAlso for the implementations below",
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17441135_900f6c35",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c29448c_86d48682",
       "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -694,6 +760,30 @@
       "writtenOn": "2023-11-30T17:49:42Z",
       "side": 1,
       "message": "Same comment as the other ones :-)",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 17
+      },
+      "revId": "cdbd09bd6efca9986f2283f57022e7282734014e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa3b1a4_40e74f36",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-04T10:03:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50933edd_43feb8d0",
       "range": {
         "startLine": 70,
         "startChar": 0,
