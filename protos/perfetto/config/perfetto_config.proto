@@ -2578,6 +2578,8 @@ message SysStatsConfig {
 
 // Begin of protos/perfetto/config/system_info/system_info.proto
 
+option java_outer_classname = "SystemInfoConfig";
+
 // This data-source does a one-off recording of system information when
 // the trace starts.
 // Currently this includes:
