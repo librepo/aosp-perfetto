@@ -16,6 +16,24 @@
       "message": "Hi Lalit, do you see any problems with us using the merged protos here?",
       "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be5e0381_b702434c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-04T19:42:27Z",
+      "side": 1,
+      "message": "If we could *at all* avoid this, I\u0027d strongly like to not use the merged protos. They cause incalculable damage (i.e. with conflicting symbols) if you accidentally end up including both the non-merged and merged protos in the same binary/library. (see b/221191510)",
+      "parentUuid": "6e5b7822_99d37cf0",
+      "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
