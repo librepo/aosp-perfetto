@@ -76,13 +76,13 @@ TEST(QueryExecutor, OnlyStorageIndex) {
   SimpleColumn col{OverlaysVec(), &storage};
   Constraint c{0, FilterOp::kLt, SqlValue::Long(2)};
   RowMap rm(0, 10);
-  RowMap res = QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
 
-  ASSERT_EQ(res.size(), 4u);
-  ASSERT_EQ(res.Get(0), 0u);
-  ASSERT_EQ(res.Get(1), 1u);
-  ASSERT_EQ(res.Get(2), 5u);
-  ASSERT_EQ(res.Get(3), 6u);
+  ASSERT_EQ(rm.size(), 4u);
+  ASSERT_EQ(rm.Get(0), 0u);
+  ASSERT_EQ(rm.Get(1), 1u);
+  ASSERT_EQ(rm.Get(2), 5u);
+  ASSERT_EQ(rm.Get(3), 6u);
 }
 
 TEST(QueryExecutor, OnlyStorageIndexIsNull) {
@@ -92,9 +92,9 @@ TEST(QueryExecutor, OnlyStorageIndexIsNull) {
 
   Constraint c{0, FilterOp::kIsNull, SqlValue::Long(3)};
   RowMap rm(0, 5);
-  RowMap res = QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
 
-  ASSERT_EQ(res.size(), 0u);
+  ASSERT_EQ(rm.size(), 0u);
 }
 
 TEST(QueryExecutor, NullOverlayBounds) {
@@ -156,13 +156,13 @@ TEST(QueryExecutor, NullOverlayIndex) {
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(1)};
   RowMap rm(0, 10);
-  RowMap res = QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
 
-  ASSERT_EQ(res.size(), 4u);
-  ASSERT_EQ(res.Get(0), 1u);
-  ASSERT_EQ(res.Get(1), 3u);
-  ASSERT_EQ(res.Get(2), 6u);
-  ASSERT_EQ(res.Get(3), 9u);
+  ASSERT_EQ(rm.size(), 4u);
+  ASSERT_EQ(rm.Get(0), 1u);
+  ASSERT_EQ(rm.Get(1), 3u);
+  ASSERT_EQ(rm.Get(2), 6u);
+  ASSERT_EQ(rm.Get(3), 9u);
 }
 
 TEST(QueryExecutor, NullOverlayIndexIsNull) {
@@ -178,14 +178,14 @@ TEST(QueryExecutor, NullOverlayIndexIsNull) {
 
   Constraint c{0, FilterOp::kIsNull, SqlValue::Long(3)};
   RowMap rm(0, 10);
-  RowMap res = QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
 
-  ASSERT_EQ(res.size(), 5u);
-  ASSERT_EQ(res.Get(0), 2u);
-  ASSERT_EQ(res.Get(1), 5u);
-  ASSERT_EQ(res.Get(2), 6u);
-  ASSERT_EQ(res.Get(3), 7u);
-  ASSERT_EQ(res.Get(4), 9u);
+  ASSERT_EQ(rm.size(), 5u);
+  ASSERT_EQ(rm.Get(0), 2u);
+  ASSERT_EQ(rm.Get(1), 5u);
+  ASSERT_EQ(rm.Get(2), 6u);
+  ASSERT_EQ(rm.Get(3), 7u);
+  ASSERT_EQ(rm.Get(4), 9u);
 }
 
 TEST(QueryExecutor, SelectorOverlayBounds) {
@@ -224,12 +224,12 @@ TEST(QueryExecutor, SelectorOverlayIndex) {
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(2)};
   RowMap rm(0, 6);
-  RowMap res = QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
 
-  ASSERT_EQ(res.size(), 3u);
-  ASSERT_EQ(res.Get(0), 2u);
-  ASSERT_EQ(res.Get(1), 3u);
-  ASSERT_EQ(res.Get(2), 5u);
+  ASSERT_EQ(rm.size(), 3u);
+  ASSERT_EQ(rm.Get(0), 2u);
+  ASSERT_EQ(rm.Get(1), 3u);
+  ASSERT_EQ(rm.Get(2), 5u);
 }
 
 TEST(QueryExecutor, ArrangementOverlayBounds) {
@@ -267,11 +267,11 @@ TEST(QueryExecutor, ArrangmentOverlayIndex) {
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
   RowMap rm(0, 5);
-  RowMap res = QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, col, &rm);
 
-  ASSERT_EQ(res.size(), 2u);
-  ASSERT_EQ(res.Get(0), 0u);
-  ASSERT_EQ(res.Get(1), 4u);
+  ASSERT_EQ(rm.size(), 2u);
+  ASSERT_EQ(rm.Get(0), 0u);
+  ASSERT_EQ(rm.Get(1), 4u);
 }
 
 TEST(QueryExecutor, SingleConstraintWithNullAndSelector) {
@@ -488,7 +488,9 @@ TEST(QueryExecutor, IdSearchIsNotNull) {
   SimpleColumn col{overlays_vec, &storage};
 
   // Filter.
-  Constraint c{0, FilterOp::kIsNotNull, SqlValue::Long(0)};
+  SqlValue val;
+  val.type = SqlValue::kNull;
+  Constraint c{0, FilterOp::kIsNotNull, val};
   QueryExecutor exec({col}, 5);
   RowMap res = exec.Filter({c});
 
@@ -529,7 +531,9 @@ TEST(QueryExecutor, StringSearchIsNull) {
   SimpleColumn col{overlays_vec, &storage};
 
   // Filter.
-  Constraint c{0, FilterOp::kIsNull, SqlValue::Long(0)};
+  SqlValue val;
+  val.type = SqlValue::kNull;
+  Constraint c{0, FilterOp::kIsNull, val};
   QueryExecutor exec({col}, 5);
   RowMap res = exec.Filter({c});
 

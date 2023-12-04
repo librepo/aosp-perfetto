@@ -39,6 +39,10 @@ class Storage {
 
   // Searches for elements which match |op| and |value| between |range.start|
   // and |range.end|.
+  // NOTE: If filtering operation makes no sense in Sqlite (e.g `> NULL` or `IS
+  // NOT NULL` with `|sql_val| == 3`) this is an undefined behaviour. Those
+  // rules are filtered out in QueryExecutor, which should be the only caller of
+  // this function.
   virtual RangeOrBitVector Search(FilterOp op,
                                   SqlValue value,
                                   RowMap::Range range) const = 0;
@@ -47,6 +51,10 @@ class Storage {
   // by |indices| array.
   // If the order defined by |indices| makes storage sorted, |sorted| flag
   // should be set to true.
+  // NOTE: If filtering operation makes no sense in Sqlite (e.g `> NULL` or `IS
+  // NOT NULL` with `|sql_val| == 3`) this is an undefined behaviour. Those
+  // rules are filtered out in QueryExecutor, which should be the only caller of
+  // this function.
   virtual RangeOrBitVector IndexSearch(FilterOp op,
                                        SqlValue value,
                                        uint32_t* indices,
