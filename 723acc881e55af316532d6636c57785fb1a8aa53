@@ -118,6 +118,30 @@
       },
       "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fba2e297_a0d48e13",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 13472,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-05T16:29:24Z",
+      "side": 1,
+      "message": "re-updated using `option java_outer_classname` instead of renaming the file",
+      "parentUuid": "383465c6_eed55ec0",
+      "range": {
+        "startLine": 13472,
+        "startChar": 11,
+        "endLine": 13472,
+        "endChar": 43
+      },
+      "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
