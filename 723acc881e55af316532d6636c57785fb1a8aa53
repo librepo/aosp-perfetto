@@ -46,6 +46,30 @@
       },
       "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8313ac28_b61aba74",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 13472,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-05T15:28:00Z",
+      "side": 1,
+      "message": "ok updated again, to make sure we only build the top level `perfetto_trace.proto`",
+      "parentUuid": "8d0bae74_ce32c519",
+      "range": {
+        "startLine": 13472,
+        "startChar": 11,
+        "endLine": 13472,
+        "endChar": 43
+      },
+      "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
