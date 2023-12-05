@@ -34,6 +34,24 @@
       "parentUuid": "6e5b7822_99d37cf0",
       "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3db057cb_f5d8115d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1436778
+      },
+      "writtenOn": "2023-12-05T08:08:18Z",
+      "side": 1,
+      "message": "Using the default proto way of building from Soong doesn\u0027t allow the protos to be used in frameworks \n\nApparently, the soong proto build rule, with an android target, depends on the android sdk (which is frameworks). we are using the genrule to get around this limitation so i don\u0027t think there\u0027s a way for somebody to accidentally include the non merged version of the protos in the same target",
+      "parentUuid": "be5e0381_b702434c",
+      "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
