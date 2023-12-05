@@ -94,6 +94,30 @@
       },
       "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "383465c6_eed55ec0",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 13472,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-05T15:35:51Z",
+      "side": 1,
+      "message": "actually yes 😂 don\u0027t know why I thought it was different",
+      "parentUuid": "591edfea_0545b109",
+      "range": {
+        "startLine": 13472,
+        "startChar": 11,
+        "endLine": 13472,
+        "endChar": 43
+      },
+      "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
