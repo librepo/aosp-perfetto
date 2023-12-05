@@ -18,17 +18,13 @@ import {copyToClipboard} from '../../base/clipboard';
 import {Icons} from '../../base/semantic_icons';
 import {Duration, duration} from '../../base/time';
 import {
-  DurationPrecision,
-  durationPrecision,
-  setDurationPrecision,
-  TimestampFormat,
-  timestampFormat,
+  DurationFormat,
+  durationFormat,
+  setDurationFormat,
 } from '../../common/timestamp_format';
 import {raf} from '../../core/raf_scheduler';
 import {Anchor} from '../../widgets/anchor';
 import {MenuDivider, MenuItem, PopupMenu2} from '../../widgets/menu';
-
-import {menuItemForFormat} from './timestamp';
 
 interface DurationWidgetAttrs {
   dur: duration;
@@ -53,80 +49,46 @@ export class DurationWidget implements m.ClassComponent<DurationWidgetAttrs> {
         m(
             MenuItem,
             {
-              label: 'Set time format',
+              label: 'Set duration format',
             },
-            menuItemForFormat(TimestampFormat.Timecode, 'Timecode'),
-            menuItemForFormat(TimestampFormat.UTC, 'Realtime (UTC)'),
-            menuItemForFormat(TimestampFormat.Seconds, 'Seconds'),
-            menuItemForFormat(TimestampFormat.Raw, 'Raw'),
+            menuItemForFormat(DurationFormat.Full, 'Full'),
+            menuItemForFormat(DurationFormat.HumanReadable, 'Human readable'),
+            menuItemForFormat(DurationFormat.Seconds, 'Seconds'),
+            menuItemForFormat(DurationFormat.Raw, 'Raw'),
             menuItemForFormat(
-                TimestampFormat.RawLocale,
+                DurationFormat.RawLocale,
                 'Raw (with locale-specific formatting)'),
-            ),
-        m(
-            MenuItem,
-            {
-              label: 'Duration precision',
-              disabled: !durationPrecisionHasEffect(),
-              title: 'Not configurable with current time format',
-            },
-            menuItemForPrecision(DurationPrecision.Full, 'Full'),
-            menuItemForPrecision(
-                DurationPrecision.HumanReadable, 'Human readable'),
             ),
         attrs.extraMenuItems ? [m(MenuDivider), attrs.extraMenuItems] : null,
     );
   }
 }
 
-function menuItemForPrecision(
-    value: DurationPrecision, label: string): m.Children {
+function menuItemForFormat(value: DurationFormat, label: string): m.Children {
   return m(MenuItem, {
     label,
-    active: value === durationPrecision(),
+    active: value === durationFormat(),
     onclick: () => {
-      setDurationPrecision(value);
+      setDurationFormat(value);
       raf.scheduleFullRedraw();
     },
   });
 }
 
-function durationPrecisionHasEffect(): boolean {
-  switch (timestampFormat()) {
-    case TimestampFormat.Timecode:
-    case TimestampFormat.UTC:
-      return true;
-    default:
-      return false;
-  }
-}
-
 
 export function renderDuration(dur: duration): string {
-  const fmt = timestampFormat();
+  const fmt = durationFormat();
   switch (fmt) {
-    case TimestampFormat.UTC:
-    case TimestampFormat.Timecode:
-      return renderFormattedDuration(dur);
-    case TimestampFormat.Raw:
-      return dur.toString();
-    case TimestampFormat.RawLocale:
-      return dur.toLocaleString();
-    case TimestampFormat.Seconds:
-      return Duration.formatSeconds(dur);
-    default:
-      const x: never = fmt;
-      throw new Error(`Invalid format ${x}`);
-  }
-}
-
-function renderFormattedDuration(dur: duration): string {
-  const fmt = durationPrecision();
-  switch (fmt) {
-    case DurationPrecision.HumanReadable:
-      return Duration.humanise(dur);
-    case DurationPrecision.Full:
+    case DurationFormat.Full:
       return Duration.format(dur);
+    case DurationFormat.HumanReadable:
+      return Duration.humanise(dur);
+    case DurationFormat.Raw:
+      return dur.toString();
+    case DurationFormat.RawLocale:
+      return dur.toLocaleString();
+    case DurationFormat.Seconds:
+      return Duration.formatSeconds(dur);
     default:
       const x: never = fmt;
       throw new Error(`Invalid format ${x}`);

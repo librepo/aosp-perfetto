@@ -84,8 +84,7 @@ export class Timestamp implements m.ClassComponent<TimestampAttrs> {
   }
 }
 
-export function menuItemForFormat(
-    value: TimestampFormat, label: string): m.Children {
+function menuItemForFormat(value: TimestampFormat, label: string): m.Children {
   return m(MenuItem, {
     label,
     active: value === timestampFormat(),
