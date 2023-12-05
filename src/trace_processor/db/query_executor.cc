@@ -127,14 +127,29 @@ struct IndexFilterHelper {
   std::vector<uint32_t> current_;
   std::vector<uint32_t> global_;
 };
+
+bool IsConstraintValid(const Constraint& c) {
+  // If the |op| is `IS NULL` or `IS NOT NULL` we expect the value to be `NULL`.
+  if (overlays::FilterOpToOverlayOp(c.op) != overlays::OverlayOp::kOther) {
+    return c.value.is_null();
+  }
+  // For other |op| any |c.value| is valid.
+  return true;
+}
 }  // namespace
 
 void QueryExecutor::FilterColumn(const Constraint& c,
                                  const SimpleColumn& col,
                                  RowMap* rm) {
+  // Check whether the constraint is sensible: it could have been created in
+  // SQL.
+  PERFETTO_DCHECK(IsConstraintValid(c));
+
+  // Shortcut of empty row map.
   if (rm->empty())
     return;
 
+  // Decide which algorithm should be used for filtering.
   uint32_t rm_size = rm->size();
   uint32_t rm_first = rm->Get(0);
   uint32_t rm_last = rm->Get(rm_size - 1);
@@ -146,8 +161,9 @@ void QueryExecutor::FilterColumn(const Constraint& c,
   bool disallows_index_search = rm->IsRange();
   bool prefers_index_search =
       rm->IsIndexVector() || rm_size < 1024 || rm_size * 10 < range_size;
+
   if (!disallows_index_search && prefers_index_search) {
-    *rm = IndexSearch(c, col, rm);
+    IndexSearch(c, col, rm);
     return;
   }
   LinearSearch(c, col, rm);
@@ -203,9 +219,9 @@ void QueryExecutor::LinearSearch(const Constraint& c,
   rm->Intersect(RowMap(std::move(res).TakeIfBitVector()));
 }
 
-RowMap QueryExecutor::IndexSearch(const Constraint& c,
-                                  const SimpleColumn& col,
-                                  RowMap* rm) {
+void QueryExecutor::IndexSearch(const Constraint& c,
+                                const SimpleColumn& col,
+                                RowMap* rm) {
   // Create outmost TableIndexVector.
   std::vector<uint32_t> table_indices = std::move(*rm).TakeAsIndexVector();
 
@@ -264,7 +280,7 @@ RowMap QueryExecutor::IndexSearch(const Constraint& c,
   PERFETTO_CHECK(count_starting_indices == matched.size() + count_removed);
 
   std::sort(matched.begin(), matched.end());
-  return RowMap(std::move(matched));
+  *rm = RowMap(std::move(matched));
 }
 
 RowMap QueryExecutor::FilterLegacy(const Table* table,
