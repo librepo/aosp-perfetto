@@ -16,7 +16,6 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_STORAGE_H_
 
-#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -35,10 +34,24 @@ class Storage {
  public:
   using StorageProto = protos::pbzero::SerializedColumn_Storage;
 
+  enum class SearchValidationResult { kOk = 0, kAllData = 1, kNoData = 2 };
+
   virtual ~Storage();
 
-  // Searches for elements which match |op| and |value| between |range.start|
-  // and |range.end|.
+  // Verifies whether any further filtering is needed and if not, whether the
+  // search would return all values or none of them. This allows for skipping
+  // the |Search| and |IndexSearch| in special cases.
+  virtual SearchValidationResult ValidateSearchConstraints(SqlValue,
+                                                           FilterOp) const = 0;
+
+  // Searches for elements which match |op| and |value| between
+  // |range.start| and |range.end|. Implementations are allowed to assume that
+  // constraints passed to this function will be well-defined according to
+  // SQLite standards. This means, callers must validate any constraints prior
+  // to calling this function: passing invalid constraints here is undefined
+  // behaviour.
+  // NOTE: |ValidateSearchConstraints| should be run before |Search|,
+  // to verify the sensibility of the constraints.
   virtual RangeOrBitVector Search(FilterOp op,
                                   SqlValue value,
                                   RowMap::Range range) const = 0;
@@ -47,6 +60,12 @@ class Storage {
   // by |indices| array.
   // If the order defined by |indices| makes storage sorted, |sorted| flag
   // should be set to true.
+  // Implementations are allowed to assume that constraints passed to this
+  // function will be well-defined according to SQLite standards. This means,
+  // callers must validate any constraints prior to calling this function:
+  // passing invalid constraints here is undefined behaviour.
+  // NOTE: |ValidateSearchConstraints| should be run before |IndexSearch|, to
+  // verify the sensibility of the constraints.
   virtual RangeOrBitVector IndexSearch(FilterOp op,
                                        SqlValue value,
                                        uint32_t* indices,
