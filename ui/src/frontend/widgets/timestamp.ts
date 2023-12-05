@@ -69,7 +69,8 @@ export class Timestamp implements m.ClassComponent<TimestampAttrs> {
         m(
             MenuItem,
             {
-              label: 'Time format',
+              icon: Icons.FormatOptions,
+              label: 'Timestamp format',
             },
             menuItemForFormat(TimestampFormat.Timecode, 'Timecode'),
             menuItemForFormat(TimestampFormat.UTC, 'Realtime (UTC)'),
@@ -84,8 +85,7 @@ export class Timestamp implements m.ClassComponent<TimestampAttrs> {
   }
 }
 
-export function menuItemForFormat(
-    value: TimestampFormat, label: string): m.Children {
+function menuItemForFormat(value: TimestampFormat, label: string): m.Children {
   return m(MenuItem, {
     label,
     active: value === timestampFormat(),

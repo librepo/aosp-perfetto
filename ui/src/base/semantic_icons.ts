@@ -37,4 +37,6 @@ export class Icons {
   static readonly SelectAll = 'select_all';
   static readonly Deselect = 'deselect';
   static readonly Star = 'star';
+  static readonly Settings = 'settings';
+  static readonly FormatOptions = 'text_fields';
 }

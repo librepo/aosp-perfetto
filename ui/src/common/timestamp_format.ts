@@ -42,19 +42,22 @@ export function setTimestampFormat(format: TimestampFormat) {
   localStorage.setItem(TIMESTAMP_FORMAT_KEY, format);
 }
 
-export enum DurationPrecision {
+export enum DurationFormat {
   Full = 'full',
   HumanReadable = 'human_readable',
+  Seconds = 'seconds',
+  Raw = 'raw',
+  RawLocale = 'rawLocale',
 }
 
-let durationFormatCached: DurationPrecision|undefined;
+let durationFormatCached: DurationFormat|undefined;
 
 const DURATION_FORMAT_KEY = 'durationFormat';
-const DEFAULT_DURATION_FORMAT = DurationPrecision.Full;
+const DEFAULT_DURATION_FORMAT = DurationFormat.Full;
 
-export function durationPrecision(): DurationPrecision {
+export function durationFormat(): DurationFormat {
   const storedFormat = localStorage.getItem(DURATION_FORMAT_KEY);
-  if (storedFormat && isEnumValue(DurationPrecision, storedFormat)) {
+  if (storedFormat && isEnumValue(DurationFormat, storedFormat)) {
     durationFormatCached = storedFormat;
   } else {
     durationFormatCached = DEFAULT_DURATION_FORMAT;
@@ -62,7 +65,7 @@ export function durationPrecision(): DurationPrecision {
   return durationFormatCached;
 }
 
-export function setDurationPrecision(format: DurationPrecision) {
+export function setDurationFormat(format: DurationFormat) {
   durationFormatCached = format;
   localStorage.setItem(DURATION_FORMAT_KEY, format);
 }

@@ -30,8 +30,8 @@ import {
 import {Actions} from '../common/actions';
 import {pluginManager} from '../common/plugins';
 import {
-  DurationPrecision,
-  setDurationPrecision,
+  DurationFormat,
+  setDurationFormat,
   setTimestampFormat,
   TimestampFormat,
 } from '../common/timestamp_format';
@@ -192,7 +192,7 @@ export class App implements m.ClassComponent {
   private cmds: Command[] = [
     {
       id: 'perfetto.SetTimestampFormat',
-      name: 'Set timestamp and duration format',
+      name: 'Set timestamp format',
       callback:
           async () => {
             const options: PromptOption[] = [
@@ -217,22 +217,28 @@ export class App implements m.ClassComponent {
           },
     },
     {
-      id: 'perfetto.SetDurationPrecision',
-      name: 'Set duration precision',
+      id: 'perfetto.SetDurationFormat',
+      name: 'Set duration format',
       callback:
           async () => {
             const options: PromptOption[] = [
-              {key: DurationPrecision.Full, displayName: 'Full'},
+              {key: DurationFormat.Full, displayName: 'Full'},
               {
-                key: DurationPrecision.HumanReadable,
+                key: DurationFormat.HumanReadable,
                 displayName: 'Human readable',
+              },
+              {key: DurationFormat.Seconds, displayName: 'Seconds'},
+              {key: DurationFormat.Raw, displayName: 'Raw'},
+              {
+                key: DurationFormat.RawLocale,
+                displayName: 'Raw (with locale-specific formatting)',
               },
             ];
             const promptText = 'Select duration precision mode...';
 
             try {
               const result = await this.prompt(promptText, options);
-              setDurationPrecision(result as DurationPrecision);
+              setDurationFormat(result as DurationFormat);
               raf.scheduleFullRedraw();
             } catch {
               // Prompt was probably cancelled - do nothing.
