@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c450a0a7_1e1100bf",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T11:24:31Z",
+      "side": 1,
+      "message": "Why are we simply ignoring this? Is this not important?",
+      "range": {
+        "startLine": 3200,
+        "startChar": 0,
+        "endLine": 3202,
+        "endChar": 11
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9e8c0b_adc8b722",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T11:24:31Z",
+      "side": 1,
+      "message": "We should probably should probably use GetOrCreate instead.",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 11
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b73bc91_8e20be3c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T11:24:31Z",
+      "side": 1,
+      "message": "How spammy are these events? If this approximately as sched_switch, this is going to massively bloat the memory use of trace processor when you collect these events",
+      "range": {
+        "startLine": 3210,
+        "startChar": 75,
+        "endLine": 3215,
+        "endChar": 79
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a27456d_c6b65795",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T11:24:31Z",
+      "side": 1,
+      "message": "I\u0027m not convinced this should be on the default thread track. Are you sure we want  to just have the switch events as instants? It seems a weird way to represent this.",
+      "range": {
+        "startLine": 3217,
+        "startChar": 0,
+        "endLine": 3218,
+        "endChar": 72
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
