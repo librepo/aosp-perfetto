@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1494238f_0e16e957",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T21:21:14Z",
+      "side": 1,
+      "message": "Surely this should be removed now?",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "3e21d8aaf6d97d83f01c5472fb2df6b1bbbc7756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "006059bb_10f10617",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T21:21:14Z",
+      "side": 1,
+      "message": "As above?",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 3
+      },
+      "revId": "3e21d8aaf6d97d83f01c5472fb2df6b1bbbc7756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0c08d4c_7ed53ca9",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T21:21:14Z",
+      "side": 1,
+      "message": "As above?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "3e21d8aaf6d97d83f01c5472fb2df6b1bbbc7756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
