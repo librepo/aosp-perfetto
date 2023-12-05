@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16d45770_55b216d9",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 8
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-05T14:32:48Z",
+      "side": 1,
+      "message": "actually seems like I might need to add support for this",
+      "range": {
+        "startLine": 988,
+        "startChar": 2,
+        "endLine": 988,
+        "endChar": 36
+      },
+      "revId": "f635c5247ed275e9f1a8e5f2d2b81df15f2dad1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
