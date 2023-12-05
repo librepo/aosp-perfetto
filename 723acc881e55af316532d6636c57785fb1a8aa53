@@ -22,6 +22,30 @@
       },
       "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d0bae74_ce32c519",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 13472,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T14:51:04Z",
+      "side": 1,
+      "message": "Why is it producing both jars? I thought your command below will mean only one jar should be generated (the top level one).",
+      "parentUuid": "1d9f88aa_89100173",
+      "range": {
+        "startLine": 13472,
+        "startChar": 11,
+        "endLine": 13472,
+        "endChar": 43
+      },
+      "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
