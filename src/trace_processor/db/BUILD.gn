@@ -44,7 +44,6 @@ source_set("db") {
     "../util:glob",
     "../util:regex",
     "../util:util",
-    "overlays",
     "storage",
   ]
 }
@@ -69,8 +68,6 @@ perfetto_unittest_source_set("unittests") {
     "../../../gn:gtest_and_gmock",
     "../../base",
     "../tables",
-    "../views",
-    "overlays",
     "storage",
   ]
 }
