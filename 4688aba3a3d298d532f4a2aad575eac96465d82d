@@ -52,6 +52,24 @@
       "parentUuid": "be5e0381_b702434c",
       "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79a68eb4_a0c4c8de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-05T09:17:03Z",
+      "side": 1,
+      "message": "Sorry for the confusion, this way of building proto should be fine. The only problem is that we\u0027re using as `srcs` the \"merged proto\", which, as Lalit recalled, caused us problems in the past.\n\nThe merged proto is \"protos/perfetto/trace/perfetto_trace.proto\", a single proto file that contains all the other protos merged together and it\u0027s checked in the source tree.\n\nIf we could instead list as srcs the non-merged proto files (protos/perfetto/trace/trace_packet.proto, protos/perfetto/trace/android/surfaceflinger_common.proto, ...), it would be better.",
+      "parentUuid": "3db057cb_f5d8115d",
+      "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
