@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f26159_defecfea",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-05T17:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2de0ef29_146d4375",
+      "range": {
+        "startLine": 3200,
+        "startChar": 0,
+        "endLine": 3202,
+        "endChar": 11
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed9e8c0b_adc8b722",
@@ -143,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c0be83_c0a933af",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-05T17:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8243aee4_5eed5769",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 11
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b73bc91_8e20be3c",
@@ -204,6 +252,30 @@
       "side": 1,
       "message": "If this is the same overhead as sched_switch I don\u0027t think this solution will fly (from either a collection or a trace processing perspective).\n\nsched_switch has special casing on the collection side (e.g. compact_sched which does interning, drops unnecessary fields, compression) and processing side (a dedicated table for storing the events, a lot of custom code in both trace processor and the UI for visualizing them).\n\nIf we were to add this, this needs significant care and design work to ensure it doesn\u0027t regress performance everywhere.",
       "parentUuid": "3542a7d4_52087725",
+      "range": {
+        "startLine": 3210,
+        "startChar": 75,
+        "endLine": 3215,
+        "endChar": 79
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd100bea_5913d329",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-05T17:04:42Z",
+      "side": 1,
+      "message": "\u003eIf we were to add this, this needs significant care and design work to ensure it doesn\u0027t regress \u003eperformance everywhere.\n\nDo you mean on device performance or perfetto web ui performance?  I did test the patch with Speedometer2.1 and no performance regressions observed.\n\nThis patch aims to simplify profiling by providing a visual representation of a specific ftrace event.\nEven without this patch, user still can find the data from perf trace counter ftrace events from ftrace event tracker group.",
+      "parentUuid": "e62e4bfc_2aac1998",
       "range": {
         "startLine": 3210,
         "startChar": 75,
