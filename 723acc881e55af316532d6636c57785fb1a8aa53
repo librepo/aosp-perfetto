@@ -70,6 +70,30 @@
       },
       "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "591edfea_0545b109",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 13472,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T15:29:21Z",
+      "side": 1,
+      "message": "But isn\u0027t this back to where we were at the start with the merged proto? I don\u0027t understand how this is different. I think we need Daniele here to figure out what the right thing here is actually.",
+      "parentUuid": "8313ac28_b61aba74",
+      "range": {
+        "startLine": 13472,
+        "startChar": 11,
+        "endLine": 13472,
+        "endChar": 43
+      },
+      "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
