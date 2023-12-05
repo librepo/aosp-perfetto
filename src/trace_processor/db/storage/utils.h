@@ -16,7 +16,9 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/storage/types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -81,6 +83,51 @@ void IndexSearchWithComparator(ValType val,
   for (uint32_t i = 0; i < back_elements; ++i, ++cur_idx) {
     builder.Append(comparator(*(data_ptr + *cur_idx), val));
   }
+}
+
+static bool DoubleSqlValIsUint32_t(double_t val) {
+  return std::equal_to<double_t>()(
+      val, static_cast<double_t>(static_cast<uint32_t>(val)));
+}
+
+inline SearchValidationResult IntColumnToDouble(SqlValue* sql_val,
+                                                FilterOp* op) {
+  if (DoubleSqlValIsUint32_t(sql_val->AsDouble())) {
+    // If double is the same as uint32_t, we should just "cast" the |sql_val|
+    // to be treated as long.
+    sql_val->long_value = static_cast<int64_t>(sql_val->AsDouble());
+    sql_val->type = SqlValue::kLong;
+  } else {
+    // Logic for when the value is a real double.
+    switch (*op) {
+      case FilterOp::kEq:
+        // We know no Id is a double, so we should return no data.
+        return SearchValidationResult::kNoData;
+      case FilterOp::kNe:
+        // We know no Id is a double, so we should return all the data.
+        return SearchValidationResult::kAllData;
+      case FilterOp::kLt:
+      case FilterOp::kLe:
+        // kLt with double is the same as kLe of `floor(double)`.
+        sql_val->long_value = static_cast<int64_t>(sql_val->AsDouble());
+        sql_val->type = SqlValue::kLong;
+        *op = FilterOp::kLe;
+        break;
+      case FilterOp::kGt:
+      case FilterOp::kGe:
+        // kGt with double is the same as kGe of `ceil(double)`.
+        sql_val->long_value = static_cast<int64_t>(sql_val->AsDouble() + 1);
+        sql_val->type = SqlValue::kLong;
+        *op = FilterOp::kGe;
+        break;
+      case FilterOp::kIsNotNull:
+      case FilterOp::kIsNull:
+      case FilterOp::kGlob:
+      case FilterOp::kRegex:
+        PERFETTO_FATAL("Invalid filter operation");
+    }
+  }
+  return SearchValidationResult::kOk;
 }
 
 }  // namespace utils
