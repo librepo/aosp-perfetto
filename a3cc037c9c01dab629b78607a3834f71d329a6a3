@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31eb155f_06424563",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T13:01:38Z",
+      "side": 1,
+      "message": "nit: can you reword this TODO to match the new state of affairs?",
+      "range": {
+        "startLine": 956,
+        "startChar": 45,
+        "endLine": 959,
+        "endChar": 45
+      },
+      "revId": "a3cc037c9c01dab629b78607a3834f71d329a6a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
