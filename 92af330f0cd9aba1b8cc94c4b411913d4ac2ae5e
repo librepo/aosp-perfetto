@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4cf661e_9793cea9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3202,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-05T14:22:29Z",
+      "side": 1,
+      "message": "The purpose of this patch is to provide a straightforward approach to check per thread IPC (collected from ARM AMU counter) on perfetto. pid 0 is swapper when it is running, cpu core will enter idle mode. I\u0027m unsure if the AMU counter remains functional when a CPU core enters CState2 so I suggest disregarding it for better accuracy.",
+      "parentUuid": "c450a0a7_1e1100bf",
+      "range": {
+        "startLine": 3200,
+        "startChar": 0,
+        "endLine": 3202,
+        "endChar": 11
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed9e8c0b_adc8b722",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T11:24:31Z",
       "side": 1,
       "message": "We should probably should probably use GetOrCreate instead.",
+      "range": {
+        "startLine": 3203,
+        "startChar": 0,
+        "endLine": 3208,
+        "endChar": 11
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5010083c_aa1f4ed4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3208,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-05T14:22:29Z",
+      "side": 1,
+      "message": "During trace recording, some threads\u0027 initial states might not be fully captured. The perf trace counter prints AMU data for the current task before switching to the next. I expected user can find corrsponding running thrad_state when check the ipc data so I would like to keep this.",
+      "parentUuid": "ed9e8c0b_adc8b722",
       "range": {
         "startLine": 3203,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3542a7d4_52087725",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-05T14:22:29Z",
+      "side": 1,
+      "message": "\u003e How spammy are these events?\nSame as sched_switch. \n\n\u003e If this approximately as sched_switch, this is going to massively bloat the memory use of  trace processor when you collect these events\n\nMy test results show a 30% increase in trace size with perf_trace_counters but I have no idea how it impact memory usage.  Should I remove this and fetch those amu counter data from raw directly?",
+      "parentUuid": "9b73bc91_8e20be3c",
+      "range": {
+        "startLine": 3210,
+        "startChar": 75,
+        "endLine": 3215,
+        "endChar": 79
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a27456d_c6b65795",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 3
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-05T11:24:31Z",
       "side": 1,
       "message": "I\u0027m not convinced this should be on the default thread track. Are you sure we want  to just have the switch events as instants? It seems a weird way to represent this.",
+      "range": {
+        "startLine": 3217,
+        "startChar": 0,
+        "endLine": 3218,
+        "endChar": 72
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec257df_856ebd56",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3218,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-05T14:22:29Z",
+      "side": 1,
+      "message": "My ideal solution would be integrating with sched slices and thread state slices. When users click on either slice, they can see the corresponding IPC, instructions, and cycles displayed on the bottom. But I need some time to learn how to this. Therefore, I choose a simple way that just add it thread task as instant.",
+      "parentUuid": "5a27456d_c6b65795",
       "range": {
         "startLine": 3217,
         "startChar": 0,
