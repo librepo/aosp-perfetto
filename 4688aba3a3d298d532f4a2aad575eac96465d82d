@@ -70,6 +70,24 @@
       "parentUuid": "3db057cb_f5d8115d",
       "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8eb66f40_24f75a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-05T13:00:50Z",
+      "side": 1,
+      "message": "Yeah using the non-merged proto files should work. We can do that. I\u0027ve made the changes to `gen_android_bp` to generate that.",
+      "parentUuid": "79a68eb4_a0c4c8de",
+      "revId": "4688aba3a3d298d532f4a2aad575eac96465d82d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
