@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11100d24_487c87ed",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T13:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1599a788_9ea5e3b7",
+      "range": {
+        "startLine": 254,
+        "startChar": 57,
+        "endLine": 254,
+        "endChar": 62
+      },
+      "revId": "9ef0d0ec3f8d9a8f229c175edd8670be8b8a876c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d76cab69_2633555b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T13:10:06Z",
       "side": 1,
       "message": "Maybe we can move the dcheck/check for string nullability inside this if?",
+      "range": {
+        "startLine": 381,
+        "startChar": 0,
+        "endLine": 384,
+        "endChar": 5
+      },
+      "revId": "9ef0d0ec3f8d9a8f229c175edd8670be8b8a876c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c7079b0_3e22666f",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-05T13:46:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d76cab69_2633555b",
       "range": {
         "startLine": 381,
         "startChar": 0,
