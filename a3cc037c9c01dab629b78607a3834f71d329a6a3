@@ -22,6 +22,30 @@
       },
       "revId": "a3cc037c9c01dab629b78607a3834f71d329a6a3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66a307fe_130dc8cd",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 3
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-05T13:23:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31eb155f_06424563",
+      "range": {
+        "startLine": 956,
+        "startChar": 45,
+        "endLine": 959,
+        "endChar": 45
+      },
+      "revId": "a3cc037c9c01dab629b78607a3834f71d329a6a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
