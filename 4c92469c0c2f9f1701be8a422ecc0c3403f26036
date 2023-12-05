@@ -22,6 +22,30 @@
       },
       "revId": "4c92469c0c2f9f1701be8a422ecc0c3403f26036",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b51b43e_93baab84",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-05T14:46:25Z",
+      "side": 0,
+      "message": "This is a private method, which I don\u0027t think should have this type of metatracing. I moved this into the outer scope Search",
+      "parentUuid": "1b4a7d3c_1a6dd9c8",
+      "range": {
+        "startLine": 230,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 9
+      },
+      "revId": "4c92469c0c2f9f1701be8a422ecc0c3403f26036",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

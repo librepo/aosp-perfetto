@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10656124_d9ae891e",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-05T14:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d5eafa_cb417a69",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 71
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd851fee_852f1823",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-04T12:09:25Z",
       "side": 1,
       "message": "Should we have a \"ValidateConstraint\" function on Storage to make it easier to verify that a constraint is valid for a particular implementation of storage?",
+      "range": {
+        "startLine": 33,
+        "startChar": 39,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef914372_91dbc408",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-05T14:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd851fee_852f1823",
       "range": {
         "startLine": 33,
         "startChar": 39,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d839c0_0673c314",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-05T14:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230a928c_c22025a7",
+      "range": {
+        "startLine": 41,
+        "startChar": 21,
+        "endLine": 45,
+        "endChar": 19
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "022a9c95_08cf6a2e",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-04T12:09:25Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 53,
+        "startChar": 27,
+        "endLine": 57,
+        "endChar": 19
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f32a7fd4_8cf7ba01",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-05T14:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022a9c95_08cf6a2e",
       "range": {
         "startLine": 53,
         "startChar": 27,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55005927_6f1bc310",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-05T14:46:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afc42861_4e93d196",
+      "range": {
+        "startLine": 169,
+        "startChar": 61,
+        "endLine": 169,
+        "endChar": 73
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fc94426_669279aa",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-04T12:09:25Z",
       "side": 1,
       "message": "This logic doesn\u0027t make sense to me. Are you sure that you want this?",
+      "range": {
+        "startLine": 179,
+        "startChar": 31,
+        "endLine": 181,
+        "endChar": 71
+      },
+      "revId": "d750035eb01adccc8c460c54746577723bbd0026",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4177215a_4c330835",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-05T14:46:25Z",
+      "side": 1,
+      "message": "I rephrased it and moved it into Validate function, but yeah, we need to validate somewhere that sql_val is either a string or null. None other make any sense.",
+      "parentUuid": "0fc94426_669279aa",
       "range": {
         "startLine": 179,
         "startChar": 31,
