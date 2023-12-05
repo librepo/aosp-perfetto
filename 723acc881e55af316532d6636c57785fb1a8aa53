@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d9f88aa_89100173",
+        "filename": "Android.bp",
+        "patchSetId": 10
+      },
+      "lineNbr": 13472,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-05T14:48:52Z",
+      "side": 1,
+      "message": "when used in framework causing the following error:\n```\n\"perfetto/protos/SystemInfo.java\" found in both \n\"./out/.intermediates/external/perfetto/perfetto_trace_javastream_protos/gen/gensrcs/external/perfetto/protos/perfetto/config/system_info/system_info.srcjar\" and \n\"./out/.intermediates/external/perfetto/perfetto_trace_javastream_protos/gen/gensrcs/external/perfetto/protos/perfetto/trace/system_info.srcjar\"\n```",
+      "range": {
+        "startLine": 13472,
+        "startChar": 11,
+        "endLine": 13472,
+        "endChar": 43
+      },
+      "revId": "723acc881e55af316532d6636c57785fb1a8aa53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
