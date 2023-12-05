@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c05e468_85ecdbe9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "Hm, do we really need to do \u0027FULL OUTER JOIN\u0027 here (or would a regular JOIN be enough)?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8d2560_bb867417",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "nit: it\u0027s not a chrome process id, just a regular upid.",
+      "range": {
+        "startLine": 6,
+        "startChar": 28,
+        "endLine": 6,
+        "endChar": 45
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b4b4ec2_a277f4a4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "Could we filter by the process name directly here?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb080530_1374288e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "We already have `chrome_processes` — could we move it to stdlib and use it here?\n(the current logic feels really convoluted for what it\u0027s trying to do)\n\n(a follow-up is fine)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1468931c_9557e620",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "Maybe it\u0027ll be worth highlighting this in the function name, i.e. `internal_get_renderer_upid_for_event_latency`?",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d7cd8a_dcbb5ddc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "nit: Could we use `process_slice` here?",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 44
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47d31a80_eb119397",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "nit: `internal_get_process_id` is a bit too generic and is likely to conflict with another helper in another sql file sooner or later (but probably sooner).\n\n`get_processes_by_type_for_event_latency`?",
+      "range": {
+        "startLine": 103,
+        "startChar": 25,
+        "endLine": 103,
+        "endChar": 48
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c94cd4_60aa9685",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "undefined?",
+      "range": {
+        "startLine": 64,
+        "startChar": 30,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "641fdccc_90b9feaa",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "We don\u0027t load the threads in the EventLatency details itself anymore, right?",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46f523e_027353a1",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "Here and elsewhere: `\u003d\u003d\u003d` (because JavaScript).",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2cc4ca_f2d6a5c9",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "Could we make `this.topEventLatencyId` itself to always be the correct type?",
+      "range": {
+        "startLine": 143,
+        "startChar": 21,
+        "endLine": 143,
+        "endChar": 33
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c75c56f_20b28aa8",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "We should not store vnodes across frames in storage (e.g. in data): instead, we should store the raw data (e.g. strings) and generate the widgets inside widgetColumn callbacks.",
+      "range": {
+        "startLine": 188,
+        "startChar": 18,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e136a3e_9023b723",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-05T07:40:24Z",
+      "side": 1,
+      "message": "That\u0027s smart :).\n\nHowever, it would probably be simpler to just select all tracks matching a given utid.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
