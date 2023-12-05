@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808b2da8_0894f3c1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_map.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "A regular join doesn\u0027t quite work, but it looks like a LEFT JOIN will suffice/do the same thing as the full outer join. I essentially want to include all of the rows from each table.",
+      "parentUuid": "7c05e468_85ecdbe9",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 15
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f8d2560_bb867417",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T07:40:24Z",
       "side": 1,
       "message": "nit: it\u0027s not a chrome process id, just a regular upid.",
+      "range": {
+        "startLine": 6,
+        "startChar": 28,
+        "endLine": 6,
+        "endChar": 45
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12e2bdc2_7ee5746f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8d2560_bb867417",
       "range": {
         "startLine": 6,
         "startChar": 28,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b604ee9_62499206",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b4b4ec2_a277f4a4",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb080530_1374288e",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-05T07:40:24Z",
       "side": 1,
       "message": "We already have `chrome_processes` — could we move it to stdlib and use it here?\n(the current logic feels really convoluted for what it\u0027s trying to do)\n\n(a follow-up is fine)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 53
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598cb8ef_4fa0049e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Happy to do this in a follow up, since this will involve moving this from metrics into stdlib (presumably adding it to Chromium first, then removing from metrics?).",
+      "parentUuid": "fb080530_1374288e",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "900dbb07_196d08c8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1468931c_9557e620",
+      "range": {
+        "startLine": 87,
+        "startChar": 16,
+        "endLine": 87,
+        "endChar": 45
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d7cd8a_dcbb5ddc",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-05T07:40:24Z",
       "side": 1,
       "message": "nit: Could we use `process_slice` here?",
+      "range": {
+        "startLine": 96,
+        "startChar": 5,
+        "endLine": 97,
+        "endChar": 44
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c80b5d9_5d3438d1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d7cd8a_dcbb5ddc",
       "range": {
         "startLine": 96,
         "startChar": 5,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a27ef4da_b39e5527",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/chrome/scroll_jank/scroll_jank_cause_utils.sql",
+        "patchSetId": 36
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47d31a80_eb119397",
+      "range": {
+        "startLine": 103,
+        "startChar": 25,
+        "endLine": 103,
+        "endChar": 48
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1c94cd4_60aa9685",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-12-05T07:40:24Z",
       "side": 1,
       "message": "undefined?",
+      "range": {
+        "startLine": 64,
+        "startChar": 30,
+        "endLine": 64,
+        "endChar": 32
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c1d6e93_cc5df9c6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1c94cd4_60aa9685",
       "range": {
         "startLine": 64,
         "startChar": 30,
@@ -231,6 +423,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a2beba_ae68c274",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "We only do if the EventLatency is jank - this is a logical flow from the frame presentation delay slice, where it allows the user to jump to the janky top-level latency or the cause/sub-cause of jank.",
+      "parentUuid": "641fdccc_90b9feaa",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c31483_9621e1e6",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46f523e_027353a1",
+      "range": {
+        "startLine": 140,
+        "startChar": 31,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f2cc4ca_f2d6a5c9",
@@ -244,6 +484,30 @@
       "writtenOn": "2023-12-05T07:40:24Z",
       "side": 1,
       "message": "Could we make `this.topEventLatencyId` itself to always be the correct type?",
+      "range": {
+        "startLine": 143,
+        "startChar": 21,
+        "endLine": 143,
+        "endChar": 33
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7029d5_b213fc8d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2cc4ca_f2d6a5c9",
       "range": {
         "startLine": 143,
         "startChar": 21,
@@ -277,6 +541,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98024037_5560c108",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c75c56f_20b28aa8",
+      "range": {
+        "startLine": 188,
+        "startChar": 18,
+        "endLine": 188,
+        "endChar": 25
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e136a3e_9023b723",
@@ -290,6 +578,30 @@
       "writtenOn": "2023-12-05T07:40:24Z",
       "side": 1,
       "message": "That\u0027s smart :).\n\nHowever, it would probably be simpler to just select all tracks matching a given utid.",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 0
+      },
+      "revId": "eabb89dd5bf0a46f2c2fa62aa9a5aef6a346f37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4220a7a5_322b1f75",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_cause_link_utils.ts",
+        "patchSetId": 36
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-05T10:34:13Z",
+      "side": 1,
+      "message": "Done, thanks!\n\nFor documentation: Stephen initially requested removing the ATrace tracks if possible, but we also discussed selecting all of the tracks if this wasn\u0027t possible or too convoluted an implementation. Earlier iterations of this patch included this simpler functionality, and I have reverted to that accordingly.",
+      "parentUuid": "7e136a3e_9023b723",
       "range": {
         "startLine": 135,
         "startChar": 0,
