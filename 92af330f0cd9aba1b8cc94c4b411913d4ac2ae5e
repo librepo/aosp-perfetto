@@ -312,6 +312,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75560552_fac266b8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-06T04:07:57Z",
+      "side": 1,
+      "message": "a) cause OOMs on traces much smaller than without this event being collected because of the inefficient way we are encoding the events.\n\nMost of sched ftrace event have this concern so we don\u0027t have plan to enable them on field traces. he concern is beyond the scope of this patch since this patch just try to visualize perf trace counter events. T We can discuss how to improve this sched events in other bugs.    \n\nb) cause all queries on the slice table to be significantly slower as we now have O(sched switch) more events in the table.\n\nany suggestion to improve this?",
+      "parentUuid": "b071cab9_b0d9abce",
+      "range": {
+        "startLine": 3210,
+        "startChar": 75,
+        "endLine": 3215,
+        "endChar": 79
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a27456d_c6b65795",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 3
