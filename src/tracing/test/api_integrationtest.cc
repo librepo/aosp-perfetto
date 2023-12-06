@@ -270,6 +270,26 @@ Cleanup<Func> MakeCleanup(Func f) {
 
 class CustomDataSource : public perfetto::DataSource<CustomDataSource> {};
 
+class StallDataSource : public perfetto::DataSource<StallDataSource> {
+ public:
+  constexpr static perfetto::BufferExhaustedPolicy kBufferExhaustedPolicy =
+    perfetto::BufferExhaustedPolicy::kStall;
+  void OnStart(const perfetto::DataSourceBase::StartArgs&) override {
+    std::thread t([](){
+      Trace([&](StallDataSource::TraceContext context){
+        PERFETTO_LOG("I AM TRACING");
+        auto packet = context.NewTracePacket();
+        packet->set_timestamp(0);
+        packet->set_timestamp_clock_id(perfetto::protos::pbzero::BUILTIN_CLOCK_MONOTONIC);
+        auto* snapshotProto = packet->set_for_testing();
+        auto data = std::string(100000000, '\n');
+        snapshotProto->AppendRawProtoBytes(data.data(), data.size());
+      });
+    });
+    t.join();
+  }
+};
+
 class MockDataSource;
 
 // We can't easily use gmock here because instances of data sources are lazily
@@ -750,6 +770,11 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
       dsd.set_name("CustomDataSource");
       CustomDataSource::Register(dsd);
     }
+    {
+      perfetto::DataSourceDescriptor dsd;
+      dsd.set_name("StallDataSource");
+      StallDataSource::Register(dsd);
+    }
     perfetto::TrackEvent::Register();
 
     // Make sure our data source always has a valid handle.
@@ -769,6 +794,8 @@ class PerfettoApiTest : public ::testing::TestWithParam<perfetto::BackendType> {
     sessions_.clear();
     perfetto::test::TracingMuxerImplInternalsForTest::
         ClearDataSourceTlsStateOnReset<MockDataSource>();
+    perfetto::test::TracingMuxerImplInternalsForTest::
+        ClearDataSourceTlsStateOnReset<StallDataSource>();
     perfetto::test::TracingMuxerImplInternalsForTest::
         ClearDataSourceTlsStateOnReset<CustomDataSource>();
     perfetto::test::TracingMuxerImplInternalsForTest::
@@ -4604,6 +4631,37 @@ TEST_P(PerfettoApiTest, CustomDataSource) {
   EXPECT_TRUE(found_for_testing);
 }
 
+TEST_P(PerfettoApiTest, StallDataSource) {
+  perfetto::TraceConfig cfg;
+  cfg.add_buffers()->set_size_kb(1024);
+  auto* ds_cfg = cfg.add_data_sources()->mutable_config();
+  ds_cfg->set_name("StallDataSource");
+  auto* tracing_session = NewTrace(cfg);
+  tracing_session->get()->StartBlocking();
+  StallDataSource::Trace([](StallDataSource::TraceContext ctx) {
+    auto packet = ctx.NewTracePacket();
+    packet->set_timestamp(4200000);
+    packet->set_for_testing()->set_str("Test String");
+  });
+  StallDataSource::Trace(
+      [](StallDataSource::TraceContext ctx) { ctx.Flush(); });
+
+  tracing_session->get()->StopBlocking();
+  auto bytes = tracing_session->get()->ReadTraceBlocking();
+  perfetto::protos::gen::Trace parsed_trace;
+  EXPECT_TRUE(parsed_trace.ParseFromArray(bytes.data(), bytes.size()));
+  bool found_for_testing = false;
+  for (auto& packet : parsed_trace.packet()) {
+    if (packet.has_for_testing()) {
+      EXPECT_FALSE(found_for_testing);
+      found_for_testing = true;
+      EXPECT_EQ(4200000u, packet.timestamp());
+      EXPECT_EQ("Test String", packet.for_testing().str());
+    }
+  }
+  EXPECT_TRUE(found_for_testing);
+}
+
 TEST_P(PerfettoApiTest, QueryServiceState) {
   class QueryTestDataSource : public perfetto::DataSource<QueryTestDataSource> {
   };
@@ -7034,12 +7092,14 @@ INSTANTIATE_TEST_SUITE_P(PerfettoStartupTracingApiTest,
 }  // namespace
 
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
+PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(StallDataSource);
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource);
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource2);
 PERFETTO_DECLARE_DATA_SOURCE_STATIC_MEMBERS(TestIncrementalDataSource,
                                             TestIncrementalDataSourceTraits);
 
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(CustomDataSource);
+PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(StallDataSource);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(MockDataSource2);
 PERFETTO_DEFINE_DATA_SOURCE_STATIC_MEMBERS(TestIncrementalDataSource,
