@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "739e9605_508da27b",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T16:53:04Z",
+      "side": 1,
+      "message": "I didn\u0027t move it outside of storage in this CL",
+      "parentUuid": "1494238f_0e16e957",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "3e21d8aaf6d97d83f01c5472fb2df6b1bbbc7756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "006059bb_10f10617",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58aa23ca_abb84bb8",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T16:53:04Z",
+      "side": 1,
+      "message": "Not moved outside of here yet.",
+      "parentUuid": "006059bb_10f10617",
+      "range": {
+        "startLine": 312,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 3
+      },
+      "revId": "3e21d8aaf6d97d83f01c5472fb2df6b1bbbc7756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c0c08d4c_7ed53ca9",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-05T21:21:14Z",
       "side": 1,
       "message": "As above?",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "3e21d8aaf6d97d83f01c5472fb2df6b1bbbc7756",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b289fcc_416e2db0",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T16:53:04Z",
+      "side": 1,
+      "message": "Not moved outside of storage yet.",
+      "parentUuid": "c0c08d4c_7ed53ca9",
       "range": {
         "startLine": 140,
         "startChar": 0,
