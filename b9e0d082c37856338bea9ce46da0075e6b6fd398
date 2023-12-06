@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e0df29_b01bce52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "Could you please add benchmark results?",
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc92455_750e1eac",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "storage. Or col, but then we need to think conceptually about what this new thingy is.",
+      "range": {
+        "startLine": 75,
+        "startChar": 57,
+        "endLine": 75,
+        "endChar": 60
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ee6b27b_0fec2b9d",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "Do you remember why IndexSearch was not taking simply the ptr to the std::vector\u003cuint32_t\u003e?",
+      "range": {
+        "startLine": 108,
+        "startChar": 48,
+        "endLine": 108,
+        "endChar": 59
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20e4dfdb_014f3cb6",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "`matched`, as there is no longer need to differentiate between storage and not.",
+      "range": {
+        "startLine": 108,
+        "startChar": 19,
+        "endLine": 108,
+        "endChar": 37
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8acc5714_a841b2ae",
+        "filename": "src/trace_processor/db/query_executor_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 54
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12afcccb_0c7db2a6",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "Maybe we should also add the sql_val, op and in, or is it too spammy?",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 75
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ecfae8a_89b57f83",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "min_index, max_index",
+      "range": {
+        "startLine": 50,
+        "startChar": 14,
+        "endLine": 50,
+        "endChar": 17
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3018bd05_7fc2ca6b",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "why not (const uint32_t\u0026 i : arrangement)? Here and below",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dc2df5a_48f83529",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "we already know the max arrangement, so maybe it would be worth to do a shortcut if `max \u003c storage_bitvector.size()`?",
+      "range": {
+        "startLine": 64,
+        "startChar": 21,
+        "endLine": 64,
+        "endChar": 62
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a97d63df_89bc4a54",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 80
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f99599d5_5f0f8b14",
+        "filename": "src/trace_processor/db/storage/null_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "Please add a comment",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 35
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8d9289_da157119",
+        "filename": "src/trace_processor/db/storage/selector_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "as above?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 72
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2236c79_1eb59655",
+        "filename": "src/trace_processor/db/storage/selector_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "start_index, end_index",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2406d4b_1f1f3188",
+        "filename": "src/trace_processor/db/storage/selector_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "We don\u0027t have a function to optimise it?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e662f28_499b5e6e",
+        "filename": "src/trace_processor/db/storage/selector_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "same as above",
+      "range": {
+        "startLine": 72,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 77
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0343acb_f072a229",
+        "filename": "src/trace_processor/db/storage/selector_storage.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-06T13:02:31Z",
+      "side": 1,
+      "message": "Please add a comment",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 40
+      },
+      "revId": "b9e0d082c37856338bea9ce46da0075e6b6fd398",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
