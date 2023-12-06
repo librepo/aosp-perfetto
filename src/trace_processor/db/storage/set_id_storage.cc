@@ -80,8 +80,8 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
     RowMap::Range eq_range =
         BinarySearchIntrinsic(FilterOp::kEq, sql_val, range);
     BitVector bv(eq_range.start, true);
-    bv.Resize(eq_range.end);
-    bv.Resize(std::min(range.end - 1, eq_range.end), true);
+    bv.Resize(eq_range.end, false);
+    bv.Resize(range.end, true);
     return RangeOrBitVector(std::move(bv));
   }
   return RangeOrBitVector(BinarySearchIntrinsic(op, sql_val, range));
@@ -102,7 +102,7 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
   // Validate sql_val
   if (PERFETTO_UNLIKELY(sql_val.is_null())) {
     if (op == FilterOp::kIsNotNull) {
-      return RangeOrBitVector(Range(indices_count, true));
+      return RangeOrBitVector(Range(0, indices_count));
     }
     return RangeOrBitVector(Range());
   }
@@ -110,7 +110,7 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
   if (PERFETTO_UNLIKELY(sql_val.AsLong() >
                         std::numeric_limits<uint32_t>::max())) {
     if (op == FilterOp::kLe || op == FilterOp::kLt) {
-      return RangeOrBitVector(Range(indices_count, true));
+      return RangeOrBitVector(Range(0, indices_count));
     }
     return RangeOrBitVector(Range());
   }
@@ -118,7 +118,7 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
   if (PERFETTO_UNLIKELY(sql_val.AsLong() <
                         std::numeric_limits<uint32_t>::min())) {
     if (op == FilterOp::kGe || op == FilterOp::kGt) {
-      return RangeOrBitVector(Range(indices_count, true));
+      return RangeOrBitVector(Range(0, indices_count));
     }
     return RangeOrBitVector(Range());
   }
