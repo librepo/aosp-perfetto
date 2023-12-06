@@ -53,17 +53,12 @@ interface TrackGroupPanelInfo {
   height: number;
 }
 
-function hasTrackKey(obj: {}): obj is {trackKey: number} {
-  return (obj as {trackKey?: number}).trackKey !== undefined;
+function hasTrackState(obj: {}): obj is {trackState: TrackState} {
+  return (obj as {trackState?: unknown}).trackState !== undefined;
 }
 
 function hasTrackGroupId(obj: {}): obj is {trackGroupId: string} {
   return (obj as {trackGroupId?: string}).trackGroupId !== undefined;
-}
-
-function getTrackIds(track: TrackState): number[] {
-  const trackDesc = pluginManager.resolveTrackInfo(track.uri);
-  return trackDesc?.trackIds ?? [];
 }
 
 export class FlowEventsRendererArgs {
@@ -76,20 +71,12 @@ export class FlowEventsRendererArgs {
   }
 
   registerPanel(panel: PanelVNode, yStart: number, height: number) {
-    if (panel.state instanceof TrackPanel && hasTrackKey(panel.attrs)) {
-      const track = globals.state.tracks[panel.attrs.trackKey];
-      for (const trackId of getTrackIds(track)) {
-        this.trackIdToTrackPanel.set(trackId, {panel: panel.state, yStart});
-      }
-
-      // Register new "plugin track" ids
-      const trackState = globals.state.tracks[panel.attrs.trackKey];
-      if (trackState.uri) {
-        const trackInfo = pluginManager.resolveTrackInfo(trackState.uri);
-        if (trackInfo?.trackIds) {
-          for (const trackId of trackInfo.trackIds) {
-            this.trackIdToTrackPanel.set(trackId, {panel: panel.state, yStart});
-          }
+    if (panel.state instanceof TrackPanel && hasTrackState(panel.attrs)) {
+      const uri = panel.attrs.trackState.uri;
+      const trackInfo = pluginManager.resolveTrackInfo(uri);
+      if (trackInfo?.trackIds) {
+        for (const trackId of trackInfo.trackIds) {
+          this.trackIdToTrackPanel.set(trackId, {panel: panel.state, yStart});
         }
       }
     } else if (
@@ -153,7 +140,7 @@ export class FlowEventsRenderer {
       SliceRect|undefined {
     const {visibleTimeScale, visibleTimeSpan, windowSpan} =
         globals.frontendLocalState;
-    const trackPanel = args.trackIdToTrackPanel.get(point.trackId) ?.panel;
+    const trackPanel = args.trackIdToTrackPanel.get(point.trackId)?.panel;
     if (!trackPanel) {
       return undefined;
     }

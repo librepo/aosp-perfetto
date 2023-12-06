@@ -22,6 +22,7 @@ import {
   GenericSliceDetailsTabConfig,
   GenericSliceDetailsTabConfigBase,
 } from '../frontend/generic_slice_details_tab';
+import {globals} from '../frontend/globals';
 import {
   Aggregation,
   AggregationFunction,
@@ -162,6 +163,7 @@ export const StateActions = {
 
   openTraceFromFile(state: StateDraft, args: {file: File}): void {
     clearTraceState(state);
+    globals.resetTrackCache();
     const id = generateNextId(state);
     state.engine = {
       id,
@@ -172,6 +174,7 @@ export const StateActions = {
 
   openTraceFromBuffer(state: StateDraft, args: PostedTrace): void {
     clearTraceState(state);
+    globals.resetTrackCache();
     const id = generateNextId(state);
     state.engine = {
       id,
@@ -182,6 +185,7 @@ export const StateActions = {
 
   openTraceFromUrl(state: StateDraft, args: {url: string}): void {
     clearTraceState(state);
+    globals.resetTrackCache();
     const id = generateNextId(state);
     state.engine = {
       id,
@@ -192,6 +196,7 @@ export const StateActions = {
 
   openTraceFromHttpRpc(state: StateDraft, _args: {}): void {
     clearTraceState(state);
+    globals.resetTrackCache();
     const id = generateNextId(state);
     state.engine = {
       id,
