@@ -67,7 +67,7 @@ RangeOrBitVector ReconcileStorageResult(FilterOp op,
 
 }  // namespace
 
-Storage::SearchValidationResult NullStorage::ValidateSearchConstraints(
+SearchValidationResult NullStorage::ValidateSearchConstraints(
     SqlValue sql_val,
     FilterOp op) const {
   return storage_->ValidateSearchConstraints(sql_val, op);
