@@ -25,11 +25,6 @@
 #include "src/trace_processor/db/storage/types.h"
 
 namespace perfetto {
-
-namespace protos::pbzero {
-class SerializedColumn_Storage;
-}
-
 namespace trace_processor {
 namespace storage {
 
