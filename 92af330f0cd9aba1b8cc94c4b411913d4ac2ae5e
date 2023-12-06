@@ -336,6 +336,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4dd5e7f_18e8343c",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-06T11:31:51Z",
+      "side": 1,
+      "message": "The \"correct\" way to fix this problem would be to:\n1) define a different table for these events which, instead of using the args table, represents these args as columns\n2) parse the data into that table\n3) add a UI plugin to display the events in that table\n\nObviously this is a lot of overhead so on reflection I\u0027m inclined to consider this patch a bit more carefully.\n\nA final point though: in the UI, why is this not just a debug track added by querying the ftrace_event table? Given it\u0027s not doing anything too fancy, simply visualizing exactly what is in the ftrace_event table, seems a lot simpler approach.",
+      "parentUuid": "75560552_fac266b8",
+      "range": {
+        "startLine": 3210,
+        "startChar": 75,
+        "endLine": 3215,
+        "endChar": 79
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a27456d_c6b65795",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 3
