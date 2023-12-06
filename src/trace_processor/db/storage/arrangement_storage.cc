@@ -50,15 +50,15 @@ RangeOrBitVector ArrangementStorage::Search(FilterOp op,
                                               arrangement.begin() + in.end);
 
   auto storage_result = inner_->Search(op, sql_val, Range(*min, *max + 1));
-  BitVector::Builder builder(static_cast<uint32_t>(arrangement.size()));
+  BitVector::Builder builder(in.end, in.start);
   if (storage_result.IsRange()) {
     Range storage_range = std::move(storage_result).TakeIfRange();
-    for (uint32_t i = 0; i < arrangement.size(); ++i) {
+    for (uint32_t i = in.start; i < in.end; ++i) {
       builder.Append(storage_range.Contains(arrangement[i]));
     }
   } else {
     BitVector storage_bitvector = std::move(storage_result).TakeIfBitVector();
-    for (uint32_t i = 0; i < arrangement.size(); ++i) {
+    for (uint32_t i = in.start; i < in.end; ++i) {
       builder.Append(arrangement[i] < storage_bitvector.size() &&
                      storage_bitvector.IsSet(arrangement[i]));
     }
