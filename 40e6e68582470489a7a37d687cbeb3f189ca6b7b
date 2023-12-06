@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae7de60_addfedce",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-06T14:18:12Z",
+      "side": 1,
+      "message": "I suppose this is not required now, right?",
+      "revId": "40e6e68582470489a7a37d687cbeb3f189ca6b7b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
