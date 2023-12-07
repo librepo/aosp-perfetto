@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17dda9b1_88564c0b",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T16:45:52Z",
+      "side": 1,
+      "message": "There\u0027s some debate here over whether this should be in validate of the storages or should be here. I can see arguments in both directions but let\u0027s keep it here for now.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 0
+      },
+      "revId": "4c44e38d76b3a96b4acf3e04effb49feea2060b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
