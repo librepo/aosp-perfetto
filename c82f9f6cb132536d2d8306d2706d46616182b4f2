@@ -16,6 +16,98 @@
       "message": "PTAL thanks!",
       "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "421bdd6f_fd693b8b",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T16:52:13Z",
+      "side": 1,
+      "message": "Can you add some comments for this funtion? Those operations on bv are not trivial",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "187c6d47_4ef17638",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T16:52:13Z",
+      "side": 1,
+      "message": "Isn\u0027t it too defensive?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96da5cab_715cb90c",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T16:52:13Z",
+      "side": 1,
+      "message": "Isn\u0027t it too defensive?",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f8a99e_0c647c4f",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T16:52:13Z",
+      "side": 1,
+      "message": "comment",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
