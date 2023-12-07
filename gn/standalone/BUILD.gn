@@ -337,6 +337,13 @@ config("default") {
     }
   }
 
+  # Enable "lightweight" assertions in libc++ (e.g. bounds checking, empty
+  # optional dereferencing etc). This does *not* enable expensive iterator
+  # debugging.
+  if (is_debug) {
+    cflags += [ "-D_LIBCPP_ENABLE_ASSERTIONS=1" ]
+  }
+
   if (is_android) {
     asmflags += [ "--target=$android_abi_target" ]
     cflags += [
