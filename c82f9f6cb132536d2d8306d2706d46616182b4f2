@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b44dd0f_b9b63321",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "421bdd6f_fd693b8b",
+      "range": {
+        "startLine": 35,
+        "startChar": 35,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "187c6d47_4ef17638",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-07T16:52:13Z",
       "side": 1,
       "message": "Isn\u0027t it too defensive?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 51
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4788c01c_c7e5de79",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:11:35Z",
+      "side": 1,
+      "message": "If it was a CHECK I\u0027d agree: it\u0027s a DCHECK though which is perfectly valid to give us peace of mind that the API contract of IndexSearch is being met.",
+      "parentUuid": "187c6d47_4ef17638",
       "range": {
         "startLine": 88,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e8aabe_c60962c1",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:11:35Z",
+      "side": 1,
+      "message": "AS above.",
+      "parentUuid": "96da5cab_715cb90c",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 46
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32f8a99e_0c647c4f",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-07T16:52:13Z",
       "side": 1,
       "message": "comment",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 41
+      },
+      "revId": "c82f9f6cb132536d2d8306d2706d46616182b4f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9438455_66176a69",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:11:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32f8a99e_0c647c4f",
       "range": {
         "startLine": 30,
         "startChar": 0,
