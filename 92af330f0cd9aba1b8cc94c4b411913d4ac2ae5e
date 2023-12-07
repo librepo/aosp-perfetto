@@ -358,6 +358,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f7f84f8_90be050f",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3215,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2023-12-07T04:37:50Z",
+      "side": 1,
+      "message": "I\u0027ll create a new change for the UI plugin, and exclude the parser and UI part for this CL.",
+      "parentUuid": "e4dd5e7f_18e8343c",
+      "range": {
+        "startLine": 3210,
+        "startChar": 75,
+        "endLine": 3215,
+        "endChar": 79
+      },
+      "revId": "92af330f0cd9aba1b8cc94c4b411913d4ac2ae5e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a27456d_c6b65795",
