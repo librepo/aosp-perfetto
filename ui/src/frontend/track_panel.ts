@@ -22,6 +22,7 @@ import {Actions} from '../common/actions';
 import {raf} from '../core/raf_scheduler';
 import {SliceRect, Track, TrackTags} from '../public';
 
+import {checkerboard} from './checkerboard';
 import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
@@ -267,7 +268,7 @@ export class TrackContent implements m.ClassComponent<TrackContentAttrs> {
 
 interface TrackComponentAttrs {
   trackKey: string;
-  heightPx: number;
+  heightPx?: number;
   title: string;
   buttons?: m.Children;
   tags?: TrackTags;
@@ -283,7 +284,7 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
         '.track',
         {
           style: {
-            height: `${Math.max(18, attrs.heightPx)}px`,
+            height: `${Math.max(18, attrs.heightPx ?? 0)}px`,
           },
           id: 'track_' + attrs.trackKey,
         },
@@ -364,7 +365,10 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
         track,
       });
     } else {
-      return m('div', 'No such track');
+      return m(TrackComponent, {
+        trackKey: attrs.trackKey,
+        title: attrs.title,
+      });
     }
   }
 
@@ -406,6 +410,8 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
     ctx.translate(TRACK_SHELL_WIDTH, 0);
     if (this.track !== undefined) {
       this.track.render(ctx);
+    } else {
+      checkerboard(ctx, size.height, 0, size.width - TRACK_SHELL_WIDTH);
     }
     ctx.restore();
 
