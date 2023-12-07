@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51dd3ac1_69b4da34",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9147dbc1_05352414",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73a86c4b_94f647f8",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-07T15:13:27Z",
       "side": 1,
       "message": "Why not optional/status?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ebd7466_e1503cf4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:15:32Z",
+      "side": 1,
+      "message": "For performance, this code gets called O(millions) of times so needs to be very fast.",
+      "parentUuid": "73a86c4b_94f647f8",
       "range": {
         "startLine": 59,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddcd78eb_ac506b6d",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7b01b3c_237482cc",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff8f35d5_e06a3c14",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-07T15:13:27Z",
       "side": 1,
       "message": "constexpr?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09219983_9c392dcb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T19:15:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff8f35d5_e06a3c14",
       "range": {
         "startLine": 82,
         "startChar": 2,
