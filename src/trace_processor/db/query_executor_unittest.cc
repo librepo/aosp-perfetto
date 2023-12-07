@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/db/query_executor.h"
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/storage/arrangement_storage.h"
 #include "src/trace_processor/db/storage/fake_storage.h"
 #include "src/trace_processor/db/storage/id_storage.h"
@@ -265,6 +266,18 @@ TEST(QueryExecutor, ArrangementStorageIndex) {
   QueryExecutor::IndexedColumnFilterForTesting(c, storage, &rm);
 
   ASSERT_THAT(rm.GetAllIndices(), ElementsAre(0u, 4u));
+}
+
+TEST(QueryExecutor, MismatchedTypeNullWithOtherOperations) {
+  std::vector<int64_t> storage_data{0, 1, 2, 3, 0, 1, 2, 3};
+  storage::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
+
+  // Filter.
+  Constraint c{0, FilterOp::kGe, SqlValue()};
+  QueryExecutor exec({&storage}, 6);
+  RowMap res = exec.Filter({c});
+
+  ASSERT_TRUE(res.empty());
 }
 
 TEST(QueryExecutor, SingleConstraintWithNullAndSelector) {
