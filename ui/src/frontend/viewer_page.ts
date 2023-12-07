@@ -19,6 +19,7 @@ import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
+import {Track, TrackTags} from '../public';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {DetailsPanel} from './details_panel';
@@ -221,26 +222,46 @@ class TraceViewer implements m.ClassComponent {
     });
   }
 
-  onupdate() {
-    // We know all tracks will have been resolved at this point.
-    // I.e. all the view() functions of all our children will have been called.
-    globals.trackCache.flushOldTracks();
-  }
-
   onremove() {
     window.removeEventListener('resize', this.onResize);
     if (this.zoomContent) this.zoomContent.dispose();
   }
 
-  view() {
-    const scrollingPanels: AnyAttrsVnode[] = globals.state.scrollingTracks.map(
-        (key) => m(TrackPanel, {key, trackKey: key, selectable: true}));
+  view(): m.Children {
+    const scrollingTracks = globals.state.scrollingTracks;
+    const scrollingPanels = scrollingTracks.map((trackKey): AnyAttrsVnode => {
+      const {title, tags, track, trackIds} = getTrack(trackKey);
+      return m(TrackPanel, {
+        key: trackKey,
+        trackKey,
+        title,
+        track,
+        tags,
+        trackIds,
+        selectable: true,
+      });
+    });
 
     for (const group of Object.values(globals.state.trackGroups)) {
+      const trackGroupState = globals.state.trackGroups[group.id];
+      const summaryTrackKey = trackGroupState.tracks[0];
+
+      const {
+        tags: summaryTrackTags,
+        track: summaryTrack,
+        labels: summaryTrackLabels,
+      } = getTrack(summaryTrackKey);
+
       const headerPanel = m(TrackGroupPanel, {
-        trackGroupId: group.id,
         key: `trackgroup-${group.id}`,
+        trackGroupId: group.id,
+        track: summaryTrack,
+        labels: summaryTrackLabels,
+        tags: summaryTrackTags,
         selectable: true,
+        collapsed: group.collapsed,
+        title: group.name,
+        tracks: group.tracks,
       });
 
       const childTracks: AnyAttrsVnode[] = [];
@@ -248,14 +269,20 @@ class TraceViewer implements m.ClassComponent {
       // group panel, we don't want to display it twice so we start from 1.
       if (!group.collapsed) {
         for (let i = 1; i < group.tracks.length; ++i) {
-          const id = group.tracks[i];
+          const trackKey = group.tracks[i];
+          const {title, tags, track, trackIds} = getTrack(trackKey);
           childTracks.push(m(TrackPanel, {
-            key: `track-${group.id}-${id}`,
-            trackKey: id,
+            key: `track-${group.id}-${trackKey}`,
+            trackKey,
+            title,
             selectable: true,
+            tags,
+            trackIds,
+            track,
           }));
         }
       }
+
       scrollingPanels.push(m(TrackGroup, {
         header: headerPanel,
         collapsed: group.collapsed,
@@ -268,42 +295,78 @@ class TraceViewer implements m.ClassComponent {
       overviewPanel.push(m(OverviewTimelinePanel, {key: 'overview'}));
     }
 
-    return m(
-        '.page',
-        m('.split-panel',
-          m('.pan-and-zoom-content',
-            {
-              onclick: () => {
-                // We don't want to deselect when panning/drag selecting.
-                if (this.keepCurrentSelection) {
-                  this.keepCurrentSelection = false;
-                  return;
-                }
-                globals.makeSelection(Actions.deselect({}));
+    const ret =
+        m('.page',
+          m('.split-panel',
+            m('.pan-and-zoom-content',
+              {
+                onclick: () => {
+                  // We don't want to deselect when panning/drag selecting.
+                  if (this.keepCurrentSelection) {
+                    this.keepCurrentSelection = false;
+                    return;
+                  }
+                  globals.makeSelection(Actions.deselect({}));
+                },
               },
-            },
-            m('.pinned-panel-container', m(PanelContainer, {
-                doesScroll: false,
-                panels: [
-                  ...overviewPanel,
-                  m(TimeAxisPanel, {key: 'timeaxis'}),
-                  m(TimeSelectionPanel, {key: 'timeselection'}),
-                  m(NotesPanel, {key: 'notes'}),
-                  m(TickmarkPanel, {key: 'searchTickmarks'}),
-                  ...globals.state.pinnedTracks.map(
-                      (id) =>
-                          m(TrackPanel,
-                            {key: id, trackKey: id, selectable: true})),
-                ],
-                kind: 'OVERVIEW',
-              })),
-            m('.scrolling-panel-container', m(PanelContainer, {
-                doesScroll: true,
-                panels: scrollingPanels,
-                kind: 'TRACKS',
-              })))),
-        m(DetailsPanel));
+              m('.pinned-panel-container', m(PanelContainer, {
+                  doesScroll: false,
+                  panels: [
+                    ...overviewPanel,
+                    m(TimeAxisPanel, {key: 'timeaxis'}),
+                    m(TimeSelectionPanel, {key: 'timeselection'}),
+                    m(NotesPanel, {key: 'notes'}),
+                    m(TickmarkPanel, {key: 'searchTickmarks'}),
+                    ...globals.state.pinnedTracks.map((trackKey) => {
+                      const {title, tags, track, trackIds} = getTrack(trackKey);
+                      return m(TrackPanel, {
+                        key: trackKey,
+                        trackKey,
+                        title,
+                        track,
+                        tags,
+                        trackIds,
+                        selectable: true,
+                      });
+                    }),
+                  ],
+                  kind: 'OVERVIEW',
+                })),
+              m('.scrolling-panel-container', m(PanelContainer, {
+                  doesScroll: true,
+                  panels: scrollingPanels,
+                  kind: 'TRACKS',
+                })))),
+          m(DetailsPanel));
+
+    globals.trackCache.flushOldTracks();
+    return ret;
   }
+}
+
+interface TrackBundle {
+  title: string;
+  track?: Track;
+  tags?: TrackTags;
+  labels?: string[];
+  trackIds?: number[];
+}
+
+// Resolve a track and its metadata through the track cache
+function getTrack(key: string): TrackBundle {
+  const trackState = globals.state.tracks[key];
+  const {uri, params, name, labels} = trackState;
+  const trackMeta = globals.trackCache.resolveTrack(uri, key, params);
+  const track = trackMeta?.track;
+  const tags = trackMeta?.desc.tags;
+  const trackIds = trackMeta?.desc.trackIds;
+  return {
+    title: name,
+    tags,
+    track,
+    labels,
+    trackIds,
+  };
 }
 
 export const ViewerPage = createPage({

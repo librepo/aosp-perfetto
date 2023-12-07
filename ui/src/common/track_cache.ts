@@ -45,7 +45,8 @@ export class TrackCache {
   // track descriptor. If the track existed previously, the cached one is
   // recycled if trackDesc.track equals what it was previously. Either way, the
   // track is moved to the "safe" cache.
-  resolveTrack(uri: string, key: string, params: unknown): Track|undefined {
+  resolveTrack(uri: string, key: string, params: unknown):
+      {track: Track, desc: TrackDescriptor}|undefined {
     const trackDesc = pluginManager.resolveTrackInfo(uri);
     // No URI for this track ref. Show a blank track.
     if (!trackDesc) {
@@ -60,7 +61,7 @@ export class TrackCache {
       this.cache.set(key, cached);
       this.oldCache.delete(key);
       if (cached.state === 'ready') {
-        return cached.track;
+        return {track: cached.track, desc: trackDesc};
       } else {
         return undefined;
       }

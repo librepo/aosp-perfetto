@@ -20,10 +20,8 @@ import {Icons} from '../base/semantic_icons';
 import {Actions} from '../common/actions';
 import {
   getContainingTrackId,
-  TrackGroupState,
-  TrackState,
 } from '../common/state';
-import {Track} from '../public';
+import {Track, TrackTags} from '../public';
 
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
@@ -36,36 +34,42 @@ import {
 interface Attrs {
   trackGroupId: string;
   selectable: boolean;
+  collapsed: boolean;
+  title: string;
+  track?: Track;
+  tags?: TrackTags;
+  labels?: string[];
+  tracks: string[];
 }
 
 export class TrackGroupPanel extends Panel<Attrs> {
-  private readonly trackGroupId: string;
   private shellWidth = 0;
   private backgroundColor = '#ffffff';  // Updated from CSS later.
   private summaryTrack?: Track;
+  private collapsed;
+  private trackGroupId;
 
   constructor({attrs}: m.CVnode<Attrs>) {
     super();
+    this.collapsed = attrs.collapsed;
     this.trackGroupId = attrs.trackGroupId;
   }
 
-  get trackGroupState(): TrackGroupState {
-    return assertExists(globals.state.trackGroups[this.trackGroupId]);
-  }
-
-  get summaryTrackState(): TrackState {
-    return assertExists(globals.state.tracks[this.trackGroupState.tracks[0]]);
-  }
-
   view({attrs}: m.CVnode<Attrs>) {
-    const trackState = this.summaryTrackState;
+    const {
+      trackGroupId,
+      title,
+      track,
+      labels,
+      tags,
+      collapsed,
+      tracks,
+    } = attrs;
+    this.summaryTrack = track;
+    this.trackGroupId = trackGroupId;
+    this.collapsed = collapsed;
 
-    const {key, uri, params} = trackState;
-
-    this.summaryTrack = globals.trackCache.resolveTrack(uri, key, params);
-
-    const collapsed = this.trackGroupState.collapsed;
-    let name = this.trackGroupState.name;
+    let name = title;
     if (name[0] === '/') {
       name = StripPathFromExecutable(name);
     }
@@ -77,41 +81,39 @@ export class TrackGroupPanel extends Panel<Attrs> {
     if (searchIndex !== -1) {
       const trackKey = globals.currentSearchResults.trackKeys[searchIndex];
       const parentTrackId = getContainingTrackId(globals.state, trackKey);
-      if (parentTrackId === attrs.trackGroupId) {
+      if (parentTrackId === trackGroupId) {
         highlightClass = 'flash';
       }
     }
 
     const selection = globals.state.currentSelection;
 
-    const trackGroup = globals.state.trackGroups[attrs.trackGroupId];
     let checkBox = Icons.BlankCheckbox;
     if (selection !== null && selection.kind === 'AREA') {
       const selectedArea = globals.state.areas[selection.areaId];
-      if (selectedArea.tracks.includes(attrs.trackGroupId) &&
-          trackGroup.tracks.every((id) => selectedArea.tracks.includes(id))) {
+      if (selectedArea.tracks.includes(trackGroupId) &&
+          tracks.every((id) => selectedArea.tracks.includes(id))) {
         checkBox = Icons.Checkbox;
       } else if (
-          selectedArea.tracks.includes(attrs.trackGroupId) ||
-          trackGroup.tracks.some((id) => selectedArea.tracks.includes(id))) {
+          selectedArea.tracks.includes(trackGroupId) ||
+          tracks.some((id) => selectedArea.tracks.includes(id))) {
         checkBox = Icons.IndeterminateCheckbox;
       }
     }
 
     let child = null;
-    if (this.summaryTrackState.labels &&
-        this.summaryTrackState.labels.length > 0) {
-      child = this.summaryTrackState.labels.join(', ');
+    if (labels && labels.length > 0) {
+      child = labels.join(', ');
     }
 
     return m(
         `.track-group-panel[collapsed=${collapsed}]`,
-        {id: 'track_' + this.trackGroupId},
+        {id: 'track_' + trackGroupId},
         m(`.shell`,
           {
             onclick: (e: MouseEvent) => {
               globals.dispatch(Actions.toggleTrackGroupCollapsed({
-                trackGroupId: attrs.trackGroupId,
+                trackGroupId,
               })),
                   e.stopPropagation();
             },
@@ -120,24 +122,22 @@ export class TrackGroupPanel extends Panel<Attrs> {
 
           m('.fold-button',
             m('i.material-icons',
-              this.trackGroupState.collapsed ? Icons.ExpandDown :
-                                               Icons.ExpandUp)),
+              collapsed ? Icons.ExpandDown : Icons.ExpandUp)),
           m('.title-wrapper',
             m(
                 'h1.track-title',
                 {title: name},
                 name,
-                renderChips(this.summaryTrackState),
+                tags && renderChips(tags),
                 ),
-            (this.trackGroupState.collapsed && child !== null) ?
-                m('h2.track-subtitle', child) :
-                null),
+            (collapsed && child !== null) ? m('h2.track-subtitle', child) :
+                                            null),
           selection && selection.kind === 'AREA' ?
               m('i.material-icons.track-button',
                 {
                   onclick: (e: MouseEvent) => {
                     globals.dispatch(Actions.toggleTrackSelection(
-                        {id: attrs.trackGroupId, isTrackGroup: true}));
+                        {id: trackGroupId, isTrackGroup: true}));
                     e.stopPropagation();
                   },
                 },
@@ -147,9 +147,7 @@ export class TrackGroupPanel extends Panel<Attrs> {
         this.summaryTrack ?
             m(TrackContent,
               {track: this.summaryTrack},
-              (!this.trackGroupState.collapsed && child !== null) ?
-                  m('span', child) :
-                  null) :
+              (!collapsed && child !== null) ? m('span', child) : null) :
             null);
   }
 
@@ -157,19 +155,21 @@ export class TrackGroupPanel extends Panel<Attrs> {
     this.onupdate(vnode);
   }
 
-  onupdate({dom}: m.CVnodeDOM<Attrs>) {
+  onupdate({attrs, dom}: m.CVnodeDOM<Attrs>) {
+    const {collapsed, track: summaryTrack} = attrs;
+
     const shell = assertExists(dom.querySelector('.shell'));
     this.shellWidth = shell.getBoundingClientRect().width;
     // TODO(andrewbb): move this to css_constants
-    if (this.trackGroupState.collapsed) {
+    if (collapsed) {
       this.backgroundColor =
           getComputedStyle(dom).getPropertyValue('--collapsed-background');
     } else {
       this.backgroundColor =
           getComputedStyle(dom).getPropertyValue('--expanded-background');
     }
-    if (this.summaryTrack !== undefined) {
-      this.summaryTrack.onFullRedraw();
+    if (summaryTrack !== undefined) {
+      summaryTrack.onFullRedraw();
     }
   }
 
@@ -190,7 +190,7 @@ export class TrackGroupPanel extends Panel<Attrs> {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    const collapsed = this.trackGroupState.collapsed;
+    const collapsed = this.collapsed;
 
     ctx.fillStyle = this.backgroundColor;
     ctx.fillRect(0, 0, size.width, size.height);
