@@ -544,13 +544,27 @@ TEST(QueryExecutor, MismatchedTypeNullWithOtherOperations) {
   SimpleColumn col{overlays_vec, &storage};
 
   // Filter.
-  SqlValue null_val;
-  null_val.type = SqlValue::kNull;
-  Constraint c{0, FilterOp::kGe, null_val};
+  Constraint c{0, FilterOp::kGe, SqlValue()};
   QueryExecutor exec({col}, 6);
   RowMap res = exec.Filter({c});
 
   ASSERT_TRUE(res.empty());
+}
+
+TEST(QueryExecutor, MismatchedTypeNumericIntWithDouble) {
+  std::vector<int64_t> storage_data{0, 1, 2, 3, 0, 1, 2, 3};
+  storage::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
+
+  // Create the column.
+  OverlaysVec overlays_vec;
+  SimpleColumn col{overlays_vec, &storage};
+
+  // Filter.
+  Constraint c{0, FilterOp::kGe, SqlValue::Double(2.5)};
+  QueryExecutor exec({col}, storage.size());
+  RowMap res = exec.Filter({c});
+
+  ASSERT_EQ(res.size(), 2u);
 }
 
 TEST(QueryExecutor, MismatchedTypeIdWithString) {
