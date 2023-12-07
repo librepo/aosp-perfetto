@@ -95,6 +95,11 @@ BUILD_DEPS_TOOLCHAIN_HOST = [
         'f706aaa0676e3e22f5fc9ca482295d7caee8535d1869f99efa2358177b64f5cd',
         'linux', 'x64'),
     Dependency(
+        'third_party/gn/gn',
+        'https://storage.googleapis.com/perfetto/gn-linux-arm64-1968-0725d782',
+        'c2a372cd4f911028d8bc351fbf24835c9b1194fcc92beadf6c5a2b3addae973c',
+        'linux', 'arm64'),
+    Dependency(
         'third_party/gn/gn.exe',
         'https://storage.googleapis.com/perfetto/gn-win-1968-0725d782',
         '001f777f023c7a6959c778fb3a6b6cfc63f6baef953410ecdeaec350fb12285b',
@@ -462,6 +467,8 @@ def DownloadURL(url, out_file):
 def GetArch():
   arch = machine()
   if arch == 'arm64':
+    return 'arm64'
+  elif arch == 'aarch64':
     return 'arm64'
   else:
     # Assume everything else is x64 matching previous behaviour.
