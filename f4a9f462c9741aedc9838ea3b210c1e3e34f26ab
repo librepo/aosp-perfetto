@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "f4a9f462c9741aedc9838ea3b210c1e3e34f26ab",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6326164c_4d9828bb",
+        "filename": "src/trace_processor/importers/proto/statsd_module.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T14:59:15Z",
+      "side": 1,
+      "message": "Can we avoid logging? In general, logging in trace processor is a bad idea and usually ends up spamming the console.",
+      "range": {
+        "startLine": 317,
+        "startChar": 21,
+        "endLine": 318,
+        "endChar": 44
+      },
+      "revId": "f4a9f462c9741aedc9838ea3b210c1e3e34f26ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
