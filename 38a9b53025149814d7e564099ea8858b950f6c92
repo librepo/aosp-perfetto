@@ -16,6 +16,98 @@
       "message": "PTAL thanks!",
       "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9147dbc1_05352414",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T15:13:27Z",
+      "side": 1,
+      "message": "grammar issue",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 29
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73a86c4b_94f647f8",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T15:13:27Z",
+      "side": 1,
+      "message": "Why not optional/status?",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7b01b3c_237482cc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T15:13:27Z",
+      "side": 1,
+      "message": "Can you add a comment to this value?",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 40
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff8f35d5_e06a3c14",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-07T15:13:27Z",
+      "side": 1,
+      "message": "constexpr?",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 7
+      },
+      "revId": "38a9b53025149814d7e564099ea8858b950f6c92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
