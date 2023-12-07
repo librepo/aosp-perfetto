@@ -18,13 +18,12 @@ import m from 'mithril';
 import {assertExists} from '../base/logging';
 import {Icons} from '../base/semantic_icons';
 import {Actions} from '../common/actions';
-import {pluginManager} from '../common/plugins';
 import {
   getContainingTrackId,
   TrackGroupState,
   TrackState,
 } from '../common/state';
-import {Migrate, Track, TrackContext} from '../public';
+import {Track} from '../public';
 
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
@@ -50,28 +49,6 @@ export class TrackGroupPanel extends Panel<Attrs> {
     this.trackGroupId = attrs.trackGroupId;
   }
 
-  private tryLoadTrack() {
-    const groupId = this.trackGroupId;
-    const trackState = this.summaryTrackState;
-
-    const {key, uri, params} = trackState;
-
-    const ctx: TrackContext = {
-      trackKey: key,
-      mountStore: <T>(migrate: Migrate<T>) => {
-        const {store, state} = globals;
-        const migratedState = migrate(state.trackGroups[groupId].state);
-        store.edit((draft) => {
-          draft.trackGroups[groupId].state = migratedState;
-        });
-        return store.createProxy<T>(['trackGroups', groupId, 'state']);
-      },
-      params,
-    };
-
-    this.summaryTrack = pluginManager.createTrack(uri, ctx);
-  }
-
   get trackGroupState(): TrackGroupState {
     return assertExists(globals.state.trackGroups[this.trackGroupId]);
   }
@@ -81,9 +58,12 @@ export class TrackGroupPanel extends Panel<Attrs> {
   }
 
   view({attrs}: m.CVnode<Attrs>) {
-    if (!this.summaryTrack) {
-      this.tryLoadTrack();
-    }
+    const trackState = this.summaryTrackState;
+
+    const {key, uri, params} = trackState;
+
+    const trackCtx = globals.trackCache.resolveTrack(uri, key, params);
+    this.summaryTrack = trackCtx?.track;
 
     const collapsed = this.trackGroupState.collapsed;
     let name = this.trackGroupState.name;
