@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "555d750f_3d380282",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "nit: space above this",
+      "range": {
+        "startLine": 17,
+        "startChar": 54,
+        "endLine": 18,
+        "endChar": 19
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "191b029c_b8661fb1",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "We can return Range here now right?",
+      "range": {
+        "startLine": 195,
+        "startChar": 12,
+        "endLine": 199,
+        "endChar": 62
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1874def1_2b6bfe26",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this fatal?",
+      "range": {
+        "startLine": 220,
+        "startChar": 12,
+        "endLine": 222,
+        "endChar": 30
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b29ee1da_1d632159",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "Can we just do || here instead of an if.",
+      "range": {
+        "startLine": 245,
+        "startChar": 48,
+        "endLine": 249,
+        "endChar": 0
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7a3e810_0847510e",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "THis should really be an enum as a value cannot be both too big and too small (go/tott/628 - for protos but also applies here)",
+      "range": {
+        "startLine": 250,
+        "startChar": 25,
+        "endLine": 252,
+        "endChar": 25
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868d08b8_4b67c698",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "This can be a range",
+      "range": {
+        "startLine": 357,
+        "startChar": 0,
+        "endLine": 360,
+        "endChar": 62
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bbf5da3_ad15c13e",
+        "filename": "src/trace_processor/db/storage/numeric_storage.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "nit: double",
+      "range": {
+        "startLine": 67,
+        "startChar": 64,
+        "endLine": 67,
+        "endChar": 72
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ea18756_c0d927b7",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 86,
+        "startChar": 12,
+        "endLine": 88,
+        "endChar": 30
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a3f0a8_8b75f42b",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 183,
+        "startChar": 12,
+        "endLine": 187,
+        "endChar": 62
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28b2b39f_a3fba5b1",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "Can you add similar comments about the return values and the expectaions of callers/implementers (e.g. don\u0027t call Search/IndexSearch after looking at what this method returns)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 0
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5c6d6ad_a2cb4afd",
+        "filename": "src/trace_processor/db/storage/string_storage.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-07T13:21:53Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 237,
+        "startChar": 51,
+        "endLine": 243,
+        "endChar": 62
+      },
+      "revId": "623e459a1c9d0dc2dbc2f4bc0ae7c57db47ae390",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
