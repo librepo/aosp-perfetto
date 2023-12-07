@@ -50,9 +50,11 @@ using Storage = storage::Storage;
 void QueryExecutor::FilterColumn(const Constraint& c,
                                  const storage::Storage& storage,
                                  RowMap* rm) {
+  // Shortcut of empty row map.
   if (rm->empty())
     return;
 
+  // Decide which algorithm should be used for filtering.
   uint32_t rm_size = rm->size();
   uint32_t rm_first = rm->Get(0);
   uint32_t rm_last = rm->Get(rm_size - 1);
@@ -64,8 +66,9 @@ void QueryExecutor::FilterColumn(const Constraint& c,
   bool disallows_index_search = rm->IsRange();
   bool prefers_index_search =
       rm->IsIndexVector() || rm_size < 1024 || rm_size * 10 < range_size;
+
   if (!disallows_index_search && prefers_index_search) {
-    *rm = IndexSearch(c, storage, rm);
+    IndexSearch(c, storage, rm);
     return;
   }
   LinearSearch(c, storage, rm);
@@ -99,9 +102,9 @@ void QueryExecutor::LinearSearch(const Constraint& c,
   rm->Intersect(RowMap(std::move(res).TakeIfBitVector()));
 }
 
-RowMap QueryExecutor::IndexSearch(const Constraint& c,
-                                  const storage::Storage& storage,
-                                  RowMap* rm) {
+void QueryExecutor::IndexSearch(const Constraint& c,
+                                const storage::Storage& storage,
+                                RowMap* rm) {
   // Create outmost TableIndexVector.
   std::vector<uint32_t> table_indices = std::move(*rm).TakeAsIndexVector();
 
@@ -118,7 +121,7 @@ RowMap QueryExecutor::IndexSearch(const Constraint& c,
       std::remove_if(table_indices.begin(), table_indices.end(),
                      [&i, &res](uint32_t) { return !res.IsSet(i++); }),
       table_indices.end());
-  return RowMap(std::move(table_indices));
+  *rm = RowMap(std::move(table_indices));
 }
 
 RowMap QueryExecutor::FilterLegacy(const Table* table,
