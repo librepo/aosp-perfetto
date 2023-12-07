@@ -19,7 +19,7 @@ import {assertExists} from '../base/logging';
 import {duration, Span, time} from '../base/time';
 import {PxSpan, TimeScale} from '../frontend/time_scale';
 import {NewTrackArgs} from '../frontend/track';
-import {SliceRect} from '../public';
+import {SliceRect, TrackContext} from '../public';
 import {EngineProxy} from '../trace_processor/engine';
 
 import {TrackHelperLEGACY} from './track_helper';
@@ -41,7 +41,6 @@ export class TrackWithControllerAdapter<Config, Data> extends
     TrackHelperLEGACY<Data> {
   private track: TrackAdapter<Config, Data>;
   private controller: TrackControllerAdapter<Config, Data>;
-  private isSetup = false;
 
   constructor(
       engine: EngineProxy, trackKey: string, config: Config,
@@ -58,10 +57,14 @@ export class TrackWithControllerAdapter<Config, Data> extends
     this.controller = new Controller(config, engine);
   }
 
-  onDestroy(): void {
-    this.track.onDestroy();
-    this.controller.onDestroy();
-    super.onDestroy();
+  async onCreate(_ctx: TrackContext): Promise<void> {
+    await this.controller.onSetup();
+  }
+
+  async onDestroy(): Promise<void> {
+    await this.track.onDestroy();
+    await this.controller.onDestroy();
+    await super.onDestroy();
   }
 
   getSliceRect(
@@ -98,10 +101,6 @@ export class TrackWithControllerAdapter<Config, Data> extends
 
   async onBoundsChange(start: time, end: time, resolution: duration):
       Promise<Data> {
-    if (!this.isSetup) {
-      await this.controller.onSetup();
-      this.isSetup = true;
-    }
     return await this.controller.onBoundsChange(start, end, resolution);
   }
 
@@ -167,7 +166,7 @@ export abstract class TrackAdapter<Config, Data> {
 
   onFullRedraw(): void {}
 
-  onDestroy(): void {}
+  async onDestroy(): Promise<void> {}
 }
 
 type TrackAdapterClass<Config, Data> = {

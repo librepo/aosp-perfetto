@@ -441,8 +441,8 @@ export abstract class BaseCounterTrack extends TrackBase {
     };
   }
 
-  onDestroy() {
-    super.onDestroy();
+  async onDestroy(): Promise<void> {
+    await super.onDestroy();
     this.isDestroyed = true;
     if (this.initState) {
       this.initState.dispose();

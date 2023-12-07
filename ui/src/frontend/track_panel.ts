@@ -22,7 +22,7 @@ import {Actions} from '../common/actions';
 import {pluginManager} from '../common/plugins';
 import {TrackState} from '../common/state';
 import {raf} from '../core/raf_scheduler';
-import {Migrate, SliceRect, Track, TrackContext} from '../public';
+import {SliceRect, Track} from '../public';
 
 import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -342,42 +342,18 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   private track: Track|undefined;
   private trackState: TrackState|undefined;
 
-  private tryLoadTrack(vnode: m.CVnode<TrackPanelAttrs>) {
-    const trackKey = vnode.attrs.trackKey;
-    const trackState = globals.state.tracks[trackKey];
-
-    if (!trackState) return;
-
+  view(vnode: m.CVnode<TrackPanelAttrs>) {
+    const key = vnode.attrs.trackKey;
+    const trackState = globals.state.tracks[key];
     const {uri, params} = trackState;
 
-    const trackCtx: TrackContext = {
-      trackKey,
-      mountStore: <T>(migrate: Migrate<T>) => {
-        const {store, state} = globals;
-        const migratedState = migrate(state.tracks[trackKey].state);
-        globals.store.edit((draft) => {
-          draft.tracks[trackKey].state = migratedState;
-        });
-        return store.createProxy<T>(['tracks', trackKey, 'state']);
-      },
-      params,
-    };
-
-    this.track = pluginManager.createTrack(uri, trackCtx);
-
-    this.track?.onCreate(trackCtx);
+    this.track = globals.trackCache.resolveTrack(uri, key, params);
     this.trackState = trackState;
-  }
-
-  view(vnode: m.CVnode<TrackPanelAttrs>) {
-    if (!this.track) {
-      this.tryLoadTrack(vnode);
-    }
 
     if (this.track === undefined || this.trackState === undefined) {
       return m('div', 'No such track');
     }
-    return m(TrackComponent, {trackState: this.trackState, track: this.track});
+    return m(TrackComponent, {trackState, track: this.track});
   }
 
   oncreate() {
@@ -389,13 +365,6 @@ export class TrackPanel extends Panel<TrackPanelAttrs> {
   onupdate() {
     if (this.track !== undefined) {
       this.track.onFullRedraw();
-    }
-  }
-
-  onremove() {
-    if (this.track !== undefined) {
-      this.track.onDestroy();
-      this.track = undefined;
     }
   }
 

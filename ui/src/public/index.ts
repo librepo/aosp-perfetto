@@ -172,7 +172,7 @@ export interface SliceRect {
 }
 
 export interface Track {
-  onCreate(ctx: TrackContext): void;
+  onCreate(ctx: TrackContext): Promise<void>;
   render(ctx: CanvasRenderingContext2D): void;
   onFullRedraw(): void;
   getSliceRect(
@@ -184,7 +184,7 @@ export interface Track {
   onMouseMove(position: {x: number, y: number}): void;
   onMouseClick(position: {x: number, y: number}): boolean;
   onMouseOut(): void;
-  onDestroy(): void;
+  onDestroy(): Promise<void>;
 }
 
 // A definition of a track, including a renderer implementation and metadata.

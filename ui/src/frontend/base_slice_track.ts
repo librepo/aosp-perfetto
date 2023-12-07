@@ -572,8 +572,8 @@ export abstract class BaseSliceTrack<
     }  // if (hoveredSlice)
   }
 
-  onDestroy() {
-    super.onDestroy();
+  async onDestroy(): Promise<void> {
+    await super.onDestroy();
     this.isDestroyed = true;
     if (this.initState) {
       this.initState.dispose();

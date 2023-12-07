@@ -54,9 +54,9 @@ export abstract class TrackHelperLEGACY<Data> implements Track {
   private currentState?: TrackData;
   protected data?: Data;
 
-  onCreate(_ctx: TrackContext): void {}
+  async onCreate(_ctx: TrackContext): Promise<void> {}
 
-  onDestroy(): void {
+  async onDestroy(): Promise<void> {
     this.queuedRequest = false;
     this.currentState = undefined;
     this.data = undefined;
