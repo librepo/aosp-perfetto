@@ -15,6 +15,7 @@
  */
 #include "src/trace_processor/db/storage/numeric_storage.h"
 
+#include "src/trace_processor/db/compare.h"
 #include "src/trace_processor/db/storage/types.h"
 #include "test/gtest_and_gmock.h"
 
