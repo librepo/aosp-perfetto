@@ -304,6 +304,7 @@ bool PerfettoSqlParser::ParseCreatePerfettoTableOrView(
 bool PerfettoSqlParser::ParseCreatePerfettoFunction(
     bool replace,
     Token first_non_space_token) {
+  fprintf(stderr, "### ParseCreatePerfettoFunction\n");
   Token function_name = tokenizer_.NextNonWhitespace();
   if (function_name.token_type != SqliteTokenType::TK_ID) {
     // TODO(lalitm): add a link to create function documentation.
@@ -332,9 +333,23 @@ bool PerfettoSqlParser::ParseCreatePerfettoFunction(
   }
 
   Token ret_token = tokenizer_.NextNonWhitespace();
+
+  bool memoized = false;
+  if (TokenIsCustomKeyword("memoized", ret_token)) {
+    fprintf(stderr, "### memoized\n");
+    memoized = true;
+    ret_token = tokenizer_.NextNonWhitespace();
+  } else {
+    fprintf(stderr, "### not memoized\n");
+  }
+
   std::string ret;
   bool table_return = TokenIsSqliteKeyword("table", ret_token);
   if (table_return) {
+    if (memoized) {
+      return ErrorAtToken(ret_token, "Only scalar functions can be memoized.");
+    }
+
     if (Token lp = tokenizer_.NextNonWhitespace();
         lp.token_type != SqliteTokenType::TK_LP) {
       // TODO(lalitm): add a link to create function documentation.
@@ -365,7 +380,10 @@ bool PerfettoSqlParser::ParseCreatePerfettoFunction(
   statement_ = CreateFunction{
       replace,
       FunctionPrototype{std::string(function_name.str), std::move(args)},
-      std::move(ret), tokenizer_.Substr(first, terminal), table_return};
+      memoized,
+      std::move(ret),
+      tokenizer_.Substr(first, terminal),
+      table_return};
   statement_sql_ = tokenizer_.Substr(first_non_space_token, terminal);
   return true;
 }

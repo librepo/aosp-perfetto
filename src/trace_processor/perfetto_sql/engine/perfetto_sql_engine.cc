@@ -351,6 +351,7 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
 base::Status PerfettoSqlEngine::RegisterRuntimeFunction(
     bool replace,
     const FunctionPrototype& prototype,
+    bool memoized,
     std::string return_type_str,
     SqlSource sql) {
   // Parse the return type into a enum format.
@@ -386,7 +387,7 @@ base::Status PerfettoSqlEngine::RegisterRuntimeFunction(
   }
   runtime_function_count_++;
   return CreatedFunction::ValidateOrPrepare(
-      ctx, replace, std::move(prototype), std::move(*opt_return_type),
+      ctx, replace, std::move(prototype), memoized, std::move(*opt_return_type),
       std::move(return_type_str), std::move(sql));
 }
 
@@ -496,18 +497,6 @@ base::Status PerfettoSqlEngine::ExecuteCreateView(
   return base::OkStatus();
 }
 
-base::Status PerfettoSqlEngine::EnableSqlFunctionMemoization(
-    const std::string& name) {
-  constexpr size_t kSupportedArgCount = 1;
-  CreatedFunction::Context* ctx = static_cast<CreatedFunction::Context*>(
-      sqlite_engine()->GetFunctionContext(name.c_str(), kSupportedArgCount));
-  if (!ctx) {
-    return base::ErrStatus(
-        "EXPERIMENTAL_MEMOIZE: Function %s(INT) does not exist", name.c_str());
-  }
-  return CreatedFunction::EnableMemoization(ctx);
-}
-
 base::Status PerfettoSqlEngine::ExecuteInclude(
     const PerfettoSqlParser::Include& include,
     const PerfettoSqlParser& parser) {
@@ -583,8 +572,8 @@ base::StatusOr<SqlSource> PerfettoSqlEngine::ExecuteCreateFunction(
     const PerfettoSqlParser::CreateFunction& cf,
     const PerfettoSqlParser& parser) {
   if (!cf.is_table) {
-    RETURN_IF_ERROR(
-        RegisterRuntimeFunction(cf.replace, cf.prototype, cf.returns, cf.sql));
+    RETURN_IF_ERROR(RegisterRuntimeFunction(cf.replace, cf.prototype,
+                                            cf.memoized, cf.returns, cf.sql));
     return RewriteToDummySql(parser.statement_sql());
   }
 

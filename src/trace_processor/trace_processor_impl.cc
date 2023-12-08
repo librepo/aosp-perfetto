@@ -695,8 +695,6 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
                                    engine_.get());
   RegisterFunction<CreateViewFunction>(engine_.get(), "CREATE_VIEW_FUNCTION", 3,
                                        engine_.get());
-  RegisterFunction<ExperimentalMemoize>(engine_.get(), "EXPERIMENTAL_MEMOIZE",
-                                        1, engine_.get());
   RegisterFunction<Import>(
       engine_.get(), "IMPORT", 1,
       std::unique_ptr<Import::Context>(new Import::Context{engine_.get()}));

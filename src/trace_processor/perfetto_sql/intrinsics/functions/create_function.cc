@@ -77,20 +77,8 @@ base::Status CreateFunction::Run(PerfettoSqlEngine* engine,
   RETURN_IF_ERROR(ParsePrototype(base::StringView(prototype_str), prototype));
 
   return engine->RegisterRuntimeFunction(
-      false, prototype, return_type_str,
+      /* replace= */ false, prototype, /* memoized = */ false, return_type_str,
       SqlSource::FromTraceProcessorImplementation(std::move(sql_defn_str)));
-}
-
-base::Status ExperimentalMemoize::Run(PerfettoSqlEngine* engine,
-                                      size_t argc,
-                                      sqlite3_value** argv,
-                                      SqlValue&,
-                                      Destructors&) {
-  RETURN_IF_ERROR(sqlite_utils::CheckArgCount("EXPERIMENTAL_MEMOIZE", argc, 1));
-  base::StatusOr<std::string> function_name =
-      sqlite_utils::ExtractStringArg("MEMOIZE", "function_name", argv[0]);
-  RETURN_IF_ERROR(function_name.status());
-  return engine->EnableSqlFunctionMemoization(*function_name);
 }
 
 }  // namespace trace_processor

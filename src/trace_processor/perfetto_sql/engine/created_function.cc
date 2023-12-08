@@ -442,9 +442,10 @@ class State : public CreatedFunction::Context {
   // Sets the state of the function. Should be called only when the function
   // is invalid (i.e. when it is first created or when the previous statement
   // failed to prepare).
-  void Reset(FunctionPrototype prototype,
-             sql_argument::Type return_type,
-             SqlSource sql) {
+  base::Status Reset(FunctionPrototype prototype,
+                     bool memoized,
+                     sql_argument::Type return_type,
+                     SqlSource sql) {
     // Re-registration of valid functions is not allowed.
     PERFETTO_DCHECK(!is_valid_);
     PERFETTO_DCHECK(stmts_.empty());
@@ -452,7 +453,14 @@ class State : public CreatedFunction::Context {
     prototype_ = std::move(prototype);
     return_type_ = return_type;
     sql_ = std::move(sql);
+
+    if (memoized) {
+      RETURN_IF_ERROR(memoizer_.EnableMemoization(prototype_));
+    }
+    return base::OkStatus();
   }
+
+  bool memoized() const { return memoizer_.enabled(); }
 
   // This function is called each time the function is called.
   // It ensures that we have a statement for the current recursion level,
@@ -534,10 +542,6 @@ class State : public CreatedFunction::Context {
 
   bool is_in_recursive_call() const { return current_recursion_level_ > 1; }
 
-  base::Status EnableMemoization() {
-    return memoizer_.EnableMemoization(prototype_);
-  }
-
   PerfettoSqlEngine* engine() const { return engine_; }
 
   const FunctionPrototype& prototype() const { return prototype_; }
@@ -586,6 +590,7 @@ base::Status CreatedFunction::Run(CreatedFunction::Context* ctx,
                                   sqlite3_value** argv,
                                   SqlValue& out,
                                   Destructors&) {
+  fprintf(stderr, "### CreatedFunction::Run\n");
   State* state = static_cast<State*>(ctx);
   if (argc != state->prototype().arguments.size()) {
     return base::ErrStatus(
@@ -679,6 +684,7 @@ base::Status CreatedFunction::VerifyPostConditions(
 base::Status CreatedFunction::ValidateOrPrepare(CreatedFunction::Context* ctx,
                                                 bool replace,
                                                 FunctionPrototype prototype,
+                                                bool memoized,
                                                 sql_argument::Type return_type,
                                                 std::string return_type_str,
                                                 SqlSource source) {
@@ -706,20 +712,23 @@ base::Status CreatedFunction::ValidateOrPrepare(CreatedFunction::Context* ctx,
           prototype.ToString().c_str(), state->sql().c_str(),
           source.sql().c_str());
     }
+    if (state->memoized() != memoized) {
+      return base::ErrStatus(
+          "CREATE_FUNCTION[prototype=%s]: memoization status changed from %d "
+          "to %d",
+          prototype.ToString().c_str(), state->memoized(), memoized);
+    }
     return base::OkStatus();
   }
 
-  state->Reset(std::move(prototype), return_type, std::move(source));
+  RETURN_IF_ERROR(state->Reset(std::move(prototype), memoized, return_type,
+                               std::move(source)));
 
   // Ideally, we would unregister the function here if the statement prep
   // failed, but SQLite doesn't allow unregistering functions inside active
   // statements. So instead we'll just try to prepare the statement when calling
   // this function, which will return an error.
   return state->PrepareStatement();
-}
-
-base::Status CreatedFunction::EnableMemoization(Context* ctx) {
-  return static_cast<State*>(ctx)->EnableMemoization();
 }
 
 }  // namespace trace_processor

@@ -107,11 +107,9 @@ class PerfettoSqlEngine {
   // of |return_type| and is implemented by executing the SQL statement |sql|.
   base::Status RegisterRuntimeFunction(bool replace,
                                        const FunctionPrototype& prototype,
+                                       bool memoized,
                                        std::string return_type,
                                        SqlSource sql);
-
-  // Enables memoization for the given SQL function.
-  base::Status EnableSqlFunctionMemoization(const std::string& name);
 
   // Registers a trace processor C++ table with SQLite with an SQL name of
   // |name|.

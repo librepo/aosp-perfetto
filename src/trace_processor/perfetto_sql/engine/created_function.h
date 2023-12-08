@@ -53,6 +53,7 @@ struct CreatedFunction : public SqlFunction {
   static base::Status ValidateOrPrepare(Context*,
                                         bool replace,
                                         FunctionPrototype,
+                                        bool memoized,
                                         sql_argument::Type return_type,
                                         std::string return_type_str,
                                         SqlSource sql);

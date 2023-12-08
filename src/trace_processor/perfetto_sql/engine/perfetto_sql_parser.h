@@ -54,6 +54,7 @@ class PerfettoSqlParser {
   struct CreateFunction {
     bool replace;
     FunctionPrototype prototype;
+    bool memoized;
     std::string returns;
     SqlSource sql;
     bool is_table;
