@@ -46,6 +46,30 @@
       },
       "revId": "dd6d0118837d495086d90949d8bfb42c30584a53",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9540d6c_48a12d1d",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-08T14:55:52Z",
+      "side": 1,
+      "message": "Discussed offline",
+      "parentUuid": "24fff3d9_cb58a48a",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 28
+      },
+      "revId": "dd6d0118837d495086d90949d8bfb42c30584a53",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
