@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c34c6098_a5983434",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-08T18:07:50Z",
+      "side": 1,
+      "message": "One extra data point: Since https://r.android.com/2752348 we write fragment sizes that are smaller than 4 bytes.",
+      "parentUuid": "4fdf4a17_ab22f113",
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4806cea_37f123dc",
@@ -132,6 +150,30 @@
       "side": 1,
       "message": "\u003e cur_packet_ is always !\u003d nullptr\n\nI guess maybe we could check that it has a non-zero size.. but also not sure if that\u0027s much better 😊\n\n\u003e Anyway, I changed the tests to cover multiple FinishTracePacket() calls.\n\nAlright. Maybe add a comment that this guards against multiple FinishTracePacket() calls for the same packet if we can\u0027t make this more explicit in the code.",
       "parentUuid": "b48ea9cf_01e85575",
+      "range": {
+        "startLine": 408,
+        "startChar": 31,
+        "endLine": 408,
+        "endChar": 64
+      },
+      "revId": "6c3e76c6d877eee1c812b01a11439f676090744c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "439c398e_f8ab4176",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-08T18:07:50Z",
+      "side": 1,
+      "message": "\u003e Alright. Maybe add a comment that this guards against multiple FinishTracePacket() calls for the same packet if we can\u0027t make this more explicit in the code.\n\nDone",
+      "parentUuid": "7df1e07a_25002d67",
       "range": {
         "startLine": 408,
         "startChar": 31,
