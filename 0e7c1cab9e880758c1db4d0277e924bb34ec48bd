@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1036d6_d1b327b4",
+        "filename": "gn/standalone/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-08T00:01:43Z",
+      "side": 1,
+      "message": "I would probably put this in libc++/BUILD.gn just next to `defines +\u003d [ \"_LIBCPP_DEBUG\u003d0\" ]` because the two flags are very related",
+      "range": {
+        "startLine": 344,
+        "startChar": 18,
+        "endLine": 344,
+        "endChar": 44
+      },
+      "revId": "0e7c1cab9e880758c1db4d0277e924bb34ec48bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
