@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d4d5da6_3b15106b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-08T08:59:55Z",
+      "side": 1,
+      "message": "Thank you all for reviewing! Once this is landed, I\u0027ll copy the SQL changes over to Chromium.",
+      "revId": "1788fea98be04f0dc831dd98d8fc0f46f2bc478d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
