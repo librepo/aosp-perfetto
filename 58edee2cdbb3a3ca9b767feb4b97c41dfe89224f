@@ -16,6 +16,23 @@
       "message": "Thanks for reviewing! I will submit this once the Chromium patch is submitted.",
       "revId": "58edee2cdbb3a3ca9b767feb4b97c41dfe89224f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ddb5009_ad19b09b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-08T09:36:06Z",
+      "side": 1,
+      "message": "crrev.com/5023900 has been approved, and the format of the data models likely will not change, so I will submit this as soon as the presubmit is verified.",
+      "revId": "58edee2cdbb3a3ca9b767feb4b97c41dfe89224f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
