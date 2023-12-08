@@ -23,6 +23,8 @@
 namespace perfetto {
 namespace trace_processor {
 
+enum class SearchValidationResult { kOk = 0, kAllData = 1, kNoData = 2 };
+
 // Used for result of filtering, which is sometimes (for more optimised
 // operations) a Range and BitVector otherwise. Stores a variant of Range and
 // BitVector.
