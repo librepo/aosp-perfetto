@@ -18,7 +18,6 @@ import {assertTrue} from '../../base/logging';
 import {duration, time, Time} from '../../base/time';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
-import {colorForCpu} from '../../common/colorizer';
 import {
   TrackAdapter,
   TrackControllerAdapter,
@@ -322,7 +321,7 @@ class CpuFreqTrack extends TrackAdapter<Config, Data> {
     const yLabel = `${num} ${kUnits[unitGroup + 1]}Hz`;
 
     // Draw the CPU frequency graph.
-    const color = colorForCpu(this.config.cpu);
+    const color = globals.colorPalette.colorForCpu(this.config.cpu);
     let saturation = 45;
     if (globals.state.hoveredUtid !== -1) {
       saturation = 0;
