@@ -13,9 +13,6 @@
 // limitations under the License.
 
 import {Actions} from '../common/actions';
-import {
-  getColorForSlice,
-} from '../common/colorizer';
 import {STR_NULL} from '../trace_processor/query_result';
 
 import {
@@ -58,7 +55,7 @@ export abstract class NamedSliceTrack<
     const baseSlice = super.rowToSlice(row);
     // Ignore PIDs or numeric arguments when hashing.
     const name = row.name || '';
-    const colorScheme = getColorForSlice(name);
+    const colorScheme = globals.colorPalette.colorForSlice(name);
     return {...baseSlice, title: name, colorScheme};
   }
 
