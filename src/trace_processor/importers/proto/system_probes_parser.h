@@ -47,6 +47,7 @@ class SystemProbesParser {
   void ParseThreadStats(int64_t timestamp, uint32_t pid, ConstBytes);
   void ParseDiskStats(int64_t ts, ConstBytes blob);
   void ParseProcessFds(int64_t ts, uint32_t pid, ConstBytes);
+  void ParsePsi();
 
   TraceProcessorContext* const context_;
 
@@ -74,6 +75,13 @@ class SystemProbesParser {
   // ChromeSystemProbesParser.
   static constexpr size_t kProcStatsProcessSize = 21;
   std::array<StringId, kProcStatsProcessSize> proc_stats_process_names_{};
+
+  // Maps a proto field number for psi in SysStats::PsiSample::PsiResource to
+  // their StringId. Keep kSysStatsResourceSize equal to 1 + max proto field
+  // id of SysStats::PsiSample::PsiResource.
+  static constexpr size_t kSysStatsPsiResourceSize = 7;
+  std::array<StringId, kSysStatsPsiResourceSize>
+      sys_stats_psi_resource_names_{};
 
   uint64_t ms_per_tick_ = 0;
   uint32_t page_size_ = 0;
