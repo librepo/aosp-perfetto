@@ -131,4 +131,35 @@ message SysStats {
   }
   // One entry per disk device.
   repeated DiskStat disk_stat = 13;
+
+  // Reading from /proc/pressure/*.
+  message PsiSample {
+    // Type of resource that may have exhibited pressure stalls.
+    //    * _SOME indicates some resource tasks stalled
+    //    * _FULL indicates all non-idle resource tasks stalled simultaneously.
+    enum PsiResource {
+      PSI_RESOURCE_UNSPECIFIED = 0;
+      PSI_RESOURCE_CPU_SOME = 1;
+      PSI_RESOURCE_CPU_FULL = 2;
+      PSI_RESOURCE_IO_SOME = 3;
+      PSI_RESOURCE_IO_FULL = 4;
+      PSI_RESOURCE_MEMORY_SOME = 5;
+      PSI_RESOURCE_MEMORY_FULL = 6;
+    }
+    optional PsiResource resource = 1;
+
+    // Total absolute stall time (in micros) (for a given resource + task set).
+    optional uint64 total_us = 3;
+
+    // Ratio of last 10s (in %) that stalled (for given resource + task set).
+    optional double ratio_10s_percent = 4;
+
+    // Ratio of last 10s (in %) that stalled (for given resource + task set).
+    optional double ratio_60s_percent = 5;
+
+    // Ratio of last 300s (in %) that stalled (for given resource + task set).
+    optional double ratio_300s_percent = 6;
+  }
+  // One entry per Resource+Tasks pair.
+  repeated PsiSample psi = 14;
 }
