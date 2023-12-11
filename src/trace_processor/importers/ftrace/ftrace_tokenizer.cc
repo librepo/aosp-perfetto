@@ -27,6 +27,7 @@
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
+#include "protos/perfetto/trace/ftrace/power.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -212,6 +213,25 @@ void FtraceTokenizer::TokenizeFtraceEvent(uint32_t cpu,
     if (PERFETTO_UNLIKELY(!event_id)) {
       context_->storage->IncrementStats(stats::ftrace_bundle_tokenizer_errors);
       return;
+    }
+  }
+
+  if (PERFETTO_UNLIKELY(
+          event_id == protos::pbzero::FtraceEvent::kGpuWorkPeriodFieldNumber)) {
+    // Special handling of valid gpu_work_period tracepoint events which contain
+    // timestamp values for the GPU time period nested inside the event data.
+    ProtoDecoder decoder(data, length);
+    if (auto ts_field = decoder.FindField(
+            protos::pbzero::FtraceEvent::kGpuWorkPeriodFieldNumber)) {
+      protos::pbzero::GpuWorkPeriodFtraceEvent::Decoder gpuWorkEvent(
+          ts_field.data(), ts_field.size());
+      if (!gpuWorkEvent.has_start_time_ns()) {
+        PERFETTO_ELOG("Timestamp field not found in GpuWorkPeriodFtraceEvent");
+        context_->storage->IncrementStats(
+            stats::ftrace_bundle_tokenizer_errors);
+        return;
+      }
+      raw_timestamp = gpuWorkEvent.start_time_ns();
     }
   }
 
