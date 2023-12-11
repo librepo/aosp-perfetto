@@ -111,6 +111,7 @@ const IRQ_GROUP = 'IRQs';
 const IRQ_REGEX = new RegExp('^Irq Cpu.*');
 const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
 const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
+const GPU_WORK_PERIOD_GROUP = 'GPU Work Period';
 const MISC_GROUP = 'Misc Global Tracks';
 
 export async function decideTracks(engine: Engine): Promise<DeferredAction[]> {
@@ -555,6 +556,45 @@ class TrackDecider {
       // frequency ones).
       if (track.name.endsWith('Frequency') && !track.name.startsWith('Cpu') &&
           !track.name.startsWith('Gpu')) {
+        if (track.trackGroup !== undefined &&
+            track.trackGroup !== SCROLLING_TRACK_GROUP) {
+          continue;
+        }
+        if (track.uri === NULL_TRACK_URI) {
+          continue;
+        }
+        if (groupUuid === undefined) {
+          groupUuid = uuidv4();
+        }
+        track.trackGroup = groupUuid;
+      }
+    }
+
+    if (groupUuid !== undefined) {
+      const summaryTrackKey = uuidv4();
+      this.tracksToAdd.push({
+        uri: NULL_TRACK_URI,
+        key: summaryTrackKey,
+        trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+        name: groupName,
+        trackGroup: undefined,
+      });
+
+      const addGroup = Actions.addTrackGroup({
+        summaryTrackKey,
+        name: groupName,
+        id: groupUuid,
+        collapsed: true,
+      });
+      this.addTrackGroupActions.push(addGroup);
+    }
+  }
+
+  async groupGpuWorkPeriodTracks(groupName: string): Promise<void> {
+    let groupUuid = undefined;
+    for (const track of this.tracksToAdd) {
+      // Group all the GPU Work Period tracks together
+      if (track.name.startsWith('GPU Work ')) {
         if (track.trackGroup !== undefined &&
             track.trackGroup !== SCROLLING_TRACK_GROUP) {
           continue;
@@ -1696,6 +1736,7 @@ class TrackDecider {
         ENTITY_RESIDENCY_REGEX, ENTITY_RESIDENCY_GROUP);
     await this.groupTracksByRegex(UCLAMP_REGEX, UCLAMP_GROUP);
     await this.groupFrequencyTracks(FREQUENCY_GROUP);
+    await this.groupGpuWorkPeriodTracks(GPU_WORK_PERIOD_GROUP);
     await this.groupTracksByRegex(POWER_RAILS_REGEX, POWER_RAILS_GROUP);
     await this.groupTracksByRegex(TEMPERATURE_REGEX, TEMPERATURE_GROUP);
     await this.groupTracksByRegex(IRQ_REGEX, IRQ_GROUP);
