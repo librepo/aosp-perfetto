@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c490e48_e66d5aea",
+        "filename": "src/trace_processor/db/storage/id_storage_unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-11T13:58:54Z",
+      "side": 1,
+      "message": "Can we write these tests making use of ToIndexVector and ASSERT_THAT",
+      "range": {
+        "startLine": 307,
+        "startChar": 25,
+        "endLine": 332,
+        "endChar": 32
+      },
+      "revId": "82812e2bfcfb1bb384f2088b10ff61defa022b2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
