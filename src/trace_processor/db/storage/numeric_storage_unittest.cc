@@ -16,6 +16,7 @@
 #include "src/trace_processor/db/storage/numeric_storage.h"
 #include <cstdint>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/storage/types.h"
 #include "test/gtest_and_gmock.h"
 
@@ -252,6 +253,13 @@ TEST(NumericStorageUnittest, CompareSortedIndexesEqual) {
   ASSERT_EQ(range.size(), 1u);
   ASSERT_EQ(range.start, 6u);
   ASSERT_EQ(range.end, 7u);
+}
+
+TEST(NumericStorageUnittest, DoubleColumnWithIntThatCantBeRepresentedAsDouble) {
+  std::vector<double> data_vec{1, 2, 23, 3, 43};
+  NumericStorage<double> storage(&data_vec, ColumnType::kDouble);
+
+  storage.Search(FilterOp::kEq, SqlValue::Long(9007199254740993), Range(1, 2));
 }
 
 }  // namespace
