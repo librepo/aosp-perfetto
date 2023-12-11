@@ -19,6 +19,7 @@
 
 #include <cmath>
 #include <cstddef>
+#include <cstdint>
 #include <functional>
 #include <string>
 
@@ -232,6 +233,11 @@ inline SearchValidationResult IntColumnToDouble(SqlValue* sql_val,
   return SearchValidationResult::kOk;
 }
 
+bool IsIntPerfectlyRepresentableAsDouble(int64_t v) {
+  return std::equal_to<int64_t>()(v,
+                                  static_cast<int64_t>(static_cast<double>(v)));
+}
+
 }  // namespace
 
 SearchValidationResult NumericStorageBase::ValidateSearchConstraints(
@@ -292,7 +298,7 @@ SearchValidationResult NumericStorageBase::ValidateSearchConstraints(
                          ? static_cast<double_t>(val.AsLong())
                          : val.AsDouble();
 
-  switch (type_) {
+  switch (storage_type_) {
     case ColumnType::kDouble:
       // Any value would make a sensible comparison with a double.
     case ColumnType::kInt64:
@@ -354,7 +360,8 @@ RangeOrBitVector NumericStorageBase::Search(FilterOp op,
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
-  if (sql_val.type == SqlValue::kDouble && type_ != ColumnType::kDouble) {
+  if (sql_val.type == SqlValue::kDouble &&
+      storage_type_ != ColumnType::kDouble) {
     auto comp = IntColumnToDouble(&sql_val, &op);
     switch (comp) {
       case SearchValidationResult::kOk:
@@ -366,7 +373,16 @@ RangeOrBitVector NumericStorageBase::Search(FilterOp op,
     }
   }
 
-  NumericValue val = GetNumericTypeVariant(type_, sql_val);
+  if (sql_val.type != SqlValue::kDouble &&
+      storage_type_ == ColumnType::kDouble) {
+    if (IsIntPerfectlyRepresentableAsDouble(sql_val.AsLong())) {
+      sql_val = SqlValue::Double(static_cast<double>(sql_val.AsLong()));
+    } else {
+      PERFETTO_FATAL("Not representable");
+    }
+  }
+
+  NumericValue val = GetNumericTypeVariant(storage_type_, sql_val);
 
   if (is_sorted_) {
     if (op != FilterOp::kNe) {
@@ -396,7 +412,8 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
-  if (sql_val.type == SqlValue::kDouble && type_ != ColumnType::kDouble) {
+  if (sql_val.type == SqlValue::kDouble &&
+      storage_type_ != ColumnType::kDouble) {
     auto comp = IntColumnToDouble(&sql_val, &op);
     switch (comp) {
       case SearchValidationResult::kOk:
@@ -408,7 +425,16 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
     }
   }
 
-  NumericValue val = GetNumericTypeVariant(type_, sql_val);
+  if (sql_val.type != SqlValue::kDouble &&
+      storage_type_ == ColumnType::kDouble) {
+    if (IsIntPerfectlyRepresentableAsDouble(sql_val.AsLong())) {
+      sql_val = SqlValue::Double(static_cast<double>(sql_val.AsLong()));
+    } else {
+      PERFETTO_FATAL("Not representable");
+    }
+  }
+
+  NumericValue val = GetNumericTypeVariant(storage_type_, sql_val);
 
   if (sorted) {
     return RangeOrBitVector(
@@ -535,7 +561,7 @@ void NumericStorageBase::StableSort(uint32_t* rows, uint32_t rows_size) const {
                            return first_val < second_val;
                          });
       },
-      GetNumericTypeVariant(type_, SqlValue::Long(0)));
+      GetNumericTypeVariant(storage_type_, SqlValue::Long(0)));
 }
 
 void NumericStorageBase::Sort(uint32_t*, uint32_t) const {
@@ -546,10 +572,10 @@ void NumericStorageBase::Sort(uint32_t*, uint32_t) const {
 void NumericStorageBase::Serialize(StorageProto* msg) const {
   auto* numeric_storage_msg = msg->set_numeric_storage();
   numeric_storage_msg->set_is_sorted(is_sorted_);
-  numeric_storage_msg->set_column_type(static_cast<uint32_t>(type_));
+  numeric_storage_msg->set_column_type(static_cast<uint32_t>(storage_type_));
 
   uint32_t type_size;
-  switch (type_) {
+  switch (storage_type_) {
     case ColumnType::kInt64:
       type_size = sizeof(int64_t);
       break;
