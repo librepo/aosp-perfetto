@@ -16,7 +16,9 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/storage/types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -81,6 +83,46 @@ void IndexSearchWithComparator(ValType val,
   for (uint32_t i = 0; i < back_elements; ++i, ++cur_idx) {
     builder.Append(comparator(*(data_ptr + *cur_idx), val));
   }
+}
+
+static bool DoubleSqlValIsUint32_t(double_t val) {
+  return std::equal_to<double_t>()(
+      val, static_cast<double_t>(static_cast<uint32_t>(val)));
+}
+
+inline SearchValidationResult IntColumnToDouble(SqlValue* sql_val,
+                                                FilterOp op) {
+  double double_val = sql_val->AsDouble();
+  if (DoubleSqlValIsUint32_t(double_val)) {
+    // If double is the same as uint32_t, we should just "cast" the |sql_val|
+    // to be treated as long.
+    *sql_val = SqlValue::Long(static_cast<int64_t>(double_val));
+  } else {
+    // Logic for when the value is a real double.
+    switch (op) {
+      case FilterOp::kEq:
+        return SearchValidationResult::kNoData;
+      case FilterOp::kNe:
+        return SearchValidationResult::kAllData;
+
+      case FilterOp::kLe:
+      case FilterOp::kGt:
+        *sql_val = SqlValue::Long(static_cast<int64_t>(std::floor(double_val)));
+        return SearchValidationResult::kOk;
+
+      case FilterOp::kLt:
+      case FilterOp::kGe:
+        *sql_val = SqlValue::Long(static_cast<int64_t>(std::ceil(double_val)));
+        return SearchValidationResult::kOk;
+
+      case FilterOp::kIsNotNull:
+      case FilterOp::kIsNull:
+      case FilterOp::kGlob:
+      case FilterOp::kRegex:
+        PERFETTO_FATAL("Invalid filter operation");
+    }
+  }
+  return SearchValidationResult::kOk;
 }
 
 }  // namespace utils
