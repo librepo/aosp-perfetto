@@ -108,17 +108,18 @@ SearchValidationResult SetIdStorage::ValidateSearchConstraints(
       return SearchValidationResult::kNoData;
   }
 
-  // TODO(b/307482437): Remove after adding support for double
-  PERFETTO_CHECK(val.type != SqlValue::kDouble);
-
   // Bounds of the value.
-  if (PERFETTO_UNLIKELY(val.AsLong() > std::numeric_limits<uint32_t>::max())) {
+  double_t num_val = val.type == SqlValue::kLong
+                         ? static_cast<double_t>(val.AsLong())
+                         : val.AsDouble();
+
+  if (PERFETTO_UNLIKELY(num_val > std::numeric_limits<uint32_t>::max())) {
     if (op == FilterOp::kLe || op == FilterOp::kLt || op == FilterOp::kNe) {
       return SearchValidationResult::kAllData;
     }
     return SearchValidationResult::kNoData;
   }
-  if (PERFETTO_UNLIKELY(val.AsLong() < std::numeric_limits<uint32_t>::min())) {
+  if (PERFETTO_UNLIKELY(num_val < std::numeric_limits<uint32_t>::min())) {
     if (op == FilterOp::kGe || op == FilterOp::kGt || op == FilterOp::kNe) {
       return SearchValidationResult::kAllData;
     }
@@ -131,6 +132,8 @@ SearchValidationResult SetIdStorage::ValidateSearchConstraints(
 RangeOrBitVector SetIdStorage::Search(FilterOp op,
                                       SqlValue sql_val,
                                       RowMap::Range search_range) const {
+  PERFETTO_DCHECK(search_range.end <= size());
+
   PERFETTO_TP_TRACE(metatrace::Category::DB, "SetIdStorage::Search",
                     [&search_range, op](metatrace::Record* r) {
                       r->AddArg("Start", std::to_string(search_range.start));
@@ -138,8 +141,6 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
-
-  PERFETTO_DCHECK(search_range.end <= size());
 
   // After this switch we assume the search is valid.
   switch (ValidateSearchConstraints(sql_val, op)) {
@@ -149,6 +150,19 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
       return RangeOrBitVector(Range(0, search_range.end));
     case SearchValidationResult::kNoData:
       return RangeOrBitVector(Range());
+  }
+
+  // It's a valid filter operation if |sql_val| is a double, although it
+  // requires special logic.
+  if (sql_val.type == SqlValue::kDouble) {
+    switch (utils::IntColumnToDouble(&sql_val, op)) {
+      case SearchValidationResult::kOk:
+        break;
+      case SearchValidationResult::kAllData:
+        return RangeOrBitVector(Range(0, search_range.end));
+      case SearchValidationResult::kNoData:
+        return RangeOrBitVector(Range());
+    }
   }
 
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
@@ -187,6 +201,19 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
       return RangeOrBitVector(Range(0, indices_size));
     case SearchValidationResult::kNoData:
       return RangeOrBitVector(Range());
+  }
+
+  // It's a valid filter operation if |sql_val| is a double, although it
+  // requires special logic.
+  if (sql_val.type == SqlValue::kDouble) {
+    switch (utils::IntColumnToDouble(&sql_val, op)) {
+      case SearchValidationResult::kOk:
+        break;
+      case SearchValidationResult::kAllData:
+        return RangeOrBitVector(BitVector(indices_size, true));
+      case SearchValidationResult::kNoData:
+        return RangeOrBitVector(BitVector(indices_size, false));
+    }
   }
 
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
