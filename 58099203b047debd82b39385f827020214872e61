@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee9bdfe5_67184ce8",
+        "filename": "src/trace_processor/db/storage/numeric_storage.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-11T16:07:13Z",
+      "side": 1,
+      "message": "Please add tests and check negative numbers",
+      "range": {
+        "startLine": 195,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "58099203b047debd82b39385f827020214872e61",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
