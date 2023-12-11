@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea4bf07a_9e4137d0",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-11T17:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c172b50_fe11fc87",
+      "range": {
+        "startLine": 226,
+        "startChar": 56,
+        "endLine": 226,
+        "endChar": 68
+      },
+      "revId": "2fd82640ccb2ca593d13a37bc433f9250763edda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f8d302db_d7acc4c7",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f92c636a_a2046dda",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-11T17:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8d302db_d7acc4c7",
+      "range": {
+        "startLine": 228,
+        "startChar": 46,
+        "endLine": 229,
+        "endChar": 79
+      },
+      "revId": "2fd82640ccb2ca593d13a37bc433f9250763edda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ba6f7af_589099a9",
@@ -60,6 +108,30 @@
       "writtenOn": "2023-12-11T16:44:22Z",
       "side": 1,
       "message": "You mentioned to me that this ts may not necessarily be emitted by the same clock as the ftrace timestamp. If so, you need to call ResolveTraceTime with the appropriate clock.",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 51
+      },
+      "revId": "2fd82640ccb2ca593d13a37bc433f9250763edda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021731ac_0382acd6",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-11T17:09:39Z",
+      "side": 1,
+      "message": "Right, I\u0027ll add `clock_id \u003d BuiltinClock::BUILTIN_CLOCK_MONOTONIC_RAW;` here to ensure ResolveTraceTime will be called with correct clock, let me know if that won\u0027t work.\n\nHere isthe description of the data I\u0027m using:\n```\n    // The start time of the period in nanoseconds. The clock must be\n    // CLOCK_MONOTONIC_RAW, as returned by the ktime_get_raw_ns(void) function.\n    uint64_t start_time_ns;\n```",
+      "parentUuid": "3ba6f7af_589099a9",
       "range": {
         "startLine": 233,
         "startChar": 7,
