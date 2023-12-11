@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd450a5_2ee80e4d",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-11T14:47:57Z",
+      "side": 1,
+      "message": "This is not accurate.",
+      "range": {
+        "startLine": 60,
+        "startChar": 71,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "783fadcf0d3fcd29e112fb2d52189db176887fa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
