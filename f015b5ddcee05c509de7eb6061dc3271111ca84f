@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3b4f8fd_077c40ce",
+        "filename": "src/trace_processor/db/storage/storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-11T14:08:13Z",
+      "side": 0,
+      "message": "You need to add comments to Search and IndexSearch saying this needs to be called before.",
+      "range": {
+        "startLine": 44,
+        "startChar": 23,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "f015b5ddcee05c509de7eb6061dc3271111ca84f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
