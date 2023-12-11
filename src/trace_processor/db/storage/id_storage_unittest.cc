@@ -28,8 +28,27 @@ inline bool operator==(const RowMap::Range& a, const RowMap::Range& b) {
   return std::tie(a.start, a.end) == std::tie(b.start, b.end);
 }
 
+inline bool operator==(const BitVector& a, const BitVector& b) {
+  return a.size() == b.size() && a.CountSetBits() == b.CountSetBits();
+}
+
 namespace storage {
 namespace {
+
+using testing::ElementsAre;
+using testing::IsEmpty;
+using Range = RowMap::Range;
+
+std::vector<uint32_t> ToIndexVector(RangeOrBitVector r_or_bv) {
+  RowMap rm;
+  if (r_or_bv.IsBitVector()) {
+    rm = RowMap(std::move(r_or_bv).TakeIfBitVector());
+  } else {
+    Range range = std::move(r_or_bv).TakeIfRange();
+    rm = RowMap(range.start, range.end);
+  }
+  return rm.GetAllIndices();
+}
 
 using Range = RowMap::Range;
 
@@ -257,6 +276,60 @@ TEST(IdStorageUnittest, IndexSearchGt) {
   ASSERT_TRUE(bv.IsSet(3));
   ASSERT_TRUE(bv.IsSet(4));
   ASSERT_TRUE(bv.IsSet(5));
+}
+
+TEST(IdStorageUnittest, SearchWithIdAsDoubleSimple) {
+  IdStorage storage(100);
+  SqlValue double_val = SqlValue::Double(15.0);
+  SqlValue long_val = SqlValue::Long(15);
+
+  ASSERT_EQ(
+      ToIndexVector(storage.Search(FilterOp::kEq, double_val, Range(10, 20))),
+      ToIndexVector(storage.Search(FilterOp::kEq, long_val, Range(10, 20))));
+  ASSERT_EQ(
+      ToIndexVector(storage.Search(FilterOp::kNe, double_val, Range(10, 20))),
+      ToIndexVector(storage.Search(FilterOp::kNe, long_val, Range(10, 20))));
+  ASSERT_EQ(
+      ToIndexVector(storage.Search(FilterOp::kLe, double_val, Range(10, 20))),
+      ToIndexVector(storage.Search(FilterOp::kLe, long_val, Range(10, 20))));
+  ASSERT_EQ(
+      ToIndexVector(storage.Search(FilterOp::kLt, double_val, Range(10, 20))),
+      ToIndexVector(storage.Search(FilterOp::kLt, long_val, Range(10, 20))));
+  ASSERT_EQ(
+      ToIndexVector(storage.Search(FilterOp::kGe, double_val, Range(10, 20))),
+      ToIndexVector(storage.Search(FilterOp::kGe, long_val, Range(10, 20))));
+  ASSERT_EQ(
+      ToIndexVector(storage.Search(FilterOp::kGt, double_val, Range(10, 20))),
+      ToIndexVector(storage.Search(FilterOp::kGt, long_val, Range(10, 20))));
+}
+
+TEST(IdStorageUnittest, SearchWithIdAsDouble) {
+  IdStorage storage(100);
+
+  Range res =
+      storage.Search(FilterOp::kEq, SqlValue::Double(15.5), Range(10, 20))
+          .TakeIfRange();
+  ASSERT_EQ(res, Range());
+
+  res = storage.Search(FilterOp::kNe, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(0, 20));
+
+  res = storage.Search(FilterOp::kLe, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(10, 16));
+
+  res = storage.Search(FilterOp::kLt, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(10, 16));
+
+  res = storage.Search(FilterOp::kGe, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(16, 20));
+
+  res = storage.Search(FilterOp::kGt, SqlValue::Double(15.5), Range(10, 20))
+            .TakeIfRange();
+  ASSERT_EQ(res, Range(16, 20));
 }
 
 TEST(IdStorageUnittest, Sort) {
