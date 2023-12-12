@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c278154e_ce554738",
+        "filename": "src/shared_lib/track_event.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T16:35:13Z",
+      "side": 1,
+      "message": "can you add a TODO to remove this after we have sorted out implicit call of Finish at the Message/Handle level? (at which point this call will become completely redundant)",
+      "revId": "16d76abbf1441ad25519831e4b520c8da637edc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
