@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "333fabe1_c1bcf0ca",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T10:58:17Z",
+      "side": 1,
+      "message": "isn\u0027t this check too lax? shouldn\u0027t you check that you are precisely within the writer range (rather than in some other virtual address far away that just happens to be \u003e begin?)",
+      "range": {
+        "startLine": 380,
+        "startChar": 8,
+        "endLine": 380,
+        "endChar": 76
+      },
+      "revId": "bea0af3b55bafae7c35e3cf2d66e5443896527d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
