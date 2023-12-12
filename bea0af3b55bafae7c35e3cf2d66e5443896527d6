@@ -22,6 +22,30 @@
       },
       "revId": "bea0af3b55bafae7c35e3cf2d66e5443896527d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4c3e91_cadaeb58",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T11:05:16Z",
+      "side": 1,
+      "message": "As discussed offline plz add a comment",
+      "parentUuid": "333fabe1_c1bcf0ca",
+      "range": {
+        "startLine": 380,
+        "startChar": 8,
+        "endLine": 380,
+        "endChar": 76
+      },
+      "revId": "bea0af3b55bafae7c35e3cf2d66e5443896527d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
