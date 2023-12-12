@@ -119,6 +119,14 @@ class TraceWriterImpl : public TraceWriter,
   std::unique_ptr<protozero::RootMessage<protos::pbzero::TracePacket>>
       cur_packet_;
 
+  // When using FinishTracePacket(), the epilogue of it creates immediately a
+  // new packet. This is to keep the packet count inflated by one and allowing
+  // service-side scraping. When that happens, the "ready for use" packet handle
+  // created by FinishTracePacket()'s epilogue is stored here (and points to
+  // cur_packet_). This is effectively a fresh packet ready to be used without
+  // further logic.
+  protozero::MessageHandle<protos::pbzero::TracePacket> spare_packet_;
+
   // The start address of |cur_packet_| within |cur_chunk_|. Used to figure out
   // fragments sizes when a TracePacket write is interrupted by GetNewBuffer().
   uint8_t* cur_fragment_start_ = nullptr;
