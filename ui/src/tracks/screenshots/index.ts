@@ -12,11 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {AddTrackArgs} from '../../common/actions';
 import {
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
 import {
+  NUM,
   Plugin,
   PluginContext,
   PluginContextTrace,
@@ -54,41 +54,36 @@ class ScreenshotsTrack extends CustomSqlTableSliceTrack<NamedSliceTrackTypes> {
   }
 }
 
-export type DecideTracksResult = {
-  tracksToAdd: AddTrackArgs[],
-};
-
-// TODO(stevegolton): Use suggestTrack().
-export async function decideTracks(): Promise<DecideTracksResult> {
-  const result: DecideTracksResult = {
-    tracksToAdd: [],
-  };
-
-  result.tracksToAdd.push({
-    uri: 'perfetto.Screenshots',
-    name: 'Screenshots',
-    trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
-  });
-  return result;
-}
-
 class ScreenshotsPlugin implements Plugin {
   onActivate(_ctx: PluginContext): void {}
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     await ctx.engine.query(`INCLUDE PERFETTO MODULE android.screenshots`);
 
-    ctx.registerStaticTrack({
-      uri: 'perfetto.Screenshots',
-      displayName: 'Screenshots',
-      kind: ScreenshotsTrack.kind,
-      track: ({trackKey}) => {
-        return new ScreenshotsTrack({
-          engine: ctx.engine,
-          trackKey,
-        });
-      },
-    });
+    const res = await ctx.engine.query(
+        'select count() as count from android_screenshots');
+    const {count} = res.firstRow({count: NUM});
+
+    if (count > 0) {
+      const displayName = 'Screenshots';
+      const uri = 'perfetto.Screenshots';
+      ctx.registerStaticTrack({
+        uri,
+        displayName,
+        kind: ScreenshotsTrack.kind,
+        track: ({trackKey}) => {
+          return new ScreenshotsTrack({
+            engine: ctx.engine,
+            trackKey,
+          });
+        },
+      });
+      ctx.addDefaultTrack({
+        uri,
+        displayName,
+        sortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+      });
+    }
   }
 }
 

@@ -53,9 +53,6 @@ import {
   EXPECTED_FRAMES_SLICE_TRACK_KIND,
 } from '../tracks/frames';
 import {NULL_TRACK_URI} from '../tracks/null_track';
-import {
-  decideTracks as screenshotDecideTracks,
-} from '../tracks/screenshots';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
 
 const TRACKS_V2_FLAG = featureFlags.register({
@@ -1657,14 +1654,6 @@ class TrackDecider {
   }
 
   async decideTracks(): Promise<DeferredAction[]> {
-    {
-      const result = screenshotDecideTracks();
-      if (result !== null) {
-        const {tracksToAdd} = await result;
-        this.tracksToAdd.push(...tracksToAdd);
-      }
-    }
-
     // Add first the global tracks that don't require per-process track groups.
     await this.addScrollJankPluginTracks();
     await this.addCpuSchedulingTracks();
