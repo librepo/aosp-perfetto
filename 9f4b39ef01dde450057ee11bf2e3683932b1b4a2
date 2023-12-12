@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bbfa736_6c460682",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-12T13:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0440c9a_5d7573bc",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 28
+      },
+      "revId": "9f4b39ef01dde450057ee11bf2e3683932b1b4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "254ae695_0f488086",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-12T11:54:20Z",
       "side": 1,
       "message": "Same. Explain that for now M::Finalize doesn\u0027t imply Finish/finalization",
+      "range": {
+        "startLine": 110,
+        "startChar": 13,
+        "endLine": 110,
+        "endChar": 22
+      },
+      "revId": "9f4b39ef01dde450057ee11bf2e3683932b1b4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d86212_6f7833d9",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-12T13:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254ae695_0f488086",
       "range": {
         "startLine": 110,
         "startChar": 13,
@@ -81,6 +129,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08778334_56cfa097",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-12T13:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6793e64b_da9fddd1",
+      "revId": "9f4b39ef01dde450057ee11bf2e3683932b1b4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0083387d_98dc8e74",
@@ -94,6 +160,30 @@
       "writtenOn": "2023-12-12T11:54:20Z",
       "side": 1,
       "message": "I\u0027d add:\n// For the root Message, the Message::size_field is not used\n// it\u0027s nullptr, and this is used instead. This is because at\n// the root level we deal with fragments, not logical messages.",
+      "range": {
+        "startLine": 155,
+        "startChar": 72,
+        "endLine": 155,
+        "endChar": 73
+      },
+      "revId": "9f4b39ef01dde450057ee11bf2e3683932b1b4a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c44ba02_99fcb83c",
+        "filename": "src/tracing/core/trace_writer_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-12T13:58:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0083387d_98dc8e74",
       "range": {
         "startLine": 155,
         "startChar": 72,
