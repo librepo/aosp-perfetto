@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f90a791_d70f5889",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "Looks OK, but in general I\u0027m struggling to understand why it\u0027s as complex as it is.\n\nI\u0027m probably missing something, so would you mind describing the design, any future plans affecting the design, and why `Details` and schema are architected the way they are? Thanks!",
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df3f7042_01c02296",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "These function names could conflict and get confusing with existing `Timestamp` and `Duration` classes / widgets.\n\nCan we put them inside a namespace?",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84f3ee7e_7dbb9d13",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "Can we call this `sql` or similar? Took me a while to grok.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 6
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "222ef51e_d594b71e",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "The whole process seems a bit convoluted.\n\n```\nDuration() -\u003e ScalarValueSchema -\u003e ResolvedValue\n```\n\nWe have lots of different stages in the pipeline, lots of different `kind`s and `type`s and `instanceOf`s.\n\nCould we cut out a few steps here?",
+      "range": {
+        "startLine": 108,
+        "startChar": 44,
+        "endLine": 108,
+        "endChar": 61
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cb2e2f9_952ecad3",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "What are you trying to optimize for here?\n\n- Adding a new field type would mean modifying the code in many different places.\n- Adding a new renderer that operates on the same schema would be much less invasive, so it seems like you\u0027re optimizing for this\n\nIt seems like adding a new field type is much more likely than adding a new renderer, should we optimize for that instead?",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "368d0224_c1c635a6",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "Can we avoid this type assertion?",
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a62036f_261bea74",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "What\u0027s the point of these being classes? They seem like simple data structures to me.",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 262,
+        "endChar": 16
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5a9a49b_efda1ab6",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T17:56:56Z",
+      "side": 1,
+      "message": "Can this be |kind|?\n\nAlso, don\u0027t we need to extend this union every time we want to add a new type?",
+      "range": {
+        "startLine": 288,
+        "startChar": 13,
+        "endLine": 288,
+        "endChar": 17
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
