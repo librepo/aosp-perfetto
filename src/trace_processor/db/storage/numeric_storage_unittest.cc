@@ -371,6 +371,63 @@ TEST(NumericStorageUnittest, IndexSearchExtrinsicEq) {
   ASSERT_EQ(range.end, 7u);
 }
 
+TEST(NumericStorageUnittest, SearchWithUint32AsDouble) {
+  std::vector<uint32_t> data_vec(10);
+  std::iota(data_vec.begin(), data_vec.end(), 0);
+
+  NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
+  Range range(5, 9);
+  SqlValue val = SqlValue::Double(7.5);
+
+  auto res = storage.Search(FilterOp::kEq, val, range);
+  ASSERT_THAT(ToIndexVector(res), IsEmpty());
+
+  res = storage.Search(FilterOp::kNe, val, range);
+  ASSERT_EQ(ToIndexVector(res).size(), range.size());
+
+  res = storage.Search(FilterOp::kLe, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(5, 6, 7));
+
+  res = storage.Search(FilterOp::kLt, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(5, 6, 7));
+
+  res = storage.Search(FilterOp::kGe, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(8));
+
+  res = storage.Search(FilterOp::kGt, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(8));
+}
+
+TEST(NumericStorageUnittest, SearchWithInt32AsNegativeDouble) {
+  std::vector<uint32_t> data_vec(10);
+  std::iota(data_vec.begin(), data_vec.end(), -5);
+
+  //  0,  1,  2, 3,  4,  5, 6, 7, 8, 0
+  // -5, -4, -3, -2, -1, 0, 1, 2, 3, 4
+  NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
+
+  Range range(3, 7);
+  SqlValue val = SqlValue::Double(-0.5);
+
+  auto res = storage.Search(FilterOp::kEq, val, range);
+  ASSERT_THAT(ToIndexVector(res), IsEmpty());
+
+  res = storage.Search(FilterOp::kNe, val, range);
+  ASSERT_EQ(ToIndexVector(res).size(), range.size());
+
+  res = storage.Search(FilterOp::kLe, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4));
+
+  res = storage.Search(FilterOp::kLt, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4));
+
+  res = storage.Search(FilterOp::kGe, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(5, 6));
+
+  res = storage.Search(FilterOp::kGt, val, range);
+  ASSERT_THAT(ToIndexVector(res), ElementsAre(5, 6));
+}
+
 }  // namespace
 }  // namespace storage
 }  // namespace trace_processor

@@ -50,8 +50,6 @@ std::vector<uint32_t> ToIndexVector(RangeOrBitVector& r_or_bv) {
   return rm.GetAllIndices();
 }
 
-using Range = RowMap::Range;
-
 TEST(IdStorageUnittest, InvalidSearchConstraints) {
   IdStorage storage(100);
 
