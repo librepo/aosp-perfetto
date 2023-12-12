@@ -16,7 +16,6 @@ import m from 'mithril';
 
 import {time, Time} from '../base/time';
 import {Actions} from '../common/actions';
-import {colorForFtrace} from '../common/colorizer';
 import {StringListPatch} from '../common/state';
 import {DetailsShell} from '../widgets/details_shell';
 import {
@@ -177,7 +176,7 @@ export class FtracePanel implements m.ClassComponent {
 
         const rank = i + offset;
 
-        const color = colorForFtrace(name).base.cssString;
+        const color = globals.colorPalette.colorForFtrace(name).base;
 
         rows.push(m(
             `.row`,
@@ -187,7 +186,9 @@ export class FtracePanel implements m.ClassComponent {
               onmouseout: this.onRowOut.bind(this),
             },
             m('.cell', timestamp),
-            m('.cell', m('span.colour', {style: {background: color}}), name),
+            m('.cell',
+              m('span.colour', {style: {background: color.cssString}}),
+              name),
             m('.cell', cpu),
             m('.cell', process),
             m('.cell', args),

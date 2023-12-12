@@ -15,7 +15,6 @@
 import {Time, time} from '../base/time';
 import {Actions} from '../common/actions';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
-import {getColorForSlice} from '../common/colorizer';
 import {HighPrecisionTime} from '../common/high_precision_time';
 import {TrackData} from '../common/track_data';
 import {TrackHelperLEGACY} from '../common/track_helper';
@@ -145,10 +144,9 @@ export abstract class SliceTrackLEGACY extends TrackHelperLEGACY<SliceData> {
           globals.state.highlightedSliceId === sliceId;
 
       const hasFocus = highlighted || isSelected;
-      const colorScheme = getColorForSlice(title);
-      const colorObj = hasFocus ? colorScheme.variant : colorScheme.base;
-      const textColor =
-          hasFocus ? colorScheme.textVariant : colorScheme.textBase;
+      const colorScheme = globals.colorPalette.colorForSlice(title);
+      const colorObj = hasFocus ? colorScheme.lowlight : colorScheme.base;
+      const textColor = colorScheme.foreground;
 
       let color: string;
       if (colorOverride === undefined) {

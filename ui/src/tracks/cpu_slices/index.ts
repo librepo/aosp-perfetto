@@ -25,7 +25,6 @@ import {
   drawTrackHoverTooltip,
 } from '../../common/canvas_utils';
 import {Color} from '../../common/color';
-import {colorForThread} from '../../common/colorizer';
 import {
   TrackAdapter,
   TrackControllerAdapter,
@@ -283,20 +282,20 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
       const isHovering = globals.state.hoveredUtid !== -1;
       const isThreadHovered = globals.state.hoveredUtid === utid;
       const isProcessHovered = globals.state.hoveredPid === pid;
-      const colorScheme = colorForThread(threadInfo);
+      const colorScheme = globals.colorPalette.colorForThread(threadInfo);
       let color: Color;
       let textColor: Color;
       if (isHovering && !isThreadHovered) {
         if (!isProcessHovered) {
           color = colorScheme.disabled;
-          textColor = colorScheme.textDisabled;
+          textColor = colorScheme.disabledForeground;
         } else {
-          color = colorScheme.variant;
-          textColor = colorScheme.textVariant;
+          color = colorScheme.highlight;
+          textColor = colorScheme.foreground;
         }
       } else {
         color = colorScheme.base;
-        textColor = colorScheme.textBase;
+        textColor = colorScheme.foreground;
       }
       ctx.fillStyle = color.cssString;
       if (data.isIncomplete[i]) {
@@ -346,7 +345,8 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
         const tStart = Time.fromRaw(data.starts[startIndex]);
         const tEnd = Time.fromRaw(data.ends[startIndex]);
         const utid = data.utids[startIndex];
-        const color = colorForThread(globals.threads.get(utid));
+        const color =
+            globals.colorPalette.colorForThread(globals.threads.get(utid));
         const rectStart = visibleTimeScale.timeToPx(tStart);
         const rectEnd = visibleTimeScale.timeToPx(tEnd);
         const rectWidth = Math.max(1, rectEnd - rectStart);

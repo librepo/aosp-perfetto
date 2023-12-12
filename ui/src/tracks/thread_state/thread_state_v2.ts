@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {Actions} from '../../common/actions';
-import {colorForState} from '../../common/colorizer';
 import {Selection} from '../../common/state';
 import {translateState} from '../../common/thread_state';
 import {
@@ -82,7 +81,7 @@ export class ThreadStateTrack extends BaseSliceTrack<ThreadStateTrackTypes> {
     const baseSlice = super.rowToSlice(row);
     const ioWait = row.ioWait === null ? undefined : !!row.ioWait;
     const title = translateState(row.state, ioWait);
-    const color = colorForState(title);
+    const color = globals.colorPalette.colorForState(title);
     return {...baseSlice, title, colorScheme: color};
   }
 

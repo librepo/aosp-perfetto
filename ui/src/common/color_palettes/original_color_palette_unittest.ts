@@ -12,10 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {
-  colorForCpu,
-  colorForThread,
-} from './colorizer';
+import {originalColors} from './original_color_palette';
+
+const palette = originalColors;
 
 const PROCESS_A_THREAD_A = {
   tid: 100,
@@ -41,25 +40,25 @@ const PROCESS_UNK_THREAD_B = {
 };
 
 test('it gives threads colors by pid if present', () => {
-  const colorAA = colorForThread(PROCESS_A_THREAD_A);
-  const colorAB = colorForThread(PROCESS_A_THREAD_B);
-  const colorBA = colorForThread(PROCESS_B_THREAD_A);
+  const colorAA = palette.colorForThread(PROCESS_A_THREAD_A);
+  const colorAB = palette.colorForThread(PROCESS_A_THREAD_B);
+  const colorBA = palette.colorForThread(PROCESS_B_THREAD_A);
   expect(colorAA).toEqual(colorAB);
   expect(colorAA).not.toEqual(colorBA);
 });
 
 test('it gives threads colors by tid if pid missing', () => {
-  const colorUnkA = colorForThread(PROCESS_UNK_THREAD_A);
-  const colorUnkB = colorForThread(PROCESS_UNK_THREAD_B);
+  const colorUnkA = palette.colorForThread(PROCESS_UNK_THREAD_A);
+  const colorUnkB = palette.colorForThread(PROCESS_UNK_THREAD_B);
   expect(colorUnkA).toEqual(colorUnkB);
 });
 
 test('it doesn\'t copy colors', () => {
-  const a = colorForThread(PROCESS_A_THREAD_A);
-  const b = colorForThread(PROCESS_A_THREAD_A);
+  const a = palette.colorForThread(PROCESS_A_THREAD_A);
+  const b = palette.colorForThread(PROCESS_A_THREAD_A);
   expect(a).toBe(b);
 });
 
 test('it gives different cpus different hues', () => {
-  expect(colorForCpu(0)).not.toEqual(colorForCpu(1));
+  expect(palette.colorForCpu(0)).not.toEqual(palette.colorForCpu(1));
 });

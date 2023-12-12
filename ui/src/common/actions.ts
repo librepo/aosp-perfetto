@@ -31,7 +31,6 @@ import {
 } from '../frontend/pivot_table_types';
 import {PrimaryTrackSortKey} from '../public/index';
 
-import {randomColor} from './colorizer';
 import {
   computeIntervals,
   DropDirection,
@@ -577,29 +576,31 @@ export const StateActions = {
         state.currentSelection.noteId = id;
       },
 
-  toggleMarkCurrentArea(state: StateDraft, args: {persistent: boolean}) {
+  toggleMarkCurrentArea(
+      state: StateDraft, args: {persistent: boolean, color: string}) {
     const selection = state.currentSelection;
     if (selection != null && selection.kind === 'AREA' &&
         selection.noteId !== undefined) {
       this.removeNote(state, {id: selection.noteId});
     } else {
-      const color = randomColor();
-      this.markCurrentArea(state, {color, persistent: args.persistent});
+      this.markCurrentArea(
+          state, {color: args.color, persistent: args.persistent});
     }
   },
 
-  markArea(state: StateDraft, args: {area: Area, persistent: boolean}): void {
+  markArea(
+      state: StateDraft,
+      args: {area: Area, persistent: boolean, color: string}): void {
     const {start, end, tracks} = args.area;
     assertTrue(start <= end);
     const areaId = generateNextId(state);
     state.areas[areaId] = {id: areaId, start, end, tracks};
     const noteId = args.persistent ? generateNextId(state) : '0';
-    const color = args.persistent ? randomColor() : '#344596';
     state.notes[noteId] = {
       noteType: 'AREA',
       id: noteId,
       areaId,
-      color,
+      color: args.color,
       text: '',
     };
   },

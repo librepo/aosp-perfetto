@@ -16,7 +16,6 @@
 import {searchSegment} from '../../base/binary_search';
 import {duration, Time, time} from '../../base/time';
 import {Actions} from '../../common/actions';
-import {colorForSample} from '../../common/colorizer';
 import {
   TrackAdapter,
   TrackControllerAdapter,
@@ -149,7 +148,7 @@ class CpuProfileTrack extends TrackAdapter<Config, Data> {
         const leftPx = timeScale.timeToPx(startX) - this.markerWidth;
         const rightPx = timeScale.timeToPx(endX) + this.markerWidth;
         const width = rightPx - leftPx;
-        ctx.fillStyle = colorForSample(callsiteId, false);
+        ctx.fillStyle = globals.colorPalette.colorForSample(callsiteId, false);
         ctx.fillRect(leftPx, MARGIN_TOP, width, BAR_HEIGHT);
       }
 
@@ -167,10 +166,10 @@ class CpuProfileTrack extends TrackAdapter<Config, Data> {
     ctx.lineTo(x + this.markerWidth, y - this.markerWidth);
     ctx.lineTo(x - this.markerWidth, y - this.markerWidth);
     ctx.closePath();
-    ctx.fillStyle = colorForSample(callsiteId, isHovered);
+    ctx.fillStyle = globals.colorPalette.colorForSample(callsiteId, isHovered);
     ctx.fill();
     if (strokeWidth > 0) {
-      ctx.strokeStyle = colorForSample(callsiteId, false);
+      ctx.strokeStyle = globals.colorPalette.colorForSample(callsiteId, false);
       ctx.lineWidth = strokeWidth;
       ctx.stroke();
     }

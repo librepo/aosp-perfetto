@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {HSLColor} from '../../common/color';
-import {makeColorScheme} from '../../common/colorizer';
+import {makeColorScheme} from '../../common/color_palette';
 import {NamedRow, NamedSliceTrack} from '../../frontend/named_slice_track';
 import {EngineProxy, Slice} from '../../public';
 

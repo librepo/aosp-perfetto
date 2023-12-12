@@ -18,7 +18,6 @@ import {assertFalse} from '../../base/logging';
 import {duration, Time, time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {cropText} from '../../common/canvas_utils';
-import {colorForState} from '../../common/colorizer';
 import {translateState} from '../../common/thread_state';
 import {
   TrackAdapter,
@@ -241,7 +240,7 @@ class ThreadStateTrack extends TrackAdapter<Config, Data> {
           currentSelection.kind === 'THREAD_STATE' &&
           currentSelection.id === data.ids[i];
 
-      const colorScheme = colorForState(state);
+      const colorScheme = globals.colorPalette.colorForState(state);
       ctx.fillStyle = colorScheme.base.cssString;
       ctx.fillRect(rectStart, MARGIN_TOP, rectWidth, RECT_HEIGHT);
 
@@ -249,7 +248,7 @@ class ThreadStateTrack extends TrackAdapter<Config, Data> {
       if (rectWidth < 10 || state === 'Sleeping') continue;
       const title = cropText(state, charWidth, rectWidth);
       const rectXCenter = rectStart + rectWidth / 2;
-      ctx.fillStyle = colorScheme.textBase.cssString;
+      ctx.fillStyle = colorScheme.foreground.cssString;
       ctx.fillText(title, rectXCenter, MARGIN_TOP + RECT_HEIGHT / 2 + 3);
 
       if (isSelected) {

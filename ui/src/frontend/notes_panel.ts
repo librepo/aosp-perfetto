@@ -18,7 +18,6 @@ import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
 import {Time} from '../base/time';
 import {Actions} from '../common/actions';
-import {randomColor} from '../common/colorizer';
 import {AreaNote, Note} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {Button} from '../widgets/button';
@@ -280,7 +279,7 @@ export class NotesPanel extends Panel {
         return;
       }
     }
-    const color = randomColor();
+    const color = globals.colorPalette.randomColor();
     globals.makeSelection(Actions.addNote({timestamp, color}));
   }
 

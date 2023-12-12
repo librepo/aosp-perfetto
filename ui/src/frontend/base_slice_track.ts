@@ -26,8 +26,8 @@ import {
   drawIncompleteSlice,
   drawTrackHoverTooltip,
 } from '../common/canvas_utils';
-import {colorCompare} from '../common/color';
-import {UNEXPECTED_PINK} from '../common/colorizer';
+import {colorCompare, HSLColor} from '../common/color';
+import {makeColorScheme} from '../common/color_palette';
 import {Selection, SelectionKind} from '../common/state';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
@@ -51,7 +51,6 @@ export const SLICE_FLAGS_INSTANT = 2;
 const SLICE_MIN_WIDTH_FOR_TEXT_PX = 5;
 const SLICE_MIN_WIDTH_PX = 1 / BUCKETS_PER_PIXEL;
 const CHEVRON_WIDTH_PX = 10;
-const DEFAULT_SLICE_COLOR = UNEXPECTED_PINK;
 const INCOMPLETE_SLICE_WIDTH_PX = 20;
 
 export const CROP_INCOMPLETE_SLICE_FLAG = featureFlags.register({
@@ -60,6 +59,10 @@ export const CROP_INCOMPLETE_SLICE_FLAG = featureFlags.register({
   description: 'Display incomplete slice in short form',
   defaultValue: false,
 });
+
+// A piece of wisdom from a long forgotten blog post: "Don't make
+// colors you want to change something normal like grey."
+const DEFAULT_SLICE_COLOR = makeColorScheme(new HSLColor([330, 100, 70]));
 
 // Exposed and standalone to allow for testing without making this
 // visible to subclasses.
@@ -435,7 +438,7 @@ export abstract class BaseSliceTrack<
         (a, b) => colorCompare(a.colorScheme.base, b.colorScheme.base));
     let lastColor = undefined;
     for (const slice of vizSlicesByColor) {
-      const color = slice.isHighlighted ? slice.colorScheme.variant.cssString :
+      const color = slice.isHighlighted ? slice.colorScheme.lowlight.cssString :
                                           slice.colorScheme.base.cssString;
       if (color !== lastColor) {
         lastColor = color;
@@ -496,8 +499,8 @@ export abstract class BaseSliceTrack<
       }
 
       // Change the title color dynamically depending on contrast.
-      const textColor = slice.isHighlighted ? slice.colorScheme.textVariant :
-                                              slice.colorScheme.textBase;
+      const textColor = slice.isHighlighted ? slice.colorScheme.lowlight :
+                                              slice.colorScheme.foreground;
       ctx.fillStyle = textColor.cssString;
       const title = cropText(slice.title, charWidth, slice.w);
       const rectXCenter = slice.x + slice.w / 2;

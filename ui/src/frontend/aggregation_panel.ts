@@ -20,7 +20,6 @@ import {
   Column,
   ThreadStateExtra,
 } from '../common/aggregation_data';
-import {colorForState} from '../common/colorizer';
 import {translateState} from '../common/thread_state';
 
 import {globals} from './globals';
@@ -122,14 +121,14 @@ export class AggregationPanel implements
     if (data === undefined) return undefined;
     const states = [];
     for (let i = 0; i < data.states.length; i++) {
-      const colorScheme = colorForState(data.states[i]);
+      const colorScheme = globals.colorPalette.colorForState(data.states[i]);
       const width = data.values[i] / data.totalMs * 100;
       states.push(
           m('.state',
             {
               style: {
                 background: colorScheme.base.cssString,
-                color: colorScheme.textBase.cssString,
+                color: colorScheme.foreground.cssString,
                 width: `${width}%`,
               },
             },

@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {Time} from '../base/time';
-import {UNEXPECTED_PINK} from '../common/colorizer';
+import {GRAY} from '../common/color_palettes/std_colors';
 import {Slice} from '../public';
 
 import {
@@ -35,7 +35,7 @@ function slice(start: number, duration: number): Slice {
     flags: 0,
     title: '',
     subTitle: '',
-    colorScheme: UNEXPECTED_PINK,
+    colorScheme: GRAY,
     fillRatio: 1,
     isHighlighted: false,
   };
