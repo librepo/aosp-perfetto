@@ -22,6 +22,30 @@
       },
       "revId": "c13c5d9c246c10742e94c76c002ac0e133622be3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f338df5_27ab2303",
+        "filename": "include/perfetto/protozero/message.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-12T13:58:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f63a4327_532a61d5",
+      "range": {
+        "startLine": 76,
+        "startChar": 51,
+        "endLine": 76,
+        "endChar": 52
+      },
+      "revId": "c13c5d9c246c10742e94c76c002ac0e133622be3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
