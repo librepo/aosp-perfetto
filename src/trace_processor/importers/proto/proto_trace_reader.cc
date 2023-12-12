@@ -19,6 +19,9 @@
 #include <optional>
 #include <string>
 
+#include <iostream>
+#include <string>
+
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
@@ -218,6 +221,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     if (!modules[field_id].empty() && decoder.Get(field_id).valid()) {
       for (ProtoImporterModule* global_module :
            context_->modules_for_all_fields) {
+        std::cout << "TEST";
         ModuleResult res = global_module->TokenizePacket(
             decoder, &packet, timestamp, state, field_id);
         if (!res.ignored())

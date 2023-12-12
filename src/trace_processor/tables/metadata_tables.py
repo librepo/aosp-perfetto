@@ -196,7 +196,10 @@ RAW_TABLE = Table(
             'utid':
                 'The thread this event was emitted on.',
             'common_flags':
-                'Ftrace event flags for this event. Currently only emitted for sched_waking events.'
+                '''
+                  Ftrace event flags for this event. Currently only emitted for
+                  sched_waking events.
+                '''
         }))
 
 FTRACE_EVENT_TABLE = Table(
@@ -211,6 +214,22 @@ FTRACE_EVENT_TABLE = Table(
           for debugging purposes and should not be relied on in production
           usecases (i.e. metrics, standard library etc). Note also that this
           table might be empty if raw ftrace parsing has been disabled.
+        ''',
+        group='Events',
+        columns={}))
+
+ETW_EVENT_TABLE = Table(
+    python_module=__file__,
+    class_name='EtwEventTable',
+    sql_name='etw_event',
+    parent=RAW_TABLE,
+    columns=[],
+    tabledoc=TableDoc(
+        doc='''
+          Contains all the etw events in the trace. This table exists only
+          for debugging purposes and should not be relied on in production
+          usecases (i.e. metrics, standard library etc). Note also that this
+          table might be empty if raw etw parsing has been disabled.
         ''',
         group='Events',
         columns={}))
@@ -398,4 +417,5 @@ ALL_TABLES = [
     RAW_TABLE,
     THREAD_TABLE,
     FTRACE_EVENT_TABLE,
+    ETW_EVENT_TABLE,
 ]
