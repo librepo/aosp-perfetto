@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db749de4_69ee02c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T17:13:27Z",
+      "side": 1,
+      "message": "So I had a look to the code and I\u0027d honestly preferred if this was plumbed through MessageArena (so the linstener was a member of the arena, and Finalize called through it)\n\nCon:\nOkay the Listener is not a concept that fully belong to the arena (Although it has DeleteLastMessage() so if you squeeze your eyes enough you could see it fitting)\n\nPro:\n- it keeps all the finalization logic in one place, so when I read Message::Finalize() I can see what\u0027s going wrong.\nwhat I don\u0027t like about this CL approach is that now everybody has to remember that there\u0027s an outer layer of finalization, which is not obvious when calling Message::Finalize.\n- I\u0027d also argue this generates less code, as it doesn\u0027t emit any new code in MessageHandle, which spews code on any call site.",
+      "revId": "37e3a0b2f13c3e56375d9d4a12c9ff1b6b7c900e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c134441_f334bc9f",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T17:13:27Z",
+      "side": 1,
+      "message": "i\u0027d move it to the top level (and then call it MessageFinalizer or MessageFinalizationListener).\n\nRecently got burned by nested classes like this because they can\u0027t be fwd declared",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "37e3a0b2f13c3e56375d9d4a12c9ff1b6b7c900e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60e305bc_54e59295",
+        "filename": "src/protozero/message_handle.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T17:13:27Z",
+      "side": 1,
+      "message": "use protozero/virtual_destructors.cc for this",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "37e3a0b2f13c3e56375d9d4a12c9ff1b6b7c900e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
