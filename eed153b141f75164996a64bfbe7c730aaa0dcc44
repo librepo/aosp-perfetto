@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80401df0_ccef549b",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-12T10:10:50Z",
+      "side": 1,
+      "message": "aosp/2868580",
+      "parentUuid": "fd7a5440_b9f61f38",
+      "range": {
+        "startLine": 56,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 34
+      },
+      "revId": "eed153b141f75164996a64bfbe7c730aaa0dcc44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d26fc87c_8123f7a2",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-11T17:01:23Z",
       "side": 1,
       "message": "You need to resize to in.end. Please also add a test for this because this is subtle.",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 104,
+        "endChar": 45
+      },
+      "revId": "eed153b141f75164996a64bfbe7c730aaa0dcc44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "198ad70e_25f6aaad",
+        "filename": "src/trace_processor/db/storage/null_storage.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-12T10:10:50Z",
+      "side": 1,
+      "message": "aosp/2868580",
+      "parentUuid": "d26fc87c_8123f7a2",
       "range": {
         "startLine": 103,
         "startChar": 18,
