@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f35e1aff_a540d1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-12T19:57:33Z",
+      "side": 1,
+      "message": "PTAL, thanks!\n\n@kartarsingh@google.com, can you please check that the screenshot track still shows up when loading a trace that contains them? Thanks!",
+      "revId": "21e460c82e0eebe6001f5c22be33f9cf3618fce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
