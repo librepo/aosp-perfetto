@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88896e20_c61ceb9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2023-12-12T15:43:29Z",
+      "side": 1,
+      "message": "@mayzner@google.com please could you review the updated patchset? thanks!",
+      "revId": "b4bdf9f4ac837d56f2c9b450132abfb6235939f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
