@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7fe2b61_fa3bd165",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T10:55:39Z",
+      "side": 1,
+      "message": "Yeah. I was curious where that came from. Looks like it was used by the old startup trace writer which is gone in aosp/1269539",
+      "revId": "ad5404ec0628d95e009445a00b4fdc9b8634bc6d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
