@@ -16,6 +16,24 @@
       "message": "I assume I can avoid looking at this having agreed that we want to go down the other route of client-only changes?",
       "revId": "05173a45afee490795ad4ba354ef2b6443bcbe92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b9e63fa_a21f1a21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-12T14:05:17Z",
+      "side": 1,
+      "message": "Correct",
+      "parentUuid": "ad889ab2_e8c55b98",
+      "revId": "05173a45afee490795ad4ba354ef2b6443bcbe92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
