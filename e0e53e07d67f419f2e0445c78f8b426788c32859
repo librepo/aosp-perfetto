@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6acad1f2_e1ca3e47",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T18:02:38Z",
+      "side": 1,
+      "message": "can you also add crbug.com/1021571 and remember to close it (nothign will auto comment on it, I think) once this lands?",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 14
+      },
+      "revId": "e0e53e07d67f419f2e0445c78f8b426788c32859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9c923a_b3b87b62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T18:02:38Z",
+      "side": 1,
+      "message": "Speculative LGTM % plumbing this via arena rather than handle (See my other comment the parent cl)",
+      "revId": "e0e53e07d67f419f2e0445c78f8b426788c32859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f862213_d5f57f13",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-12T18:02:38Z",
+      "side": 1,
+      "message": "isn\u0027t this redundant? (the TWI:: prefix)",
+      "range": {
+        "startLine": 435,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 19
+      },
+      "revId": "e0e53e07d67f419f2e0445c78f8b426788c32859",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
