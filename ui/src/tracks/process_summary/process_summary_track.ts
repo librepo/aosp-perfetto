@@ -15,7 +15,6 @@
 import {BigintMath} from '../../base/bigint_math';
 import {assertFalse} from '../../base/logging';
 import {duration, Time, time} from '../../base/time';
-import {colorForTid} from '../../common/colorizer';
 import {TrackAdapter, TrackControllerAdapter} from '../../common/track_adapter';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {checkerboardExcept} from '../../frontend/checkerboard';
@@ -179,7 +178,7 @@ export class ProcessSummaryTrack extends TrackAdapter<Config, Data> {
     let lastY = bottomY;
 
     // TODO(hjd): Dedupe this math.
-    const color = colorForTid(this.config.pidForColor);
+    const color = globals.colorPalette.colorForTid(this.config.pidForColor);
     ctx.fillStyle = color.base.cssString;
     ctx.beginPath();
     ctx.moveTo(lastX, lastY);

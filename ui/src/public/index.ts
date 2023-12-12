@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Hotkey} from '../base/hotkeys';
 import {duration, time} from '../base/time';
-import {ColorScheme} from '../common/colorizer';
+import {ColorScheme} from '../common/color_palette';
 import {PanelSize} from '../frontend/panel';
 import {Store} from '../frontend/store';
 import {EngineProxy} from '../trace_processor/engine';

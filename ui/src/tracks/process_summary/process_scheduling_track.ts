@@ -20,7 +20,6 @@ import {Actions} from '../../common/actions';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
 import {Color} from '../../common/color';
-import {colorForThread} from '../../common/colorizer';
 import {
   TrackAdapter,
   TrackControllerAdapter,
@@ -247,13 +246,13 @@ export class ProcessSchedulingTrack extends TrackAdapter<Config, Data> {
       const isHovering = globals.state.hoveredUtid !== -1;
       const isThreadHovered = globals.state.hoveredUtid === utid;
       const isProcessHovered = globals.state.hoveredPid === pid;
-      const colorScheme = colorForThread(threadInfo);
+      const colorScheme = globals.colorPalette.colorForThread(threadInfo);
       let color: Color;
       if (isHovering && !isThreadHovered) {
         if (!isProcessHovered) {
           color = colorScheme.disabled;
         } else {
-          color = colorScheme.variant;
+          color = colorScheme.lowlight;
         }
       } else {
         color = colorScheme.base;

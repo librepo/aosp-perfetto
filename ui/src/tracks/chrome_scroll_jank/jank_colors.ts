@@ -13,6 +13,6 @@
 // limitations under the License.
 
 import {HSLColor} from '../../common/color';
-import {makeColorScheme} from '../../common/colorizer';
+import {makeColorScheme} from '../../common/color_palette';
 
 export const JANK_COLOR = makeColorScheme(new HSLColor([343, 100, 43]));

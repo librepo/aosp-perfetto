@@ -35,7 +35,9 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
 
   if (down && 'm' === key && maybeShift) {
     if (selection && selection.kind === 'AREA') {
-      globals.dispatch(Actions.toggleMarkCurrentArea({persistent: e.shiftKey}));
+      const color = globals.colorPalette.randomColor();
+      globals.dispatch(
+          Actions.toggleMarkCurrentArea({persistent: e.shiftKey, color}));
     } else if (selection) {
       lockSliceSpan(e.shiftKey);
     }
@@ -193,7 +195,9 @@ function lockSliceSpan(persistent = false) {
         [globals.state.currentSelection.trackKey] :
         [];
     const area: Area = {start: range.start, end: range.end, tracks};
-    globals.dispatch(Actions.markArea({area, persistent}));
+    const randomColor = globals.colorPalette.randomColor();
+    const color = persistent ? randomColor : '#344596';
+    globals.dispatch(Actions.markArea({area, persistent, color}));
   }
 }
 

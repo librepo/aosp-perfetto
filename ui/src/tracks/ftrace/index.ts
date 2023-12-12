@@ -13,7 +13,6 @@
 // limitations under the License.
 
 import {duration, Time, time} from '../../base/time';
-import {colorForFtrace} from '../../common/colorizer';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {TrackHelperLEGACY} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
@@ -109,7 +108,7 @@ class FtraceRawTrack extends TrackHelperLEGACY<Data> {
 
     for (let i = 0; i < data.timestamps.length; i++) {
       const name = data.names[i];
-      ctx.fillStyle = colorForFtrace(name).base.cssString;
+      ctx.fillStyle = globals.colorPalette.colorForFtrace(name).base.cssString;
       const timestamp = Time.fromRaw(data.timestamps[i]);
       const xPos = Math.floor(visibleTimeScale.timeToPx(timestamp));
 

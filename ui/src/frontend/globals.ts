@@ -24,6 +24,11 @@ import {
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {Args} from '../common/arg_types';
+import {ColorPalette} from '../common/color_palette';
+import {
+  consistentColors,
+} from '../common/color_palettes/consistent_color_palette';
+import {originalColors} from '../common/color_palettes/original_color_palette';
 import {CommandManager} from '../common/commands';
 import {
   ConversionJobName,
@@ -44,6 +49,7 @@ import {
   State,
 } from '../common/state';
 import {TimestampFormat, timestampFormat} from '../common/timestamp_format';
+import {featureFlags} from '../core/feature_flags';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';
@@ -236,6 +242,20 @@ export interface MakeSelectionOpts {
 }
 
 type OpenQueryHandler = (query: string, title: string, tag?: string) => void;
+
+// We have, over the years, accumulated a number of different color palettes
+// which are used for different parts of the UI.
+// It would be nice to combine these into a single palette in the future, but
+// changing colors is difficult especially for slice colors, as folks get used
+// to certain slices being certain colors and are resistant to change.
+// However we do it, we should make it possible for folks to switch back the a
+// previous palette, or define their own.
+const USE_CONSISTENT_COLORS = featureFlags.register({
+  id: 'useConsistentColors',
+  name: 'Use consistent color palette',
+  description: 'Use a consistent color palette for all timeline elements.',
+  defaultValue: false,
+});
 
 /**
  * Global accessors for state/dispatch in the frontend.
@@ -868,6 +888,14 @@ class Globals {
 
   panToTimestamp(ts: time): void {
     horizontalScrollToTs(ts);
+  }
+
+  get colorPalette(): ColorPalette {
+    if (USE_CONSISTENT_COLORS.get()) {
+      return consistentColors;
+    } else {
+      return originalColors;
+    }
   }
 }
 
