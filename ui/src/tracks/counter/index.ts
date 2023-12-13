@@ -22,11 +22,7 @@ import {duration, time, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
 import {TrackData} from '../../common/track_data';
-import {
-  NUM_NULL,
-  STR_NULL,
-  TrackHelperLEGACY,
-} from '../../common/track_helper';
+import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
@@ -35,13 +31,17 @@ import {
   LONG,
   LONG_NULL,
   NUM,
+  NUM_NULL,
   Plugin,
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
   PrimaryTrackSortKey,
+  SliceRect,
   Store,
   STR,
+  STR_NULL,
+  Track,
   TrackContext,
 } from '../../public';
 import {getTrackName} from '../../public/utils';
@@ -127,7 +127,7 @@ function isCounterState(x: unknown): x is CounterTrackState {
   }
 }
 
-export class CounterTrack extends TrackHelperLEGACY<Data> {
+export class CounterTrack implements Track {
   private maximumValueSeen = 0;
   private minimumValueSeen = 0;
   private maximumDeltaSeen = 0;
@@ -137,10 +137,10 @@ export class CounterTrack extends TrackHelperLEGACY<Data> {
   private trackKey: string;
   private uuid = uuidv4();
   private isSetup = false;
+  private timelineFetcher: TimelineFetcher<Data>;
 
   constructor(
       ctx: TrackContext, private config: Config, private engine: EngineProxy) {
-    super();
     this.trackKey = ctx.trackKey;
     this.store = ctx.mountStore<CounterTrackState>((init: unknown) => {
       if (isCounterState(init)) {
@@ -149,7 +149,18 @@ export class CounterTrack extends TrackHelperLEGACY<Data> {
         return {scale: this.config.defaultScale ?? 'ZERO_BASED'};
       }
     });
+    this.timelineFetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
   }
+
+  get data(): Data|undefined {
+    return this.timelineFetcher.data;
+  }
+  getSliceRect(_tStart: time, _tEnd: time, _depth: number): SliceRect
+      |undefined {
+    return undefined;
+  }
+  onFullRedraw(): void {}
+  onCreate(_ctx: TrackContext): void {}
 
   // Returns a valid SQL table name with the given prefix that should be unique
   // for each track.
@@ -219,7 +230,7 @@ export class CounterTrack extends TrackHelperLEGACY<Data> {
     this.minimumDeltaSeen = row.minDelta;
   }
 
-  async onBoundsChange(start: time, end: time, resolution: duration):
+  private async onBoundsChange(start: time, end: time, resolution: duration):
       Promise<Data> {
     if (!this.isSetup) {
       await this.setup();
@@ -349,7 +360,8 @@ export class CounterTrack extends TrackHelperLEGACY<Data> {
     );
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+    this.timelineFetcher.requestDataForCurrentTime();
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
     const {
       visibleTimeScale: timeScale,
@@ -606,6 +618,7 @@ export class CounterTrack extends TrackHelperLEGACY<Data> {
   }
 
   async onDestroy(): Promise<void> {
+    this.timelineFetcher.dispose();
     if (this.engine.isAlive) {
       await this.engine.query(
           `DROP VIEW IF EXISTS ${this.tableName('counter_view')}`);
