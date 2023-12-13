@@ -30,6 +30,9 @@ enum class SearchValidationResult {
   kNoData = 2    // Don't run search, no data passes the constraint.
 };
 
+// Sorted states of a Storage.
+enum class SortedState { kUnsorted = 0, kExtrinsic = 1, kIntrinsic = 2 };
+
 // Used for result of filtering, which is sometimes (for more optimised
 // operations) a Range and BitVector otherwise. Stores a variant of Range and
 // BitVector.

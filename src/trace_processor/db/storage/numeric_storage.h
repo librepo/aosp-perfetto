@@ -53,6 +53,13 @@ class NumericStorageBase : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override {
+    if (is_sorted_) {
+      return SortedState::kIntrinsic;
+    }
+    return SortedState::kUnsorted;
+  }
+
   inline uint32_t size() const override { return size_; }
 
  protected:

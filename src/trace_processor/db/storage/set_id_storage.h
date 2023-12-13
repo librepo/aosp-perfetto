@@ -55,6 +55,8 @@ class SetIdStorage final : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override { return SortedState::kIntrinsic; }
+
   uint32_t size() const override {
     return static_cast<uint32_t>(values_->size());
   }

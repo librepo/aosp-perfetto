@@ -34,8 +34,12 @@ using Range = RowMap::Range;
 }  // namespace
 
 ArrangementStorage::ArrangementStorage(std::unique_ptr<Storage> inner,
-                                       const std::vector<uint32_t>* arrangement)
-    : inner_(std::move(inner)), arrangement_(arrangement) {
+                                       const std::vector<uint32_t>* arrangement,
+                                       bool is_sorted)
+    : inner_(std::move(inner)),
+      arrangement_(arrangement),
+      is_sorted_(is_sorted) {
+  base::ignore_result(is_sorted_);
   PERFETTO_DCHECK(*std::max_element(arrangement->begin(), arrangement->end()) <=
                   inner_->size());
 }

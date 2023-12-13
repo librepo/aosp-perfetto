@@ -54,6 +54,8 @@ class DenseNullStorage : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override { return SortedState::kUnsorted; }
+
   uint32_t size() const override { return non_null_->size(); }
 
  private:

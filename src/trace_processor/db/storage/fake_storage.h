@@ -72,6 +72,8 @@ class FakeStorage final : public Storage {
     return std::move(storage);
   }
 
+  SortedState IsSorted() const override { return SortedState::kUnsorted; }
+
   uint32_t size() const override { return size_; }
 
  private:

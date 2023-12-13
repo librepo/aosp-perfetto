@@ -101,6 +101,8 @@ class Storage {
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;
 
+  virtual SortedState IsSorted() const = 0;
+
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;
 };

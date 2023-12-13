@@ -84,8 +84,9 @@ void QueryExecutor::FilterColumn(const Constraint& c,
   // is less than 1/10th of the range, use indexed filtering.
   // TODO(b/283763282): use Overlay estimations.
   bool disallows_index_search = rm->IsRange();
-  bool prefers_index_search =
-      rm->IsIndexVector() || rm_size < 1024 || rm_size * 10 < range_size;
+  bool prefers_index_search = rm->IsIndexVector() || rm_size < 1024 ||
+                              rm_size * 10 < range_size ||
+                              storage.IsSorted() == SortedState::kExtrinsic;
 
   if (!disallows_index_search && prefers_index_search) {
     IndexSearch(c, storage, rm);
@@ -128,9 +129,10 @@ void QueryExecutor::IndexSearch(const Constraint& c,
   // Create outmost TableIndexVector.
   std::vector<uint32_t> table_indices = std::move(*rm).TakeAsIndexVector();
 
-  RangeOrBitVector matched = storage.IndexSearch(
-      c.op, c.value, table_indices.data(),
-      static_cast<uint32_t>(table_indices.size()), false /* sorted */);
+  RangeOrBitVector matched =
+      storage.IndexSearch(c.op, c.value, table_indices.data(),
+                          static_cast<uint32_t>(table_indices.size()),
+                          storage.IsSorted() == SortedState::kExtrinsic);
 
   if (matched.IsBitVector()) {
     BitVector res = std::move(matched).TakeIfBitVector();
@@ -265,7 +267,8 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     }
     if (col.overlay().row_map().IsIndexVector()) {
       storage = std::make_unique<storage::ArrangementStorage>(
-          std::move(storage), col.overlay().row_map().GetIfIndexVector());
+          std::move(storage), col.overlay().row_map().GetIfIndexVector(),
+          col.IsSorted());
     }
     if (col.overlay().row_map().IsBitVector()) {
       storage = std::make_unique<storage::SelectorStorage>(

@@ -30,7 +30,8 @@ namespace storage {
 class ArrangementStorage : public Storage {
  public:
   explicit ArrangementStorage(std::unique_ptr<Storage> inner,
-                              const std::vector<uint32_t>* arrangement);
+                              const std::vector<uint32_t>* arrangement,
+                              bool is_sorted);
 
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;
@@ -51,6 +52,8 @@ class ArrangementStorage : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override { return SortedState::kExtrinsic; }
+
   uint32_t size() const override {
     return static_cast<uint32_t>(arrangement_->size());
   }
@@ -58,6 +61,8 @@ class ArrangementStorage : public Storage {
  private:
   std::unique_ptr<Storage> inner_;
   const std::vector<uint32_t>* arrangement_;
+
+  const bool is_sorted_ = 0;
 };
 
 }  // namespace storage

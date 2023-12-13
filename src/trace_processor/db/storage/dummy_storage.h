@@ -51,6 +51,8 @@ class DummyStorage final : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override;
+
   uint32_t size() const override;
 };
 

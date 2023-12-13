@@ -46,8 +46,12 @@ void DummyStorage::Sort(uint32_t*, uint32_t) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 
+SortedState DummyStorage::IsSorted() const {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
 uint32_t DummyStorage::size() const {
-  return 0;
+  PERFETTO_FATAL("Shouldn't be called");
 }
 
 void DummyStorage::Serialize(StorageProto*) const {

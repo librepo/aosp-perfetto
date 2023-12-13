@@ -50,6 +50,8 @@ class SelectorStorage : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override { return inner_->IsSorted(); }
+
   uint32_t size() const override { return selector_->size(); }
 
  private:

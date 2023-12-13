@@ -57,6 +57,13 @@ class StringStorage final : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override {
+    if (is_sorted_) {
+      return SortedState::kIntrinsic;
+    }
+    return SortedState::kExtrinsic;
+  }
+
   uint32_t size() const override {
     return static_cast<uint32_t>(values_->size());
   }

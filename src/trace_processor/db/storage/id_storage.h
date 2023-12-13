@@ -57,6 +57,8 @@ class IdStorage final : public Storage {
 
   void Serialize(StorageProto*) const override;
 
+  SortedState IsSorted() const override { return SortedState::kIntrinsic; }
+
   uint32_t size() const override { return size_; }
 
  private:
