@@ -18,6 +18,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff42bcc_ab3b2ea6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T22:24:09Z",
+      "side": 1,
+      "message": "Thanks for the great questions, Steve! I haven\u0027t uploaded any changes yet, just answered the questions — I\u0027ll upload the changes once you are happy with the answers and high-level concepts.",
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a8f945e_6b1630c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T22:24:09Z",
+      "side": 1,
+      "message": "Sure! The key focus here is to make defining the schema as easy and as readable as possible.\n\nThat means that we would want to allow using the JS dicts and arrays to define the nested arrays (e.g. `schema: {\u0027name_a\u0027: \u0027a\u0027, \u0027name_b\u0027: \u0027b\u0027, \u0027name_c\u0027: [\u0027d\u0027, \u0027e\u0027, \u0027f\u0027]}`). \n\nIn addition to that, we have to use some complex data structure for capturing type information (e.g. timestamp) as well as additional params (skip if null). We have two choices: dicts + kind or classes. The former (\u0027kinds\u0027) doesn\u0027t really work well with having free-form dicts as a part of the schema, so I opted for the classes (as there we can use `instanceOf`, which is more robust than checking for kind, as free-form dicts can have \u0027kind\u0027 field as well).\n\nTo make things a bit more readable (e.g. skip `new`), I think that providing public functions is a bit better than having users to create these classes directly.\n\nSo, this is the first step: the second step is to take the schema and collect all of the expressions that need to be fetched. I think that combining this with normalising the user-provided schema into separate type simplifies things (e.g. instead of having string expressions we can just have indexes into array with fetched values, don\u0027t have to deal with dicts / arrays being defined in two ways, etc).\n\n\nAs far as types are concerned, I expect to have a core set of types (timestamp / interval / arg set) which is not going to change much and main extension points is overriding rendering for specific tables via the renderer mechanism.",
+      "parentUuid": "2f90a791_d70f5889",
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df3f7042_01c02296",
@@ -43,6 +78,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "092bf9a2_b4867d5e",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T22:24:09Z",
+      "side": 1,
+      "message": "I do want to keep this code fairly brief, but I guess the following would work:\n\nHere:\n```\nnamespace Details {\n  ...\n}\n```\n\nAt the endpoint:\n```\nimport d \u003d Details;\n\n({\n  \u0027a\u0027: d.Timestamp(\u0027foo\u0027),\n  \u0027b\u0027: d.Timestamp(\u0027bar\u0027),\n})\n```\n\nWDYT?",
+      "parentUuid": "df3f7042_01c02296",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "84f3ee7e_7dbb9d13",
         "filename": "ui/src/frontend/sql/details/details.ts",
         "patchSetId": 1
@@ -54,6 +113,30 @@
       "writtenOn": "2023-12-12T17:56:56Z",
       "side": 1,
       "message": "Can we call this `sql` or similar? Took me a while to grok.",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 6
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb144f5e_c7643eb7",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T22:24:09Z",
+      "side": 1,
+      "message": "I agree that it\u0027s not very intuitive, but I\u0027m worried about the cases below where we provide multiple expressions (e.g. for `ts` and `dur` for intervals).\n\n\nWDYT about the following:\n\n```\ntype SqlExpression \u003d string;\n\nfunction Timestamp(ts: SqlExpression, ...)\n```",
+      "parentUuid": "84f3ee7e_7dbb9d13",
       "range": {
         "startLine": 101,
         "startChar": 4,
@@ -112,6 +195,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0caf2697_55d088e2",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T22:24:09Z",
+      "side": 1,
+      "message": "The field types should pretty much be \"core\" types (matching the types in PerfettoSQL) — I don\u0027t foresee us adding more than a handful in the foreseeable future.\n\nOn the other hand, the references into various SQL tables (there are already a lot of tables in stdlib and we are going to have way more) is going to be the main extension point here.",
+      "parentUuid": "6cb2e2f9_952ecad3",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "368d0224_c1c635a6",
         "filename": "ui/src/frontend/sql/details/details.ts",
         "patchSetId": 1
@@ -152,6 +259,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "230277b3_d07faf0f",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T22:24:09Z",
+      "side": 1,
+      "message": "The main goal is to support instanceOf, which is sort of needed given the possibility of the following schema:\n\n```\n{\n \u0027a\u0027: {\n    \u0027a1\u0027: ...,\n    \u0027a2\u0027: ...,\n    \u0027kind\u0027: ...\n  },\n  b: Dict({\n    \u0027b1\u0027: ...,\n    \u0027b2\u0027: ...,\n  }, {\n    skipIfEmpty: true,\n  }),\n}\n```",
+      "parentUuid": "4a62036f_261bea74",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 262,
+        "endChar": 16
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b5a9a49b_efda1ab6",
         "filename": "ui/src/frontend/sql/details/details.ts",
         "patchSetId": 1
@@ -163,6 +294,30 @@
       "writtenOn": "2023-12-12T17:56:56Z",
       "side": 1,
       "message": "Can this be |kind|?\n\nAlso, don\u0027t we need to extend this union every time we want to add a new type?",
+      "range": {
+        "startLine": 288,
+        "startChar": 13,
+        "endLine": 288,
+        "endChar": 17
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff96775b_c75ae3fc",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T22:24:09Z",
+      "side": 1,
+      "message": "Yeah, this can be `kind`.",
+      "parentUuid": "b5a9a49b_efda1ab6",
       "range": {
         "startLine": 288,
         "startChar": 13,
