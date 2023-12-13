@@ -16,6 +16,24 @@
       "message": "PTAL, thanks!\n\n@kartarsingh@google.com, can you please check that the screenshot track still shows up when loading a trace that contains them? Thanks!",
       "revId": "21e460c82e0eebe6001f5c22be33f9cf3618fce3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4df35792_91740b60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2023-12-13T11:22:14Z",
+      "side": 1,
+      "message": "Thanks for the handling the bug, the track worked fine while visualizing a trace with screenshots.",
+      "parentUuid": "f35e1aff_a540d1c9",
+      "revId": "21e460c82e0eebe6001f5c22be33f9cf3618fce3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
