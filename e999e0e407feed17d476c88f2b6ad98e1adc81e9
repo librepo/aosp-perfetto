@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "e999e0e407feed17d476c88f2b6ad98e1adc81e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c22e72f_1e9a21cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T13:00:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "e999e0e407feed17d476c88f2b6ad98e1adc81e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee65659a_91af06a8",
+        "filename": "ui/src/frontend/slice_layout.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2023-12-13T13:00:57Z",
+      "side": 1,
+      "message": "Does it mean that we won\u0027t be able to to change the track layout dynamically?\n\nNot a big deal right now, but I have a couple of use cases in mind which include dynamically changing the filtering / layout (e.g. collapsing slices).",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "e999e0e407feed17d476c88f2b6ad98e1adc81e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
