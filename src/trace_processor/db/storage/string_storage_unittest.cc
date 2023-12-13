@@ -246,7 +246,7 @@ TEST(StringStorageUnittest, IndexSearchEq) {
   std::vector<uint32_t> indices{6, 5, 4, 3, 2, 1, 0};
   BitVector bv = storage
                      .IndexSearch(FilterOp::kEq, SqlValue::String("pasta"),
-                                  indices.data(), 7)
+                                  indices.data(), 7, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 1u);

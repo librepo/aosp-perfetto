@@ -85,9 +85,9 @@ TEST(SelectorStorage, IndexSearch) {
       &selector);
 
   std::vector<uint32_t> table_idx{1u, 0u, 3u};
-  RangeOrBitVector res =
-      storage.IndexSearch(FilterOp::kGe, SqlValue::Long(0u), table_idx.data(),
-                          static_cast<uint32_t>(table_idx.size()), false);
+  RangeOrBitVector res = storage.IndexSearch(
+      FilterOp::kGe, SqlValue::Long(0u), table_idx.data(),
+      static_cast<uint32_t>(table_idx.size()), IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(1u));
 }
 

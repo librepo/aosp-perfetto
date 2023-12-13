@@ -197,7 +197,7 @@ TEST(SetIdStorageUnittest, IndexSearchEqSimple) {
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kEq, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+                                  indices.data(), 8, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 3u);
@@ -215,7 +215,7 @@ TEST(SetIdStorageUnittest, IndexSearchEqTooBig) {
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kEq, SqlValue::Long(10),
-                                  indices.data(), 8, false)
+                                  indices.data(), 8, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 0u);
@@ -230,7 +230,7 @@ TEST(SetIdStorageUnittest, IndexSearchNe) {
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kNe, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+                                  indices.data(), 8, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 5u);
@@ -245,7 +245,7 @@ TEST(SetIdStorageUnittest, IndexSearchLe) {
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kLe, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+                                  indices.data(), 8, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 5u);
@@ -260,7 +260,7 @@ TEST(SetIdStorageUnittest, IndexSearchLt) {
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kLt, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+                                  indices.data(), 8, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 2u);
@@ -275,7 +275,7 @@ TEST(SetIdStorageUnittest, IndexSearchGe) {
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kGe, SqlValue::Long(6),
-                                  indices.data(), 8, false)
+                                  indices.data(), 8, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 3u);
@@ -290,7 +290,7 @@ TEST(SetIdStorageUnittest, IndexSearchGt) {
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kGt, SqlValue::Long(6),
-                                  indices.data(), 8, false)
+                                  indices.data(), 8, IndicesState::kMonotonic)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 2u);

@@ -127,7 +127,7 @@ RangeOrBitVector NullStorage::IndexSearch(FilterOp op,
                                           SqlValue sql_val,
                                           uint32_t* indices,
                                           uint32_t indices_size,
-                                          bool sorted) const {
+                                          IndicesState indices_state) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NullStorage::IndexSearch");
 
   if (op == FilterOp::kIsNull) {
@@ -158,9 +158,9 @@ RangeOrBitVector NullStorage::IndexSearch(FilterOp op,
     }
     storage_non_null.Append(is_non_null);
   }
-  RangeOrBitVector range_or_bv =
-      storage_->IndexSearch(op, sql_val, storage_iv.data(),
-                            static_cast<uint32_t>(storage_iv.size()), sorted);
+  RangeOrBitVector range_or_bv = storage_->IndexSearch(
+      op, sql_val, storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
+      indices_state);
   BitVector res =
       ReconcileStorageResult(op, std::move(storage_non_null).Build(),
                              std::move(range_or_bv), Range(0, indices_size));

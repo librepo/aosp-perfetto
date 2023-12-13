@@ -34,8 +34,12 @@ using Range = RowMap::Range;
 }  // namespace
 
 ArrangementStorage::ArrangementStorage(std::unique_ptr<Storage> inner,
-                                       const std::vector<uint32_t>* arrangement)
-    : inner_(std::move(inner)), arrangement_(arrangement) {
+                                       const std::vector<uint32_t>* arrangement,
+                                       bool is_sorted)
+    : inner_(std::move(inner)),
+      arrangement_(arrangement),
+      is_sorted_(is_sorted) {
+  base::ignore_result(is_sorted_);
   PERFETTO_DCHECK(*std::max_element(arrangement->begin(), arrangement->end()) <=
                   inner_->size());
 }
@@ -95,19 +99,26 @@ RangeOrBitVector ArrangementStorage::Search(FilterOp op,
   return RangeOrBitVector(std::move(builder).Build());
 }
 
-RangeOrBitVector ArrangementStorage::IndexSearch(FilterOp op,
-                                                 SqlValue sql_val,
-                                                 uint32_t* indices,
-                                                 uint32_t indices_size,
-                                                 bool sorted) const {
+RangeOrBitVector ArrangementStorage::IndexSearch(
+    FilterOp op,
+    SqlValue sql_val,
+    uint32_t* indices,
+    uint32_t indices_size,
+    IndicesState indices_state) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "ArrangementStorage::IndexSearch");
 
   std::vector<uint32_t> storage_iv;
   for (uint32_t* it = indices; it != indices + indices_size; ++it) {
     storage_iv.push_back((*arrangement_)[*it]);
   }
+  if (is_sorted_) {
+    return inner_->IndexSearch(op, sql_val, storage_iv.data(),
+                               static_cast<uint32_t>(storage_iv.size()),
+                               IndicesState::kSortsStorage);
+  }
   return inner_->IndexSearch(op, sql_val, storage_iv.data(),
-                             static_cast<uint32_t>(storage_iv.size()), sorted);
+                             static_cast<uint32_t>(storage_iv.size()),
+                             indices_state);
 }
 
 void ArrangementStorage::StableSort(uint32_t*, uint32_t) const {
