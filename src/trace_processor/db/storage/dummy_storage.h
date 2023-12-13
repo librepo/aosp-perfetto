@@ -43,7 +43,7 @@ class DummyStorage final : public Storage {
                                SqlValue,
                                uint32_t*,
                                uint32_t,
-                               bool) const override;
+                               IndicesState) const override;
 
   void StableSort(uint32_t*, uint32_t) const override;
 

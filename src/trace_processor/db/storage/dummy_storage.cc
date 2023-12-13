@@ -34,7 +34,7 @@ RangeOrBitVector DummyStorage::IndexSearch(FilterOp,
                                            SqlValue,
                                            uint32_t*,
                                            uint32_t,
-                                           bool) const {
+                                           IndicesState) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 

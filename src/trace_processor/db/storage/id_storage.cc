@@ -186,7 +186,7 @@ RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
                                         SqlValue sql_val,
                                         uint32_t* indices,
                                         uint32_t indices_size,
-                                        bool) const {
+                                        IndicesState) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "IdStorage::IndexSearch",
                     [indices_size, op](metatrace::Record* r) {
                       r->AddArg("Count", std::to_string(indices_size));

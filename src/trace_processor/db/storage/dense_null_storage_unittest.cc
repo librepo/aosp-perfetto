@@ -109,7 +109,8 @@ TEST(DenseNullStorage, IndexSearch) {
 
   std::vector<uint32_t> index({5, 2, 3, 4, 1});
   auto res = storage.IndexSearch(FilterOp::kGe, SqlValue::Long(0), index.data(),
-                                 static_cast<uint32_t>(index.size()), false);
+                                 static_cast<uint32_t>(index.size()),
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 2, 3));
 }
 
@@ -121,7 +122,8 @@ TEST(DenseNullStorage, IsNullIndexSearch) {
 
   std::vector<uint32_t> index({5, 2, 3, 4, 1});
   auto res = storage.IndexSearch(FilterOp::kIsNull, SqlValue(), index.data(),
-                                 static_cast<uint32_t>(index.size()), false);
+                                 static_cast<uint32_t>(index.size()),
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3));
 }
 

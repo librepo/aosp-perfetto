@@ -100,6 +100,10 @@ enum class ColumnType {
   kDummy,
 };
 
+enum class IndicesState {
+  kMonotonic,
+  kSortsStorage,
+};
 }  // namespace trace_processor
 }  // namespace perfetto
 

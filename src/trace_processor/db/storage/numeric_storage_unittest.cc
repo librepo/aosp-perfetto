@@ -233,22 +233,28 @@ TEST(NumericStorageUnittest, IndexSearch) {
   std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Long(3);
 
-  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
+  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6,
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3));
 
-  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 5));
 
-  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3, 5));
 
-  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(4));
 
-  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4));
 }
 
@@ -260,22 +266,28 @@ TEST(NumericStorageUnittest, IndexSearchCompareWithNegative) {
   std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Long(-3);
 
-  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
+  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6,
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(1, 2));
 
-  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 3, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0));
 
-  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2));
 
-  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(1, 2, 3, 4, 5));
 }
 
@@ -331,10 +343,11 @@ TEST(NumericStorageUnittest, IndexSearcgExtrinsicGe) {
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
-  Range range = storage
-                    .IndexSearch(FilterOp::kGe, SqlValue::Long(60),
-                                 sorted_order.data(), 10, true)
-                    .TakeIfRange();
+  Range range =
+      storage
+          .IndexSearch(FilterOp::kGe, SqlValue::Long(60), sorted_order.data(),
+                       10, IndicesState::kSortsStorage)
+          .TakeIfRange();
 
   ASSERT_EQ(range.size(), 4u);
   ASSERT_EQ(range.start, 6u);
@@ -347,10 +360,11 @@ TEST(NumericStorageUnittest, IndexSearchExtrinsicLt) {
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
-  Range range = storage
-                    .IndexSearch(FilterOp::kLt, SqlValue::Long(60),
-                                 sorted_order.data(), 10, true)
-                    .TakeIfRange();
+  Range range =
+      storage
+          .IndexSearch(FilterOp::kLt, SqlValue::Long(60), sorted_order.data(),
+                       10, IndicesState::kSortsStorage)
+          .TakeIfRange();
 
   ASSERT_EQ(range.size(), 6u);
   ASSERT_EQ(range.start, 0u);
@@ -363,10 +377,11 @@ TEST(NumericStorageUnittest, IndexSearchExtrinsicEq) {
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
-  Range range = storage
-                    .IndexSearch(FilterOp::kEq, SqlValue::Long(60),
-                                 sorted_order.data(), 10, true)
-                    .TakeIfRange();
+  Range range =
+      storage
+          .IndexSearch(FilterOp::kEq, SqlValue::Long(60), sorted_order.data(),
+                       10, IndicesState::kSortsStorage)
+          .TakeIfRange();
 
   ASSERT_EQ(range.size(), 1u);
   ASSERT_EQ(range.start, 6u);
@@ -406,22 +421,28 @@ TEST(NumericStorageUnittest, IndexSearchWithIntAsDouble) {
   std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(3);
 
-  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
+  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6,
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3));
 
-  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 5));
 
-  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3, 5));
 
-  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(4));
 
-  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4));
 }
 
@@ -483,22 +504,28 @@ TEST(NumericStorageUnittest, IndexSearchInt32WithDouble) {
   std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(1.5);
 
-  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
+  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6,
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), IsEmpty());
 
-  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 5));
 
-  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 5));
 
-  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4));
 
-  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4));
 }
 
@@ -510,22 +537,28 @@ TEST(NumericStorageUnittest, IndexSearchInt32WithNegDouble) {
   std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(-2.5);
 
-  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
+  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6,
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), IsEmpty());
 
-  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2));
 
-  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2));
 
-  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(3, 4, 5));
 }
 
@@ -561,22 +594,28 @@ TEST(NumericStorageUnittest, IndexSearchUint32WithNegDouble) {
   std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(-2.5);
 
-  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
+  auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6,
+                                 IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), IsEmpty());
 
-  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kNe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), IsEmpty());
 
-  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kLe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), IsEmpty());
 
-  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGt, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3, 4, 5));
 
-  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6, false);
+  res = storage.IndexSearch(FilterOp::kGe, val, indices.data(), 6,
+                            IndicesState::kMonotonic);
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3, 4, 5));
 }
 

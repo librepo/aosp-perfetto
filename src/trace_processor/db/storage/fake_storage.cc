@@ -53,7 +53,7 @@ RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
                                           SqlValue,
                                           uint32_t* indices,
                                           uint32_t indices_size,
-                                          bool) const {
+                                          IndicesState) const {
   switch (strategy_) {
     case kAll:
       return RangeOrBitVector(RowMap::Range(0, indices_size));

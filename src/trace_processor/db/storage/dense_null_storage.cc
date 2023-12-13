@@ -97,15 +97,16 @@ RangeOrBitVector DenseNullStorage::Search(FilterOp op,
   return RangeOrBitVector(std::move(res));
 }
 
-RangeOrBitVector DenseNullStorage::IndexSearch(FilterOp op,
-                                               SqlValue sql_val,
-                                               uint32_t* indices,
-                                               uint32_t indices_size,
-                                               bool sorted) const {
+RangeOrBitVector DenseNullStorage::IndexSearch(
+    FilterOp op,
+    SqlValue sql_val,
+    uint32_t* indices,
+    uint32_t indices_size,
+    IndicesState indices_state) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "DenseNullStorage::IndexSearch");
 
   RangeOrBitVector inner_res =
-      inner_->IndexSearch(op, sql_val, indices, indices_size, sorted);
+      inner_->IndexSearch(op, sql_val, indices, indices_size, indices_state);
   if (inner_res.IsRange()) {
     RowMap::Range inner_range = std::move(inner_res).TakeIfRange();
     BitVector::Builder builder(indices_size, inner_range.start);
