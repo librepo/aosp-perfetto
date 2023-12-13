@@ -19,10 +19,10 @@ import {assertExists} from '../base/logging';
 import {duration, time} from '../base/time';
 import {PanelSize} from '../frontend/panel';
 import {NewTrackArgs} from '../frontend/track';
-import {SliceRect} from '../public';
+import {SliceRect, Track, TrackContext} from '../public';
 import {EngineProxy} from '../trace_processor/engine';
 
-import {TrackHelperLEGACY} from './track_helper';
+import {TimelineFetcher} from './track_helper';
 
 export {Store} from '../frontend/store';
 export {EngineProxy} from '../trace_processor/engine';
@@ -37,17 +37,16 @@ export {
 
 // This is an adapter to convert old style controller based tracks to new style
 // tracks.
-export class TrackWithControllerAdapter<Config, Data> extends
-    TrackHelperLEGACY<Data> {
+export class TrackWithControllerAdapter<Config, Data> implements Track {
   private track: TrackAdapter<Config, Data>;
   private controller: TrackControllerAdapter<Config, Data>;
   private isSetup = false;
+  private timelineFetcher: TimelineFetcher<Data>;
 
   constructor(
       engine: EngineProxy, trackKey: string, config: Config,
       Track: TrackAdapterClass<Config, Data>,
       Controller: TrackControllerAdapterClass<Config, Data>) {
-    super();
     const args: NewTrackArgs = {
       trackKey,
       engine,
@@ -56,12 +55,17 @@ export class TrackWithControllerAdapter<Config, Data> extends
     this.track.setConfig(config);
     this.track.setDataSource(() => this.data);
     this.controller = new Controller(config, engine);
+    this.timelineFetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
   }
 
+  get data(): Data|undefined {
+    return this.timelineFetcher.data;
+  }
+  onCreate(_ctx: TrackContext): void {}
   onDestroy(): void {
+    this.timelineFetcher.dispose();
     this.track.onDestroy();
     this.controller.onDestroy();
-    super.onDestroy();
   }
 
   getSliceRect(tStart: time, tEnd: time, depth: number): SliceRect|undefined {
@@ -101,7 +105,8 @@ export class TrackWithControllerAdapter<Config, Data> extends
     return await this.controller.onBoundsChange(start, end, resolution);
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+    this.timelineFetcher.requestDataForCurrentTime();
     this.track.renderCanvas(ctx, size);
   }
 }

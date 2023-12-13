@@ -12,14 +12,16 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Time, time} from '../base/time';
+import m from 'mithril';
+
+import {duration, Time, time} from '../base/time';
 import {Actions} from '../common/actions';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
 import {getColorForSlice} from '../common/colorizer';
 import {HighPrecisionTime} from '../common/high_precision_time';
 import {TrackData} from '../common/track_data';
-import {TrackHelperLEGACY} from '../common/track_helper';
-import {SliceRect} from '../public';
+import {TimelineFetcher} from '../common/track_helper';
+import {SliceRect, Track, TrackContext} from '../public';
 
 import {CROP_INCOMPLETE_SLICE_FLAG} from './base_slice_track';
 import {checkerboardExcept} from './checkerboard';
@@ -55,11 +57,13 @@ export interface SliceData extends TrackData {
 // notably onBoundsChange().
 // Note: This class is deprecated and should not be used for new tracks. Use
 // |BaseSliceTrack| instead.
-export abstract class SliceTrackLEGACY extends TrackHelperLEGACY<SliceData> {
+export abstract class SliceTrackLEGACY implements Track {
+  private timelineFetcher: TimelineFetcher<SliceData>;
+
   constructor(
       private maxDepth: number, protected trackKey: string,
       private tableName: string, private namespace?: string) {
-    super();
+    this.timelineFetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
   }
 
   protected namespaceTable(tableName: string = this.tableName): string {
@@ -77,7 +81,22 @@ export abstract class SliceTrackLEGACY extends TrackHelperLEGACY<SliceData> {
     return '12px Roboto Condensed';
   }
 
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  get data(): SliceData|undefined {
+    return this.timelineFetcher.data;
+  }
+  onCreate(_ctx: TrackContext): void {}
+  onFullRedraw(): void {}
+  onDestroy(): void {
+    this.timelineFetcher.dispose();
+  }
+  abstract onBoundsChange(start: time, end: time, resolution: duration):
+      Promise<SliceData>;
+  getTrackShellButtons(): m.Children {
+    return null;
+  }
+
+  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+    this.timelineFetcher.requestDataForCurrentTime();
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
     const data = this.data;
     if (data === undefined) return;  // Can't possibly draw anything.
@@ -103,7 +122,6 @@ export abstract class SliceTrackLEGACY extends TrackHelperLEGACY<SliceData> {
     // The draw of the rect on the selected slice must happen after the other
     // drawings, otherwise it would result under another rect.
     let drawRectOnSelected = () => {};
-
 
     for (let i = 0; i < data.starts.length; i++) {
       const tStart = Time.fromRaw(data.starts[i]);
