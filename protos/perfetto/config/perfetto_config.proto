@@ -3652,6 +3652,19 @@ message TraceConfig {
       // |atrace_post_tgid_starts_with|. The regex matching is only performed if
       // this check succeeds.
       SFP_ATRACE_MATCH_BREAK = 4;
+
+      // Tries to search (i.e. find a substring of) the string field with
+      // |regex_pattern|. For each match, redacts any matching groups
+      // (i.e. replaced with a constant string) and once there are no remaining
+      // matches, filtering is terminated (i.e. no further rules are checked).
+      //
+      // All of this is only performed after some pre-work where we try to parse
+      // the string field as an atrace tracepoint and check if the post-tgid
+      // field starts with |atrace_post_tgid_starts_with|.
+      //
+      // If there are no matches, the string is left unchanged and the next rule
+      // in chain is considered.
+      SFP_ATRACE_SEARCH_REPEATED_REDACT_GROUP = 5;
     }
 
     // A rule specifies how strings should be filtered.
