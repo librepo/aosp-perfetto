@@ -315,6 +315,8 @@ std::optional<protozero::StringFilter::Policy> ConvertPolicy(
       return protozero::StringFilter::Policy::kMatchBreak;
     case TraceFilter::SFP_ATRACE_MATCH_BREAK:
       return protozero::StringFilter::Policy::kAtraceMatchBreak;
+    case TraceFilter::SFP_ATRACE_SEARCH_REPEATED_REDACT_GROUP:
+      return protozero::StringFilter::Policy::kAtraceSearchRepeatedRedactGroups;
   }
   return std::nullopt;
 }
