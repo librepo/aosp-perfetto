@@ -24,20 +24,11 @@
 -- For a given input/frame, the offset is the sum of its corresponding delta and
 -- all previous deltas.
 --
---
 -- All values required for calculating deltas and offsets are recorded at
 -- various stages of input processing, and are unified by a single
 -- scroll_update_id value, recorded as scroll_deltas.trace_id in each event.
 
 INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_v3;
-
--- Non-coalesced scroll update events and their timestamps.
-CREATE PERFETTO VIEW internal_non_coalesced_scrolls AS
-SELECT
-  scroll_update_id,
-  ts
-FROM chrome_gesture_scroll_updates
-WHERE is_coalesced = False;
 
 -- All (coalesced and non-coalesced) vertical scrolling deltas and their
 -- associated scroll ids. Delta values are recorded after being scaled to the
@@ -45,55 +36,54 @@ WHERE is_coalesced = False;
 -- this trace event, the deltas recorded represent the true (read "original")
 -- values that the Browser receives from Android, and the only processing is
 -- scaling and translation.
-CREATE PERFETTO TABLE internal_scroll_deltas AS
+CREATE PERFETTO TABLE internal_translate_and_scale_scroll_deltas AS
 SELECT
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS scroll_update_id,
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.original_delta_y') AS delta_y,
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.original_delta_y') IS NOT NULL AS is_coalesced
+  EXTRACT_ARG(slice.arg_set_id, 'scroll_deltas.trace_id') AS scroll_update_id,
+  EXTRACT_ARG(slice.arg_set_id, 'scroll_deltas.original_delta_y') AS delta_y,
+  EXTRACT_ARG(descendant.arg_set_id, 'chrome_latency_info.trace_id') AS latency_info_trace_id,
+  descendant.ts AS latency_info_ts,
+  slice.ts AS translate_ts
 FROM slice
-WHERE name = "TranslateAndScaleWebInputEvent";
+  JOIN ANCESTOR_SLICE(slice.id) AS ancestor
+    ON ancestor.name="PassthroughTouchEventQueue::ProcessTouchAck"
+  JOIN DESCENDANT_SLICE(ancestor.id) AS descendant
+    ON descendant.name = "LatencyInfo.Flow"
+      AND descendant.parent_stack_id = ancestor.stack_id
+WHERE slice.name = "TranslateAndScaleWebInputEvent";
 
--- Associate the raw (original) deltas (internal_scroll_deltas) with the
--- corresponding non-coalesced scroll updates
--- (internal_non_coalesced_scroll_updates) to get the timestamp of the event
--- those deltas. This allows for ordering delta recordings to track them over
--- time.
-CREATE PERFETTO VIEW internal_non_coalesced_deltas AS
+-- The timestamps of touch moves, which can be associated with a
+-- 'TranslateAndScaleWebInputEvent' with the latency info trace id.
+CREATE PERFETTO VIEW internal_touch_move_timestamps AS
 SELECT
+  ts,
+  EXTRACT_ARG(slice.arg_set_id, 'chrome_latency_info.trace_id') AS latency_info_trace_id
+FROM slice
+WHERE name = "InputLatency::TouchMove";
+
+CREATE PERFETTO VIEW internal_touch_move_scroll_deltas AS
+WITH tbl AS (
+  SELECT
+    delta_y,
+    scroll_update_id,
+    latency_info_trace_id,
+    MAX(latency_info_ts)
+  FROM internal_translate_and_scale_scroll_deltas
+  WHERE latency_info_ts < translate_ts
+    GROUP BY delta_y, scroll_update_id, latency_info_trace_id
+)
+SELECT
+  ts,
   scroll_update_id,
-  ts,
   delta_y
-FROM internal_non_coalesced_scrolls
-INNER JOIN internal_scroll_deltas
-  USING (scroll_update_id);
+FROM tbl
+  JOIN internal_touch_move_timestamps USING(latency_info_trace_id);
 
--- Selecting information scroll update events that have been coalesced,
--- including timestamp and the specific event (scroll update id) it was
--- coalesced into. Recordings of deltas will need to be associated with the
--- timestamp of the scroll update they were coalesced into.
-CREATE PERFETTO TABLE internal_scroll_update_coalesce_info AS
+CREATE PERFETTO VIEW internal_scroll_deltas AS
 SELECT
-  ts,
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.coalesced_to_trace_id') AS coalesced_to_scroll_update_id,
-  EXTRACT_ARG(arg_set_id, 'scroll_deltas.trace_id') AS scroll_update_id
-FROM slice
-WHERE name = "WebCoalescedInputEvent::CoalesceWith" AND
-  coalesced_to_scroll_update_id IS NOT NULL;
-
--- Associate the raw (original) deltas (internal_scroll_deltas) with the
--- corresponding coalesced scroll updates (internal_scroll_update_coalesce_info)
--- to get the timestamp of the event those deltas were coalesced into. This
--- allows us to get the scaled coordinates for all of the input events
--- (original input coordinates can't be used due to scaling).
-CREATE PERFETTO VIEW internal_coalesced_deltas AS
-SELECT
-  internal_scroll_update_coalesce_info.coalesced_to_scroll_update_id AS scroll_update_id,
-  ts,
-  internal_scroll_deltas.delta_y AS delta_y,
-  TRUE AS is_coalesced
-FROM internal_scroll_update_coalesce_info
-LEFT JOIN internal_scroll_deltas
-  USING (scroll_update_id);
+ t.ts,
+ t.scroll_update_id,
+ t.delta_y
+FROM internal_touch_move_scroll_deltas t;
 
 -- All of the presented frame scroll update ids.
 CREATE PERFETTO VIEW chrome_deltas_presented_frame_scroll_update_ids(
@@ -122,10 +112,9 @@ SELECT
 FROM slice
 WHERE name = 'InputHandlerProxy::HandleGestureScrollUpdate_Result';
 
--- The raw coordinates and pixel offsets for all input events which were part of
+-- The raw coordinates and pixel offsets for all frames which were part of
 -- a scroll. This includes input events that were converted to scroll events
--- which were presented (internal_non_coalesced_scrolls) and scroll events which
--- were coalesced (internal_coalesced_deltas).
+-- which were presented and scroll events which were coalesced.
 CREATE PERFETTO TABLE chrome_scroll_input_offsets(
   -- Trace id associated with the scroll.
   scroll_update_id INT,
@@ -138,43 +127,29 @@ CREATE PERFETTO TABLE chrome_scroll_input_offsets(
 ) AS
 -- First collect all coalesced and non-coalesced deltas so that the offsets
 -- can be calculated from them in order of timestamp.
-WITH all_deltas AS (
-  SELECT
-    scroll_update_id,
-    ts,
-    delta_y
-  FROM internal_non_coalesced_deltas
-  WHERE delta_y IS NOT NULL
-  UNION
-  SELECT
-    scroll_update_id,
-    ts,
-    delta_y
-  FROM internal_coalesced_deltas
-  WHERE delta_y IS NOT NULL
-  ORDER BY scroll_update_id, ts)
 SELECT
-  scroll_update_id,
-  ts,
+  delay.scroll_update_id,
+  deltas.ts,
   delta_y,
   SUM(IFNULL(delta_y, 0)) OVER (
-    ORDER BY scroll_update_id, ts
+    ORDER BY delay.scroll_update_id, deltas.ts
     ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS offset_y
-FROM all_deltas;
+FROM chrome_frame_info_with_delay AS delay
+   LEFT JOIN internal_touch_move_scroll_deltas deltas USING(scroll_update_id);
 
 -- Calculate the total visual offset for all presented frames (non-coalesced
 -- scroll updates) that have raw deltas recorded. These visual offsets
 -- correspond with the inverse of the deltas for the presented frame.
 CREATE PERFETTO VIEW internal_preprocessed_presented_frame_offsets AS
 SELECT
-  chrome_full_frame_view.scroll_update_id,
-  chrome_full_frame_view.presentation_timestamp AS ts,
+  chrome_frame_info_with_delay.scroll_update_id,
+  chrome_frame_info_with_delay.presentation_timestamp AS ts,
   chrome_deltas_presented_frame_scroll_update_ids.id,
   internal_presented_frame_offsets.visual_offset_y -
     LAG(internal_presented_frame_offsets.visual_offset_y)
-    OVER (ORDER BY chrome_full_frame_view.presentation_timestamp)
+    OVER (ORDER BY chrome_frame_info_with_delay.presentation_timestamp)
       AS presented_frame_visual_offset_y
-FROM chrome_full_frame_view
+FROM chrome_frame_info_with_delay
 LEFT JOIN internal_scroll_deltas
   USING (scroll_update_id)
 LEFT JOIN chrome_deltas_presented_frame_scroll_update_ids
