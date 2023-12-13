@@ -135,6 +135,23 @@ bool StringFilter::MaybeFilterInternal(char* ptr, size_t len) const {
           return true;
         }
         break;
+      case Policy::kAtraceSearchRepeatedRedactGroups:
+        atrace_payload_ptr = atrace_find_tried
+                                 ? atrace_payload_ptr
+                                 : FindAtracePayloadPtr(ptr, ptr + len);
+        atrace_find_tried = true;
+        if (atrace_payload_ptr && StartsWith(atrace_payload_ptr, ptr + len,
+                                             rule.atrace_payload_starts_with)) {
+          bool any_search_matched = false;
+          while (std::regex_search(ptr, ptr + len, matches, rule.pattern)) {
+            any_search_matched = true;
+            RedactMatches(matches);
+          }
+          if (any_search_matched) {
+            return true;
+          }
+        }
+        break;
     }
   }
   return false;
