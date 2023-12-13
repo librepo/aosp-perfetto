@@ -56,6 +56,30 @@
       },
       "revId": "e999e0e407feed17d476c88f2b6ad98e1adc81e9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a8d0048_f5e93257",
+        "filename": "ui/src/frontend/slice_layout.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-13T14:21:34Z",
+      "side": 1,
+      "message": "I\u0027ll admit the initial reason why added this in this CL was because I was confused about the usage of Object.freeze() in this file. I was confused about why I was able to assign to the supposedly frozen object `this.sliceLayout` before, but in fact the object isn\u0027t frozen at all as the frozen object is unpacked into a non-frozen object instead:\n\n```ts\nprotected sliceLayout: SliceLayout \u003d {...DEFAULT_SLICE_LAYOUT};\n```\n\nI added `readonly` here to force typescript to catch writes to this object at transpile time, even though now I realise this isn\u0027t a problem.\n\nDoing what you suggest: modifying the layout dynamically, is still absolutely possible, you just need to reassign the entire layout. E.g. like this:\n\n```ts\nthis.sliceLayout \u003d {...this.sliceLayout, maxDepth: 123};\n```\n\nI\u0027m happy to remove this. Though, as a general rule I find it quite nice to make interfaces readonly by default as it encourages pure functions.",
+      "parentUuid": "ee65659a_91af06a8",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "e999e0e407feed17d476c88f2b6ad98e1adc81e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
