@@ -33,6 +33,24 @@
       "message": "I think it might be better to add a real utid as an additional column. Id columns are more optimised and this way we would be able to further optimise the table. Hiding this data as an `arg` would force us to keep treating this as an int.",
       "revId": "59e5bf523f56557fd8471bbe4f2847521b8c2ba8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "844ff439_4349796e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1966133
+      },
+      "writtenOn": "2023-12-13T19:36:23Z",
+      "side": 1,
+      "message": "Fair, let me do that and get back to you",
+      "parentUuid": "b016a960_c1b0f0e1",
+      "revId": "59e5bf523f56557fd8471bbe4f2847521b8c2ba8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
