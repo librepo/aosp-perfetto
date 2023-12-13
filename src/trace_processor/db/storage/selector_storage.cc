@@ -72,7 +72,7 @@ RangeOrBitVector SelectorStorage::IndexSearch(FilterOp op,
                                               SqlValue sql_val,
                                               uint32_t* indices,
                                               uint32_t indices_size,
-                                              bool sorted) const {
+                                              IndicesState state) const {
   PERFETTO_DCHECK(indices_size == 0 ||
                   *std::max_element(indices, indices + indices_size) <=
                       selector_->size());
@@ -87,7 +87,7 @@ RangeOrBitVector SelectorStorage::IndexSearch(FilterOp op,
     storage_iv.push_back(selector_->IndexOfNthSet(*it));
   }
   return inner_->IndexSearch(op, sql_val, storage_iv.data(),
-                             static_cast<uint32_t>(storage_iv.size()), sorted);
+                             static_cast<uint32_t>(storage_iv.size()), state);
 }
 
 void SelectorStorage::StableSort(uint32_t*, uint32_t) const {

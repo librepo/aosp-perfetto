@@ -46,7 +46,7 @@ class DenseNullStorage : public Storage {
                                SqlValue value,
                                uint32_t* indices,
                                uint32_t indices_count,
-                               bool sorted) const override;
+                               IndicesState indices_state) const override;
 
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 

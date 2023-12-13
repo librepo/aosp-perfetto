@@ -88,7 +88,7 @@ class Storage {
                                        SqlValue,
                                        uint32_t* indices,
                                        uint32_t indices_count,
-                                       bool sorted) const = 0;
+                                       IndicesState state) const = 0;
 
   // Sorts |rows| in ascending order with the comparator:
   // data[rows[a]] < data[rows[b]].

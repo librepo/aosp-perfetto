@@ -130,7 +130,7 @@ void QueryExecutor::IndexSearch(const Constraint& c,
 
   RangeOrBitVector matched = storage.IndexSearch(
       c.op, c.value, table_indices.data(),
-      static_cast<uint32_t>(table_indices.size()), false /* sorted */);
+      static_cast<uint32_t>(table_indices.size()), IndicesState::kMonotonic);
 
   if (matched.IsBitVector()) {
     BitVector res = std::move(matched).TakeIfBitVector();

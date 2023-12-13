@@ -99,15 +99,18 @@ RangeOrBitVector ArrangementStorage::IndexSearch(FilterOp op,
                                                  SqlValue sql_val,
                                                  uint32_t* indices,
                                                  uint32_t indices_size,
-                                                 bool sorted) const {
+                                                 IndicesState state) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "ArrangementStorage::IndexSearch");
 
   std::vector<uint32_t> storage_iv;
   for (uint32_t* it = indices; it != indices + indices_size; ++it) {
     storage_iv.push_back((*arrangement_)[*it]);
   }
+  // TODO(mayner): passing this is very wrong and assumes that the order of the
+  // arrangement is also monotonic (i.e. it preserves the indices state). This
+  // needs to be changed based on the constructor parameter.
   return inner_->IndexSearch(op, sql_val, storage_iv.data(),
-                             static_cast<uint32_t>(storage_iv.size()), sorted);
+                             static_cast<uint32_t>(storage_iv.size()), state);
 }
 
 void ArrangementStorage::StableSort(uint32_t*, uint32_t) const {

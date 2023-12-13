@@ -439,7 +439,7 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
                                                  SqlValue sql_val,
                                                  uint32_t* indices,
                                                  uint32_t indices_size,
-                                                 bool sorted) const {
+                                                 IndicesState state) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NumericStorage::IndexSearch",
                     [indices_size, op](metatrace::Record* r) {
                       r->AddArg("Count", std::to_string(indices_size));
@@ -475,7 +475,7 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
 
   NumericValue val = GetNumericTypeVariant(storage_type_, sql_val);
 
-  if (sorted) {
+  if (state == IndicesState::kSortsStorage) {
     return RangeOrBitVector(
         BinarySearchExtrinsic(op, val, indices, indices_size));
   }
