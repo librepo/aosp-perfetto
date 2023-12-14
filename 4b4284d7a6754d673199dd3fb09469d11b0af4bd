@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "583d1273_a148eb27",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-14T18:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65602225_92ef6d7f",
+      "revId": "4b4284d7a6754d673199dd3fb09469d11b0af4bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac8223d1_fbded953",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-14T15:21:58Z",
       "side": 1,
       "message": "maybe i\u0027m too pendantic but could we do\n\n```\nif (spare_packet_) {\n  uint32_t spare_packet_size \u003d spare_packet_-\u003eFinalize();\n  spare_packet_ \u003d protozero::MessageHandle\u003cprotos::pbzero::TracePacket\u003e();\n  PERFETTO_DCHECK(spare_packet_size \u003d\u003d 0);\n}\n```\n\nmaybe we could do this into the FinalizeSparePacketIfAny(), to make sure we never end up using the spare packet",
+      "range": {
+        "startLine": 189,
+        "startChar": 57,
+        "endLine": 190,
+        "endChar": 23
+      },
+      "revId": "4b4284d7a6754d673199dd3fb09469d11b0af4bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177a68e8_2d27325a",
+        "filename": "src/tracing/core/trace_writer_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-14T18:01:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac8223d1_fbded953",
       "range": {
         "startLine": 189,
         "startChar": 57,
