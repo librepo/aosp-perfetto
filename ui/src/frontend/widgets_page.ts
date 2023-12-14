@@ -14,39 +14,35 @@
 
 import m from 'mithril';
 
-import {classNames} from '../base/classnames';
-import {Hotkey, Platform} from '../base/hotkeys';
-import {isString} from '../base/object_utils';
 import {Icons} from '../base/semantic_icons';
-import {raf} from '../core/raf_scheduler';
+import {classNames} from '../base/classnames';
+import {isString} from '../base/object_utils';
+import {MultiSelect, MultiSelectDiff, PopupMultiSelect} from '../widgets/multiselect';
 import {Anchor} from '../widgets/anchor';
 import {Button} from '../widgets/button';
 import {Callout} from '../widgets/callout';
 import {Checkbox} from '../widgets/checkbox';
 import {Editor} from '../widgets/editor';
 import {EmptyState} from '../widgets/empty_state';
+import {FilterableSelect, Select} from '../widgets/select';
 import {Form, FormLabel} from '../widgets/form';
+import {Hotkey, Platform} from '../base/hotkeys';
 import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
 import {Icon} from '../widgets/icon';
+import {LazyTreeNode, Tree, TreeNode} from '../widgets/tree';
 import {Menu, MenuDivider, MenuItem, PopupMenu2} from '../widgets/menu';
-import {
-  MultiSelect,
-  MultiSelectDiff,
-  PopupMultiSelect,
-} from '../widgets/multiselect';
+import {MultiParagraphText, TextParagraph} from '../widgets/text_paragraph';
 import {Popup, PopupPosition} from '../widgets/popup';
+import {PopupMenuButton} from './popup_menu';
 import {Portal} from '../widgets/portal';
-import {FilterableSelect, Select} from '../widgets/select';
 import {Spinner} from '../widgets/spinner';
 import {Switch} from '../widgets/switch';
-import {TextInput} from '../widgets/text_input';
-import {MultiParagraphText, TextParagraph} from '../widgets/text_paragraph';
-import {LazyTreeNode, Tree, TreeNode} from '../widgets/tree';
-import {VegaView} from '../widgets/vega_view';
-
-import {createPage} from './pages';
-import {PopupMenuButton} from './popup_menu';
+import {Tab, TabNav} from '../widgets/tabs';
 import {TableShowcase} from './tables/table_showcase';
+import {TextInput} from '../widgets/text_input';
+import {VegaView} from '../widgets/vega_view';
+import {createPage} from './pages';
+import {raf} from '../core/raf_scheduler';
 
 const DATA_ENGLISH_LETTER_FREQUENCY = {
   table: [
@@ -1019,6 +1015,26 @@ export const WidgetsPage = createPage({
                 );
               },
             }),
+          m(WidgetShowcase, {
+            label: 'TabNav',
+            renderWidget: () => m(TabNav,
+              m(Tab, {
+                label: 'Breakfast',
+              }),
+              m(Tab, {
+                label: 'Elevenses',
+                active: true,
+                rightIcon: 'star',
+              }),
+              m(Tab, {
+                label: 'Lunch',
+              }),
+              m(Tab, {
+                label: 'Dinner',
+                distributed: true,
+              }),
+            ),
+          }),
     );
   },
 });
