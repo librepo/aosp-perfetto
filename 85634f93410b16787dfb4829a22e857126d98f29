@@ -33,6 +33,24 @@
       "message": "Can you please add yourself (and anyone you can think of who should have it) to owners file over stdlib/chrome? Perfetto shouldn\u0027t have to review this.",
       "revId": "85634f93410b16787dfb4829a22e857126d98f29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d50b43_be456892",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2023-12-14T14:49:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the consensus on owners was regarding the chromium-\u003eperfetto autoroller for stdlib/chrome, so I\u0027ve cc-ed Rasika on this for more context about updating this. In the interim, I don\u0027t have permission to remove you as a reviewer, so would you be able to remove yourself?",
+      "parentUuid": "40bb3cc3_1a7a196f",
+      "revId": "85634f93410b16787dfb4829a22e857126d98f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
