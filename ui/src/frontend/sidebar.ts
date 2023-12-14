@@ -257,7 +257,7 @@ const SECTIONS: Section[] = [
     items: [
       {t: 'Keyboard shortcuts', a: openHelp, i: 'help'},
       {t: 'Documentation', a: 'https://perfetto.dev/docs', i: 'find_in_page'},
-      {t: 'Flags', a: navigateFlags, i: 'emoji_flags'},
+      {t: 'Settings', a: navigateSettings, i: 'settings'},
       {
         t: 'Report a bug',
         a: () => window.open(getBugReportUrl()),
@@ -494,9 +494,9 @@ function navigateViz(e: Event) {
   Router.navigate('#!/viz');
 }
 
-function navigateFlags(e: Event) {
+function navigateSettings(e: Event) {
   e.preventDefault();
-  Router.navigate('#!/flags');
+  Router.navigate('#!/settings');
 }
 
 function navigateMetrics(e: Event) {
