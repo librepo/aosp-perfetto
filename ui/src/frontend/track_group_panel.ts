@@ -114,6 +114,15 @@ export class TrackGroupPanel implements Panel {
         },
         m(`.shell`,
           {
+            tabindex: '0',
+            onkeydown: (e:KeyboardEvent) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+              globals.dispatch(Actions.toggleTrackGroupCollapsed({
+                trackGroupId: this.attrs.trackGroupId,
+              }));
+              }
+            },
             onclick: (e: MouseEvent) => {
               globals.dispatch(Actions.toggleTrackGroupCollapsed({
                 trackGroupId,

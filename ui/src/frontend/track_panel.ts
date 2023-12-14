@@ -110,6 +110,14 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
     return m(
         `.track-shell[draggable=true]`,
         {
+          tabindex: '0',
+          onkeydown: (e: KeyboardEvent) => {
+            if (e.key === 'p') {
+              e.preventDefault();
+              globals.dispatch(
+                Actions.toggleTrackPinned({trackKey: attrs.trackKey}));
+            }
+          },
           class: `${highlightClass} ${dragClass} ${dropClass}`,
           ondragstart: (e: DragEvent) => this.ondragstart(e, attrs.trackKey),
           ondragend: this.ondragend.bind(this),
