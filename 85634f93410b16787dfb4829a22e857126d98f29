@@ -16,6 +16,23 @@
       "message": "Hi Anna, do you mind taking a look at this patch? Thanks!",
       "revId": "85634f93410b16787dfb4829a22e857126d98f29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40bb3cc3_1a7a196f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-14T14:39:48Z",
+      "side": 1,
+      "message": "Can you please add yourself (and anyone you can think of who should have it) to owners file over stdlib/chrome? Perfetto shouldn\u0027t have to review this.",
+      "revId": "85634f93410b16787dfb4829a22e857126d98f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
