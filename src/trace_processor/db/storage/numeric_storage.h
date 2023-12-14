@@ -43,9 +43,7 @@ class NumericStorageBase : public Storage {
 
   RangeOrBitVector IndexSearch(FilterOp op,
                                SqlValue value,
-                               uint32_t* indices,
-                               uint32_t indices_count,
-                               bool sorted) const override;
+                               Indices) const override;
 
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 
@@ -72,7 +70,7 @@ class NumericStorageBase : public Storage {
 
   BitVector IndexSearchInternal(FilterOp op,
                                 NumericValue value,
-                                uint32_t* indices,
+                                const uint32_t* indices,
                                 uint32_t indices_count) const;
 
   RowMap::Range BinarySearchIntrinsic(FilterOp op,
@@ -81,7 +79,7 @@ class NumericStorageBase : public Storage {
 
   RowMap::Range BinarySearchExtrinsic(FilterOp op,
                                       NumericValue val,
-                                      uint32_t* indices,
+                                      const uint32_t* indices,
                                       uint32_t indices_count) const;
 
   const uint32_t size_ = 0;

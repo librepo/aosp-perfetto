@@ -51,18 +51,17 @@ RangeOrBitVector FakeStorage::Search(FilterOp,
 
 RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
                                           SqlValue,
-                                          uint32_t* indices,
-                                          uint32_t indices_size,
-                                          bool) const {
+                                          Indices indices) const {
   switch (strategy_) {
     case kAll:
-      return RangeOrBitVector(RowMap::Range(0, indices_size));
+      return RangeOrBitVector(RowMap::Range(0, indices.size));
     case kNone:
       return RangeOrBitVector(RowMap::Range());
     case kRange:
     case kBitVector: {
-      BitVector::Builder builder(indices_size);
-      for (uint32_t* it = indices; it != indices + indices_size; ++it) {
+      BitVector::Builder builder(indices.size);
+      for (const uint32_t* it = indices.data; it != indices.data + indices.size;
+           ++it) {
         bool in_range = strategy_ == kRange && range_.Contains(*it);
         bool in_bv = strategy_ == kBitVector && bit_vector_.IsSet(*it);
         builder.Append(in_range || in_bv);

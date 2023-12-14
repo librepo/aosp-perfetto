@@ -39,11 +39,7 @@ class DummyStorage final : public Storage {
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;
 
-  RangeOrBitVector IndexSearch(FilterOp,
-                               SqlValue,
-                               uint32_t*,
-                               uint32_t,
-                               bool) const override;
+  RangeOrBitVector IndexSearch(FilterOp, SqlValue, Indices) const override;
 
   void StableSort(uint32_t*, uint32_t) const override;
 

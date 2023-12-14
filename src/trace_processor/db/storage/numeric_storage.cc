@@ -129,7 +129,7 @@ uint32_t UpperBoundIntrinsic(const void* data,
 
 uint32_t LowerBoundExtrinsic(const void* data,
                              NumericValue val,
-                             uint32_t* indices,
+                             const uint32_t* indices,
                              uint32_t indices_count) {
   return std::visit(
       [data, indices, indices_count](auto val_data) {
@@ -147,7 +147,7 @@ uint32_t LowerBoundExtrinsic(const void* data,
 
 uint32_t UpperBoundExtrinsic(const void* data,
                              NumericValue val,
-                             uint32_t* indices,
+                             const uint32_t* indices,
                              uint32_t indices_count) {
   return std::visit(
       [data, indices, indices_count](auto val_data) {
@@ -437,12 +437,10 @@ RangeOrBitVector NumericStorageBase::Search(FilterOp op,
 
 RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
                                                  SqlValue sql_val,
-                                                 uint32_t* indices,
-                                                 uint32_t indices_size,
-                                                 bool sorted) const {
+                                                 Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NumericStorage::IndexSearch",
-                    [indices_size, op](metatrace::Record* r) {
-                      r->AddArg("Count", std::to_string(indices_size));
+                    [indices, op](metatrace::Record* r) {
+                      r->AddArg("Count", std::to_string(indices.size));
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
@@ -454,7 +452,7 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
       case SearchValidationResult::kOk:
         break;
       case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices_size));
+        return RangeOrBitVector(Range(0, indices.size));
       case SearchValidationResult::kNoData:
         return RangeOrBitVector(Range());
     }
@@ -467,7 +465,7 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
       case SearchValidationResult::kOk:
         break;
       case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices_size));
+        return RangeOrBitVector(Range(0, indices.size));
       case SearchValidationResult::kNoData:
         return RangeOrBitVector(Range());
     }
@@ -475,11 +473,12 @@ RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
 
   NumericValue val = GetNumericTypeVariant(storage_type_, sql_val);
 
-  if (sorted) {
+  if (indices.state == Indices::State::kSortsStorage) {
     return RangeOrBitVector(
-        BinarySearchExtrinsic(op, val, indices, indices_size));
+        BinarySearchExtrinsic(op, val, indices.data, indices.size));
   }
-  return RangeOrBitVector(IndexSearchInternal(op, val, indices, indices_size));
+  return RangeOrBitVector(
+      IndexSearchInternal(op, val, indices.data, indices.size));
 }
 
 BitVector NumericStorageBase::LinearSearchInternal(FilterOp op,
@@ -507,7 +506,7 @@ BitVector NumericStorageBase::LinearSearchInternal(FilterOp op,
 BitVector NumericStorageBase::IndexSearchInternal(
     FilterOp op,
     NumericValue val,
-    uint32_t* indices,
+    const uint32_t* indices,
     uint32_t indices_count) const {
   BitVector::Builder builder(indices_count);
   std::visit(
@@ -559,7 +558,7 @@ RowMap::Range NumericStorageBase::BinarySearchIntrinsic(
 RowMap::Range NumericStorageBase::BinarySearchExtrinsic(
     FilterOp op,
     NumericValue val,
-    uint32_t* indices,
+    const uint32_t* indices,
     uint32_t indices_count) const {
   switch (op) {
     case FilterOp::kEq:

@@ -99,25 +99,22 @@ RangeOrBitVector DenseNullStorage::Search(FilterOp op,
 
 RangeOrBitVector DenseNullStorage::IndexSearch(FilterOp op,
                                                SqlValue sql_val,
-                                               uint32_t* indices,
-                                               uint32_t indices_size,
-                                               bool sorted) const {
+                                               Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "DenseNullStorage::IndexSearch");
 
-  RangeOrBitVector inner_res =
-      inner_->IndexSearch(op, sql_val, indices, indices_size, sorted);
+  RangeOrBitVector inner_res = inner_->IndexSearch(op, sql_val, indices);
   if (inner_res.IsRange()) {
     RowMap::Range inner_range = std::move(inner_res).TakeIfRange();
-    BitVector::Builder builder(indices_size, inner_range.start);
+    BitVector::Builder builder(indices.size, inner_range.start);
     for (uint32_t i = inner_range.start; i < inner_range.end; ++i) {
-      builder.Append(non_null_->IsSet(indices[i]));
+      builder.Append(non_null_->IsSet(indices.data[i]));
     }
     return RangeOrBitVector(std::move(builder).Build());
   }
 
-  BitVector::Builder builder(indices_size);
-  for (uint32_t i = 0; i < indices_size; ++i) {
-    builder.Append(non_null_->IsSet(indices[i]));
+  BitVector::Builder builder(indices.size);
+  for (uint32_t i = 0; i < indices.size; ++i) {
+    builder.Append(non_null_->IsSet(indices.data[i]));
   }
   BitVector non_null = std::move(builder).Build();
 
@@ -131,7 +128,7 @@ RangeOrBitVector DenseNullStorage::IndexSearch(FilterOp op,
     res.And(non_null);
   }
 
-  PERFETTO_DCHECK(res.size() == indices_size);
+  PERFETTO_DCHECK(res.size() == indices.size);
   return RangeOrBitVector(std::move(res));
 }
 

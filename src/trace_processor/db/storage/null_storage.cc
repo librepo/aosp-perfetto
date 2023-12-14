@@ -125,16 +125,15 @@ RangeOrBitVector NullStorage::Search(FilterOp op,
 
 RangeOrBitVector NullStorage::IndexSearch(FilterOp op,
                                           SqlValue sql_val,
-                                          uint32_t* indices,
-                                          uint32_t indices_size,
-                                          bool sorted) const {
+                                          Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NullStorage::IndexSearch");
 
   if (op == FilterOp::kIsNull) {
     switch (storage_->ValidateSearchConstraints(sql_val, op)) {
       case SearchValidationResult::kNoData: {
-        BitVector::Builder null_indices(indices_size);
-        for (uint32_t* it = indices; it != indices + indices_size; it++) {
+        BitVector::Builder null_indices(indices.size);
+        for (const uint32_t* it = indices.data;
+             it != indices.data + indices.size; it++) {
           null_indices.Append(!non_null_->IsSet(*it));
         }
         // There is no need to search in underlying storage. We should just
@@ -142,30 +141,32 @@ RangeOrBitVector NullStorage::IndexSearch(FilterOp op,
         return RangeOrBitVector(std::move(null_indices).Build());
       }
       case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices_size));
+        return RangeOrBitVector(Range(0, indices.size));
       case SearchValidationResult::kOk:
         break;
     }
   }
 
-  BitVector::Builder storage_non_null(indices_size);
+  BitVector::Builder storage_non_null(indices.size);
   std::vector<uint32_t> storage_iv;
-  storage_iv.reserve(indices_size);
-  for (uint32_t* it = indices; it != indices + indices_size; it++) {
+  storage_iv.reserve(indices.size);
+  for (const uint32_t* it = indices.data; it != indices.data + indices.size;
+       it++) {
     bool is_non_null = non_null_->IsSet(*it);
     if (is_non_null) {
       storage_iv.push_back(non_null_->CountSetBits(*it));
     }
     storage_non_null.Append(is_non_null);
   }
-  RangeOrBitVector range_or_bv =
-      storage_->IndexSearch(op, sql_val, storage_iv.data(),
-                            static_cast<uint32_t>(storage_iv.size()), sorted);
+  RangeOrBitVector range_or_bv = storage_->IndexSearch(
+      op, sql_val,
+      Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
+              indices.state});
   BitVector res =
       ReconcileStorageResult(op, std::move(storage_non_null).Build(),
-                             std::move(range_or_bv), Range(0, indices_size));
+                             std::move(range_or_bv), Range(0, indices.size));
 
-  PERFETTO_DCHECK(res.size() == indices_size);
+  PERFETTO_DCHECK(res.size() == indices.size);
   return RangeOrBitVector(std::move(res));
 }
 
