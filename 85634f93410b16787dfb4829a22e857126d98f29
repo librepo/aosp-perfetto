@@ -51,6 +51,24 @@
       "parentUuid": "40bb3cc3_1a7a196f",
       "revId": "85634f93410b16787dfb4829a22e857126d98f29",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02232ff6_c2fa75e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-14T14:52:38Z",
+      "side": 1,
+      "message": "I think the consensus was that it\u0027s fully chromium responsibility and Perfetto would take action only where its really necessary.",
+      "parentUuid": "88d50b43_be456892",
+      "revId": "85634f93410b16787dfb4829a22e857126d98f29",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
