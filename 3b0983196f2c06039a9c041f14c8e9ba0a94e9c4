@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e5e8e1_2babbeed",
+        "filename": "include/perfetto/tracing/event_context.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-14T18:01:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9433cda6_a46ec1b3",
+      "revId": "3b0983196f2c06039a9c041f14c8e9ba0a94e9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1ff98e8_d1cbbcb2",
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-14T15:58:33Z",
       "side": 1,
       "message": "should this be gated behind a `if (Trace_writer)` to deal with the chromium case where the public EventContext ctor is used?",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 15
+      },
+      "revId": "3b0983196f2c06039a9c041f14c8e9ba0a94e9c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b67241f_e96de1bb",
+        "filename": "src/tracing/event_context.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2023-12-14T18:01:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1ff98e8_d1cbbcb2",
       "range": {
         "startLine": 62,
         "startChar": 2,
