@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03fa60b5_03729711",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-14T15:07:58Z",
+      "side": 1,
+      "message": "Thanks a lot",
+      "revId": "ee1eb7de42d5c87478940101ee86bbd5a3dba85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c8db67_a695de74",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-14T15:07:58Z",
+      "side": 1,
+      "message": "Can you make it explicit that: unlike the other rules, which requires full-string matching (as if a trailing ^ and leading $ were implied) this rule works with (repeated) partial matches, e.g.:\nGiven `foo\u003daaa,bar\u003d123,foo\u003dbbb,baz\u003d456,...`\nAnd the rule: foo\u003d(\\d+)\nThe output is: `foo\u003dP6O,bar\u003d123,foo\u003dP6O,baz\u003d456, ...`  (where P6O is the redaction string)",
+      "range": {
+        "startLine": 582,
+        "startChar": 77,
+        "endLine": 582,
+        "endChar": 78
+      },
+      "revId": "ee1eb7de42d5c87478940101ee86bbd5a3dba85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31cf7cae_85b08fd6",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-14T15:07:58Z",
+      "side": 1,
+      "message": "purely a naming thing but I\u0027d prob just call SFP_ATRACE_SEARCH_MULTIPLE_BREAK (or SFP_ATRACE_REPEATED_SEARCH_BREAK)\n\nThis is my rationale:\n\n- SEARCH vs MATCH is important part of the semantic difference (IIUC you don\u0027t exepct full matching here, unlike the other one)\n\n- REDACT is redundant: everything here is about redaction\n\n- GROUP is confusing as it somehow makes me feel that we don\u0027t use groups in the previous ones (but we do)\n\n- The lack of BREAK is suspicious, but you break here anyways, so it shouldn\u0027t go away at this point.",
+      "range": {
+        "startLine": 590,
+        "startChar": 6,
+        "endLine": 590,
+        "endChar": 45
+      },
+      "revId": "ee1eb7de42d5c87478940101ee86bbd5a3dba85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
