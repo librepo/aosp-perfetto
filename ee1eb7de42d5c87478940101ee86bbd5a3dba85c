@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48a8cdd_211550e5",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-14T17:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0c8db67_a695de74",
+      "range": {
+        "startLine": 582,
+        "startChar": 77,
+        "endLine": 582,
+        "endChar": 78
+      },
+      "revId": "ee1eb7de42d5c87478940101ee86bbd5a3dba85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31cf7cae_85b08fd6",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-14T15:07:58Z",
       "side": 1,
       "message": "purely a naming thing but I\u0027d prob just call SFP_ATRACE_SEARCH_MULTIPLE_BREAK (or SFP_ATRACE_REPEATED_SEARCH_BREAK)\n\nThis is my rationale:\n\n- SEARCH vs MATCH is important part of the semantic difference (IIUC you don\u0027t exepct full matching here, unlike the other one)\n\n- REDACT is redundant: everything here is about redaction\n\n- GROUP is confusing as it somehow makes me feel that we don\u0027t use groups in the previous ones (but we do)\n\n- The lack of BREAK is suspicious, but you break here anyways, so it shouldn\u0027t go away at this point.",
+      "range": {
+        "startLine": 590,
+        "startChar": 6,
+        "endLine": 590,
+        "endChar": 45
+      },
+      "revId": "ee1eb7de42d5c87478940101ee86bbd5a3dba85c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdb6c5b_7ab44cca",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-14T17:20:14Z",
+      "side": 1,
+      "message": "\u003e SEARCH vs MATCH is important part of the semantic difference (IIUC you don\u0027t exepct full matching here, unlike the other one)\n\nAck I agree with this.\n\n\u003e REDACT is redundant: everything here is about redaction\n\nThis is not true, see the BREAK policies above.\n\n\u003e GROUP is confusing as it somehow makes me feel that we don\u0027t use groups in the previous ones (but we do)\n\nWe also have GROUPS in all the above rules as well.\n\n\u003e The lack of BREAK is suspicious, but you break here anyways, so it shouldn\u0027t go away at this point.\n\nWe don\u0027t have BREAK in the redaction rules above: BREAK means really break without doing anything.\n\nBTW I\u0027m planning on rewriting this as we discussed so all of this will change, I only wrote this patch to cherry-pick.\n\nI\u0027ve changed this to `SFP_ATRACE_REPEATED_SEARCH_REDACT_GROUPS` which is most inline with the naming scheme above.",
+      "parentUuid": "31cf7cae_85b08fd6",
       "range": {
         "startLine": 590,
         "startChar": 6,
