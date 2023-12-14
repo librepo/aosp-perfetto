@@ -25,9 +25,9 @@ namespace trace_processor {
 
 // Result of calling Storage::ValidateSearchResult function.
 enum class SearchValidationResult {
-  kOk = 0,       // It makes sense to run search
-  kAllData = 1,  // Don't run search, all data passes the constraint.
-  kNoData = 2    // Don't run search, no data passes the constraint.
+  kOk,       // It makes sense to run search
+  kAllData,  // Don't run search, all data passes the constraint.
+  kNoData    // Don't run search, no data passes the constraint.
 };
 
 // Used for result of filtering, which is sometimes (for more optimised
@@ -98,6 +98,18 @@ enum class ColumnType {
 
   // Types which don't have any data backing them.
   kDummy,
+};
+
+struct Indices {
+  enum class State {
+    kNonmonotonic,
+    kMonotonic,
+    kSortsStorage,
+  };
+
+  uint32_t* data;
+  uint32_t size;
+  State state;
 };
 
 }  // namespace trace_processor

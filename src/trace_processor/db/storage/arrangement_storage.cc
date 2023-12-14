@@ -22,6 +22,7 @@
 
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/storage/types.h"
 #include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
@@ -34,8 +35,11 @@ using Range = RowMap::Range;
 }  // namespace
 
 ArrangementStorage::ArrangementStorage(std::unique_ptr<Storage> inner,
-                                       const std::vector<uint32_t>* arrangement)
-    : inner_(std::move(inner)), arrangement_(arrangement) {
+                                       const std::vector<uint32_t>* arrangement,
+                                       bool is_ordering)
+    : inner_(std::move(inner)),
+      arrangement_(arrangement),
+      is_ordering_(is_ordering) {
   PERFETTO_DCHECK(*std::max_element(arrangement->begin(), arrangement->end()) <=
                   inner_->size());
 }
@@ -97,17 +101,24 @@ RangeOrBitVector ArrangementStorage::Search(FilterOp op,
 
 RangeOrBitVector ArrangementStorage::IndexSearch(FilterOp op,
                                                  SqlValue sql_val,
-                                                 uint32_t* indices,
-                                                 uint32_t indices_size,
-                                                 bool sorted) const {
+                                                 Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "ArrangementStorage::IndexSearch");
 
   std::vector<uint32_t> storage_iv;
-  for (uint32_t* it = indices; it != indices + indices_size; ++it) {
+  for (uint32_t* it = indices.data; it != indices.data + indices.size; ++it) {
     storage_iv.push_back((*arrangement_)[*it]);
   }
-  return inner_->IndexSearch(op, sql_val, storage_iv.data(),
-                             static_cast<uint32_t>(storage_iv.size()), sorted);
+
+  if (is_ordering_) {
+    return inner_->IndexSearch(
+        op, sql_val,
+        Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
+                Indices::State::kSortsStorage});
+  }
+  return inner_->IndexSearch(
+      op, sql_val,
+      Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
+              Indices::State::kNonmonotonic});
 }
 
 void ArrangementStorage::StableSort(uint32_t*, uint32_t) const {

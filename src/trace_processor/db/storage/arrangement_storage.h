@@ -19,6 +19,7 @@
 
 #include <memory>
 #include "src/trace_processor/db/storage/storage.h"
+#include "src/trace_processor/db/storage/types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -30,20 +31,15 @@ namespace storage {
 class ArrangementStorage : public Storage {
  public:
   explicit ArrangementStorage(std::unique_ptr<Storage> inner,
-                              const std::vector<uint32_t>* arrangement);
+                              const std::vector<uint32_t>* arrangement,
+                              bool is_sorted);
 
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;
 
-  RangeOrBitVector Search(FilterOp op,
-                          SqlValue value,
-                          RowMap::Range range) const override;
+  RangeOrBitVector Search(FilterOp, SqlValue, RowMap::Range) const override;
 
-  RangeOrBitVector IndexSearch(FilterOp op,
-                               SqlValue value,
-                               uint32_t* indices,
-                               uint32_t indices_count,
-                               bool sorted) const override;
+  RangeOrBitVector IndexSearch(FilterOp, SqlValue, Indices) const override;
 
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 
@@ -58,6 +54,8 @@ class ArrangementStorage : public Storage {
  private:
   std::unique_ptr<Storage> inner_;
   const std::vector<uint32_t>* arrangement_;
+
+  const bool is_ordering_;
 };
 
 }  // namespace storage

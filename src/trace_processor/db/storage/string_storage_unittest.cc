@@ -244,10 +244,11 @@ TEST(StringStorageUnittest, IndexSearchEq) {
 
   StringStorage storage(&pool, &ids);
   std::vector<uint32_t> indices{6, 5, 4, 3, 2, 1, 0};
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kEq, SqlValue::String("pasta"),
-                                  indices.data(), 7)
-                     .TakeIfBitVector();
+  BitVector bv =
+      storage
+          .IndexSearch(FilterOp::kEq, SqlValue::String("pasta"),
+                       Indices{indices.data(), 7, Indices::State::kMonotonic})
+          .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 1u);
   ASSERT_EQ(bv.IndexOfNthSet(0), 5u);
