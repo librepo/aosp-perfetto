@@ -100,6 +100,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c3b58e_1d335c01",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:14:59Z",
+      "side": 1,
+      "message": "This looks great!",
+      "parentUuid": "092bf9a2_b4867d5e",
+      "range": {
+        "startLine": 100,
+        "startChar": 16,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "84f3ee7e_7dbb9d13",
@@ -147,6 +171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1a40aa9_3c7b3c1b",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:14:59Z",
+      "side": 1,
+      "message": "Backpedalling a bit here, I\u0027m happy with this after discussing it.",
+      "parentUuid": "fb144f5e_c7643eb7",
+      "range": {
+        "startLine": 101,
+        "startChar": 4,
+        "endLine": 101,
+        "endChar": 6
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "222ef51e_d594b71e",
@@ -160,6 +208,30 @@
       "writtenOn": "2023-12-12T17:56:56Z",
       "side": 1,
       "message": "The whole process seems a bit convoluted.\n\n```\nDuration() -\u003e ScalarValueSchema -\u003e ResolvedValue\n```\n\nWe have lots of different stages in the pipeline, lots of different `kind`s and `type`s and `instanceOf`s.\n\nCould we cut out a few steps here?",
+      "range": {
+        "startLine": 108,
+        "startChar": 44,
+        "endLine": 108,
+        "endChar": 61
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ca8e97e_25ed0799",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:14:59Z",
+      "side": 1,
+      "message": "After discussion, I can see why these steps are needed. Thanks!",
+      "parentUuid": "222ef51e_d594b71e",
       "range": {
         "startLine": 108,
         "startChar": 44,
@@ -207,6 +279,30 @@
       "side": 1,
       "message": "The field types should pretty much be \"core\" types (matching the types in PerfettoSQL) — I don\u0027t foresee us adding more than a handful in the foreseeable future.\n\nOn the other hand, the references into various SQL tables (there are already a lot of tables in stdlib and we are going to have way more) is going to be the main extension point here.",
       "parentUuid": "6cb2e2f9_952ecad3",
+      "range": {
+        "startLine": 177,
+        "startChar": 13,
+        "endLine": 177,
+        "endChar": 20
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43b07446_975d611c",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:14:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0caf2697_55d088e2",
       "range": {
         "startLine": 177,
         "startChar": 13,
@@ -271,6 +367,30 @@
       "side": 1,
       "message": "The main goal is to support instanceOf, which is sort of needed given the possibility of the following schema:\n\n```\n{\n \u0027a\u0027: {\n    \u0027a1\u0027: ...,\n    \u0027a2\u0027: ...,\n    \u0027kind\u0027: ...\n  },\n  b: Dict({\n    \u0027b1\u0027: ...,\n    \u0027b2\u0027: ...,\n  }, {\n    skipIfEmpty: true,\n  }),\n}\n```",
       "parentUuid": "4a62036f_261bea74",
+      "range": {
+        "startLine": 262,
+        "startChar": 6,
+        "endLine": 262,
+        "endChar": 16
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "461a9312_2a7a31d3",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:14:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "230277b3_d07faf0f",
       "range": {
         "startLine": 262,
         "startChar": 6,
