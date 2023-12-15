@@ -16,6 +16,75 @@
       "message": "PTAL, thanks!",
       "revId": "dc5aae13d8c33b39e75316dbaa815145197829f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4f3ea13_e88cbd89",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T14:39:20Z",
+      "side": 1,
+      "message": "Would be good to have some commentary of when this funciton should be used. THis seems scary to have exposed without some guidance on where this is safe.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 72
+      },
+      "revId": "dc5aae13d8c33b39e75316dbaa815145197829f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff22003a_ecd945ba",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T14:39:20Z",
+      "side": 1,
+      "message": "While this commentary is very useful from an understanding implementation perspective, what is missing here is some thoughts on why this class needs to exists: i.e. what is its purpose, what does the existence of this class allow you to do which is not possible with modifying the underlying state?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 44
+      },
+      "revId": "dc5aae13d8c33b39e75316dbaa815145197829f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "735196f0_b975f42c",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T14:39:20Z",
+      "side": 1,
+      "message": "If no one is using this, can we throw or return null instead so it will be very clear if someone does start depenidn on this.",
+      "range": {
+        "startLine": 212,
+        "startChar": 34,
+        "endLine": 214,
+        "endChar": 33
+      },
+      "revId": "dc5aae13d8c33b39e75316dbaa815145197829f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
