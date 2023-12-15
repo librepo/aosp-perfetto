@@ -33,6 +33,24 @@
       "message": "How is this different from `toFixed()?`",
       "revId": "41bc132520631a68fea25478937a2a55a242401f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7f95279_6f340fcc",
+        "filename": "ui/src/base/string_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:15:58Z",
+      "side": 1,
+      "message": "Aaah TIL. Removed, and switched to toFixed()!",
+      "parentUuid": "420c2058_aff3f8d9",
+      "revId": "41bc132520631a68fea25478937a2a55a242401f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
