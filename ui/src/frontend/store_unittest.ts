@@ -14,16 +14,37 @@
 
 import {Draft} from 'immer';
 
-import {createStore, StoreError} from './store';
+import {createStore} from './store';
 import {using} from '../base/disposable';
 
-interface NestedState {
+interface Bar {
   value: number;
 }
 
 interface Foo {
   counter: number;
-  nested: NestedState;
+  nested: Bar;
+}
+
+function migrateFoo(init: unknown): Foo {
+  const migrated: Foo = {
+    counter: 123,
+    nested: {
+      value: 456,
+    },
+  };
+  if (init && typeof init === 'object') {
+    if ('counter' in init && typeof init.counter === 'number') {
+      migrated.counter = init.counter;
+    }
+    if ('nested' in init && typeof init.nested === 'object' && init.nested) {
+      if ('value' in init.nested && typeof init.nested.value === 'number') {
+        migrated.nested.value = init.nested.value;
+      }
+    }
+  }
+
+  return migrated;
 }
 
 interface State {
@@ -84,17 +105,7 @@ describe('store', () => {
     ]);
 
     expect(callback).toHaveBeenCalledTimes(1);
-    expect(callback).toHaveBeenCalledWith(
-        {
-          foo: {
-            counter: 1,
-            nested: {
-              value: 43,
-            },
-          },
-        },
-        initialState);
-
+    expect(callback).toHaveBeenCalledWith(store);
     expect(store.state).toEqual({
       foo: {
         counter: 1,
@@ -126,14 +137,7 @@ describe('store', () => {
     });
 
     expect(callback).toHaveBeenCalledTimes(1);
-    expect(callback).toHaveBeenCalledWith(
-        {
-          foo: {
-            ...initialState.foo,
-            counter: 1,
-          },
-        },
-        initialState);
+    expect(callback).toHaveBeenCalledWith(store);
   });
 
   it('does not notify unsubscribed subscribers', () => {
@@ -150,18 +154,38 @@ describe('store', () => {
 
     expect(callback).not.toHaveBeenCalled();
   });
+
+  it('immutable [in]equality works', () => {
+    const store = createStore(initialState);
+    const before = store.state;
+
+    store.edit((draft) => {
+      draft.foo.counter += 1;
+    });
+
+    const after = store.state;
+
+    // Something has changed so root should not equal
+    expect(before).not.toBe(after);
+
+    // foo has changed so should not equal
+    expect(before.foo).not.toBe(after.foo);
+
+    // nested has not changed and so should be the before version.
+    expect(before.foo.nested).toBe(after.foo.nested);
+  });
 });
 
 describe('proxy store', () => {
   it('can initialise and edit', () => {
     const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
+    const proxyStore = store.createSubStore<Foo>(['foo'], (x) => x as Foo);
 
-    fooState.edit((draft) => {
+    proxyStore.edit((draft) => {
       draft.counter += 1;
     });
 
-    expect(fooState.state).toEqual({
+    expect(proxyStore.state).toEqual({
       counter: 1,
       nested: {
         value: 42,
@@ -169,10 +193,11 @@ describe('proxy store', () => {
     });
   });
 
-  it('can create more proxies and edit', () => {
+  it('can create more substores and edit', () => {
     const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
-    const nestedStore = fooState.createProxy<NestedState>(['nested']);
+    const fooState = store.createSubStore<Foo>(['foo'], (x) => x as Foo);
+    const nestedStore =
+        fooState.createSubStore<Bar>(['nested'], (x) => x as Bar);
 
     nestedStore.edit((draft) => {
       draft.value += 1;
@@ -185,90 +210,104 @@ describe('proxy store', () => {
 
   it('notifies subscribers', () => {
     const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
+    const subStore = store.createSubStore<Foo>(['foo'], (x) => x as Foo);
     const callback = jest.fn();
 
-    fooState.subscribe(callback);
+    subStore.subscribe(callback);
 
-    store.edit((draft) => {
-      draft.foo.counter += 1;
+    subStore.edit((draft) => {
+      draft.counter += 1;
     });
 
     expect(callback).toHaveBeenCalledTimes(1);
-    expect(callback).toHaveBeenCalledWith(
-        {
-          ...initialState.foo,
-          counter: 1,
-        },
-        initialState.foo);
+    expect(callback).toHaveBeenCalledWith(subStore);
   });
 
   it('does not notify unsubscribed subscribers', () => {
     const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
+    const subStore = store.createSubStore<Foo>(['foo'], (x) => x as Foo);
     const callback = jest.fn();
 
     // Subscribe then immediately unsubscribe
-    using(store.subscribe(callback));
+    using(subStore.subscribe(callback));
 
     // Make an arbitrary edit
-    fooState.edit((draft) => {
+    subStore.edit((draft) => {
       draft.counter += 1;
     });
 
     expect(callback).not.toHaveBeenCalled();
   });
 
-  it('throws on state access when path doesn\'t exist', () => {
+  it('handles reading when path doesn\t exist', () => {
     const store = createStore(initialState);
 
-    // This path is incorrect - baz doesn't exist in State
-    const fooStore = store.createProxy<Foo>(['baz']);
-
-    expect(() => {
-      fooStore.state;
-    }).toThrow(StoreError);
+    // This target node is missing - baz doesn't exist in State
+    const subStore = store.createSubStore<Foo>(['baz'], (x) => x as Foo);
+    expect(subStore.state).toBe(undefined);
   });
 
-  it('throws on edit when path doesn\'t exist', () => {
+  it('handles edit when path doesn\'t exist in root store', () => {
     const store = createStore(initialState);
+    const value: Foo = {
+      counter: 123,
+      nested: {
+        value: 456,
+      },
+    };
 
-    // This path is incorrect - baz doesn't exist in State
-    const fooState = store.createProxy<Foo>(['baz']);
+    // This target node is missing - baz doesn't exist in State
+    const subStore = store.createSubStore<Foo>(['baz', 'quux'], () => value);
 
-    expect(() => {
-      fooState.edit((draft) => {
-        draft.counter += 1;
-      });
-    }).toThrow(StoreError);
+    // Edits should work just fine, but the root store will not be modified.
+    subStore.edit((draft) => {
+      draft.counter += 1;
+    });
+  });
+
+  it('notifies subscribers even when path doesn\'t exist in root store', () => {
+    const store = createStore(initialState);
+    const value: Foo = {
+      counter: 123,
+      nested: {
+        value: 456,
+      },
+    };
+    const subStore = store.createSubStore<Foo>(['baz', 'quux'], () => value);
+
+    const callback = jest.fn();
+    subStore.subscribe(callback);
+
+    subStore.edit((draft) => {
+      draft.counter += 1;
+    });
+
+    expect(callback).toHaveBeenCalledTimes(1);
+    expect(callback).toHaveBeenCalledWith(subStore);
   });
 
   it('notifies when relevant edits are made from root store', () => {
     const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
+    const subStore = store.createSubStore<Foo>(['foo'], (x) => x as Foo);
     const callback = jest.fn();
 
     // Subscribe on the proxy store
-    fooState.subscribe(callback);
+    subStore.subscribe(callback);
 
-    // Edit the root store
+    // Edit the subtree from the root store
     store.edit((draft) => {
       draft.foo.counter++;
     });
 
     // Expect proxy callback called with correct subtree
     expect(callback).toHaveBeenCalled();
-    expect(callback).toHaveBeenCalledWith(
-        {
-          ...initialState.foo,
-          counter: 1,
-        },
-        initialState.foo);
+    expect(callback).toHaveBeenCalledWith(subStore);
   });
 
-  it('ignores irrrelevant edits from the root store', () => {
+  it('ignores irrelevant edits from the root store', () => {
     const store = createStore(initialState);
-    const nestedStore = store.createProxy<NestedState>(['foo', 'nested']);
+    const nestedStore =
+        store.createSubStore<Bar>(['foo', 'nested'], (x) => x as Bar);
     const callback = jest.fn();
 
     // Subscribe on the proxy store
@@ -283,103 +322,45 @@ describe('proxy store', () => {
     expect(callback).not.toHaveBeenCalled();
   });
 
-  it('notifies subscribers', () => {
+  it('immutable [in]equality works', () => {
     const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
-    const callback = jest.fn();
+    const subStore = store.createSubStore<Foo>(['foo'], migrateFoo);
+    const before = subStore.state;
 
-    fooState.subscribe(callback);
-
-    store.edit((draft) => {
-      draft.foo.counter += 1;
-    });
-
-    expect(callback).toHaveBeenCalledTimes(1);
-    expect(callback).toHaveBeenCalledWith(
-        {
-          ...initialState.foo,
-          counter: 1,
-        },
-        initialState.foo);
-  });
-
-  it('does not notify unsubscribed subscribers', () => {
-    const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
-    const callback = jest.fn();
-
-    // Subscribe then immediately unsubscribe
-    fooState.subscribe(callback).dispose();
-
-    // Make an arbitrary edit
-    fooState.edit((draft) => {
+    subStore.edit((draft) => {
       draft.counter += 1;
     });
 
-    expect(callback).not.toHaveBeenCalled();
+    const after = subStore.state;
+
+    // something has changed so root should not equal
+    expect(before).not.toBe(after);
+
+    // nested has not changed and so should be the before version.
+    expect(before.nested).toBe(after.nested);
   });
 
-  it('throws on state access when path doesn\'t exist', () => {
-    const store = createStore(initialState);
+  it('works when underlying state is undefined', () => {
+    interface RootState {
+      dict: {[key: string]: unknown}
+    }
+    interface ProxyState {
+      bar: string
+    }
 
-    // This path is incorrect - baz doesn't exist in State
-    const fooStore = store.createProxy<Foo>(['baz']);
+    const store = createStore<RootState>({dict: {}});
+    const migrate = (init: unknown) => (init ?? {bar: 'bar'}) as ProxyState;
+    const subStore = store.createSubStore(['dict', 'foo'], migrate);
 
-    expect(() => {
-      fooStore.state;
-    }).toThrow(StoreError);
-  });
+    // Check initial migration works, yet underlying store is untouched
+    expect(subStore.state.bar).toBe('bar');
+    expect(store.state.dict['foo']).toBe(undefined);
 
-  it('throws on edit when path doesn\'t exist', () => {
-    const store = createStore(initialState);
-
-    // This path is incorrect - baz doesn't exist in State
-    const fooState = store.createProxy<Foo>(['baz']);
-
-    expect(() => {
-      fooState.edit((draft) => {
-        draft.counter += 1;
-      });
-    }).toThrow(StoreError);
-  });
-
-  it('notifies when relevant edits are made from root store', () => {
-    const store = createStore(initialState);
-    const fooState = store.createProxy<Foo>(['foo']);
-    const callback = jest.fn();
-
-    // Subscribe on the proxy store
-    fooState.subscribe(callback);
-
-    // Edit the root store
-    store.edit((draft) => {
-      draft.foo.counter++;
+    // Check updates work
+    subStore.edit((draft) => {
+      draft.bar = 'baz';
     });
-
-    // Expect proxy callback called with correct subtree
-    expect(callback).toHaveBeenCalled();
-    expect(callback).toHaveBeenCalledWith(
-        {
-          ...initialState.foo,
-          counter: 1,
-        },
-        initialState.foo);
-  });
-
-  it('ignores irrrelevant edits from the root store', () => {
-    const store = createStore(initialState);
-    const nestedStore = store.createProxy<NestedState>(['foo', 'nested']);
-    const callback = jest.fn();
-
-    // Subscribe on the proxy store
-    nestedStore.subscribe(callback);
-
-    // Edit an irrelevant subtree on the root store
-    store.edit((draft) => {
-      draft.foo.counter++;
-    });
-
-    // Ensure proxy callback hasn't been called
-    expect(callback).not.toHaveBeenCalled();
+    expect(subStore.state.bar).toBe('baz');
+    expect((store.state.dict['foo'] as ProxyState).bar).toBe('baz');
   });
 });
