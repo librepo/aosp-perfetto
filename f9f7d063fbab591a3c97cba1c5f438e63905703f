@@ -1,0 +1,372 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "314a7395_6e45ae79",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "This is not going to be true for null.",
+      "range": {
+        "startLine": 153,
+        "startChar": 46,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0113b377_f61b1a45",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "Can we inline this?",
+      "range": {
+        "startLine": 149,
+        "startChar": 76,
+        "endLine": 159,
+        "endChar": 62
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a89a0390_2e4639f5",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "not consistent with |is_ordering_| below.",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b3f35e_e60749e2",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "I\u0027d consider changing this to |does_arrangement_order_inner_| which better describes what is going on.",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a0f7556_701eeab0",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "This is not going to be true, you haven\u0027t accounted for needing to remove the nulls.",
+      "range": {
+        "startLine": 106,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa303ea6_08db7419",
+        "filename": "src/trace_processor/db/storage/fake_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "If you are going to do iterator style, don\u0027t expose data, make it begin().",
+      "range": {
+        "startLine": 63,
+        "startChar": 40,
+        "endLine": 63,
+        "endChar": 44
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98b5d827_5d0a2381",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "We should consider having an is_sorted check on indices.",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 55
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7928c5fd_08ae9cbc",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "indices.begin(), indices.end()",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 74
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c459b9f9_0eebb264",
+        "filename": "src/trace_processor/db/storage/null_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "I don\u0027t think I understand this algorithm. Can you explain please, maybe with an example?",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 155,
+        "endChar": 5
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffc10ad_a6e390d3",
+        "filename": "src/trace_processor/db/storage/selector_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "this will definitely *not* be simd optimized because IndexOfNthSet is not optimizable.",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49685e20_0675cd9b",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 184,
+        "startChar": 55,
+        "endLine": 187,
+        "endChar": 77
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c1fd95_4ea46002",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "Why -1? Please add a test for this.",
+      "range": {
+        "startLine": 187,
+        "startChar": 57,
+        "endLine": 187,
+        "endChar": 73
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "440eb6ac_7f97d7f4",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "Comments on all of these",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcca7b3_0299b09d",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "\u003d nullptr.",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7baee8c6_09804410",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "\u003d 0",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047ef57c_42ccf931",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T15:37:27Z",
+      "side": 1,
+      "message": "If you\u0027re going to have helper methods like this, make all the above private.",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
