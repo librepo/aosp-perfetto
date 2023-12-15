@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e91cc9_ffba49cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:34:24Z",
+      "side": 1,
+      "message": "Cool, LGTM!",
+      "revId": "e8f332cb205e4008a4642ae021acde7079b99cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea65c5b1_47d0415a",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:34:24Z",
+      "side": 1,
+      "message": "Nit: I think this comment is out of date?",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 46
+      },
+      "revId": "e8f332cb205e4008a4642ae021acde7079b99cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5734e61b_18f28d5d",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:34:24Z",
+      "side": 1,
+      "message": "Nit: private?",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 24
+      },
+      "revId": "e8f332cb205e4008a4642ae021acde7079b99cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f36b53d_6843984c",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:34:24Z",
+      "side": 1,
+      "message": "Nit: Private?",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "e8f332cb205e4008a4642ae021acde7079b99cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
