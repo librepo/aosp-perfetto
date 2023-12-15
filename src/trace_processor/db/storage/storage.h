@@ -84,11 +84,9 @@ class Storage {
   // Notes for implementors:
   //  * Implementations should ensure that, if they return a BitVector, it is
   //    precisely of size |indices_count|.
-  virtual RangeOrBitVector IndexSearch(FilterOp,
-                                       SqlValue,
-                                       uint32_t* indices,
-                                       uint32_t indices_count,
-                                       bool sorted) const = 0;
+  //  * If |Indices::State| is kSortsStorage the RangeOrBitVector returned
+  //    should be of the type Range, not BitVector.
+  virtual RangeOrBitVector IndexSearch(FilterOp, SqlValue, Indices) const = 0;
 
   // Sorts |rows| in ascending order with the comparator:
   // data[rows[a]] < data[rows[b]].

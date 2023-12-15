@@ -22,6 +22,7 @@
 
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/storage/types.h"
 #include "src/trace_processor/tp_metatrace.h"
 
 namespace perfetto {
@@ -34,8 +35,11 @@ using Range = RowMap::Range;
 }  // namespace
 
 ArrangementStorage::ArrangementStorage(std::unique_ptr<Storage> inner,
-                                       const std::vector<uint32_t>* arrangement)
-    : inner_(std::move(inner)), arrangement_(arrangement) {
+                                       const std::vector<uint32_t>* arrangement,
+                                       bool is_ordering)
+    : inner_(std::move(inner)),
+      arrangement_(arrangement),
+      is_ordering_(is_ordering) {
   PERFETTO_DCHECK(*std::max_element(arrangement->begin(), arrangement->end()) <=
                   inner_->size());
 }
@@ -50,6 +54,10 @@ RangeOrBitVector ArrangementStorage::Search(FilterOp op,
                                             SqlValue sql_val,
                                             Range in) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "ArrangementStorage::Search");
+
+  if (is_ordering_) {
+    return OrderedSearch(op, sql_val, in);
+  }
 
   const auto& arrangement = *arrangement_;
   PERFETTO_DCHECK(in.end <= arrangement.size());
@@ -97,17 +105,25 @@ RangeOrBitVector ArrangementStorage::Search(FilterOp op,
 
 RangeOrBitVector ArrangementStorage::IndexSearch(FilterOp op,
                                                  SqlValue sql_val,
-                                                 uint32_t* indices,
-                                                 uint32_t indices_size,
-                                                 bool sorted) const {
+                                                 Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "ArrangementStorage::IndexSearch");
 
-  std::vector<uint32_t> storage_iv;
-  for (uint32_t* it = indices; it != indices + indices_size; ++it) {
-    storage_iv.push_back((*arrangement_)[*it]);
+  std::vector<uint32_t> storage_iv(indices.size);
+  // Should be SIMD optimized.
+  for (uint32_t i = 0; i < indices.size; ++i) {
+    storage_iv[i] = (*arrangement_)[indices.data[i]];
   }
-  return inner_->IndexSearch(op, sql_val, storage_iv.data(),
-                             static_cast<uint32_t>(storage_iv.size()), sorted);
+
+  if (is_ordering_) {
+    return inner_->IndexSearch(
+        op, sql_val,
+        Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
+                Indices::State::kSortsStorage});
+  }
+  return inner_->IndexSearch(
+      op, sql_val,
+      Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
+              Indices::State::kNonmonotonic});
 }
 
 void ArrangementStorage::StableSort(uint32_t*, uint32_t) const {
@@ -126,6 +142,21 @@ void ArrangementStorage::Serialize(StorageProto* storage) const {
       reinterpret_cast<const uint8_t*>(arrangement_->data()),
       sizeof(uint32_t) * arrangement_->size());
   inner_->Serialize(arrangement_storage->set_storage());
+}
+
+RangeOrBitVector ArrangementStorage::OrderedSearch(FilterOp op,
+                                                   SqlValue sql_val,
+                                                   RowMap::Range in) const {
+  auto inner_res = inner_->IndexSearch(
+      op, sql_val,
+      Indices{arrangement_->data(), static_cast<uint32_t>(arrangement_->size()),
+              Indices::State::kSortsStorage});
+  PERFETTO_CHECK(inner_res.IsRange());
+
+  Range res_range = std::move(inner_res).TakeIfRange();
+  uint32_t start = std::max(in.start, res_range.start);
+  uint32_t end = std::min(in.end, res_range.end);
+  return RangeOrBitVector(Range(start, std::max(start, end)));
 }
 
 }  // namespace storage

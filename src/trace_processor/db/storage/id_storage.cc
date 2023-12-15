@@ -36,7 +36,7 @@ using Range = RowMap::Range;
 
 template <typename Comparator>
 RangeOrBitVector IndexSearchWithComparator(uint32_t val,
-                                           uint32_t* indices,
+                                           const uint32_t* indices,
                                            uint32_t indices_size,
                                            Comparator comparator) {
   // Slow path: we compare <64 elements and append to get us to a word
@@ -184,15 +184,19 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
 
 RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
                                         SqlValue sql_val,
-                                        uint32_t* indices,
-                                        uint32_t indices_size,
-                                        bool) const {
+                                        Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "IdStorage::IndexSearch",
-                    [indices_size, op](metatrace::Record* r) {
-                      r->AddArg("Count", std::to_string(indices_size));
+                    [indices, op](metatrace::Record* r) {
+                      r->AddArg("Count", std::to_string(indices.size));
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
+
+  if (indices.state == Indices::State::kSortsStorage) {
+    // indices are monotonic values from indices.data[0]
+    return IdStorage::Search(
+        op, sql_val, Range(indices.data[0], indices.data[0] + indices.size));
+  }
 
   // It's a valid filter operation if |sql_val| is a double, although it
   // requires special logic.
@@ -201,7 +205,7 @@ RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
       case SearchValidationResult::kOk:
         break;
       case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices_size));
+        return RangeOrBitVector(Range(0, indices.size));
       case SearchValidationResult::kNoData:
         return RangeOrBitVector(Range());
     }
@@ -211,22 +215,22 @@ RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
 
   switch (op) {
     case FilterOp::kEq:
-      return IndexSearchWithComparator(val, indices, indices_size,
+      return IndexSearchWithComparator(val, indices.data, indices.size,
                                        std::equal_to<uint32_t>());
     case FilterOp::kNe:
-      return IndexSearchWithComparator(val, indices, indices_size,
+      return IndexSearchWithComparator(val, indices.data, indices.size,
                                        std::not_equal_to<uint32_t>());
     case FilterOp::kLe:
-      return IndexSearchWithComparator(val, indices, indices_size,
+      return IndexSearchWithComparator(val, indices.data, indices.size,
                                        std::less_equal<uint32_t>());
     case FilterOp::kLt:
-      return IndexSearchWithComparator(val, indices, indices_size,
+      return IndexSearchWithComparator(val, indices.data, indices.size,
                                        std::less<uint32_t>());
     case FilterOp::kGt:
-      return IndexSearchWithComparator(val, indices, indices_size,
+      return IndexSearchWithComparator(val, indices.data, indices.size,
                                        std::greater<uint32_t>());
     case FilterOp::kGe:
-      return IndexSearchWithComparator(val, indices, indices_size,
+      return IndexSearchWithComparator(val, indices.data, indices.size,
                                        std::greater_equal<uint32_t>());
     case FilterOp::kIsNotNull:
     case FilterOp::kIsNull:

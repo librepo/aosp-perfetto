@@ -173,15 +173,19 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
 
 RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
                                            SqlValue sql_val,
-                                           uint32_t* indices,
-                                           uint32_t indices_size,
-                                           bool) const {
+                                           Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "SetIdStorage::IndexSearch",
-                    [indices_size, op](metatrace::Record* r) {
-                      r->AddArg("Count", std::to_string(indices_size));
+                    [indices, op](metatrace::Record* r) {
+                      r->AddArg("Count", std::to_string(indices.size));
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
+
+  if (indices.state == Indices::State::kSortsStorage) {
+    // indices are monotonic values from indices.data[0]
+    return SetIdStorage::Search(
+        op, sql_val, Range(indices.data[0], indices.data[indices.size - 1]));
+  }
 
   // It's a valid filter operation if |sql_val| is a double, although it
   // requires special logic.
@@ -190,7 +194,7 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
       case SearchValidationResult::kOk:
         break;
       case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices_size));
+        return RangeOrBitVector(Range(0, indices.size));
       case SearchValidationResult::kNoData:
         return RangeOrBitVector(Range());
     }
@@ -198,37 +202,37 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
 
   uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
 
-  BitVector::Builder builder(indices_size);
+  BitVector::Builder builder(indices.size);
 
   // TODO(mayzner): Instead of utils::IndexSearchWithComparator, use the
   // property of SetId data - that for each index i, data[i] <= i.
   switch (op) {
     case FilterOp::kEq:
-      utils::IndexSearchWithComparator(val, values_->data(), indices,
+      utils::IndexSearchWithComparator(val, values_->data(), indices.data,
                                        std::equal_to<uint32_t>(), builder);
       break;
     case FilterOp::kNe:
-      utils::IndexSearchWithComparator(val, values_->data(), indices,
+      utils::IndexSearchWithComparator(val, values_->data(), indices.data,
                                        std::not_equal_to<uint32_t>(), builder);
       break;
     case FilterOp::kLe:
-      utils::IndexSearchWithComparator(val, values_->data(), indices,
+      utils::IndexSearchWithComparator(val, values_->data(), indices.data,
                                        std::less_equal<uint32_t>(), builder);
       break;
     case FilterOp::kLt:
-      utils::IndexSearchWithComparator(val, values_->data(), indices,
+      utils::IndexSearchWithComparator(val, values_->data(), indices.data,
                                        std::less<uint32_t>(), builder);
       break;
     case FilterOp::kGt:
-      utils::IndexSearchWithComparator(val, values_->data(), indices,
+      utils::IndexSearchWithComparator(val, values_->data(), indices.data,
                                        std::greater<uint32_t>(), builder);
       break;
     case FilterOp::kGe:
-      utils::IndexSearchWithComparator(val, values_->data(), indices,
+      utils::IndexSearchWithComparator(val, values_->data(), indices.data,
                                        std::greater_equal<uint32_t>(), builder);
       break;
     case FilterOp::kIsNotNull:
-      return RangeOrBitVector(Range(0, indices_size));
+      return RangeOrBitVector(Range(0, indices.size));
     case FilterOp::kIsNull:
       return RangeOrBitVector(Range());
     case FilterOp::kGlob:
