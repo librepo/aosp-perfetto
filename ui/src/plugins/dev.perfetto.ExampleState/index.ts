@@ -49,7 +49,9 @@ class ExampleState implements Plugin {
         const counter = store.state.counter;
         ctx.tabs.openQuery(
             `SELECT ${counter} as counter;`, `Show counter ${counter}`);
-        store.edit((draft) => ++draft.counter);
+        store.edit((draft) => {
+          ++draft.counter;
+        });
       },
     });
   }
