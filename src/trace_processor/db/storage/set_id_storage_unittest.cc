@@ -193,11 +193,10 @@ TEST(SetIdStorageUnittest, IndexSearchEqSimple) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  std::vector<uint32_t> indices_vec{1, 3, 5, 7, 9, 11, 2, 4};
+  Indices indices{indices_vec.data(), 8, Indices::State::kMonotonic};
 
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kEq, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+  BitVector bv = storage.IndexSearch(FilterOp::kEq, SqlValue::Long(3), indices)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 3u);
@@ -211,11 +210,10 @@ TEST(SetIdStorageUnittest, IndexSearchEqTooBig) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  std::vector<uint32_t> indices_vec{1, 3, 5, 7, 9, 11, 2, 4};
+  Indices indices{indices_vec.data(), 8, Indices::State::kMonotonic};
 
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kEq, SqlValue::Long(10),
-                                  indices.data(), 8, false)
+  BitVector bv = storage.IndexSearch(FilterOp::kEq, SqlValue::Long(10), indices)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 0u);
@@ -226,11 +224,10 @@ TEST(SetIdStorageUnittest, IndexSearchNe) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  std::vector<uint32_t> indices_vec{1, 3, 5, 7, 9, 11, 2, 4};
+  Indices indices{indices_vec.data(), 8, Indices::State::kMonotonic};
 
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kNe, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+  BitVector bv = storage.IndexSearch(FilterOp::kNe, SqlValue::Long(3), indices)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 5u);
@@ -241,11 +238,10 @@ TEST(SetIdStorageUnittest, IndexSearchLe) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  std::vector<uint32_t> indices_vec{1, 3, 5, 7, 9, 11, 2, 4};
+  Indices indices{indices_vec.data(), 8, Indices::State::kMonotonic};
 
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kLe, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+  BitVector bv = storage.IndexSearch(FilterOp::kLe, SqlValue::Long(3), indices)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 5u);
@@ -256,11 +252,10 @@ TEST(SetIdStorageUnittest, IndexSearchLt) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  std::vector<uint32_t> indices_vec{1, 3, 5, 7, 9, 11, 2, 4};
+  Indices indices{indices_vec.data(), 8, Indices::State::kMonotonic};
 
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kLt, SqlValue::Long(3),
-                                  indices.data(), 8, false)
+  BitVector bv = storage.IndexSearch(FilterOp::kLt, SqlValue::Long(3), indices)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 2u);
@@ -271,11 +266,10 @@ TEST(SetIdStorageUnittest, IndexSearchGe) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  std::vector<uint32_t> indices_vec{1, 3, 5, 7, 9, 11, 2, 4};
+  Indices indices{indices_vec.data(), 8, Indices::State::kMonotonic};
 
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kGe, SqlValue::Long(6),
-                                  indices.data(), 8, false)
+  BitVector bv = storage.IndexSearch(FilterOp::kGe, SqlValue::Long(6), indices)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 3u);
@@ -286,11 +280,10 @@ TEST(SetIdStorageUnittest, IndexSearchGt) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  std::vector<uint32_t> indices_vec{1, 3, 5, 7, 9, 11, 2, 4};
+  Indices indices{indices_vec.data(), 8, Indices::State::kMonotonic};
 
-  BitVector bv = storage
-                     .IndexSearch(FilterOp::kGt, SqlValue::Long(6),
-                                  indices.data(), 8, false)
+  BitVector bv = storage.IndexSearch(FilterOp::kGt, SqlValue::Long(6), indices)
                      .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 2u);
