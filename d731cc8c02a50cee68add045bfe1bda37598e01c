@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "003ede77_4eec8735",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:00:30Z",
+      "side": 1,
+      "message": "btw should I move (in another cl) modal into widgets?",
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "722c0b2a_1238c1f5",
@@ -31,6 +48,24 @@
       "writtenOn": "2023-12-15T18:12:02Z",
       "side": 1,
       "message": "I\u0027m not sure how well it fits conceptually into modals, but I made a Portal widget to render Mithril components out-of-tree, which *might* be able to help here?\n\nIt\u0027s what Popup is based on. Just thought it was worth mentioning.",
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf272126_fda52371",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:00:30Z",
+      "side": 1,
+      "message": "So I looked at that and the thing that I couldn\u0027t quite figure out is how rendering passes would be sequenced. In my approach, everyhing starts with the top-level renderer, and there\u0027s a hook in app.ts that calls, via maybeRenderFullscreenModalDialog(), the callback hook to generate mithril vnodes in the top-level body.\n\nYour portal instead seems to call m.render manually, and I am not fully sure how that would interact with rafScheduler. I am bit puzzled because the Portal view() calls only ` return m(\u0027span\u0027, {style: {display: \u0027none\u0027}});` so I am not sure what would call the view() method, within the same render pass, for the modal dialog subcomponents.\n\nMaybe i\u0027ll leave it as is for now, and we can re-evaaluate later? Better than the mess that there was before.",
+      "parentUuid": "722c0b2a_1238c1f5",
       "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -58,6 +93,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf650ca5_32fea642",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:00:30Z",
+      "side": 1,
+      "message": "Good point. Done.",
+      "parentUuid": "673d7bb7_acd8a5a9",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df56206b_10e511b1",
@@ -71,6 +130,24 @@
       "writtenOn": "2023-12-15T18:12:02Z",
       "side": 1,
       "message": "Just pondering here, there\u0027s a new HTML standard for modals and dialogs - I wonder if it could help with any of this? (I haven\u0027t looked into it too much).\n\nhttps://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog",
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27cf2299_53d49ba6",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:00:30Z",
+      "side": 1,
+      "message": "So the problem of Dialog (which I think came up recently) is that is very vdom-oriented and would be a bit awkward to fit a mithril-style component back into that (or we\u0027d have to change the API, but there are too many callsites now).\nI\u0027d keep it for now TBH. I don\u0027t think it buys much at this point.\nIf we were starting from scratch I\u0027m probably consider it though.",
+      "parentUuid": "df56206b_10e511b1",
       "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -115,6 +192,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67b4c7c8_4442cd62",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:00:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "489d7bc6_5c9b9485",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 41
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "822e4971_b9c78c98",
@@ -138,6 +239,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6add4443_49ba110b",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:00:30Z",
+      "side": 1,
+      "message": "TIL about ??.\n\nabot the de-structuring, I actually like it to keep more readable. I don\u0027t like if everything gets called \"onClose\" because then makes the code harder to follow. I think the naming difference helps following the wrapping.",
+      "parentUuid": "822e4971_b9c78c98",
+      "range": {
+        "startLine": 210,
+        "startChar": 40,
+        "endLine": 210,
+        "endChar": 42
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a134ff83_b72d1b01",
@@ -151,6 +276,30 @@
       "writtenOn": "2023-12-15T18:12:02Z",
       "side": 1,
       "message": "What happens to the promise if we replace a modal without closing the current one?\n\nEdit: Ahh I see, it gets resolved in the `onremove` hook of the Modal mithril component.\n\nIsn\u0027t there a race here if the Mithril component is never created for a given modal, it\u0027s promise will never be resolved?",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 14
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54b870e_4e7c17f5",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:00:30Z",
+      "side": 1,
+      "message": "Yeah it relies mithril\u0027s lifecycle.\n\n\u003eIsn\u0027t there a race here if the Mithril component is never created for a given modal, it\u0027s promise will never be resolved?\n\nYes there is, if you manage to showModal() + closeModal() before the next render pass.\nBut honestly it\u0027s so rare that i\u0027m not sure it\u0027s worth the extra complexity to deal with it.",
+      "parentUuid": "a134ff83_b72d1b01",
       "range": {
         "startLine": 223,
         "startChar": 2,
