@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8340aa_411f2ced",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "Looks great! Some nitty comments, but I\u0027ve +2\u0027d.",
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "722c0b2a_1238c1f5",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure how well it fits conceptually into modals, but I made a Portal widget to render Mithril components out-of-tree, which *might* be able to help here?\n\nIt\u0027s what Popup is based on. Just thought it was worth mentioning.",
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "673d7bb7_acd8a5a9",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "Nit: Can we avoid exporting an interface called `Button`? Might be confused with the button widget. How about `ModelButton`?",
+      "range": {
+        "startLine": 68,
+        "startChar": 17,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df56206b_10e511b1",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "Just pondering here, there\u0027s a new HTML standard for modals and dialogs - I wonder if it could help with any of this? (I haven\u0027t looked into it too much).\n\nhttps://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog",
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1573ac62_d2c9a120",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "Love this fadeout 😊",
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "489d7bc6_5c9b9485",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "Nit: Could this just be `m.Children`?",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 41
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "822e4971_b9c78c98",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "Nit: Doesn\u0027t make a difference in this case but I usually prefer the nullish coalescing operator here: `userAttrs.onClose ?? (() \u003d\u003e {});`.\n\nBetter yet, I quite like the pattern of de-structuring attrs with defaults:\n```ts\nconst {\n  onClose \u003d () \u003d\u003e {},\n  key \u003d `${++generationCounter}`,\n} \u003d userAttrs;\n```\n\nAnyway this is just a personal thing.",
+      "range": {
+        "startLine": 210,
+        "startChar": 40,
+        "endLine": 210,
+        "endChar": 42
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a134ff83_b72d1b01",
+        "filename": "ui/src/frontend/modal.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-15T18:12:02Z",
+      "side": 1,
+      "message": "What happens to the promise if we replace a modal without closing the current one?\n\nEdit: Ahh I see, it gets resolved in the `onremove` hook of the Modal mithril component.\n\nIsn\u0027t there a race here if the Mithril component is never created for a given modal, it\u0027s promise will never be resolved?",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 14
+      },
+      "revId": "d731cc8c02a50cee68add045bfe1bda37598e01c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
