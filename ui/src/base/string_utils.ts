@@ -123,3 +123,8 @@ export function undoCommonChatAppReplacements(str: string): string {
   // Replace non-breaking spaces with normal spaces.
   return str.replaceAll('\u00A0', ' ');
 }
+
+export function roundDec(n: number, decimals: number = 0) {
+  const factor = 10 ** decimals;
+  return `${Math.round((n + Number.EPSILON) * factor) / factor}`;
+}
