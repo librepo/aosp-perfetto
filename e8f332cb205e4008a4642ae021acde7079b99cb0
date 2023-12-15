@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a661bcc_847c313e",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea65c5b1_47d0415a",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 46
+      },
+      "revId": "e8f332cb205e4008a4642ae021acde7079b99cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5734e61b_18f28d5d",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d360b63b_c53dabc8",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5734e61b_18f28d5d",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 24
+      },
+      "revId": "e8f332cb205e4008a4642ae021acde7079b99cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f36b53d_6843984c",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-12-15T18:34:24Z",
       "side": 1,
       "message": "Nit: Private?",
+      "range": {
+        "startLine": 220,
+        "startChar": 2,
+        "endLine": 220,
+        "endChar": 9
+      },
+      "revId": "e8f332cb205e4008a4642ae021acde7079b99cb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90986032_c03e67f8",
+        "filename": "ui/src/frontend/error_dialog.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-15T21:05:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f36b53d_6843984c",
       "range": {
         "startLine": 220,
         "startChar": 2,
