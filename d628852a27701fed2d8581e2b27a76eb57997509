@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94c16ddc_51b78a3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-15T18:58:36Z",
+      "side": 1,
+      "message": "Daniele is the right person to review all Winscope proto CLs at this point since he has the most context.",
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
