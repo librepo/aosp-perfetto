@@ -15,15 +15,9 @@
 import produce, {Draft} from 'immer';
 
 import {Disposable} from '../base/disposable';
-import {lookupPath, Path} from '../base/object_utils';
-import {exists} from '../base/utils';
+import {lookupPath, Path, setPath} from '../base/object_utils';
 
-export class StoreError extends Error {
-  constructor(message: string) {
-    super(message);
-    this.name = 'StoreError';
-  }
-}
+export type Migrate<T> = (init: unknown) => T;
 
 // Describes a generic edit on a store of type T.
 export type Edit<T> = (draft: Draft<T>) => void;
@@ -34,7 +28,7 @@ export type SubscriptionCallback<T> = (state: T, oldState: T) => void;
 // Describes a generic store of type T where T is the type of the state object
 // the store manages.
 // A store can be edited, subscribed to, and have proxies created from it.
-export interface Store<T> extends Disposable {
+export interface Store<T> {
   // Access to the store's state.
   // This state should be treated as immutable. It may be frozen in the future.
   get state(): T;
@@ -57,7 +51,7 @@ export interface Store<T> extends Disposable {
   //  - Calling edit() on the proxy will throw.
   //  - The proxy won't notify subscribers the first time the subtree becomes
   //    defined, or when it becomes undefined.
-  createProxy<SubStateT>(path: Path): Store<SubStateT>;
+  createProxy<ProxyT>(path: Path, migrate: Migrate<ProxyT>): Store<ProxyT>;
 
   // Register to be notified when edits are made to the store.
   // The callback will be called whenever edits are made to the state managed by
@@ -73,24 +67,25 @@ export function createStore<T>(initialState: T) {
   return new StoreImpl<T>(initialState);
 }
 
-// Root store implementaiton.
-class StoreImpl<T> implements Store<T> {
-  private _state: T;
-  private subscriptions = new Set<SubscriptionCallback<T>>();
+// Root store implementation.
+class StoreImpl<State> implements Store<State> {
+  private _state: State;
+  private subscriptions = new Set<SubscriptionCallback<State>>();
 
-  constructor(initialState: T) {
+  constructor(initialState: State) {
     this._state = initialState;
-  }
-
-  dispose() {
-    // No-op
   }
 
   get state() {
     return this._state;
   }
 
-  edit(edit: Edit<T>|Edit<T>[]): void {
+  // Back-door to set state without using immer or notifying subscribers
+  set state(state: State) {
+    this._state = state;
+  }
+
+  edit(edit: Edit<State>|Edit<State>[]): void {
     if (Array.isArray(edit)) {
       return this.applyEdits(edit);
     } else {
@@ -98,7 +93,7 @@ class StoreImpl<T> implements Store<T> {
     }
   }
 
-  private applyEdits(edits: Edit<T>[]): void {
+  private applyEdits(edits: Edit<State>[]): void {
     const oldState = this._state;
     let newState = oldState;
 
@@ -117,11 +112,12 @@ class StoreImpl<T> implements Store<T> {
     }
   }
 
-  createProxy<ProxyT>(path: Path): Store<ProxyT> {
-    return new ProxyStoreImpl<T, ProxyT>(this, path);
+  createProxy<ProxyState>(path: Path, migrate: Migrate<ProxyState>):
+      Store<ProxyState> {
+    return new ProxyStoreImpl(this, path, migrate);
   }
 
-  subscribe(callback: SubscriptionCallback<T>): Disposable {
+  subscribe(callback: SubscriptionCallback<State>): Disposable {
     this.subscriptions.add(callback);
     return {
       dispose: () => {
@@ -131,98 +127,92 @@ class StoreImpl<T> implements Store<T> {
   }
 }
 
-// A proxy store implemenation.
-// This proxy implementation subscribes to the root store and thus must be
-// disposed of properly by calling dispose() to avoid leaks.
-// All edits are modified to operate on the subtree and passed back to the root
-// store.
-export class ProxyStoreImpl<RootT, T> implements Store<T> {
-  private subscriptions = new Set<SubscriptionCallback<T>>();
-  private rootSubscription;
-  private rootStore?: Store<RootT>;
+// This proxy store implementation works even when the subtree we're basing it
+// on in the root store has an unknown type.
+// E.g.
+// ```
+// interface RootState {dict: {[key: string]: unknown}};
+// interface ProxyState {foo: string};
+//
+// const store = createStore({dict: {}});
+// const migrate = (init: unknown) => (init ?? {foo: 'bar'}) as ProxyState;
+// const proxyStore = new ProxyStoreImpl(store, ['foo'], migrate);
+// ```
+//
+// All accesses to the underlying store are channelled through a migrate
+// function, whose job it is to convert the subtree in the root store to
+// something that fits our proxy store's type. For performance, the state
+// returned from the migrate function is cached and only updated when we detect
+// the subtree in the root has been modified.
+//
+// An nice feature of this proxy is that creating it does not modify the root
+// store at all. We only modify the root store when edit() is called, thus
+// avoiding potentially surprising modifications and vastly improving
+// performance.
+//
+// The migrate function must take an unknown type (the state in the root store)
+// and return a value that matches the type of this proxy store.
+// This migration should be done however you see fit for your data type.
+// E.g.
+// - Version number.
+// - Validation library.
+// Avoid type assertions unless you're absolutely sure the underlying type is
+// what you think it is!
+class ProxyStoreImpl<State, RootState> implements Store<State> {
+  private cachedStore: StoreImpl<State>;
+  private previousState: unknown;
 
   constructor(
-      rootStore: Store<RootT>,
-      private path: Path,
+      private readonly rootStore: Store<RootState>,
+      private readonly path: Path,
+      private readonly migrate: (init: unknown) => State,
   ) {
-    this.rootStore = rootStore;
-    this.rootSubscription = rootStore.subscribe(this.rootUpdateHandler);
+    const rootState = lookupPath<unknown>(this.rootStore.state, this.path);
+    this.previousState = rootState;
+    this.cachedStore = new StoreImpl(this.migrate(rootState));
   }
 
-  dispose() {
-    this.rootSubscription.dispose();
-    this.rootStore = undefined;
+  get state(): State {
+    return this.localStore.state;
   }
 
-  private rootUpdateHandler = (newState: RootT, oldState: RootT) => {
-    const newSubState = lookupPath<T>(newState, this.path);
-    const oldSubState = lookupPath<T>(oldState, this.path);
-    if (exists(newSubState) && exists(oldSubState) &&
-        newSubState != oldSubState) {
-      this.subscriptions.forEach((subscription) => {
-        subscription(newSubState, oldSubState);
-      });
-    }
-  };
+  edit(edit: Edit<State>|Edit<State>[]): void {
+    const store = this.localStore;
 
-  get state(): T {
-    if (!this.rootStore) {
-      throw new StoreError('Proxy store is no longer useable');
-    }
+    // Apply the edit to our local store
+    store.edit(edit);
 
-    const state = lookupPath<T>(this.rootStore.state, this.path);
-    if (state === undefined) {
-      throw new StoreError(`No such subtree: ${this.path}`);
-    }
-
-    return state;
+    // Apply edits to our root store
+    this.rootStore.edit((draft) => {
+      setPath(draft, this.path, store.state);
+    });
   }
 
-  edit(edit: Edit<T>|Edit<T>[]): void {
-    if (Array.isArray(edit)) {
-      this.applyEdits(edit);
+  private get localStore(): Store<State> {
+    const rootState = lookupPath<unknown>(this.rootStore.state, this.path);
+    if (this.previousState === rootState) {
+      // Underlying state has not changed, return the cached store.
+      return this.cachedStore;
     } else {
-      this.applyEdits([edit]);
+      // Underlying state has changed, migrate it and create a new store,
+      // caching it in the process.
+      this.previousState = rootState;
+      this.cachedStore.state = this.migrate(rootState);
+      return this.cachedStore;
     }
   }
 
-  private applyEdits(edits: Edit<T>[]): void {
-    if (!this.rootStore) {
-      throw new StoreError('Proxy store is no longer useable');
-    }
-
-    // Transform edits to work on the root store.
-    const rootEdits = edits.map(
-        (edit) => (state: Draft<RootT>) => {
-          // Extract subtree and apply edits to it.
-          const subtree = lookupPath<Draft<T>>(state, this.path);
-          if (subtree === undefined) {
-            throw new StoreError(
-                `Unable to edit missing subtree: ${this.path}`);
-          }
-          edit(subtree);
-        },
-    );
-
-    // Apply edits to the root store.
-    this.rootStore.edit(rootEdits);
-  }
-
-  createProxy<NewSubStateT>(path: Path): Store<NewSubStateT> {
-    if (!this.rootStore) {
-      throw new StoreError('Proxy store is no longer useable');
-    }
-
+  createProxy<ProxyState>(path: Path, migrate: Migrate<ProxyState>):
+      Store<ProxyState> {
     const fullPath = [...this.path, ...path];
-    return new ProxyStoreImpl<RootT, NewSubStateT>(this.rootStore, fullPath);
+    return new ProxyStoreImpl(this.rootStore, fullPath, migrate);
   }
 
-  subscribe(callback: SubscriptionCallback<T>): Disposable {
-    this.subscriptions.add(callback);
-    return {
-      dispose: () => {
-        this.subscriptions.delete(callback);
-      },
-    };
+  // Note: Subscribers will not be notified when a modification is made to our
+  // subtree from the root store. This is a limitation of this proxy store
+  // implementation at the moment, however no one is using this feature.
+  // TODO(stevegolton): Fix this.
+  subscribe(callback: SubscriptionCallback<State>): Disposable {
+    return this.cachedStore.subscribe(callback);
   }
 }
