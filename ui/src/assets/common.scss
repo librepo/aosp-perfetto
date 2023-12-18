@@ -521,8 +521,14 @@ canvas.main-canvas {
   user-select: none;
 }
 
+.panel-group {
+  content-visibility: auto;
+  contain-intrinsic-height: auto;
+}
+
 .panel {
   position: relative; // Otherwise canvas covers panel dom.
+  content-visibility: auto;
 
   &.sticky {
     position: sticky;
