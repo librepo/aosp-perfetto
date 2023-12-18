@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c271f24c_bcc9e099",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-12-18T14:02:28Z",
+      "side": 1,
+      "message": "Sorry, this slipped past me. LGTM, and thanks for the patch.",
+      "revId": "8c10f0bdc4c3920061fdd904c691799a876502a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
