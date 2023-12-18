@@ -18,6 +18,7 @@ import {Slice} from '../public';
 
 import {
   filterVisibleSlicesForTesting as filterVisibleSlices,
+  filterVisibleIncompleteSlicesForTesting as filterVisibleIncompleteSlices,
 } from './base_slice_track';
 
 function slice(start: number, duration: number): Slice {
@@ -41,7 +42,12 @@ function slice(start: number, duration: number): Slice {
   };
 }
 
+function incompleceSlice(start: number): Slice {
+  return slice(start, -1);
+}
+
 const s = slice;
+const ics = incompleceSlice;
 const t = Time.fromRaw;
 
 test('filterVisibleSlices', () => {
@@ -124,3 +130,51 @@ test('filterVisibleSlices', () => {
              t(90n)))
       .toContainEqual(s(5, 10));
 });
+
+test("filterVisibleIncompleteSlices", () => {
+  expect(filterVisibleIncompleteSlices([], t(10n))).toEqual([]);
+
+  expect(filterVisibleIncompleteSlices(
+                [
+                  ics(15),
+                  ics(20),
+                ],
+                t(10n)))
+      .toEqual([]);
+
+  expect(filterVisibleIncompleteSlices(
+                [
+                  ics(2),
+                  ics(3),
+                  ics(5),
+                  ics(6),
+                  ics(9),
+                ],
+                t(10n)))
+      .toEqual([
+        ics(2),
+        ics(3),
+        ics(5),
+        ics(6),
+        ics(9),
+      ]);
+
+  expect(filterVisibleIncompleteSlices(
+                [
+                  ics(2),
+                  ics(4),
+                  ics(12),
+                  ics(15),
+                  ics(20),
+                  ics(25),
+                  ics(30),
+                ],
+                t(20n)))
+      .toEqual([
+        ics(2),
+        ics(4),
+        ics(12),
+        ics(15),
+        ics(20),
+      ]);
+})
