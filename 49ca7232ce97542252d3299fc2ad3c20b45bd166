@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bca866e4_ab2eedde",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-18T12:02:22Z",
+      "side": 1,
+      "message": "I think this might be faster if we do the usual \"fast\"-\"slow\" approach. Would be good to benchmark this and maybe make it a common utility if it improves perf.",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "49ca7232ce97542252d3299fc2ad3c20b45bd166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
