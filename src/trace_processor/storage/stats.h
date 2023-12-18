@@ -67,8 +67,17 @@ namespace stats {
   F(ftrace_cpu_read_events_end,           kIndexed, kInfo,     kTrace,    ""), \
   F(ftrace_cpu_read_events_delta,         kIndexed, kInfo,     kTrace,    ""), \
   F(ftrace_setup_errors,                  kSingle,  kInfo,     kTrace,         \
-  "One or more atrace/ftrace categories were not found or failed to enable. "  \
-  "See ftrace_setup_errors in the metadata table for more details."),          \
+      "One or more atrace/ftrace categories were not found or failed to "      \
+      "enable. See ftrace_setup_errors in the metadata table for more "        \
+      "details."),                                                             \
+  F(ftrace_read_errors,                   kSingle,  kError,    kTrace,         \
+      "The ftrace daemon (traced_probes) received an unexpected error from "   \
+      "the read syscall used to get tracing pages from the kernel buffer."),   \
+  F(ftrace_abi_errors,                    kSingle,  kError,    kTrace,         \
+      "The ftrace daemon (traced_probes) failed to parse the raw binary "      \
+      "layout of the kernel ring buffer contents. Please file a bug "          \
+      "against perfetto with the trace."),                                     \
+  F(ftrace_unknown_errors,                kSingle,  kError,    kAnalysis, ""), \
   F(fuchsia_non_numeric_counters,         kSingle,  kError,    kAnalysis, ""), \
   F(fuchsia_timestamp_overflow,           kSingle,  kError,    kAnalysis, ""), \
   F(fuchsia_invalid_event,                kSingle,  kError,    kAnalysis, ""), \
