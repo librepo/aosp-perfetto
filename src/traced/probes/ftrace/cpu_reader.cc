@@ -140,7 +140,7 @@ bool SetBlocking(int fd, bool is_blocking) {
 
 void WriteSingleErrorBundle(TraceWriter* trace_writer,
                             size_t cpu,
-                            FtraceStatus status) {
+                            protos::pbzero::FtraceStatus status) {
   auto packet = trace_writer->NewTracePacket();
   auto* bundle = packet->set_ftrace_events();
   bundle->set_cpu(static_cast<uint32_t>(cpu));

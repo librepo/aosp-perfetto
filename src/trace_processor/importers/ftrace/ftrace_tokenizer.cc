@@ -94,6 +94,34 @@ uint64_t TryFastParseFtraceEventId(const uint8_t* start, const uint8_t* end) {
   return event_tag >> kFieldTypeNumBits;
 }
 
+void IncrementFtraceErrorStats(TraceStorage* storage, int32_t ftrace_status) {
+  using protos::pbzero::FtraceStatus;
+  switch (ftrace_status) {
+    case FtraceStatus::FTRACE_STATUS_UNEXPECTED_READ_ERROR:
+    case FtraceStatus::FTRACE_STATUS_PARTIAL_PAGE_READ:
+      storage->IncrementStats(stats::ftrace_read_errors);
+      break;
+    case FtraceStatus::FTRACE_STATUS_ABI_INVALID_PAGE_HEADER:
+    case FtraceStatus::FTRACE_STATUS_ABI_SHORT_EVENT_HEADER:
+    case FtraceStatus::FTRACE_STATUS_ABI_NULL_PADDING:
+    case FtraceStatus::FTRACE_STATUS_ABI_SHORT_PADDING_LENGTH:
+    case FtraceStatus::FTRACE_STATUS_ABI_INVALID_PADDING_LENGTH:
+    case FtraceStatus::FTRACE_STATUS_ABI_SHORT_TIME_EXTEND:
+    case FtraceStatus::FTRACE_STATUS_ABI_SHORT_TIME_STAMP:
+    case FtraceStatus::FTRACE_STATUS_ABI_SHORT_DATA_LENGTH:
+    case FtraceStatus::FTRACE_STATUS_ABI_ZERO_DATA_LENGTH:
+    case FtraceStatus::FTRACE_STATUS_ABI_INVALID_DATA_LENGTH:
+    case FtraceStatus::FTRACE_STATUS_ABI_SHORT_EVENT_ID:
+    case FtraceStatus::FTRACE_STATUS_ABI_END_OVERFLOW:
+    case FtraceStatus::FTRACE_STATUS_SHORT_COMPACT_EVENT:
+    case FtraceStatus::FTRACE_STATUS_INVALID_EVENT:
+      storage->IncrementStats(stats::ftrace_abi_errors);
+      break;
+    default:
+      storage->IncrementStats(stats::ftrace_unknown_errors);
+  }
+}
+
 }  // namespace
 
 PERFETTO_ALWAYS_INLINE
@@ -142,6 +170,13 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(
     PERFETTO_DCHECK(clock_id != BuiltinClock::BUILTIN_CLOCK_BOOTTIME);
     HandleFtraceClockSnapshot(decoder.ftrace_timestamp(),
                               decoder.boot_timestamp(), packet_sequence_id);
+  }
+
+  // Rare: inline errors with parsing the raw ftrace data.
+  for (auto it = decoder.error(); it; ++it) {
+    protos::pbzero::FtraceEventBundle::FtraceError::Decoder error_decoder(
+        it->data(), it->size());
+    IncrementFtraceErrorStats(context_->storage.get(), error_decoder.status());
   }
 
   if (decoder.has_compact_sched()) {
