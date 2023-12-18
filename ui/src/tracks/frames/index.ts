@@ -26,7 +26,7 @@ import {
   STR_NULL,
 } from '../../trace_processor/query_result';
 
-import {ActualFramesTrack} from './actual_frames_track';
+// import {ActualFramesTrack} from './actual_frames_track';
 import {
   ActualFramesTrack as ActualFramesTrackV2,
 } from './actual_frames_track_v2';
@@ -184,7 +184,7 @@ class FramesPlugin implements Plugin {
         trackIds,
         kind: ACTUAL_FRAMES_SLICE_TRACK_KIND,
         track: ({trackKey}) => {
-          return new ActualFramesTrack(
+          return new ActualFramesTrackV2(
               engine,
               maxDepth,
               trackKey,

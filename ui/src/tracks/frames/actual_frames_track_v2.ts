@@ -34,8 +34,9 @@ export const ACTUAL_FRAME_ROW = {
   // Base columns (tsq, ts, dur, id, depth).
   ...NAMED_ROW,
 
-  // Chrome-specific columns.
+  // Jank-specific columns.
   jankTag: STR_NULL,
+  jankSeverityType: STR_NULL,
 };
 export type ActualFrameRow = typeof ACTUAL_FRAME_ROW;
 
@@ -67,7 +68,8 @@ export class ActualFramesTrack extends NamedSliceTrack<ActualFrameTrackTypes> {
         s.layout_depth as depth,
         s.name as name,
         s.id as id,
-        afs.jank_tag as jankTag
+        afs.jank_tag as jankTag,
+        afs.jank_severity_type as jankSeverityType
       from experimental_slice_layout s
       join actual_frame_timeline_slice afs using(id)
       where
@@ -77,8 +79,16 @@ export class ActualFramesTrack extends NamedSliceTrack<ActualFrameTrackTypes> {
 
   rowToSlice(row: ActualFrameRow): Slice {
     const baseSlice = super.rowToSlice(row);
-    return {...baseSlice, colorScheme: getColorSchemeForJank(row.jankTag)};
+    return {
+      ...baseSlice,
+      fillRatio: getFillRatioForJank(row.jankSeverityType),
+      colorScheme: getColorSchemeForJank(row.jankTag),
+    };
   }
+}
+
+function getFillRatioForJank(jankSeverityType: string|null): number {
+  return jankSeverityType == 'Partial' ? 0.5 : 1.0;
 }
 
 function getColorSchemeForJank(jankTag: string|null): ColorScheme {
