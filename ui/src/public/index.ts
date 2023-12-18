@@ -215,6 +215,9 @@ export interface TrackDescriptor {
 
   // Optional: A list of tags used for sorting, grouping and "chips".
   tags?: TrackTags;
+
+  // Presently un-used.
+  displayName?: string;
 }
 
 // Tracks within track groups (usually corresponding to processes) are sorted.
@@ -341,7 +344,7 @@ export interface PluginContextTrace extends PluginContext {
   // Simultaneously register a track and add it as a default track in one go.
   // This is simply a helper which calls registerTrack() and addDefaultTrack()
   // with the same URI.
-  registerStaticTrack(track: TrackDescriptor&TrackRef): void;
+  addStaticTrack(track: TrackDescriptor&TrackRef): void;
 
   // Create a store mounted over the top of this plugin's persistent state.
   mountStore<T>(migrate: Migrate<T>): Store<T>;
