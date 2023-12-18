@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bb46d4_2b03ff17",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-18T13:46:02Z",
+      "side": 1,
+      "message": "I ended up removing this setter.",
+      "parentUuid": "c4f3ea13_e88cbd89",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 72
+      },
+      "revId": "dc5aae13d8c33b39e75316dbaa815145197829f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff22003a_ecd945ba",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1ae77b0_74f94141",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-18T13:46:02Z",
+      "side": 1,
+      "message": "I\u0027ve amended the comments and renamed ProxyStore-\u003eSubStore everywhere, hopefully everything is a bit clearer now.",
+      "parentUuid": "ff22003a_ecd945ba",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 44
+      },
+      "revId": "dc5aae13d8c33b39e75316dbaa815145197829f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "735196f0_b975f42c",
@@ -77,6 +125,30 @@
       "writtenOn": "2023-12-15T14:39:20Z",
       "side": 1,
       "message": "If no one is using this, can we throw or return null instead so it will be very clear if someone does start depenidn on this.",
+      "range": {
+        "startLine": 212,
+        "startChar": 34,
+        "endLine": 214,
+        "endChar": 33
+      },
+      "revId": "dc5aae13d8c33b39e75316dbaa815145197829f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e570aa4_046601ba",
+        "filename": "ui/src/frontend/store.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-18T13:46:02Z",
+      "side": 1,
+      "message": "I ended up just implementing the subscriptions in their entirety, which avoids all confusion.",
+      "parentUuid": "735196f0_b975f42c",
       "range": {
         "startLine": 212,
         "startChar": 34,
