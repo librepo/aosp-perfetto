@@ -135,6 +135,7 @@ export class TimeSelectionPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly panelHeight = 10;
 
   constructor(readonly key: string) {}
 
