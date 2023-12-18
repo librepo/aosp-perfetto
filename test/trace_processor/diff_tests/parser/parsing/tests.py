@@ -477,6 +477,64 @@ class Parsing(TestSuite):
         """,
         out=Path('android_sched_and_ps_stats.out'))
 
+  # Errors reported in the trace by the ftrace daemon.
+  def test_ftrace_inline_errors(self):
+    return DiffTestBlueprint(
+        trace=TextProto(r"""
+        packet {
+          ftrace_events {
+            cpu: 2
+            event {
+              timestamp: 54837043942251
+              pid: 0
+              sched_waking {
+                comm: "bash"
+                pid: 12656
+                prio: 130
+                target_cpu: 2
+              }
+            }
+            error {
+              timestamp: 54837054562937
+              status: FTRACE_STATUS_ABI_ZERO_DATA_LENGTH
+            }
+            event {
+              timestamp: 54837143320534
+              pid: 6811
+              sched_waking {
+                comm: "tracebox"
+                pid: 8005
+                prio: 120
+                target_cpu: 3
+              }
+            }
+            error {
+              timestamp: 54838734943038
+              status: FTRACE_STATUS_ABI_END_OVERFLOW
+            }
+          }
+        }
+        packet {
+          ftrace_events {
+            cpu: 3
+            error {
+              status: FTRACE_STATUS_UNEXPECTED_READ_ERROR
+            }
+          }
+        }
+        """),
+        query="""
+        SELECT name, value
+        FROM stats
+        WHERE name in ("ftrace_abi_errors", "ftrace_read_errors", "ftrace_unknown_errors")
+        """,
+        out=Csv("""
+        "name","value"
+        "ftrace_abi_errors",2
+        "ftrace_read_errors",1
+        "ftrace_unknown_errors",0
+        """))
+
   # Syscalls
   def test_sys_syscall(self):
     return DiffTestBlueprint(
