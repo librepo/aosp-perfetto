@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1989ca7_12c3dd74",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-18T14:10:59Z",
+      "side": 1,
+      "message": "In this case, because we are early-returning, inverting the if doesn\u0027t really make sense IMO.",
+      "parentUuid": "ff5d265a_f4bc7db6",
+      "range": {
+        "startLine": 371,
+        "startChar": 8,
+        "endLine": 371,
+        "endChar": 16
+      },
+      "revId": "b4a98a5ffdbb281f8f5a420545154cc8a2aa0d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d89c5b_be37b508",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-18T08:11:57Z",
       "side": 1,
       "message": "please format",
+      "range": {
+        "startLine": 627,
+        "startChar": 0,
+        "endLine": 628,
+        "endChar": 20
+      },
+      "revId": "b4a98a5ffdbb281f8f5a420545154cc8a2aa0d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72ffb2df_a2287a64",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-18T14:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d89c5b_be37b508",
       "range": {
         "startLine": 627,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fdf3024_4e51862d",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-18T14:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d63425f_02764c86",
+      "range": {
+        "startLine": 703,
+        "startChar": 0,
+        "endLine": 704,
+        "endChar": 15
+      },
+      "revId": "b4a98a5ffdbb281f8f5a420545154cc8a2aa0d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d223b694_feb439a0",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b35511e_d9bea76c",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-18T14:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d223b694_feb439a0",
+      "range": {
+        "startLine": 836,
+        "startChar": 0,
+        "endLine": 837,
+        "endChar": 15
+      },
+      "revId": "b4a98a5ffdbb281f8f5a420545154cc8a2aa0d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5031837e_6531dcf1",
@@ -106,6 +202,30 @@
       "writtenOn": "2023-12-18T08:11:57Z",
       "side": 1,
       "message": "please, inline comment",
+      "range": {
+        "startLine": 79,
+        "startChar": 5,
+        "endLine": 79,
+        "endChar": 10
+      },
+      "revId": "b4a98a5ffdbb281f8f5a420545154cc8a2aa0d8b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17adedbd_c03cbc55",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/create_function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-18T14:10:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5031837e_6531dcf1",
       "range": {
         "startLine": 79,
         "startChar": 5,
