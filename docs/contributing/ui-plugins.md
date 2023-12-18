@@ -67,7 +67,7 @@ skeleton for your plugin.
 To add your first command, add a call to `ctx.registerCommand()` in either
 your `onActivate()` or `onTraceLoad()` hooks. The recommendation is to register
 commands in `onActivate()` by default unless they require something from
-`TracePluginContext` which is not available on `PluginContext`.
+`PluginContextTrace` which is not available on `PluginContext`.
 
 The tradeoff is that commands registered in `onTraceLoad()` are only available
 while a trace is loaded, whereas commands registered in `onActivate()` are
@@ -85,7 +85,7 @@ class MyPlugin implements Plugin {
     );
   }
 
-  onTraceLoad(ctx: TracePluginContext): void {
+  onTraceLoad(ctx: PluginContextTrace): void {
     ctx.registerCommand(
        {
          id: 'dev.perfetto.ExampleSimpleTraceCommand#LogHelloTrace',
@@ -107,7 +107,7 @@ action.
 
 Commands are removed automatically when their context disappears. Commands
 registered with the `PluginContext` are removed when the plugin is deactivated,
-and commands registered with the `TracePluginContext` are removed when the trace
+and commands registered with the `PluginContextTrace` are removed when the trace
 is unloaded.
 
 Examples:
@@ -136,7 +136,144 @@ for more details on how the hotkey syntax works, and for the available keys and
 modifiers.
 
 ### Tracks
-TBD
+
+#### Defining Tracks 
+Tracks are objects that implement the `Track` interface, and describe to perfetto how to render a track. Defining tracks from scratch is difficult and as of now undocumented, so it is strongly recommended to use one of the existing track base classes, which implement the data fetching and rendering for you.
+
+If your track needs to show slices from a SQL expression (a very common pattern), extend the `NamedSliceTrack` abstract base class and implement the `getSqlSource()` function, returning a SQL expression that returns a dataset with (at least) the following column names (each row should represent a slice).
+
+- `ts`: The timestamp of the start of the slice.
+- `dur`: The duration of the slice.
+- `id`: A unique for the slice.
+- `depth`: Integer value defining how deep the slice should be in the stack, 0 being rendered at the top of the track, and increasing numbers being drawn towards the bottom of the track.
+- `name`: Text to be rendered on the slice.
+
+As a toy example, the following track implementation describes a slice track that returns all slices from the slice table that begin with the letter 'a'.
+```ts
+class MySliceTrack extends NamedSliceTrack {
+  getSqlSource(): string {
+    return `
+    SELECT
+      ts,
+      dur,
+      id,
+      depth,
+      ifnull(name, '') as name
+    from slice where name like 'a%';
+    `;
+  }
+}
+```
+
+#### Declaring Tracks
+> Warning: Tracks are a WIP, so this surface should be considered unstable.
+
+Plugins may register tracks with Perfetto in their `onTraceLoad` callback:
+
+```ts
+class MyPlugin implements Plugin {
+  onTraceLoad(ctx: PluginContextTrace): void {
+    ctx.registerTrack({
+      uri: 'dev.MyPlugin#ExampleTrack',
+      displayName: 'My Example Track',
+      track: ({trackKey}) => {
+        return new MySliceTrack({engine: ctx.engine, trackKey});
+      },
+    });
+  }
+}
+```
+
+`registerTrack` takes the following arguments:
+ - `uri`: A unique reference to this track.
+ - `displayName`: Optional: Not presently used, will be used as the track title in future.
+ - `track`: The track factory -> a function which returns a `Track` object.
+ - `tags`: Optional: Presently unused, a dict of key-value pairs which will be used to indicate ordering and grouping in the future.
+ - `kind`: Optional: Legacy support for interaction with various subsystems, such as the various aggregation and flows controllers.
+ - `trackids`: Optional: Legacy support for interacting with the flows subsystem and various linking systems.
+ - `cpu`: Optional: Specify the CPU number associated with this track (if any). Used for participation with the aggregation and search subsystems.
+ - `utid`: Optional: Specify the UTID associated with this track. Used for participation with the aggregation subsystem.
+ - `upid`: Optional: Specify the UPID associated with this track. Used for participation with the aggregation subsystem.
+
+Once a track is registered, it may be added to the timeline either by adding a track directly to the timeline, or by adding it as a "default" track. If you are unsure of which one to use, add it as a default track.
+
+##### Adding a Default Track
+The default track list is the list of tracks that appear when a fresh trace is loaded (i.e. not when loading a permalink). Use `PluginContextTrace.addDefaultTrack()` to add your track to the default track list.
+
+```ts
+class MyPlugin implements Plugin {
+  onTraceLoad(ctx: PluginContextTrace): void {
+    ctx.registerTrack({
+      // ... as above ...
+    });
+    ctx.addDefaultTrack({
+      uri: 'dev.MyPlugin#ExampleTrack',
+      displayName: 'My Example Track',
+      sortKey: PrimaryTrackSortKey.COUNTER_TRACK,
+    });
+  }
+}
+```
+
+> Note: Calling addDefaultTrack doesn't immediately add the track to the timeline, it just adds it to the internal list. However, when loading a trace for the first time, this list is used to initialize the track list in the timeline, which happens just after plugins `onTraceLoad` hooks are called, so if we call `addDefaultTrack` from within `onTraceLoad`, your track should appear on the timeline.
+
+> When loading from a permalink, this list is ignored, as the track list from when the permalink was saves is used instead. The philosophy is this: The user controls which tracks they see on the timeline. Any modifications to this track list should only be as a result of a direct user action. Plugins should not take control of this list (aside from within a command callback, which is a user action).
+
+`addDefaultTrack` takes the following arguments:
+ - `uri`: This should match the URI of the registered track.
+ - `displayName`: The track title.
+ - `sortKey`: Optional: Legacy sort key used for ordering tracks within a group.
+ - `params`: Optional: Set of initial params which are passed back to the track and the track factory when it's created. This allows us to register one track and instantiate it multiple times with different params.
+
+Registering and adding a track as a default track is such a common pattern that there is a shortcut for doing both in one go: `addStaticTrack`, which saves having to repeat the URI and title.
+
+```ts
+class MyPlugin implements Plugin {
+  onTraceLoad(ctx: PluginContextTrace): void {
+    ctx.addStaticTrack({
+      uri: 'dev.MyPlugin#ExampleTrack',
+      displayName: 'My Example Track',
+      track: ({trackKey}) => {
+        return new MySliceTrack({engine: ctx.engine, trackKey});
+      },
+      sortKey: PrimaryTrackSortKey.COUNTER_TRACK,
+    });
+  }
+}
+```
+
+##### Adding a Track Directly
+Sometimes we want to define commands that directly manipulate the list of tracks on the timeline. We can do this using the `timeline.addTrack` API.
+
+```ts
+class MyPlugin implements Plugin {
+  onTraceLoad(ctx: PluginContextTrace): void {
+    ctx.registerTrack({
+      // ... as above ...
+    });
+
+    // Register an example command that directly adds a new track to the timeline
+    ctx.registerCommand({
+      id: 'dev.MyPlugin#AddMyTrack',
+      name: 'Add my track',
+      callback: () => {
+        ctx.timeline.addTrack(
+          'dev.MyPlugin#ExampleTrack',
+          'My Example Track',
+          {
+            foo: 'bar',
+          },
+        );
+      },
+    });
+  }
+}
+```
+
+`timeline.addTrack` takes the following args:
+- `uri`: This should match the URI of the registered track.
+- `displayName`: The track title.
+- `params`: Optional: Set of initial params which are passed back to the track and the track factory when it's created. This allows us to register one track and instantiate it multiple times with different params.
 
 ### Tabs
 TBD
@@ -196,11 +333,11 @@ interface MyState {
 }
 ```
 
-To access permalink state, call `mountStore()` on your `TracePluginContext`
+To access permalink state, call `mountStore()` on your `PluginContextTrace`
 object, passing in a migration function.
 ```typescript
 class MyPlugin implements Plugin {
-  async onTraceLoad(ctx: TracePluginContext): Promise<void> {
+  async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const store = ctx.mountStore(migrate);
   }
 }
