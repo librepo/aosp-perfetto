@@ -141,7 +141,23 @@ function filterVisibleSlices<S extends Slice>(
   return slices.slice(startIdx, endIdx);
 }
 
+function filterVisibleIncompleteSlices<S extends Slice>(
+    slices: S[], end: time): S[] {
+  let endIdx = slices.length;
+  for (; endIdx > 0; endIdx--) {
+    const slice = slices[endIdx - 1];
+    if (slice.startNsQ <= end) {
+      break;
+    }
+  }
+
+  return slices.slice(0, endIdx);
+}
+
 export const filterVisibleSlicesForTesting = filterVisibleSlices;
+
+export const filterVisibleIncompleteSlicesForTesting =
+      filterVisibleIncompleteSlices;
 
 // The minimal set of columns that any table/view must expose to render tracks.
 // Note: this class assumes that, at the SQL level, slices are:
@@ -633,7 +649,8 @@ export abstract class BaseSliceTrack<
             ${this.depthColumn()}
             ${extraCols ? ',' + extraCols : ''}
           from (${this.getSqlSource()})
-          where dur = -1;
+          where dur = -1
+          ORDER BY tsq;
         `);
         const incomplete =
             new Array<CastInternal<T['slice']>>(queryRes.numRows());
@@ -889,7 +906,9 @@ export abstract class BaseSliceTrack<
       Array<CastInternal<T['slice']>> {
     let slices =
         filterVisibleSlices<CastInternal<T['slice']>>(this.slices, start, end);
-    slices = slices.concat(this.incomplete);
+    const incompleteSlices =
+        filterVisibleIncompleteSlices<CastInternal<T['slice']>>(this.incomplete, end);
+    slices = slices.concat(incompleteSlices);
     // The selected slice is always visible:
     if (this.selectedSlice && !this.slices.includes(this.selectedSlice)) {
       slices.push(this.selectedSlice);
