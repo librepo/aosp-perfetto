@@ -37,6 +37,7 @@ export class TimeAxisPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly panelHeight = 22;
 
   constructor(readonly key: string) {}
 

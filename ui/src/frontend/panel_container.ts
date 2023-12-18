@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Trash} from '../base/disposable';
 import {getScrollbarWidth} from '../base/dom_utils';
-import {assertExists, assertFalse} from '../base/logging';
+import {assertExists} from '../base/logging';
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {time} from '../base/time';
 import {
@@ -51,6 +51,7 @@ export interface Panel {
   mithril: m.Children;
   selectable: boolean;
   key: string;
+  panelHeight: number;
   trackKey?: string;
   trackGroupId?: string;
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void;
@@ -80,6 +81,18 @@ interface PanelInfo {
   width: number;
   x: number;
   y: number;
+}
+
+interface MaybePanelAttrs {
+  render: () => m.Children;
+}
+
+function MaybePanel() {
+  return {
+    view: function(vnode: m.Vnode<MaybePanelAttrs>) {
+      return vnode.attrs.render();
+    },
+  };
 }
 
 export class PanelContainer implements m.ClassComponent<Attrs>,
@@ -240,21 +253,56 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     }
   }
 
+  private offset = 0;
+
   onremove() {
     this.trash.dispose();
   }
 
   renderPanel(node: Panel, key: string, extraClass = ''): m.Vnode {
-    assertFalse(this.panelByKey.has(key));
+    // assertFalse(this.panelByKey.has(key));
     this.panelByKey.set(key, node);
-    const mithril = node.mithril;
+    const height = node.panelHeight;
+    const top = this.offset;
+
+    const panelVisible = top + height > this.scrollTop &&
+        top < this.scrollTop + this.parentHeight;
+
+    this.offset += height;
+
+    // Populate panelInfos
+    this.panelInfos.push({
+      id: node.key,
+      height,
+      width: this.parentWidth,
+      x: 0,
+      y: top,
+      panel: node,
+    });
 
     return m(
         `.panel${extraClass}`,
-        {key, 'data-key': key},
-        perfDebug() ?
-            [mithril, m('.debug-panel-border', {key: 'debug-panel-border'})] :
-            mithril);
+        {
+          key,
+          onbeforeupdate: () => panelVisible,
+          style: {
+            height: `${height}px`,
+          },
+        },
+        m(MaybePanel, {
+          render: () => {
+            const mithril = node.mithril;
+            if (perfDebug()) {
+              return [
+                mithril,
+                m('.debug-panel-border', {key: 'debug-panel-border'}),
+              ];
+            } else {
+              return mithril;
+            }
+          },
+        }),
+    );
   }
 
   // Render a tree of panels into one vnode. Argument `path` is used to build
@@ -263,7 +311,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   renderTree(node: PanelOrGroup, path: string): m.Vnode {
     if (node.kind === 'group') {
       return m(
-          'div',
+          '.panel-group',
           {key: path},
           this.renderPanel(
               node.header, `${path}-header`, node.collapsed ? '' : '.sticky'),
@@ -275,6 +323,8 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
   view({attrs}: m.CVnode<Attrs>) {
     this.attrs = attrs;
+    this.offset = 0;
+    this.panelInfos = [];
     this.panelByKey.clear();
     const children = attrs.panels.map(
         (panel, index) => this.renderTree(panel, `track-tree-${index}`));
@@ -300,7 +350,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
         globals.timeline.updateLocalLimits(
             0, this.parentWidth - TRACK_SHELL_WIDTH);
       }
-      this.redrawCanvas();
+      // this.redrawCanvas();
     }
   }
 
@@ -352,29 +402,28 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   // from what was cached in state.
   private readPanelHeightsFromDom(dom: Element): boolean {
     const prevHeight = this.totalPanelHeight;
-    this.panelInfos = [];
-    this.totalPanelHeight = 0;
+    this.totalPanelHeight = this.offset;
     const domRect = dom.getBoundingClientRect();
     this.panelContainerTop = domRect.y;
     this.panelContainerHeight = domRect.height;
 
-    dom.parentElement!.querySelectorAll('.panel').forEach((panelElement) => {
-      const key = assertExists(panelElement.getAttribute('data-key'));
-      const panel = assertExists(this.panelByKey.get(key));
+    // dom.parentElement!.querySelectorAll('.panel').forEach((panelElement) => {
+    //   const key = assertExists(panelElement.getAttribute('data-key'));
+    //   const panel = assertExists(this.panelByKey.get(key));
 
-      // NOTE: the id can be undefined for singletons like overview timeline.
-      const id = panel.trackKey || panel.trackGroupId || '';
-      const rect = panelElement.getBoundingClientRect();
-      this.panelInfos.push({
-        id,
-        height: rect.height,
-        width: rect.width,
-        x: rect.x,
-        y: rect.y,
-        panel,
-      });
-      this.totalPanelHeight += rect.height;
-    });
+    //   // NOTE: the id can be undefined for singletons like overview timeline.
+    //   const id = panel.trackKey || panel.trackGroupId || '';
+    //   const rect = panelElement.getBoundingClientRect();
+    //   this.panelInfos.push({
+    //     id,
+    //     height: rect.height,
+    //     width: rect.width,
+    //     x: rect.x,
+    //     y: rect.y,
+    //     panel,
+    //   });
+    //   this.totalPanelHeight += rect.height;
+    // });
 
     return this.totalPanelHeight !== prevHeight;
   }
