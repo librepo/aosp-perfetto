@@ -22,6 +22,30 @@
       },
       "revId": "49ca7232ce97542252d3299fc2ad3c20b45bd166",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ce0938_6e32bcc1",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2023-12-19T07:10:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bca866e4_ab2eedde",
+      "range": {
+        "startLine": 109,
+        "startChar": 45,
+        "endLine": 113,
+        "endChar": 9
+      },
+      "revId": "49ca7232ce97542252d3299fc2ad3c20b45bd166",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
