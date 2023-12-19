@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fb45ffd_9a457556",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:08:06Z",
+      "side": 1,
+      "message": "hmm wait if we don\u0027t do this, errors in case of a kernel brekage will go completely silent.\nI don\u0027t feel comfortable just increasing the stats.\nWhy are we not nuking the ftrace data when we encounter these errors (or at least the most critical ones)?",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "f0bee60fe66baa3dadaf41a50279a81505513c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
