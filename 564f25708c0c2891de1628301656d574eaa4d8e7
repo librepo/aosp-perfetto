@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11f55c64_072bead7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T09:05:02Z",
+      "side": 1,
+      "message": "Rather than a new binary, could we have trace_processor_shell --rpc ?\n\nThis could be helpful for a bunch of other embedders (e.g. the winscope on-device benchmark thing, which currently uses HTTP for no reason, Studio and the like)",
+      "revId": "564f25708c0c2891de1628301656d574eaa4d8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3e336c8_ade1e021",
@@ -19,6 +36,29 @@
         "startChar": 9,
         "endLine": 50,
         "endChar": 15
+      },
+      "revId": "564f25708c0c2891de1628301656d574eaa4d8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c1f6e7_f56a3a54",
+        "filename": "src/trace_processor/rpc/rpc_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T09:05:02Z",
+      "side": 1,
+      "message": "std::String is a bit of a hack here. Why not just:\n\n`uint8_t buffer[4096]`\n\nor\n\n`std::unique_ptr\u003cuint8_t[]\u003e buffer(new uint8_t[4096])`?\n\nYou gain nothing from std::string here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 33
       },
       "revId": "564f25708c0c2891de1628301656d574eaa4d8e7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
