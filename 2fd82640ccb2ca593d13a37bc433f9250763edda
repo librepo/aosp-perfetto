@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3efbafe0_2b1d15d9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-19T10:38:28Z",
+      "side": 1,
+      "message": "Done, not very happy with the amount of code duplicated due to the usage base::StatusOr, but let me know if you have a suggestion to make it better.",
+      "parentUuid": "11cb65a6_c3b86e68",
+      "range": {
+        "startLine": 233,
+        "startChar": 7,
+        "endLine": 234,
+        "endChar": 51
+      },
+      "revId": "2fd82640ccb2ca593d13a37bc433f9250763edda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ed22b15_800da9d5",
@@ -189,6 +213,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb5e61c_2c03aef1",
+        "filename": "src/trace_processor/importers/ftrace/gpu_work_period_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-19T10:38:28Z",
+      "side": 1,
+      "message": "I\u0027ve added uid_track and a separate gpu_work_period_track based on that, ptal.",
+      "parentUuid": "7ed22b15_800da9d5",
+      "range": {
+        "startLine": 44,
+        "startChar": 25,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "2fd82640ccb2ca593d13a37bc433f9250763edda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "286beecd_b2897f87",
@@ -202,6 +250,30 @@
       "writtenOn": "2023-12-11T16:44:22Z",
       "side": 1,
       "message": "Please use SliceTracker instead of inserting directly into this table.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 56
+      },
+      "revId": "2fd82640ccb2ca593d13a37bc433f9250763edda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bc5a973_4ccc83cf",
+        "filename": "src/trace_processor/importers/ftrace/gpu_work_period_tracker.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-19T10:38:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "286beecd_b2897f87",
       "range": {
         "startLine": 66,
         "startChar": 0,
