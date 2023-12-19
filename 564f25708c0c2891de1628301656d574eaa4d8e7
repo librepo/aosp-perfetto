@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c6fa0b3_7d66e6bd",
+        "filename": "src/trace_processor/rpc/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-19T18:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3e336c8_ade1e021",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 15
+      },
+      "revId": "564f25708c0c2891de1628301656d574eaa4d8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6c1f6e7_f56a3a54",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-19T09:05:02Z",
       "side": 1,
       "message": "std::String is a bit of a hack here. Why not just:\n\n`uint8_t buffer[4096]`\n\nor\n\n`std::unique_ptr\u003cuint8_t[]\u003e buffer(new uint8_t[4096])`?\n\nYou gain nothing from std::string here.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 33
+      },
+      "revId": "564f25708c0c2891de1628301656d574eaa4d8e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84b51cd_ca024732",
+        "filename": "src/trace_processor/rpc/rpc_shell.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-19T18:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c1f6e7_f56a3a54",
       "range": {
         "startLine": 79,
         "startChar": 2,
