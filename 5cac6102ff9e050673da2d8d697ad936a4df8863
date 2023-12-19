@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a988f6_ccfb0ecf",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 0,
+      "message": "what happened to this check? why there isn\u0027t some correpsondign logging code?",
+      "range": {
+        "startLine": 582,
+        "startChar": 8,
+        "endLine": 582,
+        "endChar": 78
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc29b99_ce951c0b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 0,
+      "message": "what happened to this logic?",
+      "range": {
+        "startLine": 598,
+        "startChar": 34,
+        "endLine": 599,
+        "endChar": 60
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

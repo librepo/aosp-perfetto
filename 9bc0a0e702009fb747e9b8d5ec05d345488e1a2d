@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2e8094b_d03f2d4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "Some comments inline.\nGeneral comments:\n- I would not ELOG as this is going to be spammy if we hit these conditions. Remove the elogs\n- I would like to see something that adds a persistent log that ends up in the ftrace stats. This data will be lost when wrapping in the ring buffer",
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f174bc62_c3c6b80b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "add a timestamp to packet or we wont\u0027 be able to sort it properly",
+      "range": {
+        "startLine": 144,
+        "startChar": 7,
+        "endLine": 144,
+        "endChar": 13
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541ef61b_6d70aec4",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "Why don\u0027t you pass the started_data_sources to WriteSingleErrorBundle, and also do the logging in there? Keeps the code here more readable.",
+      "range": {
+        "startLine": 234,
+        "startChar": 12,
+        "endLine": 234,
+        "endChar": 34
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702f20bc_29a4b26b",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "why not just success \u003d false? \u0026\u003d a boolean to false means really setting it to false, no?",
+      "range": {
+        "startLine": 437,
+        "startChar": 7,
+        "endLine": 437,
+        "endChar": 23
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2519a34_53ff81dd",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "rather than this, I\u0027d probabl add a Bundler::set_error method that does the following:\n- If a bundle is started already set the error (and store a member field)\n- When creating a new packet, if the error is set, set the error on every Budnle packet created",
+      "range": {
+        "startLine": 438,
+        "startChar": 6,
+        "endLine": 441,
+        "endChar": 77
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18b1b4f5_452f07bb",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 443,
+        "startChar": 6,
+        "endLine": 443,
+        "endChar": 23
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4297f4aa_b91e1e39",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 472,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 472,
+        "startChar": 6,
+        "endLine": 472,
+        "endChar": 23
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ec2cc2_350edb10",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "i\u0027d probably remove this at this point. this dfatal here (and not elsewherE) seems arbitrary",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 566,
+        "endChar": 49
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b45ca7f_fc86bab9",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "not sure about this name. This could be an underflow as well if ptr \u003c end, no?",
+      "range": {
+        "startLine": 687,
+        "startChar": 25,
+        "endLine": 687,
+        "endChar": 55
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c694a535_92177ed1",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:06:32Z",
+      "side": 1,
+      "message": "this log is too excessive if we hit it. just remove it (I?d remove most of them TBH)",
+      "range": {
+        "startLine": 866,
+        "startChar": 0,
+        "endLine": 866,
+        "endChar": 51
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
