@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91692726_bf399edf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-19T16:45:41Z",
+      "side": 1,
+      "message": "From TP side, LGTM % these comments. I\u0027ll add Steve to maybe look from the UI side.",
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bf4f2ce_d3a04483",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-19T16:45:41Z",
+      "side": 1,
+      "message": "Just remove this, noe one else is using it.",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c51f6f3_e99f5ab3",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-19T16:45:41Z",
+      "side": 1,
+      "message": "nit: I\u0027d extract this into a separate function.",
+      "range": {
+        "startLine": 220,
+        "startChar": 80,
+        "endLine": 253,
+        "endChar": 67
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcbd484b_f329b7bc",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-19T16:45:41Z",
+      "side": 1,
+      "message": "nit: for code clarity can we do:\n```\nif (..) {\n  ...\n  return;\n}\n\u003cthis code\u003e\n```",
+      "range": {
+        "startLine": 254,
+        "startChar": 10,
+        "endLine": 267,
+        "endChar": 67
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88c27232_0b7bb49b",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-19T16:45:41Z",
+      "side": 1,
+      "message": "There\u0027s no point having both when no one else is emitting by UID: I\u0027d just have the bottom table, integrate the uid column into it: then if we need uid somewhere else, we can extract the superclass table.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
