@@ -16,6 +16,98 @@
       "message": "Daniele is the right person to review all Winscope proto CLs at this point since he has the most context.",
       "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e9594be_8b6b9400",
+        "filename": "protos/perfetto/config/android/protolog_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:14:48Z",
+      "side": 1,
+      "message": "can we add some more config to tell what protolog is? This is very mysterious otherwise.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63b9946f_bc0822a2",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:14:48Z",
+      "side": 1,
+      "message": "tracing is reundant. everything here is about tracing. drop it",
+      "range": {
+        "startLine": 189,
+        "startChar": 31,
+        "endLine": 189,
+        "endChar": 38
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067f7069_d20253cc",
+        "filename": "protos/perfetto/trace/android/protolog.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:14:48Z",
+      "side": 1,
+      "message": "out of curiosity why \"signed\" fixed 32 if it\u0027sa hash? why not just fixed32?",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1983f82_25dffb64",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-19T16:14:48Z",
+      "side": 1,
+      "message": "update this plz",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
