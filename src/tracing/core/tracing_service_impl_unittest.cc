@@ -4899,10 +4899,13 @@ TEST_F(TracingServiceImplTest, CloneSession) {
   auto packets = consumer2->ReadBuffers();
   for (size_t i = 0; i < kNumTestPackets; i++) {
     std::string payload = "payload" + std::to_string(i);
-    EXPECT_THAT(packets,
-                Contains(Property(
-                    &protos::gen::TracePacket::for_testing,
-                    Property(&protos::gen::TestEvent::str, Eq(payload)))));
+    EXPECT_THAT(
+        packets,
+        Contains(
+            AllOf(Property(&protos::gen::TracePacket::for_testing,
+                           Property(&protos::gen::TestEvent::str, Eq(payload))),
+                  Property(&protos::gen::TracePacket::trusted_buffer_id,
+                           Eq(i % 1)))));
   }
 
   // Check that the "x" payload written after cloning the session is not there.

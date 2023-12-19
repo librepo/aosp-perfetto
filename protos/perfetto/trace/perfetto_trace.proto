@@ -13808,6 +13808,10 @@ message TracePacket {
   // the service.
   optional int32 trusted_pid = 79;
 
+  // The index of the traced buffer where this packet came from, written by the
+  // service. This is to better debug data issues in the traces.
+  optional uint32 trusted_buffer_id = 101;
+
   // Incrementally emitted interned data, valid only on the packet's sequence
   // (packets with the same |trusted_packet_sequence_id|). The writer will
   // usually emit new interned data in the same TracePacket that first refers to

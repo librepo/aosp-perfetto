@@ -2349,7 +2349,7 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
       // truncated packets are also rejected, so the producer can't give us a
       // partial packet (e.g., a truncated string) which only becomes valid when
       // the trusted data is appended here.
-      Slice slice = Slice::Allocate(32);
+      Slice slice = Slice::Allocate(64);
       protozero::StaticBuffered<protos::pbzero::TracePacket> trusted_packet(
           slice.own_data(), slice.size);
       const auto& client_identity_trusted =
@@ -2369,6 +2369,7 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
       if (client_identity_trusted.has_non_default_machine_id()) {
         trusted_packet->set_machine_id(client_identity_trusted.machine_id());
       }
+      trusted_packet->set_trusted_buffer_id(static_cast<uint32_t>(buf_idx));
       if (previous_packet_dropped)
         trusted_packet->set_previous_packet_dropped(previous_packet_dropped);
       slice.size = trusted_packet.Finalize();
