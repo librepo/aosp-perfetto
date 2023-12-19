@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0688eacd_4c3e71c9",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-19T20:08:56Z",
+      "side": 1,
+      "message": "I saw it\u0027s been done similarly for the power tracks, ie. 2 new tables and function sets (InternUidCounterTrack and InternEnergyPerUidCounterTrack) implemented, one is actually used. I think this is quite good in terms of clarity and possible future usage. I can still remove the function here if you think it\u0027s just too much clutter, but I believe it\u0027d be better to keep the uid table separated as a parent.",
+      "parentUuid": "5bf4f2ce_d3a04483",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c51f6f3_e99f5ab3",
         "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
         "patchSetId": 4
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-19T16:45:41Z",
       "side": 1,
       "message": "nit: I\u0027d extract this into a separate function.",
+      "range": {
+        "startLine": 220,
+        "startChar": 80,
+        "endLine": 253,
+        "endChar": 67
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af28074d_3451b92a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-19T20:08:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c51f6f3_e99f5ab3",
       "range": {
         "startLine": 220,
         "startChar": 80,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47b93a9b_03c085b9",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-19T20:08:56Z",
+      "side": 1,
+      "message": "Done, ptal. Agreed, not it looks better, thanks.",
+      "parentUuid": "bcbd484b_f329b7bc",
+      "range": {
+        "startLine": 254,
+        "startChar": 10,
+        "endLine": 267,
+        "endChar": 67
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88c27232_0b7bb49b",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-19T16:45:41Z",
       "side": 1,
       "message": "There\u0027s no point having both when no one else is emitting by UID: I\u0027d just have the bottom table, integrate the uid column into it: then if we need uid somewhere else, we can extract the superclass table.",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 170,
+        "endChar": 0
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9193ee6_f9512627",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2023-12-19T20:08:56Z",
+      "side": 1,
+      "message": "Please see my previous comment. I\u0027m ok with removing this, but I believe having the table separated also helps with making the UI side cleaner based on the uid data, without needing explicit gpu_work_period related functions\u0026handling.",
+      "parentUuid": "88c27232_0b7bb49b",
       "range": {
         "startLine": 140,
         "startChar": 0,
