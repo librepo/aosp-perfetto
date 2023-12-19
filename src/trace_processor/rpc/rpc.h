@@ -65,6 +65,10 @@ class Rpc {
   Rpc();
   ~Rpc();
 
+  // Starts a RPC server that handles requests using protobuf-over-stdio.
+  // It takes control of the calling thread and does not return.
+  static void RunStdioRpcServer(std::unique_ptr<TraceProcessor>, std::string);
+
   // 1. TraceProcessor byte-pipe RPC interface.
   // This is a bidirectional channel with a remote TraceProcessor instance. All
   // it needs is a byte-oriented pipe (e.g., a TCP socket, a pipe(2) between two
