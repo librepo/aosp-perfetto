@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7716d297_499f86c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-19T17:32:42Z",
+      "side": 1,
+      "message": "Thanks for spotting and fixing this \u0026 adding tests.\n\nThe proposed fix looks very reasonable, and I can\u0027t notice any performance difference either - indeed the worst case should be the same anyway.\n\nI\u0027d like Hector have a look before landing, being the original author.",
+      "revId": "bb72b3db86600b038c3037099b795264380a31e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
