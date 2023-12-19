@@ -46,7 +46,7 @@ class Producer;
 class ProducerEndpoint;
 
 using CreateSocketCallback = std::function<void(base::SocketHandle)>;
-using CreateSocketAsync = std::function<void(CreateSocketCallback)>;
+using CreateSocketAsync = void (*)(CreateSocketCallback);
 
 // Responsible for connecting to the producer.
 class PERFETTO_EXPORT_COMPONENT TracingProducerBackend {
