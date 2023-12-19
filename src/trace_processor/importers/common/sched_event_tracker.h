@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_SCHED_EVENT_TRACKER_H_
-#define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_SCHED_EVENT_TRACKER_H_
+#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_SCHED_EVENT_TRACKER_H_
+#define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_SCHED_EVENT_TRACKER_H_
 
 #include <array>
 #include <limits>
@@ -34,11 +34,10 @@ class EventTracker;
 // Tracks sched events and stores them into the storage as sched slices.
 class SchedEventTracker : public Destructible {
  public:
-  // Declared public for testing only.
-  explicit SchedEventTracker(TraceProcessorContext*);
-  SchedEventTracker(const SchedEventTracker&) = delete;
-  SchedEventTracker& operator=(const SchedEventTracker&) = delete;
+  SchedEventTracker(TraceProcessorContext*);
+  SchedEventTracker(const SchedEventTracker&);
   ~SchedEventTracker() override;
+
   static SchedEventTracker* GetOrCreate(TraceProcessorContext* context) {
     if (!context->sched_tracker) {
       context->sched_tracker.reset(new SchedEventTracker(context));
@@ -47,36 +46,26 @@ class SchedEventTracker : public Destructible {
   }
 
   // This method is called when a sched_switch event is seen in the trace.
-  // Virtual for testing.
   virtual void PushSchedSwitch(uint32_t cpu,
                                int64_t timestamp,
                                uint32_t prev_pid,
                                base::StringView prev_comm,
-                               int32_t prev_prio,
+                               int32_t /* prev_prio */,
                                int64_t prev_state,
                                uint32_t next_pid,
                                base::StringView next_comm,
                                int32_t next_prio);
 
-  // This method is called when parsing a sched_switch encoded in the compact
-  // format.
-  void PushSchedSwitchCompact(uint32_t cpu,
-                              int64_t ts,
-                              int64_t prev_state,
-                              uint32_t next_pid,
-                              int32_t next_prio,
-                              StringId next_comm_id);
+  virtual uint32_t AddStartSlice(uint32_t cpu,
+                                 int64_t ts,
+                                 UniqueTid next_utid,
+                                 int32_t next_prio);
 
-  // This method is called when parsing a sched_waking encoded in the compact
-  // format. Note that the default encoding is handled by
-  // |EventTracker::PushInstant|.
-  void PushSchedWakingCompact(uint32_t cpu,
-                              int64_t ts,
-                              uint32_t wakee_pid,
-                              uint16_t target_cpu,
-                              uint16_t prio,
-                              StringId comm_id,
-                              uint16_t common_flags);
+ protected:
+  void ClosePendingSlice(uint32_t slice_idx, int64_t ts, StringId prev_state);
+  StringId TaskStateToStringId(int64_t task_state);
+
+  TraceProcessorContext* const context_;
 
  private:
   // Information retained from the preceding sched_switch seen on a given cpu.
@@ -92,22 +81,6 @@ class SchedEventTracker : public Destructible {
     UniqueTid last_utid = std::numeric_limits<UniqueTid>::max();
     int32_t last_prio = std::numeric_limits<int32_t>::max();
   };
-
-  uint32_t AddRawEventAndStartSlice(uint32_t cpu,
-                                    int64_t ts,
-                                    UniqueTid prev_utid,
-                                    uint32_t prev_pid,
-                                    StringId prev_comm_id,
-                                    int32_t prev_prio,
-                                    int64_t prev_state,
-                                    UniqueTid next_utid,
-                                    uint32_t next_pid,
-                                    StringId next_comm_id,
-                                    int32_t next_prio);
-
-  StringId TaskStateToStringId(int64_t task_state);
-
-  void ClosePendingSlice(uint32_t slice_idx, int64_t ts, StringId prev_state);
 
   // Information retained from the preceding sched_switch seen on a given cpu.
   std::vector<PendingSchedInfo> pending_sched_per_cpu_;
@@ -129,11 +102,9 @@ class SchedEventTracker : public Destructible {
   StringId sched_waking_id_;
 
   StringId waker_utid_id_;
-
-  TraceProcessorContext* const context_;
 };
 
 }  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_SCHED_EVENT_TRACKER_H_
+#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_SCHED_EVENT_TRACKER_H_

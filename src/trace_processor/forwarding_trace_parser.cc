@@ -66,6 +66,7 @@ ForwardingTraceParser::~ForwardingTraceParser() {}
 base::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
   // If this is the first Parse() call, guess the trace type and create the
   // appropriate parser.
+  PERFETTO_DLOG("ForwardingTraceParser::Parse");
   if (!reader_) {
     TraceType trace_type;
     {
@@ -164,7 +165,7 @@ base::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
         return base::ErrStatus("Unknown trace type provided (ERR:fmt)");
     }
   }
-
+  PERFETTO_DLOG("Reader->Parse");
   return reader_->Parse(std::move(blob));
 }
 

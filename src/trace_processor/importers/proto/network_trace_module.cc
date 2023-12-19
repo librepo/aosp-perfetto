@@ -261,6 +261,7 @@ void NetworkTraceModule::ParseNetworkPacketBundle(int64_t ts, ConstBytes blob) {
 void NetworkTraceModule::PushPacketBufferForSort(int64_t timestamp,
                                                  PacketSequenceState* state) {
   std::vector<uint8_t> v = packet_buffer_.SerializeAsArray();
+  PERFETTO_LOG("NetworkTraceModule::PushPacketBufferForSort");
   context_->sorter->PushTracePacket(
       timestamp, state->current_generation(),
       TraceBlobView(TraceBlob::CopyFrom(v.data(), v.size())));

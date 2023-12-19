@@ -22,6 +22,9 @@
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+#include <iostream>
+#include <string>
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -39,6 +42,7 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
     int64_t /*packet_timestamp*/,
     PacketSequenceState* seq_state,
     uint32_t field_id) {
+  PERFETTO_LOG("TokenizePacket (FtraceModuleImpl)");
   switch (field_id) {
     case TracePacket::kFtraceEventsFieldNumber: {
       auto ftrace_field = decoder.ftrace_events();

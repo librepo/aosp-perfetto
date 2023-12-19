@@ -15,6 +15,7 @@
  */
 
 #include <algorithm>
+#include <iostream>
 #include <memory>
 #include <utility>
 
@@ -140,6 +141,11 @@ void TraceSorter::SortAndExtractEventsUntilAllocId(
         break;
       }
 
+      if (static_cast<TimestampedEvent::Type>(event.event_type) ==
+          TimestampedEvent::Type::kEtwEvent) {
+        std::cout << "FOUND A ETW EVENT " << event.event_type;
+      }
+
       if (event.ts > min_queue_ts[1]) {
         // We should never hit this condition on the first extraction as by
         // the algorithm above (event.ts =) min_queue_ts[0] <= min_queue[1].
@@ -203,7 +209,35 @@ void TraceSorter::ParseTracePacket(const TimestampedEvent& event) {
       return;
     case TimestampedEvent::Type::kInlineSchedSwitch:
     case TimestampedEvent::Type::kInlineSchedWaking:
+    case TimestampedEvent::Type::kEtwEvent:
     case TimestampedEvent::Type::kFtraceEvent:
+      PERFETTO_FATAL("Invalid event type");
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+void TraceSorter::ParseEtwPacket(uint32_t cpu, const TimestampedEvent& event) {
+  TraceTokenBuffer::Id id = GetTokenBufferId(event);
+  switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
+    case TimestampedEvent::Type::kInlineSchedSwitch:
+      parser_->ParseInlineSchedSwitch(
+          cpu, event.ts, token_buffer_.Extract<InlineSchedSwitch>(id));
+      return;
+    case TimestampedEvent::Type::kInlineSchedWaking:
+      parser_->ParseInlineSchedWaking(
+          cpu, event.ts, token_buffer_.Extract<InlineSchedWaking>(id));
+      return;
+    case TimestampedEvent::Type::kEtwEvent:
+      parser_->ParseEtwEvent(cpu, event.ts,
+                             token_buffer_.Extract<TracePacketData>(id));
+      return;
+    case TimestampedEvent::Type::kFtraceEvent:
+    case TimestampedEvent::Type::kTrackEvent:
+    case TimestampedEvent::Type::kSystraceLine:
+    case TimestampedEvent::Type::kTracePacket:
+    case TimestampedEvent::Type::kTraceBlobView:
+    case TimestampedEvent::Type::kJsonValue:
+    case TimestampedEvent::Type::kFuchsiaRecord:
       PERFETTO_FATAL("Invalid event type");
   }
   PERFETTO_FATAL("For GCC");
@@ -225,6 +259,7 @@ void TraceSorter::ParseFtracePacket(uint32_t cpu,
       parser_->ParseFtraceEvent(cpu, event.ts,
                                 token_buffer_.Extract<TracePacketData>(id));
       return;
+    case TimestampedEvent::Type::kEtwEvent:
     case TimestampedEvent::Type::kTrackEvent:
     case TimestampedEvent::Type::kSystraceLine:
     case TimestampedEvent::Type::kTracePacket:
@@ -265,6 +300,9 @@ void TraceSorter::ExtractAndDiscardTokenizedObject(
       base::ignore_result(token_buffer_.Extract<InlineSchedWaking>(id));
       return;
     case TimestampedEvent::Type::kFtraceEvent:
+      base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
+      return;
+    case TimestampedEvent::Type::kEtwEvent:
       base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
       return;
   }

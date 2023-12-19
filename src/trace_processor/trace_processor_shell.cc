@@ -1027,6 +1027,7 @@ void ExtendPoolWithBinaryDescriptor(
 }
 
 base::Status LoadTrace(const std::string& trace_file_path, double* size_mb) {
+  PERFETTO_LOG("LoadTrace");
   base::Status read_status = ReadTraceUnfinalized(
       g_tp, trace_file_path.c_str(), [&size_mb](size_t parsed_size) {
         *size_mb = static_cast<double>(parsed_size) / 1E6;

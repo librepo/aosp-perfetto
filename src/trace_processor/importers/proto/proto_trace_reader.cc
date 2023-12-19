@@ -19,6 +19,9 @@
 #include <optional>
 #include <string>
 
+#include <iostream>
+#include <string>
+
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
@@ -30,6 +33,7 @@
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/importers/etw/etw_module.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module.h"
 #include "src/trace_processor/importers/proto/packet_analyzer.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
@@ -60,6 +64,7 @@ ProtoTraceReader::ProtoTraceReader(TraceProcessorContext* ctx)
 ProtoTraceReader::~ProtoTraceReader() = default;
 
 util::Status ProtoTraceReader::Parse(TraceBlobView blob) {
+  PERFETTO_DLOG("ProtoTraceReader::Parse");
   return tokenizer_.Tokenize(std::move(blob), [this](TraceBlobView packet) {
     return ParsePacket(std::move(packet));
   });
@@ -216,6 +221,15 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   auto& modules = context_->modules_by_field;
   for (uint32_t field_id = 1; field_id < modules.size(); ++field_id) {
     if (!modules[field_id].empty() && decoder.Get(field_id).valid()) {
+      if (field_id == static_cast<uint32_t>(95)) {
+        PERFETTO_LOG("HERE");
+        if (decoder.Get(field_id).valid()) {
+          PERFETTO_LOG("VLAID");
+        }
+        if (!modules[field_id].empty()) {
+          PERFETTO_LOG("EMPTY");
+        }
+      }
       for (ProtoImporterModule* global_module :
            context_->modules_for_all_fields) {
         ModuleResult res = global_module->TokenizePacket(
@@ -240,7 +254,6 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   // later to get the exact type of the packet.
   context_->sorter->PushTracePacket(timestamp, state->current_generation(),
                                     std::move(packet));
-
   return util::OkStatus();
 }
 

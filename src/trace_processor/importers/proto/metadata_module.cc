@@ -30,6 +30,9 @@
 #include "protos/perfetto/trace/trace_uuid.pbzero.h"
 #include "protos/perfetto/trace/trigger.pbzero.h"
 
+#include <iostream>
+#include <string>
+
 namespace perfetto {
 namespace trace_processor {
 
@@ -51,6 +54,7 @@ ModuleResult MetadataModule::TokenizePacket(
     int64_t,
     PacketSequenceState*,
     uint32_t field_id) {
+  PERFETTO_DLOG("ModuleResult MetadataModule::TokenizePacket");
   switch (field_id) {
     case TracePacket::kUiStateFieldNumber: {
       auto ui_state = decoder.ui_state();

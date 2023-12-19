@@ -43,6 +43,7 @@ class ProtoTraceTokenizer {
 
   template <typename Callback = util::Status(TraceBlobView)>
   util::Status Tokenize(TraceBlobView blob, Callback callback) {
+    PERFETTO_DLOG("Tokenize");
     const uint8_t* data = blob.data();
     size_t size = blob.size();
     if (!partial_buf_.empty()) {

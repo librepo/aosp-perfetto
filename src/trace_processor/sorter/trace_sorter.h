@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_SORTER_TRACE_SORTER_H_
 
 #include <algorithm>
+#include <iostream>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -136,6 +137,18 @@ class TraceSorter {
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTrackEvent, id);
   }
 
+  inline void PushEtwEvent(uint32_t cpu,
+                           int64_t timestamp,
+                           TraceBlobView tbv,
+                           RefPtr<PacketSequenceStateGeneration> state) {
+    std::cout << " *  * THIS WAS CALLED PushEtwEvent *  * ";
+    TraceTokenBuffer::Id id =
+        token_buffer_.Append(TracePacketData{std::move(tbv), std::move(state)});
+    auto* queue = GetQueue(cpu);
+    queue->Append(timestamp, TimestampedEvent::Type::kEtwEvent, id);
+    UpdateAppendMaxTs(queue);
+  }
+
   inline void PushFtraceEvent(uint32_t cpu,
                               int64_t timestamp,
                               TraceBlobView tbv,
@@ -175,6 +188,7 @@ class TraceSorter {
   }
 
   void ExtractEventsForced() {
+    std::cout << "ExtractEventsForced";
     BumpAllocator::AllocId end_id = token_buffer_.PastTheEndAllocId();
     SortAndExtractEventsUntilAllocId(end_id);
     for (const auto& queue : queues_) {
@@ -189,6 +203,7 @@ class TraceSorter {
   void NotifyFlushEvent() { flushes_since_extraction_++; }
 
   void NotifyReadBufferEvent() {
+    std::cout << "NotifyReadBufferEvent";
     if (sorting_mode_ == SortingMode::kFullSort ||
         flushes_since_extraction_ < 2) {
       return;
@@ -213,6 +228,7 @@ class TraceSorter {
       kFuchsiaRecord,
       kTrackEvent,
       kSystraceLine,
+      kEtwEvent,
       kMax = kSystraceLine,
     };
 
@@ -326,6 +342,7 @@ class TraceSorter {
   }
 
   void ParseTracePacket(const TimestampedEvent&);
+  void ParseEtwPacket(uint32_t cpu, const TimestampedEvent&);
   void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
 
   void MaybeExtractEvent(size_t queue_idx, const TimestampedEvent&);
