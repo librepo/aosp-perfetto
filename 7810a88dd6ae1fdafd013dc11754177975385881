@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72df1f2e_c3c5d60f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2023-12-20T17:11:21Z",
+      "side": 1,
+      "message": "I updates BUILD, need re-lgtm",
+      "revId": "7810a88dd6ae1fdafd013dc11754177975385881",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
