@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42cbb7ca_1309cf17",
+        "filename": "protos/perfetto/config/android/protolog_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-20T14:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e9594be_8b6b9400",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63b9946f_bc0822a2",
@@ -54,6 +78,30 @@
       "writtenOn": "2023-12-19T16:14:48Z",
       "side": 1,
       "message": "tracing is reundant. everything here is about tracing. drop it",
+      "range": {
+        "startLine": 189,
+        "startChar": 31,
+        "endLine": 189,
+        "endChar": 38
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bcacea5_a931bd51",
+        "filename": "protos/perfetto/config/data_source_config.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-20T14:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63b9946f_bc0822a2",
       "range": {
         "startLine": 189,
         "startChar": 31,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc362888_a006356a",
+        "filename": "protos/perfetto/trace/android/protolog.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-20T14:36:38Z",
+      "side": 1,
+      "message": "yeah I don\u0027t think there is any reason this couldn\u0027t just be a `fixed32`. Just copied over from the current proto file we have for protologs.",
+      "parentUuid": "067f7069_d20253cc",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1983f82_25dffb64",
@@ -100,6 +172,30 @@
       "writtenOn": "2023-12-19T16:14:48Z",
       "side": 1,
       "message": "update this plz",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 102,
+        "endChar": 14
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f68ed4c_f9e55327",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-20T14:36:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1983f82_25dffb64",
       "range": {
         "startLine": 102,
         "startChar": 12,
