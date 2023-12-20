@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86461362_2f7b4ed9",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-20T13:26:27Z",
+      "side": 1,
+      "message": "If as you mention it makes the UI code easier, fine to keep the table. I\u0027d still remove this though just to avoid confusion (and you can also remove `InternUidCounterTrack`: it only exists today as a historical artifact).",
+      "parentUuid": "0688eacd_4c3e71c9",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "176e68c13d0c01d9b67d3bc334bfb0efa0bc9d52",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0c51f6f3_e99f5ab3",
         "filename": "src/trace_processor/importers/ftrace/ftrace_tokenizer.cc",
         "patchSetId": 4
