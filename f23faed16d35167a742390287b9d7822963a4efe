@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed091b87_0f706d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "LG with some final comments",
+      "revId": "f23faed16d35167a742390287b9d7822963a4efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82dd49bd_d0a399f3",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "i\u0027d much rather say: bundles have no outer timestamp, because events are individually timestamped.",
+      "range": {
+        "startLine": 149,
+        "startChar": 13,
+        "endLine": 149,
+        "endChar": 43
+      },
+      "revId": "f23faed16d35167a742390287b9d7822963a4efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f5b488_14973b2e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "i was suggesting to do this log in WriteSingleErrorBundle, so the error is consistent and ccreates less clutter. We can always codesearch for the error code once we see it, it should be rare enough and we( perfetto) are the only ones who will care about it anyways.",
+      "range": {
+        "startLine": 234,
+        "startChar": 9,
+        "endLine": 235,
+        "endChar": 33
+      },
+      "revId": "f23faed16d35167a742390287b9d7822963a4efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd218ac2_c68013f1",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 256,
+        "startChar": 8,
+        "endLine": 256,
+        "endChar": 79
+      },
+      "revId": "f23faed16d35167a742390287b9d7822963a4efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cf772c4_9a6648f5",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "imho this needs to be a different error. technically if we hit this ptr \u003c end. if ptr\u003e end it get handled within the loop (if i am reading the code correctly)",
+      "range": {
+        "startLine": 684,
+        "startChar": 25,
+        "endLine": 684,
+        "endChar": 55
+      },
+      "revId": "f23faed16d35167a742390287b9d7822963a4efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8fed0a_9854f28e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 706,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "since you are here, maybe make the text a bit more readable, like \"Ftrace event parsing overflow\"",
+      "range": {
+        "startLine": 706,
+        "startChar": 0,
+        "endLine": 706,
+        "endChar": 40
+      },
+      "revId": "f23faed16d35167a742390287b9d7822963a4efe",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

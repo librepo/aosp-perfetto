@@ -83,6 +83,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67943b75_a8dd1c28",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "aaaah ack.",
+      "parentUuid": "16d8f4ee_75db8774",
+      "range": {
+        "startLine": 144,
+        "startChar": 7,
+        "endLine": 144,
+        "endChar": 13
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "541ef61b_6d70aec4",
@@ -214,6 +238,30 @@
       "side": 1,
       "message": "Bundles contain multiple tracing pages worth of data. So there can be multiple errors per bundle if we\u0027re tracking them accurately.\n\nI\u0027m not sure why we\u0027d want to keep setting errors in every bundle unless you\u0027re worried about perfetto ringbuf tracing losing track of \"happened before\" issues?",
       "parentUuid": "c2519a34_53ff81dd",
+      "range": {
+        "startLine": 438,
+        "startChar": 6,
+        "endLine": 441,
+        "endChar": 77
+      },
+      "revId": "9bc0a0e702009fb747e9b8d5ec05d345488e1a2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4867a3_87fa0b6a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T17:50:22Z",
+      "side": 1,
+      "message": "I was suggesting this only for keeping the code cleaner.\nI personally don\u0027t care about the perfect time attribution of the error as I don\u0027t believe it will ever be actionable.\nThe only way to make it actionable is to save the bad page into the trace itself, so can be inspecte (which I plan to do as a followup here)",
+      "parentUuid": "2c693255_37523c5d",
       "range": {
         "startLine": 438,
         "startChar": 6,
