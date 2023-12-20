@@ -45,6 +45,30 @@
       },
       "revId": "7a68d15808c7e9714206112aaecbcd90ca1f1c18",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fda662f_8694a0ea",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3409,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:33:07Z",
+      "side": 0,
+      "message": "We still use it, as that\u0027s the map that holds the map\u003cwriter_id, histogram\u003e\n\nWe just don\u0027t merge maps anymore",
+      "parentUuid": "383b0875_9088a089",
+      "range": {
+        "startLine": 3409,
+        "startChar": 4,
+        "endLine": 3409,
+        "endChar": 31
+      },
+      "revId": "7a68d15808c7e9714206112aaecbcd90ca1f1c18",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
