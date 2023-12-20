@@ -46,6 +46,30 @@
       },
       "revId": "f0bee60fe66baa3dadaf41a50279a81505513c81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47423a6f_d9a01aa2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:20:20Z",
+      "side": 1,
+      "message": "This is my problem: assume there is a kernel upstream change, and we start failing to parse a % of each page (or less).\nBefore: We would get bazilion of crash reports and we\u0027d take action.\nAfter: We increase a stat... maybe nobody looks into that for months... people start distrusting perfetto.\n\nI truly think some of these errors (maybe not all of them) need to cause TP to fail parsing ftrace, otherwise we\u0027ll never notice when something will go wrong.",
+      "parentUuid": "46374dae_10d1ca24",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "f0bee60fe66baa3dadaf41a50279a81505513c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
