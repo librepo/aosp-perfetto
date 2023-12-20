@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c655931c_3996bfbe",
+        "filename": "protos/perfetto/common/protolog_level.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:38:16Z",
+      "side": 1,
+      "message": "just call this file protolog.proto. If you need some other constatn in future then you\u0027ll have to rename it ;)\nYou are also missing do add this to common/BUILD.gn",
+      "revId": "8b333c7b0ef79f6227b101b32c26aabdf8534b2f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
