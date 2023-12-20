@@ -22,6 +22,30 @@
       },
       "revId": "f0bee60fe66baa3dadaf41a50279a81505513c81",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46374dae_10d1ca24",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-12-20T14:23:43Z",
+      "side": 1,
+      "message": "It\u0027s a kError stat, so it should raise the \"issues with the trace\" flag in the UI. But more importantly, it should show up on our monitoring dashboards for issues with remote tracing. \n\nMaking the trace more obviously broken in the UI -\u003e I don\u0027t think we can nuke all of the ftrace as it\u0027ll be being ingested into multiple tables/trackers as the trace is being processed before we see an FtraceError.\n\nWhat we /could/ do is nuke ftrace data that appears after the error (and that\u0027s the idea that was tossed around), but I\u0027m not convinced it\u0027ll actually make the issue that more prominent to notice in the UI.",
+      "parentUuid": "1fb45ffd_9a457556",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "f0bee60fe66baa3dadaf41a50279a81505513c81",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
