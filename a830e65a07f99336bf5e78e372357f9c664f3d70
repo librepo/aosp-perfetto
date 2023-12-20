@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a07f144_629cc1d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:20:09Z",
+      "side": 1,
+      "message": "LGTM with a final comment",
+      "revId": "a830e65a07f99336bf5e78e372357f9c664f3d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f981e2_dc20d244",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:20:09Z",
+      "side": 1,
+      "message": "why this is in here? the whole TraceConfig is already echoed back in the trace, there is no need to re-emit this as a packet",
+      "range": {
+        "startLine": 224,
+        "startChar": 25,
+        "endLine": 224,
+        "endChar": 47
+      },
+      "revId": "a830e65a07f99336bf5e78e372357f9c664f3d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
