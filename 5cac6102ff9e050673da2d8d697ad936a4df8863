@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f7c49e_131ccc1f",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-12-20T15:41:13Z",
+      "side": 0,
+      "message": "Kinda redundant by inspection at this point. 5 bits leaves us with a [0,31] range and cases 29-31 are handled above.",
+      "parentUuid": "11a988f6_ccfb0ecf",
+      "range": {
+        "startLine": 582,
+        "startChar": 8,
+        "endLine": 582,
+        "endChar": 78
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dbc29b99_ce951c0b",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-19T16:06:32Z",
       "side": 0,
       "message": "what happened to this logic?",
+      "range": {
+        "startLine": 598,
+        "startChar": 34,
+        "endLine": 599,
+        "endChar": 60
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ed81cf_d2799e23",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-12-20T15:41:13Z",
+      "side": 0,
+      "message": "See CL description.",
+      "parentUuid": "dbc29b99_ce951c0b",
       "range": {
         "startLine": 598,
         "startChar": 34,
