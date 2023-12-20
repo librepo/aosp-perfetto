@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a0ee77a_ec99e053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:13:23Z",
+      "side": 1,
+      "message": "LG with final comments",
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26ab55b_fdcf39eb",
+        "filename": "src/trace_processor/rpc/stdiod.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:13:23Z",
+      "side": 1,
+      "message": "you said it doesn\u0027t return in the comment, but then it does 😄\n\nI think this is fine, but then you should just return in the caller",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dcf70df_4c9f0773",
+        "filename": "src/trace_processor/rpc/stdiod.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:13:23Z",
+      "side": 1,
+      "message": "2023",
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eea4d74a_c969c90c",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:13:23Z",
+      "side": 1,
+      "message": "it does once you close stdin. just exit() here or return return base::OkStatus();?",
+      "range": {
+        "startLine": 1702,
+        "startChar": 6,
+        "endLine": 1702,
+        "endChar": 44
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "affc4999_ff4476d8",
+        "filename": "test/trace_processor_shell_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:13:23Z",
+      "side": 1,
+      "message": "why not just kInherit so you see ELOGs on stderr?",
+      "range": {
+        "startLine": 60,
+        "startChar": 59,
+        "endLine": 60,
+        "endChar": 67
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dff3324_890d773f",
+        "filename": "test/trace_processor_shell_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T18:13:23Z",
+      "side": 1,
+      "message": "give it some more time for emulators (kDefaultTestTimeoutMs)? This is just a wost case timeout, doesn\u0027t affect test length, right?",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
