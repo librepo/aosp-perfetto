@@ -23,6 +23,7 @@ namespace trace_processor {
 
 void PacketSequenceStateGeneration::InternMessage(uint32_t field_id,
                                                   TraceBlobView message) {
+  // PERFETTO_ELOG("InternMessage called for field_id = %d", field_id);
   constexpr auto kIidFieldNumber = 1;
 
   uint64_t iid = 0;

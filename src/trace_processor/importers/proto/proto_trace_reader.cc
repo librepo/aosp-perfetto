@@ -77,6 +77,7 @@ util::Status ProtoTraceReader::ParseExtensionDescriptor(ConstBytes descriptor) {
 }
 
 util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
+  // PERFETTO_ELOG("!!! PARSING PACKET");
   protos::pbzero::TracePacket::Decoder decoder(packet.data(), packet.length());
   if (PERFETTO_UNLIKELY(decoder.bytes_left())) {
     return util::ErrStatus(
@@ -111,6 +112,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   }
 
   if (decoder.has_interned_data()) {
+    // PERFETTO_ELOG("\t\tHAS INTERNED DATA");
     auto field = decoder.interned_data();
     ParseInternedData(decoder, packet.slice(field.data, field.size));
   }
@@ -309,6 +311,8 @@ void ProtoTraceReader::ParseTracePacketDefaults(
 void ProtoTraceReader::ParseInternedData(
     const protos::pbzero::TracePacket::Decoder& packet_decoder,
     TraceBlobView interned_data) {
+  // PERFETTO_ELOG("\t\tRUNNING ParseInternedData");
+
   if (PERFETTO_UNLIKELY(!packet_decoder.has_trusted_packet_sequence_id())) {
     PERFETTO_ELOG("InternedData packet without trusted_packet_sequence_id");
     context_->storage->IncrementStats(stats::interned_data_tokenizer_errors);
@@ -321,6 +325,7 @@ void ProtoTraceReader::ParseInternedData(
   // Don't parse interned data entries until incremental state is valid, because
   // they could otherwise be associated with the wrong generation in the state.
   if (!state->IsIncrementalStateValid()) {
+    PERFETTO_ELOG("\t\tSKIPPING because incremental state is not valid");
     context_->storage->IncrementStats(stats::tokenizer_skipped_packets);
     return;
   }
@@ -329,6 +334,7 @@ void ProtoTraceReader::ParseInternedData(
   protozero::ProtoDecoder decoder(interned_data.data(), interned_data.length());
   for (protozero::Field f = decoder.ReadField(); f.valid();
        f = decoder.ReadField()) {
+    // PERFETTO_ELOG("\t\t\tinterning field %u", f.id());
     auto bytes = f.as_bytes();
     state->InternMessage(f.id(), interned_data.slice(bytes.data, bytes.size));
   }
