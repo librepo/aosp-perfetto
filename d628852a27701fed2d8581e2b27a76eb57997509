@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f639d5b9_e85dae5e",
+        "filename": "protos/perfetto/trace/android/protolog.proto",
+        "patchSetId": 19
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T14:45:10Z",
+      "side": 1,
+      "message": "fine. not a big deal, at binary level is identical. Just signed can create more problems into code, and I think this should really be unsigned. \nA hash is realistically unsigned, probably you take a 64-bit or 128-bit hash and truncate to 32 bit. If you make it signed, then it will be sign extended if you load it into a 64-bit signed and it won\u0027t match anymore (because the sign extension will fit the MSBs with 1111111)",
+      "parentUuid": "fc362888_a006356a",
+      "range": {
+        "startLine": 24,
+        "startChar": 11,
+        "endLine": 24,
+        "endChar": 19
+      },
+      "revId": "d628852a27701fed2d8581e2b27a76eb57997509",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1983f82_25dffb64",

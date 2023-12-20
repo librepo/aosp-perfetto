@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f9a654_d55950ed",
+        "filename": "protos/perfetto/config/android/protolog_config.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T14:45:10Z",
+      "side": 1,
+      "message": "config should not import from trace, or the amalgamation will be a mess (because then Trace in turn embeds the whole TraceConfig, so you have cycles in the import graph)\n\nif you need an enum here, put it in protos/perfetto/common and use it in both places (config/ and trace/).",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "fddc87bd38dc563ff5dad56ca0bb28946d241812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed899354_daaa2f80",
+        "filename": "protos/perfetto/trace/android/protolog.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T14:45:10Z",
+      "side": 1,
+      "message": "this should go under common/",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "fddc87bd38dc563ff5dad56ca0bb28946d241812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
