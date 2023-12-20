@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1214f57_14d43559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-12-20T14:20:21Z",
+      "side": 1,
+      "message": "It\u0027s a practice I\u0027ve borrowed, having proto changes in their own CL means we can roll back the impl more easily if there are issues.",
+      "parentUuid": "c80f4f58_4a6188b4",
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e039fdab_a2b63e96",
@@ -41,6 +59,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec94fdca_f712a80d",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-12-20T14:20:21Z",
+      "side": 1,
+      "message": "The bundle doesn\u0027t have an accurate timestamp, only the nested `FtraceEvent`s do. The `FtraceEventBundle.ftrace_timestamp` is only populated if ftrace is running with non-boot clock, AND is a best effort clock syncing timestamp, unrelated to the timestamp of the data in the bundle.\n\nAlso the bundles contain multiple tracing pages worth of ftrace data, so it might be quite spread over time, and I\u0027d like to have the flexibility of pointing more accurately into where the error happened.",
+      "parentUuid": "e039fdab_a2b63e96",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788ae901_9cf1ed08",
@@ -54,6 +96,30 @@
       "writtenOn": "2023-12-19T15:31:47Z",
       "side": 1,
       "message": "isn\u0027t this implicitly the 0 case? We are not going to emit an error if there is no error, right?",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9635b734_61b82df2",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2023-12-20T14:20:21Z",
+      "side": 1,
+      "message": "Not under normal proto enum rules. Zero is what you\u0027ll get when a client decodes a raw enum varint that it does not yet know (imagine an older trace_processor build processing a newer trace after some new errors are added).\n\nI\u0027m declaring the _OK constant so I can directly use the C++ enums in the impl.\n\nfootnote: technically the semantics differ between proto2 and proto3, but as long as the 0th enum is declared first, it\u0027s basically the same.",
+      "parentUuid": "788ae901_9cf1ed08",
       "range": {
         "startLine": 130,
         "startChar": 0,
