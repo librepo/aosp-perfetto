@@ -16,6 +16,92 @@
       "message": "+1 from trace processor side, will leave to UI folk for the UI side.",
       "revId": "7465e6e296713aa33997f0161bc538b0a0ad15d1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84c888af_129d015e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T16:13:03Z",
+      "side": 1,
+      "message": "Looks good to me!",
+      "revId": "7465e6e296713aa33997f0161bc538b0a0ad15d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ed795f_ac8c6883",
+        "filename": "ui/src/controller/track_decider.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T16:13:03Z",
+      "side": 1,
+      "message": "No action required but just as a heads up: we\u0027re going to deprecate track decider at some point in the (hopefully) not too distant future, and add features to give users more control over track grouping and ordering. The upshot is this code is likely to disappear at some point over the next couple months, and the default ordering and grouping of these tracks may change somewhat.",
+      "range": {
+        "startLine": 1059,
+        "startChar": 10,
+        "endLine": 1125,
+        "endChar": 3
+      },
+      "revId": "7465e6e296713aa33997f0161bc538b0a0ad15d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88779e13_e10fd69a",
+        "filename": "ui/src/public/utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T16:13:03Z",
+      "side": 1,
+      "message": "Nit: Looks like a dupe of the case above?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 40
+      },
+      "revId": "7465e6e296713aa33997f0161bc538b0a0ad15d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7873f72_a06cf074",
+        "filename": "ui/src/tracks/async_slices/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T16:13:03Z",
+      "side": 1,
+      "message": "No action required but just as a heads up: pretty soon (beginning of Jan) we\u0027re going to set V2 tracks as the default on stable (it\u0027s already the default on autopush and canary) and ultimately remove \"V1\" tracks sometime towards the end of Jan.\n\nThe upshot is we\u0027ll likely remove this block relatively soon.",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 301,
+        "endChar": 9
+      },
+      "revId": "7465e6e296713aa33997f0161bc538b0a0ad15d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
