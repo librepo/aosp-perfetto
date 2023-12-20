@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ec097e_eb46b642",
+        "filename": "protos/perfetto/config/android/protolog_config.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-20T15:31:11Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4f9a654_d55950ed",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "fddc87bd38dc563ff5dad56ca0bb28946d241812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed899354_daaa2f80",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-20T14:45:10Z",
       "side": 1,
       "message": "this should go under common/",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "fddc87bd38dc563ff5dad56ca0bb28946d241812",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5346848_01e342e6",
+        "filename": "protos/perfetto/trace/android/protolog.proto",
+        "patchSetId": 21
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-20T15:31:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed899354_daaa2f80",
       "range": {
         "startLine": 35,
         "startChar": 5,
