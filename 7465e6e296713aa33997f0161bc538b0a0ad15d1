@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ec79e3_a531b4d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-20T13:58:52Z",
+      "side": 1,
+      "message": "+1 from trace processor side, will leave to UI folk for the UI side.",
+      "revId": "7465e6e296713aa33997f0161bc538b0a0ad15d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
