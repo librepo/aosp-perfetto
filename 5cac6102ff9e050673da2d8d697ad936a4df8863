@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21f05b4d_47beb709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:18:06Z",
+      "side": 1,
+      "message": "ah fair point. ack.",
+      "parentUuid": "b1214f57_14d43559",
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e039fdab_a2b63e96",
@@ -83,6 +101,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c66bacb0_324cd801",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:18:06Z",
+      "side": 1,
+      "message": "ack.",
+      "parentUuid": "ec94fdca_f712a80d",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 34
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "788ae901_9cf1ed08",
@@ -120,6 +162,30 @@
       "side": 1,
       "message": "Not under normal proto enum rules. Zero is what you\u0027ll get when a client decodes a raw enum varint that it does not yet know (imagine an older trace_processor build processing a newer trace after some new errors are added).\n\nI\u0027m declaring the _OK constant so I can directly use the C++ enums in the impl.\n\nfootnote: technically the semantics differ between proto2 and proto3, but as long as the 0th enum is declared first, it\u0027s basically the same.",
       "parentUuid": "788ae901_9cf1ed08",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 23
+      },
+      "revId": "5cac6102ff9e050673da2d8d697ad936a4df8863",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36e8e36_256ba448",
+        "filename": "protos/perfetto/trace/ftrace/ftrace_event_bundle.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:18:06Z",
+      "side": 1,
+      "message": "Yeah I realized later when looking at the code.\nMaybe add a comment saying: // This is only used in the C++ code, never emitted in the trace",
+      "parentUuid": "9635b734_61b82df2",
       "range": {
         "startLine": 130,
         "startChar": 0,
