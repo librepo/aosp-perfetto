@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c3c065_3e383243",
+        "filename": "protos/perfetto/common/trace_stats.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:36:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ee2b21_9e92ad8e",
+      "range": {
+        "startLine": 200,
+        "startChar": 47,
+        "endLine": 200,
+        "endChar": 54
+      },
+      "revId": "e0f9e9ab8724504998fd5e9ac252a0b298eae6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c529572_4ca34dcc",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-20T13:21:49Z",
       "side": 1,
       "message": "nit: uint32_t or size_t for clarity",
+      "range": {
+        "startLine": 2476,
+        "startChar": 6,
+        "endLine": 2476,
+        "endChar": 10
+      },
+      "revId": "e0f9e9ab8724504998fd5e9ac252a0b298eae6c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1605b2_2cc71016",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T15:36:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c529572_4ca34dcc",
       "range": {
         "startLine": 2476,
         "startChar": 6,
