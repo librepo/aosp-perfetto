@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dda8420_03b82d22",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T17:36:38Z",
+      "side": 1,
+      "message": "Just noticed a few things eslint will complain about. See comments.",
+      "revId": "8583b029b754c01d6a7909c13ee5687a0e40800b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d586462a_0dc2d588",
@@ -37,6 +54,69 @@
         "endLine": 148,
         "endChar": 3
       },
+      "revId": "8583b029b754c01d6a7909c13ee5687a0e40800b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff8ca9e_96e9db34",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T17:36:38Z",
+      "side": 1,
+      "message": "Nit: Line \u003e 80 chars.",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 85
+      },
+      "revId": "8583b029b754c01d6a7909c13ee5687a0e40800b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc59cad4_3982b5a9",
+        "filename": "ui/src/frontend/base_slice_track_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T17:36:38Z",
+      "side": 1,
+      "message": "Nit: Strings should use single quotes.",
+      "range": {
+        "startLine": 134,
+        "startChar": 6,
+        "endLine": 134,
+        "endChar": 35
+      },
+      "revId": "8583b029b754c01d6a7909c13ee5687a0e40800b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfdff2c_00ee8946",
+        "filename": "ui/src/frontend/base_slice_track_unittest.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T17:36:38Z",
+      "side": 1,
+      "message": "Nit: Should be a semicolon.",
       "revId": "8583b029b754c01d6a7909c13ee5687a0e40800b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
