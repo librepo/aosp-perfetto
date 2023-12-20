@@ -16,6 +16,63 @@
       "message": "Can you please attach a screenshot?",
       "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0740b2a1_d2781f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T17:20:20Z",
+      "side": 1,
+      "message": "Thanks for the patch, I\u0027ve added some comments. Let me know what you think.",
+      "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e02b39f_be3dd9da",
+        "filename": "ui/src/tracks/frames/actual_frames_track_v2.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T17:20:20Z",
+      "side": 1,
+      "message": "None of the other slices have alpha values other than 1.0. If I\u0027m honest I\u0027m not sure it\u0027s a great aesthetic. E.g. gridlines show through, etc. How about lightening or desaturating the slice slightly instead? Or both?",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "715f8509_0ad6297b",
+        "filename": "ui/src/tracks/frames/actual_frames_track_v2.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2023-12-20T17:20:20Z",
+      "side": 1,
+      "message": "If possible, could you build a palette of color scheme objects up front instead of creating a new one on the fly for each slice?\n\nThis may stink of preemptive optimization, but it\u0027s the approach we\u0027ve taken in other tracks so if nothing else it would be good for consistency.",
+      "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
