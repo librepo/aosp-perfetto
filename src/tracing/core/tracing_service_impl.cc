@@ -2328,6 +2328,7 @@ std::vector<TracePacket> TracingServiceImpl::ReadBuffers(
                                     &previous_packet_dropped)) {
         break;
       }
+      packet.set_buffer_index_for_stats(static_cast<uint32_t>(buf_idx));
       PERFETTO_DCHECK(sequence_properties.producer_id_trusted != 0);
       PERFETTO_DCHECK(sequence_properties.writer_id != 0);
       PERFETTO_DCHECK(sequence_properties.client_identity_trusted.has_uid());
@@ -2460,6 +2461,15 @@ void TracingServiceImpl::MaybeFilterPackets(TracingSession* tracing_session,
       continue;
     }
     tracing_session->filter_output_bytes += filtered_packet.size;
+    std::optional<uint32_t> maybe_buffer_idx = packet.buffer_index_for_stats();
+    if (maybe_buffer_idx.has_value()) {
+      uint32_t buffer_idx = maybe_buffer_idx.value();
+      auto& vec = tracing_session->filter_bytes_discarded_per_buffer;
+      if (static_cast<size_t>(buffer_idx) >= vec.size())
+        vec.resize(buffer_idx + 1);
+      auto bytes_filtered_out = packet.size() - filtered_packet.size;
+      vec[buffer_idx] += bytes_filtered_out;
+    }
     AppendOwnedSlicesToPacket(std::move(filtered_packet.data),
                               filtered_packet.size, kMaxTracePacketSliceSize,
                               &packet);
@@ -3387,6 +3397,8 @@ TraceStats TracingServiceImpl::GetTraceStats(TracingSession* tracing_session) {
     filt_stats->set_output_bytes(tracing_session->filter_output_bytes);
     filt_stats->set_errors(tracing_session->filter_errors);
     filt_stats->set_time_taken_ns(tracing_session->filter_time_taken_ns);
+    for (uint64_t value : tracing_session->filter_bytes_discarded_per_buffer)
+      filt_stats->add_bytes_discarded_per_buffer(value);
   }
 
   for (BufferID buf_id : tracing_session->buffers_index) {
