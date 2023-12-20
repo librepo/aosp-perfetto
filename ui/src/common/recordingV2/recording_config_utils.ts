@@ -472,6 +472,42 @@ export function genTraceConfig(
     chromeCategories.add('browser');
   }
 
+  if (uiCfg.audio) {
+    function addCategory(x: string) {
+      chromeCategories.add(x);
+      chromeCategories.add('disabled-by-default-' + x);
+    }
+
+    addCategory('audio');
+    addCategory('webaudio');
+    addCategory('webaudio.audionode');
+    addCategory('webrtc');
+    addCategory('audio-worklet');
+    addCategory('mediastream');
+    addCategory('v8.gc');
+    addCategory('toplevel');
+    addCategory('toplevel.flow');
+    addCategory('wakeup.flow');
+    addCategory('cpu_profiler');
+    addCategory('scheduler');
+    addCategory('p2p');
+    addCategory('net');
+  }
+
+  if (uiCfg.video) {
+    chromeCategories.add('base');
+    chromeCategories.add('gpu');
+    chromeCategories.add('gpu.capture');
+    chromeCategories.add('media');
+    chromeCategories.add('toplevel');
+    chromeCategories.add('toplevel.flow');
+    chromeCategories.add('scheduler');
+    chromeCategories.add('wakeup.flow');
+    chromeCategories.add('webrtc');
+    chromeCategories.add('disabled-by-default-video_and_image_capture');
+    chromeCategories.add('disabled-by-default-webrtc');
+  }
+
   // linux.perf stack sampling
   if (uiCfg.tracePerf) {
     const ds = new TraceConfig.DataSource();
