@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be99bc07_a4c82685",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2023-12-20T09:59:37Z",
+      "side": 1,
+      "message": "Actually hold on, maybe I can address this at at the trace writer stats level. let me think more on this",
+      "revId": "395e33638bbb35077e0d976532cfe54a0a3b8873",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
