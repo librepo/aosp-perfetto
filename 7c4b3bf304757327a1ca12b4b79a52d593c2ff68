@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae82dd26_cafaafe4",
+        "filename": "src/trace_processor/rpc/stdiod.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b26ab55b_fdcf39eb",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5dcf70df_4c9f0773",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de9bc1f_0aef1ec6",
+        "filename": "src/trace_processor/rpc/stdiod.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dcf70df_4c9f0773",
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eea4d74a_c969c90c",
@@ -71,6 +113,30 @@
       "writtenOn": "2023-12-20T18:13:23Z",
       "side": 1,
       "message": "it does once you close stdin. just exit() here or return return base::OkStatus();?",
+      "range": {
+        "startLine": 1702,
+        "startChar": 6,
+        "endLine": 1702,
+        "endChar": 44
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a239ba_86cfa776",
+        "filename": "src/trace_processor/trace_processor_shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1702,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eea4d74a_c969c90c",
       "range": {
         "startLine": 1702,
         "startChar": 6,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d6eb05_96a083f8",
+        "filename": "test/trace_processor_shell_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "affc4999_ff4476d8",
+      "range": {
+        "startLine": 60,
+        "startChar": 59,
+        "endLine": 60,
+        "endChar": 67
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4dff3324_890d773f",
@@ -117,6 +207,30 @@
       "writtenOn": "2023-12-20T18:13:23Z",
       "side": 1,
       "message": "give it some more time for emulators (kDefaultTestTimeoutMs)? This is just a wost case timeout, doesn\u0027t affect test length, right?",
+      "range": {
+        "startLine": 64,
+        "startChar": 27,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "7c4b3bf304757327a1ca12b4b79a52d593c2ff68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e786c90_6d074796",
+        "filename": "test/trace_processor_shell_integrationtest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dff3324_890d773f",
       "range": {
         "startLine": 64,
         "startChar": 27,
