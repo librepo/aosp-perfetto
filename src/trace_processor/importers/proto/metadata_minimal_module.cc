@@ -123,6 +123,13 @@ void MetadataMinimalModule::ParseChromeMetadataPacket(ConstBytes blob) {
                                  Variadic::String(categories_id));
   }
 
+  if (packet_decoder.has_field_trial_hashes()) {
+    auto field_trials =
+        storage->InternString(packet_decoder.field_trial_hashes());
+    metadata->SetDynamicMetadata(storage->InternString("cr-field_trial_hashes"),
+                                 Variadic::String(field_trials));
+  }
+
   if (packet_decoder.has_background_tracing_metadata()) {
     auto background_tracing_metadata =
         packet_decoder.background_tracing_metadata();
