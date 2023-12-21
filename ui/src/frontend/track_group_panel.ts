@@ -23,8 +23,6 @@ import {
 import {Track, TrackTags} from '../public';
 
 import {
-  COLLAPSED_BACKGROUND,
-  EXPANDED_BACKGROUND,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {globals} from './globals';
@@ -181,8 +179,8 @@ export class TrackGroupPanel implements Panel {
       track,
     } = this.attrs;
 
-    ctx.fillStyle = collapsed ? COLLAPSED_BACKGROUND : EXPANDED_BACKGROUND;
-    ctx.fillRect(0, 0, size.width, size.height);
+    // ctx.fillStyle = collapsed ? COLLAPSED_BACKGROUND : EXPANDED_BACKGROUND;
+    // ctx.fillRect(0, 0, size.width, size.height);
 
     if (!collapsed) return;
 

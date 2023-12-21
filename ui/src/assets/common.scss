@@ -519,10 +519,17 @@ canvas.main-canvas {
 .panels {
   grid-area: space;
   user-select: none;
+  position: relative;
+}
+
+.panel-group {
+  // contain: layout style paint;
+  // box-sizing: content-box;
 }
 
 .panel {
   position: relative; // Otherwise canvas covers panel dom.
+  contain: layout style paint;
 
   &.sticky {
     position: sticky;
