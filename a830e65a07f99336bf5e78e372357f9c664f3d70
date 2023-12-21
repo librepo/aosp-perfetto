@@ -39,6 +39,30 @@
       },
       "revId": "a830e65a07f99336bf5e78e372357f9c664f3d70",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51d0e671_00d83699",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2023-12-21T11:04:17Z",
+      "side": 1,
+      "message": "This is different than the `ProtoLogConfig`. It\u0027s intended to be dumped on flush and contain the information required to decode the protolog messages, rather than a configuration for how to trace the protolog.",
+      "parentUuid": "57f981e2_dc20d244",
+      "range": {
+        "startLine": 224,
+        "startChar": 25,
+        "endLine": 224,
+        "endChar": 47
+      },
+      "revId": "a830e65a07f99336bf5e78e372357f9c664f3d70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
