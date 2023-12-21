@@ -122,6 +122,11 @@ class PanelComponent implements m.ClassComponent<PanelComponentAttrs> {
   }
 }
 
+interface Visibility {
+  visible: boolean;
+  element: Element;
+}
+
 export class PanelContainer implements m.ClassComponent<Attrs>,
                                        PerfStatsSource {
   // These values are updated with proper values in oncreate.
@@ -154,12 +159,15 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     entries.forEach((entry) => {
       const element = entry.target;
       const key = assertExists(element.getAttribute('data-key'));
-      this.visibilityMap.set(key, entry.isIntersecting);
+      this.visibilityMap.set(key, {
+        visible: entry.isIntersecting,
+        element: entry.target,
+      });
     });
     raf.scheduleFullRedraw();
   };
 
-  private visibilityMap = new Map<string, boolean>();
+  private visibilityMap = new Map<string, Visibility>();
 
   private observer = new IntersectionObserver(this.callback, this.options);
 
@@ -308,7 +316,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     this.panelByKey.set(key, node);
 
     return m(PanelComponent, {
-      visible: this.visibilityMap.get(key) ?? true,
+      visible: this.visibilityMap.get(key)?.visible ?? true,
       className: extraClass,
       debugPerf: perfDebug(),
       key,
@@ -416,28 +424,33 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private readPanelHeightsFromDom(dom: Element): boolean {
     const prevHeight = this.totalPanelHeight;
     this.panelInfos = [];
-    this.totalPanelHeight = 0;
     const domRect = dom.getBoundingClientRect();
     this.panelContainerTop = domRect.y;
     this.panelContainerHeight = domRect.height;
 
-    dom.parentElement!.querySelectorAll('.panel').forEach((panelElement) => {
-      const key = assertExists(panelElement.getAttribute('data-key'));
-      const panel = assertExists(this.panelByKey.get(key));
+    for (const [key, {element, visible}] of this.visibilityMap.entries()) {
+      if (visible) {
+        const panel = this.panelByKey.get(key);
+        if (!panel) continue;
 
-      // NOTE: the id can be undefined for singletons like overview timeline.
-      const id = panel.trackKey || panel.trackGroupId || '';
-      const rect = panelElement.getBoundingClientRect();
-      this.panelInfos.push({
-        id,
-        height: rect.height,
-        width: rect.width,
-        x: rect.x,
-        y: rect.y,
-        panel,
-      });
-      this.totalPanelHeight += rect.height;
-    });
+        // NOTE: the id can be undefined for singletons like overview timeline.
+        const id = panel.trackKey || panel.trackGroupId || '';
+
+        const rect = element.getBoundingClientRect();
+        const y = (element as HTMLElement).offsetTop;
+        this.panelInfos.push({
+          id,
+          height: rect.height,
+          width: rect.width,
+          x: rect.x,
+          y,
+          panel,
+        });
+      }
+    }
+
+    const panelsEl = dom.parentElement!.querySelector('.panels');
+    this.totalPanelHeight = (panelsEl! as HTMLElement).offsetHeight;
 
     return this.totalPanelHeight !== prevHeight;
   }
@@ -455,19 +468,18 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
     this.handleAreaSelection();
 
-    let panelYStart = 0;
     let totalOnCanvas = 0;
     const flowEventsRendererArgs =
         new FlowEventsRendererArgs(this.parentWidth, this.canvasHeight);
     for (let i = 0; i < this.panelInfos.length; i++) {
       const panel = this.panelInfos[i].panel;
       const panelHeight = this.panelInfos[i].height;
-      const yStartOnCanvas = panelYStart - canvasYStart;
+      const panelY = this.panelInfos[i].y;
+      const yStartOnCanvas = panelY - canvasYStart;
 
       flowEventsRendererArgs.registerPanel(panel, yStartOnCanvas, panelHeight);
 
       if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
-        panelYStart += panelHeight;
         continue;
       }
 
@@ -484,7 +496,6 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       this.updatePanelStats(
           i, panel, debugNow() - beforeRender, this.ctx, size);
       this.ctx.restore();
-      panelYStart += panelHeight;
     }
 
     this.drawTopLayerOnCanvas();

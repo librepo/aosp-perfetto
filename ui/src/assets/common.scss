@@ -519,6 +519,7 @@ canvas.main-canvas {
 .panels {
   grid-area: space;
   user-select: none;
+  position: relative;
 }
 
 .panel {
