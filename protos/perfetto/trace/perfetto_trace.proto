@@ -5314,6 +5314,9 @@ message ChromeMetadataPacket {
   // possible category strings are listed in code
   // base/trace_event/builtin_categories.h.
   optional string enabled_categories = 3;
+
+  // Comma separated list of finch field trial hashes.
+  optional string field_trial_hashes = 4;
 }
 
 // Metadata related to background tracing scenarios, states and triggers.
