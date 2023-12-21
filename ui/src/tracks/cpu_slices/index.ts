@@ -39,7 +39,6 @@ import {NewTrackArgs} from '../../frontend/track';
 import {
   EngineProxy,
   Plugin,
-  PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
@@ -470,10 +469,6 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
 }
 
 class CpuSlices implements Plugin {
-  onActivate(_ctx: PluginContext): void {
-    // No-op
-  }
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const cpus = await ctx.engine.getCpus();
     const cpuToSize = await this.guessCpuSizes(ctx.engine);

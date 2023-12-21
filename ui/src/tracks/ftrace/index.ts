@@ -22,7 +22,6 @@ import {PanelSize} from '../../frontend/panel';
 import {
   EngineProxy,
   Plugin,
-  PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
@@ -124,8 +123,6 @@ class FtraceRawTrack extends TrackHelperLEGACY<Data> {
 }
 
 class FtraceRawPlugin implements Plugin {
-  onActivate(_: PluginContext) {}
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const cpus = await this.lookupCpuCores(ctx.engine);
     for (const cpuNum of cpus) {

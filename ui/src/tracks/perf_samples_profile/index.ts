@@ -29,7 +29,6 @@ import {TimeScale} from '../../frontend/time_scale';
 import {NewTrackArgs} from '../../frontend/track';
 import {
   Plugin,
-  PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
@@ -214,8 +213,6 @@ class PerfSamplesProfileTrack extends TrackAdapter<Config, Data> {
 }
 
 class PerfSamplesProfilePlugin implements Plugin {
-  onActivate(_ctx: PluginContext): void {}
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const result = await ctx.engine.query(`
       select distinct upid, pid

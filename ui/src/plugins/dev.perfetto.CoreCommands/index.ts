@@ -16,7 +16,6 @@ import {Time, time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {
   Plugin,
-  PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
@@ -88,8 +87,6 @@ order by total_self_size desc
 limit 100;`;
 
 const coreCommands: Plugin = {
-  onActivate(_ctx: PluginContext) {},
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     ctx.registerCommand({
       id: 'dev.perfetto.CoreCommands#ToggleLeftSidebar',
