@@ -523,6 +523,7 @@ canvas.main-canvas {
 
 .panel {
   position: relative; // Otherwise canvas covers panel dom.
+  content-visibility: auto;
 
   &.sticky {
     position: sticky;
