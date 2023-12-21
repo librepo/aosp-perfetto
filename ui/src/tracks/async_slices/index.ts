@@ -14,7 +14,6 @@
 
 import {
   Plugin,
-  PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
@@ -32,8 +31,6 @@ import {AsyncSliceTrackV2} from './async_slice_track_v2';
 export const ASYNC_SLICE_TRACK_KIND = 'AsyncSliceTrack';
 
 class AsyncSlicePlugin implements Plugin {
-  onActivate(_ctx: PluginContext) {}
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     await this.addGlobalAsyncTracks(ctx);
     await this.addProcessAsyncSliceTracks(ctx);

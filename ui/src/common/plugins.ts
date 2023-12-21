@@ -28,6 +28,7 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
+  PluginFactory,
   PrimaryTrackSortKey,
   Store,
   TrackDescriptor,
@@ -293,20 +294,19 @@ interface PluginDetails {
   traceContext?: TracePluginContextImpl;
 }
 
-function isPluginClass(v: unknown): v is PluginClass {
-  return typeof v === 'function' && !!(v.prototype.onActivate);
+function isPluginClass(v: PluginFactory): v is PluginClass {
+  // https://stackoverflow.com/questions/30758961/how-to-check-if-a-variable-is-an-es6-class-declaration
+  return typeof v === 'function' && /^\s*class\s+/.test(v.toString());
 }
 
 function makePlugin(info: PluginDescriptor): Plugin {
   const {plugin} = info;
 
-  if (typeof plugin === 'function') {
-    if (isPluginClass(plugin)) {
-      const PluginClass = plugin;
-      return new PluginClass();
-    } else {
-      return plugin();
-    }
+  if (isPluginClass(plugin)) {
+    const PluginClass = plugin;
+    return new PluginClass();
+  } else if (typeof plugin === 'function') {
+    return plugin();
   } else {
     return plugin;
   }
@@ -335,7 +335,7 @@ export class PluginManager {
 
     const context = new PluginContextImpl(id, this.commandRegistry);
 
-    plugin.onActivate && plugin.onActivate(context);
+    plugin.onActivate?.(context);
 
     const pluginDetails: PluginDetails = {
       plugin,
@@ -428,7 +428,7 @@ export class PluginManager {
     pluginDetails.traceContext = traceCtx;
 
     // TODO(stevegolton): Await onTraceLoad.
-    plugin.onTraceLoad && plugin.onTraceLoad(traceCtx);
+    plugin.onTraceLoad?.(traceCtx);
   }
 }
 

@@ -14,15 +14,12 @@
 
 import {
   Plugin,
-  PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
 import {addDebugSliceTrack} from '../../tracks/debug/slice_track';
 
 class AndroidPerfTraceCounters implements Plugin {
-  onActivate(_: PluginContext): void {}
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     ctx.registerCommand({
       id: 'dev.perfetto.AndroidPerfTraceCounters#ThreadRuntimeIPC',
