@@ -15,7 +15,6 @@
 import {
   MetricVisualisation,
   Plugin,
-  PluginContext,
   PluginDescriptor,
 } from '../../public';
 
@@ -37,10 +36,6 @@ const SPEC = `
 `;
 
 class AndroidBinderVizPlugin implements Plugin {
-  onActivate(_: PluginContext): void {
-    //
-  }
-
   metricVisualisations(): MetricVisualisation[] {
     return [{
       metric: 'android_binder',
