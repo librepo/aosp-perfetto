@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dda9a2e_fc83e05d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:27:41Z",
+      "side": 1,
+      "message": "nit: this is just `protos::pbzero::TraceStats::FilterStats::Decoder fstat(evt.filter_stats())`",
+      "range": {
+        "startLine": 176,
+        "startChar": 31,
+        "endLine": 178,
+        "endChar": 58
+      },
+      "revId": "c9e7670df42bf36b245f87e0c9b5871bc5251ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3fce836_4234278f",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:27:41Z",
+      "side": 1,
+      "message": "why is this increment vs set in all the other cases. A comment would be good.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "c9e7670df42bf36b245f87e0c9b5871bc5251ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dd6fa30_29c6fff9",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-21T11:27:41Z",
+      "side": 1,
+      "message": "Please add documentation for all of these in the 5th parameter (see before for examples).",
+      "range": {
+        "startLine": 93,
+        "startChar": 80,
+        "endLine": 98,
+        "endChar": 80
+      },
+      "revId": "c9e7670df42bf36b245f87e0c9b5871bc5251ccb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
