@@ -14,10 +14,11 @@
 
 import m from 'mithril';
 
-import {getScrollbarWidth} from '../base/dom_utils';
+import {findRef, getScrollbarWidth} from '../base/dom_utils';
 import {clamp} from '../base/math_utils';
 import {Time} from '../base/time';
 import {Actions} from '../common/actions';
+import {TrackCache} from '../common/track_cache';
 import {featureFlags} from '../core/feature_flags';
 import {raf} from '../core/raf_scheduler';
 import {Track, TrackTags} from '../public';
@@ -37,7 +38,6 @@ import {TimeSelectionPanel} from './time_selection_panel';
 import {DISMISSED_PANNING_HINT_KEY} from './topbar';
 import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel} from './track_panel';
-import {TrackCache} from '../common/track_cache';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -89,6 +89,17 @@ class TraceViewer implements m.ClassComponent {
   private notesPanel = new NotesPanel('notes');
   private tickmarkPanel = new TickmarkPanel('searchTickmarks');
 
+  private readonly SCROLLING_PANEL_REF = 'scrolling-panel';
+
+  private onClickHandler = () => {
+    // We don't want to deselect when panning/drag selecting.
+    if (this.keepCurrentSelection) {
+      this.keepCurrentSelection = false;
+      return;
+    }
+    globals.makeSelection(Actions.deselect({}));
+  };
+
   oncreate(vnode: m.CVnodeDOM) {
     const timeline = globals.timeline;
     const updateDimensions = () => {
@@ -109,7 +120,9 @@ class TraceViewer implements m.ClassComponent {
     window.addEventListener('resize', this.onResize);
 
     const panZoomEl =
-        vnode.dom.querySelector('.pan-and-zoom-content') as HTMLElement;
+        findRef(vnode.dom, this.SCROLLING_PANEL_REF) as HTMLElement;
+
+    panZoomEl.addEventListener('onclick', this.onClickHandler);
 
     this.zoomContent = new PanAndZoomHandler({
       element: panZoomEl,
@@ -281,21 +294,13 @@ class TraceViewer implements m.ClassComponent {
       overviewPanel.push(this.overviewTimelinePanel);
     }
 
-    const result = m(
-        '.page',
-        m('.split-panel',
-          m('.pan-and-zoom-content',
-            {
-              onclick: () => {
-                // We don't want to deselect when panning/drag selecting.
-                if (this.keepCurrentSelection) {
-                  this.keepCurrentSelection = false;
-                  return;
-                }
-                globals.makeSelection(Actions.deselect({}));
-              },
-            },
-            m('.pinned-panel-container', m(PanelContainer, {
+    const result =
+        m(
+            '.page',
+            m('.split-panel',
+              m(PanelContainer, {
+                handleAreaSelection: false,
+                className: 'pinned-panel-container',
                 doesScroll: false,
                 panels: [
                   ...overviewPanel,
@@ -315,13 +320,16 @@ class TraceViewer implements m.ClassComponent {
                   }),
                 ],
                 kind: 'OVERVIEW',
-              })),
-            m('.scrolling-panel-container', m(PanelContainer, {
+              }),
+              m(PanelContainer, {
+                handleAreaSelection: true,
+                panelRef: this.SCROLLING_PANEL_REF,
+                className: 'scrolling-panel-container',
                 doesScroll: true,
                 panels: scrollingPanels,
                 kind: 'TRACKS',
-              })))),
-        m(DetailsPanel));
+              })),
+            m(DetailsPanel));
 
     this.trackCache.flushOldTracks();
     return result;

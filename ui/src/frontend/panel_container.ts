@@ -32,7 +32,6 @@ import {SliceRect} from '../public';
 
 import {
   SELECTION_STROKE_COLOR,
-  TOPBAR_HEIGHT,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {
@@ -44,10 +43,11 @@ import {PanelSize} from './panel';
 
 // If the panel container scrolls, the backing canvas height is
 // SCROLLING_CANVAS_OVERDRAW_FACTOR * parent container height.
-const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
+const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.4;
 
 export interface Panel {
   kind: 'panel';
+  height: number;
   mithril: m.Children;
   selectable: boolean;
   key: string;
@@ -71,6 +71,9 @@ export interface Attrs {
   panels: PanelOrGroup[];
   doesScroll: boolean;
   kind: 'TRACKS'|'OVERVIEW';
+  className?: string;
+  panelRef?: string;
+  handleAreaSelection?: boolean;
 }
 
 interface PanelInfo {
@@ -89,8 +92,6 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private parentHeight = 0;
   private scrollTop = 0;
   private panelInfos: PanelInfo[] = [];
-  private panelContainerTop = 0;
-  private panelContainerHeight = 0;
   private panelByKey = new Map<string, Panel>();
   private totalPanelHeight = 0;
   private canvasHeight = 0;
@@ -149,8 +150,8 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     const panelContainerTop = this.panelInfos[0].y;
     const panelContainerBottom = this.panelInfos[this.panelInfos.length - 1].y +
         this.panelInfos[this.panelInfos.length - 1].height;
-    if (globals.timeline.areaY.start + TOPBAR_HEIGHT < panelContainerTop ||
-        globals.timeline.areaY.start + TOPBAR_HEIGHT > panelContainerBottom) {
+    if (globals.timeline.areaY.start < panelContainerTop ||
+        globals.timeline.areaY.start > panelContainerBottom) {
       return;
     }
 
@@ -161,8 +162,8 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     const panels = this.getPanelsInRegion(
         visibleTimeScale.timeToPx(area.start),
         visibleTimeScale.timeToPx(area.end),
-        globals.timeline.areaY.start + TOPBAR_HEIGHT,
-        globals.timeline.areaY.end + TOPBAR_HEIGHT);
+        globals.timeline.areaY.start,
+        globals.timeline.areaY.end);
     // Get the track ids from the panels.
     const tracks = [];
     for (const panel of panels) {
@@ -201,9 +202,123 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     });
   }
 
+  view({attrs}: m.CVnode<Attrs>) {
+    this.attrs = attrs;
+    this.panelByKey.clear();
+    return m(
+        '.pf-panel-container',
+        {className: attrs.className},
+        m('.pf-panels',
+          {ref: attrs.panelRef},
+          this.renderCanvasOverlay(),
+          this.renderPanels(this.attrs.panels)),
+    );
+  }
+
+  private renderPanels(panels: PanelOrGroup[], startY: number = 0): m.Child[] {
+    let offsetY = startY;
+    const children: [m.Child, number][] = panels.map((panel, index) => {
+      const [child, height] =
+          this.renderNode(panel, `track-tree-${index}`, offsetY);
+      offsetY += height;
+      return [child, height];
+    });
+
+    let padding = 0;
+    let spacerIdx = 0;
+    const nodes: m.Child[] = [];
+    for (const [child, height] of children) {
+      if (child === null) {
+        padding += height;
+      } else {
+        if (padding > 0) {
+          // Push a spacing div in
+          nodes.push(m(
+              '',
+              {key: `spacer${spacerIdx++}`, style: {height: `${padding}px`}}));
+          padding = 0;
+        }
+        nodes.push(child);
+      }
+    }
+    if (padding > 0) {
+      // Push a spacing div in at the end
+      nodes.push(m(
+          '', {key: `spacer${spacerIdx++}`, style: {height: `${padding}px`}}));
+    }
+    return nodes;
+  }
+
+  private renderCanvasOverlay(): m.Children {
+    return m('.pf-scroll-limiter', m('canvas.pf-overlay-canvas'));
+  }
+
+  // Render a tree of panels into one vnode. Argument `path` is used to build
+  // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
+  // will complain about keyed and non-keyed vnodes mixed together.
+  private renderNode(node: PanelOrGroup, path: string, offsetY: number):
+      [m.Child, number] {
+    if (node.kind === 'group') {
+      const allPanels = [node.header].concat(node.childTracks);
+      const height = allPanels.reduce((old, panel) => old + panel.height, 0);
+      const visible = this.overlapsViewport(offsetY, height);
+      if (visible) {
+        return [this.renderPanelGroup(node, path, offsetY), height];
+      } else {
+        return [null, height];
+      }
+    } else {
+      const height = node.height;
+      const visible = this.overlapsViewport(offsetY, height);
+      if (visible) {
+        return [this.renderPanel(node, node.key), height];
+      } else {
+        return [null, height];
+      }
+    }
+  }
+
+  private renderPanelGroup(node: PanelGroup, path: string, offsetY: number):
+      m.Vnode {
+    const cls = node.collapsed ? undefined : 'sticky';
+    const headerPanel = this.renderPanel(node.header, `${path}-header`, cls);
+    const childPanels =
+        this.renderPanels(node.childTracks, offsetY + node.header.height);
+    childPanels.unshift(headerPanel);
+    return m('.pf-panel-group', {key: path}, childPanels);
+  }
+
+  private renderPanel(node: Panel, key: string, className?: string): m.Vnode {
+    assertFalse(this.panelByKey.has(key));
+    this.panelByKey.set(key, node);
+
+    const mithril = node.mithril;
+
+    return m(
+        '.pf-panel',
+        {
+          key,
+          className,
+          panelKey: key,
+          style: {
+            height: `${node.height}px`,
+          },
+        },
+        perfDebug() ?
+            [mithril, m('.debug-panel-border', {key: 'debug-panel-border'})] :
+            mithril);
+  }
+
+  private overlapsViewport(offset: number, height: number): boolean {
+    const overdrawHeight = this.getCanvasOverdrawHeightPerSide();
+    const viewportTop = this.scrollTop - overdrawHeight;
+    const viewportBottom = this.scrollTop + this.parentHeight + overdrawHeight;
+    return offset + height > viewportTop && offset < viewportBottom;
+  }
+
   oncreate({dom}: m.CVnodeDOM<Attrs>) {
     // Save the canvas context in the state.
-    const canvas = dom.querySelector('.main-canvas') as HTMLCanvasElement;
+    const canvas = dom.querySelector('.pf-overlay-canvas') as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
     if (!ctx) {
       throw Error('Cannot create canvas context');
@@ -228,64 +343,15 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     // TODO(dproy): Handle change in doesScroll attribute.
     if (this.attrs.doesScroll) {
       const parentOnScroll = () => {
-        this.scrollTop = dom.parentElement!.scrollTop;
+        this.scrollTop = dom.scrollTop;
         this.repositionCanvas();
-        raf.scheduleRedraw();
+        raf.scheduleFullRedraw();
       };
-      dom.parentElement!.addEventListener(
-          'scroll', parentOnScroll, {passive: true});
+      dom.addEventListener('scroll', parentOnScroll, {passive: true});
       this.trash.addCallback(() => {
-        dom.parentElement!.removeEventListener('scroll', parentOnScroll);
+        dom.removeEventListener('scroll', parentOnScroll);
       });
     }
-  }
-
-  onremove() {
-    this.trash.dispose();
-  }
-
-  renderPanel(node: Panel, key: string, extraClass = ''): m.Vnode {
-    assertFalse(this.panelByKey.has(key));
-    this.panelByKey.set(key, node);
-    const mithril = node.mithril;
-
-    return m(
-        `.panel${extraClass}`,
-        {key, 'data-key': key},
-        perfDebug() ?
-            [mithril, m('.debug-panel-border', {key: 'debug-panel-border'})] :
-            mithril);
-  }
-
-  // Render a tree of panels into one vnode. Argument `path` is used to build
-  // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
-  // will complain about keyed and non-keyed vnodes mixed together.
-  renderTree(node: PanelOrGroup, path: string): m.Vnode {
-    if (node.kind === 'group') {
-      return m(
-          'div',
-          {key: path},
-          this.renderPanel(
-              node.header, `${path}-header`, node.collapsed ? '' : '.sticky'),
-          ...node.childTracks.map(
-              (child, index) => this.renderTree(child, `${path}-${index}`)));
-    }
-    return this.renderPanel(node, assertExists(node.key));
-  }
-
-  view({attrs}: m.CVnode<Attrs>) {
-    this.attrs = attrs;
-    this.panelByKey.clear();
-    const children = attrs.panels.map(
-        (panel, index) => this.renderTree(panel, `track-tree-${index}`));
-
-    return [
-      m(
-          '.scroll-limiter',
-          m('canvas.main-canvas'),
-          ),
-      m('.panels', children),
-    ];
   }
 
   onupdate({dom}: m.CVnodeDOM<Attrs>) {
@@ -312,7 +378,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     const canvas = assertExists(ctx.canvas);
     canvas.style.height = `${this.canvasHeight}px`;
 
-    // If're we're non-scrolling canvas and the scroll-limiter should always
+    // If we're a non-scrolling canvas and the scroll-limiter should always
     // have the same height. Enforce this by explicitly setting the height.
     if (!this.attrs.doesScroll) {
       const scrollLimiter = canvas.parentElement;
@@ -339,7 +405,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private readParentSizeFromDom(dom: Element): boolean {
     const oldWidth = this.parentWidth;
     const oldHeight = this.parentHeight;
-    const clientRect = assertExists(dom.parentElement).getBoundingClientRect();
+    const clientRect = assertExists(dom).getBoundingClientRect();
     // On non-MacOS if there is a solid scroll bar it can cover important
     // pixels, reduce the size of the canvas so it doesn't overlap with
     // the scroll bar.
@@ -353,28 +419,31 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private readPanelHeightsFromDom(dom: Element): boolean {
     const prevHeight = this.totalPanelHeight;
     this.panelInfos = [];
-    this.totalPanelHeight = 0;
-    const domRect = dom.getBoundingClientRect();
-    this.panelContainerTop = domRect.y;
-    this.panelContainerHeight = domRect.height;
 
-    dom.parentElement!.querySelectorAll('.panel').forEach((panelElement) => {
-      const key = assertExists(panelElement.getAttribute('data-key'));
-      const panel = assertExists(this.panelByKey.get(key));
+    dom.querySelectorAll('.pf-panel').forEach((panelElement) => {
+      const key = panelElement.getAttribute('panelKey');
+      if (!key) return;
+
+      const panel = this.panelByKey.get(key);
+      if (!panel) return;
 
       // NOTE: the id can be undefined for singletons like overview timeline.
       const id = panel.trackKey || panel.trackGroupId || '';
       const rect = panelElement.getBoundingClientRect();
+      const y = (panelElement as HTMLElement).offsetTop;
       this.panelInfos.push({
         id,
         height: rect.height,
         width: rect.width,
         x: rect.x,
-        y: rect.y,
+        y,
         panel,
       });
-      this.totalPanelHeight += rect.height;
     });
+
+    const panelContainerEl = dom.querySelector('.pf-panels');
+    const rect = panelContainerEl!.getBoundingClientRect();
+    this.totalPanelHeight = rect.height;
 
     return this.totalPanelHeight !== prevHeight;
   }
@@ -390,21 +459,23 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     const canvasYStart =
         Math.floor(this.scrollTop - this.getCanvasOverdrawHeightPerSide());
 
-    this.handleAreaSelection();
+    if (this.attrs.handleAreaSelection) {
+      this.handleAreaSelection();
+    }
 
-    let panelYStart = 0;
     let totalOnCanvas = 0;
     const flowEventsRendererArgs =
         new FlowEventsRendererArgs(this.parentWidth, this.canvasHeight);
     for (let i = 0; i < this.panelInfos.length; i++) {
-      const panel = this.panelInfos[i].panel;
-      const panelHeight = this.panelInfos[i].height;
+      const panelInfo = this.panelInfos[i];
+      const panel = panelInfo.panel;
+      const panelHeight = panelInfo.height;
+      const panelYStart = panelInfo.y;
       const yStartOnCanvas = panelYStart - canvasYStart;
 
       flowEventsRendererArgs.registerPanel(panel, yStartOnCanvas, panelHeight);
 
       if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
-        panelYStart += panelHeight;
         continue;
       }
 
@@ -421,7 +492,6 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       this.updatePanelStats(
           i, panel, debugNow() - beforeRender, this.ctx, size);
       this.ctx.restore();
-      panelYStart += panelHeight;
     }
 
     this.drawTopLayerOnCanvas();
@@ -443,8 +513,8 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     if (this.panelInfos.length === 0 || area.tracks.length === 0) return;
 
     // Find the minY and maxY of the selected tracks in this panel container.
-    let selectedTracksMinY = this.panelContainerHeight + this.panelContainerTop;
-    let selectedTracksMaxY = this.panelContainerTop;
+    let selectedTracksMinY = this.totalPanelHeight;
+    let selectedTracksMaxY = 0;
     let trackFromCurrentContainerSelected = false;
     for (let i = 0; i < this.panelInfos.length; i++) {
       if (area.tracks.includes(this.panelInfos[i].id)) {
@@ -466,8 +536,8 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     const startX = visibleTimeScale.timeToPx(area.start);
     const endX = visibleTimeScale.timeToPx(area.end);
     // To align with where to draw on the canvas subtract the first panel Y.
-    selectedTracksMinY -= this.panelContainerTop;
-    selectedTracksMaxY -= this.panelContainerTop;
+    // selectedTracksMinY -= this.panelContainerTop;
+    // selectedTracksMaxY -= this.panelContainerTop;
     this.ctx.save();
     this.ctx.strokeStyle = SELECTION_STROKE_COLOR;
     this.ctx.lineWidth = 1;
