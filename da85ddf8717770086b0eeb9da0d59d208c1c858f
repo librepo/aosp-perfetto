@@ -39,6 +39,30 @@
       },
       "revId": "da85ddf8717770086b0eeb9da0d59d208c1c858f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3c5d12_acd87b16",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-12-22T16:20:36Z",
+      "side": 1,
+      "message": "When we generate it in JSON it is just a list: https://source.chromium.org/chromium/chromium/src/+/main:chrome/browser/tracing/chrome_tracing_delegate.h;l\u003d25;drc\u003d8e78783dc1f7007bad46d657c9f332614e240fd8",
+      "parentUuid": "f4ac5ec5_c579bb8b",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "da85ddf8717770086b0eeb9da0d59d208c1c858f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
