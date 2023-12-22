@@ -104,3 +104,25 @@ export function getScrollbarWidth() {
   }
   return cachedScrollBarWidth;
 }
+
+export function getOffsetRelativeToAncestor(
+    element: HTMLElement,
+    ancestor: HTMLElement): {offsetX: number; offsetY: number}|null {
+  let offsetX = 0;
+  let offsetY = 0;
+
+  while (element && element !== ancestor) {
+    offsetX += element.offsetLeft;
+    offsetY += element.offsetTop;
+    element = element.offsetParent as HTMLElement;
+
+    if (!element) break;
+  }
+
+  // Check if the ancestor is really an ancestor of the element
+  if (element !== ancestor) {
+    return null;
+  }
+
+  return {offsetX, offsetY};
+}

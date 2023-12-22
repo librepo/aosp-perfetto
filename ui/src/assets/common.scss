@@ -522,6 +522,7 @@ canvas.main-canvas {
   grid-area: space;
   user-select: none;
   contain: content;
+  position: relative;
 }
 
 .panel-group {

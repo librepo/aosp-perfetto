@@ -14,8 +14,12 @@
 
 import m from 'mithril';
 
+import {classNames} from '../base/classnames';
 import {Trash} from '../base/disposable';
-import {getScrollbarWidth} from '../base/dom_utils';
+import {
+  getOffsetRelativeToAncestor,
+  getScrollbarWidth,
+} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {time} from '../base/time';
@@ -41,7 +45,6 @@ import {
 } from './flow_events_renderer';
 import {globals} from './globals';
 import {PanelSize} from './panel';
-import {classNames} from '../base/classnames';
 
 // If the panel container scrolls, the backing canvas height is
 // SCROLLING_CANVAS_OVERDRAW_FACTOR * parent container height.
@@ -123,6 +126,11 @@ class PanelComponent implements m.ClassComponent<PanelComponentAttrs> {
   }
 }
 
+interface Visibility {
+  visible: boolean;
+  element: Element;
+}
+
 export class PanelContainer implements m.ClassComponent<Attrs>,
                                        PerfStatsSource {
   // These values are updated with proper values in oncreate.
@@ -149,12 +157,15 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     entries.forEach((entry) => {
       const element = entry.target;
       const key = assertExists(element.getAttribute('data-key'));
-      this.visibilityMap.set(key, entry.isIntersecting);
+      this.visibilityMap.set(key, {
+        visible: entry.isIntersecting,
+        element: entry.target,
+      });
     });
     raf.scheduleFullRedraw();
   };
 
-  private visibilityMap = new Map<string, boolean>();
+  private visibilityMap = new Map<string, Visibility>();
 
   private observer?: IntersectionObserver;
 
@@ -307,7 +318,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   renderPanel(node: Panel, key: string, extraClass?: string): m.Children {
     assertFalse(this.panelByKey.has(key));
     this.panelByKey.set(key, node);
-    const visible = this.visibilityMap.get(key) ?? true;
+    const visible = this.visibilityMap.get(key)?.visible ?? true;
 
     return m(PanelComponent, {
       visible,
@@ -418,28 +429,35 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private readPanelHeightsFromDom(dom: Element): boolean {
     const prevHeight = this.totalPanelHeight;
     this.panelInfos = [];
-    this.totalPanelHeight = 0;
     const domRect = dom.getBoundingClientRect();
     this.panelContainerTop = domRect.y;
     this.panelContainerHeight = domRect.height;
 
-    dom.parentElement!.querySelectorAll('.panel').forEach((panelElement) => {
-      const key = assertExists(panelElement.getAttribute('data-key'));
-      const panel = assertExists(this.panelByKey.get(key));
+    const panelsEl = dom.parentElement!.querySelector('.panels');
+    this.totalPanelHeight = (panelsEl! as HTMLElement).offsetHeight;
 
-      // NOTE: the id can be undefined for singletons like overview timeline.
-      const id = panel.trackKey || panel.trackGroupId || '';
-      const rect = panelElement.getBoundingClientRect();
-      this.panelInfos.push({
-        id,
-        height: rect.height,
-        width: rect.width,
-        x: rect.x,
-        y: rect.y,
-        panel,
-      });
-      this.totalPanelHeight += rect.height;
-    });
+    for (const [key, {element, visible}] of this.visibilityMap.entries()) {
+      if (visible) {
+        const panel = this.panelByKey.get(key);
+        if (!panel) continue;
+
+        // NOTE: the id can be undefined for singletons like overview timeline.
+        const id = panel.trackKey || panel.trackGroupId || '';
+
+        const rect = element.getBoundingClientRect();
+        const offset = getOffsetRelativeToAncestor(
+            element as HTMLElement, panelsEl as HTMLElement);
+        this.panelInfos.push({
+          id,
+          height: rect.height,
+          width: rect.width,
+          x: offset!.offsetX,
+          y: offset!.offsetY,
+          panel,
+        });
+      }
+    }
+
 
     return this.totalPanelHeight !== prevHeight;
   }
@@ -457,19 +475,18 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
     this.handleAreaSelection();
 
-    let panelYStart = 0;
     let totalOnCanvas = 0;
     const flowEventsRendererArgs =
         new FlowEventsRendererArgs(this.parentWidth, this.canvasHeight);
     for (let i = 0; i < this.panelInfos.length; i++) {
       const panel = this.panelInfos[i].panel;
       const panelHeight = this.panelInfos[i].height;
-      const yStartOnCanvas = panelYStart - canvasYStart;
+      const panelY = this.panelInfos[i].y;
+      const yStartOnCanvas = panelY - canvasYStart;
 
       flowEventsRendererArgs.registerPanel(panel, yStartOnCanvas, panelHeight);
 
       if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
-        panelYStart += panelHeight;
         continue;
       }
 
@@ -486,7 +503,6 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       this.updatePanelStats(
           i, panel, debugNow() - beforeRender, this.ctx, size);
       this.ctx.restore();
-      panelYStart += panelHeight;
     }
 
     this.drawTopLayerOnCanvas();
