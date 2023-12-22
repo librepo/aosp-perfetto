@@ -63,6 +63,30 @@
       },
       "revId": "da85ddf8717770086b0eeb9da0d59d208c1c858f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ebbffbf_d9764bdf",
+        "filename": "protos/perfetto/trace/chrome/chrome_metadata.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2023-12-22T16:33:27Z",
+      "side": 1,
+      "message": "On even more thought this should really be\n\n```\nmessage FinchHash {\n  optional uint32_t study \u003d 1;\n  optional uint32_t group \u003d 2;\n}\n\nAs defined by the [ActiveGroupId](https://source.chromium.org/chromium/chromium/src/+/main:components/variations/active_field_trials.h;l\u003d22;drc\u003d8e78783dc1f7007bad46d657c9f332614e240fd8)\n\n\n\nAnd then we have repeated FinchHash field_trial_hashes \u003d 4;",
+      "parentUuid": "8d3c5d12_acd87b16",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 10
+      },
+      "revId": "da85ddf8717770086b0eeb9da0d59d208c1c858f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
