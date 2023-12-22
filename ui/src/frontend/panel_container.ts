@@ -82,6 +82,46 @@ interface PanelInfo {
   y: number;
 }
 
+interface PanelComponentAttrs {
+  panel: Panel;
+  visible: boolean;
+  className?: string;
+  debugPerf: boolean;
+  key: string;
+}
+
+class PanelComponent implements m.ClassComponent<PanelComponentAttrs> {
+  view({attrs}: m.Vnode<PanelComponentAttrs, this>): void|m.Children {
+    const {
+      panel,
+      className,
+      debugPerf,
+      key,
+    } = attrs;
+
+    const mithril = panel.mithril;
+
+    return m(
+        '.panel',
+        {
+          key,
+          className,
+          'data-key': key,
+        },
+        debugPerf ?
+            [mithril, m('.debug-panel-border', {key: 'debug-panel-border'})] :
+            mithril);
+  }
+
+  onbeforeupdate(
+      vnode: m.Vnode<PanelComponentAttrs>,
+      old: m.VnodeDOM<PanelComponentAttrs>): boolean {
+    return vnode.attrs.visible ||
+        (vnode.attrs.className !== old.attrs.className) ||
+        (vnode.attrs.debugPerf !== old.attrs.debugPerf);
+  }
+}
+
 export class PanelContainer implements m.ClassComponent<Attrs>,
                                        PerfStatsSource {
   // These values are updated with proper values in oncreate.
@@ -103,6 +143,19 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     panelsOnCanvas: 0,
     renderStats: new RunningStatistics(10),
   };
+
+  private callback = (entries: IntersectionObserverEntry[]) => {
+    entries.forEach((entry) => {
+      const element = entry.target;
+      const key = assertExists(element.getAttribute('data-key'));
+      this.visibilityMap.set(key, entry.isIntersecting);
+    });
+    raf.scheduleFullRedraw();
+  };
+
+  private visibilityMap = new Map<string, boolean>();
+
+  private observer?: IntersectionObserver;
 
   // Attrs received in the most recent mithril redraw. We receive a new vnode
   // with new attrs on every redraw, and we cache it here so that resize
@@ -203,6 +256,12 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
   oncreate({dom}: m.CVnodeDOM<Attrs>) {
     // Save the canvas context in the state.
+    const options: IntersectionObserverInit = {
+      root: dom.parentElement,
+      rootMargin: '1000px',
+      threshold: 0,
+    };
+    this.observer = new IntersectionObserver(this.callback, options);
     const canvas = dom.querySelector('.main-canvas') as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
     if (!ctx) {
@@ -244,29 +303,33 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     this.trash.dispose();
   }
 
-  renderPanel(node: Panel, key: string, extraClass = ''): m.Vnode {
+  renderPanel(node: Panel, key: string, extraClass?: string): m.Children {
     assertFalse(this.panelByKey.has(key));
     this.panelByKey.set(key, node);
-    const mithril = node.mithril;
 
-    return m(
-        `.panel${extraClass}`,
-        {key, 'data-key': key},
-        perfDebug() ?
-            [mithril, m('.debug-panel-border', {key: 'debug-panel-border'})] :
-            mithril);
+    return m(PanelComponent, {
+      visible: this.visibilityMap.get(key) ?? true,
+      className: extraClass,
+      debugPerf: perfDebug(),
+      key,
+      panel: node,
+      oncreate: ({dom}) => this.observer!.observe(dom),
+      onremove: ({dom}) => this.observer!.unobserve(dom),
+    });
   }
 
   // Render a tree of panels into one vnode. Argument `path` is used to build
   // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
   // will complain about keyed and non-keyed vnodes mixed together.
-  renderTree(node: PanelOrGroup, path: string): m.Vnode {
+  renderTree(node: PanelOrGroup, path: string): m.Children {
     if (node.kind === 'group') {
       return m(
           'div',
           {key: path},
           this.renderPanel(
-              node.header, `${path}-header`, node.collapsed ? '' : '.sticky'),
+              node.header,
+              `${path}-header`,
+              node.collapsed ? undefined : 'sticky'),
           ...node.childTracks.map(
               (child, index) => this.renderTree(child, `${path}-${index}`)));
     }
