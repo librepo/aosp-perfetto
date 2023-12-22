@@ -41,6 +41,7 @@ import {
 } from './flow_events_renderer';
 import {globals} from './globals';
 import {PanelSize} from './panel';
+import {classNames} from '../base/classnames';
 
 // If the panel container scrolls, the backing canvas height is
 // SCROLLING_CANVAS_OVERDRAW_FACTOR * parent container height.
@@ -306,10 +307,11 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   renderPanel(node: Panel, key: string, extraClass?: string): m.Children {
     assertFalse(this.panelByKey.has(key));
     this.panelByKey.set(key, node);
+    const visible = this.visibilityMap.get(key) ?? true;
 
     return m(PanelComponent, {
-      visible: this.visibilityMap.get(key) ?? true,
-      className: extraClass,
+      visible,
+      className: classNames(extraClass, visible && 'visible'),
       debugPerf: perfDebug(),
       key,
       panel: node,
@@ -324,7 +326,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   renderTree(node: PanelOrGroup, path: string): m.Children {
     if (node.kind === 'group') {
       return m(
-          'div',
+          '.panel-group',
           {key: path},
           this.renderPanel(
               node.header,

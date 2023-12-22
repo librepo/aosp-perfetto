@@ -379,6 +379,7 @@ $bottom-tab-padding: 10px;
   display: grid;
   grid-template-columns: auto 1fr;
   grid-template-rows: 1fr 0;
+  contain: strict;
 
   &::after {
     display: block;
@@ -510,6 +511,7 @@ $bottom-tab-padding: 10px;
   position: relative;
   grid-area: space;
   overflow: hidden;
+  contain: strict;
 }
 
 canvas.main-canvas {
@@ -519,10 +521,22 @@ canvas.main-canvas {
 .panels {
   grid-area: space;
   user-select: none;
+  contain: content;
+}
+
+.panel-group {
+  contain: content;
 }
 
 .panel {
   position: relative; // Otherwise canvas covers panel dom.
+  content-visibility: hidden;
+  contain-intrinsic-height: auto 40px;
+  contain: content;
+
+  &.visible {
+    content-visibility: visible;
+  }
 
   &.sticky {
     position: sticky;
@@ -665,6 +679,7 @@ button.query-ctrl {
 }
 
 .track-group-panel {
+  contain: strict;
   --collapsed-transparent: hsla(190, 49%, 97%, 0);
   --expanded-transparent: hsl(215, 22%, 19%, 0);
   display: grid;
