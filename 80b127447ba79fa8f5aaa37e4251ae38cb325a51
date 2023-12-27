@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6139fe12_bfe69f81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-12-27T15:52:17Z",
+      "side": 1,
+      "message": "I have split https://r.android.com/2766447. During the V8 review we figured out that the proto changes were not optimal. \n\nI will do this review in parallel to https://crrev.com/c/5137675 (v8 changes) and once we are happy with both submit them (in the right order)",
+      "revId": "80b127447ba79fa8f5aaa37e4251ae38cb325a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
