@@ -17,6 +17,7 @@
 syntax = "proto2";
 
 import "protos/perfetto/trace/android/network_trace.proto";
+import "protos/perfetto/trace/chrome/v8.proto";
 import "protos/perfetto/trace/gpu/gpu_render_stage_event.proto";
 import "protos/perfetto/trace/track_event/chrome_histogram_sample.proto";
 import "protos/perfetto/trace/track_event/debug_annotation.proto";
@@ -54,7 +55,7 @@ package perfetto.protos;
 // emitted proactively in advance of referring to them in later packets.
 //
 // Next reserved id: 8 (up to 15).
-// Next id: 31.
+// Next id: 36.
 message InternedData {
   // TODO(eseckler): Replace iid fields inside interned messages with
   // map<iid, message> type fields in InternedData.
@@ -118,4 +119,10 @@ message InternedData {
 
   // Interned packet context for android.network_packets.
   repeated NetworkPacketContext packet_context = 30;
+
+  repeated InternedString v8_js_function_name = 31;
+  repeated V8JsFunction v8_js_function = 32;
+  repeated V8JsScript v8_js_script = 33;
+  repeated V8WasmScript v8_wasm_script = 34;
+  repeated V8Isolate v8_isolate = 35;
 }
