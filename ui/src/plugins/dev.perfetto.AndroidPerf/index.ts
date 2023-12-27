@@ -111,6 +111,49 @@ class AndroidPerf implements Plugin {
           LIMIT 50`, `top 50 sched latency slice for tid ${tid}`);
       },
     });
+
+    ctx.registerCommand({
+      id: 'dev.perfetto.AndroidPerf#ThreadSliceWakedupByTid',
+      name: 'Run query: target thread\'s wakee thread state slice',
+      callback: async (tid) => {
+        if (tid === undefined) {
+          tid = prompt('Enter a thread tid', '');
+          if (tid === null) return;
+        }
+        ctx.tabs.openQuery(`
+          WITH
+            thread_slice_with_prev_waker_utid AS (
+              SELECT
+                *,
+                LAG(waker_utid, 1, 0) OVER (PARTITION BY utid ORDER BY ts) AS prev_waker_utid,
+                LAG(dur, 1, 0) OVER (PARTITION BY utid ORDER BY ts) AS sched_latency
+               FROM thread_state ots
+          ),
+          thread_running_slice_with_prev_waker_utid AS (
+              SELECT *
+              FROM thread_slice_with_prev_waker_utid
+              WHERE state = 'Running' AND prev_waker_utid IS NOT NULL AND prev_waker_utid != 0
+          ),
+          thread_running_slice_with_prev_waker_utid_and_tid AS (
+              SELECT ts.*, t.tid AS prev_waker_tid
+              FROM thread_running_slice_with_prev_waker_utid ts
+              LEFT JOIN thread t
+              ON t.utid = ts.prev_waker_utid
+          )
+          SELECT
+            ts.*,
+            t.name AS thread_name,
+            t.tid AS tid,
+            tt.id AS track_id
+          FROM thread_running_slice_with_prev_waker_utid_and_tid ts
+          LEFT JOIN thread_track tt
+            USING (utid)
+          LEFT JOIN thread t
+            USING (utid)
+          WHERE prev_waker_tid = ${tid} AND tt.id IS NOT NULL`,
+          `wake up thread_slice by tid ${tid}`);
+      },
+    });
   }
 }
 
