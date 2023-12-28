@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec81d033_704cd245",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-12-28T22:36:45Z",
+      "side": 1,
+      "message": "Hi Steve, I\u0027m fine with not using alpha. Please advise if you have good default lightness / saturation numbers to use.",
+      "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e02b39f_be3dd9da",
@@ -71,6 +88,48 @@
       "writtenOn": "2023-12-20T17:20:20Z",
       "side": 1,
       "message": "If possible, could you build a palette of color scheme objects up front instead of creating a new one on the fly for each slice?\n\nThis may stink of preemptive optimization, but it\u0027s the approach we\u0027ve taken in other tracks so if nothing else it would be good for consistency.",
+      "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f119ed5_71c2e27f",
+        "filename": "ui/src/tracks/frames/actual_frames_track_v2.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-12-28T22:36:45Z",
+      "side": 1,
+      "message": "Once we resolve the comment below on the visualization approach, happy to revisit.",
+      "parentUuid": "715f8509_0ad6297b",
+      "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2faa8461_c40e8704",
+        "filename": "ui/src/tracks/frames/actual_frames_track_v2.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-12-28T22:36:45Z",
+      "side": 1,
+      "message": "I\u0027m open to use other color attributes to indicate the jank severity type. Alpha is just a prototype. Do you have recommendation for a good default lightness / saturation value that would work well enough for the list of jank colors we currently have?",
+      "parentUuid": "8e02b39f_be3dd9da",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 46
+      },
       "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
