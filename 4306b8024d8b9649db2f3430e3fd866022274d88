@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca141ada_1340b306",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2023-12-28T23:21:51Z",
+      "side": 1,
+      "message": "Please look at https://b.corp.google.com/issues/313922445#comment4 for a screenshot of the color variation",
+      "revId": "4306b8024d8b9649db2f3430e3fd866022274d88",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
