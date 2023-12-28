@@ -33,7 +33,9 @@ blocking_call_names = [
     'ImageDecoder#decodeBitmap', 'ImageDecoder#decodeDrawable',
     'NotificationStackScrollLayout#onMeasure',
     'ExpNotRow#onMeasure(MessagingStyle)', 'ExpNotRow#onMeasure(BigTextStyle)',
-    'Should not be in the metric'
+    'animation', 'input', 'traversal', 'postAndWait',
+    'android.os.Handler: kotlinx.coroutines.internal.DispatchedContinuation',
+    'GC: Wait For Completion Alloc', 'Should not be in the metric'
 ]
 
 
