@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "debef8cf_7e3d16c9",
+        "filename": "src/trace_processor/containers/nullable_vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:27:56Z",
+      "side": 1,
+      "message": "This should probably return std::vector\u003cT\u003e rather than a reference TBH.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 56
+      },
+      "revId": "165d421ab4367821616928f771d71fb06fe54f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e5cbfe_86300958",
+        "filename": "src/trace_processor/db/column_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:27:56Z",
+      "side": 1,
+      "message": "Please add a comment for this method.",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 3
+      },
+      "revId": "165d421ab4367821616928f771d71fb06fe54f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc6adac2_133e1228",
+        "filename": "src/trace_processor/db/column_storage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:27:56Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 125,
+        "startChar": 3,
+        "endLine": 129,
+        "endChar": 3
+      },
+      "revId": "165d421ab4367821616928f771d71fb06fe54f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b64e4551_23938fce",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:27:56Z",
+      "side": 1,
+      "message": "Can we have a boot anonymous namespace function for this?",
+      "range": {
+        "startLine": 53,
+        "startChar": 34,
+        "endLine": 55,
+        "endChar": 62
+      },
+      "revId": "165d421ab4367821616928f771d71fb06fe54f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48d94600_0c2c8a84",
+        "filename": "src/trace_processor/db/runtime_table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:27:56Z",
+      "side": 1,
+      "message": "Do all of these need to be public btw?",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 57
+      },
+      "revId": "165d421ab4367821616928f771d71fb06fe54f66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
