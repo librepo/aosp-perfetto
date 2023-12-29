@@ -19,7 +19,9 @@
 
 #include <cstdint>
 #include <memory>
+#include <optional>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
@@ -116,7 +118,7 @@ class PerfettoSqlEngine {
 
   // Registers a trace processor C++ table with SQLite with an SQL name of
   // |name|.
-  void RegisterStaticTable(const Table& table, const std::string& name);
+  void RegisterStaticTable(const Table&, const std::string& name);
 
   // Registers a trace processor C++ table function with SQLite.
   void RegisterStaticTableFunction(std::unique_ptr<StaticTableFunction> fn);
@@ -162,6 +164,23 @@ class PerfettoSqlEngine {
     // functions and macros. Add those in now.
     return query_count + static_function_count_ + runtime_function_count_ +
            macros_.size();
+  }
+
+  std::optional<const RuntimeTable*> FindRuntimeTable(std::string name) const {
+    auto table_ptr = runtime_tables_.Find(name);
+    if (!table_ptr) {
+      return std::nullopt;
+    }
+    return table_ptr->get();
+  }
+
+  std::optional<const Table*> FindStaticTable(std::string name) const {
+    PERFETTO_ELOG("Size of static_tables_ = %zu", static_tables_.size());
+    auto table_ptr = static_tables_.Find(name);
+    if (!table_ptr) {
+      return std::nullopt;
+    }
+    return *table_ptr;
   }
 
  private:
@@ -221,6 +240,7 @@ class PerfettoSqlEngine {
 
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTableFunction::State>>
       runtime_table_fn_states_;
+  base::FlatHashMap<std::string, const Table*> static_tables_;
   base::FlatHashMap<std::string, std::unique_ptr<RuntimeTable>> runtime_tables_;
   base::FlatHashMap<std::string, sql_modules::RegisteredModule> modules_;
   base::FlatHashMap<std::string, PerfettoSqlPreprocessor::Macro> macros_;

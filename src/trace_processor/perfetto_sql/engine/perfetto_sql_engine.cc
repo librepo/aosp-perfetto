@@ -182,8 +182,10 @@ PerfettoSqlEngine::~PerfettoSqlEngine() {
 
 void PerfettoSqlEngine::RegisterStaticTable(const Table& table,
                                             const std::string& table_name) {
+  PERFETTO_ELOG("table name: %s", table_name.c_str());
   auto context =
       std::make_unique<DbSqliteTable::Context>(query_cache_.get(), &table);
+  static_tables_.Insert(table_name, &table);
   engine_->RegisterVirtualTableModule<DbSqliteTable>(
       table_name, std::move(context), SqliteTable::kEponymousOnly, false);
 
