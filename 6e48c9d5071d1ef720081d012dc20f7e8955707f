@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2f936f_557b6ea8",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:29:11Z",
+      "side": 1,
+      "message": "nit: not caused by this CL but please add some spacing above and below here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 49,
+        "endLine": 20,
+        "endChar": 19
+      },
+      "revId": "6e48c9d5071d1ef720081d012dc20f7e8955707f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "821b0dec_39835e44",
+        "filename": "test/trace_processor/diff_tests/syntax/table_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:29:11Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 36
+      },
+      "revId": "6e48c9d5071d1ef720081d012dc20f7e8955707f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
