@@ -63,3 +63,19 @@ class PerfettoTable(TestSuite):
         1,"big"
         2,"bigger"
         """))
+
+  def test_create_perfetto_table_nullable_column(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_boot.pftrace'),
+        query="""
+        CREATE PERFETTO TABLE foo AS
+        SELECT thread_ts FROM slice 
+        WHERE thread_ts IS NOT NULL;
+
+        SELECT nullable FROM perfetto_table_info('foo')
+        WHERE name = 'thread_ts';
+        """,
+        out=Csv("""
+        "nullable"
+        0
+        """))
