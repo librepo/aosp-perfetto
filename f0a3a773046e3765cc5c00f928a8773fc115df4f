@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4fc24a_1cd6c5d3",
+        "filename": "src/trace_processor/rpc/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:30:48Z",
+      "side": 1,
+      "message": "Can we have is_perfetto_build_generator || perfetto_build_standalone instead?",
+      "range": {
+        "startLine": 48,
+        "startChar": 37,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "f0a3a773046e3765cc5c00f928a8773fc115df4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
