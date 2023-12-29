@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0988bf9_4e80bc45",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:25:10Z",
+      "side": 0,
+      "message": "Why are we removing this?",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "cd708d4135b3ce3f4d1621b4b699deff72ef0980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

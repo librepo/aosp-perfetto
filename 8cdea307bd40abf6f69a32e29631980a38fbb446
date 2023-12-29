@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21cc6a2c_89fbe9a8",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:25:10Z",
+      "side": 1,
+      "message": "Please add comments for these functions.",
+      "range": {
+        "startLine": 167,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 73
+      },
+      "revId": "8cdea307bd40abf6f69a32e29631980a38fbb446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0458829a_c466082c",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:25:10Z",
+      "side": 1,
+      "message": "GetRuntimeTable",
+      "range": {
+        "startLine": 169,
+        "startChar": 37,
+        "endLine": 169,
+        "endChar": 53
+      },
+      "revId": "8cdea307bd40abf6f69a32e29631980a38fbb446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6592d9bf_28026d67",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:25:10Z",
+      "side": 1,
+      "message": "I don\u0027t see the need for both the optional and the pointer. Usually it\u0027s either Or. I\u0027d also consider changing this to GetRuntimeTableOrNull if you change to a pointer.",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 169,
+        "endChar": 36
+      },
+      "revId": "8cdea307bd40abf6f69a32e29631980a38fbb446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25390394_06d62f7e",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:25:10Z",
+      "side": 1,
+      "message": "Here and below: this should be std::string_view",
+      "range": {
+        "startLine": 169,
+        "startChar": 54,
+        "endLine": 169,
+        "endChar": 66
+      },
+      "revId": "8cdea307bd40abf6f69a32e29631980a38fbb446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d47ebc2_ce6c13f1",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 868,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2023-12-29T20:25:10Z",
+      "side": 1,
+      "message": "This needs tests. Either diff tests or unittests or ideally both.",
+      "range": {
+        "startLine": 865,
+        "startChar": 61,
+        "endLine": 868,
+        "endChar": 65
+      },
+      "revId": "8cdea307bd40abf6f69a32e29631980a38fbb446",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
