@@ -19,6 +19,7 @@
 
 #include <cstdint>
 #include <memory>
+#include <optional>
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
@@ -162,6 +163,14 @@ class PerfettoSqlEngine {
     // functions and macros. Add those in now.
     return query_count + static_function_count_ + runtime_function_count_ +
            macros_.size();
+  }
+
+  std::optional<RuntimeTable*> FindRuntimeTable(std::string name) const {
+    auto table_ptr = runtime_tables_.Find(name);
+    if (!table_ptr) {
+      return std::nullopt;
+    }
+    return table_ptr->get();
   }
 
  private:
