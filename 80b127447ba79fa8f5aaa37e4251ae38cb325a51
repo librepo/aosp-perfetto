@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafe7f7b_d3d01efc",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-12-29T11:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4380a766_0bebec4c",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 44
+      },
+      "revId": "80b127447ba79fa8f5aaa37e4251ae38cb325a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc5dadca_13668f4d",
@@ -88,6 +112,30 @@
       "writtenOn": "2023-12-28T07:54:20Z",
       "side": 1,
       "message": "Please add comments for all of these.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 37
+      },
+      "revId": "80b127447ba79fa8f5aaa37e4251ae38cb325a51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4111361_60430f1a",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2023-12-29T11:40:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc5dadca_13668f4d",
       "range": {
         "startLine": 122,
         "startChar": 0,
