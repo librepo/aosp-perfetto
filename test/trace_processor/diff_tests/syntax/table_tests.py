@@ -113,3 +113,18 @@ class PerfettoTable(TestSuite):
         "nullable"
         0
         """))
+
+  def test_create_perfetto_table_nullable_column(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_boot.pftrace'),
+        query="""
+        CREATE PERFETTO TABLE foo AS
+        SELECT dur FROM slice ORDER BY dur;
+
+        SELECT sorted FROM perfetto_table_info('foo')
+        WHERE name = 'dur';
+        """,
+        out=Csv("""
+        "sorted"
+        1
+        """))
