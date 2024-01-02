@@ -120,10 +120,10 @@ base::Status TableInfo::ComputeTable(const std::vector<Constraint>& cs,
   auto table_name_id = string_pool_->InternString(table_name.c_str());
 
   // Find static table
-  auto opt_static_table = engine_->FindStaticTable(table_name);
+  auto opt_static_table = engine_->GetStaticTableOrNull(table_name);
   if (opt_static_table) {
     for (auto& row :
-         GetColInfoRows(opt_static_table.value()->columns(), string_pool_)) {
+         GetColInfoRows(opt_static_table->columns(), string_pool_)) {
       row.table_name = table_name_id;
       table->Insert(row);
     }
@@ -132,10 +132,10 @@ base::Status TableInfo::ComputeTable(const std::vector<Constraint>& cs,
   }
 
   // Find runtime table
-  auto opt_runtime_table = engine_->FindRuntimeTable(table_name);
+  auto opt_runtime_table = engine_->GetRuntimeTableOrNull(table_name);
   if (opt_runtime_table) {
     for (auto& row :
-         GetColInfoRows(opt_runtime_table.value()->columns(), string_pool_)) {
+         GetColInfoRows(opt_runtime_table->columns(), string_pool_)) {
       row.table_name = table_name_id;
       table->Insert(row);
     }

@@ -166,9 +166,9 @@ class PerfettoSqlEngine {
            macros_.size();
   }
 
-  std::optional<const RuntimeTable*> FindRuntimeTable(std::string) const;
+  const RuntimeTable* GetRuntimeTableOrNull(std::string_view) const;
 
-  std::optional<const Table*> FindStaticTable(std::string) const;
+  const Table* GetStaticTableOrNull(std::string_view) const;
 
  private:
   base::StatusOr<SqlSource> ExecuteCreateFunction(

@@ -834,20 +834,22 @@ base::Status PerfettoSqlEngine::ValidateColumnNames(
       base::Join(columns_missing_from_schema, ", ").c_str());
 }
 
-std::optional<const RuntimeTable*> PerfettoSqlEngine::FindRuntimeTable(
-    std::string name) const {
-  auto table_ptr = runtime_tables_.Find(name);
+// Returns pointer to runtime table with |name|. Nullptr if not found.
+const RuntimeTable* PerfettoSqlEngine::GetRuntimeTableOrNull(
+    std::string_view name) const {
+  auto table_ptr = runtime_tables_.Find(name.data());
   if (!table_ptr) {
-    return std::nullopt;
+    return nullptr;
   }
   return table_ptr->get();
 }
 
-std::optional<const Table*> PerfettoSqlEngine::FindStaticTable(
-    std::string name) const {
-  auto table_ptr = static_tables_.Find(name);
+// Returns pointer to static table with |name|. Nullptr if not found.
+const Table* PerfettoSqlEngine::GetStaticTableOrNull(
+    std::string_view name) const {
+  auto table_ptr = static_tables_.Find(name.data());
   if (!table_ptr) {
-    return std::nullopt;
+    return nullptr;
   }
   return *table_ptr;
 }
