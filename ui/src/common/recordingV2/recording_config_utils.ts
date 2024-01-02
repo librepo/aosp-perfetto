@@ -476,6 +476,42 @@ export function genTraceConfig(
     chromeCategories.add('browser');
   }
 
+  if (uiCfg.audio) {
+    function addCategoryWithDisabledByDefault(x: string) {
+      chromeCategories.add(x);
+      chromeCategories.add('disabled-by-default-' + x);
+    }
+
+    addCategoryWithDisabledByDefault('audio');
+    addCategoryWithDisabledByDefault('webaudio');
+    addCategoryWithDisabledByDefault('webaudio.audionode');
+    addCategoryWithDisabledByDefault('webrtc');
+    addCategoryWithDisabledByDefault('audio-worklet');
+    addCategoryWithDisabledByDefault('mediastream');
+    addCategoryWithDisabledByDefault('v8.gc');
+    addCategoryWithDisabledByDefault('toplevel');
+    addCategoryWithDisabledByDefault('toplevel.flow');
+    addCategoryWithDisabledByDefault('wakeup.flow');
+    addCategoryWithDisabledByDefault('cpu_profiler');
+    addCategoryWithDisabledByDefault('scheduler');
+    addCategoryWithDisabledByDefault('p2p');
+    addCategoryWithDisabledByDefault('net');
+  }
+
+  if (uiCfg.video) {
+    chromeCategories.add('base');
+    chromeCategories.add('gpu');
+    chromeCategories.add('gpu.capture');
+    chromeCategories.add('media');
+    chromeCategories.add('toplevel');
+    chromeCategories.add('toplevel.flow');
+    chromeCategories.add('scheduler');
+    chromeCategories.add('wakeup.flow');
+    chromeCategories.add('webrtc');
+    chromeCategories.add('disabled-by-default-video_and_image_capture');
+    chromeCategories.add('disabled-by-default-webrtc');
+  }
+
   // linux.perf stack sampling
   if (uiCfg.tracePerf) {
     const ds = new TraceConfig.DataSource();
