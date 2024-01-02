@@ -22,6 +22,30 @@
       },
       "revId": "cd708d4135b3ce3f4d1621b4b699deff72ef0980",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce8a4328_15a98b89",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-02T08:20:07Z",
+      "side": 0,
+      "message": "Those are the same as the above table.",
+      "parentUuid": "e0988bf9_4e80bc45",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 40
+      },
+      "revId": "cd708d4135b3ce3f4d1621b4b699deff72ef0980",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
