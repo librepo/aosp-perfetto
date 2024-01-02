@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "98b562e588d7e32be4a95461f57dc88e0f985723",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c96dd5f_9a74509e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-02T17:17:00Z",
+      "side": 1,
+      "message": "Can we wait for a couple of days? I\u0027d like to finish fixing a bug before releasing v41",
+      "revId": "98b562e588d7e32be4a95461f57dc88e0f985723",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
