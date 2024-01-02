@@ -65,6 +65,7 @@ class ProtoTraceReader : public ChunkedTraceReader {
   util::Status ParsePacket(TraceBlobView);
   util::Status ParseServiceEvent(int64_t ts, ConstBytes);
   util::Status ParseClockSnapshot(ConstBytes blob, uint32_t seq_id);
+  util::Status ParseClockSync(ConstBytes blob);
   void HandleIncrementalStateCleared(
       const protos::pbzero::TracePacket_Decoder&);
   void HandleFirstPacketOnSequence(uint32_t packet_sequence_id);

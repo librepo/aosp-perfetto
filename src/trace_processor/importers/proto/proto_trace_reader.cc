@@ -50,6 +50,7 @@
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+#include "protos/perfetto/trace/clock_sync.pbzero.h"
 #include "protos/perfetto/trace/extension_descriptor.pbzero.h"
 #include "protos/perfetto/trace/perfetto/tracing_service_event.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
@@ -159,6 +160,11 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   if (decoder.has_clock_snapshot()) {
     return ParseClockSnapshot(decoder.clock_snapshot(),
                               decoder.trusted_packet_sequence_id());
+  }
+
+  if (decoder.has_clock_sync()) {
+    PERFETTO_DCHECK(context_->machine_id == decoder.machine_id());
+    return ParseClockSync(decoder.clock_sync());
   }
 
   if (decoder.has_service_event()) {
@@ -450,6 +456,17 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
     row.snapshot_id = *snapshot_id;
 
     context_->storage->mutable_clock_snapshot_table()->Insert(row);
+  }
+  return util::OkStatus();
+}
+
+util::Status ProtoTraceReader::ParseClockSync(ConstBytes blob) {
+  protos::pbzero::ClockSync::Decoder evt(blob.data, blob.size);
+  for (auto it = evt.clock_offsets(); it; ++it) {
+    protos::pbzero::ClockSync::ClockOffset::Decoder offset(*it);
+    ClockTracker::ClockId clock_id = offset.clock_id();
+    int64_t timestamp_offset = offset.timestamp_offset();
+    context_->clock_tracker->AddOffset(clock_id, timestamp_offset);
   }
   return util::OkStatus();
 }
