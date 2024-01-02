@@ -132,6 +132,30 @@
       },
       "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3513d7_d465f8d0",
+        "filename": "ui/src/tracks/frames/actual_frames_track_v2.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-02T08:57:53Z",
+      "side": 1,
+      "message": "I\u0027d suggest `color.lighten(20)` which might have a similar effect to your current alpha tweak.",
+      "parentUuid": "2faa8461_c40e8704",
+      "range": {
+        "startLine": 113,
+        "startChar": 25,
+        "endLine": 113,
+        "endChar": 46
+      },
+      "revId": "68954bf527ce04b61ee66d5b4f687ea5b658439a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
