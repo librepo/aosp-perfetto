@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "56b086634a5e94bf4d6c9b753d27a210a61606c2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c8ec881_099126e1",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 12140,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-02T11:06:30Z",
+      "side": 1,
+      "message": "\"Negative values indicate ... and positive values indicate ...\". I\u0027ve been learning English recently and this example is popping often.",
+      "range": {
+        "startLine": 12140,
+        "startChar": 5,
+        "endLine": 12140,
+        "endChar": 13
+      },
+      "revId": "56b086634a5e94bf4d6c9b753d27a210a61606c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e84cbfc_0dc77655",
+        "filename": "protos/perfetto/trace/power/battery_counters.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-02T11:06:30Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 76
+      },
+      "revId": "56b086634a5e94bf4d6c9b753d27a210a61606c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
