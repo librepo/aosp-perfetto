@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ed3979_91b44ad8",
+        "filename": "src/trace_processor/containers/nullable_vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-02T10:13:13Z",
+      "side": 1,
+      "message": "You\u0027ll want to do std::move here to ensure we move rather than copy.",
+      "range": {
+        "startLine": 129,
+        "startChar": 47,
+        "endLine": 129,
+        "endChar": 52
+      },
+      "revId": "2e44eb24a451bf2e7f928f0581546d8ad4a09222",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
