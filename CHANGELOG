@@ -11,6 +11,21 @@ Unreleased:
       tracing service.
 
 
+v41.0 - 2023-01-02:
+  Tracing service and probes:
+    * Added support for ADB_SERVER_SOCKET in the websocket bridge.
+    * Fixed long-standing issue with last emitted TracePacket not being included
+      in the trace.
+  SDK:
+    * Fixed long-standing issue with last emitted TracePacket not being included
+      in the trace.
+  Trace Processor:
+    * Added capability to control trace processor using stdin/stdout when using
+      shell binary. This acts as a simpler alternative to the existing HTTP
+      control API.
+    * Fixed multiple edge-case issues in RestoreInitialTables.
+
+
 v40.0 - 2023-12-04:
   Tracing service and probes:
     * Added support for collecting battery voltage from the Android Power HAL.
