@@ -41,3 +41,51 @@ class PreludeSlices(TestSuite):
         "Slice 2","Slice 3",0
         "Slice 3","Slice 4",0
         """))
+
+  def test_interval_intersect_identical_slice(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        CREATE OR REPLACE PERFETTO TABLE A AS
+        SELECT 0 AS id, 10 AS ts, 3 AS dur;
+        CREATE OR REPLACE PERFETTO TABLE B AS
+        SELECT 1 AS id, 10 AS ts, 3 AS dur;
+
+        SELECT * FROM interval_intersect!(A, B)
+      """,
+        out=Csv("""
+        "ts","dur","right_id","left_id"
+        10,3,1,0
+        """))
+
+  def test_interval_intersect_longer_top_slice(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        CREATE OR REPLACE PERFETTO TABLE A AS
+        SELECT 0 AS id, 10 AS ts, 5 AS dur;
+        CREATE OR REPLACE PERFETTO TABLE B AS
+        SELECT 1 AS id, 10 AS ts, 3 AS dur;
+
+        SELECT * FROM interval_intersect!(A, B)
+      """,
+        out=Csv("""
+        "ts","dur","right_id","left_id"
+        10,3,1,0
+        """))
+
+  def test_interval_intersect_longer_bottom_slice(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        CREATE OR REPLACE PERFETTO TABLE A AS
+        SELECT 0 AS id, 10 AS ts, 3 AS dur;
+        CREATE OR REPLACE PERFETTO TABLE B AS
+        SELECT 1 AS id, 10 AS ts, 5 AS dur;
+
+        SELECT * FROM interval_intersect!(A, B)
+      """,
+        out=Csv("""
+        "ts","dur","right_id","left_id"
+        10,3,1,0
+        """))
