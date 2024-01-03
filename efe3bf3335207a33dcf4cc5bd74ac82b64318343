@@ -86,6 +86,30 @@
       },
       "revId": "efe3bf3335207a33dcf4cc5bd74ac82b64318343",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91d0d4f0_0b0cf508",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-01-03T16:37:05Z",
+      "side": 1,
+      "message": "ah wonderful, will still be good to confirm how this looks in the UI based on the trace, but this should be fine then.",
+      "parentUuid": "a042cda5_dd6f5b8a",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 72
+      },
+      "revId": "efe3bf3335207a33dcf4cc5bd74ac82b64318343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
