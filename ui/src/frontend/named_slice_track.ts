@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Duration} from '../base/time';
 import {Actions} from '../common/actions';
 import {
   getColorForSlice,
@@ -63,8 +64,16 @@ export abstract class NamedSliceTrack<
   }
 
   onSliceOver(args: OnSliceOverArgs<T['slice']>) {
-    const name = args.slice.title;
-    args.tooltip = [name];
+    const {title, dur} = args.slice;
+    let duration;
+    if (dur === -1n) {
+      duration = '(Incomplete)';
+    } else if (dur === 0n) {
+      duration = '(Instant)';
+    } else {
+      duration = Duration.humanise(dur);
+    }
+    args.tooltip = [`${title} - ${duration}`];
   }
 
   onSliceClick(args: OnSliceClickArgs<T['slice']>) {
