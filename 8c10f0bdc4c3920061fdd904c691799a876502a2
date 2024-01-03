@@ -16,6 +16,23 @@
       "message": "Sorry, this slipped past me. LGTM, and thanks for the patch.",
       "revId": "8c10f0bdc4c3920061fdd904c691799a876502a2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bb0634c_8b241431",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-01-03T19:48:11Z",
+      "side": 1,
+      "message": "As an external contributor I don\u0027t believe I have permission to submit CL on my own. Can you help merge this? Thanks!",
+      "revId": "8c10f0bdc4c3920061fdd904c691799a876502a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
