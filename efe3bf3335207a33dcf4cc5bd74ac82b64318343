@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee4a988f_feecc4fa",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-01-03T16:12:51Z",
+      "side": 1,
+      "message": "Do you have an example trace and how this looks like?\n\nRight now if I go to info: https://screenshot.googleplex.com/5e8i8wprhpeMKFT\n\nCopy and paste that (brackets included) into go/finch-hashes I get the translated format: https://screenshot.googleplex.com/4xgZnMMFd88uVJe\n\nWe should make sure this continues to work, but I think this will be in proto format and I\u0027m not sure if it will woti with go/finch-hashes",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 72
+      },
+      "revId": "efe3bf3335207a33dcf4cc5bd74ac82b64318343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
