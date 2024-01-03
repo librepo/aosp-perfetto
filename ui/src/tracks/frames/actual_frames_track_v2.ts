@@ -30,12 +30,31 @@ const LIGHT_GREEN =
     makeColorScheme(new HSLColor('#C0D588'));           // Light Green 500
 const PINK = makeColorScheme(new HSLColor('#F515E0'));  // Pink 500
 
+const PARTIAL_BLUE =
+    makeColorScheme(new HSLColor('#03A9F4').lighten(20, 60).saturate(
+        15));  // Blue 500 variation
+const PARTIAL_GREEN =
+    makeColorScheme(new HSLColor('#4CAF50').lighten(20, 60).saturate(
+        25));  // Green 500 variation
+const PARTIAL_YELLOW =
+    makeColorScheme(new HSLColor('#FFEB3B').lighten(20, 60).saturate(
+        15));  // Yellow 500 variation
+const PARTIAL_RED = makeColorScheme(
+    new HSLColor('#FF5722').lighten(20, 60).saturate(15));  // Red 500 variation
+const PARTIAL_LIGHT_GREEN =
+    makeColorScheme(new HSLColor('#C0D588').lighten(20, 60).saturate(
+        15));  // Light Green 500 variation
+const PARTIAL_PINK =
+    makeColorScheme(new HSLColor('#F515E0').lighten(20, 60).saturate(
+        15));  // Pink 500 variation
+
 export const ACTUAL_FRAME_ROW = {
   // Base columns (tsq, ts, dur, id, depth).
   ...NAMED_ROW,
 
-  // Chrome-specific columns.
+  // Jank-specific columns.
   jankTag: STR_NULL,
+  jankSeverityType: STR_NULL,
 };
 export type ActualFrameRow = typeof ACTUAL_FRAME_ROW;
 
@@ -67,7 +86,8 @@ export class ActualFramesTrack extends NamedSliceTrack<ActualFrameTrackTypes> {
         s.layout_depth as depth,
         s.name as name,
         s.id as id,
-        afs.jank_tag as jankTag
+        afs.jank_tag as jankTag,
+        afs.jank_severity_type as jankSeverityType
       from experimental_slice_layout s
       join actual_frame_timeline_slice afs using(id)
       where
@@ -77,24 +97,46 @@ export class ActualFramesTrack extends NamedSliceTrack<ActualFrameTrackTypes> {
 
   rowToSlice(row: ActualFrameRow): Slice {
     const baseSlice = super.rowToSlice(row);
-    return {...baseSlice, colorScheme: getColorSchemeForJank(row.jankTag)};
+    return {
+      ...baseSlice,
+      colorScheme: getColorSchemeForJank(row.jankTag, row.jankSeverityType),
+    };
   }
 }
 
-function getColorSchemeForJank(jankTag: string|null): ColorScheme {
-  switch (jankTag) {
-    case 'Self Jank':
-      return RED;
-    case 'Other Jank':
-      return YELLOW;
-    case 'Dropped Frame':
-      return BLUE;
-    case 'Buffer Stuffing':
-    case 'SurfaceFlinger Stuffing':
-      return LIGHT_GREEN;
-    case 'No Jank':
-      return GREEN;
-    default:
-      return PINK;
+function getColorSchemeForJank(
+    jankTag: string|null, jankSeverityType: string|null): ColorScheme {
+  if (jankSeverityType == 'Partial') {
+    switch (jankTag) {
+      case 'Self Jank':
+        return PARTIAL_RED;
+      case 'Other Jank':
+        return PARTIAL_YELLOW;
+      case 'Dropped Frame':
+        return PARTIAL_BLUE;
+      case 'Buffer Stuffing':
+      case 'SurfaceFlinger Stuffing':
+        return PARTIAL_LIGHT_GREEN;
+      case 'No Jank':
+        return PARTIAL_GREEN;
+      default:
+        return PARTIAL_PINK;
+    }
+  } else {
+    switch (jankTag) {
+      case 'Self Jank':
+        return RED;
+      case 'Other Jank':
+        return YELLOW;
+      case 'Dropped Frame':
+        return BLUE;
+      case 'Buffer Stuffing':
+      case 'SurfaceFlinger Stuffing':
+        return LIGHT_GREEN;
+      case 'No Jank':
+        return GREEN;
+      default:
+        return PINK;
+    }
   }
 }
