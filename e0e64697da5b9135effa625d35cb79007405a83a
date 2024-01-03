@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7278234_a65ba7ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-01-03T12:57:27Z",
+      "side": 1,
+      "message": "Looking at the cl, it seems like the critical path has some of the functionality you are trying to expose, maybe it\u0027s better to build on that?\n\nCan chat offline on what you are trying to solve",
+      "revId": "e0e64697da5b9135effa625d35cb79007405a83a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
