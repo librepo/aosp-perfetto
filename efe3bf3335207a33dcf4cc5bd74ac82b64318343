@@ -62,6 +62,30 @@
       },
       "revId": "efe3bf3335207a33dcf4cc5bd74ac82b64318343",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a042cda5_dd6f5b8a",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-01-03T16:31:23Z",
+      "side": 1,
+      "message": "I will need to double check exactly, but on an initial test of the go/finch-hashes, the UI appears to be able to handle proto format (preserves the text format, but replaces the hashes) - one of my local traces produced the following list of study/groups - https://paste.googleplex.com/6272577826193408#. Putting this text in exactly appears to render with formatting preserved - https://screenshot.googleplex.com/3UzBkRfRbSGZ9wo",
+      "parentUuid": "ee4a988f_feecc4fa",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 72
+      },
+      "revId": "efe3bf3335207a33dcf4cc5bd74ac82b64318343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
