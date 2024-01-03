@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2206aa2_943463df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1960604
+      },
+      "writtenOn": "2024-01-03T00:46:36Z",
+      "side": 1,
+      "message": "Steve I tried to refactor with Predefined ColorScheme constants instead. Please let me know what you think. Thanks!",
+      "revId": "8130e053ed5426eedd37f4fc7fbffa36d93a8234",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
