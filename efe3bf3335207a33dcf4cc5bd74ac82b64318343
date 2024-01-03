@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ec65d22_cd717b0a",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 5320,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-01-03T16:24:53Z",
+      "side": 1,
+      "message": "Should this be \"name\" because that is what it is in ActiveGroupId?",
+      "range": {
+        "startLine": 5320,
+        "startChar": 20,
+        "endLine": 5320,
+        "endChar": 25
+      },
+      "revId": "efe3bf3335207a33dcf4cc5bd74ac82b64318343",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee4a988f_feecc4fa",
         "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
         "patchSetId": 5
