@@ -261,21 +261,6 @@ class ChromeSlicesPlugin implements Plugin {
         kind: 'Slices',
       });
 
-      ctx.registerStaticTrack({
-        uri: `perfetto.ChromeSlices#${trackId}`,
-        displayName,
-        trackIds: [trackId],
-        kind: SLICE_TRACK_KIND,
-        track: ({trackKey}) => {
-          return new ChromeSliceTrack(
-              engine,
-              maxDepth,
-              trackKey,
-              trackId,
-          );
-        },
-      });
-
       // trackIds can only be registered by one track at a time.
       // TODO(hjd): Move trackIds to only be on V2.
       ctx.registerStaticTrack({

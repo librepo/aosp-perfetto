@@ -26,7 +26,6 @@ import {
   STR_NULL,
 } from '../../trace_processor/query_result';
 
-import {AsyncSliceTrack} from './async_slice_track';
 import {AsyncSliceTrackV2} from './async_slice_track_v2';
 
 export const ASYNC_SLICE_TRACK_KIND = 'AsyncSliceTrack';
@@ -113,21 +112,6 @@ class AsyncSlicePlugin implements Plugin {
       // }
 
       ctx.registerStaticTrack({
-        uri: `perfetto.AsyncSlices#${rawName}`,
-        displayName,
-        trackIds,
-        kind: ASYNC_SLICE_TRACK_KIND,
-        track: ({trackKey}) => {
-          return new AsyncSliceTrack(
-              engine,
-              maxDepth,
-              trackKey,
-              trackIds,
-          );
-        },
-      });
-
-      ctx.registerStaticTrack({
         uri: `perfetto.AsyncSlices#${rawName}.v2`,
         displayName,
         trackIds,
@@ -193,21 +177,6 @@ class AsyncSlicePlugin implements Plugin {
       const kind = ASYNC_SLICE_TRACK_KIND;
       const displayName =
           getTrackName({name: trackName, upid, pid, processName, kind});
-
-      ctx.registerStaticTrack({
-        uri: `perfetto.AsyncSlices#process.${pid}${rawTrackIds}`,
-        displayName,
-        trackIds,
-        kind: ASYNC_SLICE_TRACK_KIND,
-        track: ({trackKey}) => {
-          return new AsyncSliceTrack(
-              ctx.engine,
-              maxDepth,
-              trackKey,
-              trackIds,
-          );
-        },
-      });
 
       ctx.registerStaticTrack({
         uri: `perfetto.AsyncSlices#process.${pid}${rawTrackIds}.v2`,
@@ -283,21 +252,6 @@ class AsyncSlicePlugin implements Plugin {
         userName,
         kind,
         uidTrack: true,
-      });
-
-      ctx.registerStaticTrack({
-        uri: `perfetto.AsyncSlices#${rawName}.${uid}`,
-        displayName,
-        trackIds,
-        kind: ASYNC_SLICE_TRACK_KIND,
-        track: ({trackKey}) => {
-          return new AsyncSliceTrack(
-              engine,
-              maxDepth,
-              trackKey,
-              trackIds,
-          );
-        },
       });
 
       ctx.registerStaticTrack({

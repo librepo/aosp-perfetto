@@ -26,11 +26,9 @@ import {
   STR_NULL,
 } from '../../trace_processor/query_result';
 
-import {ActualFramesTrack} from './actual_frames_track';
 import {
   ActualFramesTrack as ActualFramesTrackV2,
 } from './actual_frames_track_v2';
-import {ExpectedFramesTrack} from './expected_frames_track';
 import {
   ExpectedFramesTrack as ExpectedFramesTrackV2,
 } from './expected_frames_track_v2';
@@ -95,21 +93,6 @@ class FramesPlugin implements Plugin {
 
       const displayName = getTrackName(
           {name: trackName, upid, pid, processName, kind: 'ExpectedFrames'});
-
-      ctx.registerStaticTrack({
-        uri: `perfetto.ExpectedFrames#${upid}`,
-        displayName,
-        trackIds,
-        kind: EXPECTED_FRAMES_SLICE_TRACK_KIND,
-        track: ({trackKey}) => {
-          return new ExpectedFramesTrack(
-              engine,
-              maxDepth,
-              trackKey,
-              trackIds,
-          );
-        },
-      });
 
       ctx.registerStaticTrack({
         uri: `perfetto.ExpectedFrames#${upid}.v2`,
@@ -177,21 +160,6 @@ class FramesPlugin implements Plugin {
       const kind = 'ActualFrames';
       const displayName =
           getTrackName({name: trackName, upid, pid, processName, kind});
-
-      ctx.registerStaticTrack({
-        uri: `perfetto.ActualFrames#${upid}`,
-        displayName,
-        trackIds,
-        kind: ACTUAL_FRAMES_SLICE_TRACK_KIND,
-        track: ({trackKey}) => {
-          return new ActualFramesTrack(
-              engine,
-              maxDepth,
-              trackKey,
-              trackIds,
-          );
-        },
-      });
 
       ctx.registerStaticTrack({
         uri: `perfetto.ActualFrames#${upid}.v2`,
