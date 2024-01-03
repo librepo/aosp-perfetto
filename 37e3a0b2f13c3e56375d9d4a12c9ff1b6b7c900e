@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0279c404_98bdf1de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-03T18:19:08Z",
+      "side": 1,
+      "message": "Interesting.\n\nWe looked at message_arena.h and we realized that MessageArena doesn\u0027t know when the root packet is finalize.\n\nAn alternative would be to put that into message.h protozero::Message. I\u0027ll try to send an alternative implementation that does that.",
+      "parentUuid": "db749de4_69ee02c6",
+      "revId": "37e3a0b2f13c3e56375d9d4a12c9ff1b6b7c900e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7c134441_f334bc9f",
         "filename": "include/perfetto/protozero/message_handle.h",
         "patchSetId": 9
@@ -31,6 +49,30 @@
       "writtenOn": "2023-12-12T17:13:27Z",
       "side": 1,
       "message": "i\u0027d move it to the top level (and then call it MessageFinalizer or MessageFinalizationListener).\n\nRecently got burned by nested classes like this because they can\u0027t be fwd declared",
+      "range": {
+        "startLine": 43,
+        "startChar": 8,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "37e3a0b2f13c3e56375d9d4a12c9ff1b6b7c900e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0ec7712_4bd7131f",
+        "filename": "include/perfetto/protozero/message_handle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-03T18:19:08Z",
+      "side": 1,
+      "message": "Good idea, done, thanks!",
+      "parentUuid": "7c134441_f334bc9f",
       "range": {
         "startLine": 43,
         "startChar": 8,
@@ -54,6 +96,30 @@
       "writtenOn": "2023-12-12T17:13:27Z",
       "side": 1,
       "message": "use protozero/virtual_destructors.cc for this",
+      "range": {
+        "startLine": 21,
+        "startChar": 42,
+        "endLine": 21,
+        "endChar": 62
+      },
+      "revId": "37e3a0b2f13c3e56375d9d4a12c9ff1b6b7c900e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e45802_a23cbd6f",
+        "filename": "src/protozero/message_handle.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-03T18:19:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60e305bc_54e59295",
       "range": {
         "startLine": 21,
         "startChar": 42,
