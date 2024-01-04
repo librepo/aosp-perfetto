@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "565c9d45_bedfa18c",
+        "filename": "src/trace_processor/db/storage/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-04T14:05:03Z",
+      "side": 1,
+      "message": "Usually you\u0027d put standalone functions like this for testing in separate files.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "ebdb3e703587ceb97c386e9b5f81b44fdd5bca44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
