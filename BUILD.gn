@@ -100,7 +100,11 @@ if (enable_perfetto_unittests) {
       additional_manifest_fragments =
           [ "//build/config/fuchsia/test/network.shard.test-cml" ]
     }
-    deps = perfetto_unittests_targets
+
+    # TODO(vaage): Trying to make "trace_redaction:unittests" its own target
+    #   results in linker failures in the tests. This is just a work around to
+    #   keep development velocity up.
+    deps = perfetto_unittests_targets + [ "//src/trace_redaction:unittests" ]
   }
   all_targets += [ ":perfetto_unittests" ]
 }
