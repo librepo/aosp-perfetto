@@ -52,6 +52,24 @@
       "parentUuid": "96e20cf2_06b801c8",
       "revId": "adf8ba7947cfd8632dcdbc44dcb16e56137dd623",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d561d5d_0913f40e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1941375
+      },
+      "writtenOn": "2024-01-04T14:35:03Z",
+      "side": 1,
+      "message": "CI passed after rebase, submitting now, thanks!",
+      "parentUuid": "9c74e2c4_669917ee",
+      "revId": "adf8ba7947cfd8632dcdbc44dcb16e56137dd623",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
