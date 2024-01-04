@@ -22,6 +22,30 @@
       },
       "revId": "ebdb3e703587ceb97c386e9b5f81b44fdd5bca44",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ac4f98f_cc38fa83",
+        "filename": "src/trace_processor/db/storage/utils.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-04T15:55:40Z",
+      "side": 1,
+      "message": "It\u0027s only one function. If it grows I\u0027d do it another cl",
+      "parentUuid": "565c9d45_bedfa18c",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "ebdb3e703587ceb97c386e9b5f81b44fdd5bca44",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
