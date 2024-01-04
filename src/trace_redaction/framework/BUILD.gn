@@ -17,6 +17,7 @@ source_set("primitive") {
   deps = [
     "//gn:default_deps",
     "//include/perfetto/base",
+    "//protos/perfetto/trace:lite",
     "//protos/perfetto/trace_processor:zero",
     "//src/trace_redaction/framework:context",
   ]
@@ -24,5 +25,9 @@ source_set("primitive") {
 
 source_set("context") {
   sources = [ "context.h" ]
-  deps = [ "//gn:default_deps" ]
+  deps = [
+    "//gn:default_deps",
+    "//protos/perfetto/trace:lite",
+    "//src/trace_redaction/components:package_info",
+  ]
 }

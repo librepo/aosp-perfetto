@@ -17,9 +17,9 @@
 #ifndef SRC_TRACE_REDACTION_FRAMEWORK_PRIMITIVE_H_
 #define SRC_TRACE_REDACTION_FRAMEWORK_PRIMITIVE_H_
 
-#include "context.h"
 #include "include/perfetto/base/status.h"
 #include "protos/perfetto/trace/trace.gen.h"
+#include "src/trace_redaction/framework/context.h"
 
 namespace perfetto::trace_redaction {
 

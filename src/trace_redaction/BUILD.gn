@@ -17,18 +17,18 @@ import("//gn/test.gni")
 source_set("lib") {
   sources = [ "trace_redaction.cc" ]
   deps = [
+    "framework:context",
+    "framework:primitive",
+    "primitives/find_package_info:primitive",
     "//gn:default_deps",
     "//include/perfetto/base",
     "//include/perfetto/trace_processor",
+    "//protos/perfetto/trace:lite",
     "//protos/perfetto/trace_processor:zero",
-    "//src/trace_redaction/framework:context",
-    "//src/trace_redaction/framework:primitive",
   ]
 }
 
 perfetto_unittest_source_set("unittests") {
   testonly = true
-  deps = [
-    # TODO(vaage): Add component and primitive unittests targets here.
-  ]
+  deps = [ "primitives/find_package_info:unittests" ]
 }

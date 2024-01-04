@@ -17,7 +17,10 @@
 #ifndef SRC_TRACE_REDACTION_FRAMEWORK_CONTEXT_H_
 #define SRC_TRACE_REDACTION_FRAMEWORK_CONTEXT_H_
 
+#include <optional>
 #include <string>
+
+#include "src/trace_redaction/components/package_info.h"
 
 namespace perfetto::trace_redaction {
 
@@ -35,6 +38,11 @@ class Context {
    * running any primitives.
    */
   std::string package_name;
+
+  /**
+   * Package information for the package that should persist after redaction.
+   */
+  std::optional<PackageInfo> package_info;
 
   // TODO(vaage): Add additional context values here. All future values should
   //  be std::optional or std::unique_ptr so it is obvious if the value has been
