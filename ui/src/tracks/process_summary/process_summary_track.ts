@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {BigintMath} from '../../base/bigint_math';
-import {assertFalse} from '../../base/logging';
+import {assertFalse, assertTrue} from '../../base/logging';
 import {duration, Time, time} from '../../base/time';
 import {colorForTid} from '../../common/colorizer';
 import {TrackAdapter, TrackControllerAdapter} from '../../common/track_adapter';
@@ -42,6 +42,8 @@ export interface Config {
 // and no cpu scheduling.
 export class ProcessSummaryTrackController extends
     TrackControllerAdapter<Config, Data> {
+  private isSetup = false;
+
   async onSetup(): Promise<void> {
     await this.query(
         `create virtual table ${this.tableName('window')} using window;`);
@@ -74,11 +76,14 @@ export class ProcessSummaryTrackController extends
     await this.query(`create virtual table ${this.tableName('span')}
         using span_join(${processSliceView},
                         ${this.tableName('window')});`);
+
+    this.isSetup = true;
   }
 
   async onBoundsChange(start: time, end: time, resolution: duration):
       Promise<Data> {
     assertFalse(resolution === 0n, 'Resolution cannot be 0');
+    assertTrue(this.isSetup);
 
     // |resolution| is in ns/px we want # ns for 10px window:
     // Max value with 1 so we don't end up with resolution 0.
