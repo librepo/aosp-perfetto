@@ -39,6 +39,30 @@
       },
       "revId": "2218e1641026ffd3541edb473b4ba3b64ed5cd9c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2646d779_fee6a9d2",
+        "filename": "src/trace_processor/db/column_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-04T17:13:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8022398c_f0191f8a",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 3
+      },
+      "revId": "2218e1641026ffd3541edb473b4ba3b64ed5cd9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
