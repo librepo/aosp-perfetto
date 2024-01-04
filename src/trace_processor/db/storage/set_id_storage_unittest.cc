@@ -15,6 +15,8 @@
  */
 #include "src/trace_processor/db/storage/set_id_storage.h"
 
+#include "src/trace_processor/db/storage/types.h"
+#include "src/trace_processor/db/storage/utils.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
@@ -33,18 +35,7 @@ namespace {
 
 using Range = RowMap::Range;
 
-std::vector<uint32_t> ToIndexVector(RangeOrBitVector r_or_bv) {
-  RowMap rm;
-  if (r_or_bv.IsBitVector()) {
-    rm = RowMap(std::move(r_or_bv).TakeIfBitVector());
-  } else {
-    Range range = std::move(r_or_bv).TakeIfRange();
-    rm = RowMap(range.start, range.end);
-  }
-  return rm.GetAllIndices();
-}
-
-TEST(SetIdStorageUnittest, InvalidSearchConstraints) {
+TEST(SetIdStorage, InvalidSearchConstraints) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
   // NULL checks
@@ -100,7 +91,7 @@ TEST(SetIdStorageUnittest, InvalidSearchConstraints) {
             SearchValidationResult::kNoData);
 }
 
-TEST(SetIdStorageUnittest, SearchEqSimple) {
+TEST(SetIdStorage, SearchEqSimple) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -112,7 +103,7 @@ TEST(SetIdStorageUnittest, SearchEqSimple) {
   ASSERT_EQ(range.end, 6u);
 }
 
-TEST(SetIdStorageUnittest, SearchEqOnRangeBoundary) {
+TEST(SetIdStorage, SearchEqOnRangeBoundary) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -121,7 +112,7 @@ TEST(SetIdStorageUnittest, SearchEqOnRangeBoundary) {
   ASSERT_EQ(range.size(), 0u);
 }
 
-TEST(SetIdStorageUnittest, SearchEqOutsideRange) {
+TEST(SetIdStorage, SearchEqOutsideRange) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -130,7 +121,7 @@ TEST(SetIdStorageUnittest, SearchEqOutsideRange) {
   ASSERT_EQ(range.size(), 0u);
 }
 
-TEST(SetIdStorageUnittest, SearchEqTooBig) {
+TEST(SetIdStorage, SearchEqTooBig) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -139,7 +130,7 @@ TEST(SetIdStorageUnittest, SearchEqTooBig) {
   ASSERT_EQ(range.size(), 0u);
 }
 
-TEST(SetIdStorageUnittest, SearchNe) {
+TEST(SetIdStorage, SearchNe) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -148,7 +139,7 @@ TEST(SetIdStorageUnittest, SearchNe) {
   ASSERT_EQ(bv.CountSetBits(), 3u);
 }
 
-TEST(SetIdStorageUnittest, SearchLe) {
+TEST(SetIdStorage, SearchLe) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -158,7 +149,7 @@ TEST(SetIdStorageUnittest, SearchLe) {
   ASSERT_EQ(range.end, 6u);
 }
 
-TEST(SetIdStorageUnittest, SearchLt) {
+TEST(SetIdStorage, SearchLt) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -168,7 +159,7 @@ TEST(SetIdStorageUnittest, SearchLt) {
   ASSERT_EQ(range.end, 3u);
 }
 
-TEST(SetIdStorageUnittest, SearchGe) {
+TEST(SetIdStorage, SearchGe) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -178,7 +169,7 @@ TEST(SetIdStorageUnittest, SearchGe) {
   ASSERT_EQ(range.end, 10u);
 }
 
-TEST(SetIdStorageUnittest, SearchGt) {
+TEST(SetIdStorage, SearchGt) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
 
   SetIdStorage storage(&storage_data);
@@ -188,7 +179,7 @@ TEST(SetIdStorageUnittest, SearchGt) {
   ASSERT_EQ(range.end, 10u);
 }
 
-TEST(SetIdStorageUnittest, IndexSearchEqSimple) {
+TEST(SetIdStorage, IndexSearchEqSimple) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
 
@@ -206,7 +197,7 @@ TEST(SetIdStorageUnittest, IndexSearchEqSimple) {
   ASSERT_TRUE(bv.IsSet(7));
 }
 
-TEST(SetIdStorageUnittest, IndexSearchEqTooBig) {
+TEST(SetIdStorage, IndexSearchEqTooBig) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
 
@@ -221,7 +212,7 @@ TEST(SetIdStorageUnittest, IndexSearchEqTooBig) {
   ASSERT_EQ(bv.CountSetBits(), 0u);
 }
 
-TEST(SetIdStorageUnittest, IndexSearchNe) {
+TEST(SetIdStorage, IndexSearchNe) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
 
@@ -236,7 +227,7 @@ TEST(SetIdStorageUnittest, IndexSearchNe) {
   ASSERT_EQ(bv.CountSetBits(), 5u);
 }
 
-TEST(SetIdStorageUnittest, IndexSearchLe) {
+TEST(SetIdStorage, IndexSearchLe) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
 
@@ -251,7 +242,7 @@ TEST(SetIdStorageUnittest, IndexSearchLe) {
   ASSERT_EQ(bv.CountSetBits(), 5u);
 }
 
-TEST(SetIdStorageUnittest, IndexSearchLt) {
+TEST(SetIdStorage, IndexSearchLt) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
 
@@ -266,7 +257,7 @@ TEST(SetIdStorageUnittest, IndexSearchLt) {
   ASSERT_EQ(bv.CountSetBits(), 2u);
 }
 
-TEST(SetIdStorageUnittest, IndexSearchGe) {
+TEST(SetIdStorage, IndexSearchGe) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
 
@@ -281,7 +272,7 @@ TEST(SetIdStorageUnittest, IndexSearchGe) {
   ASSERT_EQ(bv.CountSetBits(), 3u);
 }
 
-TEST(SetIdStorageUnittest, IndexSearchGt) {
+TEST(SetIdStorage, IndexSearchGt) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
 
@@ -296,28 +287,51 @@ TEST(SetIdStorageUnittest, IndexSearchGt) {
   ASSERT_EQ(bv.CountSetBits(), 2u);
 }
 
-TEST(SetIdStorageUnittest, SearchWithIdAsDoubleSimple) {
+TEST(SetIdStorage, SearchWithIdAsSimpleDoubleIsInt) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
   SqlValue double_val = SqlValue::Double(7.0);
   SqlValue long_val = SqlValue::Long(7);
   Range range(1, 9);
 
-  ASSERT_EQ(ToIndexVector(storage.Search(FilterOp::kEq, double_val, range)),
-            ToIndexVector(storage.Search(FilterOp::kEq, long_val, range)));
-  ASSERT_EQ(ToIndexVector(storage.Search(FilterOp::kNe, double_val, range)),
-            ToIndexVector(storage.Search(FilterOp::kNe, long_val, range)));
-  ASSERT_EQ(ToIndexVector(storage.Search(FilterOp::kLe, double_val, range)),
-            ToIndexVector(storage.Search(FilterOp::kLe, long_val, range)));
-  ASSERT_EQ(ToIndexVector(storage.Search(FilterOp::kLt, double_val, range)),
-            ToIndexVector(storage.Search(FilterOp::kLt, long_val, range)));
-  ASSERT_EQ(ToIndexVector(storage.Search(FilterOp::kGe, double_val, range)),
-            ToIndexVector(storage.Search(FilterOp::kGe, long_val, range)));
-  ASSERT_EQ(ToIndexVector(storage.Search(FilterOp::kGt, double_val, range)),
-            ToIndexVector(storage.Search(FilterOp::kGt, long_val, range)));
+  FilterOp op = FilterOp::kEq;
+  auto double_res = storage.Search(op, double_val, range);
+  auto int_res = storage.Search(op, long_val, range);
+  ASSERT_EQ(utils::ToIndexVectorForTests(double_res),
+            utils::ToIndexVectorForTests(int_res));
+
+  op = FilterOp::kNe;
+  double_res = storage.Search(op, double_val, range);
+  int_res = storage.Search(op, long_val, range);
+  ASSERT_EQ(utils::ToIndexVectorForTests(double_res),
+            utils::ToIndexVectorForTests(int_res));
+
+  op = FilterOp::kLe;
+  double_res = storage.Search(op, double_val, range);
+  int_res = storage.Search(op, long_val, range);
+  ASSERT_EQ(utils::ToIndexVectorForTests(double_res),
+            utils::ToIndexVectorForTests(int_res));
+
+  op = FilterOp::kLt;
+  double_res = storage.Search(op, double_val, range);
+  int_res = storage.Search(op, long_val, range);
+  ASSERT_EQ(utils::ToIndexVectorForTests(double_res),
+            utils::ToIndexVectorForTests(int_res));
+
+  op = FilterOp::kGe;
+  double_res = storage.Search(op, double_val, range);
+  int_res = storage.Search(op, long_val, range);
+  ASSERT_EQ(utils::ToIndexVectorForTests(double_res),
+            utils::ToIndexVectorForTests(int_res));
+
+  op = FilterOp::kGt;
+  double_res = storage.Search(op, double_val, range);
+  int_res = storage.Search(op, long_val, range);
+  ASSERT_EQ(utils::ToIndexVectorForTests(double_res),
+            utils::ToIndexVectorForTests(int_res));
 }
 
-TEST(SetIdStorageUnittest, SearchWithIdAsDouble) {
+TEST(SetIdStorage, SearchWithIdAsDouble) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
   SqlValue val = SqlValue::Double(7.5);
