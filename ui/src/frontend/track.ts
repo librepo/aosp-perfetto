@@ -35,11 +35,11 @@ export abstract class TrackBase implements Track {
     this.engine = args.engine;
   }
 
-  onCreate(_ctx: TrackContext) {}
+  async onCreate(_ctx: TrackContext): Promise<void> {}
 
   // Last call the track will receive. Called just before the last reference to
   // this object is removed.
-  onDestroy() {}
+  async onDestroy(): Promise<void> {}
 
   protected abstract renderCanvas(
       ctx: CanvasRenderingContext2D, size: PanelSize): void;
