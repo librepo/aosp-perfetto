@@ -28,11 +28,11 @@ namespace perfetto {
 namespace trace_processor {
 namespace storage {
 
-// Storage which introduces the layer of nullability. Specifically, spreads out
+// Overlay which introduces the layer of nullability. Specifically, spreads out
 // the storage with nulls using a BitVector.
-class NullStorage : public Storage {
+class NullOverlay : public Storage {
  public:
-  NullStorage(std::unique_ptr<Storage> storage, const BitVector* non_null);
+  NullOverlay(std::unique_ptr<Storage> storage, const BitVector* non_null);
 
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;

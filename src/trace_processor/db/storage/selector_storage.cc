@@ -27,17 +27,17 @@ namespace storage {
 
 using Range = RowMap::Range;
 
-SelectorStorage::SelectorStorage(std::unique_ptr<Storage> inner,
+SelectorOverlay::SelectorOverlay(std::unique_ptr<Storage> inner,
                                  const BitVector* selector)
     : inner_(std::move(inner)), selector_(selector) {}
 
-SearchValidationResult SelectorStorage::ValidateSearchConstraints(
+SearchValidationResult SelectorOverlay::ValidateSearchConstraints(
     SqlValue sql_val,
     FilterOp op) const {
   return inner_->ValidateSearchConstraints(sql_val, op);
 }
 
-RangeOrBitVector SelectorStorage::Search(FilterOp op,
+RangeOrBitVector SelectorOverlay::Search(FilterOp op,
                                          SqlValue sql_val,
                                          RowMap::Range in) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "SelectorStorage::Search");
@@ -68,7 +68,7 @@ RangeOrBitVector SelectorStorage::Search(FilterOp op,
   return RangeOrBitVector(std::move(res).Build());
 }
 
-RangeOrBitVector SelectorStorage::IndexSearch(FilterOp op,
+RangeOrBitVector SelectorOverlay::IndexSearch(FilterOp op,
                                               SqlValue sql_val,
                                               uint32_t* indices,
                                               uint32_t indices_size,
@@ -90,17 +90,17 @@ RangeOrBitVector SelectorStorage::IndexSearch(FilterOp op,
                              static_cast<uint32_t>(storage_iv.size()), sorted);
 }
 
-void SelectorStorage::StableSort(uint32_t*, uint32_t) const {
+void SelectorOverlay::StableSort(uint32_t*, uint32_t) const {
   // TODO(b/307482437): Implement.
   PERFETTO_FATAL("Not implemented");
 }
 
-void SelectorStorage::Sort(uint32_t*, uint32_t) const {
+void SelectorOverlay::Sort(uint32_t*, uint32_t) const {
   // TODO(b/307482437): Implement.
   PERFETTO_FATAL("Not implemented");
 }
 
-void SelectorStorage::Serialize(StorageProto* storage) const {
+void SelectorOverlay::Serialize(StorageProto* storage) const {
   auto* selector_storage = storage->set_selector_storage();
   inner_->Serialize(selector_storage->set_storage());
   selector_->Serialize(selector_storage->set_bit_vector());

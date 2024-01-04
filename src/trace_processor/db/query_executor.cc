@@ -256,19 +256,19 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
       // with Id::Null().
       PERFETTO_CHECK(col.col_type() != ColumnType::kString);
       if (col.IsDense()) {
-        storage = std::make_unique<storage::DenseNullStorage>(
+        storage = std::make_unique<storage::DenseNullOverlay>(
             std::move(storage), col.storage_base().bv());
       } else {
-        storage = std::make_unique<storage::NullStorage>(
+        storage = std::make_unique<storage::NullOverlay>(
             std::move(storage), col.storage_base().bv());
       }
     }
     if (col.overlay().row_map().IsIndexVector()) {
-      storage = std::make_unique<storage::ArrangementStorage>(
+      storage = std::make_unique<storage::ArrangementOverlay>(
           std::move(storage), col.overlay().row_map().GetIfIndexVector());
     }
     if (col.overlay().row_map().IsBitVector()) {
-      storage = std::make_unique<storage::SelectorStorage>(
+      storage = std::make_unique<storage::SelectorOverlay>(
           std::move(storage), col.overlay().row_map().GetIfBitVector());
     }
     uint32_t pre_count = rm.size();

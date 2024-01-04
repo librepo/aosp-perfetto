@@ -27,9 +27,9 @@ namespace storage {
 // Storage which "selects" specific rows from an underlying storage using a
 // BitVector. See ArrangementStorage for a more generic class which allows
 // duplication and rearragement but is less performant.
-class SelectorStorage : public Storage {
+class SelectorOverlay : public Storage {
  public:
-  SelectorStorage(std::unique_ptr<Storage> storage, const BitVector* non_null);
+  SelectorOverlay(std::unique_ptr<Storage> storage, const BitVector* non_null);
 
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;

@@ -27,9 +27,9 @@ namespace storage {
 // Storage responsible for rearranging the elements of another Storage. It deals
 // with duplicates, permutations and selection; for selection only, it's more
 // efficient to use `SelectorStorage`.
-class ArrangementStorage : public Storage {
+class ArrangementOverlay : public Storage {
  public:
-  explicit ArrangementStorage(std::unique_ptr<Storage> inner,
+  explicit ArrangementOverlay(std::unique_ptr<Storage> inner,
                               const std::vector<uint32_t>* arrangement);
 
   SearchValidationResult ValidateSearchConstraints(SqlValue,

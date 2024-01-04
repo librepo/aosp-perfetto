@@ -28,12 +28,12 @@ namespace perfetto {
 namespace trace_processor {
 namespace storage {
 
-// Storage which introduces the layer of nullability but without changing the
-// "spacing" of the underlying storage i.e. this storage simply "masks" out
+// Overlay which introduces the layer of nullability but without changing the
+// "spacing" of the underlying storage i.e. this overlay simply "masks" out
 // rows in the underlying storage with nulls.
-class DenseNullStorage : public Storage {
+class DenseNullOverlay : public Storage {
  public:
-  DenseNullStorage(std::unique_ptr<Storage> inner, const BitVector* non_null);
+  DenseNullOverlay(std::unique_ptr<Storage> inner, const BitVector* non_null);
 
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;

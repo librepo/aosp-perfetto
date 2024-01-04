@@ -32,7 +32,7 @@ using Range = RowMap::Range;
 
 TEST(SelectorStorage, SearchAll) {
   BitVector selector{0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1};
-  SelectorStorage storage(FakeStorage::SearchAll(10), &selector);
+  SelectorOverlay storage(FakeStorage::SearchAll(10), &selector);
 
   auto res =
       storage.Search(FilterOp::kGe, SqlValue::Long(0u), RowMap::Range(1, 4));
@@ -41,7 +41,7 @@ TEST(SelectorStorage, SearchAll) {
 
 TEST(SelectorStorage, SearchNone) {
   BitVector selector{0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 1};
-  SelectorStorage storage(FakeStorage::SearchNone(10), &selector);
+  SelectorOverlay storage(FakeStorage::SearchNone(10), &selector);
 
   auto res =
       storage.Search(FilterOp::kGe, SqlValue::Long(0u), RowMap::Range(1, 4));
@@ -50,7 +50,7 @@ TEST(SelectorStorage, SearchNone) {
 
 TEST(SelectorStorage, SearchLimited) {
   BitVector selector{0, 1, 0, 1, 1, 0, 1, 1, 0, 0, 1};
-  SelectorStorage storage(FakeStorage::SearchSubset(10, Range(4, 5)),
+  SelectorOverlay storage(FakeStorage::SearchSubset(10, Range(4, 5)),
                           &selector);
 
   auto res =
@@ -60,7 +60,7 @@ TEST(SelectorStorage, SearchLimited) {
 
 TEST(SelectorStorage, SearchBitVector) {
   BitVector selector{0, 1, 1, 0, 0, 1, 1, 0};
-  SelectorStorage storage(
+  SelectorOverlay storage(
       FakeStorage::SearchSubset(8, BitVector({0, 1, 0, 1, 0, 1, 0, 0})),
       &selector);
 
@@ -70,7 +70,7 @@ TEST(SelectorStorage, SearchBitVector) {
 
 TEST(SelectorStorage, IndexSearch) {
   BitVector selector{0, 1, 1, 0, 0, 1, 1, 0};
-  SelectorStorage storage(
+  SelectorOverlay storage(
       FakeStorage::SearchSubset(8, BitVector({0, 1, 0, 1, 0, 1, 0, 0})),
       &selector);
 

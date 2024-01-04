@@ -37,9 +37,9 @@ using testing::ElementsAre;
 using IdStorage = storage::IdStorage;
 using SetIdStorage = storage::SetIdStorage;
 using StringStorage = storage::StringStorage;
-using NullStorage = storage::NullStorage;
-using ArrangementStorage = storage::ArrangementStorage;
-using SelectorStorage = storage::SelectorStorage;
+using NullStorage = storage::NullOverlay;
+using ArrangementStorage = storage::ArrangementOverlay;
+using SelectorStorage = storage::SelectorOverlay;
 
 TEST(QueryExecutor, OnlyStorageRange) {
   std::vector<int64_t> storage_data{1, 2, 3, 4, 5};
@@ -100,7 +100,7 @@ TEST(QueryExecutor, NullBounds) {
   auto numeric = std::make_unique<storage::NumericStorage<int64_t>>(
       &storage_data, ColumnType::kInt64);
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
-  storage::NullStorage storage(std::move(numeric), &bv);
+  storage::NullOverlay storage(std::move(numeric), &bv);
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
   RowMap rm(0, 10);
@@ -118,7 +118,7 @@ TEST(QueryExecutor, NullRangeIsNull) {
       &storage_data, ColumnType::kInt64);
 
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
-  storage::NullStorage storage(std::move(numeric), &bv);
+  storage::NullOverlay storage(std::move(numeric), &bv);
 
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
   RowMap rm(0, storage.size());
@@ -141,7 +141,7 @@ TEST(QueryExecutor, NullIndex) {
       &storage_data, ColumnType::kInt64);
 
   BitVector bv{1, 1, 0, 1, 1, 0, 1, 0, 0, 1};
-  storage::NullStorage storage(std::move(numeric), &bv);
+  storage::NullOverlay storage(std::move(numeric), &bv);
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(1)};
   RowMap rm(0, 10);
@@ -161,7 +161,7 @@ TEST(QueryExecutor, NullIndexIsNull) {
       &storage_data, ColumnType::kInt64);
 
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
-  storage::NullStorage storage(std::move(numeric), &bv);
+  storage::NullOverlay storage(std::move(numeric), &bv);
 
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
   RowMap rm(0, 10);
@@ -216,7 +216,7 @@ TEST(QueryExecutor, ArrangementStorageBounds) {
       &storage_data, ColumnType::kInt64);
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
-  storage::ArrangementStorage storage(std::move(numeric), &arrangement);
+  storage::ArrangementOverlay storage(std::move(numeric), &arrangement);
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
   RowMap rm(0, 5);
@@ -230,7 +230,7 @@ TEST(QueryExecutor, ArrangementStorageSubsetInputRange) {
       storage::FakeStorage::SearchSubset(5u, RowMap::Range(2u, 4u));
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
-  storage::ArrangementStorage storage(std::move(fake), &arrangement);
+  storage::ArrangementOverlay storage(std::move(fake), &arrangement);
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(0u)};
   RowMap rm(1, 3);
@@ -244,7 +244,7 @@ TEST(QueryExecutor, ArrangementStorageSubsetInputBitvector) {
       storage::FakeStorage::SearchSubset(5u, BitVector({0, 0, 1, 1, 0}));
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
-  storage::ArrangementStorage storage(std::move(fake), &arrangement);
+  storage::ArrangementOverlay storage(std::move(fake), &arrangement);
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(0u)};
   RowMap rm(1, 3);
@@ -260,7 +260,7 @@ TEST(QueryExecutor, ArrangementStorageIndex) {
       &storage_data, ColumnType::kInt64);
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
-  storage::ArrangementStorage storage(std::move(numeric), &arrangement);
+  storage::ArrangementOverlay storage(std::move(numeric), &arrangement);
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
   RowMap rm(0, 5);
@@ -290,7 +290,7 @@ TEST(QueryExecutor, SingleConstraintWithNullAndSelector) {
   // 0, 1, NULL, 2, 3, 0, NULL, NULL, 1, 2, 3, NULL
   BitVector null_bv{1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0};
   auto null =
-      std::make_unique<storage::NullStorage>(std::move(numeric), &null_bv);
+      std::make_unique<storage::NullOverlay>(std::move(numeric), &null_bv);
 
   // Final vector
   // 0, NULL, 3, NULL, 1, 3
@@ -316,7 +316,7 @@ TEST(QueryExecutor, SingleConstraintWithNullAndArrangement) {
   // 0, 1, NULL, 2, 3, 0, NULL, NULL, 1, 2, 3, NULL
   BitVector null_bv{1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0};
   auto null =
-      std::make_unique<storage::NullStorage>(std::move(numeric), &null_bv);
+      std::make_unique<storage::NullOverlay>(std::move(numeric), &null_bv);
 
   // Final vector
   // NULL, 3, NULL, NULL, 3, NULL
@@ -342,7 +342,7 @@ TEST(QueryExecutor, IsNullWithSelector) {
   // 0, 1, NULL, 2, 3, 0, NULL, NULL, 1, 2, 3, NULL
   BitVector null_bv{1, 1, 0, 1, 1, 1, 0, 0, 1, 1, 1, 0};
   auto null =
-      std::make_unique<storage::NullStorage>(std::move(numeric), &null_bv);
+      std::make_unique<storage::NullOverlay>(std::move(numeric), &null_bv);
 
   // Final vector
   // 0, NULL, 3, NULL, 1, 3
@@ -367,7 +367,7 @@ TEST(QueryExecutor, BinarySearch) {
   // Add nulls - {0, 1, NULL, NULL, 2, 3, NULL, NULL, 4, 5, 6, NULL}
   BitVector null_bv{1, 1, 0, 0, 1, 1, 0, 0, 1, 1, 1, 0};
   auto null =
-      std::make_unique<storage::NullStorage>(std::move(numeric), &null_bv);
+      std::make_unique<storage::NullOverlay>(std::move(numeric), &null_bv);
 
   // Final vector {1, NULL, 3, NULL, 5, NULL}.
   BitVector selector_bv{0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1};
@@ -395,7 +395,7 @@ TEST(QueryExecutor, BinarySearchIsNull) {
 
   // Add nulls, final vector {NULL, NULL, NULL 0, 1, 3, 4, 6, 7}.
   BitVector null_bv{0, 0, 0, 1, 1, 1, 1, 1, 1};
-  storage::NullStorage storage(std::move(selector), &null_bv);
+  storage::NullOverlay storage(std::move(selector), &null_bv);
 
   // Filter.
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
@@ -419,7 +419,7 @@ TEST(QueryExecutor, SetIdStorage) {
 
   // Add nulls - vector (size 10) {NULL, 0, 3, NULL, 3, 6, NULL, 9, 9, NULL}.
   BitVector null_bv{0, 1, 1, 0, 1, 1, 0, 1, 1, 0};
-  storage::NullStorage storage(std::move(selector), &null_bv);
+  storage::NullOverlay storage(std::move(selector), &null_bv);
 
   // Filter.
   Constraint c{0, FilterOp::kIsNull, SqlValue()};

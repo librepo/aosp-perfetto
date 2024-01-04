@@ -33,7 +33,7 @@ using Range = RowMap::Range;
 
 TEST(ArrangementStorage, SearchAll) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
-  ArrangementStorage storage(FakeStorage::SearchAll(5), &arrangement);
+  ArrangementOverlay storage(FakeStorage::SearchAll(5), &arrangement);
 
   auto res =
       storage.Search(FilterOp::kGe, SqlValue::Long(0u), RowMap::Range(2, 4));
@@ -42,7 +42,7 @@ TEST(ArrangementStorage, SearchAll) {
 
 TEST(ArrangementStorage, SearchNone) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
-  ArrangementStorage storage(FakeStorage::SearchNone(5), &arrangement);
+  ArrangementOverlay storage(FakeStorage::SearchNone(5), &arrangement);
 
   auto res =
       storage.Search(FilterOp::kGe, SqlValue::Long(0u), RowMap::Range(2, 4));
@@ -51,7 +51,7 @@ TEST(ArrangementStorage, SearchNone) {
 
 TEST(ArrangementStorage, DISABLED_SearchLimited) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
-  ArrangementStorage storage(FakeStorage::SearchSubset(5, Range(4, 5)),
+  ArrangementOverlay storage(FakeStorage::SearchSubset(5, Range(4, 5)),
                              &arrangement);
 
   auto res = storage.Search(FilterOp::kGe, SqlValue::Long(0u), Range(2, 7));
@@ -60,7 +60,7 @@ TEST(ArrangementStorage, DISABLED_SearchLimited) {
 
 TEST(ArrangementStorage, SearchBitVector) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
-  ArrangementStorage storage(
+  ArrangementOverlay storage(
       FakeStorage::SearchSubset(5, BitVector({0, 1, 0, 1, 0})), &arrangement);
 
   // Table bv:
@@ -71,7 +71,7 @@ TEST(ArrangementStorage, SearchBitVector) {
 
 TEST(ArrangementStorage, IndexSearch) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
-  ArrangementStorage storage(
+  ArrangementOverlay storage(
       FakeStorage::SearchSubset(5, BitVector({0, 1, 0, 1, 0})), &arrangement);
 
   std::vector<uint32_t> table_idx{7u, 1u, 3u};
