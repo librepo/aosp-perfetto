@@ -1135,6 +1135,14 @@ export const StateActions = {
     state.logFilteringCriteria.hideNonMatching =
         !state.logFilteringCriteria.hideNonMatching;
   },
+
+  setTrackFilterTerm(state: StateDraft, args: {filterTerm: string}) {
+    state.trackFilterTerm = args.filterTerm;
+  },
+
+  clearTrackFilterTerm(state: StateDraft, _: {}) {
+    state.trackFilterTerm = '';
+  },
 };
 
 // When we are on the frontend side, we don't really want to execute the
