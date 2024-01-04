@@ -73,10 +73,10 @@ class ColumnStorage final : public ColumnStorageBase {
 
   // Create non-null storage from nullable storage without nulls.
   static ColumnStorage<T> CreateFromAssertNonNull(
-      ColumnStorage<std::optional<T>> null_storage) {
-    PERFETTO_CHECK(null_storage.size() == null_storage.non_null_size());
+      ColumnStorage<std::optional<T>> null_overlay) {
+    PERFETTO_CHECK(null_overlay.size() == null_overlay.non_null_size());
     ColumnStorage<T> x;
-    x.vector_ = std::move(null_storage).non_null_vector();
+    x.vector_ = std::move(null_overlay).non_null_vector();
     return x;
   }
 
