@@ -187,11 +187,12 @@ TEST(IdStorageUnittest, IndexSearchEqSimple) {
   IdStorage storage(12);
   std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
 
-  BitVector bv =
-      storage
-          .IndexSearch(FilterOp::kEq, SqlValue::Long(3), indices.data(),
-                       static_cast<uint32_t>(indices.size()), false)
-          .TakeIfBitVector();
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kEq, SqlValue::Long(3),
+                                  Indices{indices.data(),
+                                          static_cast<uint32_t>(indices.size()),
+                                          Indices::State::kMonotonic})
+                     .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 1u);
   ASSERT_TRUE(bv.IsSet(1));
@@ -201,11 +202,12 @@ TEST(IdStorageUnittest, IndexSearchEqTooBig) {
   IdStorage storage(12);
   std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
 
-  BitVector bv =
-      storage
-          .IndexSearch(FilterOp::kEq, SqlValue::Long(20), indices.data(),
-                       static_cast<uint32_t>(indices.size()), false)
-          .TakeIfBitVector();
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kEq, SqlValue::Long(20),
+                                  Indices{indices.data(),
+                                          static_cast<uint32_t>(indices.size()),
+                                          Indices::State::kMonotonic})
+                     .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 0u);
 }
@@ -214,11 +216,12 @@ TEST(IdStorageUnittest, IndexSearchNe) {
   IdStorage storage(12);
   std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
 
-  BitVector bv =
-      storage
-          .IndexSearch(FilterOp::kNe, SqlValue::Long(3), indices.data(),
-                       static_cast<uint32_t>(indices.size()), false)
-          .TakeIfBitVector();
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kNe, SqlValue::Long(3),
+                                  Indices{indices.data(),
+                                          static_cast<uint32_t>(indices.size()),
+                                          Indices::State::kMonotonic})
+                     .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 7u);
   ASSERT_FALSE(bv.IsSet(1));
@@ -228,11 +231,12 @@ TEST(IdStorageUnittest, IndexSearchLe) {
   IdStorage storage(12);
   std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
 
-  BitVector bv =
-      storage
-          .IndexSearch(FilterOp::kLe, SqlValue::Long(3), indices.data(),
-                       static_cast<uint32_t>(indices.size()), false)
-          .TakeIfBitVector();
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kLe, SqlValue::Long(3),
+                                  Indices{indices.data(),
+                                          static_cast<uint32_t>(indices.size()),
+                                          Indices::State::kMonotonic})
+                     .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 3u);
   ASSERT_TRUE(bv.IsSet(0));
@@ -244,11 +248,12 @@ TEST(IdStorageUnittest, IndexSearchLt) {
   IdStorage storage(12);
   std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
 
-  BitVector bv =
-      storage
-          .IndexSearch(FilterOp::kLt, SqlValue::Long(3), indices.data(),
-                       static_cast<uint32_t>(indices.size()), false)
-          .TakeIfBitVector();
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kLt, SqlValue::Long(3),
+                                  Indices{indices.data(),
+                                          static_cast<uint32_t>(indices.size()),
+                                          Indices::State::kMonotonic})
+                     .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 2u);
 }
@@ -257,11 +262,12 @@ TEST(IdStorageUnittest, IndexSearchGe) {
   IdStorage storage(12);
   std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
 
-  BitVector bv =
-      storage
-          .IndexSearch(FilterOp::kGe, SqlValue::Long(6), indices.data(),
-                       static_cast<uint32_t>(indices.size()), false)
-          .TakeIfBitVector();
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kGe, SqlValue::Long(6),
+                                  Indices{indices.data(),
+                                          static_cast<uint32_t>(indices.size()),
+                                          Indices::State::kMonotonic})
+                     .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 3u);
 }
@@ -270,11 +276,12 @@ TEST(IdStorageUnittest, IndexSearchGt) {
   IdStorage storage(12);
   std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
 
-  BitVector bv =
-      storage
-          .IndexSearch(FilterOp::kGt, SqlValue::Long(6), indices.data(),
-                       static_cast<uint32_t>(indices.size()), false)
-          .TakeIfBitVector();
+  BitVector bv = storage
+                     .IndexSearch(FilterOp::kGt, SqlValue::Long(6),
+                                  Indices{indices.data(),
+                                          static_cast<uint32_t>(indices.size()),
+                                          Indices::State::kMonotonic})
+                     .TakeIfBitVector();
 
   ASSERT_EQ(bv.CountSetBits(), 3u);
   ASSERT_TRUE(bv.IsSet(3));

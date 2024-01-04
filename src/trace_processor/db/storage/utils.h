@@ -16,15 +16,19 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 #define SRC_TRACE_PROCESSOR_DB_STORAGE_UTILS_H_
 
+#include <optional>
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/storage/types.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace storage {
 namespace utils {
+
+using Range = RowMap::Range;
 
 template <typename Comparator, typename ValType, typename DataType>
 void LinearSearchWithComparator(ValType val,
@@ -92,6 +96,8 @@ void IndexSearchWithComparator(ValType val,
 SearchValidationResult CompareIntColumnWithDouble(SqlValue* sql_val,
                                                   FilterOp op);
 
+std::optional<Range> Validate(SearchValidationResult, Range);
+std::optional<Range> Validate(SearchValidationResult, uint32_t indices_size);
 }  // namespace utils
 
 }  // namespace storage

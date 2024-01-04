@@ -20,6 +20,7 @@
 #include <memory>
 #include <variant>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/storage/storage.h"
 #include "src/trace_processor/db/storage/types.h"
@@ -32,20 +33,16 @@ namespace storage {
 // the storage with nulls using a BitVector.
 class NullStorage : public Storage {
  public:
-  NullStorage(std::unique_ptr<Storage> storage, const BitVector* non_null);
+  NullStorage(std::unique_ptr<Storage>, const BitVector* non_null);
 
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;
 
-  RangeOrBitVector Search(FilterOp op,
-                          SqlValue value,
-                          RowMap::Range range) const override;
+  RangeOrBitVector Search(FilterOp, SqlValue, RowMap::Range) const override;
 
-  RangeOrBitVector IndexSearch(FilterOp op,
-                               SqlValue value,
-                               uint32_t* indices,
-                               uint32_t indices_count,
-                               bool sorted) const override;
+  RangeOrBitVector IndexSearch(FilterOp, SqlValue, Indices) const override;
+
+  Range OrderedIndexSearch(FilterOp, SqlValue, Indices) const override;
 
   void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 
@@ -56,7 +53,7 @@ class NullStorage : public Storage {
   uint32_t size() const override { return non_null_->size(); }
 
  private:
-  std::unique_ptr<Storage> storage_ = nullptr;
+  std::unique_ptr<Storage> inner_ = nullptr;
   const BitVector* non_null_ = nullptr;
 };
 

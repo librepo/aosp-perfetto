@@ -108,8 +108,10 @@ TEST(DenseNullStorage, IndexSearch) {
   DenseNullStorage storage(std::move(numeric), &bv);
 
   std::vector<uint32_t> index({5, 2, 3, 4, 1});
-  auto res = storage.IndexSearch(FilterOp::kGe, SqlValue::Long(0), index.data(),
-                                 static_cast<uint32_t>(index.size()), false);
+  auto res = storage.IndexSearch(
+      FilterOp::kGe, SqlValue::Long(0),
+      Indices{index.data(), static_cast<uint32_t>(index.size()),
+              Indices::State::kMonotonic});
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 2, 3));
 }
 
@@ -120,8 +122,10 @@ TEST(DenseNullStorage, IsNullIndexSearch) {
   DenseNullStorage storage(std::move(fake), &bv);
 
   std::vector<uint32_t> index({5, 2, 3, 4, 1});
-  auto res = storage.IndexSearch(FilterOp::kIsNull, SqlValue(), index.data(),
-                                 static_cast<uint32_t>(index.size()), false);
+  auto res = storage.IndexSearch(
+      FilterOp::kIsNull, SqlValue(),
+      Indices{index.data(), static_cast<uint32_t>(index.size()),
+              Indices::State::kMonotonic});
   ASSERT_THAT(ToIndexVector(res), ElementsAre(0, 1, 2, 3));
 }
 

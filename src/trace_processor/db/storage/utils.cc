@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/db/storage/utils.h"
+#include <optional>
 
 namespace perfetto {
 namespace trace_processor {
@@ -57,6 +58,28 @@ SearchValidationResult CompareIntColumnWithDouble(SqlValue* sql_val,
   PERFETTO_FATAL("For GCC");
 }
 
+std::optional<Range> Validate(SearchValidationResult res, Range range) {
+  switch (res) {
+    case SearchValidationResult::kOk:
+      return std::nullopt;
+    case SearchValidationResult::kAllData:
+      return range;
+    case SearchValidationResult::kNoData:
+      return Range();
+  }
+}
+
+std::optional<Range> Validate(SearchValidationResult res,
+                              uint32_t indices_size) {
+  switch (res) {
+    case SearchValidationResult::kOk:
+      return std::nullopt;
+    case SearchValidationResult::kAllData:
+      return Range(0, indices_size);
+    case SearchValidationResult::kNoData:
+      return Range();
+  }
+}
 }  // namespace utils
 
 }  // namespace storage

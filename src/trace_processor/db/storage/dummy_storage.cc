@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/db/storage/dummy_storage.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include "src/trace_processor/db/storage/types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -30,11 +31,13 @@ RangeOrBitVector DummyStorage::Search(FilterOp, SqlValue, RowMap::Range) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 
-RangeOrBitVector DummyStorage::IndexSearch(FilterOp,
-                                           SqlValue,
-                                           uint32_t*,
-                                           uint32_t,
-                                           bool) const {
+RangeOrBitVector DummyStorage::IndexSearch(FilterOp, SqlValue, Indices) const {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
+RowMap::Range DummyStorage::OrderedIndexSearch(FilterOp,
+                                               SqlValue,
+                                               Indices) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 
