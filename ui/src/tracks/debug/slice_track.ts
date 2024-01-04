@@ -78,7 +78,7 @@ export class DebugTrackV2 extends
   }
 
   async onInit(): Promise<Disposable> {
-    return super.onInit();
+    return await super.onInit();
   }
 
   getTrackShellButtons(): m.Children {
