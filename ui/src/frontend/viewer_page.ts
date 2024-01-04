@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {getScrollbarWidth} from '../base/dom_utils';
+import {FuzzyFinder} from '../base/fuzzy';
 import {clamp} from '../base/math_utils';
 import {Time} from '../base/time';
 import {Actions} from '../common/actions';
@@ -223,7 +224,7 @@ class TraceViewer implements m.ClassComponent {
     if (this.zoomContent) this.zoomContent.dispose();
   }
 
-  view() {
+  private renderScrollingPanels(): PanelOrGroup[] {
     const scrollingPanels: PanelOrGroup[] =
         globals.state.scrollingTracks.map((key) => {
           const trackBundle = this.resolveTrack(key);
@@ -275,6 +276,77 @@ class TraceViewer implements m.ClassComponent {
         trackGroupId: group.id,
       });
     }
+
+    return scrollingPanels;
+  }
+
+  private renderScrollingPanelsFiltered(filterTerm: string): PanelOrGroup[] {
+    const matcher = new FuzzyFinder(globals.state.scrollingTracks, (key) => {
+      return globals.state.tracks[key].name;
+    });
+    const filtered = matcher.find(filterTerm);
+    const scrollingPanels: PanelOrGroup[] = filtered.map(({item: key}) => {
+      const trackBundle = this.resolveTrack(key);
+      return new TrackPanel({
+        key,
+        trackKey: key,
+        title: trackBundle.title,
+        tags: trackBundle.tags,
+        trackFSM: trackBundle.trackFSM,
+      });
+    });
+
+    for (const group of Object.values(globals.state.trackGroups)) {
+      const key = group.tracks[0];
+      const trackBundle = this.resolveTrack(key);
+      const headerPanel = new TrackGroupPanel({
+        trackGroupId: group.id,
+        key: `trackgroup-${group.id}`,
+        trackFSM: trackBundle.trackFSM,
+        labels: trackBundle.labels,
+        tags: trackBundle.tags,
+        collapsed: false,
+        title: group.name,
+      });
+
+      const childTracks: Panel[] = [];
+      // The first track is the summary track, and is displayed as part of the
+      // group panel, we don't want to display it twice so we start from 1.
+      const matcher = new FuzzyFinder(group.tracks, (key) => {
+        return globals.state.tracks[key].name;
+      });
+      const filtered = matcher.find(filterTerm);
+      for (const {item: key} of filtered) {
+        const trackBundle = this.resolveTrack(key);
+        const panel = new TrackPanel({
+          key: `track-${group.id}-${key}`,
+          trackKey: key,
+          title: trackBundle.title,
+          tags: trackBundle.tags,
+          trackFSM: trackBundle.trackFSM,
+        });
+        childTracks.push(panel);
+      }
+
+      if (childTracks.length > 0) {
+        scrollingPanels.push({
+          kind: 'group',
+          collapsed: false,
+          childTracks,
+          header: headerPanel,
+          trackGroupId: group.id,
+        });
+      }
+    }
+
+    return scrollingPanels;
+  }
+
+  view() {
+    const filterTerm = globals.state.trackFilterTerm;
+    const scrollingPanels = filterTerm ?
+        this.renderScrollingPanelsFiltered(filterTerm) :
+        this.renderScrollingPanels();
 
     const overviewPanel = [];
     if (OVERVIEW_PANEL_FLAG.get()) {
