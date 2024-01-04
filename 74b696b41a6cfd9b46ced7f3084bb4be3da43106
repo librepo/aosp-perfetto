@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f56e842_21c92e80",
+        "filename": "test/trace_processor/diff_tests/syntax/filtering_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-04T12:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3025609_2f42860a",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "74b696b41a6cfd9b46ced7f3084bb4be3da43106",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1aa9d05f_881431e6",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-05T13:42:13Z",
       "side": 1,
       "message": "Can you check a real name here?",
+      "range": {
+        "startLine": 98,
+        "startChar": 17,
+        "endLine": 106,
+        "endChar": 13
+      },
+      "revId": "74b696b41a6cfd9b46ced7f3084bb4be3da43106",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2dea0a_0c70253f",
+        "filename": "test/trace_processor/diff_tests/syntax/filtering_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-04T12:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa9d05f_881431e6",
       "range": {
         "startLine": 98,
         "startChar": 17,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef0a7d04_424a58d5",
+        "filename": "test/trace_processor/diff_tests/syntax/filtering_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-04T12:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27c81203_24e40c6b",
+      "range": {
+        "startLine": 114,
+        "startChar": 24,
+        "endLine": 120,
+        "endChar": 13
+      },
+      "revId": "74b696b41a6cfd9b46ced7f3084bb4be3da43106",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11821ebf_db69d603",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-05T13:42:13Z",
       "side": 1,
       "message": "Can we add another query for the reverse?",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 150,
+        "endChar": 0
+      },
+      "revId": "74b696b41a6cfd9b46ced7f3084bb4be3da43106",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91902b64_be40a7a5",
+        "filename": "test/trace_processor/diff_tests/syntax/filtering_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-04T12:34:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11821ebf_db69d603",
       "range": {
         "startLine": 135,
         "startChar": 13,
