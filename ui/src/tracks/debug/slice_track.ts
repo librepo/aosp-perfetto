@@ -127,7 +127,7 @@ export async function addDebugSliceTrack(
   // TODO(altimin): Support removing this table when the track is closed.
   const dur = sliceColumns.dur === '0' ? 0 : sliceColumns.dur;
   await engine.query(`
-      create table ${sqlTableName} as
+      create perfetto view ${sqlTableName} as
       with data${dataColumns} as (
         ${data.sqlSource}
       ),

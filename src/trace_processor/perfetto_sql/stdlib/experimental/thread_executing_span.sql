@@ -126,77 +126,72 @@ GROUP BY s.utid;
 --
 -- We define the following markers in this table:
 --
--- prev_start_id    = R0_id.
--- prev_start_ts    = R0_ts.
--- prev_start_dur   = R0_dur.
--- prev_start_state = 'R'.
---
--- prev_end_id      = S0_id.
--- prev_end_ts      = S0_ts.
 -- prev_end_dur     = S0_dur.
--- prev_end_state   = 'S' or 'D'.
 --
 -- start_id         = R1_id.
 -- start_ts         = R1_ts.
--- start_dur        = R1_dur.
--- start_state      = 'R'.
 --
--- end_id           = S1_id.
 -- end_ts           = S1_ts.
--- end_dur          = S1_dur.
--- end_state        = 'S' or 'D'.
-CREATE TABLE internal_wakeup AS
+CREATE TABLE internal_wakeup_raw AS
   SELECT
-  LAG(r.id, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS prev_start_id,
-  LAG(r.ts, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS prev_start_ts,
-  LAG(r.dur, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS prev_start_dur,
-  LAG(r.state, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS prev_start_state,
-  s.id AS prev_end_id,
-  s.ts AS prev_end_ts,
   s.dur AS prev_end_dur,
   s.state AS prev_end_state,
   s.blocked_function AS prev_blocked_function,
   r.id AS start_id,
   r.ts AS start_ts,
-  r.dur AS start_dur,
-  r.state AS start_state,
   r.utid AS utid,
   r.waker_utid,
-  LEAD(s.id, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS end_id,
-  IFNULL(LEAD(s.ts, 1) OVER (PARTITION BY r.utid ORDER BY r.ts), thread_end.end_ts)  AS end_ts,
-  LEAD(s.dur, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS end_dur,
-  LEAD(s.state, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS end_state,
-  LEAD(s.blocked_function, 1) OVER (PARTITION BY r.utid ORDER BY r.ts) AS blocked_function
+  IFNULL(LEAD(s.ts, 1) OVER (PARTITION BY r.utid ORDER BY r.ts), thread_end.end_ts) AS end_ts
 FROM internal_runnable_state r
 JOIN internal_sleep_state s
   ON s.utid = r.utid AND (s.ts + s.dur = r.ts)
 LEFT JOIN internal_thread_end_ts thread_end USING(utid)
 UNION ALL
   SELECT
-  NULL AS prev_start_id,
-  NULL AS prev_start_ts,
-  NULL AS prev_start_dur,
-  NULL AS prev_start_state,
-  NULL AS prev_end_id,
-  NULL AS prev_end_ts,
   NULL AS prev_end_dur,
   NULL AS prev_end_state,
   NULL AS prev_blocked_function,
   r.id AS start_id,
   r.ts AS start_ts,
-  r.dur AS start_dur,
-  r.state AS start_state,
   r.utid AS utid,
   r.waker_utid,
-  s.id AS end_id,
-  IFNULL(s.ts, thread_end.end_ts)  AS end_ts,
-  s.dur AS end_dur,
-  s.state AS end_state,
-  s.blocked_function AS blocked_function
+  IFNULL(s.ts, thread_end.end_ts) AS end_ts
 FROM internal_first_runnable_state r
 LEFT JOIN internal_first_sleep_state s
   ON s.utid = r.utid
 LEFT JOIN internal_thread_end_ts thread_end USING(utid);
+
+CREATE OR REPLACE PERFETTO TABLE internal_unint_sleep AS
+WITH predecessor AS (
+  SELECT MAX(i.start_ts) AS predecessor_start_ts, i.start_id AS predecessor_id, u.start_id
+FROM internal_wakeup_raw u
+JOIN internal_wakeup_raw i
+  ON i.utid = u.utid AND u.start_ts > i.start_ts
+WHERE u.prev_end_state != 'S' AND (i.prev_end_state = 'S' OR i.prev_end_state IS NULL)
+GROUP BY u.start_ts
+), successor AS (
+ SELECT IFNULL(MIN(i.start_ts - i.prev_end_dur), 0) AS successor_start_ts, u.start_id
+FROM internal_wakeup_raw u
+JOIN internal_wakeup_raw i
+  ON i.utid = u.utid AND u.start_ts < i.start_ts AND u.prev_end_state != 'S' AND (i.prev_end_state = 'S' OR i.prev_end_state IS NULL)
+JOIN internal_thread_end_ts thread_end USING(utid)
+GROUP BY u.start_ts
+) SELECT start_id, predecessor_id,
+  MAX(predecessor_start_ts) AS predecessor_ts,
+  MIN(successor_start_ts) AS successor_ts
+  FROM predecessor
+  LEFT JOIN successor USING(start_id)
+  GROUP BY start_id;
+
+CREATE TABLE internal_wakeup
+AS
+SELECT
+  internal_wakeup_raw.*,
+  predecessor_id
+FROM internal_wakeup_raw
+LEFT JOIN internal_unint_sleep
+  USING (start_id)
+ GROUP BY start_id;
 
 -- Improves performance of |internal_wakeup_chain| computation.
 CREATE
@@ -278,6 +273,7 @@ WITH roots AS (
 SELECT
   start_id AS root_id,
   parent_id,
+  predecessor_id,
   start_id AS id,
   start_ts AS ts,
   end_ts - start_ts AS dur,
@@ -295,6 +291,7 @@ FROM internal_wakeup_root
   SELECT
     chain.root_id,
     graph.parent_id,
+    graph.predecessor_id,
     graph.start_id AS id,
     graph.start_ts AS ts,
     graph.end_ts - graph.start_ts AS dur,
@@ -309,6 +306,27 @@ FROM internal_wakeup_root
   JOIN chain ON chain.id = graph.parent_id
 ) SELECT chain.*, thread.upid FROM chain LEFT JOIN thread USING(utid);
 
+CREATE TABLE experimental_thread_executing_span_graph_merged AS
+SELECT
+  DISTINCT
+  IIF(parent.blocked_state != 'S', parent.predecessor_id, graph.parent_id) AS parent_id,
+  graph.id,
+  graph.utid,
+  graph.waker_utid,
+  graph.blocked_state,
+  graph.depth,
+  graph.blocked_dur,
+  graph.blocked_state,
+  graph.blocked_function,
+  graph.ts,
+  IIF(internal_unint_sleep.successor_ts IS NULL, graph.dur, internal_unint_sleep.successor_ts - graph.ts) AS dur,
+  thread.upid
+FROM experimental_thread_executing_span_graph graph
+LEFT JOIN experimental_thread_executing_span_graph parent ON parent.id = graph.parent_id
+LEFT JOIN internal_unint_sleep ON graph.id = internal_unint_sleep.predecessor_id
+LEFT JOIN thread USING(utid)
+WHERE graph.blocked_state = 'S' OR graph.blocked_state IS NULL;
+
 -- It finds the MAX between the start of the critical span and the start
 -- of the blocked region. This ensures that the critical path doesn't overlap
 -- the preceding thread_executing_span before the blocked region.
@@ -316,7 +334,7 @@ CREATE PERFETTO FUNCTION internal_critical_path_start_ts(ts LONG, leaf_blocked_t
 RETURNS LONG AS SELECT MAX($ts, IFNULL($leaf_blocked_ts, $ts));
 
 -- See |experimental_thread_executing_span_critical_path|
-CREATE PERFETTO TABLE internal_critical_path
+CREATE PERFETTO TABLE internal_critical_path_unmerged
 AS
 WITH chain AS (
   SELECT
@@ -351,6 +369,66 @@ WITH chain AS (
   FROM experimental_thread_executing_span_graph graph
   JOIN chain ON (chain.parent_id = graph.id AND (chain.ts > chain.critical_path_blocked_ts))
 ) SELECT * FROM chain;
+
+CREATE OR REPLACE PERFETTO TABLE internal_critical_path_merged
+AS
+WITH chain AS (
+  SELECT
+    parent_id,
+    id,
+    ts,
+    dur,
+    utid,
+    id AS critical_path_id,
+    ts - blocked_dur AS critical_path_blocked_ts,
+    blocked_dur AS critical_path_blocked_dur,
+    blocked_state AS critical_path_blocked_state,
+    blocked_function AS critical_path_blocked_function,
+    utid AS critical_path_utid,
+    upid AS critical_path_upid
+  FROM experimental_thread_executing_span_graph_merged graph
+  UNION ALL
+  SELECT
+    graph.parent_id,
+    graph.id,
+    internal_critical_path_start_ts(graph.ts, chain.critical_path_blocked_ts) AS ts,
+    MIN(internal_critical_path_start_ts(graph.ts, chain.critical_path_blocked_ts) + graph.dur, chain.ts)
+      - internal_critical_path_start_ts(graph.ts, chain.critical_path_blocked_ts) AS dur,
+    graph.utid,
+    chain.critical_path_id,
+    chain.critical_path_blocked_ts,
+    chain.critical_path_blocked_dur,
+    chain.critical_path_blocked_state,
+    chain.critical_path_blocked_function,
+    chain.critical_path_utid,
+    chain.critical_path_upid
+  FROM experimental_thread_executing_span_graph_merged graph
+  JOIN chain ON (chain.parent_id = graph.id AND (chain.ts > chain.critical_path_blocked_ts))
+) SELECT * FROM chain;
+
+create or replace perfetto view unint_sleep as
+select utid AS critical_path_utid, ts, dur from thread_state WHERE state != 'S' AND state NOT GLOB 'R*';
+
+create or replace perfetto view non_unint_sleep as
+select utid AS critical_path_utid, ts, dur from thread_state WHERE state = 'S' OR state GLOB 'R*';
+
+CREATE VIRTUAL TABLE internal_critical_path_kernel_sp
+USING
+  SPAN_JOIN(
+    unint_sleep PARTITIONED critical_path_utid,
+    internal_critical_path_unmerged PARTITIONED critical_path_utid);
+
+CREATE VIRTUAL TABLE internal_critical_path_user_sp
+USING
+  SPAN_JOIN(
+    non_unint_sleep PARTITIONED critical_path_utid,
+    internal_critical_path_merged PARTITIONED critical_path_utid);
+
+create or replace perfetto table internal_critical_path
+as
+select * from internal_critical_path_kernel_sp
+union all
+select * from internal_critical_path_user_sp;
 
 -- Thread executing span critical paths for all threads. For each thread, the critical path of
 -- every sleeping thread state is computed and unioned with the thread executing spans on that thread.
