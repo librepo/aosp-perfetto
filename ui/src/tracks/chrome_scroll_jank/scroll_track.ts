@@ -63,8 +63,8 @@ export class TopLevelScrollTrack extends
     });
   }
 
-  onDestroy() {
-    super.onDestroy();
+  async onDestroy(): Promise<void> {
+    await super.onDestroy();
     ScrollJankPluginState.getInstance().unregisterTrack(
         TopLevelScrollTrack.kind);
   }
