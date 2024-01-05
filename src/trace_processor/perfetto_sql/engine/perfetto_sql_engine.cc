@@ -444,7 +444,8 @@ base::Status PerfettoSqlEngine::ExecuteCreateTable(
   }
   RETURN_IF_ERROR(table->AddColumnsAndOverlays(rows));
 
-  if (runtime_tables_.Find(create_table.name)) {
+  auto it_and_inserted = runtime_tables_.Insert(create_table.name, nullptr);
+  if (!it_and_inserted.second) {
     if (!create_table.replace) {
       return base::ErrStatus("CREATE PERFETTO TABLE: table '%s' already exists",
                              create_table.name.c_str());
@@ -455,8 +456,7 @@ base::Status PerfettoSqlEngine::ExecuteCreateTable(
         Execute(SqlSource::FromTraceProcessorImplementation(drop.ToStdString()))
             .status());
   }
-
-  runtime_tables_.Insert(create_table.name, std::move(table));
+  *it_and_inserted.first = std::move(table);
   base::StackString<1024> create("CREATE VIRTUAL TABLE %s USING runtime_table",
                                  create_table.name.c_str());
   return Execute(
@@ -837,19 +837,13 @@ base::Status PerfettoSqlEngine::ValidateColumnNames(
 const RuntimeTable* PerfettoSqlEngine::GetRuntimeTableOrNull(
     std::string_view name) const {
   auto table_ptr = runtime_tables_.Find(name.data());
-  if (!table_ptr) {
-    return nullptr;
-  }
-  return table_ptr->get();
+  return table_ptr ? table_ptr->get() : nullptr;
 }
 
 const Table* PerfettoSqlEngine::GetStaticTableOrNull(
     std::string_view name) const {
   auto table_ptr = static_tables_.Find(name.data());
-  if (!table_ptr) {
-    return nullptr;
-  }
-  return *table_ptr;
+  return table_ptr ? *table_ptr : nullptr;
 }
 
 }  // namespace trace_processor
