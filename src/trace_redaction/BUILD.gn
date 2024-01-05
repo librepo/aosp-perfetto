@@ -19,6 +19,7 @@ source_set("lib") {
   deps = [
     "framework:context",
     "framework:primitive",
+    "primitives/drop_trace_packets:primitive",
     "primitives/find_package_info:primitive",
     "//include/perfetto/base",
   ]
@@ -26,5 +27,8 @@ source_set("lib") {
 
 source_set("integrationtests") {
   testonly = true
-  deps = [ "primitives/find_package_info:integrationtests" ]
+  deps = [
+    "primitives/drop_trace_packets:integrationtests",
+    "primitives/find_package_info:integrationtests",
+  ]
 }
