@@ -20,6 +20,7 @@
 #include "framework/primitive.h"
 #include "include/perfetto/base/status.h"
 #include "protos/perfetto/trace/trace.gen.h"
+#include "src/trace_redaction/primitives/drop_trace_packets/primitive.h"
 #include "src/trace_redaction/primitives/find_package_info/primitive.h"
 
 namespace perfetto::trace_redaction {
@@ -38,7 +39,12 @@ class TraceRedaction {
 base::Status TraceRedaction::Redact(const std::string& package_name,
                                     protos::gen::Trace* trace) {
   // Order matters.
-  const auto primitives = {FindPackageInfo};
+  const auto primitives = {
+      // FindProcessInfo must happen first - later primitives may remove the
+      // package list from the trace.
+      FindPackageInfo,
+      DropTracePackets,
+  };
 
   Context context;
   context.package_name = package_name;

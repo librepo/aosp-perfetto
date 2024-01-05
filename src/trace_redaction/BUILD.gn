@@ -19,6 +19,8 @@ source_set("lib") {
   deps = [
     "framework:context",
     "framework:primitive",
+    "primitives/drop_trace_packets:primitive",
+    "primitives/find_package_info:primitive",
     "primitives/find_package_info:primitive",
     "//gn:default_deps",
     "//include/perfetto/base",
