@@ -75,9 +75,10 @@ TEST(SelectorOverlay, IndexSearch) {
       &selector);
 
   std::vector<uint32_t> table_idx{1u, 0u, 3u};
-  RangeOrBitVector res =
-      storage.IndexSearch(FilterOp::kGe, SqlValue::Long(0u), table_idx.data(),
-                          static_cast<uint32_t>(table_idx.size()), false);
+  RangeOrBitVector res = storage.IndexSearch(
+      FilterOp::kGe, SqlValue::Long(0u),
+      Indices{table_idx.data(), static_cast<uint32_t>(table_idx.size()),
+              Indices::State::kNonmonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(1u));
 }
 

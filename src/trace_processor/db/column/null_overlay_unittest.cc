@@ -92,8 +92,9 @@ TEST(NullOverlay, IndexSearchAllElements) {
 
   std::vector<uint32_t> table_idx{1, 5, 2};
   auto res =
-      storage.IndexSearch(FilterOp::kGt, SqlValue::Long(0), table_idx.data(),
-                          uint32_t(table_idx.size()), false);
+      storage.IndexSearch(FilterOp::kGt, SqlValue::Long(0),
+                          Indices{table_idx.data(), uint32_t(table_idx.size()),
+                                  Indices::State::kNonmonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 1, 2));
 }
 
@@ -103,8 +104,9 @@ TEST(NullOverlay, IndexSearchPartialElements) {
 
   std::vector<uint32_t> table_idx{1, 4, 2};
   auto res =
-      storage.IndexSearch(FilterOp::kGt, SqlValue::Long(0), table_idx.data(),
-                          uint32_t(table_idx.size()), false);
+      storage.IndexSearch(FilterOp::kGt, SqlValue::Long(0),
+                          Indices{table_idx.data(), uint32_t(table_idx.size()),
+                                  Indices::State::kNonmonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 2));
 }
 
@@ -114,8 +116,9 @@ TEST(NullOverlay, IndexSearchIsNullOpEmptyRes) {
 
   std::vector<uint32_t> table_idx{0, 3, 5, 4, 2};
   auto res =
-      storage.IndexSearch(FilterOp::kIsNull, SqlValue(), table_idx.data(),
-                          uint32_t(table_idx.size()), false);
+      storage.IndexSearch(FilterOp::kIsNull, SqlValue(),
+                          Indices{table_idx.data(), uint32_t(table_idx.size()),
+                                  Indices::State::kNonmonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 1, 3));
 }
 
@@ -125,8 +128,9 @@ TEST(NullOverlay, IndexSearchIsNullOp) {
 
   std::vector<uint32_t> table_idx{0, 3, 2, 4, 5};
   auto res =
-      storage.IndexSearch(FilterOp::kIsNull, SqlValue(), table_idx.data(),
-                          uint32_t(table_idx.size()), false);
+      storage.IndexSearch(FilterOp::kIsNull, SqlValue(),
+                          Indices{table_idx.data(), uint32_t(table_idx.size()),
+                                  Indices::State::kNonmonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 1, 3, 4));
 }
 
@@ -136,8 +140,9 @@ TEST(NullOverlay, IndexSearchIsNotNullOp) {
 
   std::vector<uint32_t> table_idx{0, 3, 4};
   auto res =
-      storage.IndexSearch(FilterOp::kIsNotNull, SqlValue(), table_idx.data(),
-                          uint32_t(table_idx.size()), false);
+      storage.IndexSearch(FilterOp::kIsNotNull, SqlValue(),
+                          Indices{table_idx.data(), uint32_t(table_idx.size()),
+                                  Indices::State::kNonmonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), IsEmpty());
 }
 
