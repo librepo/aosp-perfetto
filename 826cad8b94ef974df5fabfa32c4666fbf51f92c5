@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d242ebfd_b19a283f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-05T17:23:34Z",
+      "side": 1,
+      "message": "LGTM with a final comment",
+      "revId": "826cad8b94ef974df5fabfa32c4666fbf51f92c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f70c33_196b52f6",
+        "filename": "protos/perfetto/trace/android/BUILD.gn",
+        "patchSetId": 28
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-05T17:23:34Z",
+      "side": 1,
+      "message": "no this is a duplicate definition as this proto is already defined in the common target.\n\nThis should have a \n\n`deps \u003d [ \"../../common:@TYPE@\" ]`\n\nto depends on the common target that already includes protolog_common.proto",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "826cad8b94ef974df5fabfa32c4666fbf51f92c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
