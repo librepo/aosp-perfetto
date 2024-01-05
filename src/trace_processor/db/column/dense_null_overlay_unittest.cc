@@ -98,8 +98,10 @@ TEST(DenseNullOverlay, IndexSearch) {
   DenseNullOverlay storage(std::move(numeric), &bv);
 
   std::vector<uint32_t> index({5, 2, 3, 4, 1});
-  auto res = storage.IndexSearch(FilterOp::kGe, SqlValue::Long(0), index.data(),
-                                 static_cast<uint32_t>(index.size()), false);
+  auto res = storage.IndexSearch(
+      FilterOp::kGe, SqlValue::Long(0),
+      Indices{index.data(), static_cast<uint32_t>(index.size()),
+              Indices::State::kNonmonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 2, 3));
 }
 
@@ -110,8 +112,10 @@ TEST(DenseNullOverlay, IsNullIndexSearch) {
   DenseNullOverlay storage(std::move(fake), &bv);
 
   std::vector<uint32_t> index({5, 2, 3, 4, 1});
-  auto res = storage.IndexSearch(FilterOp::kIsNull, SqlValue(), index.data(),
-                                 static_cast<uint32_t>(index.size()), false);
+  auto res = storage.IndexSearch(
+      FilterOp::kIsNull, SqlValue(),
+      Indices{index.data(), static_cast<uint32_t>(index.size()),
+              Indices::State::kMonotonic});
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 1, 2, 3));
 }
 
