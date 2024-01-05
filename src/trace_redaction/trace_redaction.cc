@@ -20,6 +20,7 @@
 #include "framework/primitive.h"
 #include "include/perfetto/base/status.h"
 #include "protos/perfetto/trace/trace.gen.h"
+#include "src/trace_redaction/primitives/build_timeline/primitive.h"
 #include "src/trace_redaction/primitives/drop_ftrace_packets/primitive.h"
 #include "src/trace_redaction/primitives/drop_trace_packets/primitive.h"
 #include "src/trace_redaction/primitives/find_package_info/primitive.h"
@@ -46,6 +47,7 @@ base::Status TraceRedaction::Redact(const std::string& package_name,
       FindPackageInfo,
       DropTracePackets,
       DropFtracePackets,
+      BuildTimeline,
   };
 
   Context context;

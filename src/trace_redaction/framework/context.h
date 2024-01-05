@@ -17,10 +17,12 @@
 #ifndef SRC_TRACE_REDACTION_FRAMEWORK_CONTEXT_H_
 #define SRC_TRACE_REDACTION_FRAMEWORK_CONTEXT_H_
 
+#include <memory>
 #include <optional>
 #include <string>
 
 #include "src/trace_redaction/components/package_info.h"
+#include "src/trace_redaction/components/timeline/timeline.h"
 
 namespace perfetto::trace_redaction {
 
@@ -43,6 +45,12 @@ class Context {
    * Package information for the package that should persist after redaction.
    */
   std::optional<PackageInfo> package_info;
+
+  /**
+   * Pid information across the whole trace. Any time a pid is needed, it should
+   * be fetched via the timeline to account for pid recycling.
+   */
+  std::unique_ptr<Timeline> timeline;
 
   // TODO(vaage): Add additional context values here. All future values should
   //  be std::optional or std::unique_ptr so it is obvious if the value has been

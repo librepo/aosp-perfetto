@@ -29,5 +29,6 @@ source_set("context") {
     "//gn:default_deps",
     "//protos/perfetto/trace:lite",
     "//src/trace_redaction/components:package_info",
+    "//src/trace_redaction/components/timeline:timeline",
   ]
 }
