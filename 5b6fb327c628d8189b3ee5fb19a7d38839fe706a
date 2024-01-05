@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "5b6fb327c628d8189b3ee5fb19a7d38839fe706a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3539cac7_d854db09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-05T15:34:52Z",
+      "side": 1,
+      "message": "+Hector or someone else from Perfetto should probably double check that nobody else depends on the uuid not being emitted (Chrome wants it, but not the trace config, and IIRC the disable_trace_config bool was only added for chrome, so it\u0027s probably fine...) 😊",
+      "revId": "5b6fb327c628d8189b3ee5fb19a7d38839fe706a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
