@@ -564,6 +564,9 @@ class TracingServiceImpl : public TracingService {
     // called.
     bool should_emit_sync_marker = false;
 
+    // Whether we mirrored the trace uuid back to the trace output yet.
+    bool did_emit_uuid = false;
+
     // Whether we mirrored the trace config back to the trace output yet.
     bool did_emit_config = false;
 
@@ -717,7 +720,8 @@ class TracingServiceImpl : public TracingService {
   void EmitStats(TracingSession*, std::vector<TracePacket>*);
   TraceStats GetTraceStats(TracingSession*);
   void EmitLifecycleEvents(TracingSession*, std::vector<TracePacket>*);
-  void MaybeEmitUuidAndTraceConfig(TracingSession*, std::vector<TracePacket>*);
+  void MaybeEmitUuid(TracingSession*, std::vector<TracePacket>*);
+  void MaybeEmitTraceConfig(TracingSession*, std::vector<TracePacket>*);
   void MaybeEmitSystemInfo(TracingSession*, std::vector<TracePacket>*);
   void MaybeEmitReceivedTriggers(TracingSession*, std::vector<TracePacket>*);
   void MaybeNotifyAllDataSourcesStarted(TracingSession*);
