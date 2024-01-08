@@ -488,7 +488,7 @@ class CpuSlices implements Plugin {
         displayName: name,
         kind: CPU_SLICE_TRACK_KIND,
         cpu,
-        track: ({trackKey}) => {
+        trackFactory: ({trackKey}) => {
           return new TrackWithControllerAdapter<Config, Data>(
               ctx.engine,
               trackKey,

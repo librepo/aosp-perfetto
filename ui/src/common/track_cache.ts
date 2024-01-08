@@ -61,7 +61,7 @@ export class TrackCache {
 
     // Ensure the cached track has the same factory type as the resolved track.
     // If this has changed, the track should be re-created.
-    if (cached && trackDesc.track === cached.desc.track) {
+    if (cached && trackDesc.trackFactory === cached.desc.trackFactory) {
       // Keep our cached track descriptor up to date, if anything's changed.
       cached.desc = trackDesc;
 
@@ -83,7 +83,7 @@ export class TrackCache {
       };
       const entry: TrackCacheEntry = {
         desc: trackDesc,
-        track: trackDesc.track(trackContext),
+        track: trackDesc.trackFactory(trackContext),
       };
       entry.track.onCreate(trackContext);
 
