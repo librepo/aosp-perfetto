@@ -51,18 +51,17 @@ RangeOrBitVector FakeStorage::Search(FilterOp,
 
 RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
                                           SqlValue,
-                                          uint32_t* indices,
-                                          uint32_t indices_size,
-                                          bool) const {
+                                          Indices indices) const {
   switch (strategy_) {
     case kAll:
-      return RangeOrBitVector(RowMap::Range(0, indices_size));
+      return RangeOrBitVector(RowMap::Range(0, indices.size));
     case kNone:
       return RangeOrBitVector(RowMap::Range());
     case kRange:
     case kBitVector: {
-      BitVector::Builder builder(indices_size);
-      for (uint32_t* it = indices; it != indices + indices_size; ++it) {
+      BitVector::Builder builder(indices.size);
+      for (const uint32_t* it = indices.data; it != indices.data + indices.size;
+           ++it) {
         bool in_range = strategy_ == kRange && range_.Contains(*it);
         bool in_bv = strategy_ == kBitVector && bit_vector_.IsSet(*it);
         builder.Append(in_range || in_bv);
@@ -71,6 +70,47 @@ RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
     }
   }
   PERFETTO_FATAL("For GCC");
+}
+
+RowMap::Range FakeStorage::OrderedIndexSearch(FilterOp,
+                                              SqlValue,
+                                              Indices indices) const {
+  if (strategy_ == kAll) {
+    return RowMap::Range(0, indices.size);
+  }
+
+  if (strategy_ == kNone) {
+    return RowMap::Range();
+  }
+
+  if (strategy_ == kRange) {
+    // We are looking at intersection of |range_| and |indices_|.
+    const uint32_t* first_in_range = std::partition_point(
+        indices.data, indices.data + indices.size,
+        [this](uint32_t i) { return !range_.Contains(i); });
+    uint32_t start =
+        static_cast<uint32_t>(std::distance(indices.data, first_in_range));
+    const uint32_t* first_outside_range =
+        std::partition_point(first_in_range, indices.data + indices.size,
+                             [this](uint32_t i) { return range_.Contains(i); });
+    uint32_t end =
+        static_cast<uint32_t>(std::distance(indices.data, first_outside_range));
+    return RowMap::Range(start, end);
+  }
+
+  PERFETTO_DCHECK(strategy_ == kBitVector);
+  // We are looking at intersection of |range_| and |bit_vector_|.
+  const uint32_t* first_set = std::partition_point(
+      indices.data, indices.data + indices.size,
+      [this](uint32_t i) { return !bit_vector_.IsSet(i); });
+  uint32_t start =
+      static_cast<uint32_t>(std::distance(indices.data, first_set));
+  const uint32_t* first_non_set =
+      std::partition_point(first_set, indices.data + indices.size,
+                           [this](uint32_t i) { return bit_vector_.IsSet(i); });
+  uint32_t end =
+      static_cast<uint32_t>(std::distance(indices.data, first_non_set));
+  return RowMap::Range(start, end);
 }
 
 void FakeStorage::StableSort(uint32_t*, uint32_t) const {
