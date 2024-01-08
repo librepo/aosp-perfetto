@@ -33,6 +33,29 @@
       "message": "+Hector or someone else from Perfetto should probably double check that nobody else depends on the uuid not being emitted (Chrome wants it, but not the trace config, and IIRC the disable_trace_config bool was only added for chrome, so it\u0027s probably fine...) 😊",
       "revId": "5b6fb327c628d8189b3ee5fb19a7d38839fe706a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "625bb505_16e0f86b",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-08T11:45:30Z",
+      "side": 1,
+      "message": "I think these three booleans now track more or less the same thing.\nMaybe we should collapse them into a single boolean: `did_emit_initial_packets` or such.\n\nThen the methods can be `EmitTraceConfig`, `EmitUuid` etc (or be inlinded) and be behind a single `if`.\n\nIt seems a small thing but many of the recent bugs with tracing_service_impl have been to do with the interaction of session cloning and per-session state.\nSee the things around:\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/tracing/core/tracing_service_impl.cc;l\u003d3815?q\u003dexternal%2Fperfetto%2Fsrc%2Ftracing%2Fcore%2Ftracing_service_impl.cc\n\nReducing the amount of per-session state reduces the likely hood of future issues (like arguably the `did_emit_*` vars should be reset in that code I linked because othewise if someone does ReadBuffers then clone the cloned version doesn\u0027t get the (new) UUID which seems bad).\n\nOtherwise I do not see issues with unconditionally emitting the UUID. If some one decides they do not want it they can add an override: https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/config/perfetto_config.proto;l\u003d3179?q\u003ddisable_system_info\u0026sq\u003drepo:android%2Fplatform%2Fsuperproject%2Fmain%20branch:main%20f:external%2Fperfetto\n\n+cc:ddiproietto  for their thoughts also.",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 38
+      },
+      "revId": "5b6fb327c628d8189b3ee5fb19a7d38839fe706a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
