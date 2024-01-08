@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a55d0bd_f8d7d31c",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314a7395_6e45ae79",
+      "range": {
+        "startLine": 153,
+        "startChar": 46,
+        "endLine": 155,
+        "endChar": 0
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0113b377_f61b1a45",
@@ -37,6 +61,30 @@
       "writtenOn": "2023-12-15T15:37:27Z",
       "side": 1,
       "message": "Can we inline this?",
+      "range": {
+        "startLine": 149,
+        "startChar": 76,
+        "endLine": 159,
+        "endChar": 62
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacbc241_6f030e61",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0113b377_f61b1a45",
       "range": {
         "startLine": 149,
         "startChar": 76,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "581e3238_22c0394a",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a89a0390_2e4639f5",
+      "range": {
+        "startLine": 37,
+        "startChar": 35,
+        "endLine": 37,
+        "endChar": 44
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f9b3f35e_e60749e2",
@@ -83,6 +155,30 @@
       "writtenOn": "2023-12-15T15:37:27Z",
       "side": 1,
       "message": "I\u0027d consider changing this to |does_arrangement_order_inner_| which better describes what is going on.",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 25
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd3a3893_e8360a6b",
+        "filename": "src/trace_processor/db/storage/arrangement_storage.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9b3f35e_e60749e2",
       "range": {
         "startLine": 62,
         "startChar": 13,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b70b87_77d811d7",
+        "filename": "src/trace_processor/db/storage/dense_null_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a0f7556_701eeab0",
+      "range": {
+        "startLine": 106,
+        "startChar": 28,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa303ea6_08db7419",
@@ -129,6 +249,30 @@
       "writtenOn": "2023-12-15T15:37:27Z",
       "side": 1,
       "message": "If you are going to do iterator style, don\u0027t expose data, make it begin().",
+      "range": {
+        "startLine": 63,
+        "startChar": 40,
+        "endLine": 63,
+        "endChar": 44
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf655454_4d847a4d",
+        "filename": "src/trace_processor/db/storage/fake_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fa303ea6_08db7419",
       "range": {
         "startLine": 63,
         "startChar": 40,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab8d0ef_905ddf98",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "98b5d827_5d0a2381",
+      "range": {
+        "startLine": 194,
+        "startChar": 0,
+        "endLine": 195,
+        "endChar": 55
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7928c5fd_08ae9cbc",
@@ -175,6 +343,30 @@
       "writtenOn": "2023-12-15T15:37:27Z",
       "side": 1,
       "message": "indices.begin(), indices.end()",
+      "range": {
+        "startLine": 198,
+        "startChar": 27,
+        "endLine": 198,
+        "endChar": 74
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "043fd3e0_f58d5822",
+        "filename": "src/trace_processor/db/storage/id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7928c5fd_08ae9cbc",
       "range": {
         "startLine": 198,
         "startChar": 27,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a5c6387_9b84d3f0",
+        "filename": "src/trace_processor/db/storage/null_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c459b9f9_0eebb264",
+      "range": {
+        "startLine": 149,
+        "startChar": 55,
+        "endLine": 155,
+        "endChar": 5
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ffc10ad_a6e390d3",
@@ -221,6 +437,30 @@
       "writtenOn": "2023-12-15T15:37:27Z",
       "side": 1,
       "message": "this will definitely *not* be simd optimized because IndexOfNthSet is not optimizable.",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 86,
+        "endChar": 3
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5daacb_e80fc246",
+        "filename": "src/trace_processor/db/storage/selector_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2ffc10ad_a6e390d3",
       "range": {
         "startLine": 82,
         "startChar": 49,
@@ -277,6 +517,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "baa6471f_a5b3537d",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "97c1fd95_4ea46002",
+      "range": {
+        "startLine": 187,
+        "startChar": 57,
+        "endLine": 187,
+        "endChar": 73
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54ff6c7_f1e3ae05",
+        "filename": "src/trace_processor/db/storage/set_id_storage.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49685e20_0675cd9b",
+      "range": {
+        "startLine": 184,
+        "startChar": 55,
+        "endLine": 187,
+        "endChar": 77
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "440eb6ac_7f97d7f4",
@@ -290,6 +578,30 @@
       "writtenOn": "2023-12-15T15:37:27Z",
       "side": 1,
       "message": "Comments on all of these",
+      "range": {
+        "startLine": 105,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 18
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c5a6b9c_71151b28",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "440eb6ac_7f97d7f4",
       "range": {
         "startLine": 105,
         "startChar": 20,
@@ -323,6 +635,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ce7531_4a4de913",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dcca7b3_0299b09d",
+      "range": {
+        "startLine": 110,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 23
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7baee8c6_09804410",
@@ -346,6 +682,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "29da5f11_c2c97ed8",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7baee8c6_09804410",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047ef57c_42ccf931",
@@ -359,6 +719,30 @@
       "writtenOn": "2023-12-15T15:37:27Z",
       "side": 1,
       "message": "If you\u0027re going to have helper methods like this, make all the above private.",
+      "range": {
+        "startLine": 113,
+        "startChar": 14,
+        "endLine": 115,
+        "endChar": 53
+      },
+      "revId": "f9f7d063fbab591a3c97cba1c5f438e63905703f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "748b298c_9750bd97",
+        "filename": "src/trace_processor/db/storage/types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-08T16:11:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "047ef57c_42ccf931",
       "range": {
         "startLine": 113,
         "startChar": 14,
