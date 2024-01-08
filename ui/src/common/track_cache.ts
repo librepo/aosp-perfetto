@@ -12,13 +12,19 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {Disposable} from '../base/disposable';
 import {globals} from '../frontend/globals';
 import {Migrate, Track, TrackContext, TrackDescriptor} from '../public';
 
 import {pluginManager} from './plugins';
 
-export interface TrackCacheEntry {
+export interface TrackFSM {
   track: Track;
+  update(): void;
+}
+
+interface TrackCacheEntry {
+  trackFSM: TrackFSMImpl;
   desc: TrackDescriptor;
 }
 
@@ -81,11 +87,11 @@ export class TrackCache {
         },
         params,
       };
+      const track = trackDesc.track(trackContext);
       const entry: TrackCacheEntry = {
         desc: trackDesc,
-        track: trackDesc.track(trackContext),
+        trackFSM: new TrackFSMImpl(track, trackDesc, trackContext),
       };
-      entry.track.onCreate(trackContext);
 
       // Push track into the safe cache.
       this.safeCache.set(key, entry);
@@ -97,10 +103,110 @@ export class TrackCache {
   // the recycle bin.
   flushOldTracks() {
     for (const entry of this.recycleBin.values()) {
-      entry.track.onDestroy();
+      entry.trackFSM.dispose();
     }
 
     this.recycleBin = this.safeCache;
     this.safeCache = new Map<string, TrackCacheEntry>();
+  }
+}
+
+enum TrackState {
+  Creating,
+  Ready,
+  UpdatePending,
+  Updating,
+  DestroyPending,
+  Destroyed,  // <- Final state, cannot escape.
+}
+
+/**
+ * Wrapper that manages lifecycle hooks on behalf of a track, ensuring lifecycle
+ * hooks are called synchronously and in the correct order.
+ */
+class TrackFSMImpl implements TrackFSM, Disposable {
+  private state: TrackState;
+
+  constructor(
+      public track: Track, public desc: TrackDescriptor, ctx: TrackContext) {
+    this.state = TrackState.Creating;
+    const result = this.track.onCreate?.(ctx);
+    Promise.resolve(result).then(() => this.onTrackCreated());
+  }
+
+  update(): void {
+    switch (this.state) {
+      case TrackState.Creating:
+      case TrackState.Updating:
+        this.state = TrackState.UpdatePending;
+        break;
+      case TrackState.Ready:
+        const result = this.track.onUpdate?.();
+        Promise.resolve(result).then(() => this.onTrackUpdated());
+        this.state = TrackState.Updating;
+        break;
+      case TrackState.UpdatePending:
+        // Update already pending... do nothing!
+        break;
+      default:
+        throw new Error('Invalid state transition');
+    }
+  }
+
+  dispose(): void {
+    switch (this.state) {
+      case TrackState.Ready:
+        // Don't bother awaiting this as the track can no longer be used.
+        this.track.onDestroy?.();
+        this.state = TrackState.Destroyed;
+        break;
+      case TrackState.Creating:
+      case TrackState.Updating:
+      case TrackState.UpdatePending:
+        this.state = TrackState.DestroyPending;
+        break;
+      default:
+        throw new Error('Invalid state transition');
+    }
+  }
+
+  private onTrackCreated() {
+    switch (this.state) {
+      case TrackState.DestroyPending:
+        // Don't bother awaiting this as the track can no longer be used.
+        this.track.onDestroy?.();
+        this.state = TrackState.Destroyed;
+        break;
+      case TrackState.UpdatePending:
+        const result = this.track.onUpdate?.();
+        Promise.resolve(result).then(() => this.onTrackUpdated());
+        this.state = TrackState.Updating;
+        break;
+      case TrackState.Creating:
+        this.state = TrackState.Ready;
+        break;
+      default:
+        throw new Error('Invalid state transition');
+    }
+  }
+
+  private onTrackUpdated() {
+    switch (this.state) {
+      case TrackState.DestroyPending:
+        // Don't bother awaiting this as the track can no longer be used.
+        this.track.onDestroy?.();
+        this.state = TrackState.Destroyed;
+        break;
+      case TrackState.UpdatePending:
+        const result = this.track.onUpdate?.();
+        Promise.resolve(result).then(() => this.onTrackUpdated());
+        this.state = TrackState.Updating;
+        break;
+      case TrackState.Updating:
+        this.state = TrackState.Ready;
+        break;
+      default:
+        throw new Error('Invalid state transition');
+    }
   }
 }
