@@ -85,6 +85,6 @@ export class FilterableSelect implements
                                      label: value,
                                      onclick: () => attrs.onSelected(value),
                                    })),
-            extraItems ? m('i', `+${extraItems} more`) : null)));
+            exists(extraItems) && m('i', `+${extraItems} more`))));
   }
 }

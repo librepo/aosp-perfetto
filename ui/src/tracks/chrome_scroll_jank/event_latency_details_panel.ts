@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {duration, time} from '../../base/time';
+import {exists} from '../../base/utils';
 import {raf} from '../../core/raf_scheduler';
 import {
   BottomTab,
@@ -325,7 +326,7 @@ export class EventLatencySliceDetailsPanel extends
             m('.div', this.getDescriptionText())));
 
       const stageWidget = this.getRelevantLinks();
-      if (stageWidget) {
+      if (exists(stageWidget)) {
         rightSideWidgets.push(stageWidget);
       }
       rightSideWidgets.push(this.getLinksSection());

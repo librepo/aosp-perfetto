@@ -97,7 +97,7 @@ function parseValue(valueType: ArgValueType, value: {
     case 'string':
       return value.stringValue;
     case 'bool':
-      return !!value.intValue;
+      return Boolean(value.intValue);
     case 'real':
       return value.realValue;
     case 'null':

@@ -393,6 +393,8 @@ export class RecordController extends Controller<'main'> implements Consumer {
             throw Error(`No device connected`);
           }
 
+          // Ignore @typescript-eslint/strict-boolean-expressions issue
+          // eslint-disable-next-line
           if (!controller) throw Error(`Unknown target: ${target}`);
           resolve(controller);
         });

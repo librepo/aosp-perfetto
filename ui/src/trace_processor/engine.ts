@@ -16,6 +16,7 @@ import {defer, Deferred} from '../base/deferred';
 import {Disposable} from '../base/disposable';
 import {assertExists, assertTrue} from '../base/logging';
 import {duration, Span, Time, time, TimeSpan} from '../base/time';
+import {exists} from '../base/utils';
 import {
   ComputeMetricArgs,
   ComputeMetricResult,
@@ -406,7 +407,7 @@ export abstract class Engine {
   }
 
   async getNumberOfGpus(): Promise<number> {
-    if (!this._numGpus) {
+    if (!exists(this._numGpus)) {
       const result = await this.query(`
         select count(distinct(gpu_id)) as gpuCount
         from gpu_counter_track

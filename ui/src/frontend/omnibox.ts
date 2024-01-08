@@ -210,6 +210,11 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
                       e.preventDefault();
 
                       const option = options[selectedOptionIndex];
+                      // Return values from indexing arrays can be undefined.
+                      // We should enable noUncheckedIndexedAccess in
+                      // tsconfig.json.
+                      // Ignore @typescript-eslint/strict-boolean-expressions
+                      // eslint-disable-next-line
                       if (option) {
                         closeOnSubmit && this.close(attrs);
 
