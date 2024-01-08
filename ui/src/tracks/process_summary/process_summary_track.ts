@@ -15,6 +15,7 @@
 import {BigintMath} from '../../base/bigint_math';
 import {assertFalse} from '../../base/logging';
 import {duration, Time, time} from '../../base/time';
+import {exists} from '../../base/utils';
 import {colorForTid} from '../../common/colorizer';
 import {TrackAdapter, TrackControllerAdapter} from '../../common/track_adapter';
 import {LIMIT, TrackData} from '../../common/track_data';
@@ -47,7 +48,7 @@ export class ProcessSummaryTrackController extends
         `create virtual table ${this.tableName('window')} using window;`);
 
     let utids = [this.config.utid];
-    if (this.config.upid) {
+    if (exists(this.config.upid)) {
       const threadQuery = await this.query(
           `select utid from thread where upid=${this.config.upid}`);
       utids = [];

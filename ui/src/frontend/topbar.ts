@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {classNames} from '../base/classnames';
+import {exists} from '../base/utils';
 import {raf} from '../core/raf_scheduler';
 import {VERSION} from '../gen/perfetto_version';
 
@@ -89,9 +90,10 @@ class TraceErrorIcon implements m.ClassComponent {
     const mode = globals.state.omniboxState.mode;
 
     const errors = globals.traceErrors;
-    if (!errors && !globals.metricError || mode === 'COMMAND') return;
-    const message = errors ? `${errors} import or data loss errors detected.` :
-                             `Metric error detected.`;
+    if (!exists(errors) && !globals.metricError || mode === 'COMMAND') return;
+    const message = exists(errors) ?
+        `${errors} import or data loss errors detected.` :
+        `Metric error detected.`;
     return m(
         'a.error',
         {href: '#!/info'},

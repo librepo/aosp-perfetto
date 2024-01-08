@@ -108,7 +108,7 @@ export async function getThreadStateFromConstraints(
 
   for (; it.valid(); it.next()) {
     const ioWait = it.ioWait === null ? undefined : it.ioWait > 0;
-    const wakerUtid = asUtid(it.wakerUtid || undefined);
+    const wakerUtid = asUtid(it.wakerUtid ?? undefined);
 
     // TODO(altimin): Consider fetcing thread / process info using a single
     // query instead of one per row.
@@ -187,7 +187,7 @@ export class ThreadStateRef implements m.ClassComponent<ThreadStateRefAttrs> {
               }
             }
 
-            if (trackKey) {
+            if (exists(trackKey)) {
               globals.makeSelection(Actions.selectThreadState({
                 id: vnode.attrs.id,
                 trackKey: trackKey.toString(),

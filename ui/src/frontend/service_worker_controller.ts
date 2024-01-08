@@ -69,7 +69,7 @@ export class ServiceWorkerController {
       }
     } else {
       await BypassCache.setBypass(false);
-      if (window.localStorage) {
+      if (typeof window.localStorage !== 'undefined') {
         window.localStorage.setItem('bypassDisabled', '1');
       }
       this.install();
@@ -114,7 +114,7 @@ export class ServiceWorkerController {
     // user manually re-enabled it (in which case bypassDisabled = '1').
     const hostname = location.hostname;
     const isLocalhost = ['127.0.0.1', '::1', 'localhost'].includes(hostname);
-    const bypassDisabled = window.localStorage &&
+    const bypassDisabled = (typeof window.localStorage !== 'undefined') &&
         window.localStorage.getItem('bypassDisabled') === '1';
     if (isLocalhost && !bypassDisabled) {
       await this.setBypass(true);  // Will cause the check below to bail out.

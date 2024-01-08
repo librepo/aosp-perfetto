@@ -16,6 +16,7 @@ import {BigintMath as BIMath} from '../../base/bigint_math';
 import {search, searchEq, searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {Duration, duration, Time, time} from '../../base/time';
+import {exists} from '../../base/utils';
 import {Actions} from '../../common/actions';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {
@@ -281,7 +282,7 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
       const rectWidth = Math.max(1, rectEnd - rectStart);
 
       const threadInfo = globals.threads.get(utid);
-      const pid = threadInfo && threadInfo.pid ? threadInfo.pid : -1;
+      const pid = threadInfo?.pid ?? -1;
 
       const isHovering = globals.state.hoveredUtid !== -1;
       const isThreadHovered = globals.state.hoveredUtid === utid;
@@ -316,7 +317,7 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
       let title = `[utid:${utid}]`;
       let subTitle = '';
       if (threadInfo) {
-        if (threadInfo.pid) {
+        if (exists(threadInfo.pid)) {
           let procName = threadInfo.procName || '';
           if (procName.startsWith('/')) {  // Remove folder paths from name
             procName = procName.substring(procName.lastIndexOf('/') + 1);
@@ -411,7 +412,7 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
     if (hoveredThread !== undefined && this.mousePos !== undefined) {
       const tidText = `T: ${hoveredThread.threadName}
       [${hoveredThread.tid}]`;
-      if (hoveredThread.pid) {
+      if (exists(hoveredThread.pid)) {
         const pidText = `P: ${hoveredThread.procName}
         [${hoveredThread.pid}]`;
         drawTrackHoverTooltip(ctx, this.mousePos, maxHeight, pidText, tidText);
@@ -445,7 +446,7 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
     }
     this.utidHoveredInThisTrack = hoveredUtid;
     const threadInfo = globals.threads.get(hoveredUtid);
-    const hoveredPid = threadInfo ? (threadInfo.pid ? threadInfo.pid : -1) : -1;
+    const hoveredPid = threadInfo?.pid ?? -1;
     globals.dispatch(
         Actions.setHoveredUtidAndPid({utid: hoveredUtid, pid: hoveredPid}));
   }
@@ -463,7 +464,7 @@ class CpuSliceTrack extends TrackAdapter<Config, Data> {
     const time = visibleTimeScale.pxToHpTime(x);
     const index = search(data.starts, time.toTime());
     const id = index === -1 ? undefined : data.ids[index];
-    if (!id || this.utidHoveredInThisTrack === -1) return false;
+    if (!exists(id) || this.utidHoveredInThisTrack === -1) return false;
     globals.makeSelection(Actions.selectSlice({id, trackKey: this.trackKey}));
     return true;
   }
