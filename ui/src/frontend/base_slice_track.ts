@@ -292,6 +292,13 @@ export abstract class BaseSliceTrack<
     return supportedSelectionKinds.includes(selection.kind);
   }
 
+  // Defines how instant events should be drawn. Subclasses might override this
+  // if desired.
+  protected drawInstantEvent(
+      ctx: CanvasRenderingContext2D, x: number, y: number, h: number) {
+    this.drawChevron(ctx, x, y, h);
+  }
+
   private getTitleFont(): string {
     const size = this.sliceLayout.titleSizePx ?? 12;
     return `${size}px Roboto Condensed`;
@@ -314,11 +321,13 @@ export abstract class BaseSliceTrack<
       const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
       const rawStartNs = vizTime.start.toTime();
       const rawEndNs = vizTime.end.toTime();
-      const rawSlicesKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
+      const sqlSource = this.getSqlSource();
+      const rawSlicesKey =
+          CacheKey.create(rawStartNs, rawEndNs, windowSizePx, sqlSource);
 
       // If the visible time range is outside the cached area, requests
       // asynchronously new data from the SQL engine.
-      this.maybeRequestData(rawSlicesKey);
+      this.maybeRequestData(rawSlicesKey, sqlSource);
     }
 
     // In any case, draw whatever we have (which might be stale/incomplete).
@@ -419,7 +428,7 @@ export abstract class BaseSliceTrack<
       }
       const y = padding + slice.depth * (sliceHeight + rowSpacing);
       if (slice.flags & SLICE_FLAGS_INSTANT) {
-        this.drawChevron(ctx, slice.x, y, sliceHeight);
+        this.drawInstantEvent(ctx, slice.x, y, sliceHeight);
       } else if (slice.flags & SLICE_FLAGS_INCOMPLETE) {
         const w = CROP_INCOMPLETE_SLICE_FLAG.get() ? slice.w :
                                                      Math.max(slice.w - 2, 2);
@@ -559,7 +568,7 @@ export abstract class BaseSliceTrack<
   // This method figures out if the visible window is outside the bounds of
   // the cached data and if so issues new queries (i.e. sorta subsumes the
   // onBoundsChange).
-  private async maybeRequestData(rawSlicesKey: CacheKey) {
+  private async maybeRequestData(rawSlicesKey: CacheKey, sqlSource: string) {
     // Important: this method is async and is invoked on every frame. Care
     // must be taken to avoid piling up queries on every frame, hence the FSM.
     if (this.sqlState === 'UNINITIALIZED') {
@@ -575,7 +584,7 @@ export abstract class BaseSliceTrack<
       }
       const queryRes = await this.engine.query(`select
           ifnull(max(dur), 0) as maxDur, count(1) as rowCount
-          from (${this.getSqlSource()})`);
+          from (${sqlSource})`);
       const row = queryRes.firstRow({maxDur: LONG, rowCount: NUM});
       this.maxDurNs = row.maxDur;
 
@@ -608,7 +617,7 @@ export abstract class BaseSliceTrack<
             id,
             ${this.depthColumn()}
             ${extraCols ? ',' + extraCols : ''}
-          from (${this.getSqlSource()})
+          from (${sqlSource})
           where dur = -1;
         `);
         const incomplete =
@@ -695,7 +704,7 @@ export abstract class BaseSliceTrack<
         id,
         ${this.depthColumn()}
         ${extraCols ? ',' + extraCols : ''}
-      FROM (${this.getSqlSource()}) ${constraint}
+      FROM (${sqlSource}) ${constraint}
     `);
 
     // Here convert each row to a Slice. We do what we can do
