@@ -552,7 +552,18 @@ canvas.main-canvas {
 }
 
 .notes-panel {
-  height: 20px;
+  height: 24px;
+}
+
+.notes-panel-buttons {
+  display: flex;
+  gap: 3px;
+  width: var(--track-shell-width);
+  padding-inline: 3px;
+
+  > .pf-text-input {
+    flex: auto;
+  }
 }
 
 .x-scrollable {
@@ -749,8 +760,10 @@ button.query-ctrl {
     .track-button {
       font-size: 20px;
     }
-    &:hover {
+    &.pf-clickable {
       cursor: pointer;
+    }
+    &:hover {
       .fold-button {
         color: hsl(45, 100%, 48%);
       }
