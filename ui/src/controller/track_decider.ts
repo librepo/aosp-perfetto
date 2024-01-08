@@ -716,12 +716,25 @@ class TrackDecider {
           key: summaryTrackKey,
         });
       }
-      this.tracksToAdd.push({
-        uri: `perfetto.FtraceRaw#cpu${it.cpu}`,
-        trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
-        name: `Ftrace Events Cpu ${it.cpu}`,
-        trackGroup: groupUuid,
-      });
+
+      if (showV1()) {
+        this.tracksToAdd.push({
+          uri: `perfetto.FtraceRaw#cpu${it.cpu}`,
+          trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+          name: `Ftrace Events Cpu ${it.cpu}`,
+          trackGroup: groupUuid,
+        });
+      }
+
+
+      if (showV2()) {
+        this.tracksToAdd.push({
+          uri: `perfetto.FtraceRaw#cpu${it.cpu}.v2`,
+          trackSortKey: PrimaryTrackSortKey.ORDINARY_TRACK,
+          name: `Ftrace Events Cpu ${it.cpu}`,
+          trackGroup: groupUuid,
+        });
+      }
     }
 
     if (groupUuid !== undefined && summaryTrackKey !== undefined) {
