@@ -21,6 +21,7 @@ import {
   time,
   TimeSpan,
 } from '../base/time';
+import {exists} from '../base/utils';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {Args} from '../common/arg_types';
@@ -323,6 +324,8 @@ class Globals {
 
     this._serviceWorkerController = new ServiceWorkerController();
     this._testing =
+        // Ignore @typescript-eslint/strict-boolean-expressions issue
+        // eslint-disable-next-line
         self.location && self.location.search.indexOf('testing=1') >= 0;
     this._logging = initAnalytics();
 
@@ -736,12 +739,7 @@ class Globals {
   // How many pixels to use for one quanta of horizontal resolution
   get quantPx(): number {
     const quantPx = (self as {} as {quantPx: number | undefined}).quantPx;
-    if (quantPx) {
-      return quantPx;
-    } else {
-      // Default to 1px per quanta if not defined
-      return 1;
-    }
+    return quantPx ?? 1;
   }
 
   get commandManager(): CommandManager {
@@ -815,7 +813,7 @@ class Globals {
       }
     } else if (selection.kind === 'THREAD_STATE') {
       const threadState = this.threadStateDetails;
-      if (threadState.ts && threadState.dur) {
+      if (exists(threadState.ts) && exists(threadState.dur)) {
         start = threadState.ts;
         end = Time.add(start, threadState.dur);
       }
@@ -824,6 +822,7 @@ class Globals {
       end = selection.rightTs;
     } else if (selection.kind === 'AREA') {
       const selectedArea = this.state.areas[selection.areaId];
+      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       if (selectedArea) {
         start = selectedArea.start;
         end = selectedArea.end;
@@ -832,6 +831,7 @@ class Globals {
       const selectedNote = this.state.notes[selection.id];
       // Notes can either be default or area notes. Area notes are handled
       // above in the AREA case.
+      // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       if (selectedNote && selectedNote.noteType === 'DEFAULT') {
         start = selectedNote.timestamp;
         end = Time.add(selectedNote.timestamp, INSTANT_FOCUS_DURATION);

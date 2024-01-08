@@ -69,7 +69,7 @@ class StatsSection implements m.ClassComponent<StatsSectionAttrs> {
     const tableRows = [];
     for (const row of resp.rows) {
       const help = [];
-      if (row.description) {
+      if (Boolean(row.description)) {
         help.push(m('i.material-icons.contextual-help', 'help_outline'));
       }
       const idx = row.idx !== '' ? `[${row.idx}]` : '';
@@ -208,7 +208,7 @@ class AndroidGameInterventionList implements m.ClassComponent {
     let perfInterventions = '';
     let batteryInterventions = '';
     for (const row of resp.rows) {
-      if (row.standard_mode_supported) {
+      if (Boolean(row.standard_mode_supported)) {
         standardInterventions =
             `angle=${row.standard_mode_use_angle},downscale=${
                 row.standard_mode_downscale},fps=${row.standard_mode_fps}`;
@@ -216,14 +216,14 @@ class AndroidGameInterventionList implements m.ClassComponent {
         standardInterventions = 'Not supported';
       }
 
-      if (row.perf_mode_supported) {
+      if (Boolean(row.perf_mode_supported)) {
         perfInterventions = `angle=${row.perf_mode_use_angle},downscale=${
             row.perf_mode_downscale},fps=${row.perf_mode_fps}`;
       } else {
         perfInterventions = 'Not supported';
       }
 
-      if (row.battery_mode_supported) {
+      if (Boolean(row.battery_mode_supported)) {
         batteryInterventions = `angle=${row.battery_mode_use_angle},downscale=${
             row.battery_mode_downscale},fps=${row.battery_mode_fps}`;
       } else {
@@ -298,8 +298,8 @@ class PackageList implements m.ClassComponent {
           m('td.name', `${row.package_name}`),
           m('td', `${row.version_code}`),
           m('td',
-            `${row.debuggable ? 'debuggable' : ''} ${
-                row.profileable_from_shell ? 'profileable' : ''}`),
+            `${Boolean(row.debuggable) ? 'debuggable' : ''} ${
+                Boolean(row.profileable_from_shell) ? 'profileable' : ''}`),
           ));
     }
 

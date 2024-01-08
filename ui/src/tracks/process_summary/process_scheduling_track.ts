@@ -16,6 +16,7 @@ import {BigintMath as BIMath} from '../../base/bigint_math';
 import {searchEq, searchRange} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
 import {duration, time, Time} from '../../base/time';
+import {exists} from '../../base/utils';
 import {Actions} from '../../common/actions';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
@@ -242,7 +243,7 @@ export class ProcessSchedulingTrack extends TrackAdapter<Config, Data> {
       if (rectWidth < 0.3) continue;
 
       const threadInfo = globals.threads.get(utid);
-      const pid = (threadInfo ? threadInfo.pid : -1) || -1;
+      const pid = threadInfo?.pid ?? -1;
 
       const isHovering = globals.state.hoveredUtid !== -1;
       const isThreadHovered = globals.state.hoveredUtid === utid;
@@ -267,7 +268,7 @@ export class ProcessSchedulingTrack extends TrackAdapter<Config, Data> {
     const height = this.getHeight();
     if (hoveredThread !== undefined && this.mousePos !== undefined) {
       const tidText = `T: ${hoveredThread.threadName} [${hoveredThread.tid}]`;
-      if (hoveredThread.pid) {
+      if (exists(hoveredThread.pid)) {
         const pidText = `P: ${hoveredThread.procName} [${hoveredThread.pid}]`;
         drawTrackHoverTooltip(ctx, this.mousePos, height, pidText, tidText);
       } else {
@@ -301,7 +302,7 @@ export class ProcessSchedulingTrack extends TrackAdapter<Config, Data> {
     const utid = data.utids[i];
     this.utidHoveredInThisTrack = utid;
     const threadInfo = globals.threads.get(utid);
-    const pid = threadInfo ? (threadInfo.pid ? threadInfo.pid : -1) : -1;
+    const pid = threadInfo?.pid ?? -1;
     globals.dispatch(Actions.setHoveredUtidAndPid({utid, pid}));
   }
 

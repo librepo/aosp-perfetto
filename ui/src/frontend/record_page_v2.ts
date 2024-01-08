@@ -17,6 +17,7 @@ import m from 'mithril';
 import {Attributes} from 'mithril';
 
 import {assertExists} from '../base/logging';
+import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {
   RecordingConfigUtils,
@@ -277,7 +278,7 @@ function RecordingNotes() {
       const androidApiLevel = targetInfo.androidApiLevel;
       if (androidApiLevel === 28) {
         notes.push(m('.note', msgFeatNotSupported));
-      } else if (androidApiLevel && androidApiLevel <= 27) {
+      } else if (exists(androidApiLevel) && androidApiLevel <= 27) {
         notes.push(m('.note', msgPerfettoNotSupported));
       }
       break;
@@ -312,8 +313,8 @@ function getRecordCommand(targetInfo: TargetInfo): string {
   const recordCommand = recordConfigUtils.fetchLatestRecordCommand(
       globals.state.recordConfig, targetInfo);
 
-  const pbBase64 = recordCommand ? recordCommand.configProtoBase64 : '';
-  const pbtx = recordCommand ? recordCommand.configProtoText : '';
+  const pbBase64 = recordCommand?.configProtoBase64 ?? '';
+  const pbtx = recordCommand?.configProtoText ?? '';
   let cmd = '';
   if (targetInfo.targetType === 'ANDROID' &&
       targetInfo.androidApiLevel === 28) {
