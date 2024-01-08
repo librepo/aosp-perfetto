@@ -59,19 +59,23 @@ export class CacheKey {
   readonly end: time;
   readonly bucketSize: duration;
   readonly windowSizePx: number;
+  readonly tag?: string;
 
-  static create(startNs: time, endNs: time, windowSizePx: number): CacheKey {
+  static create(startNs: time, endNs: time, windowSizePx: number, tag?: string):
+      CacheKey {
     const bucketNs = (endNs - startNs) /
         BigInt(Math.round(windowSizePx * BUCKETS_PER_PIXEL));
-    return new CacheKey(startNs, endNs, bucketNs, windowSizePx);
+    return new CacheKey(startNs, endNs, bucketNs, windowSizePx, tag);
   }
 
   private constructor(
-      startNs: time, endNs: time, bucketNs: duration, windowSizePx: number) {
+      startNs: time, endNs: time, bucketNs: duration, windowSizePx: number,
+      tag?: string) {
     this.start = startNs;
     this.end = endNs;
     this.bucketSize = bucketNs;
     this.windowSizePx = windowSizePx;
+    this.tag = tag;
   }
 
   static zero(): CacheKey {
@@ -93,7 +97,8 @@ export class CacheKey {
     const windowNs = BigInt(windowSizePx * BUCKETS_PER_PIXEL) * bucketNs;
     const startNs = Time.quantFloor(this.start, windowNs);
     const endNs = Time.quantCeil(this.end, windowNs);
-    return new CacheKey(startNs, endNs, bucketNs, windowSizePx);
+    const tag = this.tag;
+    return new CacheKey(startNs, endNs, bucketNs, windowSizePx, tag);
   }
 
   isNormalized(): boolean {
@@ -106,6 +111,7 @@ export class CacheKey {
     r = r && other.end >= this.end;
     r = r && other.normalizedBucketNs === this.normalizedBucketNs;
     r = r && other.normalizedWindowSizePx === this.normalizedWindowSizePx;
+    r &&= other.tag === this.tag;
     return r;
   }
 
@@ -116,7 +122,12 @@ export class CacheKey {
     const end = this.end;
     const bucket = this.bucketSize;
     const size = this.windowSizePx;
-    return `CacheKey<${start}, ${end}, ${bucket}, ${size}>`;
+    const tag = this.tag;
+    if (tag === undefined) {
+      return `CacheKey<${start}, ${end}, ${bucket}, ${size}>`;
+    } else {
+      return `CacheKey<${start}, ${end}, ${bucket}, ${size}, ${tag}>`;
+    }
   }
 }
 
