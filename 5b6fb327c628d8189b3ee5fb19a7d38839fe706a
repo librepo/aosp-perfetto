@@ -56,6 +56,30 @@
       },
       "revId": "5b6fb327c628d8189b3ee5fb19a7d38839fe706a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948dde64_e952f7ce",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-08T15:31:05Z",
+      "side": 1,
+      "message": "\u003e Reducing the amount of per-session state reduces the likely hood of future issues (like arguably the did_emit_* vars should be reset in that code I linked because othewise if someone does ReadBuffers then clone the cloned version doesn\u0027t get the (new) UUID which seems bad).\n\nThe did_emit_* vars are reset, because when we build the new seesion we call a constructor which initializes those variables to false. I think the cloned session gets this value.\n\nI agree that it\u0027d be nice to consolidate the booleans to a single value, but I still think this is an improvement over the current state of things.",
+      "parentUuid": "625bb505_16e0f86b",
+      "range": {
+        "startLine": 566,
+        "startChar": 0,
+        "endLine": 574,
+        "endChar": 38
+      },
+      "revId": "5b6fb327c628d8189b3ee5fb19a7d38839fe706a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
