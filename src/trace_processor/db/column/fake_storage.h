@@ -60,6 +60,16 @@ class FakeStorage final : public Column {
     return std::move(storage);
   }
 
+  static std::unique_ptr<Column> SearchSubset(
+      uint32_t size,
+      std::vector<uint32_t> index_vector) {
+    std::unique_ptr<FakeStorage> storage(
+        new FakeStorage(size, SearchStrategy::kIndexVector));
+    std::sort(index_vector.begin(), index_vector.end());
+    storage->index_vector_ = std::move(index_vector);
+    return std::move(storage);
+  }
+
   static std::unique_ptr<Column> SearchSubset(uint32_t size, BitVector bv) {
     std::unique_ptr<FakeStorage> storage(
         new FakeStorage(size, SearchStrategy::kBitVector));
@@ -70,13 +80,14 @@ class FakeStorage final : public Column {
   uint32_t size() const override { return size_; }
 
  private:
-  enum SearchStrategy { kNone, kAll, kRange, kBitVector };
+  enum SearchStrategy { kNone, kAll, kRange, kBitVector, kIndexVector };
   FakeStorage(uint32_t size, SearchStrategy strategy);
 
   uint32_t size_ = 0;
   SearchStrategy strategy_ = SearchStrategy::kNone;
   RowMap::Range range_;
   BitVector bit_vector_;
+  std::vector<uint32_t> index_vector_;
 };
 
 }  // namespace column

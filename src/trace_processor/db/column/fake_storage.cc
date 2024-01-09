@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/db/column/fake_storage.h"
+#include <algorithm>
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/column.h"
@@ -24,6 +25,8 @@ namespace perfetto {
 namespace trace_processor {
 namespace column {
 
+using Range = RowMap::Range;
+
 FakeStorage::FakeStorage(uint32_t size, SearchStrategy strategy)
     : size_(size), strategy_(strategy) {}
 
@@ -32,17 +35,22 @@ SearchValidationResult FakeStorage::ValidateSearchConstraints(SqlValue,
   return SearchValidationResult::kOk;
 }
 
-RangeOrBitVector FakeStorage::Search(FilterOp,
-                                     SqlValue,
-                                     RowMap::Range in) const {
+RangeOrBitVector FakeStorage::Search(FilterOp, SqlValue, Range in) const {
   switch (strategy_) {
     case kAll:
       return RangeOrBitVector(in);
     case kNone:
-      return RangeOrBitVector(RowMap::Range());
+      return RangeOrBitVector(Range());
     case kRange:
-      return RangeOrBitVector(RowMap::Range(std::max(in.start, range_.start),
-                                            std::min(in.end, range_.end)));
+      return RangeOrBitVector(Range(std::max(in.start, range_.start),
+                                    std::min(in.end, range_.end)));
+    case kIndexVector: {
+      BitVector res = BitVector::Range(in.start, in.end, [this](uint32_t i) {
+        return std::find(index_vector_.begin(), index_vector_.end(), i) !=
+               index_vector_.end();
+      });
+      return RangeOrBitVector(std::move(res));
+    }
     case kBitVector:
       return RangeOrBitVector{bit_vector_.IntersectRange(in.start, in.end)};
   }
@@ -54,17 +62,21 @@ RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
                                           Indices indices) const {
   switch (strategy_) {
     case kAll:
-      return RangeOrBitVector(RowMap::Range(0, indices.size));
+      return RangeOrBitVector(Range(0, indices.size));
     case kNone:
-      return RangeOrBitVector(RowMap::Range());
+      return RangeOrBitVector(Range());
     case kRange:
+    case kIndexVector:
     case kBitVector: {
       BitVector::Builder builder(indices.size);
       for (const uint32_t* it = indices.data; it != indices.data + indices.size;
            ++it) {
         bool in_range = strategy_ == kRange && range_.Contains(*it);
+        bool in_iv = strategy_ == kIndexVector &&
+                     std::find(index_vector_.begin(), index_vector_.end(),
+                               *it) != index_vector_.end();
         bool in_bv = strategy_ == kBitVector && bit_vector_.IsSet(*it);
-        builder.Append(in_range || in_bv);
+        builder.Append(in_range || in_iv || in_bv);
       }
       return RangeOrBitVector(std::move(builder).Build());
     }
@@ -72,15 +84,15 @@ RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
   PERFETTO_FATAL("For GCC");
 }
 
-RowMap::Range FakeStorage::OrderedIndexSearch(FilterOp,
-                                              SqlValue,
-                                              Indices indices) const {
+Range FakeStorage::OrderedIndexSearch(FilterOp,
+                                      SqlValue,
+                                      Indices indices) const {
   if (strategy_ == kAll) {
-    return RowMap::Range(0, indices.size);
+    return Range(0, indices.size);
   }
 
   if (strategy_ == kNone) {
-    return RowMap::Range();
+    return Range();
   }
 
   if (strategy_ == kRange) {
@@ -95,7 +107,25 @@ RowMap::Range FakeStorage::OrderedIndexSearch(FilterOp,
                              [this](uint32_t i) { return range_.Contains(i); });
     uint32_t end =
         static_cast<uint32_t>(std::distance(indices.data, first_outside_range));
-    return RowMap::Range(start, end);
+    return Range(start, end);
+  }
+
+  if (strategy_ == kIndexVector) {
+    const uint32_t* first_in_iv = std::partition_point(
+        indices.data, indices.data + indices.size, [this](uint32_t i) {
+          return std::find(index_vector_.begin(), index_vector_.end(), i) ==
+                 index_vector_.end();
+        });
+    uint32_t start =
+        static_cast<uint32_t>(std::distance(indices.data, first_in_iv));
+    const uint32_t* first_outside_iv = std::partition_point(
+        first_in_iv, indices.data + indices.size, [this](uint32_t i) {
+          return std::find(index_vector_.begin(), index_vector_.end(), i) !=
+                 index_vector_.end();
+        });
+    uint32_t end =
+        static_cast<uint32_t>(std::distance(indices.data, first_outside_iv));
+    return Range(start, end);
   }
 
   PERFETTO_DCHECK(strategy_ == kBitVector);
@@ -110,7 +140,7 @@ RowMap::Range FakeStorage::OrderedIndexSearch(FilterOp,
                            [this](uint32_t i) { return bit_vector_.IsSet(i); });
   uint32_t end =
       static_cast<uint32_t>(std::distance(indices.data, first_non_set));
-  return RowMap::Range(start, end);
+  return Range(start, end);
 }
 
 void FakeStorage::StableSort(uint32_t*, uint32_t) const {
