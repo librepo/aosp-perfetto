@@ -16,6 +16,57 @@
       "message": "PTAL, thanks!",
       "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf4624f1_c9f25a3c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T17:11:25Z",
+      "side": 1,
+      "message": "I think we need to move above the `await`",
+      "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d752f83_4879801d",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T17:11:25Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "605113f0_1246341c",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T17:11:25Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
