@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d12cfe5_0d86b533",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-09T18:04:53Z",
+      "side": 1,
+      "message": "Nice! Looks good, % a comment about the timestamp offset.",
+      "revId": "65781154009ec78c3b68b59943246fd2ecc5dfa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9343256a_32b2614b",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 606,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-09T18:04:53Z",
+      "side": 1,
+      "message": "I think the `tzOff` should be subtracted from `realtimeOffset` before being quantized to the nearest midnight. Otherwise we could end up with negative timestamps or traces starting at \u003e +1 day, right? Willing to be proven wrong on this though as I haven\u0027t tested it.",
+      "revId": "65781154009ec78c3b68b59943246fd2ecc5dfa3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
