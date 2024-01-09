@@ -30,6 +30,9 @@
 #include "protos/perfetto/trace/trace_uuid.pbzero.h"
 #include "protos/perfetto/trace/trigger.pbzero.h"
 
+#include <iostream>
+#include <string>
+
 namespace perfetto {
 namespace trace_processor {
 
