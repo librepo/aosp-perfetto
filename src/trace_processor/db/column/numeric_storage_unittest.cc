@@ -25,7 +25,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-inline bool operator==(const RowMap::Range& a, const RowMap::Range& b) {
+inline bool operator==(const Range& a, const Range& b) {
   return std::tie(a.start, a.end) == std::tie(b.start, b.end);
 }
 
@@ -34,10 +34,9 @@ namespace {
 
 using testing::ElementsAre;
 using testing::IsEmpty;
-using Range = RowMap::Range;
 
 TEST(NumericStorage, InvalidSearchConstraintsGeneralChecks) {
-  std::vector<uint32_t> data_vec(128);
+  IndexVector data_vec(128);
   std::iota(data_vec.begin(), data_vec.end(), 0);
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
@@ -66,7 +65,7 @@ TEST(NumericStorage, InvalidSearchConstraintsGeneralChecks) {
 }
 
 TEST(NumericStorage, InvalidValueBoundsUint32) {
-  std::vector<uint32_t> data_vec(128);
+  IndexVector data_vec(128);
   std::iota(data_vec.begin(), data_vec.end(), 0);
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
@@ -142,26 +141,26 @@ TEST(NumericStorage, InvalidValueBoundsInt32) {
 }
 
 TEST(NumericStorage, StableSortTrivial) {
-  std::vector<uint32_t> data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
-  std::vector<uint32_t> out = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+  IndexVector data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
+  IndexVector out = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
   RowMap rm(0, 9);
   storage.StableSort(out.data(), 9);
 
-  std::vector<uint32_t> stable_out{0, 3, 6, 1, 4, 7, 2, 5, 8};
+  IndexVector stable_out{0, 3, 6, 1, 4, 7, 2, 5, 8};
   ASSERT_EQ(out, stable_out);
 }
 
 TEST(NumericStorage, StableSort) {
-  std::vector<uint32_t> data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
-  std::vector<uint32_t> out = {1, 7, 4, 0, 6, 3, 2, 5, 8};
+  IndexVector data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
+  IndexVector out = {1, 7, 4, 0, 6, 3, 2, 5, 8};
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
   RowMap rm(0, 9);
   storage.StableSort(out.data(), 9);
 
-  std::vector<uint32_t> stable_out{0, 6, 3, 1, 7, 4, 2, 5, 8};
+  IndexVector stable_out{0, 6, 3, 1, 7, 4, 2, 5, 8};
   ASSERT_EQ(out, stable_out);
 }
 
@@ -220,7 +219,7 @@ TEST(NumericStorage, IndexSearch) {
   NumericStorage<int32_t> storage(&data_vec, ColumnType::kInt32);
 
   // -5, -3, -3, 3, 5, 0
-  std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
+  IndexVector indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Long(3);
 
   auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
@@ -247,7 +246,7 @@ TEST(NumericStorage, IndexSearchCompareWithNegative) {
   NumericStorage<int32_t> storage(&data_vec, ColumnType::kInt32);
 
   // -5, -3, -3, 3, 5, 0
-  std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
+  IndexVector indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Long(-3);
 
   auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
@@ -270,7 +269,7 @@ TEST(NumericStorage, IndexSearchCompareWithNegative) {
 }
 
 TEST(NumericStorage, SearchFast) {
-  std::vector<uint32_t> data_vec(128);
+  IndexVector data_vec(128);
   std::iota(data_vec.begin(), data_vec.end(), 0);
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
   RangeOrBitVector range_or_bv =
@@ -282,7 +281,7 @@ TEST(NumericStorage, SearchFast) {
 }
 
 TEST(NumericStorage, SearchSorted) {
-  std::vector<uint32_t> data_vec(128);
+  IndexVector data_vec(128);
   std::iota(data_vec.begin(), data_vec.end(), 0);
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32, true);
   Range range =
@@ -294,7 +293,7 @@ TEST(NumericStorage, SearchSorted) {
 }
 
 TEST(NumericStorage, SearchSortedNe) {
-  std::vector<uint32_t> data_vec(128);
+  IndexVector data_vec(128);
   std::iota(data_vec.begin(), data_vec.end(), 0);
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32, true);
   BitVector bv =
@@ -304,7 +303,7 @@ TEST(NumericStorage, SearchSortedNe) {
 }
 
 TEST(NumericStorage, SearchSortedSubset) {
-  std::vector<uint32_t> data_vec(128);
+  IndexVector data_vec(128);
   std::iota(data_vec.begin(), data_vec.end(), 0);
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32, true);
   Range range =
@@ -316,8 +315,8 @@ TEST(NumericStorage, SearchSortedSubset) {
 }
 
 TEST(NumericStorage, IndexSearcgExtrinsicGe) {
-  std::vector<uint32_t> data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
-  std::vector<uint32_t> sorted_order{7, 8, 9, 0, 1, 2, 3, 6, 5, 4};
+  IndexVector data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
+  IndexVector sorted_order{7, 8, 9, 0, 1, 2, 3, 6, 5, 4};
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
@@ -332,8 +331,8 @@ TEST(NumericStorage, IndexSearcgExtrinsicGe) {
 }
 
 TEST(NumericStorage, IndexSearchExtrinsicLt) {
-  std::vector<uint32_t> data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
-  std::vector<uint32_t> sorted_order{7, 8, 9, 0, 1, 2, 3, 6, 5, 4};
+  IndexVector data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
+  IndexVector sorted_order{7, 8, 9, 0, 1, 2, 3, 6, 5, 4};
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
@@ -348,8 +347,8 @@ TEST(NumericStorage, IndexSearchExtrinsicLt) {
 }
 
 TEST(NumericStorage, IndexSearchExtrinsicEq) {
-  std::vector<uint32_t> data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
-  std::vector<uint32_t> sorted_order{7, 8, 9, 0, 1, 2, 3, 6, 5, 4};
+  IndexVector data_vec{30, 40, 50, 60, 90, 80, 70, 0, 10, 20};
+  IndexVector sorted_order{7, 8, 9, 0, 1, 2, 3, 6, 5, 4};
 
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
 
@@ -393,7 +392,7 @@ TEST(NumericStorage, IndexSearchWithIntAsDouble) {
   NumericStorage<int32_t> storage(&data_vec, ColumnType::kInt32);
 
   // -5, -3, -3, 3, 5, 0
-  std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
+  IndexVector indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(3);
 
   auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
@@ -470,7 +469,7 @@ TEST(NumericStorage, IndexSearchInt32WithDouble) {
   NumericStorage<int32_t> storage(&data_vec, ColumnType::kInt32);
 
   // -5, -3, -3, 3, 5, 0
-  std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
+  IndexVector indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(1.5);
 
   auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
@@ -497,7 +496,7 @@ TEST(NumericStorage, IndexSearchInt32WithNegDouble) {
   NumericStorage<int32_t> storage(&data_vec, ColumnType::kInt32);
 
   // -5, -3, -3, 3, 5, 0
-  std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
+  IndexVector indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(-2.5);
 
   auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
@@ -520,7 +519,7 @@ TEST(NumericStorage, IndexSearchInt32WithNegDouble) {
 }
 
 TEST(NumericStorage, SearchUint32WithNegDouble) {
-  std::vector<uint32_t> data_vec{0, 1, 2, 3, 4, 5};
+  IndexVector data_vec{0, 1, 2, 3, 4, 5};
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kInt32);
   Range test_range(1, 5);
   SqlValue val = SqlValue::Double(-3.5);
@@ -545,10 +544,10 @@ TEST(NumericStorage, SearchUint32WithNegDouble) {
 }
 
 TEST(NumericStorage, IndexSearchUint32WithNegDouble) {
-  std::vector<uint32_t> data_vec{0, 1, 2, 3, 4, 5, 6};
+  IndexVector data_vec{0, 1, 2, 3, 4, 5, 6};
   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kInt32);
 
-  std::vector<uint32_t> indices{0, 4, 4, 5, 1, 6};
+  IndexVector indices{0, 4, 4, 5, 1, 6};
   SqlValue val = SqlValue::Double(-2.5);
 
   auto res = storage.IndexSearch(FilterOp::kEq, val, indices.data(), 6, false);
