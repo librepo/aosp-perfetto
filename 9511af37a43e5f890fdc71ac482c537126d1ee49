@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88ce9058_b0b591ec",
+        "filename": "ui/package.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T15:07:12Z",
+      "side": 1,
+      "message": "We have have `./ui/eslint-all` also",
+      "revId": "9511af37a43e5f890fdc71ac482c537126d1ee49",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
