@@ -55,6 +55,8 @@ export class CpuProfileController extends Controller<'main'> {
 
     this.getSampleData(selectedSample.id)
         .then((sampleData) => {
+          // Ignore @typescript-eslint/strict-boolean-expressions issue
+          // eslint-disable-next-line
           if (sampleData !== undefined && selectedSample &&
               this.lastSelectedSample &&
               this.lastSelectedSample.id === selectedSample.id) {

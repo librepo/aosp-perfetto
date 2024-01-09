@@ -17,6 +17,7 @@ import m from 'mithril';
 import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
 import {Time} from '../base/time';
+import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {randomColor} from '../common/colorizer';
 import {AreaNote, Note} from '../common/state';
@@ -160,7 +161,7 @@ export class NotesPanel implements Panel {
         continue;
       }
       const currentIsHovered =
-          this.hoveredX && this.mouseOverNote(this.hoveredX, note);
+          exists(this.hoveredX) && this.mouseOverNote(this.hoveredX, note);
       if (currentIsHovered) aNoteIsHovered = true;
 
       const selection = globals.state.currentSelection;
@@ -277,7 +278,7 @@ export class NotesPanel implements Panel {
     const {visibleTimeScale} = globals.timeline;
     const timestamp = visibleTimeScale.pxToHpTime(x).toTime();
     for (const note of Object.values(globals.state.notes)) {
-      if (this.hoveredX && this.mouseOverNote(this.hoveredX, note)) {
+      if (exists(this.hoveredX) && this.mouseOverNote(this.hoveredX, note)) {
         if (note.noteType === 'AREA') {
           globals.makeSelection(
               Actions.reSelectArea({areaId: note.areaId, noteId: note.id}));
