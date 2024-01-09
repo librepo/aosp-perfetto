@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2153c507_abd5aa4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-09T20:08:46Z",
+      "side": 1,
+      "message": "Just fixed the screenshots, votes should be carried over.",
+      "revId": "6fa07c156861c967b436d4b8942d7ff17d7acaa9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
