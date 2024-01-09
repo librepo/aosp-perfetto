@@ -37,7 +37,7 @@ class ArrangementOverlay : public Column {
 
   RangeOrBitVector Search(FilterOp op,
                           SqlValue value,
-                          RowMap::Range range) const override;
+                          Range range) const override;
 
   RangeOrBitVector IndexSearch(FilterOp op,
                                SqlValue value,
@@ -57,7 +57,7 @@ class ArrangementOverlay : public Column {
 
  private:
   std::unique_ptr<Column> inner_;
-  const std::vector<uint32_t>* arrangement_;
+  const IndexVector* arrangement_;
 };
 
 }  // namespace column

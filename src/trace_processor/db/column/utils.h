@@ -92,7 +92,7 @@ void IndexSearchWithComparator(ValType val,
 SearchValidationResult CompareIntColumnWithDouble(SqlValue* sql_val,
                                                   FilterOp op);
 
-std::vector<uint32_t> ToIndexVectorForTests(RangeOrBitVector&);
+IndexVector ToIndexVectorForTests(RangeOrBitVector&);
 
 }  // namespace utils
 

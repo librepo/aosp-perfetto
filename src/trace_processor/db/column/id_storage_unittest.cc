@@ -25,7 +25,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-inline bool operator==(const RowMap::Range& a, const RowMap::Range& b) {
+inline bool operator==(const Range& a, const Range& b) {
   return std::tie(a.start, a.end) == std::tie(b.start, b.end);
 }
 
@@ -38,7 +38,7 @@ namespace {
 
 using testing::ElementsAre;
 using testing::IsEmpty;
-using Range = RowMap::Range;
+using Range = Range;
 
 TEST(IdStorage, InvalidSearchConstraints) {
   IdStorage storage(100);
@@ -164,7 +164,7 @@ TEST(IdStorage, SearchSimple) {
 TEST(IdStorage, IndexSearchSimple) {
   IdStorage storage(10);
   SqlValue val = SqlValue::Long(5);
-  std::vector<uint32_t> indices{5, 4, 3, 9, 8, 7};
+  IndexVector indices{5, 4, 3, 9, 8, 7};
   uint32_t indices_count = 6;
 
   FilterOp op = FilterOp::kEq;
@@ -194,7 +194,7 @@ TEST(IdStorage, IndexSearchSimple) {
 
 TEST(IdStorage, IndexSearchEqTooBig) {
   IdStorage storage(12);
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  IndexVector indices{1, 3, 5, 7, 9, 11, 2, 4};
 
   BitVector bv =
       storage
@@ -269,11 +269,11 @@ TEST(IdStorage, SearchWithIdAsDouble) {
 }
 
 TEST(IdStorage, Sort) {
-  std::vector<uint32_t> order{4, 3, 6, 1, 5};
+  IndexVector order{4, 3, 6, 1, 5};
   IdStorage storage(10);
   storage.Sort(order.data(), 5);
 
-  std::vector<uint32_t> sorted_order{1, 3, 4, 5, 6};
+  IndexVector sorted_order{1, 3, 4, 5, 6};
   ASSERT_EQ(order, sorted_order);
 }
 

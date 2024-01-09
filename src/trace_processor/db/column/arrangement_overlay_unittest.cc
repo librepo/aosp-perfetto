@@ -29,29 +29,25 @@ namespace {
 using testing::ElementsAre;
 using testing::IsEmpty;
 
-using Range = RowMap::Range;
-
 TEST(ArrangementOverlay, SearchAll) {
-  std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
+  IndexVector arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   ArrangementOverlay storage(FakeStorage::SearchAll(5), &arrangement);
 
-  auto res =
-      storage.Search(FilterOp::kGe, SqlValue::Long(0u), RowMap::Range(2, 4));
+  auto res = storage.Search(FilterOp::kGe, SqlValue::Long(0u), Range(2, 4));
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(2u, 3u));
 }
 
 TEST(ArrangementOverlay, SearchNone) {
-  std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
+  IndexVector arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   ArrangementOverlay storage(FakeStorage::SearchNone(5), &arrangement);
 
-  auto res =
-      storage.Search(FilterOp::kGe, SqlValue::Long(0u), RowMap::Range(2, 4));
+  auto res = storage.Search(FilterOp::kGe, SqlValue::Long(0u), Range(2, 4));
   ASSERT_THAT(utils::ToIndexVectorForTests(res), IsEmpty());
 }
 
 TEST(ArrangementOverlay, DISABLED_SearchLimited) {
-  std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
-  ArrangementOverlay storage(FakeStorage::SearchSubset(5, Range(4, 5)),
+  IndexVector arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
+  ArrangementOverlay storage(FakeStorage::SearchSubset(5, IndexVector{4}),
                              &arrangement);
 
   auto res = storage.Search(FilterOp::kGe, SqlValue::Long(0u), Range(2, 7));
@@ -59,7 +55,7 @@ TEST(ArrangementOverlay, DISABLED_SearchLimited) {
 }
 
 TEST(ArrangementOverlay, SearchBitVector) {
-  std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
+  IndexVector arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   ArrangementOverlay storage(
       FakeStorage::SearchSubset(5, BitVector({0, 1, 0, 1, 0})), &arrangement);
 
@@ -70,11 +66,11 @@ TEST(ArrangementOverlay, SearchBitVector) {
 }
 
 TEST(ArrangementOverlay, IndexSearch) {
-  std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
+  IndexVector arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   ArrangementOverlay storage(
       FakeStorage::SearchSubset(5, BitVector({0, 1, 0, 1, 0})), &arrangement);
 
-  std::vector<uint32_t> table_idx{7u, 1u, 3u};
+  IndexVector table_idx{7u, 1u, 3u};
   RangeOrBitVector res =
       storage.IndexSearch(FilterOp::kGe, SqlValue::Long(0u), table_idx.data(),
                           static_cast<uint32_t>(table_idx.size()), false);

@@ -33,10 +33,9 @@ namespace {
 
 using testing::ElementsAre;
 using testing::IsEmpty;
-using Range = RowMap::Range;
 
 TEST(DenseNullOverlay, NoFilteringSearch) {
-  std::vector<uint32_t> data{0, 1, 0, 1, 0};
+  IndexVector data{0, 1, 0, 1, 0};
   auto numeric =
       std::make_unique<NumericStorage<uint32_t>>(&data, ColumnType::kUint32);
 
@@ -48,7 +47,7 @@ TEST(DenseNullOverlay, NoFilteringSearch) {
 }
 
 TEST(DenseNullOverlay, RestrictInputSearch) {
-  std::vector<uint32_t> data{0, 1, 0, 1, 0};
+  IndexVector data{0, 1, 0, 1, 0};
   auto numeric =
       std::make_unique<NumericStorage<uint32_t>>(&data, ColumnType::kUint32);
 
@@ -90,14 +89,14 @@ TEST(DenseNullOverlay, IsNullSearch) {
 }
 
 TEST(DenseNullOverlay, IndexSearch) {
-  std::vector<uint32_t> data{1, 0, 0, 1, 1, 1};
+  IndexVector data{1, 0, 0, 1, 1, 1};
   auto numeric =
       std::make_unique<NumericStorage<uint32_t>>(&data, ColumnType::kUint32);
 
   BitVector bv{1, 0, 0, 1, 1, 1};
   DenseNullOverlay storage(std::move(numeric), &bv);
 
-  std::vector<uint32_t> index({5, 2, 3, 4, 1});
+  IndexVector index({5, 2, 3, 4, 1});
   auto res = storage.IndexSearch(FilterOp::kGe, SqlValue::Long(0), index.data(),
                                  static_cast<uint32_t>(index.size()), false);
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 2, 3));
@@ -109,7 +108,7 @@ TEST(DenseNullOverlay, IsNullIndexSearch) {
   BitVector bv{0, 1, 0, 1, 1, 1};
   DenseNullOverlay storage(std::move(fake), &bv);
 
-  std::vector<uint32_t> index({5, 2, 3, 4, 1});
+  IndexVector index({5, 2, 3, 4, 1});
   auto res = storage.IndexSearch(FilterOp::kIsNull, SqlValue(), index.data(),
                                  static_cast<uint32_t>(index.size()), false);
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 1, 2, 3));

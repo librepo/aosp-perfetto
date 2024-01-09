@@ -27,11 +27,6 @@
 namespace perfetto {
 namespace trace_processor {
 namespace column {
-namespace {
-
-using Range = RowMap::Range;
-
-}  // namespace
 
 ArrangementOverlay::ArrangementOverlay(std::unique_ptr<Column> inner,
                                        const std::vector<uint32_t>* arrangement)
@@ -102,7 +97,7 @@ RangeOrBitVector ArrangementOverlay::IndexSearch(FilterOp op,
                                                  bool sorted) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "ArrangementOverlay::IndexSearch");
 
-  std::vector<uint32_t> storage_iv;
+  IndexVector storage_iv;
   for (uint32_t* it = indices; it != indices + indices_size; ++it) {
     storage_iv.push_back((*arrangement_)[*it]);
   }

@@ -22,7 +22,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-inline bool operator==(const RowMap::Range& a, const RowMap::Range& b) {
+inline bool operator==(const Range& a, const Range& b) {
   return std::tie(a.start, a.end) == std::tie(b.start, b.end);
 }
 
@@ -35,7 +35,6 @@ namespace {
 
 using testing::ElementsAre;
 using testing::IsEmpty;
-using Range = RowMap::Range;
 
 TEST(SetIdStorage, InvalidSearchConstraints) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
@@ -129,7 +128,7 @@ TEST(SetIdStorage, IndexSearchSimple) {
   SetIdStorage storage(&storage_data);
   SqlValue val = SqlValue::Long(6);
   // 9, 6, 3, 0
-  std::vector<uint32_t> indices{6, 4, 2, 0};
+  IndexVector indices{6, 4, 2, 0};
   uint32_t indices_count = 4;
 
   FilterOp op = FilterOp::kEq;
@@ -201,7 +200,7 @@ TEST(SetIdStorage, IndexSearchEqTooBig) {
   SetIdStorage storage(&storage_data);
 
   // {0, 3, 3, 6, 9, 9, 0, 3}
-  std::vector<uint32_t> indices{1, 3, 5, 7, 9, 11, 2, 4};
+  IndexVector indices{1, 3, 5, 7, 9, 11, 2, 4};
 
   BitVector bv = storage
                      .IndexSearch(FilterOp::kEq, SqlValue::Long(10),
