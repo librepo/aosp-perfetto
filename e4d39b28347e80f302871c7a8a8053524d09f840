@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a868f735_8b9753be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-09T14:57:09Z",
+      "side": 1,
+      "message": "Not going to nitpick since this is a fake, though if this is for short literal lists in tests, there\u0027s already an explicit BitVector contructor that helps:\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/containers/row_map_unittest.cc;l\u003d43;drc\u003d625c31472b92d17875f79ed0871708d85dcacd30",
+      "revId": "e4d39b28347e80f302871c7a8a8053524d09f840",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
