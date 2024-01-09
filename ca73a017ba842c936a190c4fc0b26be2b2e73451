@@ -39,6 +39,30 @@
       },
       "revId": "ca73a017ba842c936a190c4fc0b26be2b2e73451",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7abef51_a79163ca",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-09T15:50:12Z",
+      "side": 1,
+      "message": "I did this in previous patchset 3 and failed TracingServiceImplTest.EmitTriggersRepeatedly.\nMaybeEmitReceivedTriggers() uses num_triggers_emitted_into_trace instead of did_emit_initial_packets; what this means is that it can (and expected to) emit more triggers even after emitting initial packets.\n\nI could turn MaybeEmitTraceConfig into EmitTraceConfig but that adds another conditional block; I thought it looks nicer like this.",
+      "parentUuid": "d1f3f3a2_0f08b4f4",
+      "range": {
+        "startLine": 2291,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 3
+      },
+      "revId": "ca73a017ba842c936a190c4fc0b26be2b2e73451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
