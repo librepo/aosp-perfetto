@@ -65,8 +65,9 @@ function getFullScreenHeight() {
 }
 
 function hasLogs(): boolean {
-  const data = globals.trackDataStore.get(LogExistsKey) as LogExists;
-  return data && data.exists;
+  const data =
+      globals.trackDataStore.get(LogExistsKey) as LogExists | undefined;
+  return Boolean(data?.exists);
 }
 
 interface Tab {
@@ -337,6 +338,7 @@ export class DetailsPanel implements m.ClassComponent {
     }
 
     const trackGroup = globals.state.trackGroups['ftrace-track-group'];
+    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     if (trackGroup) {
       const {collapsed} = trackGroup;
       if (!collapsed) {
@@ -394,9 +396,7 @@ export class DetailsPanel implements m.ClassComponent {
       currentTabDetails = detailsPanels[0];
     }
 
-    const panel = currentTabDetails?.vnode;
-
-    if (!panel) {
+    if (!currentTabDetails) {
       return null;
     }
 

@@ -14,6 +14,7 @@
 
 import m from 'mithril';
 
+import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {pluginManager} from '../common/plugins';
 import {translateState} from '../common/thread_state';
@@ -216,7 +217,7 @@ export class SliceDetailsPanel extends SlicePanel {
       }
     }
 
-    if (trackKey && sliceInfo.threadStateId) {
+    if (exists(trackKey) && exists(sliceInfo.threadStateId)) {
       globals.makeSelection(Actions.selectThreadState({
         id: sliceInfo.threadStateId,
         trackKey: trackKey.toString(),

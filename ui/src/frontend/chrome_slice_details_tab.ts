@@ -292,7 +292,7 @@ export class ChromeSliceDetailsTab extends
         m(Section,
           {title: 'Arguments'},
           m(Tree, renderArguments(engine, slice)));
-    if (precFlows ?? followingFlows ?? args) {
+    if (exists(precFlows ?? followingFlows ?? args)) {
       return m(
           GridLayoutColumn,
           precFlows,

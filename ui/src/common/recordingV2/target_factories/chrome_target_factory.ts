@@ -44,7 +44,7 @@ export class ChromeTargetFactory implements TargetFactory {
 
   init() {
     const testPort = chrome.runtime.connect(EXTENSION_ID);
-    this.isExtensionInstalled = !!testPort;
+    this.isExtensionInstalled = Boolean(testPort);
     testPort.disconnect();
 
     if (!this.isExtensionInstalled) {
@@ -86,6 +86,7 @@ export class ChromeTargetFactory implements TargetFactory {
 }
 
 // We only instantiate the factory if Perfetto UI is open in the Chrome browser.
+// eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
 if (window.chrome && chrome.runtime) {
   targetFactoryRegistry.register(new ChromeTargetFactory());
 }

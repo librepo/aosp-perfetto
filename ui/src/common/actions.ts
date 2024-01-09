@@ -315,8 +315,12 @@ export const StateActions = {
       }
       const threadSortKey = state.utidToThreadSortKey[threadTrackSortKey.utid];
       return [
+        // Ignore @typescript-eslint/strict-boolean-expressions issue
+        // eslint-disable-next-line
         threadSortKey ? threadSortKey.sortKey :
                         PrimaryTrackSortKey.ORDINARY_THREAD,
+        // Ignore @typescript-eslint/strict-boolean-expressions issue
+        // eslint-disable-next-line
         threadSortKey && threadSortKey.tid !== undefined ? threadSortKey.tid :
                                                            Number.MAX_VALUE,
         threadTrackSortKey.utid,
@@ -347,6 +351,7 @@ export const StateActions = {
   updateAggregateSorting(
       state: StateDraft, args: {id: string, column: string}) {
     let prefs = state.aggregatePreferences[args.id];
+    // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     if (!prefs) {
       prefs = {id: args.id};
       state.aggregatePreferences[args.id] = prefs;
@@ -423,7 +428,7 @@ export const StateActions = {
       },
 
   requestTrackReload(state: StateDraft, _: {}) {
-    if (state.lastTrackReloadRequest) {
+    if (exists(state.lastTrackReloadRequest)) {
       state.lastTrackReloadRequest++;
     } else {
       state.lastTrackReloadRequest = 1;

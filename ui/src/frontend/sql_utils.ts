@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {isString} from '../base/object_utils';
+import {exists} from '../base/utils';
 import {SortDirection} from '../common/state';
 import {EngineProxy} from '../trace_processor/engine';
 import {ColumnType, NUM} from '../trace_processor/query_result';
@@ -78,7 +79,7 @@ export function constraintsToQuerySuffix(c: SQLConstraints): string {
     });
     result.push(`ORDER BY ${orderBys.join(', ')}`);
   }
-  if (c.limit) {
+  if (exists(c.limit)) {
     result.push(`LIMIT ${c.limit}`);
   }
   return result.join('\n');

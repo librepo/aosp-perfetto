@@ -14,6 +14,7 @@
 
 import {assertTrue} from '../base/logging';
 import {Time, time} from '../base/time';
+import {exists} from '../base/utils';
 import {Args, ArgValue} from '../common/arg_types';
 import {pluginManager} from '../common/plugins';
 import {ChromeSliceSelection} from '../common/state';
@@ -90,8 +91,7 @@ export class SelectionController extends Controller<'main'> {
     if (selection.kind === 'COUNTER') {
       this.counterDetails(selection.leftTs, selection.rightTs, selection.id)
           .then((results) => {
-            if (results !== undefined && selection &&
-                selection.kind === selectedKind &&
+            if (results !== undefined && selection.kind === selectedKind &&
                 selection.id === selectedId) {
               publishCounterDetails(results);
             }
@@ -189,7 +189,7 @@ export class SelectionController extends Controller<'main'> {
           threadTs = timeFromSql(v);
           break;
         case 'absTime':
-          if (v) absTime = `${v}`;
+          if (exists(v)) absTime = `${v}`;
           break;
         case 'name':
           name = `${v}`;
@@ -378,7 +378,7 @@ export class SelectionController extends Controller<'main'> {
       const endState = row.endState;
       const utid = row.utid;
       const cpu = row.cpu;
-      const threadStateId = row.threadStateId || undefined;
+      const threadStateId = row.threadStateId ?? undefined;
       const selected: SliceDetails = {
         ts,
         dur,
@@ -491,7 +491,7 @@ export class SelectionController extends Controller<'main'> {
       tid: threadInfo.tid,
       threadName: threadInfo.name || undefined,
     };
-    if (threadInfo.upid) {
+    if (exists(threadInfo.upid)) {
       return Object.assign(
           {}, threadDetails, await this.computeProcessDetails(threadInfo.upid));
     }

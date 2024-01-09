@@ -16,6 +16,7 @@ import protobuf from 'protobufjs/minimal';
 
 import {defer, Deferred} from '../../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../../base/logging';
+import {exists} from '../../base/utils';
 import {
   DisableTracingRequest,
   DisableTracingResponse,
@@ -187,7 +188,7 @@ export class TracedTracingSession implements TracingSession {
 
     // We shouldn't bind multiple times to the service in the same tracing
     // session.
-    assertFalse(!!this.resolveBindingPromise);
+    assertFalse(Boolean(this.resolveBindingPromise));
     this.resolveBindingPromise = defer<void>();
     return this.resolveBindingPromise;
   }
@@ -229,7 +230,7 @@ export class TracedTracingSession implements TracingSession {
       return;
     }
     const method = this.availableMethods.find((m) => m.name === methodName);
-    if (!method || !method.id) {
+    if (!method || !exists(method.id)) {
       throw new RecordingError(
           `Method ${methodName} not supported by the target`);
     }
@@ -309,7 +310,7 @@ export class TracedTracingSession implements TracingSession {
     if (frame.msg === 'msgBindServiceReply') {
       const msgBindServiceReply = frame.msgBindServiceReply;
       if (msgBindServiceReply && msgBindServiceReply.methods &&
-          msgBindServiceReply.serviceId) {
+          exists(msgBindServiceReply.serviceId)) {
         assertTrue(msgBindServiceReply.success === true);
         this.availableMethods = msgBindServiceReply.methods;
         this.serviceId = msgBindServiceReply.serviceId;
