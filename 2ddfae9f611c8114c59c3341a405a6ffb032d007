@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0be0733a_ea6271f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T16:27:40Z",
+      "side": 1,
+      "message": "Amazing! thanks for writing such a good patch. See comment on the doc re, units of the counter otherwise lgtm % nits.",
+      "revId": "2ddfae9f611c8114c59c3341a405a6ffb032d007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf5699e_0090e293",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 13038,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T16:27:40Z",
+      "side": 1,
+      "message": "nit: additional",
+      "range": {
+        "startLine": 13038,
+        "startChar": 7,
+        "endLine": 13038,
+        "endChar": 16
+      },
+      "revId": "2ddfae9f611c8114c59c3341a405a6ffb032d007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea525cc_99cfc674",
+        "filename": "src/traced/probes/sys_stats/sys_stats_data_source.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T16:27:40Z",
+      "side": 1,
+      "message": "We have a wrapper for this `base::CStringToUInt64` (or `base::StringToUInt64`) which we would prefer to use here",
+      "range": {
+        "startLine": 334,
+        "startChar": 14,
+        "endLine": 334,
+        "endChar": 71
+      },
+      "revId": "2ddfae9f611c8114c59c3341a405a6ffb032d007",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
