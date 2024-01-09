@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97403bc_42c44f6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T15:09:57Z",
+      "side": 1,
+      "message": "lgtm w/ nit",
+      "revId": "ca73a017ba842c936a190c4fc0b26be2b2e73451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1f3f3a2_0f08b4f4",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2294,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-09T15:09:57Z",
+      "side": 1,
+      "message": "nit: these could also be under the if then `did_emit_initial_packets` only needs to be checked \u0026 updated in one place.",
+      "range": {
+        "startLine": 2291,
+        "startChar": 0,
+        "endLine": 2294,
+        "endChar": 3
+      },
+      "revId": "ca73a017ba842c936a190c4fc0b26be2b2e73451",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
