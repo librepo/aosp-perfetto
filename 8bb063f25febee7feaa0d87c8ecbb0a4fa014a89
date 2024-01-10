@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db67cfcb_08ae7ae0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2024-01-10T01:05:48Z",
+      "side": 1,
+      "message": "I am sure that static_assert was there for a reason.. It\u0027s probably better to make it non-atomic and use the atomic_load / atomic_store functions.\n\nI don\u0027t work on heapprofd anymore, adding folks from Perfetto team.",
+      "revId": "8bb063f25febee7feaa0d87c8ecbb0a4fa014a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
