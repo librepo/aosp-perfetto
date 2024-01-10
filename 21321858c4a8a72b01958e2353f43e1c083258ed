@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a99d9cac_aa2b59d7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-01-10T14:14:51Z",
+      "side": 1,
+      "message": "Can we link an example trace? also probably should have a diff test to ensure it gets parsed correctly.\n\nMight also want to try it with a couple different chrome\u0027s outputting it as well (For example Canary and a local build), make sure that makes sense.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 49
+      },
+      "revId": "21321858c4a8a72b01958e2353f43e1c083258ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "430cd624_e38faf02",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-01-10T14:14:51Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure perfetto tries to avoid any dependencies on C++ streams.\n\nSo I think we will likely need to use std::strings",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 18
+      },
+      "revId": "21321858c4a8a72b01958e2353f43e1c083258ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
