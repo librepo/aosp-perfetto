@@ -15,6 +15,7 @@
 import {hex} from 'color-convert';
 import m from 'mithril';
 
+import {classNames} from '../base/classnames';
 import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
 import {time} from '../base/time';
@@ -97,7 +98,7 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
   view({attrs}: m.CVnode<TrackShellAttrs>) {
     // The shell should be highlighted if the current search result is inside
     // this track.
-    let highlightClass = '';
+    let highlightClass = undefined;
     const searchIndex = globals.state.searchIndex;
     if (searchIndex !== -1) {
       const trackKey = globals.currentSearchResults.trackKeys[searchIndex];
@@ -106,12 +107,14 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
       }
     }
 
-    const dragClass = this.dragging ? `drag` : '';
-    const dropClass = this.dropping ? `drop-${this.dropping}` : '';
     return m(
         `.track-shell[draggable=true]`,
         {
-          class: `${highlightClass} ${dragClass} ${dropClass}`,
+          className: classNames(
+              highlightClass,
+              this.dragging && 'drag',
+              this.dropping && `drop-${this.dropping}`,
+              ),
           ondragstart: (e: DragEvent) => this.ondragstart(e, attrs.trackKey),
           ondragend: this.ondragend.bind(this),
           ondragover: this.ondragover.bind(this),
@@ -351,6 +354,9 @@ interface TrackPanelAttrs {
 export class TrackPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = true;
+  get height() {
+    return this.attrs.trackFSM?.track.getHeight() ?? 40;
+  }
 
   constructor(private readonly attrs: TrackPanelAttrs) {}
 
@@ -411,6 +417,9 @@ export class TrackPanel implements Panel {
         size.height);
 
     ctx.translate(TRACK_SHELL_WIDTH, 0);
+    ctx.beginPath();
+    ctx.rect(0, 0, size.width - TRACK_SHELL_WIDTH, size.height);
+    ctx.clip();
     if (this.attrs.trackFSM !== undefined) {
       const trackSize = {...size, width: size.width - TRACK_SHELL_WIDTH};
       this.attrs.trackFSM.update();
