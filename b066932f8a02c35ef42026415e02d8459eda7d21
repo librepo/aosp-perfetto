@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbde381e_3ff3be8e",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-10T18:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83a4c83_60ba2521",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "b066932f8a02c35ef42026415e02d8459eda7d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7908eed_2a6940d3",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-10T11:42:11Z",
       "side": 1,
       "message": "Do we need to specify that this applies to all code (JS / Wasm / Internal / Regexp)?",
+      "range": {
+        "startLine": 218,
+        "startChar": 18,
+        "endLine": 218,
+        "endChar": 27
+      },
+      "revId": "b066932f8a02c35ef42026415e02d8459eda7d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e4666a_e653d60c",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-10T18:13:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7908eed_2a6940d3",
       "range": {
         "startLine": 218,
         "startChar": 18,
