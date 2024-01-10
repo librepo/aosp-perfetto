@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da685970_cb44622b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-10T11:42:11Z",
+      "side": 1,
+      "message": "Nice, LGMT with some nits.",
+      "revId": "b066932f8a02c35ef42026415e02d8459eda7d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c83a4c83_60ba2521",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-10T11:42:11Z",
+      "side": 1,
+      "message": "as discussed, we can drop this here and solely rely on the more compact offset.",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "b066932f8a02c35ef42026415e02d8459eda7d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7908eed_2a6940d3",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-10T11:42:11Z",
+      "side": 1,
+      "message": "Do we need to specify that this applies to all code (JS / Wasm / Internal / Regexp)?",
+      "range": {
+        "startLine": 218,
+        "startChar": 18,
+        "endLine": 218,
+        "endChar": 27
+      },
+      "revId": "b066932f8a02c35ef42026415e02d8459eda7d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
