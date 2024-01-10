@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3b4a11_872f0564",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-10T10:35:37Z",
+      "side": 1,
+      "message": "I ended up just making this function synchonous.",
+      "parentUuid": "cf4624f1_c9f25a3c",
+      "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d752f83_4879801d",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ca0c4f5_ac8e7aee",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_jank_v3_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-10T10:35:37Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "4d752f83_4879801d",
+      "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "605113f0_1246341c",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-01-09T17:11:25Z",
       "side": 1,
       "message": "ditto",
+      "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d236bcb1_5d172186",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_track.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-10T10:35:37Z",
+      "side": 1,
+      "message": "Ditto",
+      "parentUuid": "605113f0_1246341c",
       "revId": "cb57b3fa65a5444687c3464a5b71faf38a7361e3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
