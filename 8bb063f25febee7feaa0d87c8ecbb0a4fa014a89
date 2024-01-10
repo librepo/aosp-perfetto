@@ -16,6 +16,24 @@
       "message": "I am sure that static_assert was there for a reason.. It\u0027s probably better to make it non-atomic and use the atomic_load / atomic_store functions.\n\nI don\u0027t work on heapprofd anymore, adding folks from Perfetto team.",
       "revId": "8bb063f25febee7feaa0d87c8ecbb0a4fa014a89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9b91732_1b0e627a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1268571
+      },
+      "writtenOn": "2024-01-10T01:10:49Z",
+      "side": 1,
+      "message": "I guess I jumped the gun, it\u0027s probably fine because it should still work to cast, even though it claims to not be trivially constructible.",
+      "parentUuid": "db67cfcb_08ae7ae0",
+      "revId": "8bb063f25febee7feaa0d87c8ecbb0a4fa014a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
