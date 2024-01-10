@@ -34,6 +34,23 @@
       "parentUuid": "db67cfcb_08ae7ae0",
       "revId": "8bb063f25febee7feaa0d87c8ecbb0a4fa014a89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2126208b_852841aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-10T11:01:25Z",
+      "side": 1,
+      "message": "Thanks Ryan and Florian.\n\nI suppose this is fine, we have a very similar use case in `external/perfetto/include/perfetto/ext/tracing/core/shared_memory_abi.h` and we don\u0027t require `is_trivially_constructible` there.",
+      "revId": "8bb063f25febee7feaa0d87c8ecbb0a4fa014a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
