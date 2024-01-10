@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57ff3735_d1724987",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-10T18:15:51Z",
+      "side": 1,
+      "message": "As discussed during the datasource review in https://crrev.com/c/5137675 we send the raw v8 strings, that is we need to be able to tell what encoding the strings are in.\n\nAll PTAL and make sure you are sill happy with the changes.",
+      "revId": "a10662db8e9c8791311abf5a7f12b01c70cf7f5b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
