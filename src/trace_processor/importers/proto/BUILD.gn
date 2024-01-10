@@ -68,6 +68,7 @@ source_set("minimal") {
   ]
   public_deps = [ ":proto_importer_module" ]
   deps = [
+    ":gen_cc_config_descriptor",
     ":packet_sequence_state_generation_hdr",
     "../../../../gn:default_deps",
     "../../../../protos/perfetto/common:zero",
@@ -93,6 +94,7 @@ source_set("minimal") {
     "../../storage",
     "../../tables",
     "../../types",
+    "../../util:descriptors",
     "../../util:gzip",
     "../../util:stack_traces_util",
     "../common",

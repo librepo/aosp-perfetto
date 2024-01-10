@@ -18,7 +18,10 @@
 
 #include "perfetto/ext/base/base64.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
+#include "src/traceconv/trace.descriptor.h"
 #include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/util/descriptors.h"
+#include "src/trace_processor/util/protozero_to_text.h"
 
 #include "protos/perfetto/trace/chrome/chrome_benchmark_metadata.pbzero.h"
 #include "protos/perfetto/trace/chrome/chrome_metadata.pbzero.h"
@@ -121,6 +124,38 @@ void MetadataMinimalModule::ParseChromeMetadataPacket(ConstBytes blob) {
         storage->InternString(packet_decoder.enabled_categories());
     metadata->SetDynamicMetadata(storage->InternString("cr-enabled_categories"),
                                  Variadic::String(categories_id));
+  }
+
+  if (packet_decoder.has_field_trial_hashes()) {
+    std::string field_trials;
+
+    DescriptorPool pool;
+    pool.AddFromFileDescriptorSet(kTraceDescriptor.data(),
+                                  kTraceDescriptor.size());
+    bool add_new_line = false;
+    for (auto it = packet_decoder.field_trial_hashes(); it; ++it) {
+      if (add_new_line) {
+        field_trials += "\n";
+      } else {
+        add_new_line = true;
+      }
+
+      field_trials += "{";
+      perfetto::protos::pbzero::ChromeMetadataPacket::FinchHash::Decoder
+          field_trial(*it);
+      field_trials += protozero_to_text::ProtozeroToText(
+          pool, ".perfetto.protos.ChromeMetadataPacket.FinchHash",
+          protozero::ConstBytes{
+              field_trial.begin(),
+              static_cast<uint32_t>(field_trial.end() - field_trial.begin())},
+          protozero_to_text::kSkipNewLines, 1);
+      field_trials += "  }";
+    }
+
+    StringId field_trials_string =
+        context_->storage->InternString(base::StringView(field_trials));
+    metadata->SetDynamicMetadata(storage->InternString("cr-field_trial_hashes"),
+                                 Variadic::String(field_trials_string));
   }
 
   if (packet_decoder.has_background_tracing_metadata()) {
