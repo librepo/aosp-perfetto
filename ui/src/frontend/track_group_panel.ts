@@ -15,6 +15,7 @@
 import {hex} from 'color-convert';
 import m from 'mithril';
 
+import {classNames} from '../base/classnames';
 import {Icons} from '../base/semantic_icons';
 import {Actions} from '../common/actions';
 import {
@@ -42,6 +43,7 @@ interface Attrs {
   key: string;
   title: string;
   collapsed: boolean;
+  collapsable: boolean;
   trackFSM?: TrackCacheEntry;
   tags?: TrackTags;
   labels?: string[];
@@ -115,18 +117,24 @@ export class TrackGroupPanel implements Panel {
         },
         m(`.shell`,
           {
+            className: classNames(
+                this.attrs.collapsable && 'pf-clickable',
+                highlightClass,
+                ),
             onclick: (e: MouseEvent) => {
-              globals.dispatch(Actions.toggleTrackGroupCollapsed({
-                trackGroupId,
-              })),
-                  e.stopPropagation();
+              if (this.attrs.collapsable) {
+                globals.dispatch(Actions.toggleTrackGroupCollapsed({
+                  trackGroupId,
+                }));
+              }
+              e.stopPropagation();
             },
-            class: `${highlightClass}`,
           },
 
-          m('.fold-button',
-            m('i.material-icons',
-              collapsed ? Icons.ExpandDown : Icons.ExpandUp)),
+          this.attrs.collapsable &&
+              m('.fold-button',
+                m('i.material-icons',
+                  collapsed ? Icons.ExpandDown : Icons.ExpandUp)),
           m('.title-wrapper',
             m(
                 'h1.track-title',
