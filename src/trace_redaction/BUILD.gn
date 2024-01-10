@@ -35,6 +35,7 @@ perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
     "components/timeline:unittests",
+    "primitives/build_timeline:unittests",
     "primitives/find_package_info:unittests",
   ]
 }

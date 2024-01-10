@@ -34,95 +34,121 @@ namespace perfetto::trace_redaction {
 namespace {
 
 /**
- * Temp structure for building rows. See `Timeline::Row` for field
- * documentation.
+ * Temp structure expressing a ptid's state. If a change in state appears, the
+ * old state is archived (creates a row) and the new state assume the "current"
+ * status.
  */
-class MutableRow {
+class State {
  public:
-  int32_t pid_;
+  int32_t pid_ = 0;
 
-  int32_t ppid_;
+  int32_t ppid_ = 0;
 
-  std::optional<uint64_t> start_;
+  int32_t uid_ = 0;
+
+  std::string name_;
+
+  // When the state became active. Unlike `end_` this is bounded. If a thread
+  // has no start time in the trace, it's first appearance time will be used.
+  uint64_t start_ = 0;
 
   std::optional<uint64_t> end_;
 
-  MutableRow() : pid_(0), ppid_(0), start_(std::nullopt), end_(std::nullopt) {}
-
-  MutableRow(int32_t pid, int32_t ppid)
-      : pid_(pid), ppid_(ppid), start_(std::nullopt), end_(std::nullopt) {}
-
-  MutableRow(int32_t pid,
-             int32_t ppid,
-             std::optional<uint64_t> start,
-             std::optional<uint64_t> end)
-      : pid_(pid), ppid_(ppid), start_(start), end_(end) {}
+  State(int32_t pid,
+        int32_t ppid,
+        int32_t uid,
+        std::string name,
+        uint64_t start)
+      : pid_(pid),
+        ppid_(ppid),
+        uid_(uid),
+        name_(std::move(name)),
+        start_(start) {}
 };
 
-typedef std::unordered_map<int32_t, MutableRow> ActiveRows;
-typedef std::vector<MutableRow> ClosedRows;
+typedef std::unordered_map<int32_t, State> ActiveRows;
+typedef std::vector<State> ClosedRows;
 
-// The number of threads is unknown, but 2048 is a 'good enough' guess. Most
-// threads will be running, so 'closed rows' is small in comparison.
-constexpr size_t kInitialActiveRows = 2048;
-constexpr size_t kInitialClosedRows = 256;
+void TryPushState(const State& candidate,
+                  ActiveRows* active,
+                  ClosedRows* closed) {
+  auto prev_state_it = active->find(candidate.pid_);
 
-void ConsumeProcessTree(const protos::gen::ProcessTree& tree,
-                        ActiveRows* active_rows) {
+  // There was no candidate for `pid`.
+  if (prev_state_it == active->end()) {
+    active->emplace(candidate.pid_, candidate);
+    return;
+  }
+
+  const State& prev_state = prev_state_it->second;
+
+  // Same thread/process.
+  if (candidate.ppid_ == prev_state.ppid_) {
+    return;
+  }
+
+  // The `pid` is getting re-used.
+  closed->push_back(prev_state);
+  closed->back().end_ = candidate.start_;
+
+  prev_state_it->second = candidate;
+}
+
+void TryClose(int32_t pid,
+              uint64_t timestamp,
+              ActiveRows* active,
+              ClosedRows* closed) {
+  auto prev_state_it = active->find(pid);
+
+  // There was no candidate for `pid`.
+  if (prev_state_it == active->end()) {
+    return;
+  }
+
+  const State& prev_state = prev_state_it->second;
+
+  closed->push_back(prev_state);
+  closed->back().end_ = timestamp;
+
+  active->erase(prev_state_it);
+}
+
+void ConsumeProcessTree(uint64_t timestamp,
+                        const protos::gen::ProcessTree& tree,
+                        ActiveRows* active,
+                        ClosedRows* closed) {
   for (const auto& process : tree.processes()) {
-    // A process can appear across multiple process tress. Ignore duplicates.
-    MutableRow row(process.pid(), process.ppid());
-    active_rows->try_emplace(row.pid_, row);
+    State state(process.pid(), process.ppid(), process.uid(),
+                process.cmdline()[0], timestamp);
+    TryPushState(state, active, closed);
   }
 
   for (const auto& thread : tree.threads()) {
-    // A thread can appear across multiple process tress. Ignore duplicates.
-    MutableRow row(thread.tid(), thread.tgid());
-    active_rows->try_emplace(row.pid_, row);
+    State state(thread.tid(), thread.tgid(), Timeline::Row::kUndefinedUid,
+                thread.name(), timestamp);
+    TryPushState(state, active, closed);
   }
 }
 
-void ConsumeNewTask(const protos::gen::FtraceEvent& event,
-                    const protos::gen::TaskNewtaskFtraceEvent& new_task,
-                    ActiveRows* active_rows) {
-  // The pid in the new_task packet is the newly spawned task. The pid in the
-  // ftrace packet is the task that spawned the new task. Unlike process
-  // trees, the start timestamp must be set.
-  auto ppid = static_cast<int32_t>(event.pid());
-
-  // A process can appear across multiple process tress. Ignore duplicates.
-  MutableRow row(new_task.pid(), ppid, event.timestamp(), std::nullopt);
-  active_rows->try_emplace(row.pid_, row);
-}
-
-void ConsumeProcessFree(const protos::gen::FtraceEvent& event,
-                        const protos::gen::SchedProcessFreeFtraceEvent& free,
-                        ActiveRows* active_rows,
-                        ClosedRows* closed_rows) {
-  auto row_it = active_rows->find(free.pid());
-
-  // A process should have been been declared as "new" or "running" before
-  // freed, but ti avoid information slipping through, create a task that
-  // appears to have been running the whole time up until now.
-  if (row_it == active_rows->end()) {
-    closed_rows->emplace_back(free.pid(), 0, std::nullopt, event.timestamp());
-  } else {
-    closed_rows->push_back(row_it->second);
-    active_rows->erase(row_it);
-  }
-}
-
-void ConsumeFtraceBundles(const protos::gen::FtraceEventBundle& bundle,
-                          ActiveRows* active_rows,
-                          ClosedRows* closed_rows) {
+void ConsumeFtraceBundles(uint64_t timestamp,
+                          const protos::gen::FtraceEventBundle& bundle,
+                          ActiveRows* active,
+                          ClosedRows* closed) {
   for (const auto& event : bundle.event()) {
     if (event.has_task_newtask()) {
-      ConsumeNewTask(event, event.task_newtask(), active_rows);
+      const auto& new_task = event.task_newtask();
+      // The pid in the new_task packet is the newly spawned task. The pid in
+      // the ftrace packet is the task that spawned the new task. Unlike process
+      // trees, the start timestamp must be set.
+      auto ppid = static_cast<int32_t>(event.pid());
+      State state(new_task.pid(), ppid, Timeline::Row::kUndefinedUid,
+                  new_task.comm(), timestamp);
+      TryPushState(state, active, closed);
     }
 
     if (event.has_sched_process_free()) {
-      ConsumeProcessFree(event, event.sched_process_free(), active_rows,
-                         closed_rows);
+      const auto& process_free = event.sched_process_free();
+      TryClose(process_free.pid(), timestamp, active, closed);
     }
   }
 }
@@ -136,17 +162,19 @@ base::Status BuildTimeline(Context* context, protos::gen::Trace* trace) {
     return base::ErrStatus("Unexpected component: context.timeline");
   }
 
-  auto active_rows = ActiveRows(kInitialActiveRows);
-  auto closed_rows = ClosedRows(kInitialClosedRows);
+  auto active = ActiveRows();
+  auto closed = ClosedRows();
 
   for (const auto& packet : trace->packet()) {
     if (packet.has_process_tree()) {
-      ConsumeProcessTree(packet.process_tree(), &active_rows);
+      ConsumeProcessTree(packet.timestamp(), packet.process_tree(), &active,
+                         &closed);
       continue;
     }
 
     if (packet.has_ftrace_events()) {
-      ConsumeFtraceBundles(packet.ftrace_events(), &active_rows, &closed_rows);
+      ConsumeFtraceBundles(packet.timestamp(), packet.ftrace_events(), &active,
+                           &closed);
       continue;
     }
   }
@@ -155,13 +183,17 @@ base::Status BuildTimeline(Context* context, protos::gen::Trace* trace) {
   // timeline rows (readonly and query-friendly structures).
   std::vector<Timeline::Row> rows;
 
-  for (const auto& row : closed_rows) {
-    rows.emplace_back(row.pid_, row.ppid_, row.start_, row.end_);
+  rows.emplace_back(0, 0, 0, "swapper", 0, std::nullopt);
+
+  for (const auto& row : closed) {
+    rows.emplace_back(row.pid_, row.ppid_, row.uid_, row.name_, row.start_,
+                      row.end_);
   }
 
-  for (const auto& row_pair : active_rows) {
+  for (const auto& row_pair : active) {
     const auto& row = row_pair.second;
-    rows.emplace_back(row.pid_, row.ppid_, row.start_, row.end_);
+    rows.emplace_back(row.pid_, row.ppid_, row.uid_, row.name_, row.start_,
+                      row.end_);
   }
 
   context->timeline = std::make_unique<Timeline>(rows);

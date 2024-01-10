@@ -12,6 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import("//gn/test.gni")
+
 source_set("primitive") {
   sources = [
     "primitive.cc",
@@ -23,4 +25,18 @@ source_set("primitive") {
     "//protos/perfetto/trace:lite",
     "//src/trace_redaction/framework:context",
   ]
+}
+
+source_set("unittests") {
+  testonly = true
+  deps = [
+    ":primitive",
+    "//gn:default_deps",
+    "//gn:gtest_and_gmock",
+    "//include/perfetto/base",
+    "//protos/perfetto/trace:lite",
+    "//src/base:test_support",
+    "//src/trace_redaction/framework:context",
+  ]
+  sources = [ "primitive_unittest.cc" ]
 }
