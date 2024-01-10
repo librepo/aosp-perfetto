@@ -68,6 +68,24 @@
       "message": "I\u0027ve similarly forgotten all of the details, but also agree that this seems fine. I think the more important property of the spinlock was trivial destruction [1], and that still holds.\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/profiling/memory/client_api.cc;l\u003d128;drc\u003d60978c6dd7aa083d9cd37e403ee096dd2a2ef1ea",
       "revId": "8bb063f25febee7feaa0d87c8ecbb0a4fa014a89",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf04c148_9288c8f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1229339
+      },
+      "writtenOn": "2024-01-10T18:19:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f9b91732_1b0e627a",
+      "revId": "8bb063f25febee7feaa0d87c8ecbb0a4fa014a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
