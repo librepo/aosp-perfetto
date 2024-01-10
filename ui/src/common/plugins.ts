@@ -371,10 +371,10 @@ export class PluginManager {
     return Array.from(this.defaultTracks);
   }
 
-  onTraceLoad(engine: Engine): void {
+  async onTraceLoad(engine: Engine): Promise<void> {
     this.engine = engine;
     for (const [id, pluginDetails] of this.plugins) {
-      this.doPluginTraceLoad(pluginDetails, engine, id);
+      await this.doPluginTraceLoad(pluginDetails, engine, id);
     }
   }
 
@@ -406,8 +406,9 @@ export class PluginManager {
     return this.trackRegistry.get(uri);
   }
 
-  private doPluginTraceLoad(
-      pluginDetails: PluginDetails, engine: Engine, pluginId: string): void {
+  private async doPluginTraceLoad(
+      pluginDetails: PluginDetails, engine: Engine,
+      pluginId: string): Promise<void> {
     const {plugin, context} = pluginDetails;
 
     const engineProxy = engine.getProxy(pluginId);
@@ -421,7 +422,8 @@ export class PluginManager {
     pluginDetails.traceContext = traceCtx;
 
     // TODO(stevegolton): Await onTraceLoad.
-    plugin.onTraceLoad && plugin.onTraceLoad(traceCtx);
+    const result = plugin.onTraceLoad?.(traceCtx);
+    return Promise.resolve(result);
   }
 }
 
