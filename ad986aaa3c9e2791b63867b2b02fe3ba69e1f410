@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "ad986aaa3c9e2791b63867b2b02fe3ba69e1f410",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24f5bfc6_dce6ec66",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-11T13:58:37Z",
+      "side": 1,
+      "message": "Could we avoid awaiting these in a loop and instead kick them all off and await them all at once?\n\n```\nconst results \u003d [];\nfor (const [id, pluginDetails] of this.plugins) {\n  results.push(this.doPluginTraceLoad(...));\n}\nawait Promise.all(results);\n```\n\nthat way we\u0027re not waiting for a query to be done before the next plugin starts to load.",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 62
+      },
+      "revId": "ad986aaa3c9e2791b63867b2b02fe3ba69e1f410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
