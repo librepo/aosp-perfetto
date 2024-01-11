@@ -22,6 +22,9 @@
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
+#include <iostream>
+#include <string>
+
 namespace perfetto {
 namespace trace_processor {
 

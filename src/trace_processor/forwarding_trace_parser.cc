@@ -165,7 +165,6 @@ base::Status ForwardingTraceParser::Parse(TraceBlobView blob) {
         return base::ErrStatus("Unknown trace type provided (ERR:fmt)");
     }
   }
-
   return reader_->Parse(std::move(blob));
 }
 

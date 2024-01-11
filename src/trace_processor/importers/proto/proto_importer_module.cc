@@ -15,7 +15,8 @@
  */
 
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
-
+#include <iostream>
+#include <string>
 #include "src/trace_processor/types/trace_processor_context.h"
 
 namespace perfetto {
