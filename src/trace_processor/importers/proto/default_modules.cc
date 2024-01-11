@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/proto/default_modules.h"
+#include "src/trace_processor/importers/etw/etw_module.h"
 #include "src/trace_processor/importers/ftrace/ftrace_module.h"
 #include "src/trace_processor/importers/proto/chrome_system_probes_module.h"
 #include "src/trace_processor/importers/proto/memory_tracker_snapshot_module.h"
@@ -32,6 +33,12 @@ void RegisterDefaultModules(TraceProcessorContext* context) {
   // ftrace packets. So we need to store a pointer to it separately.
   context->ftrace_module =
       static_cast<FtraceModule*>(context->modules.back().get());
+
+  context->modules.emplace_back(new EtwModule());
+  // Etw module is special, because it has one extra method for parsing
+  // etw packets. So we need to store a pointer to it separately.
+  context->etw_module = static_cast<EtwModule*>(context->modules.back().get());
+
   context->modules.emplace_back(new TrackEventModule(context));
   context->track_module =
       static_cast<TrackEventModule*>(context->modules.back().get());
