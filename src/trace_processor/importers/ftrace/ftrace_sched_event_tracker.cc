@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
+#include "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h"
 
 #include <math.h>
 
@@ -24,7 +24,7 @@
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/system_info_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
-#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
+#include "src/trace_processor/importers/common/thread_state_tracker.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/types/task_state.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -36,9 +36,9 @@
 namespace perfetto {
 namespace trace_processor {
 
-SchedEventTracker::SchedEventTracker(TraceProcessorContext* context)
-    : waker_utid_id_(context->storage->InternString("waker_utid")),
-      context_(context) {
+FtraceSchedEventTracker::FtraceSchedEventTracker(TraceProcessorContext* context)
+    : SchedEventTracker(context),
+    waker_utid_id_(context->storage->InternString("waker_utid")) {
   // pre-parse sched_switch
   auto* switch_descriptor = GetMessageDescriptorForId(
       protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber);
@@ -66,9 +66,9 @@ SchedEventTracker::SchedEventTracker(TraceProcessorContext* context)
   pending_sched_per_cpu_.reserve(128);
 }
 
-SchedEventTracker::~SchedEventTracker() = default;
+FtraceSchedEventTracker::~FtraceSchedEventTracker() = default;
 
-void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
+void FtraceSchedEventTracker::PushSchedSwitch(uint32_t cpu,
                                         int64_t ts,
                                         uint32_t prev_pid,
                                         base::StringView prev_comm,
@@ -132,7 +132,7 @@ void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
       ts, cpu, prev_utid, prev_state_string_id, next_utid);
 }
 
-void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
+void FtraceSchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
                                                int64_t ts,
                                                int64_t prev_state,
                                                uint32_t next_pid,
@@ -209,7 +209,7 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
 
 // Processes a sched_waking that was decoded from a compact representation,
 // adding to the raw and instants tables.
-void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
+void FtraceSchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
                                                int64_t ts,
                                                uint32_t wakee_pid,
                                                uint16_t target_cpu,
@@ -269,7 +269,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
 }
 
 PERFETTO_ALWAYS_INLINE
-uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
+uint32_t FtraceSchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
                                                      int64_t ts,
                                                      UniqueTid prev_utid,
                                                      uint32_t prev_pid,
@@ -316,7 +316,7 @@ uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
   return *sched->id().IndexOf(sched_id);
 }
 
-StringId SchedEventTracker::TaskStateToStringId(int64_t task_state_int) {
+StringId FtraceSchedEventTracker::TaskStateToStringId(int64_t task_state_int) {
   using ftrace_utils::TaskState;
 
   std::optional<VersionNumber> kernel_version =
@@ -329,7 +329,7 @@ StringId SchedEventTracker::TaskStateToStringId(int64_t task_state_int) {
 }
 
 PERFETTO_ALWAYS_INLINE
-void SchedEventTracker::ClosePendingSlice(uint32_t pending_slice_idx,
+void FtraceSchedEventTracker::ClosePendingSlice(uint32_t pending_slice_idx,
                                           int64_t ts,
                                           StringId prev_state) {
   auto* slices = context_->storage->mutable_sched_slice_table();

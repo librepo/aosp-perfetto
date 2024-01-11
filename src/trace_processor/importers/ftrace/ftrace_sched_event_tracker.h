@@ -14,12 +14,13 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_SCHED_EVENT_TRACKER_H_
-#define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_SCHED_EVENT_TRACKER_H_
+#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_SCHED_EVENT_TRACKER_H_
+#define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_SCHED_EVENT_TRACKER_H_
 
 #include <array>
 #include <limits>
 
+#include "src/trace_processor/importers/common/sched_event_tracker.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -32,23 +33,25 @@ namespace trace_processor {
 class EventTracker;
 
 // Tracks sched events and stores them into the storage as sched slices.
-class SchedEventTracker : public Destructible {
+class FtraceSchedEventTracker : public SchedEventTracker {
  public:
-  // Declared public for testing only.
-  explicit SchedEventTracker(TraceProcessorContext*);
-  SchedEventTracker(const SchedEventTracker&) = delete;
-  SchedEventTracker& operator=(const SchedEventTracker&) = delete;
-  ~SchedEventTracker() override;
-  static SchedEventTracker* GetOrCreate(TraceProcessorContext* context) {
+  explicit FtraceSchedEventTracker(TraceProcessorContext*);
+  ~FtraceSchedEventTracker() override;
+
+  FtraceSchedEventTracker(
+      const FtraceSchedEventTracker& ftrace_sched_event_tracker) = delete;
+  FtraceSchedEventTracker& operator=(
+      const FtraceSchedEventTracker& ftrace_sched_event_tracker) = delete;
+
+  static FtraceSchedEventTracker* GetOrCreate(TraceProcessorContext* context) {
     if (!context->sched_tracker) {
-      context->sched_tracker.reset(new SchedEventTracker(context));
+      context->sched_tracker.reset(new FtraceSchedEventTracker(context));
     }
-    return static_cast<SchedEventTracker*>(context->sched_tracker.get());
+    return static_cast<FtraceSchedEventTracker*>(context->sched_tracker.get());
   }
 
   // This method is called when a sched_switch event is seen in the trace.
-  // Virtual for testing.
-  virtual void PushSchedSwitch(uint32_t cpu,
+  void PushSchedSwitch(uint32_t cpu,
                                int64_t timestamp,
                                uint32_t prev_pid,
                                base::StringView prev_comm,
@@ -56,7 +59,7 @@ class SchedEventTracker : public Destructible {
                                int64_t prev_state,
                                uint32_t next_pid,
                                base::StringView next_comm,
-                               int32_t next_prio);
+                               int32_t next_prio) override;
 
   // This method is called when parsing a sched_switch encoded in the compact
   // format.
@@ -129,11 +132,9 @@ class SchedEventTracker : public Destructible {
   StringId sched_waking_id_;
 
   StringId waker_utid_id_;
-
-  TraceProcessorContext* const context_;
 };
 
 }  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_SCHED_EVENT_TRACKER_H_
+#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_SCHED_EVENT_TRACKER_H_
