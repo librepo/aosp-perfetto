@@ -37,15 +37,21 @@ async function settle() {
   await new Promise((r) => setTimeout(r, 0));
 }
 
+let track: Track;
+let td: TrackDescriptor;
+let trackCache: TrackCache;
+
+beforeEach(() => {
+  track = makeMockTrack();
+  td = {
+    uri: 'test',
+    trackFactory: () => track,
+  };
+  trackCache = new TrackCache();
+});
+
 describe('TrackCache', () => {
   it('calls track lifecycle hooks', async () => {
-    const track = makeMockTrack();
-    const td: TrackDescriptor = {
-      uri: 'test',
-      track: () => track,
-    };
-    const trackCache = new TrackCache();
-
     const entry = trackCache.resolveTrack('foo', td);
     entry.update();
     await settle();
@@ -53,13 +59,6 @@ describe('TrackCache', () => {
   });
 
   it('reuses tracks', async () => {
-    const track = makeMockTrack();
-    const td: TrackDescriptor = {
-      uri: 'test',
-      track: () => track,
-    };
-    const trackCache = new TrackCache();
-
     const first = trackCache.resolveTrack('foo', td);
     trackCache.flushOldTracks();
     const second = trackCache.resolveTrack('foo', td);
@@ -71,13 +70,6 @@ describe('TrackCache', () => {
   });
 
   it('destroys tracks', async () => {
-    const track = makeMockTrack();
-    const td: TrackDescriptor = {
-      uri: 'test',
-      track: () => track,
-    };
-    const trackCache = new TrackCache();
-
     trackCache.resolveTrack('foo', td);
 
     // Double flush should destroy all tracks
@@ -93,13 +85,6 @@ describe('TrackCache', () => {
 
 describe('TrackCacheEntry', () => {
   it('updates', async () => {
-    const track = makeMockTrack();
-    const td: TrackDescriptor = {
-      uri: 'test',
-      track: () => track,
-    };
-    const trackCache = new TrackCache();
-
     const entry = trackCache.resolveTrack('foo', td);
     entry.update();
     await settle();
@@ -107,13 +92,6 @@ describe('TrackCacheEntry', () => {
   });
 
   it('throws if updated when destroyed', async () => {
-    const track = makeMockTrack();
-    const td: TrackDescriptor = {
-      uri: 'test',
-      track: () => track,
-    };
-    const trackCache = new TrackCache();
-
     const entry = trackCache.resolveTrack('foo', td);
 
     // Double flush should destroy all tracks
