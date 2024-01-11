@@ -55,6 +55,7 @@ source_set("full") {
     "../../storage",
     "../../types",
     "../common",
+    "../etw:full",
     "../ftrace:full",
   ]
 }
