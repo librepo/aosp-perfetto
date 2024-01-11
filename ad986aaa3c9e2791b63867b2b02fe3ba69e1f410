@@ -39,6 +39,30 @@
       },
       "revId": "ad986aaa3c9e2791b63867b2b02fe3ba69e1f410",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "948a322d_4468ccdd",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-11T15:06:54Z",
+      "side": 1,
+      "message": "Sure, makes sense to me.\n\nI assume most of the async calls will be queries which are serialized anyway, so it won\u0027t be any quicker, but I understand the reason behind parallelizing where possible.",
+      "parentUuid": "24f5bfc6_dce6ec66",
+      "range": {
+        "startLine": 377,
+        "startChar": 0,
+        "endLine": 377,
+        "endChar": 62
+      },
+      "revId": "ad986aaa3c9e2791b63867b2b02fe3ba69e1f410",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
