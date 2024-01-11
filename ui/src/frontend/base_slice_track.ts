@@ -50,6 +50,8 @@ export const SLICE_FLAGS_INSTANT = 2;
 // Slices smaller than this don't get any text:
 const SLICE_MIN_WIDTH_FOR_TEXT_PX = 5;
 const SLICE_MIN_WIDTH_PX = 1 / BUCKETS_PER_PIXEL;
+const SLICE_MIN_WIDTH_FADED_PX = 0.2;
+
 const CHEVRON_WIDTH_PX = 10;
 const DEFAULT_SLICE_COLOR = UNEXPECTED_PINK;
 const INCOMPLETE_SLICE_WIDTH_PX = 20;
@@ -58,6 +60,13 @@ export const CROP_INCOMPLETE_SLICE_FLAG = featureFlags.register({
   id: 'cropIncompleteSlice',
   name: 'Crop incomplete slices',
   description: 'Display incomplete slices in short form',
+  defaultValue: false,
+});
+
+export const FADE_THIN_SLICES_FLAG = featureFlags.register({
+  id: 'fadeThinSlices',
+  name: 'Fade thin slices',
+  description: 'Display sub-pixel slices in a faded way',
   defaultValue: false,
 });
 
@@ -410,7 +419,8 @@ export abstract class BaseSliceTrack<
     vizSlicesByColor.sort(
         (a, b) => colorCompare(a.colorScheme.base, b.colorScheme.base));
     let lastColor = undefined;
-    for (const slice of vizSlicesByColor) {
+    for (let i = 0; i < vizSlicesByColor.length; i++) {
+      const slice = vizSlicesByColor[i];
       const color = slice.isHighlighted ? slice.colorScheme.variant.cssString :
                                           slice.colorScheme.base.cssString;
       if (color !== lastColor) {
@@ -425,6 +435,22 @@ export abstract class BaseSliceTrack<
                                                      Math.max(slice.w - 2, 2);
         drawIncompleteSlice(
             ctx, slice.x, y, w, sliceHeight, !CROP_INCOMPLETE_SLICE_FLAG.get());
+      } else if (FADE_THIN_SLICES_FLAG.get()) {
+        let multiSliceWidth = slice.w;
+        const startX = slice.x;
+        // Loop around merging slices with this one as long as we haven't run
+        // off the end and...
+        while (i < vizSlicesByColor.length - 1 &&
+               // ...we haven't moved more than one pixel and...
+               vizSlicesByColor[i + 1].x <= startX + 1 &&
+               // ...we haven't changed colour and looped round to the left hand
+               // side.
+               vizSlicesByColor[i].x < vizSlicesByColor[i + 1].x) {
+          i++;
+          multiSliceWidth += vizSlicesByColor[i].w;
+        }
+        const w = Math.max(multiSliceWidth, SLICE_MIN_WIDTH_FADED_PX);
+        ctx.fillRect(slice.x, y, w, sliceHeight);
       } else {
         const w = Math.max(slice.w, SLICE_MIN_WIDTH_PX);
         ctx.fillRect(slice.x, y, w, sliceHeight);
