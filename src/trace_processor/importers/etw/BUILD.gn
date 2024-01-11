@@ -31,6 +31,8 @@ source_set("full") {
   sources = [
     "etw_module_impl.cc",
     "etw_module_impl.h",
+    "etw_parser.cc",
+    "etw_parser.h",
     "etw_tokenizer.cc",
     "etw_tokenizer.h",
   ]

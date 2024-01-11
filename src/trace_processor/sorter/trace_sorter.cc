@@ -203,7 +203,29 @@ void TraceSorter::ParseTracePacket(const TimestampedEvent& event) {
       return;
     case TimestampedEvent::Type::kInlineSchedSwitch:
     case TimestampedEvent::Type::kInlineSchedWaking:
+    case TimestampedEvent::Type::kEtwEvent:
     case TimestampedEvent::Type::kFtraceEvent:
+      PERFETTO_FATAL("Invalid event type");
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+void TraceSorter::ParseEtwPacket(uint32_t cpu, const TimestampedEvent& event) {
+  TraceTokenBuffer::Id id = GetTokenBufferId(event);
+  switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
+    case TimestampedEvent::Type::kEtwEvent:
+      parser_->ParseEtwEvent(cpu, event.ts,
+                             token_buffer_.Extract<TracePacketData>(id));
+      return;
+    case TimestampedEvent::Type::kInlineSchedSwitch:
+    case TimestampedEvent::Type::kInlineSchedWaking:
+    case TimestampedEvent::Type::kFtraceEvent:
+    case TimestampedEvent::Type::kTrackEvent:
+    case TimestampedEvent::Type::kSystraceLine:
+    case TimestampedEvent::Type::kTracePacket:
+    case TimestampedEvent::Type::kTraceBlobView:
+    case TimestampedEvent::Type::kJsonValue:
+    case TimestampedEvent::Type::kFuchsiaRecord:
       PERFETTO_FATAL("Invalid event type");
   }
   PERFETTO_FATAL("For GCC");
@@ -225,6 +247,7 @@ void TraceSorter::ParseFtracePacket(uint32_t cpu,
       parser_->ParseFtraceEvent(cpu, event.ts,
                                 token_buffer_.Extract<TracePacketData>(id));
       return;
+    case TimestampedEvent::Type::kEtwEvent:
     case TimestampedEvent::Type::kTrackEvent:
     case TimestampedEvent::Type::kSystraceLine:
     case TimestampedEvent::Type::kTracePacket:
@@ -267,6 +290,9 @@ void TraceSorter::ExtractAndDiscardTokenizedObject(
     case TimestampedEvent::Type::kFtraceEvent:
       base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
       return;
+    case TimestampedEvent::Type::kEtwEvent:
+      base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
+      return;
   }
   PERFETTO_FATAL("For GCC");
 }
@@ -286,8 +312,14 @@ void TraceSorter::MaybeExtractEvent(size_t queue_idx,
     return;
   }
 
+  auto event_type = static_cast<TimestampedEvent::Type>(event.event_type);
+
   if (queue_idx == 0) {
-    ParseTracePacket(event);
+    if (event_type == TimestampedEvent::Type::kEtwEvent) {
+      ParseEtwPacket(static_cast<uint32_t>(queue_idx), event);
+    } else {
+      ParseTracePacket(event);
+    }
   } else {
     // Ftrace queues start at offset 1. So queues_[1] = cpu[0] and so on.
     uint32_t cpu = static_cast<uint32_t>(queue_idx - 1);

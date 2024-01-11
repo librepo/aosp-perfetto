@@ -1418,6 +1418,8 @@ perfetto_filegroup(
     srcs = [
         "src/trace_processor/importers/etw/etw_module_impl.cc",
         "src/trace_processor/importers/etw/etw_module_impl.h",
+        "src/trace_processor/importers/etw/etw_parser.cc",
+        "src/trace_processor/importers/etw/etw_parser.h",
         "src/trace_processor/importers/etw/etw_tokenizer.cc",
         "src/trace_processor/importers/etw/etw_tokenizer.h",
     ],
