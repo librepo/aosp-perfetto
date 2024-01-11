@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a154a0_b677f7c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-01-11T10:24:59Z",
+      "side": 1,
+      "message": "Removing reviewers while I figure out what is happening with the CTS test failure. In the interim, I have updated the UI to show 2 finch trials per line.",
+      "revId": "deb3f06f5bf3d4722f32e0cb9e05283551424685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
