@@ -33,6 +33,23 @@
       "message": "Thanks for the fix and (especially) for the test!",
       "revId": "2f6f73522f9bd6839607596e92ad4c01a02a590d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4e02822_e6f4a619",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-11T14:25:11Z",
+      "side": 1,
+      "message": "Perfect, thanks Mika! 😊",
+      "revId": "2f6f73522f9bd6839607596e92ad4c01a02a590d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
