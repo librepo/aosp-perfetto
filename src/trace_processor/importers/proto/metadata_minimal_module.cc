@@ -123,6 +123,36 @@ void MetadataMinimalModule::ParseChromeMetadataPacket(ConstBytes blob) {
                                  Variadic::String(categories_id));
   }
 
+  if (packet_decoder.has_field_trial_hashes()) {
+    std::string field_trials;
+
+    // Add  a line break after every 2 field trial hashes to utilize the
+    // UI space.
+    int line_size = 0;
+    for (auto it = packet_decoder.field_trial_hashes(); it; ++it) {
+      if (line_size == 2) {
+        field_trials.append("\n");
+        line_size = 1;
+      } else {
+        line_size++;
+      }
+
+      perfetto::protos::pbzero::ChromeMetadataPacket::FinchHash::Decoder
+          field_trial(*it);
+
+      field_trials.append("{ name: ");
+      field_trials.append(std::to_string(field_trial.name()));
+      field_trials.append(", group: ");
+      field_trials.append(std::to_string(field_trial.group()));
+      field_trials.append(" } ");
+    }
+
+    StringId field_trials_string =
+        context_->storage->InternString(base::StringView(field_trials));
+    metadata->SetDynamicMetadata(storage->InternString("cr-field_trial_hashes"),
+                                 Variadic::String(field_trials_string));
+  }
+
   if (packet_decoder.has_background_tracing_metadata()) {
     auto background_tracing_metadata =
         packet_decoder.background_tracing_metadata();
