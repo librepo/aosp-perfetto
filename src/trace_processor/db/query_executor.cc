@@ -169,10 +169,6 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     // RowMap size is 1.
     bool use_legacy = rm.size() == 1;
 
-    // Storage has different size than Range overlay.
-    use_legacy = use_legacy || (col.overlay().size() != column_size &&
-                                col.overlay().row_map().IsRange());
-
     // Extrinsically sorted columns.
     use_legacy = use_legacy ||
                  (col.IsSorted() && col.overlay().row_map().IsIndexVector());

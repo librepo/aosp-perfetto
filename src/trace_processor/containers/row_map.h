@@ -95,6 +95,12 @@ class RowMap {
     inline bool Contains(uint32_t val) const {
       return val >= start && val < end;
     }
+    inline Range MoveRight(uint32_t dist) const {
+      return Range(start + dist, end + dist);
+    }
+    inline Range MoveLeft(uint32_t dist) const {
+      return Range(start - dist, end - dist);
+    }
   };
 
   // Allows efficient iteration over the rows of a RowMap.
