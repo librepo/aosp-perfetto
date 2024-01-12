@@ -330,6 +330,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "734b8379_faf21aff",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-01-12T16:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "368d0224_c1c635a6",
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a62036f_261bea74",
@@ -438,6 +456,30 @@
       "side": 1,
       "message": "Yeah, this can be `kind`.",
       "parentUuid": "b5a9a49b_efda1ab6",
+      "range": {
+        "startLine": 288,
+        "startChar": 13,
+        "endLine": 288,
+        "endChar": 17
+      },
+      "revId": "9de4788fe293b513999677c5e7affe25808fabe7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636670ab_4f5f8027",
+        "filename": "ui/src/frontend/sql/details/details.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-01-12T16:35:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff96775b_c75ae3fc",
       "range": {
         "startLine": 288,
         "startChar": 13,
