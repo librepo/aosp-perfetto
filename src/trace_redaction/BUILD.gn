@@ -23,6 +23,7 @@ source_set("lib") {
     "primitives/drop_ftrace_packets:primitive",
     "primitives/drop_trace_packets:primitive",
     "primitives/find_package_info:primitive",
+    "primitives/inflate_compact_sched_intern_table:primitive",
     "//gn:default_deps",
     "//include/perfetto/base",
     "//include/perfetto/trace_processor",
@@ -37,5 +38,6 @@ perfetto_unittest_source_set("unittests") {
     "components/timeline:unittests",
     "primitives/build_timeline:unittests",
     "primitives/find_package_info:unittests",
+    "primitives/inflate_compact_sched_intern_table:unittests",
   ]
 }

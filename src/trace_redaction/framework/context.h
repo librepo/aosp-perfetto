@@ -27,6 +27,23 @@
 namespace perfetto::trace_redaction {
 
 /**
+ * Some components will be used to communicate the current state of the trace
+ * structure. Those components are contained in the Volatile structure, making
+ * it easier to understand their scope.
+ */
+struct Volatile {
+  /**
+   * When true, intern tables are compressed (their default state in a trace).
+   * When false, the intern stables have be inflated, resulting in each pid
+   * have their own value in the table.
+   *
+   * See `default_compact_sched_intern_table` and
+   * `inflate_compact_sched_intern_table` for more information on how this work.
+   */
+  bool compressed_intern_tables = true;
+};
+
+/**
  * Primitives are stateless, but they work on this shared state. This allows
  * the primitives to depend on the context's state and not on each other (i.e.
  * it doesn't matter who add X to the context, it only matters that it was
@@ -52,9 +69,17 @@ class Context {
    */
   std::unique_ptr<Timeline> timeline;
 
-  // TODO(vaage): Add additional context values here. All future values should
-  //  be std::optional or std::unique_ptr so it is obvious if the value has been
-  //  populated by a primitive.
+  // Add additional context values here. All values should be std::optional or
+  // std::unique_ptr so it is obvious if the value has been populated by a
+  // primitive.
+
+  /**
+   * Wrapper around all volatile components. Unlike other components, volatile
+   * components can change, even after they are written to the first time.
+   *
+   * See `Volatile` for more information.
+   */
+  Volatile volatile_components;
 };
 
 }  // namespace perfetto::trace_redaction
