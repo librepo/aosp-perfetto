@@ -20,6 +20,7 @@ source_set("lib") {
     "framework:context",
     "framework:primitive",
     "primitives/build_timeline:primitive",
+    "primitives/deflate_compact_sched_intern_table:primitive",
     "primitives/drop_ftrace_packets:primitive",
     "primitives/drop_trace_packets:primitive",
     "primitives/find_package_info:primitive",
@@ -37,6 +38,7 @@ perfetto_unittest_source_set("unittests") {
   deps = [
     "components/timeline:unittests",
     "primitives/build_timeline:unittests",
+    "primitives/deflate_compact_sched_intern_table:unittests",
     "primitives/find_package_info:unittests",
     "primitives/inflate_compact_sched_intern_table:unittests",
   ]

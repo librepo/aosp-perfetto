@@ -21,9 +21,11 @@
 #include "include/perfetto/base/status.h"
 #include "protos/perfetto/trace/trace.gen.h"
 #include "src/trace_redaction/primitives/build_timeline/primitive.h"
+#include "src/trace_redaction/primitives/deflate_compact_sched_intern_table/primitive.h"
 #include "src/trace_redaction/primitives/drop_ftrace_packets/primitive.h"
 #include "src/trace_redaction/primitives/drop_trace_packets/primitive.h"
 #include "src/trace_redaction/primitives/find_package_info/primitive.h"
+#include "src/trace_redaction/primitives/inflate_compact_sched_intern_table/primitive.h"
 
 namespace perfetto::trace_redaction {
 
@@ -48,6 +50,8 @@ base::Status TraceRedaction::Redact(const std::string& package_name,
       DropTracePackets,
       DropFtracePackets,
       BuildTimeline,
+      InflateCompactSchedInternTable,
+      DeflateCompactSchedInternTable,
   };
 
   Context context;
