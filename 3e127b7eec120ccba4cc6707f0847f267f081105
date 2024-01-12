@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c86487ad_460b1525",
+        "filename": "include/perfetto/tracing/data_source.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-12T11:00:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc80c2a_8a3d935b",
+      "range": {
+        "startLine": 457,
+        "startChar": 33,
+        "endLine": 457,
+        "endChar": 59
+      },
+      "revId": "3e127b7eec120ccba4cc6707f0847f267f081105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ae066de_388bace3",
@@ -61,6 +85,30 @@
       "writtenOn": "2023-10-31T17:48:22Z",
       "side": 1,
       "message": "can we define these in the anon namepsace (it\u0027s fine to ahve a section just above the test).\nI think inner classes are really a GCC extension (which clang supports) but might break msvc.",
+      "range": {
+        "startLine": 4681,
+        "startChar": 0,
+        "endLine": 4687,
+        "endChar": 0
+      },
+      "revId": "3e127b7eec120ccba4cc6707f0847f267f081105",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "441add8e_02fbc62b",
+        "filename": "src/tracing/test/api_integrationtest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4687,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-12T11:00:28Z",
+      "side": 1,
+      "message": "I think you\u0027re thinking of nested functions.\n\nThis is just a class defined inside a function, it should be standard. we have others in the same file.",
+      "parentUuid": "8ae066de_388bace3",
       "range": {
         "startLine": 4681,
         "startChar": 0,
