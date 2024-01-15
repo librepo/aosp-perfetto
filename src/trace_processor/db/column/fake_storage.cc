@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/db/column/fake_storage.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/column.h"
@@ -43,6 +44,20 @@ RangeOrBitVector FakeStorage::Search(FilterOp, SqlValue, Range in) const {
                                     std::min(in.end, range_.end)));
     case kBitVector:
       return RangeOrBitVector{bit_vector_.IntersectRange(in.start, in.end)};
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+bool FakeStorage::SearchOneIndex(FilterOp, SqlValue, uint32_t i) const {
+  switch (strategy_) {
+    case kAll:
+      return true;
+    case kNone:
+      return false;
+    case kBitVector:
+      return bit_vector_.IsSet(i);
+    case kRange:
+      return range_.Contains(i);
   }
   PERFETTO_FATAL("For GCC");
 }

@@ -116,6 +116,12 @@ void ArrangementOverlay::Sort(uint32_t*, uint32_t) const {
   PERFETTO_FATAL("Not implemented");
 }
 
+bool ArrangementOverlay::SearchOneIndex(FilterOp op,
+                                        SqlValue sql_val,
+                                        uint32_t val) const {
+  return inner_->SearchOneIndex(op, sql_val, (*arrangement_)[val]);
+}
+
 void ArrangementOverlay::Serialize(StorageProto* storage) const {
   auto* arrangement_overlay = storage->set_arrangement_overlay();
   arrangement_overlay->set_values(

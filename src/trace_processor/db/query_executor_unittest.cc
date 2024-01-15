@@ -549,6 +549,17 @@ TEST(QueryExecutor, StringSearchNeSorted) {
   ASSERT_EQ(res.Get(0), 0u);
 }
 
+TEST(QueryExecutor, SingleValueRowMap) {
+  auto fake = column::FakeStorage::SearchAll(1);
+
+  // Filter.
+  Constraint c{0, FilterOp::kGe, SqlValue::String("cheese")};
+  QueryExecutor exec({fake.get()}, 1);
+  RowMap res = exec.Filter({c});
+
+  ASSERT_EQ(res.size(), 1u);
+}
+
 TEST(QueryExecutor, MismatchedTypeIdWithString) {
   IdStorage storage(5);
 

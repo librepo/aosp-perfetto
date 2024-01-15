@@ -123,6 +123,29 @@ TEST(SetIdStorage, SearchSimple) {
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(6));
 }
 
+TEST(SetIdStorage, SearchOneIndex) {
+  std::vector<uint32_t> storage_data{0, 0, 2, 2, 4, 4, 6, 6};
+  SetIdStorage storage(&storage_data);
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kEq, SqlValue::Long(4), 4));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kEq, SqlValue::Long(4), 3));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kNe, SqlValue::Long(4), 3));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kNe, SqlValue::Long(4), 4));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kGe, SqlValue::Long(4), 4));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kGe, SqlValue::Long(4), 1));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kGt, SqlValue::Long(4), 6));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kGt, SqlValue::Long(4), 4));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kLe, SqlValue::Long(4), 4));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kLe, SqlValue::Long(4), 6));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kLt, SqlValue::Long(4), 3));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kLt, SqlValue::Long(4), 4));
+}
+
 TEST(SetIdStorage, IndexSearchSimple) {
   std::vector<uint32_t> storage_data{0, 0, 3, 3, 6, 6, 9, 9};
   SetIdStorage storage(&storage_data);

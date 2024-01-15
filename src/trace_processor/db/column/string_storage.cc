@@ -19,6 +19,7 @@
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 #include "perfetto/base/logging.h"
@@ -224,6 +225,75 @@ RangeOrBitVector StringStorage::Search(FilterOp op,
     }
   }
   return RangeOrBitVector(LinearSearch(op, sql_val, search_range));
+}
+
+bool StringStorage::SearchOneIndex(FilterOp op,
+                                   SqlValue sql_val,
+                                   uint32_t i) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB, "StringStorage::Search");
+
+  if (sql_val.type != SqlValue::kString &&
+      (op == FilterOp::kGlob || op == FilterOp::kRegex)) {
+    return false;
+  }
+
+  StringPool::Id val =
+      (op == FilterOp::kIsNull || op == FilterOp::kIsNotNull)
+          ? StringPool::Id::Null()
+          : string_pool_->InternString(base::StringView(sql_val.AsString()));
+
+  switch (op) {
+    case FilterOp::kEq:
+      return std::equal_to<StringPool::Id>()(values_->data()[i], val);
+    case FilterOp::kNe:
+      return NotEqual()(values_->data()[i], val);
+    case FilterOp::kGe:
+      return GreaterEqual{string_pool_}(values_->data()[i],
+                                        string_pool_->Get(val));
+    case FilterOp::kGt:
+      return Greater{string_pool_}(values_->data()[i], string_pool_->Get(val));
+    case FilterOp::kLe:
+      return LessEqual{string_pool_}(values_->data()[i],
+                                     string_pool_->Get(val));
+    case FilterOp::kLt:
+      return Less{string_pool_}(values_->data()[i], string_pool_->Get(val));
+    case FilterOp::kGlob: {
+      util::GlobMatcher matcher =
+          util::GlobMatcher::FromPattern(sql_val.AsString());
+
+      // If glob pattern doesn't involve any special characters, the function
+      // called should be equality.
+      if (matcher.IsEquality()) {
+        return std::equal_to<StringPool::Id>()(values_->data()[i], val);
+      }
+
+      // For pools with large strings run a standard glob function.
+      if (string_pool_->HasLargeString()) {
+        return Glob{string_pool_}(values_->data()[i], matcher);
+      }
+
+      return GlobFullStringPool{string_pool_, matcher}(values_->data()[i],
+                                                       StringPool::Id::Null());
+    }
+    case FilterOp::kRegex: {
+      // Caller should ensure that the regex is valid.
+      base::StatusOr<regex::Regex> regex =
+          regex::Regex::Create(sql_val.AsString());
+      PERFETTO_CHECK(regex.status().ok());
+
+      // For pools with large strings run a standard regex function.
+      if (string_pool_->HasLargeString()) {
+        return Regex{string_pool_}(values_->data()[i], regex.value());
+      }
+      return RegexFullStringPool{string_pool_, regex.value()}(
+          values_->data()[i], StringPool::Id::Null());
+    }
+    case FilterOp::kIsNull:
+      return IsNull()(values_->data()[i], val);
+    case FilterOp::kIsNotNull:
+      return IsNotNull()(values_->data()[i], val);
+  }
+  PERFETTO_FATAL("For GCC");
 }
 
 RangeOrBitVector StringStorage::IndexSearch(FilterOp op,

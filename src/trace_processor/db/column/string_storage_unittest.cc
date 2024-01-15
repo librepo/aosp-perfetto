@@ -78,6 +78,60 @@ TEST(StringStorage, Search) {
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(1, 2, 4));
 }
 
+TEST(StringStorage, SearchOneElement) {
+  std::vector<std::string> strings{"cheese",  "pasta", "pizza",
+                                   "pierogi", "onion", "fries"};
+  std::vector<StringPool::Id> ids;
+  StringPool pool;
+  for (const auto& string : strings) {
+    ids.push_back(pool.InternString(base::StringView(string)));
+  }
+  ids.insert(ids.begin() + 3, StringPool::Id::Null());
+  // 0:"cheese", 1:"pasta", 2:"pizza", 3:NULL, 4:"pierogi", 5:"onion", 6:"fries"
+  StringStorage storage(&pool, &ids);
+
+  ASSERT_TRUE(
+      storage.SearchOneIndex(FilterOp::kEq, SqlValue::String("pierogi"), 4));
+  ASSERT_FALSE(
+      storage.SearchOneIndex(FilterOp::kEq, SqlValue::String("pierogi"), 3));
+
+  ASSERT_TRUE(
+      storage.SearchOneIndex(FilterOp::kNe, SqlValue::String("pierogi"), 0));
+  ASSERT_FALSE(
+      storage.SearchOneIndex(FilterOp::kNe, SqlValue::String("pierogi"), 4));
+
+  ASSERT_TRUE(
+      storage.SearchOneIndex(FilterOp::kGe, SqlValue::String("pierogi"), 4));
+  ASSERT_FALSE(
+      storage.SearchOneIndex(FilterOp::kGe, SqlValue::String("pierogi"), 1));
+
+  ASSERT_TRUE(
+      storage.SearchOneIndex(FilterOp::kGt, SqlValue::String("pierogi"), 2));
+  ASSERT_FALSE(
+      storage.SearchOneIndex(FilterOp::kGt, SqlValue::String("pierogi"), 5));
+
+  ASSERT_TRUE(
+      storage.SearchOneIndex(FilterOp::kLe, SqlValue::String("pierogi"), 4));
+  ASSERT_FALSE(
+      storage.SearchOneIndex(FilterOp::kLe, SqlValue::String("pierogi"), 2));
+
+  ASSERT_TRUE(
+      storage.SearchOneIndex(FilterOp::kLt, SqlValue::String("pierogi"), 0));
+  ASSERT_FALSE(
+      storage.SearchOneIndex(FilterOp::kLt, SqlValue::String("pierogi"), 4));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kIsNull, SqlValue(), 3));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kIsNull, SqlValue(), 4));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kIsNotNull, SqlValue(), 4));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kIsNotNull, SqlValue(), 3));
+
+  ASSERT_TRUE(
+      storage.SearchOneIndex(FilterOp::kGlob, SqlValue::String("p*"), 1));
+  ASSERT_FALSE(
+      storage.SearchOneIndex(FilterOp::kGlob, SqlValue::String("p*"), 0));
+}
+
 TEST(StringStorage, IndexSearch) {
   std::vector<std::string> strings{"cheese",  "pasta", "pizza",
                                    "pierogi", "onion", "fries"};

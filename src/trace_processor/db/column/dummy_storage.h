@@ -36,6 +36,8 @@ class DummyStorage final : public Column {
 
   RangeOrBitVector Search(FilterOp, SqlValue, Range) const override;
 
+  bool SearchOneIndex(FilterOp, SqlValue, uint32_t) const override;
+
   SearchValidationResult ValidateSearchConstraints(SqlValue,
                                                    FilterOp) const override;
 
