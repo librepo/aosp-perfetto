@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541d7b0b_7cd67286",
+        "filename": "protos/perfetto/config/chrome/v8_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:16:36Z",
+      "side": 1,
+      "message": "nit: please provide comments for what there mean/where we can learn more about the usage of these.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "806722d2152811340679430801cb13bbeac5780d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
