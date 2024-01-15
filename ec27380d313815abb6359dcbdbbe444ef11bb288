@@ -69,6 +69,23 @@
       "parentUuid": "8c23fc48_498da3fd",
       "revId": "ec27380d313815abb6359dcbdbbe444ef11bb288",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45bb6ab4_72f78efc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1491158
+      },
+      "writtenOn": "2024-01-15T10:44:04Z",
+      "side": 1,
+      "message": "Thanks a lot Daniele for fixing all the occurrences in other projects!",
+      "revId": "ec27380d313815abb6359dcbdbbe444ef11bb288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
