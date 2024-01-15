@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2902a1b9_3dda5305",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T13:48:10Z",
+      "side": 1,
+      "message": "Well benchmark and find out 😊",
+      "parentUuid": "13d818f5_e24094aa",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16719f7c_93256509",
         "filename": "src/trace_processor/db/column/arrangement_overlay.h",
         "patchSetId": 18
@@ -208,6 +232,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4932192_270e1cbb",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T13:48:10Z",
+      "side": 1,
+      "message": "Likely on ArrangementOverlay\u0027s override.",
+      "parentUuid": "d6c8e943_d3559881",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d511ed6_8e80621e",
         "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
         "patchSetId": 18
@@ -243,6 +291,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "6d511ed6_8e80621e",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9c17fa_e867396d",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T13:48:10Z",
+      "side": 1,
+      "message": "Still here?",
+      "parentUuid": "3ffaae67_2c13a312",
       "range": {
         "startLine": 165,
         "startChar": 0,
@@ -302,6 +374,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9a40d666_794ecc29",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T13:48:10Z",
+      "side": 1,
+      "message": "I\u0027d std::find then instead.",
+      "parentUuid": "6932c753_74a2533a",
+      "range": {
+        "startLine": 92,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca9a8e79_603380a2",
         "filename": "src/trace_processor/db/column/fake_storage.cc",
         "patchSetId": 18
@@ -337,6 +433,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "ca9a8e79_603380a2",
+      "range": {
+        "startLine": 97,
+        "startChar": 80,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9272904b_75b58ac8",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T13:48:10Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem done.",
+      "parentUuid": "b15b5f4f_57fddc8c",
       "range": {
         "startLine": 97,
         "startChar": 80,
@@ -572,6 +692,30 @@
       "side": 1,
       "message": "Because there might be multiple values in the range",
       "parentUuid": "c6f0936a_3858b7ba",
+      "range": {
+        "startLine": 250,
+        "startChar": 63,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f705ba1_5630d001",
+        "filename": "src/trace_processor/db/column/set_id_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T13:48:10Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "2d218dec_cc78c9a2",
       "range": {
         "startLine": 250,
         "startChar": 63,
