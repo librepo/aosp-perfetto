@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2992db6e_1ac2f035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc02d26_9e8239df",
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cd043a0_c6f9560b",
@@ -73,6 +91,30 @@
       "side": 1,
       "message": "Introducing the \"phase argument\" feels like we are multiplexing multiple operations in one operation. But if we are just ping-pong and update the readings to the host, it\u0027s probably better than having two rpc methods.",
       "parentUuid": "2cd043a0_c6f9560b",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 1
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3843eb7b_09bd8213",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe9681e2_4a2bef45",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -167,6 +209,30 @@
       "writtenOn": "2023-10-20T13:14:47Z",
       "side": 1,
       "message": "imho the way this should work is something along the lines of:\n\n```\nmessage SyncClockRequest {\n  enum Phase { PING\u003d1, UPDATE\u003d2};\n  optional Phase phase \u003d 1;  // \n  \n  // When phase\u003dPING this is the time when the request is issued.\n  // when phase\u003d\u003dUPDATE this is the time when the 1st response is seen\n  // and a new request is sent\n  optional uint64 client_trace_time \u003d 2;\n}\n\nmessage SyncClockResponse {\n // Note: we should NOT leak the time of the service. I think that might be considered a side channel attack. I also don\u0027t think we need it.\n}\n```\n\n\nThe service, internally, should remember\nT1) the time when the PING is received\nT2) the time when the response is sent (which pragmatically will be very close to T1)\nT3) the time when the response is seen by the client and the reply is sent\nT4) the time when the UPDATE is received.\n\nAt this point the service should have all the data to compute offset and RTT as explained in https://www.eecis.udel.edu/%7Emills/time.html\nwithout leaking its own time",
+      "range": {
+        "startLine": 372,
+        "startChar": 0,
+        "endLine": 378,
+        "endChar": 1
+      },
+      "revId": "a2d742e0e44582d1c4201afd1778bb5cf0abe9dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f43c0b_5d3effa1",
+        "filename": "protos/perfetto/ipc/producer_port.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5dd1a7f_6f953769",
       "range": {
         "startLine": 372,
         "startChar": 0,

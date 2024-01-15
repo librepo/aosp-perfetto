@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba45606d_7d1a63fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Hi Primiano,\n\nCan I have a pass of code review for the large design directions of this CL (emitting raw clock snapshots vs. calculating clock offsets from the ping-pong messages in the tracing service).\n\nSorry for having such a big CL for review.\n\nThanks.",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d79c5d7f_e3ac8059",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 5587,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Maybe we should not calculate the offsets in the tracing service and should emit the raw clock snapshots in the trace packets and defer the calculation in trace processor?",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49fdcaa2_eb62ed27",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Hey Primiano, I\u0027d like your comment specifically on this:\n\nIn the current design, we choose the clock offsets with the smallest (RTT) round-trip-time of guest CLOCK_BOOTTIME with the assumption that a small RTT is likely (but not always true) to have a higher accuracy in estimating the host-to-guest clock offsets. That\u0027s why here we have a std::set\u003c\u003e and the ClockOffsets elements are ordered by their rtt.",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

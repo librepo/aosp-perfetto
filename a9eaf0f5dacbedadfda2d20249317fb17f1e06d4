@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c45b7618_30a53391",
+        "filename": "protos/perfetto/ipc/remote_sync.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4b2f61b_404b4cf8",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ab1a152_f6072cea",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9807e320_76201f32",
+        "filename": "src/traced_relay/relay_service.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ab1a152_f6072cea",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 24
+      },
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f59ab9b4_170b1afb",
@@ -94,6 +142,30 @@
       "writtenOn": "2023-11-14T13:25:20Z",
       "side": 1,
       "message": "I\u0027d call this: relay_ipc_{client,service}",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 17
+      },
+      "revId": "a9eaf0f5dacbedadfda2d20249317fb17f1e06d4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca071ca0_a2e26733",
+        "filename": "src/tracing/ipc/producer/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-15T10:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f59ab9b4_170b1afb",
       "range": {
         "startLine": 31,
         "startChar": 5,
