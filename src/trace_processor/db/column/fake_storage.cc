@@ -47,6 +47,20 @@ RangeOrBitVector FakeStorage::Search(FilterOp, SqlValue, Range in) const {
   PERFETTO_FATAL("For GCC");
 }
 
+bool FakeStorage::SearchSingle(FilterOp, SqlValue, uint32_t i) const {
+  switch (strategy_) {
+    case kAll:
+      return true;
+    case kNone:
+      return false;
+    case kBitVector:
+      return bit_vector_.IsSet(i);
+    case kRange:
+      return range_.Contains(i);
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
 RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
                                           SqlValue,
                                           uint32_t* indices,

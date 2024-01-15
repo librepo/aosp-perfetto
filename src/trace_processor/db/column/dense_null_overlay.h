@@ -42,6 +42,8 @@ class DenseNullOverlay : public Column {
                           SqlValue value,
                           Range range) const override;
 
+  bool SearchSingle(FilterOp, SqlValue, uint32_t) const override;
+
   RangeOrBitVector IndexSearch(FilterOp op,
                                SqlValue value,
                                uint32_t* indices,

@@ -62,6 +62,13 @@ TEST(SelectorOverlay, SearchBitVector) {
   auto res = storage.Search(FilterOp::kGe, SqlValue::Long(0u), Range(0, 4));
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 2));
 }
+TEST(SelectorOverlay, SearchSingle) {
+  BitVector selector{0, 1, 1, 0, 0, 1, 1, 0};
+  SelectorOverlay storage(FakeStorage::SearchSubset(8, Range(2, 5)), &selector);
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(0u), 1));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(0u), 0));
+}
 
 TEST(SelectorOverlay, IndexSearch) {
   BitVector selector{0, 1, 1, 0, 0, 1, 1, 0};

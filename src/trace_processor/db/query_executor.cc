@@ -25,6 +25,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column/arrangement_overlay.h"
 #include "src/trace_processor/db/column/column.h"
@@ -73,6 +74,13 @@ void QueryExecutor::FilterColumn(const Constraint& c,
       return;
     case SearchValidationResult::kOk:
       break;
+  }
+
+  if (rm->size() == 1) {
+    if (!storage.SearchSingle(c.op, c.value, rm->Get(0))) {
+      rm->Clear();
+    }
+    return;
   }
 
   uint32_t rm_size = rm->size();
@@ -166,7 +174,8 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     uint32_t column_size =
         col.IsId() ? col.overlay().row_map().Max() : col.storage_base().size();
 
-    // RowMap size is 1.
+    // RowMap size is 1. The implementation for this option is available, but
+    // it's not fast enought with the overhead of using FilterLegacy.
     bool use_legacy = rm.size() == 1;
 
     // Storage has different size than Range overlay.

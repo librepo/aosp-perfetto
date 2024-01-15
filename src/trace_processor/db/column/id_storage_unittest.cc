@@ -160,6 +160,28 @@ TEST(IdStorage, SearchSimple) {
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(6));
 }
 
+TEST(IdStorage, SearchOneElement) {
+  IdStorage storage(10);
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kEq, SqlValue::Long(5), 5));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kEq, SqlValue::Long(5), 3));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kNe, SqlValue::Long(5), 3));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kNe, SqlValue::Long(5), 5));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kLe, SqlValue::Long(5), 5));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kLe, SqlValue::Long(5), 6));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kLt, SqlValue::Long(5), 4));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kLt, SqlValue::Long(5), 6));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(5), 5));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(5), 4));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kGt, SqlValue::Long(5), 6));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kGt, SqlValue::Long(5), 4));
+}
+
 TEST(IdStorage, IndexSearchSimple) {
   IdStorage storage(10);
   SqlValue val = SqlValue::Long(5);

@@ -123,6 +123,29 @@ TEST(SetIdStorage, SearchSimple) {
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(6));
 }
 
+TEST(SetIdStorage, SearchSingle) {
+  std::vector<uint32_t> storage_data{0, 0, 2, 2, 4, 4, 6, 6};
+  SetIdStorage storage(&storage_data);
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kEq, SqlValue::Long(4), 4));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kEq, SqlValue::Long(4), 3));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kNe, SqlValue::Long(4), 3));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kNe, SqlValue::Long(4), 4));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(4), 4));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(4), 1));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kGt, SqlValue::Long(4), 6));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kGt, SqlValue::Long(4), 4));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kLe, SqlValue::Long(4), 4));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kLe, SqlValue::Long(4), 6));
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kLt, SqlValue::Long(4), 3));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kLt, SqlValue::Long(4), 4));
+}
+
 TEST(SetIdStorage, IndexSearchSimple) {
   std::vector<uint32_t> storage_data{0, 0, 3, 3, 6, 6, 9, 9};
   SetIdStorage storage(&storage_data);
