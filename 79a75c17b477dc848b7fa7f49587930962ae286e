@@ -37,6 +37,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "22ab7014_9ebe9337",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-15T16:57:08Z",
+      "side": 1,
+      "message": "opposed to 😊",
+      "range": {
+        "startLine": 42,
+        "startChar": 60,
+        "endLine": 42,
+        "endChar": 70
+      },
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b01eb0e_62362461",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-15T16:57:08Z",
+      "side": 1,
+      "message": "these",
+      "range": {
+        "startLine": 44,
+        "startChar": 26,
+        "endLine": 44,
+        "endChar": 30
+      },
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f32c81f4_61563f2c",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-15T16:57:08Z",
+      "side": 1,
+      "message": "reference",
+      "range": {
+        "startLine": 75,
+        "startChar": 37,
+        "endLine": 75,
+        "endChar": 47
+      },
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d110b41_21f5261a",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-15T16:57:08Z",
+      "side": 1,
+      "message": ".",
+      "range": {
+        "startLine": 76,
+        "startChar": 26,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5fb98a4_09817b2f",
         "filename": "protos/perfetto/trace/chrome/v8.proto",
         "patchSetId": 12
@@ -53,6 +145,52 @@
         "startChar": 7,
         "endLine": 170,
         "endChar": 13
+      },
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbd589f4_1f9f115e",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-15T16:57:08Z",
+      "side": 1,
+      "message": "other strings in the V8 data source (?)",
+      "range": {
+        "startLine": 124,
+        "startChar": 50,
+        "endLine": 124,
+        "endChar": 56
+      },
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85d1af77_4763910e",
+        "filename": "protos/perfetto/trace/interned_data/interned_data.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-15T16:57:08Z",
+      "side": 1,
+      "message": "sense",
+      "range": {
+        "startLine": 127,
+        "startChar": 17,
+        "endLine": 127,
+        "endChar": 22
       },
       "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
