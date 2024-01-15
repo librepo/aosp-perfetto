@@ -128,7 +128,7 @@ uint32_t UpperBoundIntrinsic(const void* data,
 
 uint32_t LowerBoundExtrinsic(const void* data,
                              NumericValue val,
-                             uint32_t* indices,
+                             const uint32_t* indices,
                              uint32_t indices_count) {
   return std::visit(
       [data, indices, indices_count](auto val_data) {
@@ -146,7 +146,7 @@ uint32_t LowerBoundExtrinsic(const void* data,
 
 uint32_t UpperBoundExtrinsic(const void* data,
                              NumericValue val,
-                             uint32_t* indices,
+                             const uint32_t* indices,
                              uint32_t indices_count) {
   return std::visit(
       [data, indices, indices_count](auto val_data) {
@@ -194,7 +194,7 @@ void TypedLinearSearch(T typed_val,
   }
 }
 
-SearchValidationResult IntColumnToDouble(SqlValue* sql_val, FilterOp op) {
+SearchValidationResult IntColumnWithDouble(SqlValue* sql_val, FilterOp op) {
   double double_val = sql_val->AsDouble();
 
   // Case when |sql_val| can be interpreted as a SqlValue::Double.
@@ -390,29 +390,23 @@ RangeOrBitVector NumericStorageBase::Search(FilterOp op,
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
+  // Mismatched types - value is double and column is int.
   if (sql_val.type == SqlValue::kDouble &&
       storage_type_ != ColumnType::kDouble) {
-    auto comp = IntColumnToDouble(&sql_val, op);
-    switch (comp) {
-      case SearchValidationResult::kOk:
-        break;
-      case SearchValidationResult::kAllData:
-        return RangeOrBitVector(search_range);
-      case SearchValidationResult::kNoData:
-        return RangeOrBitVector(Range());
+    auto ret_opt =
+        utils::CanReturnEarly(IntColumnWithDouble(&sql_val, op), search_range);
+    if (ret_opt) {
+      return RangeOrBitVector(*ret_opt);
     }
   }
 
+  // Mismatched types - column is double and value is int.
   if (sql_val.type != SqlValue::kDouble &&
       storage_type_ == ColumnType::kDouble) {
-    auto comp = DoubleColumnWithInt(&sql_val, op);
-    switch (comp) {
-      case SearchValidationResult::kOk:
-        break;
-      case SearchValidationResult::kAllData:
-        return RangeOrBitVector(search_range);
-      case SearchValidationResult::kNoData:
-        return RangeOrBitVector(Range());
+    auto ret_opt =
+        utils::CanReturnEarly(DoubleColumnWithInt(&sql_val, op), search_range);
+    if (ret_opt) {
+      return RangeOrBitVector(*ret_opt);
     }
   }
 
@@ -436,49 +430,114 @@ RangeOrBitVector NumericStorageBase::Search(FilterOp op,
 
 RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,
                                                  SqlValue sql_val,
-                                                 uint32_t* indices,
-                                                 uint32_t indices_size,
-                                                 bool sorted) const {
+                                                 Indices indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NumericStorage::IndexSearch",
-                    [indices_size, op](metatrace::Record* r) {
-                      r->AddArg("Count", std::to_string(indices_size));
+                    [indices, op](metatrace::Record* r) {
+                      r->AddArg("Count", std::to_string(indices.size));
                       r->AddArg("Op",
                                 std::to_string(static_cast<uint32_t>(op)));
                     });
 
+  // Mismatched types - value is double and column is int.
   if (sql_val.type == SqlValue::kDouble &&
       storage_type_ != ColumnType::kDouble) {
-    auto comp = IntColumnToDouble(&sql_val, op);
-    switch (comp) {
-      case SearchValidationResult::kOk:
-        break;
-      case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices_size));
-      case SearchValidationResult::kNoData:
-        return RangeOrBitVector(Range());
+    auto ret_opt =
+        utils::CanReturnEarly(IntColumnWithDouble(&sql_val, op), indices.size);
+    if (ret_opt) {
+      return RangeOrBitVector(*ret_opt);
     }
   }
 
+  // Mismatched types - column is double and value is int.
   if (sql_val.type != SqlValue::kDouble &&
       storage_type_ == ColumnType::kDouble) {
-    auto comp = DoubleColumnWithInt(&sql_val, op);
-    switch (comp) {
-      case SearchValidationResult::kOk:
-        break;
-      case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices_size));
-      case SearchValidationResult::kNoData:
-        return RangeOrBitVector(Range());
+    auto ret_opt =
+        utils::CanReturnEarly(DoubleColumnWithInt(&sql_val, op), indices.size);
+    if (ret_opt) {
+      return RangeOrBitVector(*ret_opt);
     }
   }
 
   NumericValue val = GetNumericTypeVariant(storage_type_, sql_val);
 
-  if (sorted) {
-    return RangeOrBitVector(
-        BinarySearchExtrinsic(op, val, indices, indices_size));
+  return RangeOrBitVector(
+      IndexSearchInternal(op, val, indices.data, indices.size));
+}
+
+Range NumericStorageBase::OrderedIndexSearch(FilterOp op,
+                                             SqlValue sql_val,
+                                             Indices indices) const {
+  PERFETTO_TP_TRACE(
+      metatrace::Category::DB, "NumericStorage::OrderedIndexSearch",
+      [indices, op](metatrace::Record* r) {
+        r->AddArg("Count", std::to_string(indices.size));
+        r->AddArg("Op", std::to_string(static_cast<uint32_t>(op)));
+      });
+
+  // Mismatched types - value is double and column is int.
+  if (sql_val.type == SqlValue::kDouble &&
+      storage_type_ != ColumnType::kDouble) {
+    if (auto ret = utils::CanReturnEarly(IntColumnWithDouble(&sql_val, op),
+                                         indices.size);
+        ret) {
+      return *ret;
+    }
   }
-  return RangeOrBitVector(IndexSearchInternal(op, val, indices, indices_size));
+
+  // Mismatched types - column is double and value is int.
+  if (sql_val.type != SqlValue::kDouble &&
+      storage_type_ == ColumnType::kDouble) {
+    if (auto ret = utils::CanReturnEarly(DoubleColumnWithInt(&sql_val, op),
+                                         indices.size);
+        ret) {
+      return *ret;
+    }
+  }
+
+  NumericValue val;
+  switch (storage_type_) {
+    case ColumnType::kDouble:
+      val = sql_val.AsDouble();
+      break;
+    case ColumnType::kInt64:
+      val = sql_val.AsLong();
+      break;
+    case ColumnType::kInt32:
+      val = static_cast<int32_t>(sql_val.AsLong());
+      break;
+    case ColumnType::kUint32:
+      val = static_cast<uint32_t>(sql_val.AsLong());
+      break;
+    case ColumnType::kString:
+    case ColumnType::kDummy:
+    case ColumnType::kId:
+      PERFETTO_FATAL("Invalid type");
+  }
+
+  switch (op) {
+    case FilterOp::kEq:
+      return Range(LowerBoundExtrinsic(data_, val, indices.data, indices.size),
+                   UpperBoundExtrinsic(data_, val, indices.data, indices.size));
+    case FilterOp::kLe:
+      return Range(0,
+                   UpperBoundExtrinsic(data_, val, indices.data, indices.size));
+    case FilterOp::kLt:
+      return Range(0,
+                   LowerBoundExtrinsic(data_, val, indices.data, indices.size));
+    case FilterOp::kGe:
+      return Range(LowerBoundExtrinsic(data_, val, indices.data, indices.size),
+                   size_);
+    case FilterOp::kGt:
+      return Range(UpperBoundExtrinsic(data_, val, indices.data, indices.size),
+                   size_);
+    case FilterOp::kNe:
+    case FilterOp::kIsNull:
+    case FilterOp::kIsNotNull:
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+      PERFETTO_FATAL("Wrong filtering operation");
+  }
+  PERFETTO_ELOG("For GCC");
 }
 
 BitVector NumericStorageBase::LinearSearchInternal(FilterOp op,
@@ -506,7 +565,7 @@ BitVector NumericStorageBase::LinearSearchInternal(FilterOp op,
 BitVector NumericStorageBase::IndexSearchInternal(
     FilterOp op,
     NumericValue val,
-    uint32_t* indices,
+    const uint32_t* indices,
     uint32_t indices_count) const {
   BitVector::Builder builder(indices_count);
   std::visit(
@@ -544,34 +603,6 @@ Range NumericStorageBase::BinarySearchIntrinsic(FilterOp op,
     case FilterOp::kGt:
       return Range(UpperBoundIntrinsic(data_, val, search_range),
                    search_range.end);
-    case FilterOp::kNe:
-    case FilterOp::kIsNull:
-    case FilterOp::kIsNotNull:
-    case FilterOp::kGlob:
-    case FilterOp::kRegex:
-      return Range();
-  }
-  return Range();
-}
-
-Range NumericStorageBase::BinarySearchExtrinsic(FilterOp op,
-                                                NumericValue val,
-                                                uint32_t* indices,
-                                                uint32_t indices_count) const {
-  switch (op) {
-    case FilterOp::kEq:
-      return Range(LowerBoundExtrinsic(data_, val, indices, indices_count),
-                   UpperBoundExtrinsic(data_, val, indices, indices_count));
-    case FilterOp::kLe:
-      return Range(0, UpperBoundExtrinsic(data_, val, indices, indices_count));
-    case FilterOp::kLt:
-      return Range(0, LowerBoundExtrinsic(data_, val, indices, indices_count));
-    case FilterOp::kGe:
-      return Range(LowerBoundExtrinsic(data_, val, indices, indices_count),
-                   size_);
-    case FilterOp::kGt:
-      return Range(UpperBoundExtrinsic(data_, val, indices, indices_count),
-                   size_);
     case FilterOp::kNe:
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
