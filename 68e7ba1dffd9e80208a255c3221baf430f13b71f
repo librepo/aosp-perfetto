@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13d818f5_e24094aa",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Yes, but is it worth checking whether it\u0027s monotonic?",
+      "parentUuid": "bbc08856_360b3d0b",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "16719f7c_93256509",
         "filename": "src/trace_processor/db/column/arrangement_overlay.h",
         "patchSetId": 18
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-15T11:13:54Z",
       "side": 1,
       "message": "nit: ArrangementOverlay.",
+      "range": {
+        "startLine": 47,
+        "startChar": 58,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54012ab0_ea1794b0",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16719f7c_93256509",
       "range": {
         "startLine": 47,
         "startChar": 58,
@@ -77,6 +125,30 @@
       "writtenOn": "2024-01-15T11:13:54Z",
       "side": 1,
       "message": "Why is this not allowed? What if there is ArrangementOverlay on top of ArrangementOverlay?",
+      "range": {
+        "startLine": 46,
+        "startChar": 72,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "823c1aa7_bd555810",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "We discussed it and decided that this is the way to go until we migrate. Then we will consider whether we would allow this.",
+      "parentUuid": "5f34e91d_25b48dc3",
       "range": {
         "startLine": 46,
         "startChar": 72,
@@ -112,6 +184,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d6c8e943_d3559881",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "So where should it be?",
+      "parentUuid": "97f86462_da3f35df",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d511ed6_8e80621e",
         "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
         "patchSetId": 18
@@ -123,6 +219,30 @@
       "writtenOn": "2024-01-15T11:13:54Z",
       "side": 1,
       "message": "Not sure you need this branch: this feels like it should be covered by the code below.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ffaae67_2c13a312",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d511ed6_8e80621e",
       "range": {
         "startLine": 165,
         "startChar": 0,
@@ -158,6 +278,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6932c753_74a2533a",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "What if there are multiple indices that are inside the range?",
+      "parentUuid": "78284b99_c5c2a515",
+      "range": {
+        "startLine": 92,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ca9a8e79_603380a2",
         "filename": "src/trace_processor/db/column/fake_storage.cc",
         "patchSetId": 18
@@ -169,6 +313,30 @@
       "writtenOn": "2024-01-15T11:13:54Z",
       "side": 1,
       "message": "I\u0027d inline start and end just to be clearer.",
+      "range": {
+        "startLine": 97,
+        "startChar": 80,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b15b5f4f_57fddc8c",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca9a8e79_603380a2",
       "range": {
         "startLine": 97,
         "startChar": 80,
@@ -204,6 +372,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dd3362de_147a53a7",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "As above",
+      "parentUuid": "7b4fe72e_9fdefaee",
+      "range": {
+        "startLine": 107,
+        "startChar": 68,
+        "endLine": 110,
+        "endChar": 80
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b0ed19a3_6755af17",
         "filename": "src/trace_processor/db/column/null_overlay.cc",
         "patchSetId": 18
@@ -215,6 +407,30 @@
       "writtenOn": "2024-01-15T11:13:54Z",
       "side": 1,
       "message": "As qabove.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 3
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2e2356_4e91a3bb",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0ed19a3_6755af17",
       "range": {
         "startLine": 185,
         "startChar": 0,
@@ -248,6 +464,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a76e9ed0_80c02b78",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87db24a7_99353b8c",
+      "range": {
+        "startLine": 480,
+        "startChar": 45,
+        "endLine": 485,
+        "endChar": 5
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b2bb8f0_b1d82090",
@@ -261,6 +501,30 @@
       "writtenOn": "2024-01-15T11:13:54Z",
       "side": 1,
       "message": "nit: inline.",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a596711_13963d38",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b2bb8f0_b1d82090",
       "range": {
         "startLine": 497,
         "startChar": 0,
@@ -294,6 +558,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d218dec_cc78c9a2",
+        "filename": "src/trace_processor/db/column/set_id_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Because there might be multiple values in the range",
+      "parentUuid": "c6f0936a_3858b7ba",
+      "range": {
+        "startLine": 250,
+        "startChar": 63,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85e53d8b_696f8965",
@@ -307,6 +595,54 @@
       "writtenOn": "2024-01-15T11:13:54Z",
       "side": 1,
       "message": "a) \"Validate\" is far *far* too generic a method name here, especially something in the namespace scope. \nb) Please add comments describing this method.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ffcbe1d_3d9edc43",
+        "filename": "src/trace_processor/db/column/utils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e53d8b_696f8965",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f67c83f_3026e726",
+        "filename": "src/trace_processor/db/column/utils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T13:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85e53d8b_696f8965",
       "range": {
         "startLine": 98,
         "startChar": 0,
