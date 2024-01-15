@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cc25e9d_2c49c090",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T16:09:46Z",
+      "side": 1,
+      "message": "I\u0027d just call this SearchOne or SearchSingle.",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500b4a80_8431e5bd",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T16:09:46Z",
+      "side": 1,
+      "message": "Please add comments.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 70
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05d7899b_49ce2031",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T16:09:46Z",
+      "side": 1,
+      "message": "Please avoid using std::visit.",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 11
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca7a65c3_9cd94b95",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T16:09:46Z",
+      "side": 1,
+      "message": "Why can this not happen before Validation? Should be an important way to make this very fast.",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35b44bf3_8998fa12",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T16:09:46Z",
+      "side": 1,
+      "message": "Please revert.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
