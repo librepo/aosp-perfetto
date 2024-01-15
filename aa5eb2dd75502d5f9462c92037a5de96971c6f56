@@ -33,6 +33,29 @@
       "message": "LGTM, thanks!",
       "revId": "aa5eb2dd75502d5f9462c92037a5de96971c6f56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "caf524e8_1be6e7f3",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 3231024
+      },
+      "writtenOn": "2024-01-15T15:32:24Z",
+      "side": 1,
+      "message": "You should add \"base\" here as well. The reason is \"ThreadController active\" traces are missing from the audio category so some (sometimes significant) processing is missing from traces.\n\nWithout: screen/67q5L3xWBkbPUY7 (internal)\nWith: screen/7WRXiK2Ep52SaUL (internal)",
+      "range": {
+        "startLine": 485,
+        "startChar": 4,
+        "endLine": 485,
+        "endChar": 35
+      },
+      "revId": "aa5eb2dd75502d5f9462c92037a5de96971c6f56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
