@@ -97,10 +97,12 @@ namespace stats {
   F(flow_end_without_start,               kSingle,  kInfo,     kTrace,    ""), \
   F(flow_invalid_id,                      kSingle,  kError,    kTrace,    ""), \
   F(flow_without_direction,               kSingle,  kError,    kTrace,    ""), \
+  F(stackprofile_empty_callstack,         kSingle,  kError,    kTrace,    ""), \
   F(stackprofile_invalid_string_id,       kSingle,  kError,    kTrace,    ""), \
   F(stackprofile_invalid_mapping_id,      kSingle,  kError,    kTrace,    ""), \
   F(stackprofile_invalid_frame_id,        kSingle,  kError,    kTrace,    ""), \
   F(stackprofile_invalid_callstack_id,    kSingle,  kError,    kTrace,    ""), \
+  F(stackprofile_maissing_mapping,        kSingle,  kError,    kTrace,    ""), \
   F(stackprofile_parser_error,            kSingle,  kError,    kTrace,    ""), \
   F(systrace_parse_failure,               kSingle,  kError,    kAnalysis, ""), \
   F(task_state_invalid,                   kSingle,  kError,    kAnalysis, ""), \
