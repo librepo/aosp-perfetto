@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47a36fa1_2c1d3529",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T16:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9cc25e9d_2c49c090",
+      "range": {
+        "startLine": 71,
+        "startChar": 15,
+        "endLine": 71,
+        "endChar": 29
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2344ec4_794050e7",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T16:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "500b4a80_8431e5bd",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 70
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05d7899b_49ce2031",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-15T16:09:46Z",
       "side": 1,
       "message": "Please avoid using std::visit.",
+      "range": {
+        "startLine": 468,
+        "startChar": 0,
+        "endLine": 494,
+        "endChar": 11
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81b5ef3d_4f4c2692",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T16:34:51Z",
+      "side": 1,
+      "message": "Avoiding std visit here would make the code completely unreadable. I think its reasonable here.",
+      "parentUuid": "05d7899b_49ce2031",
       "range": {
         "startLine": 468,
         "startChar": 0,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1074cefb_fa292bef",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T16:34:51Z",
+      "side": 1,
+      "message": "As we discussed, it has to be validated. The way is to just make validation faster.",
+      "parentUuid": "ca7a65c3_9cd94b95",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35b44bf3_8998fa12",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-01-15T16:09:46Z",
       "side": 1,
       "message": "Please revert.",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 28
+      },
+      "revId": "205eff2f71b8b6ad53107c5a0a65d2b5bf757071",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd907966_7591c52e",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-15T16:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35b44bf3_8998fa12",
       "range": {
         "startLine": 177,
         "startChar": 0,
