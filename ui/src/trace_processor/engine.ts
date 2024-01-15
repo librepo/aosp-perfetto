@@ -320,7 +320,7 @@ export abstract class Engine {
   // the rows incrementally.
   //
   // Example usage:
-  // const res = engine.query('SELECT foo, bar FROM table');
+  // const res = engine.execute('SELECT foo, bar FROM table');
   // console.log(res.numRows());  // Will print 0 because we didn't await.
   // await(res.waitAllRows());
   // console.log(res.numRows());  // Will print the total number of rows.
@@ -331,7 +331,7 @@ export abstract class Engine {
   //
   // Optional |tag| (usually a component name) can be provided to allow
   // attributing trace processor workload to different UI components.
-  query(sqlQuery: string, tag?: string): Promise<QueryResult>&QueryResult {
+  execute(sqlQuery: string, tag?: string): Promise<QueryResult>&QueryResult {
     const rpc = TraceProcessorRpc.create();
     rpc.request = TPM.TPM_QUERY_STREAMING;
     rpc.queryArgs = new QueryArgs();
@@ -345,6 +345,29 @@ export abstract class Engine {
     this.pendingQueries.push(result);
     this.rpcSendRequest(rpc);
     return result;
+  }
+
+  // Wraps .execute() and improves stacktrace on errors.
+  //
+  // Note: This function is less flexible that .execute(), as it only returns a
+  // promise which must be unwrapped before the QueryResult may be accessed.
+  //
+  // If this function is awaited and the query fails, the resulting
+  // error is caught and re-thrown from here which pulls in the async
+  // stacktrace.
+  async query(sqlQuery: string, tag?: string): Promise<QueryResult> {
+    try {
+      return await this.execute(sqlQuery, tag);
+    } catch (e) {
+      // There are many ways to wrap an error inside another error, but we want
+      // to do this in a simple and robust way to avoid causing more issues.
+      // If we were targetting ES2022 we could use Error('...', {cause: e}),
+      // which seems relatively idiomatic.
+      // Without targetting ES2022, just passing the error to the constructor
+      // of another error seems like a robust approach, even if it doesn't
+      // produce the neatest error message.
+      throw new Error(e);
+    }
   }
 
   isMetatracingEnabled(): boolean {
@@ -482,11 +505,18 @@ export class EngineProxy implements Disposable {
     this._isAlive = true;
   }
 
-  query(query: string, tag?: string): Promise<QueryResult>&QueryResult {
+  execute(query: string, tag?: string): Promise<QueryResult>&QueryResult {
     if (!this.isAlive) {
       throw new Error(`EngineProxy ${this.tag} was disposed.`);
     }
-    return this.engine.query(query, tag || this.tag);
+    return this.engine.execute(query, tag || this.tag);
+  }
+
+  async query(query: string, tag?: string): Promise<QueryResult> {
+    if (!this.isAlive) {
+      throw new Error(`EngineProxy ${this.tag} was disposed.`);
+    }
+    return await this.engine.query(query, tag);
   }
 
   async computeMetric(metrics: string[], format: 'json'|'prototext'|'proto'):
