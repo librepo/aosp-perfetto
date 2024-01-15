@@ -16,6 +16,63 @@
       "message": "Eric, Camillo, the V8 patch is in good shape, and I don\u0027t think we will need any more proto changes. Please have a quick look at this cl and if you are still happy with it LGTM I will finally land this.\n\nThanks everyone for the patience looking into this!",
       "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "515e8a73_1693801d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-15T16:23:53Z",
+      "side": 1,
+      "message": "modulo typo still LGTM",
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5fb98a4_09817b2f",
+        "filename": "protos/perfetto/trace/chrome/v8.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-15T16:23:53Z",
+      "side": 1,
+      "message": "nit: \"Whether\"",
+      "range": {
+        "startLine": 170,
+        "startChar": 7,
+        "endLine": 170,
+        "endChar": 13
+      },
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c96cfda_b36da9dc",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 12
+      },
+      "lineNbr": 5677,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-15T16:23:53Z",
+      "side": 1,
+      "message": "nit: \"Whether\"",
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
