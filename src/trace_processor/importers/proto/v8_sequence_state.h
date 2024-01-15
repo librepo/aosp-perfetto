@@ -53,6 +53,8 @@ class V8SequenceState : public Destructible {
       uint64_t iid,
       tables::V8IsolateTable::Id isolate_id);
 
+  std::optional<uint32_t> GetDefaultTid() const;
+
  private:
   explicit V8SequenceState(PacketSequenceState* sequence_state);
   std::optional<tables::V8JsScriptTable::Id> GetOrInsertJsScript(

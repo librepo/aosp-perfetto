@@ -17,6 +17,7 @@
 #include "src/trace_processor/importers/proto/v8_sequence_state.h"
 #include <optional>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "protos/perfetto/trace/chrome/v8.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
@@ -34,6 +35,7 @@ namespace {
 using ::perfetto::protos::pbzero::InternedData;
 using ::perfetto::protos::pbzero::InternedV8JsFunction;
 using ::perfetto::protos::pbzero::InternedV8String;
+using ::perfetto::protos::pbzero::V8CodeDefaults;
 
 protozero::ConstBytes ToConstBytes(const TraceBlobView& view) {
   return {view.data(), view.size()};
@@ -61,7 +63,11 @@ std::optional<tables::V8IsolateTable::Id> V8SequenceState::GetOrInsertIsolate(
   }
 
   auto isolate_id = v8_tracker_.InternIsolate(ToConstBytes(view->message()));
-  isolates_.Insert(iid, isolate_id);
+  if (!isolate_id) {
+    return std::nullopt;
+  }
+
+  isolates_.Insert(iid, *isolate_id);
   return isolate_id;
 }
 
@@ -169,6 +175,28 @@ std::optional<StringId> V8SequenceState::GetOrInsertJsFunctionName(
 
   js_function_names_.Insert(iid, id);
   return id;
+}
+
+std::optional<uint32_t> V8SequenceState::GetDefaultTid() const {
+  auto* tp_defaults =
+      sequence_state_.current_generation()->GetTracePacketDefaults();
+  if (!tp_defaults) {
+    sequence_state_.context()->storage->IncrementStats(stats::v8_no_defaults);
+    return std::nullopt;
+  }
+  if (!tp_defaults->has_v8_code_defaults()) {
+    sequence_state_.context()->storage->IncrementStats(stats::v8_no_defaults);
+    return std::nullopt;
+  }
+
+  V8CodeDefaults::Decoder v8_defaults(tp_defaults->v8_code_defaults());
+
+  if (!v8_defaults.has_tid()) {
+    sequence_state_.context()->storage->IncrementStats(stats::v8_no_defaults);
+    return std::nullopt;
+  }
+
+  return v8_defaults.tid();
 }
 
 }  // namespace trace_processor
