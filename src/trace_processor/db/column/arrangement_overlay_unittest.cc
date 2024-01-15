@@ -65,6 +65,15 @@ TEST(ArrangementOverlay, SearchBitVector) {
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 1, 4, 5, 8, 9));
 }
 
+TEST(ArrangementOverlay, SearchOneIndex) {
+  std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
+  ArrangementOverlay storage(
+      FakeStorage::SearchSubset(5, std::vector<uint32_t>{1, 2}), &arrangement);
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kGe, SqlValue::Long(0u), 8));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kGe, SqlValue::Long(0u), 4));
+}
+
 TEST(ArrangementOverlay, IndexSearch) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   ArrangementOverlay storage(

@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/db/column/selector_overlay.h"
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/column/types.h"
@@ -64,6 +65,13 @@ RangeOrBitVector SelectorOverlay::Search(FilterOp op,
     res.Append(storage_bitvector.IsSet(it.index()));
   }
   return RangeOrBitVector(std::move(res).Build());
+}
+
+bool SelectorOverlay::SearchOneIndex(FilterOp op,
+                                     SqlValue sql_val,
+                                     uint32_t i) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB, "SelectorOverlay::SearchOneIndex");
+  return inner_->SearchOneIndex(op, sql_val, selector_->IndexOfNthSet(i));
 }
 
 RangeOrBitVector SelectorOverlay::IndexSearch(FilterOp op,

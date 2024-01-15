@@ -43,6 +43,8 @@ class SetIdStorage final : public Column {
                           SqlValue value,
                           Range range) const override;
 
+  bool SearchOneIndex(FilterOp, SqlValue, uint32_t) const override;
+
   RangeOrBitVector IndexSearch(FilterOp op,
                                SqlValue value,
                                uint32_t* indices,

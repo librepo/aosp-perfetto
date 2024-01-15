@@ -68,6 +68,8 @@ class Column {
   //    precisely of size |range.end|.
   virtual RangeOrBitVector Search(FilterOp, SqlValue, Range) const = 0;
 
+  virtual bool SearchOneIndex(FilterOp, SqlValue, uint32_t) const = 0;
+
   // Searches for elements which match |op| and |value| at the positions given
   // by |indices| array. The |sorted| flag allows the caller to specify if the
   // order defined by |indices| makes storage sorted; implementations can use

@@ -214,6 +214,29 @@ TEST(NumericStorage, SearchCompareWithNegative) {
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(1, 3, 4));
 }
 
+TEST(NumericStorage, SearchOneElement) {
+  std::vector<int32_t> data_vec{0, 1, 2, 3, 0, -1, -2, -3};
+  NumericStorage<int32_t> storage(&data_vec, ColumnType::kInt32);
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kEq, SqlValue::Long(1), 1));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kEq, SqlValue::Long(1), 5));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kNe, SqlValue::Long(1), 0));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kNe, SqlValue::Long(-2), 6));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kLt, SqlValue::Long(3), 2));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kLt, SqlValue::Long(-2), 5));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kLe, SqlValue::Long(4), 4));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kLe, SqlValue::Long(0), 3));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kGt, SqlValue::Long(0), 3));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kGt, SqlValue::Long(0), 5));
+
+  ASSERT_TRUE(storage.SearchOneIndex(FilterOp::kGe, SqlValue::Long(0), 0));
+  ASSERT_FALSE(storage.SearchOneIndex(FilterOp::kGe, SqlValue::Long(0), 5));
+}
+
 TEST(NumericStorage, IndexSearch) {
   std::vector<int32_t> data_vec{-5, 5, -4, 4, -3, 3, 0};
   NumericStorage<int32_t> storage(&data_vec, ColumnType::kInt32);

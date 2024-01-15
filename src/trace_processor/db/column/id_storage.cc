@@ -19,6 +19,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
@@ -178,6 +179,47 @@ RangeOrBitVector IdStorage::Search(FilterOp op,
     return RangeOrBitVector(std::move(ret));
   }
   return RangeOrBitVector(BinarySearchIntrinsic(op, val, search_range));
+}
+
+bool IdStorage::SearchOneIndex(FilterOp op,
+                               SqlValue sql_val,
+                               uint32_t i) const {
+  PERFETTO_DCHECK(i < size_);
+
+  // It's a valid filter operation if |sql_val| is a double, although it
+  // requires special logic.
+  if (sql_val.type == SqlValue::kDouble) {
+    switch (utils::CompareIntColumnWithDouble(&sql_val, op)) {
+      case SearchValidationResult::kOk:
+        break;
+      case SearchValidationResult::kAllData:
+        return true;
+      case SearchValidationResult::kNoData:
+        return false;
+    }
+  }
+
+  uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
+  switch (op) {
+    case FilterOp::kEq:
+      return i == val;
+    case FilterOp::kNe:
+      return i != val;
+    case FilterOp::kGe:
+      return i >= val;
+    case FilterOp::kGt:
+      return i > val;
+    case FilterOp::kLe:
+      return i <= val;
+    case FilterOp::kLt:
+      return i < val;
+    case FilterOp::kIsNotNull:
+    case FilterOp::kIsNull:
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+      PERFETTO_FATAL("Invalid filter operation");
+  }
+  PERFETTO_FATAL("FilterOp not matched");
 }
 
 RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
