@@ -104,6 +104,7 @@ namespace stats {
   F(stackprofile_invalid_callstack_id,    kSingle,  kError,    kTrace,    ""), \
   F(stackprofile_maissing_mapping,        kSingle,  kError,    kTrace,    ""), \
   F(stackprofile_parser_error,            kSingle,  kError,    kTrace,    ""), \
+  F(stackprofile_mismatched_names,        kSingle,  kDataLoss, kTrace,    ""), \
   F(systrace_parse_failure,               kSingle,  kError,    kAnalysis, ""), \
   F(task_state_invalid,                   kSingle,  kError,    kAnalysis, ""), \
   F(traced_buf_abi_violations,            kIndexed, kDataLoss, kTrace,    ""), \
@@ -273,7 +274,10 @@ namespace stats {
       "Shell transition packet has unknown fields, which results "             \
       "in some arguments missing. You may need a newer version of trace "      \
       "processor to parse them."),                                             \
-  F(ftrace_missing_event_id,              kSingle,  kInfo,    kAnalysis,       \
+  F(jit_unknown_frame,                    kSingle,  kDataLoss, kTrace,         \
+      "Indicates that we were unable to determine the function for a frame in "\
+      "a jitted memory region"),                                               \
+  F(ftrace_missing_event_id,              kSingle,  kInfo,     kAnalysis,      \
       "Indicates that the ftrace event was dropped because the event id was "  \
       "missing. This is an 'info' stat rather than an error stat because "     \
       "this can be legitimately missing due to proto filtering.")

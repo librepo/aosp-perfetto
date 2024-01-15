@@ -16,7 +16,9 @@
 
 #include "src/trace_processor/importers/proto/profile_packet_sequence_state.h"
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/importers/common/address_range.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
@@ -73,8 +75,7 @@ void ProfilePacketSequenceState::AddMapping(SourceMappingId id,
   }
   params.exact_offset = mapping.exact_offset;
   params.start_offset = mapping.start_offset;
-  params.start = mapping.start;
-  params.end = mapping.end;
+  params.range = AddressRange(mapping.start, mapping.end);
   params.load_bias = mapping.load_bias;
 
   std::vector<base::StringView> path_components;
@@ -112,9 +113,8 @@ void ProfilePacketSequenceState::AddFrame(SourceFrameId id,
   }
 
   FrameId frame_id =
-      sequence_state_.context()->stack_profile_tracker->InternFrame(
-          *mapping_id, frame.rel_pc, base::StringView(*function_name));
-
+      sequence_state_.context()->stack_profile_tracker->InternNotJittedFrame(
+          base::StringView(*function_name), *mapping_id, frame.rel_pc);
   frames_.Insert(id, frame_id);
 }
 
@@ -175,15 +175,14 @@ FrameId ProfilePacketSequenceState::GetDatabaseFrameIdForTesting(
 }
 
 void ProfilePacketSequenceState::AddAllocation(const SourceAllocation& alloc) {
-  auto opt_callstack_id = FindOrInsertCallstack(alloc.callstack_id);
+  const UniquePid upid =
+      sequence_state_.context()->process_tracker->GetOrCreateProcess(
+          static_cast<uint32_t>(alloc.pid));
+  auto opt_callstack_id = FindOrInsertCallstack(upid, alloc.callstack_id);
   if (!opt_callstack_id)
     return;
 
   CallsiteId callstack_id = *opt_callstack_id;
-
-  UniquePid upid =
-      sequence_state_.context()->process_tracker->GetOrCreateProcess(
-          static_cast<uint32_t>(alloc.pid));
 
   tables::HeapProfileAllocationTable::Row alloc_row{
       alloc.timestamp,
@@ -286,12 +285,13 @@ void ProfilePacketSequenceState::AddAllocation(const SourceAllocation& alloc) {
 }
 
 std::optional<CallsiteId> ProfilePacketSequenceState::FindOrInsertCallstack(
+    UniquePid upid,
     uint64_t iid) {
   if (CallsiteId* id = callstacks_.Find(iid); id) {
     return *id;
   }
   return sequence_state_.stack_profile_sequence_state().FindOrInsertCallstack(
-      iid);
+      upid, iid);
 }
 
 }  // namespace trace_processor

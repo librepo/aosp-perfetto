@@ -16,8 +16,12 @@
 
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
 
+#include <cstddef>
+
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/importers/common/address_range.h"
 #include "src/trace_processor/importers/proto/profiler_util.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/profiler_tables_py.h"
@@ -44,6 +48,16 @@ std::string CleanBuildId(base::StringView build_id) {
 }
 
 }  // namespace
+
+uint64_t ToAbsoluteAddress(
+    tables::StackProfileMappingTable::ConstRowReference mapping,
+    uint64_t rel_pc) {
+  return rel_pc - static_cast<uint64_t>(mapping.start()) +
+         static_cast<uint64_t>(mapping.exact_offset()) +
+         static_cast<uint64_t>(mapping.load_bias());
+}
+
+StackProfileTracker::JitDelegate::~JitDelegate() = default;
 
 const std::vector<FrameId>* StackProfileTracker::JavaFramesForName(
     NameInPackage name) {
@@ -77,8 +91,8 @@ MappingId StackProfileTracker::InternMapping(
   row.build_id = InternBuildId(params.build_id);
   row.exact_offset = static_cast<int64_t>(params.exact_offset);
   row.start_offset = static_cast<int64_t>(params.start_offset);
-  row.start = static_cast<int64_t>(params.start);
-  row.end = static_cast<int64_t>(params.end);
+  row.start = static_cast<int64_t>(params.range.start());
+  row.end = static_cast<int64_t>(params.range.end());
   row.load_bias = static_cast<int64_t>(params.load_bias);
   row.name = context_.storage->InternString(params.name);
 
@@ -110,21 +124,44 @@ CallsiteId StackProfileTracker::InternCallsite(
   return callsite_id;
 }
 
-FrameId StackProfileTracker::InternFrame(MappingId mapping_id,
-                                         uint64_t rel_pc,
-                                         base::StringView function_name) {
-  tables::StackProfileFrameTable::Row row;
-  row.mapping = mapping_id;
-  row.rel_pc = static_cast<int64_t>(rel_pc);
-  row.name = context_.storage->InternString(function_name);
+StackProfileTracker::InternFrameResult StackProfileTracker::InternFrame(
+    UniquePid upid,
+    MappingId mapping_id,
+    uint64_t rel_pc,
+    base::StringView function_name) {
+  if (auto* jit_delegates = jit_delegates_by_process_.Find(upid);
+      jit_delegates) {
+    tables::StackProfileMappingTable::ConstRowReference mapping =
+        *context_.storage->stack_profile_mapping_table().FindById(mapping_id);
+    uint64_t address = ToAbsoluteAddress(mapping, rel_pc);
+    if (auto it = jit_delegates->Find(address); it != jit_delegates->end()) {
+      PERFETTO_CHECK(function_name.empty());
+      return {it->second->InternFrame(address, mapping_id, rel_pc), true};
+    }
+  }
 
-  if (FrameId* id = frame_unique_row_index_.Find(row); id) {
+  return {InternNotJittedFrame(function_name, mapping_id, rel_pc), false};
+}
+
+FrameId StackProfileTracker::InternNotJittedFrame(
+    base::StringView function_name,
+    MappingId mapping_id,
+    uint64_t rel_pc) {
+  if (FrameId* id = interned_frames_.Find({function_name, mapping_id, rel_pc});
+      id) {
     return *id;
   }
 
-  FrameId frame_id =
-      context_.storage->mutable_stack_profile_frame_table()->Insert(row).id;
-  frame_unique_row_index_.Insert(row, frame_id);
+  const StringId name_id = context_.storage->InternString(function_name);
+  // Can't use function_name here as the underlying string needs to be valid for
+  // the lifetime of this object.
+  const FrameKey frame_key{context_.storage->GetString(name_id), mapping_id,
+                           rel_pc};
+  const FrameId frame_id =
+      context_.storage->mutable_stack_profile_frame_table()
+          ->Insert({name_id, mapping_id, static_cast<int64_t>(rel_pc)})
+          .id;
+  interned_frames_.Insert(frame_key, frame_id);
   frame_by_mapping_and_rel_pc_[{mapping_id, rel_pc}].push_back(frame_id);
 
   if (function_name.find('.') != base::StringView::npos) {
@@ -137,15 +174,21 @@ FrameId StackProfileTracker::InternFrame(MappingId mapping_id,
         PackageFromLocation(context_.storage.get(), mapping_name);
     if (package) {
       NameInPackage nip{
-          row.name, context_.storage->InternString(base::StringView(*package))};
+          name_id, context_.storage->InternString(base::StringView(*package))};
       java_frames_for_name_[nip].push_back(frame_id);
     } else if (mapping_name.find("/memfd:") == 0) {
-      NameInPackage nip{row.name, context_.storage->InternString("memfd")};
+      NameInPackage nip{name_id, context_.storage->InternString("memfd")};
       java_frames_for_name_[nip].push_back(frame_id);
     }
   }
 
   return frame_id;
+}
+
+void StackProfileTracker::AddJitRange(UniquePid upid,
+                                      AddressRange range,
+                                      JitDelegate* jit_delegate) {
+  jit_delegates_by_process_[upid].DeleteOverlapsAndEmplace(range, jit_delegate);
 }
 
 StringId StackProfileTracker::InternBuildId(base::StringView build_id) {

@@ -100,7 +100,7 @@ class ProfilePacketSequenceState {
   void AddAllocation(const SourceAllocation& alloc);
 
   std::optional<MappingId> FindOrInsertMapping(uint64_t iid);
-  std::optional<CallsiteId> FindOrInsertCallstack(uint64_t iid);
+  std::optional<CallsiteId> FindOrInsertCallstack(UniquePid upid, uint64_t iid);
   std::optional<base::StringView> LookupInternedBuildId(uint64_t iid);
   std::optional<base::StringView> LookupInternedSourcePath(uint64_t iid);
   std::optional<base::StringView> LookupInternedFunctionName(uint64_t iid);

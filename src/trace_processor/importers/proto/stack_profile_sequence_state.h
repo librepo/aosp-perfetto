@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <optional>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -35,13 +36,13 @@ class StackProfileSequenceState {
       : sequence_state_(*sequence_state) {}
 
   std::optional<MappingId> FindOrInsertMapping(uint64_t iid);
-  std::optional<CallsiteId> FindOrInsertCallstack(uint64_t iid);
+  std::optional<CallsiteId> FindOrInsertCallstack(UniquePid upid, uint64_t iid);
 
  private:
   std::optional<base::StringView> LookupInternedBuildId(uint64_t iid);
   std::optional<base::StringView> LookupInternedSourcePath(uint64_t iid);
   std::optional<base::StringView> LookupInternedFunctionName(uint64_t iid);
-  std::optional<FrameId> FindOrInsertFrame(uint64_t iid);
+  std::optional<FrameId> FindOrInsertFrame(UniquePid upid, uint64_t iid);
 
   PacketSequenceState& sequence_state_;
 

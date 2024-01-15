@@ -35,6 +35,10 @@ namespace trace_processor {
 // Note: This means that you can not have a range containing int64_max
 class AddressRange {
  public:
+  static constexpr AddressRange FromStartAndSize(uint64_t start,
+                                                 uint64_t size) {
+    return AddressRange(start, start + size);
+  }
   constexpr AddressRange() : AddressRange(0, 0) {}
 
   constexpr AddressRange(uint64_t start, uint64_t end)
@@ -208,7 +212,7 @@ class AddressRangeMap {
                          std::forward_as_tuple(std::forward<Args>(args)...));
   }
 
-  template <typename Callback, typename... Args>
+  template <typename... Args>
   void DeleteOverlapsAndEmplace(AddressRange range, Args&&... args) {
     struct NoOp {
       void operator()(std::pair<const AddressRange, Value>&) {}
