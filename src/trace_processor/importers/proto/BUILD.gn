@@ -133,12 +133,20 @@ source_set("full") {
     "metadata_module.h",
     "statsd_module.cc",
     "statsd_module.h",
+    "string_encoding_utils.cc",
+    "string_encoding_utils.h",
     "system_probes_module.cc",
     "system_probes_module.h",
     "system_probes_parser.cc",
     "system_probes_parser.h",
     "translation_table_module.cc",
     "translation_table_module.h",
+    "v8_module.cc",
+    "v8_module.h",
+    "v8_sequence_state.cc",
+    "v8_sequence_state.h",
+    "v8_tracker.cc",
+    "v8_tracker.h",
     "vulkan_memory_tracker.cc",
     "vulkan_memory_tracker.h",
   ]
@@ -240,6 +248,7 @@ source_set("unittests") {
     "network_trace_module_unittest.cc",
     "perf_sample_tracker_unittest.cc",
     "proto_trace_parser_unittest.cc",
+    "string_encoding_utils_unittests.cc",
   ]
   deps = [
     ":full",
