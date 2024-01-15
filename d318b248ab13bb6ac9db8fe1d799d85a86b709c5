@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7de0e10_0b8ff7de",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T15:24:21Z",
+      "side": 1,
+      "message": "nit: please add a comment.",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 125,
+        "endChar": 31
+      },
+      "revId": "d318b248ab13bb6ac9db8fe1d799d85a86b709c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
