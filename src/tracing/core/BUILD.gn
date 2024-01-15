@@ -30,6 +30,8 @@ source_set("core") {
     "../../base",
   ]
   sources = [
+    "clock_snapshots.cc",
+    "clock_snapshots.h",
     "histogram.h",
     "id_allocator.cc",
     "id_allocator.h",

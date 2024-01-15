@@ -272,6 +272,33 @@ struct PERFETTO_EXPORT_COMPONENT TracingServiceInitOpts {
   CompressorFn compressor_fn = nullptr;
 };
 
+// The API for the Relay port of the Service. Subclassed by the
+// tracing_service_impl.cc business logic when returning it in response to the
+// ConnectRelayClient() method.
+class PERFETTO_EXPORT_COMPONENT RelayEndpoint {
+ public:
+  virtual ~RelayEndpoint();
+
+  // A snapshot of client and host clocks.
+  struct SyncClockSnapshot {
+    SyncClockSnapshot(uint32_t _clock_id,
+                      uint64_t _client_timestamp,
+                      uint64_t _host_timestamp)
+        : clock_id(_clock_id),
+          client_timestamp(_client_timestamp),
+          host_timestamp(_host_timestamp) {}
+
+    uint32_t clock_id = 0;
+    uint64_t client_timestamp = 0;
+    uint64_t host_timestamp = 0;
+  };
+  using SyncClockRequest = std::vector<SyncClockSnapshot>;
+
+  enum class SyncMode : uint32_t { PING = 1, UPDATE = 2 };
+  virtual void SyncClocks(SyncMode sync_mode, const SyncClockRequest&) = 0;
+  virtual void Disconnect() = 0;
+};
+
 // The public API of the tracing Service business logic.
 //
 // Exposed to:
@@ -286,6 +313,7 @@ class PERFETTO_EXPORT_COMPONENT TracingService {
  public:
   using ProducerEndpoint = perfetto::ProducerEndpoint;
   using ConsumerEndpoint = perfetto::ConsumerEndpoint;
+  using RelayEndpoint = perfetto::RelayEndpoint;
   using InitOpts = TracingServiceInitOpts;
 
   // Default sizes used by the service implementation and client library.
@@ -385,6 +413,12 @@ class PERFETTO_EXPORT_COMPONENT TracingService {
   //
   // This feature is currently used by Chrome.
   virtual void SetSMBScrapingEnabled(bool enabled) = 0;
+
+  // Connects a remote RelayClient instance and obtains a RelayEndpoint, which
+  // is a 1:1 channel between one RelayClient and the Service. To disconnect
+  // just call Disconnect() of the RelayEndpoint instance.
+  using RelayClientID = base::MachineID;
+  virtual std::unique_ptr<RelayEndpoint> ConnectRelayClient(RelayClientID) = 0;
 };
 
 }  // namespace perfetto

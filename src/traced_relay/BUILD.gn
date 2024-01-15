@@ -25,6 +25,8 @@ executable("traced_relay") {
     "../base:unix_socket",
     "../base:version",
     "../ipc:perfetto_ipc",
+    "../tracing:platform_impl",
+    "../tracing:system_backend",
     "../tracing/ipc:default_socket",
   ]
   sources = [ "relay_service_main.cc" ]
@@ -44,6 +46,7 @@ source_set("lib") {
     "../../protos/perfetto/ipc:wire_protocol_cpp",
     "../base",
     "//src/ipc:perfetto_ipc",
+    "//src/tracing/core",  # For clock snapshots.
   ]
 }
 

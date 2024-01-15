@@ -19,6 +19,7 @@
 
 #include <algorithm>
 #include <functional>
+#include <list>
 #include <map>
 #include <memory>
 #include <mutex>
@@ -47,6 +48,7 @@
 #include "perfetto/tracing/core/forward_decls.h"
 #include "perfetto/tracing/core/trace_config.h"
 #include "src/android_stats/perfetto_atoms.h"
+#include "src/tracing/core/clock_snapshots.h"
 #include "src/tracing/core/id_allocator.h"
 
 namespace protozero {
@@ -267,6 +269,51 @@ class TracingServiceImpl : public TracingService {
     base::WeakPtrFactory<ConsumerEndpointImpl> weak_ptr_factory_;  // Keep last.
   };
 
+  class RelayEndpointImpl : public TracingService::RelayEndpoint {
+   public:
+    using SyncClockRequest = RelayEndpoint::SyncClockRequest;
+    using SyncMode = RelayEndpoint::SyncMode;
+
+    struct ClockOffsets {
+      // Clock ID and clock offset (client timestamp - host timestamp, typically
+      // a negative value for VM guests).
+      using ClockOffset = std::pair<uint32_t, int64_t>;
+      std::vector<ClockOffset> clock_offsets;
+      // uint64_t host_timestamp;
+      uint64_t rtt;
+
+      bool operator<(const ClockOffsets& other) const {
+        return rtt < other.rtt;
+      }
+    };
+
+    explicit RelayEndpointImpl(MachineID machine_id,
+                               TracingServiceImpl* service);
+    ~RelayEndpointImpl() override;
+    void SyncClocks(SyncMode mode, const SyncClockRequest&) override;
+    void Disconnect() override;
+
+    bool has_clock_offsets() const { return !clock_offsets_.empty(); }
+    const ClockOffsets& best_clock_offsets() const {
+      return *clock_offsets_.cbegin();
+    }
+    const SyncClockRequest& last_sync_clock_request() const {
+      return last_sync_clock_request_;
+    }
+
+   private:
+    RelayEndpointImpl(const RelayEndpointImpl&) = delete;
+    RelayEndpointImpl& operator=(const RelayEndpointImpl&) = delete;
+
+    MachineID machine_id_;
+    TracingServiceImpl* const service_;
+
+    SyncClockRequest last_sync_clock_request_;
+    std::set<ClockOffsets> clock_offsets_;
+
+    PERFETTO_THREAD_CHECKER(thread_checker_)
+  };
+
   explicit TracingServiceImpl(std::unique_ptr<SharedMemory::Factory>,
                               base::TaskRunner*,
                               InitOpts = {});
@@ -353,6 +400,11 @@ class TracingServiceImpl : public TracingService {
   std::unique_ptr<TracingService::ConsumerEndpoint> ConnectConsumer(
       Consumer*,
       uid_t) override;
+
+  std::unique_ptr<TracingService::RelayEndpoint> ConnectRelayClient(
+      TracingService::RelayClientID) override;
+
+  void DisconnectRelayClient(MachineID machine_id);
 
   // Set whether SMB scraping should be enabled by default or not. Producers can
   // override this setting for their own SMBs.
@@ -568,6 +620,9 @@ class TracingServiceImpl : public TracingService {
     // etc.) into the trace output yet.
     bool did_emit_initial_packets = false;
 
+    // Whether we emitted clock offsets for relay clients yet.
+    bool did_emit_clock_offsets_ = false;
+
     // Whether we should compress TracePackets after reading them.
     bool compress_deflate = false;
 
@@ -609,8 +664,7 @@ class TracingServiceImpl : public TracingService {
     };
     std::vector<LifecycleEvent> lifecycle_events;
 
-    using ClockSnapshotData =
-        std::vector<std::pair<uint32_t /*clock_id*/, uint64_t /*ts*/>>;
+    using ClockSnapshotData = ::perfetto::ClockSnapshotData;
 
     // Initial clock snapshot, captured at trace start time (when state goes to
     // TracingSession::STARTED). Emitted into the trace when the consumer first
@@ -719,6 +773,7 @@ class TracingServiceImpl : public TracingService {
   void MaybeEmitTraceConfig(TracingSession*, std::vector<TracePacket>*);
   void EmitSystemInfo(std::vector<TracePacket>*);
   void MaybeEmitReceivedTriggers(TracingSession*, std::vector<TracePacket>*);
+  void EmitClockSync(std::vector<TracePacket>*);
   void MaybeNotifyAllDataSourcesStarted(TracingSession*);
   void OnFlushTimeout(TracingSessionID, FlushRequestID);
   void OnDisableTracingTimeout(TracingSessionID);
@@ -819,6 +874,7 @@ class TracingServiceImpl : public TracingService {
   // Stats.
   uint64_t chunks_discarded_ = 0;
   uint64_t patches_discarded_ = 0;
+  std::map<MachineID, RelayEndpointImpl*> relay_clients_;
 
   PERFETTO_THREAD_CHECKER(thread_checker_)
 

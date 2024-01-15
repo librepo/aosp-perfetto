@@ -18,6 +18,8 @@
 #include <string>
 #include <vector>
 #include "perfetto/ext/base/unix_socket.h"
+#include "protos/perfetto/common/builtin_clock.gen.h"
+#include "protos/perfetto/trace/clock_sync.gen.h"
 #include "src/traced_relay/relay_service.h"
 
 #include "src/base/test/test_task_runner.h"
@@ -64,6 +66,8 @@ TEST(TracedRelayIntegrationTest, BasicCase) {
   helper.StartServiceIfRequired();
 
   auto relay_service = std::make_unique<RelayService>(&task_runner);
+  // Don't let RelayClient interfere with the testing of relayed producers.
+  relay_service->SetRelayClientDisabledForTesting(true);
 
   relay_service->Start("@traced_relay", sock_name.c_str());
 
@@ -152,6 +156,8 @@ TEST(TracedRelayIntegrationTest, MachineID_MultiRelayService) {
   for (auto& param : test_params) {
     param.relay_service->Start(param.unix_sock_name.c_str(),
                                param.tcp_sock_name.c_str());
+    // Don't let RelayClient interfere with the testing of relayed producers.
+    param.relay_service->SetRelayClientDisabledForTesting(true);
   }
 
   TestHelper helper(&task_runner, TestHelper::Mode::kStartDaemons,
@@ -236,6 +242,83 @@ TEST(TracedRelayIntegrationTest, MachineID_MultiRelayService) {
     param.producer_thread = nullptr;
     param.relay_service = nullptr;
   }
+}
+
+TEST(TracedRelayIntegrationTest, RelayClient) {
+  base::TestTaskRunner task_runner;
+
+  std::string sock_name;
+  {
+    // Set up a server UnixSocket to find an unused TCP port.
+    base::UnixSocket::EventListener event_listener;
+    auto srv = base::UnixSocket::Listen("127.0.0.1:0", &event_listener,
+                                        &task_runner, base::SockFamily::kInet,
+                                        base::SockType::kStream);
+    ASSERT_TRUE(srv->is_listening());
+    sock_name = srv->GetSockAddr();
+    // Shut down |srv| here to free the port. It's unlikely that the port will
+    // be taken by another process so quickly before we reach the code below.
+  }
+
+  TestHelper helper(&task_runner, TestHelper::Mode::kStartDaemons,
+                    sock_name.c_str());
+  ASSERT_EQ(helper.num_producers(), 1u);
+  helper.StartServiceIfRequired();
+
+  auto relay_service = std::make_unique<RelayService>(&task_runner);
+  // This also starts the RelayClient.
+  relay_service->Start("@traced_relay", sock_name.c_str());
+  ASSERT_TRUE(!!relay_service->relay_client_for_testing());
+
+  auto producer_connected =
+      task_runner.CreateCheckpoint("perfetto.FakeProducer.connected");
+  auto noop = []() {};
+  auto connected = [&]() { task_runner.PostTask(producer_connected); };
+
+  // We won't use the built-in fake producer and will start our own.
+  auto producer_thread = std::make_unique<FakeProducerThread>(
+      "@traced_relay", connected, noop, noop, "perfetto.FakeProducer");
+  producer_thread->Connect();
+  task_runner.RunUntilCheckpoint("perfetto.FakeProducer.connected");
+
+  helper.ConnectConsumer();
+  helper.WaitForConsumerConnect();
+
+  while (!relay_service->relay_client_for_testing()
+              ->clock_synced_with_service_for_testing())
+    task_runner.RunUntilIdle();
+
+  TraceConfig trace_config;
+  trace_config.add_buffers()->set_size_kb(1024);
+  trace_config.set_duration_ms(200);
+
+  // // Enable the producer.
+  auto* ds_config = trace_config.add_data_sources()->mutable_config();
+  ds_config->set_name("perfetto.FakeProducer");
+  ds_config->set_target_buffer(0);
+
+  helper.StartTracing(trace_config);
+  helper.WaitForTracingDisabled();
+
+  helper.ReadData();
+  helper.WaitForReadData();
+
+  const auto& packets = helper.trace();
+
+  bool clock_sync_packet_seen = false;
+  for (auto& packet : packets) {
+    if (!packet.has_clock_sync())
+      continue;
+    clock_sync_packet_seen = true;
+
+    auto& clock_offsets = packet.clock_sync().clock_offsets();
+    ASSERT_FALSE(clock_offsets.empty());
+    for (auto& clock_offset : clock_offsets) {
+      ASSERT_TRUE(clock_offset.has_clock_id());
+      ASSERT_TRUE(clock_offset.has_timestamp_offset());
+    }
+  }
+  ASSERT_TRUE(clock_sync_packet_seen);
 }
 
 }  // namespace
