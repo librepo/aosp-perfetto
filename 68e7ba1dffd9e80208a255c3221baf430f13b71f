@@ -1,0 +1,320 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8649bd2a_9afdb261",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "Please provide before/after benchmark numbers in the CL description.",
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbc08856_360b3d0b",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "It might not be kMonotonic if the input is monotonic.",
+      "range": {
+        "startLine": 122,
+        "startChar": 3,
+        "endLine": 126,
+        "endChar": 46
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16719f7c_93256509",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "nit: ArrangementOverlay.",
+      "range": {
+        "startLine": 47,
+        "startChar": 58,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f34e91d_25b48dc3",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "Why is this not allowed? What if there is ArrangementOverlay on top of ArrangementOverlay?",
+      "range": {
+        "startLine": 46,
+        "startChar": 72,
+        "endLine": 48,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f86462_da3f35df",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "Having a restriction on the subclass is not something which should be a condition on the interface. That feels very wrong.",
+      "range": {
+        "startLine": 99,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d511ed6_8e80621e",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "Not sure you need this branch: this feels like it should be covered by the code below.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78284b99_c5c2a515",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "I don\u0027t understand how this is not just first_in_range + 1 or similar?",
+      "range": {
+        "startLine": 92,
+        "startChar": 75,
+        "endLine": 95,
+        "endChar": 80
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca9a8e79_603380a2",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "I\u0027d inline start and end just to be clearer.",
+      "range": {
+        "startLine": 97,
+        "startChar": 80,
+        "endLine": 98,
+        "endChar": 37
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b4fe72e_9fdefaee",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "As above?",
+      "range": {
+        "startLine": 107,
+        "startChar": 68,
+        "endLine": 110,
+        "endChar": 80
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ed19a3_6755af17",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "As qabove.",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 193,
+        "endChar": 3
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87db24a7_99353b8c",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "nit: this can be written nicer as an if with an init statement.",
+      "range": {
+        "startLine": 480,
+        "startChar": 45,
+        "endLine": 485,
+        "endChar": 5
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b2bb8f0_b1d82090",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "nit: inline.",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f0936a_3858b7ba",
+        "filename": "src/trace_processor/db/column/set_id_storage.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "Why is this not just range_start_ptr + 1?",
+      "range": {
+        "startLine": 250,
+        "startChar": 63,
+        "endLine": 253,
+        "endChar": 62
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e53d8b_696f8965",
+        "filename": "src/trace_processor/db/column/utils.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-15T11:13:54Z",
+      "side": 1,
+      "message": "a) \"Validate\" is far *far* too generic a method name here, especially something in the namespace scope. \nb) Please add comments describing this method.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 0
+      },
+      "revId": "68e7ba1dffd9e80208a255c3221baf430f13b71f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
