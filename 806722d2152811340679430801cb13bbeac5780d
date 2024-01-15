@@ -22,6 +22,30 @@
       },
       "revId": "806722d2152811340679430801cb13bbeac5780d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05cde555_8b86bcaf",
+        "filename": "protos/perfetto/config/chrome/v8_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-15T13:44:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "541d7b0b_7cd67286",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 37
+      },
+      "revId": "806722d2152811340679430801cb13bbeac5780d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

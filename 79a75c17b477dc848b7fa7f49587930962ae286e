@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c64db0_bfb8e8d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-15T13:44:25Z",
+      "side": 1,
+      "message": "Eric, Camillo, the V8 patch is in good shape, and I don\u0027t think we will need any more proto changes. Please have a quick look at this cl and if you are still happy with it LGTM I will finally land this.\n\nThanks everyone for the patience looking into this!",
+      "revId": "79a75c17b477dc848b7fa7f49587930962ae286e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
