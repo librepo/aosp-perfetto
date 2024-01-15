@@ -25,6 +25,8 @@ source_set("table_functions") {
     "connected_flow.h",
     "descendant.cc",
     "descendant.h",
+    "dominator_tree.cc",
+    "dominator_tree.h",
     "experimental_annotated_stack.cc",
     "experimental_annotated_stack.h",
     "experimental_counter_dur.cc",

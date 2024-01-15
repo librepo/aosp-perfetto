@@ -139,6 +139,16 @@ EXPERIMENTAL_SLICE_LAYOUT_TABLE = Table(
     ],
     parent=SLICE_TABLE)
 
+DOMINATOR_TREE_TABLE = Table(
+    python_module=__file__,
+    class_name="DominatorTreeTable",
+    sql_name="__dominator_tree",
+    columns=[
+        C("graph_table_id", CppUint32()),
+        C("graph_table_parent_id", CppOptional(CppUint32())),
+        C("graph_table_name", CppString(), flags=ColumnFlag.HIDDEN),
+    ])
+
 # Keep this list sorted.
 ALL_TABLES = [
     ANCESTOR_SLICE_BY_STACK_TABLE,
@@ -147,6 +157,7 @@ ALL_TABLES = [
     CONNECTED_FLOW_TABLE,
     DESCENDANT_SLICE_BY_STACK_TABLE,
     DESCENDANT_SLICE_TABLE,
+    DOMINATOR_TREE_TABLE,
     EXPERIMENTAL_ANNOTATED_CALLSTACK_TABLE,
     EXPERIMENTAL_COUNTER_DUR_TABLE,
     EXPERIMENTAL_SCHED_UPID_TABLE,
