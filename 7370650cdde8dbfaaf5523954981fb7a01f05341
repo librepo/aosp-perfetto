@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6950b3ce_8f6580eb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-16T16:53:29Z",
+      "side": 1,
+      "message": "I agree with the rename, but https://www.kernel.org/doc/Documentation/trace/ftrace.txt says that `bytes` is `Bytes actually read (not overwritten).` Is that doc wrong?",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "7370650cdde8dbfaaf5523954981fb7a01f05341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3e8f7c_87f562a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-16T16:53:29Z",
+      "side": 1,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 41
+      },
+      "revId": "7370650cdde8dbfaaf5523954981fb7a01f05341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
