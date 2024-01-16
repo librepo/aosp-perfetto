@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaa43ac4_6859a44a",
+        "filename": "src/trace_processor/importers/common/stack_profile_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c02abe10_7975623c",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 70
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "828f8a0e_5a6bbe3b",
@@ -155,6 +179,30 @@
       "side": 1,
       "message": "xD you are seeing the leftovers of my refactor",
       "parentUuid": "8c4ae6f7_9beb07c6",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 5
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42f1fdb3_411cc6fd",
+        "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b285aaa9_45ee58e7",
       "range": {
         "startLine": 208,
         "startChar": 0,

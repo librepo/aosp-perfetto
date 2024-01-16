@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "885caa41_5fc6021b",
+        "filename": "src/trace_processor/importers/common/stack_profile_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "nit pointer for consistency",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69682f6e_c73fb3de",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "nit: please avoid ELOGing in TP: use stats or return errors instead.",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83561e48_3c6bfdec",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "nit: a few comments here and on some of the public methods would be appreciated",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b9b39f_0f5e3efa",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "Should these take by value instead (to allow std::move emplacing them into the vectors/maps?)",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 76
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4607ba22_295a1df8",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "nit: pointer",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31486ff9_fddc9c43",
+        "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "There is an implicit conversion of this.",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c3d468_7019c931",
+        "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:21:07Z",
+      "side": 1,
+      "message": "nit: pointer please",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
