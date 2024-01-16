@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "453c3523_0022c325",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T15:04:20Z",
+      "side": 1,
+      "message": "Consistency matters quite a bit IMO so I\u0027d just use uint8_t given the rest of TP also uses it.",
+      "parentUuid": "0d0506a8_6658e694",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54d65150_2dacb85a",
         "filename": "src/trace_processor/importers/proto/string_encoding_utils.h",
         "patchSetId": 1
