@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c68a06d_02d33c51",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-16T13:24:05Z",
+      "side": 1,
+      "message": "As discussed over VC:\n- if `e` is a `QueryError` then we should we re-raise a QueryError (sometimes we test if an error is `QueryError` )\n- lets double check `QueryError` for any extra information we added and make sure it is carried over.",
+      "revId": "512cf0f8c4685cbd71f40f0d092028f9c2059de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
