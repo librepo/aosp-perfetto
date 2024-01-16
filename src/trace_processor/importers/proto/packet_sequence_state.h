@@ -24,7 +24,8 @@
 
 #include "perfetto/base/compiler.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
-#include "src/trace_processor/importers/proto/stack_profile_tracker.h"
+#include "src/trace_processor/importers/proto/profile_packet_sequence_state.h"
+#include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/interned_message_view.h"
@@ -39,7 +40,9 @@ class PacketSequenceState {
   };
 
   explicit PacketSequenceState(TraceProcessorContext* context)
-      : context_(context), sequence_stack_profile_tracker_(context) {
+      : context_(context),
+        stack_profile_sequence_state_(this),
+        profile_packet_sequence_state_(this) {
     current_generation_.reset(
         new PacketSequenceStateGeneration(this, generation_index_++));
   }
@@ -112,8 +115,12 @@ class PacketSequenceState {
 
   bool IsIncrementalStateValid() const { return !packet_loss_; }
 
-  SequenceStackProfileTracker& sequence_stack_profile_tracker() {
-    return sequence_stack_profile_tracker_;
+  StackProfileSequenceState& stack_profile_sequence_state() {
+    return stack_profile_sequence_state_;
+  }
+
+  ProfilePacketSequenceState& profile_packet_sequence_state() {
+    return profile_packet_sequence_state_;
   }
 
   ExtensibleSequenceState& extensible_sequence_state() {
@@ -167,7 +174,9 @@ class PacketSequenceState {
   int64_t track_event_thread_instruction_count_ = 0;
 
   RefPtr<PacketSequenceStateGeneration> current_generation_;
-  SequenceStackProfileTracker sequence_stack_profile_tracker_;
+
+  StackProfileSequenceState stack_profile_sequence_state_;
+  ProfilePacketSequenceState profile_packet_sequence_state_;
   ExtensibleSequenceState extensible_sequence_state_;
 };
 
