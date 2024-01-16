@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9657b5b1_fe4ee094",
+        "filename": "src/trace_processor/importers/common/stack_profile_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:23:48Z",
+      "side": 1,
+      "message": "These should be base::FlatHashMap as well.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 70
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "828f8a0e_5a6bbe3b",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:23:48Z",
+      "side": 1,
+      "message": "Why are these not in ExtensibleSequenceState? It feels perfect to put them there?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 60
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97647405_95b416a5",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:23:48Z",
+      "side": 1,
+      "message": "Please move all of these to base::FlatHashMap",
+      "range": {
+        "startLine": 115,
+        "startChar": 48,
+        "endLine": 146,
+        "endChar": 0
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c4ae6f7_9beb07c6",
+        "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:23:48Z",
+      "side": 1,
+      "message": "What\u0027s going on here?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 5
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb0a5525_45be5daa",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:23:48Z",
+      "side": 1,
+      "message": "Please add the description at the end here.",
+      "range": {
+        "startLine": 99,
+        "startChar": 80,
+        "endLine": 100,
+        "endChar": 80
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0e10f7e_01feee37",
+        "filename": "src/trace_processor/storage/stats.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:23:48Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 80
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
