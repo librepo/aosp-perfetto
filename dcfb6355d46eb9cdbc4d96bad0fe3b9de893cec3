@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91d19d99_1c0603e3",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T15:34:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "453c3523_0022c325",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54d65150_2dacb85a",
