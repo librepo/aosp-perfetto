@@ -399,6 +399,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2854400a_3b3f93e5",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T20:22:39Z",
+      "side": 1,
+      "message": "Also what type of queries did you have in mind? I see line and column mostly useful for generating flamecharts with links to the source code. No idea what I would use the offset for.",
+      "parentUuid": "a3ae72c3_e8f09323",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffb13096_3e95e0ae",
         "filename": "src/trace_processor/types/trace_processor_context.h",
         "patchSetId": 4
