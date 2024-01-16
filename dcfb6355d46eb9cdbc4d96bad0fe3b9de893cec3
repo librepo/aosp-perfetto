@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0d0506a8_6658e694",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T14:22:58Z",
+      "side": 1,
+      "message": "I read that more along the lines, yes std::byte is the right thing to do, but we are not going to force anyone. \n\nSo basically up to component owners. So up to you really 😊\n\nI\u0027ll be doing a lot of byte fiddling in my next cls (for perf data) so happy to use std::byte there and start increasing the use of std::byte. But also happy to just use uint8_t all over.",
+      "parentUuid": "84385f3b_ebbaf888",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54d65150_2dacb85a",
         "filename": "src/trace_processor/importers/proto/string_encoding_utils.h",
         "patchSetId": 1
