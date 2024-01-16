@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84385f3b_ebbaf888",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T12:48:48Z",
+      "side": 1,
+      "message": "See cxx@chromium discussion on this: https://groups.google.com/a/chromium.org/g/cxx/c/bBY0gZa1Otk\n\nThere was no consensus on this but in general, seems like sticking with uint8_t is the right thing to do.",
+      "parentUuid": "3c9df836_90b8616e",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54d65150_2dacb85a",
         "filename": "src/trace_processor/importers/proto/string_encoding_utils.h",
         "patchSetId": 1
