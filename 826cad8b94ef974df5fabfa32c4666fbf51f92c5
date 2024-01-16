@@ -39,6 +39,30 @@
       },
       "revId": "826cad8b94ef974df5fabfa32c4666fbf51f92c5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c61e543_01a7c475",
+        "filename": "protos/perfetto/trace/android/BUILD.gn",
+        "patchSetId": 28
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-16T13:14:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21f70c33_196b52f6",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 41
+      },
+      "revId": "826cad8b94ef974df5fabfa32c4666fbf51f92c5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
