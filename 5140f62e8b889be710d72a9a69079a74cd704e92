@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ba26cb3_579f6afb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T14:29:29Z",
+      "side": 1,
+      "message": "can you add a \"(ERR:ftrace_parse)\" end marker string on this message?\nThis allows to intercept the error in the UI (without grepping for the english words here which might change over time) and make it look like NOT-a-crash, but an info error  (similarly to what we do with `(ERR:fmt)` or `(ERR:rpc_seq)`",
+      "range": {
+        "startLine": 576,
+        "startChar": 26,
+        "endLine": 576,
+        "endChar": 29
+      },
+      "revId": "5140f62e8b889be710d72a9a69079a74cd704e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
