@@ -19,11 +19,12 @@ source_set("lib") {
   deps = [
     "framework:context",
     "framework:primitive",
+    "primitives/find_package_info:primitive",
     "//include/perfetto/base",
   ]
 }
 
 source_set("integrationtests") {
   testonly = true
-  deps = [ ":lib" ]
+  deps = [ "primitives/find_package_info:integrationtests" ]
 }
