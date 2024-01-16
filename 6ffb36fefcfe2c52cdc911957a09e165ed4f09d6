@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "af2da217_21c660c4",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "do we need this extra typedef? can  we not just use MachineID? I feel makes the code harder to follow for little reasons",
+      "range": {
+        "startLine": 420,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 21
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37c70a14_ca1f0fd7",
         "filename": "protos/perfetto/ipc/relay_port.proto",
         "patchSetId": 11
@@ -53,6 +76,29 @@
         "startChar": 55,
         "endLine": 39,
         "endChar": 72
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "007e1cb2_ea989ebf",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 5580,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "can we call this RemoteClockSync or MachineClockSync to avoid confusing it with ClockSnapshot? Same with the field name",
+      "range": {
+        "startLine": 5580,
+        "startChar": 8,
+        "endLine": 5580,
+        "endChar": 17
       },
       "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -107,6 +153,93 @@
       "side": 1,
       "message": "Sounds good to me.",
       "parentUuid": "21d223c1_278b6861",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f06cad9_2806bee4",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 5587,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "b3ab7b60_ac20aca0",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3161dd10_fc6fc19b",
+        "filename": "src/traced_relay/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "can you use ../tracing/core  (same with the previous one)\nwe avoid using absolute paths as it messes up in chromium GN builds",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd7667b7_ec4c5c8c",
+        "filename": "src/traced_relay/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "this as well since you are here",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ff79d4_13f9a056",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "you actually need to do `on_error_callback_ \u003d nullptr`. \nTHe std::move on a std::function will do nothing (it\u0027s okay for documentation purpsoes, but will keep leaking the bind state)",
+      "range": {
+        "startLine": 98,
+        "startChar": 37,
+        "endLine": 98,
+        "endChar": 55
+      },
       "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -300,6 +433,207 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "78b5d859_0acd4640",
+        "filename": "src/tracing/core/clock_snapshots.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "nit: add extra \\n after this to separate from other includes",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24df9301_ce6751dc",
+        "filename": "src/tracing/core/clock_snapshots.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "and another one here.\nThe order we use is:\n\n```\n#include header_for_this_cc_file\n\\n\n#include \"perfetto/various/headers.h\"\n\\n\n#include \"protos/generated_headers.{pbzero,gen}.h\"\n\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea69bf8f_e3cd7179",
+        "filename": "src/tracing/core/clock_snapshots.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "remove this. it\u0027s unnecessary and will actually cause build problems on Windows.\n\nthe only thign you need here is stdint.h for uint32_t",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c10b70f1_2819bdbe",
+        "filename": "src/tracing/core/clock_snapshots.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "call it ClockSnapshotVector or ClockSnapshots, it\u0027s more intuitive to read. \"Data\" adds very little",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "145c658d_07b7a952",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4587,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "can yo make these std::optional\u003cuint64_t\u003e  for readability?",
+      "range": {
+        "startLine": 4587,
+        "startChar": 2,
+        "endLine": 4587,
+        "endChar": 6
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df8b5fa6_2bb91061",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4615,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "add the machine id as well?",
+      "range": {
+        "startLine": 4615,
+        "startChar": 28,
+        "endLine": 4615,
+        "endChar": 31
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f48eaf0_af7c9c3c",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "remove this?",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 33
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d888b2_da95663f",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "this is a bug if two snapshots have the same offset. see https://godbolt.org/z/dnPfjWqsP\n\nthe operator\u003c is used also to infer identity. Also std::Set spews too much extra code, which is not necessary here.\n\nuse a vector and std::sort it at the end.",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 7
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6ecf1df_347486f9",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "just return the whole const vector by ref? It\u0027s very weird to return only begin without an end. how can you make use of it?",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 5
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49fdcaa2_eb62ed27",
         "filename": "src/tracing/core/tracing_service_impl.h",
         "patchSetId": 11
@@ -316,6 +650,122 @@
         "startChar": 4,
         "endLine": 312,
         "endChar": 42
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d9b3fb_99f2b0f1",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "logic is okay, but i\u0027d use a vector and sort it at the end. std::set with your logic is bugged.",
+      "parentUuid": "49fdcaa2_eb62ed27",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa17fb53_eb260a9b",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "can you add \"relay_\" or \"remote_\" in the name here to disambiguate from clock snapshots?",
+      "range": {
+        "startLine": 624,
+        "startChar": 9,
+        "endLine": 624,
+        "endChar": 32
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcd34d99_d05913e8",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "move to line 852 around producerS_/consumers_ ?",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 57
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0cb5ed_924bc6d5",
+        "filename": "src/tracing/ipc/service/relay_ipc_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "since you are there maybe use FlatHashMap  also ehre?",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370d96c9_5ab5026b",
+        "filename": "src/tracing/ipc/service/service_ipc_host_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T12:45:42Z",
+      "side": 1,
+      "message": "can we make this optional, so we don\u0027t open an unnecessary door on Android?\n\nLike pass a boolean flag plumbed somewhere.\nOr for now fine to make it #ifdef LINUX only",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 69
       },
       "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
