@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "122da662_2421c99e",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T16:29:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d096513_c6553f4d",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 70
+      },
+      "revId": "b84736ddfe64204bb07c684a25ae44a3db79c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2485e997_0dc2d7df",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-16T11:28:49Z",
       "side": 1,
       "message": "Not clear to me at a glance what the semantics of this should be if the this + other\u0027s range are not contiguous. Is the result going to cover thw whole range? Please add a comment.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "revId": "b84736ddfe64204bb07c684a25ae44a3db79c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa950e69_cbaa4df8",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T16:29:02Z",
+      "side": 1,
+      "message": "Yeah, good catch. Actually this is not used so I just removed it 😊",
+      "parentUuid": "2485e997_0dc2d7df",
       "range": {
         "startLine": 44,
         "startChar": 0,
