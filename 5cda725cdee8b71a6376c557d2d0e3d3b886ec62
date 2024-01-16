@@ -89,6 +89,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07da5235_b5ffbc56",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T18:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8d53661_d58451cf",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5687567_ef695c9f",
@@ -160,6 +184,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1117798c_c03ec40b",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T18:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad1b0725_3b61c3d9",
+      "range": {
+        "startLine": 169,
+        "startChar": 60,
+        "endLine": 170,
+        "endChar": 62
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0eae4374_308aa743",
@@ -221,6 +269,30 @@
       "side": 1,
       "message": "I\u0027d like to again stick with the consistency and so keep these as pointers to align with the general codestyle of TP.",
       "parentUuid": "aac3bcac_37e61dc7",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fff7307_fbe683c2",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T18:05:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef563ee_401b4f16",
       "range": {
         "startLine": 76,
         "startChar": 0,
