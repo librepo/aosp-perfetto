@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e797f1c0_3385b662",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T12:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6520871b_e47725f3",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0a41b79_a24ff4be",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3c9df836_90b8616e",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T12:46:11Z",
+      "side": 1,
+      "message": "std::byte is the standard compliant way of doing this. Strictly speaking uint8_t is not a character type and thus all the aliasing exceptions for char types might not apply to it.\n\nAll this is pretty theoretical though as I don\u0027t know of a compiler where uint8_t would not work.\n\nI don\u0027t know what the coding guidelines say about this, our internal ones forbid use from relying on non standard extensions (which this uint8_t behavior is).\n\nI see uint8_t is used pretty much everywhere else, but IMHO that should not mean that we keep using it.\n\nYou are OWNER so you know what is and is not allowed so just let me know what to do here.",
+      "parentUuid": "d0a41b79_a24ff4be",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54d65150_2dacb85a",
         "filename": "src/trace_processor/importers/proto/string_encoding_utils.h",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-16T11:16:24Z",
       "side": 1,
       "message": "Please add some comments for these",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2749313a_2ef257a1",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T12:46:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54d65150_2dacb85a",
       "range": {
         "startLine": 27,
         "startChar": 0,
