@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6520871b_e47725f3",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:16:24Z",
+      "side": 1,
+      "message": "nit: remove or switch to PERFETTO_FATAL?",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 26
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a41b79_a24ff4be",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:16:24Z",
+      "side": 1,
+      "message": "We should really use uint8_t instead of std::byte.",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 13
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d65150_2dacb85a",
+        "filename": "src/trace_processor/importers/proto/string_encoding_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:16:24Z",
+      "side": 1,
+      "message": "Please add some comments for these",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 62
+      },
+      "revId": "dcfb6355d46eb9cdbc4d96bad0fe3b9de893cec3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
