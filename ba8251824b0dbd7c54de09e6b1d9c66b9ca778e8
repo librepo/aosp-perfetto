@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1c80b18_edc9f1b6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-16T15:44:52Z",
+      "side": 1,
+      "message": "```suggestion\n# These can\u0027t be added inside chrome/ because the whole directory is\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "ba8251824b0dbd7c54de09e6b1d9c66b9ca778e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7baeae1e_47fb8075",
+        "filename": "test/trace_processor/diff_tests/stdlib/OWNERS",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-01-16T15:44:52Z",
+      "side": 1,
+      "message": "```suggestion\n# These can\u0027t be added inside chrome/ because the whole directory is\n```",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "ba8251824b0dbd7c54de09e6b1d9c66b9ca778e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
