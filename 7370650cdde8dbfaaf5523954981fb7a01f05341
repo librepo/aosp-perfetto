@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7ba2a781_84fc29f6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-16T17:16:23Z",
+      "side": 1,
+      "message": "Ah, I see where the confusion started. Afaict the doc is misleading.\n\nHere\u0027s the source of data as it was implemented in 2013 (when the ftrace docs were updated): https://github.com/torvalds/linux/blob/8d016091d10953e00f9d2c0125cc0ddd46c23a6a/kernel/trace/ring_buffer.c#L3170-L3188. The `get the number of bytes consumed in a cpu buffer` is ambiguous, but the implementation corresponds to \"bytes in use\". At HEAD, the comment instead says `get the number of bytes unconsumed in a cpu buffer`.\n\nAside: while looking at git history, I\u0027ve also noticed that this field received a recent fixup: https://github.com/torvalds/linux/commit/45d99ea451d0c30bfd4864f0fe485d7dac014902. Haven\u0027t yet pondered whether this affects our reading.",
+      "parentUuid": "6950b3ce_8f6580eb",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "7370650cdde8dbfaaf5523954981fb7a01f05341",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7e3e8f7c_87f562a7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
