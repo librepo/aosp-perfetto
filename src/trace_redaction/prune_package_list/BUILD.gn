@@ -1,0 +1,26 @@
+source_set("prune_package_list") {
+  sources = [
+    "prune_package_list.cc",
+    "prune_package_list.h",
+  ]
+  deps = [
+    "../framework",
+    "//gn:default_deps",
+    "//include/perfetto/base",
+    "//protos/perfetto/trace:lite",
+  ]
+}
+
+source_set("unittests") {
+  testonly = true
+
+  sources = [ "prune_package_list_unittest.cc" ]
+  deps = [
+    ":prune_package_list",
+    "../framework",
+    "//gn:default_deps",
+    "//gn:gtest_and_gmock",
+    "//protos/perfetto/trace:lite",
+    "//src/base:test_support",
+  ]
+}

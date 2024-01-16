@@ -1,0 +1,12 @@
+source_set("find_package_uid") {
+  sources = [
+    "find_package_uid.cc",
+    "find_package_uid.h",
+  ]
+  deps = [
+    "../framework",
+    "//gn:default_deps",
+    "//include/perfetto/base",
+    "//protos/perfetto/trace:lite",
+  ]
+}
