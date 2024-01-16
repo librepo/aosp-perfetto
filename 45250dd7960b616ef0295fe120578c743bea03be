@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b77a94_7c25d762",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T14:25:43Z",
+      "side": 1,
+      "message": "LGTM. Wouln\u0027t mind if Daniele did a pass as well, but seems good to me. thanks",
+      "revId": "45250dd7960b616ef0295fe120578c743bea03be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c8d2b23_21e48f70",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T14:25:43Z",
+      "side": 1,
+      "message": "just to make it a bit more readable, could this be SetParseErrrorOnAllDs() ?\nOtherwise seeings Set and Write is a bit confusing",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "45250dd7960b616ef0295fe120578c743bea03be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bc30f8f_6568f074",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-16T14:25:43Z",
+      "side": 1,
+      "message": "SerializeAndSetParseError ? just for naming consistency with the above, as this does both",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 20
+      },
+      "revId": "45250dd7960b616ef0295fe120578c743bea03be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
