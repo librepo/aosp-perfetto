@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a8d53661_d58451cf",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T16:56:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f2cbc0e_5e55ae8e",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 4
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f5687567_ef695c9f",
         "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
         "patchSetId": 4
@@ -114,6 +138,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ad1b0725_3b61c3d9",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T16:56:14Z",
+      "side": 1,
+      "message": "The followup seems a better place to put this.\n\n\u003e On top of this there is the traceprocessor little, which I don\u0027t quite fully understand, which limits what can and can not be included in this header.\n\nThe minimal target is used by Chrome to do JSON conversion so anything not strictly required for that purpose should not be included in minimal.\n\n\u003e My thinking here was put anything that can go in the little build as member, and anything that can not as an extension. (similar to how you have concrete and abstract classes in TraceProcessorContext.)\n\nIf you need code for minimal optionally, the general approach is to make them destructible and make the code us it via GetOrCreate like you do in TraceProcessorContext.",
+      "parentUuid": "344afd5b_4ce3756b",
+      "range": {
+        "startLine": 169,
+        "startChar": 60,
+        "endLine": 170,
+        "endChar": 62
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0eae4374_308aa743",
         "filename": "src/trace_processor/importers/proto/v8_module.h",
         "patchSetId": 4
@@ -149,6 +197,30 @@
       "side": 1,
       "message": "I like references, no questions as whether it can be null or not. It is also the preferred way according to the coding guidelines.\n\nBut I don\u0027t know how to weight that against consistency.\n\nI gave you may arguments but I\u0027ll leave it up to you to decide. I\u0027ll be happy to do whatever you prefer.",
       "parentUuid": "0eae4374_308aa743",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 25
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ef563ee_401b4f16",
+        "filename": "src/trace_processor/importers/proto/v8_module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T16:56:14Z",
+      "side": 1,
+      "message": "I\u0027d like to again stick with the consistency and so keep these as pointers to align with the general codestyle of TP.",
+      "parentUuid": "aac3bcac_37e61dc7",
       "range": {
         "startLine": 76,
         "startChar": 0,
@@ -337,6 +409,30 @@
       "side": 1,
       "message": "The std::unique_ptr\u003cDestructible\u003e shell_transitions_tracker; (too long) makes it hard to keep the alignment. And clang-format keeps breaking it. \n\nThis is the best I could do, WDYT?",
       "parentUuid": "a82eb296_7d811f5b",
+      "range": {
+        "startLine": 126,
+        "startChar": 58,
+        "endLine": 127,
+        "endChar": 57
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cccce96b_f17b0025",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T16:56:14Z",
+      "side": 1,
+      "message": "This is fine.",
+      "parentUuid": "b55ef0d6_786c1655",
       "range": {
         "startLine": 126,
         "startChar": 58,
