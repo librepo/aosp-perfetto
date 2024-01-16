@@ -19,9 +19,12 @@
 #include <optional>
 #include <vector>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
+#include "src/trace_processor/importers/common/address_range.h"
+#include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
@@ -59,7 +62,7 @@ std::optional<MappingId> StackProfileSequenceState::FindOrInsertMapping(
 
   std::vector<base::StringView> path_components;
   for (auto it = decoder->path_string_ids(); it; ++it) {
-    std::optional<base::StringView> str = LookupInternedSourcePath(it->id());
+    std::optional<base::StringView> str = LookupInternedSourcePath(*it);
     if (!str) {
       return std::nullopt;
     }
@@ -71,8 +74,7 @@ std::optional<MappingId> StackProfileSequenceState::FindOrInsertMapping(
   params.build_id = *build_id;
   params.exact_offset = decoder->exact_offset();
   params.start_offset = decoder->start_offset();
-  params.start = decoder->start();
-  params.end = decoder->end();
+  params.range = AddressRange(decoder->start(), decoder->end());
   params.load_bias = decoder->load_bias();
   params.name = base::StringView(path);
   MappingId mapping_id =
@@ -113,6 +115,7 @@ StackProfileSequenceState::LookupInternedSourcePath(uint64_t iid) {
 }
 
 std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
+    UniquePid upid,
     uint64_t iid) {
   if (CallsiteId* id = cached_callstacks_.Find(iid); id) {
     return *id;
@@ -130,7 +133,7 @@ std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
   std::optional<CallsiteId> parent_callsite_id;
   uint32_t depth = 0;
   for (auto it = decoder->frame_ids(); it; ++it) {
-    std::optional<FrameId> frame_id = FindOrInsertFrame(*it);
+    std::optional<FrameId> frame_id = FindOrInsertFrame(upid, *it);
     if (!frame_id) {
       return std::nullopt;
     }
@@ -152,6 +155,7 @@ std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
 }
 
 std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
+    UniquePid upid,
     uint64_t iid) {
   if (FrameId* id = cached_frames_.Find(iid); id) {
     return *id;
@@ -182,21 +186,24 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
     function_name = *func;
   }
 
-  FrameId frame_id =
+  StackProfileTracker::InternFrameResult res =
       sequence_state_.context()->stack_profile_tracker->InternFrame(
-          *mapping_id, decoder->rel_pc(), function_name);
+          upid, *mapping_id, decoder->rel_pc(), function_name);
 
-  cached_frames_.Insert(iid, frame_id);
+  if (!res.is_jitted) {
+    cached_frames_.Insert(iid, res.frame_id);
+  }
 
-  return frame_id;
+  return res.frame_id;
 }
 
 std::optional<base::StringView>
 StackProfileSequenceState::LookupInternedFunctionName(uint64_t iid) {
-  auto* decoder = sequence_state_.current_generation()
-                      ->LookupInternedMessage<
-                          protos::pbzero::InternedData::kBuildIdsFieldNumber,
-                          protos::pbzero::InternedString>(iid);
+  auto* decoder =
+      sequence_state_.current_generation()
+          ->LookupInternedMessage<
+              protos::pbzero::InternedData::kFunctionNamesFieldNumber,
+              protos::pbzero::InternedString>(iid);
   if (!decoder) {
     sequence_state_.context()->storage->IncrementStats(
         stats::stackprofile_invalid_string_id);
