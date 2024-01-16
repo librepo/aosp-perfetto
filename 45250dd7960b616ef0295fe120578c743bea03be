@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "489a2404_4a3f0bbd",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-16T15:22:17Z",
+      "side": 1,
+      "message": "I didn\u0027t want to repeat what\u0027s implied by the argument list. Consider how the callsite looks:\n```\n          SetParseError(started_data_sources, cpu_,                             \n                        FtraceParseStatus::FTRACE_STATUS_UNEXPECTED_READ_ERROR);\n```\nI\u0027d say this is sufficient context for a local helper.",
+      "parentUuid": "9c8d2b23_21e48f70",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 18
+      },
+      "revId": "45250dd7960b616ef0295fe120578c743bea03be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bc30f8f_6568f074",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-16T14:25:43Z",
       "side": 1,
       "message": "SerializeAndSetParseError ? just for naming consistency with the above, as this does both",
+      "range": {
+        "startLine": 151,
+        "startChar": 5,
+        "endLine": 151,
+        "endChar": 20
+      },
+      "revId": "45250dd7960b616ef0295fe120578c743bea03be",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28b31a8e_790051f0",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-16T15:22:17Z",
+      "side": 1,
+      "message": "Done as `WriteAndSetParseError`.",
+      "parentUuid": "0bc30f8f_6568f074",
       "range": {
         "startLine": 151,
         "startChar": 5,
