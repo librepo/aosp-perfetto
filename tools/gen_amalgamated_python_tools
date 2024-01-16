@@ -13,10 +13,12 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import base64
 import os
 import sys
 import logging
 import re
+import gen_binary_descriptors
 
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -29,6 +31,20 @@ AMALGAMATION_MAP = {
     'python/tools/heap_profile.py': 'tools/heap_profile',
 }
 
+DESCRIPTORS_MAP = {
+    'python/tools/record_android_trace.py': ['protos/perfetto/trace/for_screenshots_minimal_trace.proto']
+}
+
+class AmalgamationWriter(object):
+    def __init__(self, outlines, fpath):
+        self.outlines = outlines
+        self.fpath = fpath
+
+    def __enter__(self):
+        self.outlines.append('\n# ----- Amalgamator: begin of %s\n' % self.fpath)
+
+    def __exit__(self, *args):
+        self.outlines.append('\n# ----- Amalgamator: end of %s\n' % self.fpath)
 
 def amalgamate_file(fname, stack=None, done=None, in_progress=None):
   stack = [] if stack is None else stack
@@ -53,11 +69,22 @@ def amalgamate_file(fname, stack=None, done=None, in_progress=None):
         logging.fatal('Only "from perfetto.foo import *" is supported in '
                       'sources that are used in //tools and get amalgamated')
         sys.exit(1)
+
       pkg = line.split()[1]
-      fpath = os.path.join('python', pkg.replace('.', os.sep) + '.py')
-      outlines.append('\n# ----- Amalgamator: begin of %s\n' % fpath)
-      outlines += amalgamate_file(fpath, stack + [fname], done, in_progress)
-      outlines.append('\n# ----- Amalgamator: end of %s\n' % fpath)
+      if(pkg == 'perfetto.prebuilts.descriptors'):
+        assert len(DESCRIPTORS_MAP[fname])>0, ('No proto files specified for "%s" script.' % (fname))
+        protoc_path = gen_binary_descriptors.find_protoc()
+        for protofile in DESCRIPTORS_MAP[fname]:
+          binary_desc = gen_binary_descriptors.generate(protofile, None, protoc_path, False)
+          b64_descriptor = base64.b64encode(binary_desc)
+          fname_without_suffix = os.path.basename(protofile).split('.proto')[0]
+          content = '%s = %s' % (fname_without_suffix.upper(), b64_descriptor)
+          with AmalgamationWriter(outlines, protofile):
+            outlines.append(content)
+      else:
+        fpath = os.path.join('python', pkg.replace('.', os.sep) + '.py')
+        with AmalgamationWriter(outlines, fpath):
+          outlines += amalgamate_file(fpath, stack + [fname], done, in_progress)
     elif '__file__' in line and not 'amalgamator:nocheck' in line:
       logging.fatal('__file__ is not allowed in sources that get amalgamated.'
                     'In %s on line \"%s\"', fname, line.rstrip())

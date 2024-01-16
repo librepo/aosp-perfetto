@@ -15,6 +15,7 @@
 
 import atexit
 import argparse
+import base64
 import datetime
 import hashlib
 import http.server
@@ -23,13 +24,21 @@ import re
 import shutil
 import socketserver
 import subprocess
+import struct
 import sys
 import time
+import tempfile
 import webbrowser
 
 from perfetto.prebuilts.manifests.tracebox import *
+from perfetto.prebuilts.descriptors import *
 from perfetto.prebuilts.perfetto_prebuilts import *
 from perfetto.common.repo_utils import *
+
+from google.protobuf import descriptor_pb2
+from google.protobuf import message_factory
+from google.protobuf.descriptor_pool import DescriptorPool
+
 
 # This is not required. It's only used as a fallback if no adb is found on the
 # PATH. It's fine if it doesn't exist so this script can be copied elsewhere.
@@ -58,6 +67,160 @@ class ANSI:
   BLUE = '\033[94m'
   BG_YELLOW = '\033[43m'
   BG_BLUE = '\033[44m'
+
+
+def create_message_factory(message_type, desc_pool):
+  message_desc = desc_pool.FindMessageTypeByName(message_type)
+  if hasattr(message_factory, 'GetMessageClass'):
+    return message_factory.GetMessageClass(message_desc)
+  return message_factory.MessageFactory().GetPrototype(message_desc)
+
+
+def intialize_and_get_descriptor_pool():
+  pool = DescriptorPool()
+  tp_desc = base64.b64decode(FOR_SCREENSHOTS_MINIMAL_TRACE)
+  tp_file_desc_set_pb2 = descriptor_pb2.FileDescriptorSet()
+  tp_file_desc_set_pb2.MergeFromString(tp_desc)
+
+  for f_desc_pb2 in tp_file_desc_set_pb2.file:
+    pool.Add(f_desc_pb2)
+  return pool
+
+
+desc_pool = intialize_and_get_descriptor_pool()
+
+TracePacket = create_message_factory('perfetto.protos.TracePacket', desc_pool)
+TrackEvent = create_message_factory('perfetto.protos.TrackEvent', desc_pool)
+
+
+def nsTimestampToString(ts):
+  dt = datetime.datetime.fromtimestamp(ts // 1000000000)
+  s = dt.strftime('%Y-%m-%d %H:%M:%S')
+  s += '.' + str(int(ts % 1000000000)).zfill(9)
+  return s
+
+
+def get_timestamps_from_video(video_path: str):
+  #Parses metadata as specified here:
+  #https://cs.android.com/android/platform/superproject/main/+/main:frameworks/av/cmds/screenrecord/screenrecord.cpp;drc=4ffaa532bc3c3000fc96423c6c0c9d4b076a9ccb;l=412
+  file = open(video_path, 'rb')
+  ba = bytearray(file.read())
+  partial_magic_string = bytearray('#VV1NSC0PET1ME', 'ascii')
+  magic_start = -1
+  # Reverse loop, since metadata is written at the end of the file.
+  for i in range(len(ba) - len(partial_magic_string), -1, -1):
+    if ba[i:i + len(partial_magic_string)] == partial_magic_string:
+      magic_start = i
+      break
+  assert magic_start != -1, 'Could not find winscope metadata in the video'
+
+  MAGIC_STRING_LEN = 16
+  KNOWN_MAGIC_STRINGS = [b'#VV1NSC0PET1ME!#', b'#VV1NSC0PET1ME2#']
+
+  magic_string = ba[magic_start:magic_start + MAGIC_STRING_LEN]
+  assert magic_string in KNOWN_MAGIC_STRINGS, 'Unsupported winscope meatadata version, magic_string: %s' % (
+      ba[i:i + 16])
+  # Magic string is 16 bytes long, we only check for smaller magic string to
+  # do a version agnostic check.
+  data_index = magic_start + MAGIC_STRING_LEN
+
+  if magic_string == b'#VV1NSC0PET1ME2#':
+    # Next 4 bytes contain metadata version number, unsigned integer in little
+    # endian order.
+    metadata_version = struct.unpack('<I', ba[data_index:data_index + 4])[0]
+    data_index += 4
+
+    # Next 8 bytes contain realtime-to-elapsed time offset in nanoseconds: signed
+    # integer in litle endian order.
+    timestamp_offset = struct.unpack('<q', ba[data_index:data_index + 8])[0]
+    data_index += 8
+
+  # Next 4 bytes contain number of frames, unsigned integer in little endian.
+  num_frames = struct.unpack('<I', ba[data_index:data_index + 4])[0]
+  data_index += 4
+
+  # Read timestamps of frames. The timestamps are converted to BOOTTIME before
+  # writing to metadata. Each timestamp is an 8 byte signed integer in little
+  # endian order.
+  timeline = []
+  for i in range(num_frames):
+    timestamp = struct.unpack('<q', ba[data_index:data_index + 8])[0]
+    if magic_string == b'#VV1NSC0PET1ME!#':
+      # Convert to nano seconds.
+      timestamp *= 1000
+    timeline.append(timestamp)
+    data_index += 8
+  file.close()
+  return timeline
+
+
+def encode_int_as_varint(val):
+  bytes_buffer = bytearray()
+  while val >= 128:
+    byte = val & ((1 << 7) - 1)
+    val >>= 7
+    bytes_buffer.append(byte | 0x80)
+  bytes_buffer.append(val)
+  return bytes_buffer
+
+
+def append_trace_packet_to_file(packet, trace_file):
+  serialized_packet = packet.SerializeToString()
+  PACKET_FIELD_NUMBER = 1
+  LENGTH_DELIMITED = 2
+  byte1 = (PACKET_FIELD_NUMBER << 3) | LENGTH_DELIMITED
+  buffer = bytearray()
+  buffer.append(byte1)
+  buffer += encode_int_as_varint(len(serialized_packet))
+  buffer += serialized_packet
+  trace_file.write(buffer)
+
+
+def add_trace_packet(jpg_image, timestamp_ns, ind, trace_file):
+  BUILTIN_CLOCK_BOOTTIME = 6
+  if ind == 0:
+    packet0 = TracePacket()
+    packet0.trusted_packet_sequence_id = 979
+    packet0.first_packet_on_sequence = True
+    packet0.sequence_flags = TracePacket.SEQ_INCREMENTAL_STATE_CLEARED
+    packet0.timestamp_clock_id = BUILTIN_CLOCK_BOOTTIME
+    append_trace_packet_to_file(packet0, trace_file)
+  packet = TracePacket()
+  packet.trusted_packet_sequence_id = 979
+  packet.sequence_flags = TracePacket.SEQ_NEEDS_INCREMENTAL_STATE
+  packet.timestamp = timestamp_ns
+  packet.timestamp_clock_id = BUILTIN_CLOCK_BOOTTIME
+  track_event = packet.track_event
+  track_event.screenshot.jpg_image = jpg_image
+  track_event.name = 'Screenshot'
+  track_event.type = TrackEvent.TYPE_INSTANT
+  track_event.categories.append('android_screenshot')
+  append_trace_packet_to_file(packet, trace_file)
+
+
+def add_screenshots(video_path: str, trace_output_path: str) -> None:
+  ns_timestamps = get_timestamps_from_video(video_path)
+
+  vidcap = cv2.VideoCapture(video_path)
+  count = 0
+  with open(trace_output_path, 'ab') as trace_file:
+    while True:
+      success, image = vidcap.read()
+      if not success:
+        if count != len(ns_timestamps):
+          prt(
+              'Could not read whole video. Written %d/%d frames.' %
+              (count, len(ns_timestamps)), ANSI.RED)
+        break
+      success, buffer = cv2.imencode('.jpg', image)
+      if not success:
+        count += 1
+        prt('Failed to encode image as jpg.', ANSI.RED)
+        continue
+      add_trace_packet(buffer.tobytes(), ns_timestamps[count], count,
+                       trace_file)
+      count += 1
+
 
 
 # HTTP Server used to open the trace in the browser.
@@ -124,6 +287,9 @@ def main():
 
   help = 'Specify the ADB device serial'
   parser.add_argument('--serial', '-s', default=None, help=help)
+
+  help = 'Add screenshots to trace using video captured from `adb screenrecord`'
+  parser.add_argument('--screenshots', action='store_true', help=help)
 
   grp = parser.add_argument_group(
       'Short options: (only when not using -c/--config)')
@@ -247,8 +413,10 @@ def main():
       adb('root').wait()
 
   tstamp = datetime.datetime.now().strftime('%Y-%m-%d_%H-%M')
-  fname = '%s-%s.pftrace' % (tstamp, os.urandom(3).hex())
-  device_file = device_dir + fname
+  fname_without_extension = '%s-%s' % (tstamp, os.urandom(3).hex())
+  trace_fname = '%s.pftrace' % (fname_without_extension)
+
+  device_file = device_dir + trace_fname
 
   cmd = [perfetto_cmd, '--background']
   if not args.bin:
@@ -299,7 +467,7 @@ def main():
   # Work out the output file or directory.
   if args.out.endswith('/') or os.path.isdir(args.out):
     host_dir = args.out
-    host_file = os.path.join(args.out, fname)
+    host_file = os.path.join(args.out, trace_fname)
   else:
     host_file = args.out
     host_dir = os.path.dirname(host_file)
@@ -310,6 +478,26 @@ def main():
     shutil.os.makedirs(host_dir)
 
   with open(on_host_config or os.devnull, 'rb') as f:
+    if args.screenshots:
+      # Import early to error out early instead of after having recorded the
+      # trace and video.
+      try:
+        global cv2
+        import cv2
+      except ModuleNotFoundError:
+        prt(
+            'cv2 is required for --screenshots option: `$ sudo apt-get install python3-opencv`',
+            ANSI.RED)
+        sys.exit(1)
+
+      video_fpath = '/data/local/tmp/%s.mp4' % (fname_without_extension)
+      host_video_fpath = os.path.join(tempfile.gettempdir(), '__tmp.mp4')
+      screenrecord_cmd = ['screenrecord', video_fpath]
+      print('Running ' + ' '.join(screenrecord_cmd))
+      adb('shell', *screenrecord_cmd, stdout=subprocess.PIPE)
+      pidof_cmd = ['pidof', 'screenrecord']
+      proc = adb('shell', *pidof_cmd, stdout=subprocess.PIPE)
+      screenrecord_pid = proc.communicate()[0].decode().strip()
     print('Running ' + ' '.join(cmd))
     proc = adb('shell', *cmd, stdin=f, stdout=subprocess.PIPE)
     proc_out = proc.communicate()[0].decode().strip()
@@ -348,7 +536,15 @@ def main():
           stdout=subprocess.PIPE)
       poll_res = poll.communicate()[0].decode().strip()
       if poll_res == 'TERM':
-        break  # Process terminated
+        if args.screenshots:
+          poll = adb(
+              'shell',
+              'test -d /proc/%s && echo RUN || echo TERM' % screenrecord_pid,
+              stdout=subprocess.PIPE)
+          screenrecord_process_terminated = poll.communicate()[0].decode(
+          ).strip() == 'TERM'
+          if screenrecord_process_terminated:
+            break  # Process terminated
       if poll_res == 'RUN':
         # The 'perfetto' cmdline client is still running. If previously we had
         # an ADB error, tell the user now it's all right again.
@@ -367,9 +563,13 @@ def main():
       time.sleep(2)
     except KeyboardInterrupt:
       sig = 'TERM' if ctrl_c_count == 0 else 'KILL'
-      ctrl_c_count += 1
       prt('Stopping the trace (SIG%s)' % sig, ANSI.BLACK + ANSI.BG_YELLOW)
       adb('shell', 'kill -%s %s' % (sig, bg_pid)).wait()
+      if args.screenshots:
+        # screenrecord doesn't gracefully exit on SIGTERM.
+        sig = 'INT' if ctrl_c_count == 0 else 'KILL'
+        adb('shell', 'kill -%s %s' % (sig, screenrecord_pid)).wait()
+      ctrl_c_count += 1
 
   logcat.kill()
   logcat.wait()
@@ -390,6 +590,13 @@ def main():
   prt('Pulling into %s' % host_file, ANSI.BOLD)
   adb('pull', device_file, host_file).wait()
   adb('shell', 'rm -f ' + device_file).wait()
+  if args.screenshots:
+    adb('pull', video_fpath, host_video_fpath).wait()
+
+    add_screenshots(host_video_fpath, host_file)
+
+    adb('shell', 'rm -f ' + video_fpath).wait()
+    os.remove(host_video_fpath)
 
   if not args.no_open:
     prt('\n')

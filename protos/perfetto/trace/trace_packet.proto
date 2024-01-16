@@ -98,7 +98,7 @@ package perfetto.protos;
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 99.
+// Next id: 100.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -331,4 +331,9 @@ message TracePacket {
   // session. Is emitted by the tracing service for producers running on a
   // remote host (e.g. a VM guest). For more context: go/crosetto-vm-tracing.
   optional uint32 machine_id = 98;
+
+  // The trace was synthetically modified i.e. some trace packets might have
+  // been added at places where TP might not expect them to be. This eventually
+  // triggers a full sort instead of a parital sort in trace_sorter.
+  optional bool synthetically_modified_trace = 99;
 }
