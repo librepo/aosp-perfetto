@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "8576f11660ce9620806c427bc8bb4f8b83bbe883",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b328474f_b661989b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:22:39Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "8576f11660ce9620806c427bc8bb4f8b83bbe883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e7432a_f17ddf98",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T20:22:39Z",
+      "side": 1,
+      "message": "nit: not clear to me what this means?",
+      "range": {
+        "startLine": 100,
+        "startChar": 23,
+        "endLine": 101,
+        "endChar": 32
+      },
+      "revId": "8576f11660ce9620806c427bc8bb4f8b83bbe883",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
