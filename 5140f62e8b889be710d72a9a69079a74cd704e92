@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f46d172_9181eb15",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-16T15:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b61edaa5_6b65839a",
+      "range": {
+        "startLine": 406,
+        "startChar": 29,
+        "endLine": 408,
+        "endChar": 28
+      },
+      "revId": "5140f62e8b889be710d72a9a69079a74cd704e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ba26cb3_579f6afb",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-16T14:29:29Z",
       "side": 1,
       "message": "can you add a \"(ERR:ftrace_parse)\" end marker string on this message?\nThis allows to intercept the error in the UI (without grepping for the english words here which might change over time) and make it look like NOT-a-crash, but an info error  (similarly to what we do with `(ERR:fmt)` or `(ERR:rpc_seq)`",
+      "range": {
+        "startLine": 576,
+        "startChar": 26,
+        "endLine": 576,
+        "endChar": 29
+      },
+      "revId": "5140f62e8b889be710d72a9a69079a74cd704e92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85fcb1a_a4ec5cff",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-16T15:29:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ba26cb3_579f6afb",
       "range": {
         "startLine": 576,
         "startChar": 26,
