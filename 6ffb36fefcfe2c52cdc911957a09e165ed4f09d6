@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37c70a14_ca1f0fd7",
+        "filename": "protos/perfetto/ipc/relay_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2024-01-16T01:42:21Z",
+      "side": 1,
+      "message": "\"sending the second\"?",
+      "range": {
+        "startLine": 39,
+        "startChar": 55,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d79c5d7f_e3ac8059",
         "filename": "protos/perfetto/trace/perfetto_trace.proto",
         "patchSetId": 11
@@ -48,6 +71,139 @@
       "writtenOn": "2024-01-15T10:08:43Z",
       "side": 1,
       "message": "Maybe we should not calculate the offsets in the tracing service and should emit the raw clock snapshots in the trace packets and defer the calculation in trace processor?",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21d223c1_278b6861",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 5587,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2024-01-16T01:42:21Z",
+      "side": 1,
+      "message": "IMO, that would seem a bit more future proof, say for instance if we wanted to average over multiple snapshots instead of just one, or if there\u0027s any chance that the clock offset changes over time for a particular VM, e.g., if the VM is suspended independently of the host. If the trace processor did all this calculation, we wouldn\u0027t need to update the tracing service with this potentially complicated logic.\n\nThat said, if we decide those cases aren\u0027t important, the approach you have here seems workable too.\n\n(Btw the comment above this field seems wrong.)",
+      "parentUuid": "d79c5d7f_e3ac8059",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71d3e063_aa6b4009",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2024-01-16T01:42:21Z",
+      "side": 1,
+      "message": "Should we schedule a retry in this case?",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da5b1c9_6138b34a",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2024-01-16T01:42:21Z",
+      "side": 1,
+      "message": "This will run while we\u0027re not tracing too, right? I suppose there\u0027s no straightforward way to figure out if a session is active from here?",
+      "range": {
+        "startLine": 179,
+        "startChar": 20,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48857d1_492d1d22",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2024-01-16T01:42:21Z",
+      "side": 1,
+      "message": "uber-nit: Initialize with kInvalidPid and override with peer_pid_linux() below to avoid an awkward #if-split statement.",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f93602c_f4742cb3",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2024-01-16T01:42:21Z",
+      "side": 1,
+      "message": "Needs a weak pointer? (`task_runner_` isn\u0027t owned by us)",
+      "range": {
+        "startLine": 289,
+        "startChar": 33,
+        "endLine": 289,
+        "endChar": 37
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7317d598_71114bdd",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1026553
+      },
+      "writtenOn": "2024-01-16T01:42:21Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 309,
+        "startChar": 28,
+        "endLine": 309,
+        "endChar": 33
+      },
       "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
