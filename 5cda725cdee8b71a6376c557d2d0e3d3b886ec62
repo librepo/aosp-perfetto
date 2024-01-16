@@ -182,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca58f3e4_6947a8a5",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T15:39:24Z",
+      "side": 1,
+      "message": "Nope, limitation of SQLite",
+      "parentUuid": "fec07f35_da8aac5a",
+      "range": {
+        "startLine": 42,
+        "startChar": 46,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e83f680b_2fe8e80e",
@@ -195,6 +219,30 @@
       "writtenOn": "2024-01-16T13:09:02Z",
       "side": 1,
       "message": "I wonder now whether we should also provide the raw offset (and duplicate some information here), since it might be a bit simpler to write queries against just `offset` alone, instead of both `line` and `column`.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3ae72c3_e8f09323",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-16T15:39:24Z",
+      "side": 1,
+      "message": "That duplication is fine but should we do the offset in bytes or in characters?",
+      "parentUuid": "e83f680b_2fe8e80e",
       "range": {
         "startLine": 155,
         "startChar": 0,
