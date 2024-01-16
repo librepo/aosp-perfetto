@@ -161,6 +161,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fec07f35_da8aac5a",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-16T13:09:02Z",
+      "side": 1,
+      "message": "I presume there is no CppUint64 ?",
+      "range": {
+        "startLine": 42,
+        "startChar": 46,
+        "endLine": 42,
+        "endChar": 54
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e83f680b_2fe8e80e",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 2004440
+      },
+      "writtenOn": "2024-01-16T13:09:02Z",
+      "side": 1,
+      "message": "I wonder now whether we should also provide the raw offset (and duplicate some information here), since it might be a bit simpler to write queries against just `offset` alone, instead of both `line` and `column`.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ffb13096_3e95e0ae",
         "filename": "src/trace_processor/types/trace_processor_context.h",
         "patchSetId": 4
