@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d096513_c6553f4d",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:28:49Z",
+      "side": 1,
+      "message": "All of the methods on this class should have some comments describing them.",
+      "range": {
+        "startLine": 34,
+        "startChar": 13,
+        "endLine": 35,
+        "endChar": 70
+      },
+      "revId": "b84736ddfe64204bb07c684a25ae44a3db79c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2485e997_0dc2d7df",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:28:49Z",
+      "side": 1,
+      "message": "Not clear to me at a glance what the semantics of this should be if the this + other\u0027s range are not contiguous. Is the result going to cover thw whole range? Please add a comment.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "revId": "b84736ddfe64204bb07c684a25ae44a3db79c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8f8c90_3d7717cd",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-16T11:28:49Z",
+      "side": 1,
+      "message": "```#include \u003costream\u003e```\n\nthis header is a big problem for us and bloats binary size (see old discussions of this on perfetto-dev@)\n\nPlease remove.",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 0
+      },
+      "revId": "b84736ddfe64204bb07c684a25ae44a3db79c4dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
