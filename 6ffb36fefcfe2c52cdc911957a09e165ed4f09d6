@@ -95,6 +95,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3ab7b60_ac20aca0",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 5587,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-16T10:15:05Z",
+      "side": 1,
+      "message": "Sounds good to me.",
+      "parentUuid": "21d223c1_278b6861",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "71d3e063_aa6b4009",
         "filename": "src/traced_relay/relay_service.cc",
         "patchSetId": 11
@@ -118,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d053dea_fef88263",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-16T10:15:05Z",
+      "side": 1,
+      "message": "return NotifyError() makes the user of RelayClient schedule a delayed retry. I think we should be able to remove this path because the RelayPort IPC messaging starts after the ipc::ServiceProxy::EventListener::OnConnect() callback. The IPC channel should always be connected here.",
+      "parentUuid": "71d3e063_aa6b4009",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3da5b1c9_6138b34a",
         "filename": "src/traced_relay/relay_service.cc",
         "patchSetId": 11
@@ -129,6 +171,30 @@
       "writtenOn": "2024-01-16T01:42:21Z",
       "side": 1,
       "message": "This will run while we\u0027re not tracing too, right? I suppose there\u0027s no straightforward way to figure out if a session is active from here?",
+      "range": {
+        "startLine": 179,
+        "startChar": 20,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e272de_6bf35828",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-16T10:15:05Z",
+      "side": 1,
+      "message": "Unless we also provide a backchannel that allows the tracing service to notify the RelayClient that tracing has started (like how we start data sources), but we won\u0027t be able to emit the clock sync packets at the beginning of a tracing session, like what we do for clock snapshots. This is more complicated than just pre-sync the clocks.",
+      "parentUuid": "3da5b1c9_6138b34a",
       "range": {
         "startLine": 179,
         "startChar": 20,
@@ -175,6 +241,30 @@
       "writtenOn": "2024-01-16T01:42:21Z",
       "side": 1,
       "message": "Needs a weak pointer? (`task_runner_` isn\u0027t owned by us)",
+      "range": {
+        "startLine": 289,
+        "startChar": 33,
+        "endLine": 289,
+        "endChar": 37
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aba355d7_d7442feb",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-16T10:15:05Z",
+      "side": 1,
+      "message": "The delayed task is posted only when we receive the error callback from RelayClient, destroy the RelayClient instance, and schedule a delayed creation of ReelayedClient. Since there is at most one pending delayed task, the the |this| pointer here (RelayService) won\u0027t be destroyed unless the process exits, it doesn\u0027t provide much more value using a weak pointer here.",
+      "parentUuid": "5f93602c_f4742cb3",
       "range": {
         "startLine": 289,
         "startChar": 33,
