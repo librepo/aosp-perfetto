@@ -111,6 +111,7 @@ const IRQ_GROUP = 'IRQs';
 const IRQ_REGEX = new RegExp('^Irq Cpu.*');
 const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
 const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
+const GPU_WORK_PERIOD_GROUP = 'GPU Work Period';
 const MISC_GROUP = 'Misc Global Tracks';
 
 export async function decideTracks(engine: Engine): Promise<DeferredAction[]> {
@@ -555,6 +556,45 @@ class TrackDecider {
       // frequency ones).
       if (track.name.endsWith('Frequency') && !track.name.startsWith('Cpu') &&
           !track.name.startsWith('Gpu')) {
+        if (track.trackGroup !== undefined &&
+            track.trackGroup !== SCROLLING_TRACK_GROUP) {
+          continue;
+        }
+        if (track.uri === NULL_TRACK_URI) {
+          continue;
+        }
+        if (groupUuid === undefined) {
+          groupUuid = uuidv4();
+        }
+        track.trackGroup = groupUuid;
+      }
+    }
+
+    if (groupUuid !== undefined) {
+      const summaryTrackKey = uuidv4();
+      this.tracksToAdd.push({
+        uri: NULL_TRACK_URI,
+        key: summaryTrackKey,
+        trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+        name: groupName,
+        trackGroup: undefined,
+      });
+
+      const addGroup = Actions.addTrackGroup({
+        summaryTrackKey,
+        name: groupName,
+        id: groupUuid,
+        collapsed: true,
+      });
+      this.addTrackGroupActions.push(addGroup);
+    }
+  }
+
+  async groupGpuWorkPeriodTracks(groupName: string): Promise<void> {
+    let groupUuid = undefined;
+    for (const track of this.tracksToAdd) {
+      // Group all the GPU Work Period tracks together
+      if (track.name.includes('gpu_work_period')) {
         if (track.trackGroup !== undefined &&
             track.trackGroup !== SCROLLING_TRACK_GROUP) {
           continue;
@@ -1091,35 +1131,101 @@ class TrackDecider {
       package_name: STR_NULL,
     });
 
-    for (; it.valid(); it.next()) {
-      const kind = ASYNC_SLICE_TRACK_KIND;
-      const rawName = it.name === null ? undefined : it.name;
-      const userName = it.package_name === null ? undefined : it.package_name;
-      const uid = it.uid === null ? undefined : it.uid;
-      const name = getTrackName({
-        name: rawName,
-        uid,
-        userName,
-        kind,
-        uidTrack: true,
-      });
-
-      if (showV1()) {
-        this.tracksToAdd.push({
-          uri: `perfetto.AsyncSlices#${rawName}.${uid}`,
-          name,
-          trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
-          trackGroup: SCROLLING_TRACK_GROUP,
+    const useOld = false; //TODO: this will be removed after some review
+    if(useOld)
+    {
+      for (; it.valid(); it.next()) {
+        const kind = ASYNC_SLICE_TRACK_KIND;
+        const rawName = it.name === null ? undefined : it.name;
+        const userName = it.package_name === null ? undefined : it.package_name;
+        const uid = it.uid === null ? undefined : it.uid;
+        const name = getTrackName({
+          name: rawName,
+          uid,
+          userName,
+          kind,
+          uidTrack: true,
         });
+
+        if (showV1()) {
+          this.tracksToAdd.push({
+            uri: `perfetto.AsyncSlices#${rawName}.${uid}`,
+            name,
+            trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
+            trackGroup: SCROLLING_TRACK_GROUP,
+          });
+        }
+
+        if (showV2()) {
+          this.tracksToAdd.push({
+            uri: `perfetto.AsyncSlices#${rawName}.${uid}.v2`,
+            name,
+            trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
+            trackGroup: SCROLLING_TRACK_GROUP,
+          });
+        }
+      }
+    }
+    else
+    {
+      let groupMap = new Map<string, [string, string]>(); //[name] -> [uuid, key]
+
+      for (; it.valid(); it.next()) {
+        if (it.name == null || it.uid == null)
+          continue;
+        const rawName = it.name;
+        const uid = it.uid === null ? undefined : it.uid;
+        let userName = it.package_name === null ? `UID: ${uid}` : it.package_name;
+        // const kind = ASYNC_SLICE_TRACK_KIND;
+        // const userName2 = getTrackName({
+        //   name: rawName,
+        //   uid,
+        //   userName,
+        //   kind,
+        //   uidTrack: true,
+        // });
+
+        let groupUuid = `uid-track-group${rawName}`;
+        if (groupMap.get(rawName) === undefined) {
+          let summaryTrackKey = uuidv4();
+          this.tracksToAdd.push({
+            uri: NULL_TRACK_URI,
+            trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+            name: `UID Tracks`,
+            trackGroup: undefined,
+            key: summaryTrackKey,
+          });
+
+          groupMap.set(rawName, [groupUuid, summaryTrackKey]);
+        }
+
+        if (showV1()) {
+          this.tracksToAdd.push({
+            uri: `perfetto.AsyncSlices#${rawName}.${uid}`,
+            name: userName,
+            trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
+            trackGroup: groupUuid,
+          });
+        }
+
+        if (showV2()) {
+          this.tracksToAdd.push({
+            uri: `perfetto.AsyncSlices#${rawName}.${uid}.v2`,
+            name: userName,
+            trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
+            trackGroup: groupUuid,
+          });
+        }
       }
 
-      if (showV2()) {
-        this.tracksToAdd.push({
-          uri: `perfetto.AsyncSlices#${rawName}.${uid}.v2`,
-          name,
-          trackSortKey: PrimaryTrackSortKey.ASYNC_SLICE_TRACK,
-          trackGroup: SCROLLING_TRACK_GROUP,
+      for (let [name, [groupUuid, summaryTrackKey]] of groupMap) {
+        const addGroup = Actions.addTrackGroup({
+          name: name,
+          id: groupUuid,
+          collapsed: true,
+          summaryTrackKey,
         });
+        this.addTrackGroupActions.push(addGroup);
       }
     }
   }
@@ -1811,6 +1917,8 @@ class TrackDecider {
     await this.addThreadCpuSampleTracks(
         this.engine.getProxy('TrackDecider::addThreadCpuSampleTracks'));
     await this.addLogsTrack(this.engine.getProxy('TrackDecider::addLogsTrack'));
+
+    await this.groupGpuWorkPeriodTracks(GPU_WORK_PERIOD_GROUP);
 
     // TODO(hjd): Move into plugin API.
     {
