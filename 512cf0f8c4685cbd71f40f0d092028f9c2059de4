@@ -16,6 +16,24 @@
       "message": "As discussed over VC:\n- if `e` is a `QueryError` then we should we re-raise a QueryError (sometimes we test if an error is `QueryError` )\n- lets double check `QueryError` for any extra information we added and make sure it is carried over.",
       "revId": "512cf0f8c4685cbd71f40f0d092028f9c2059de4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09a66d5e_b0bf0784",
+        "filename": "ui/src/trace_processor/engine.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-17T10:51:07Z",
+      "side": 1,
+      "message": "I ended up just modifying the stack on the original error object.",
+      "parentUuid": "7c68a06d_02d33c51",
+      "revId": "512cf0f8c4685cbd71f40f0d092028f9c2059de4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
