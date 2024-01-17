@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e31c039e_cca129b5",
+        "filename": "src/trace_processor/importers/common/stack_profile_tracker.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-17T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "885caa41_5fc6021b",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 34
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69682f6e_c73fb3de",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-16T20:21:07Z",
       "side": 1,
       "message": "nit: please avoid ELOGing in TP: use stats or return errors instead.",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a61ff4c_5b8ad41d",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-17T14:43:45Z",
+      "side": 1,
+      "message": "This was already here. There is a stat update already here, I guess this error message was there to add a bit more context.\n\nI would remove it, but not sure if this needed. Happy to delete.",
+      "parentUuid": "69682f6e_c73fb3de",
       "range": {
         "startLine": 46,
         "startChar": 23,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7036b3e_b1b5adfe",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-17T14:43:45Z",
+      "side": 1,
+      "message": "I guess refactoring also means add previously missing comments 😊.\n\nDid my best for the methods I think I understand. Please check my understanding was correct.",
+      "parentUuid": "83561e48_3c6bfdec",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "46b9b39f_0f5e3efa",
         "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
         "patchSetId": 4
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "319c902d_246c804a",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-17T14:43:45Z",
+      "side": 1,
+      "message": "AFAICT nothing would benefit from std::move. Or am I missing something?",
+      "parentUuid": "46b9b39f_0f5e3efa",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 76
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4607ba22_295a1df8",
         "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
         "patchSetId": 4
@@ -106,6 +202,30 @@
       "writtenOn": "2024-01-16T20:21:07Z",
       "side": 1,
       "message": "nit: pointer",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 39
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6a7183_1d124f9a",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-17T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4607ba22_295a1df8",
       "range": {
         "startLine": 115,
         "startChar": 0,
@@ -141,6 +261,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4cb0be55_5871b3c8",
+        "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-17T14:43:45Z",
+      "side": 1,
+      "message": "AFAICT there is one for ConstChars but none for ConstBytes (or so the compiler tells me)",
+      "parentUuid": "31486ff9_fddc9c43",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f9c3d468_7019c931",
         "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.h",
         "patchSetId": 4
@@ -152,6 +296,30 @@
       "writtenOn": "2024-01-16T20:21:07Z",
       "side": 1,
       "message": "nit: pointer please",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 39
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83454595_dfe993c1",
+        "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-17T14:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9c3d468_7019c931",
       "range": {
         "startLine": 46,
         "startChar": 0,
