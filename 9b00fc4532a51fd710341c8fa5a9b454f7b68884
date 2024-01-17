@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0f055170_dbe7dd8a",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-17T15:56:27Z",
+      "side": 1,
+      "message": "Yeah I\u0027d just remove, ELOGs in TP are just logspam and are completely unactionable.",
+      "parentUuid": "5a61ff4c_5b8ad41d",
+      "range": {
+        "startLine": 46,
+        "startChar": 23,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83561e48_3c6bfdec",
         "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
         "patchSetId": 4
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "I guess refactoring also means add previously missing comments 😊.\n\nDid my best for the methods I think I understand. Please check my understanding was correct.",
       "parentUuid": "83561e48_3c6bfdec",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83bfea11_5a72fa82",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-17T15:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7036b3e_b1b5adfe",
       "range": {
         "startLine": 36,
         "startChar": 6,
@@ -179,6 +227,30 @@
       "side": 1,
       "message": "AFAICT nothing would benefit from std::move. Or am I missing something?",
       "parentUuid": "46b9b39f_0f5e3efa",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 76
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab8175fd_a3f8a9ff",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-17T15:56:27Z",
+      "side": 1,
+      "message": "It\u0027s my feeling on API structure: when you insert, you have to make a copy anyway so you might as well put the burden on the caller to decide if they want to std::move and avoid the copy.",
+      "parentUuid": "319c902d_246c804a",
       "range": {
         "startLine": 78,
         "startChar": 0,
@@ -273,6 +345,30 @@
       "side": 1,
       "message": "AFAICT there is one for ConstChars but none for ConstBytes (or so the compiler tells me)",
       "parentUuid": "31486ff9_fddc9c43",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 37,
+        "endChar": 1
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "270a4779_9ccc819b",
+        "filename": "src/trace_processor/importers/proto/stack_profile_sequence_state.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-17T15:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb0be55_5871b3c8",
       "range": {
         "startLine": 33,
         "startChar": 11,
