@@ -132,6 +132,9 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
   registerTrack(trackDesc: TrackDescriptor): void {
     // Silently ignore if context is dead.
     if (!this.alive) return;
+    if (this.trackRegistry.has(trackDesc.uri)) {
+      console.warn(`Track with uri: ${trackDesc.uri} has already been added`);
+    }
     this.trackRegistry.set(trackDesc.uri, trackDesc);
     this.trash.addCallback(() => this.trackRegistry.delete(trackDesc.uri));
   }

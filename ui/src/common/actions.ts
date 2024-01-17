@@ -209,10 +209,11 @@ export const StateActions = {
     const setTrackKey = (trackId: number, trackKey: string) => {
       if (state.trackKeyByTrackId[trackId] !== undefined &&
           state.trackKeyByTrackId[trackId] !== trackKey) {
-        throw new Error(`Trying to map track id ${trackId} to UI track ${
+        console.warn(`Trying to map track id ${trackId} to UI track ${
             trackKey}, already mapped to ${state.trackKeyByTrackId[trackId]}`);
+      } else {
+        state.trackKeyByTrackId[trackId] = trackKey;
       }
-      state.trackKeyByTrackId[trackId] = trackKey;
     };
 
     const {uri} = trackState;

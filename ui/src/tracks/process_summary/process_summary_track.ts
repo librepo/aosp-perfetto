@@ -24,7 +24,7 @@ import {checkerboardExcept} from '../../frontend/checkerboard';
 import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
 import {Track} from '../../public';
-import {NUM} from '../../trace_processor/query_result';
+import {LONG, NUM} from '../../trace_processor/query_result';
 
 export const PROCESS_SUMMARY_TRACK = 'ProcessSummaryTrack';
 
@@ -32,6 +32,7 @@ export const PROCESS_SUMMARY_TRACK = 'ProcessSummaryTrack';
 interface Data extends TrackData {
   bucketSize: duration;
   utilizations: Float64Array;
+  timestamps: BigInt64Array;
 }
 
 export interface Config {
@@ -88,16 +89,18 @@ export class ProcessSummaryTrack implements Track {
     }
 
     const processSliceView = this.tableName('process_slice_view');
-    await this.engine.query(
-        `create view ${processSliceView} as ` +
-        // 0 as cpu is a dummy column to perform span join on.
-        `select ts, dur/${utids.length} as dur ` +
-        `from slice s ` +
-        `where depth = 0 and track_id in ` +
-        `(${tracks.join(',')})`);
-    await this.engine.query(`create virtual table ${this.tableName('span')}
-        using span_join(${processSliceView},
-                        ${this.tableName('window')});`);
+    await this.engine.query(`
+      create view ${processSliceView} as
+      select
+        ts,
+        dur/${utids.length} as dur
+      from slice s
+      where depth = 0 and track_id in (${tracks.join(',')})
+    `);
+    await this.engine.query(`
+      create virtual table ${this.tableName('span')}
+      using span_join(${processSliceView}, ${this.tableName('window')});
+    `);
   }
 
   async onUpdate(): Promise<void> {
@@ -110,49 +113,53 @@ export class ProcessSummaryTrack implements Track {
 
     // |resolution| is in ns/px we want # ns for 10px window:
     // Max value with 1 so we don't end up with resolution 0.
-    const bucketSize = resolution * 10n;
+    const bucketSize = resolution;
     const windowStart = Time.quant(start, bucketSize);
     const windowDur = BigintMath.max(1n, end - windowStart);
 
-    await this.engine.query(`update ${this.tableName('window')} set
-      window_start=${windowStart},
-      window_dur=${windowDur},
-      quantum=${bucketSize}
-      where rowid = 0;`);
+    await this.engine.query(`
+      update ${this.tableName('window')} set
+        window_start=${windowStart},
+        window_dur=${windowDur},
+        quantum=${bucketSize}
+      where rowid = 0;
+    `);
 
-    return this.computeSummary(windowStart, end, resolution, bucketSize);
+    return await this.computeSummary(windowStart, end, resolution, bucketSize);
   }
 
   private async computeSummary(
       start: time, end: time, resolution: duration,
       bucketSize: duration): Promise<Data> {
-    const duration = end - start;
-    const numBuckets = Math.min(Number(duration / bucketSize), LIMIT);
-
-    const query = `select
-      quantum_ts as bucket,
-      sum(dur)/cast(${bucketSize} as float) as utilization
+    const query = `
+      select
+        ts,
+        quantum_ts as bucket,
+        sum(dur)/cast(${bucketSize} as float) as utilization
       from ${this.tableName('span')}
       group by quantum_ts
-      limit ${LIMIT}`;
+      limit ${LIMIT}
+    `;
+
+    const queryRes = await this.engine.query(query);
+    const numRows = queryRes.numRows();
 
     const summary: Data = {
       start,
       end,
       resolution,
-      length: numBuckets,
+      length: numRows,
       bucketSize,
-      utilizations: new Float64Array(numBuckets),
+      utilizations: new Float64Array(numRows),
+      timestamps: new BigInt64Array(numRows),
     };
 
-    const queryRes = await this.engine.query(query);
-    const it = queryRes.iter({bucket: NUM, utilization: NUM});
+    const it = queryRes.iter({bucket: NUM, utilization: NUM, ts: LONG});
+    let bucket = 0;
     for (; it.valid(); it.next()) {
-      const bucket = it.bucket;
-      if (bucket > numBuckets) {
-        continue;
-      }
       summary.utilizations[bucket] = it.utilization;
+      summary.timestamps[bucket] = it.ts;
+      ++bucket;
     }
 
     return summary;
@@ -160,9 +167,10 @@ export class ProcessSummaryTrack implements Track {
 
   async onDestroy(): Promise<void> {
     if (this.engine.isAlive) {
-      await this.engine.query(`drop table if exists ${
-          this.tableName(
-              'window')}; drop table if exists ${this.tableName('span')}`);
+      await this.engine.query(`
+        drop table if exists ${this.tableName('window')};
+        drop table if exists ${this.tableName('span')}
+      `);
     }
     this.fetcher.dispose();
   }
@@ -206,7 +214,7 @@ export class ProcessSummaryTrack implements Track {
     for (let i = 0; i < data.utilizations.length; i++) {
       // TODO(dproy): Investigate why utilization is > 1 sometimes.
       const utilization = Math.min(data.utilizations[i], 1);
-      const startTime = Time.fromRaw(BigInt(i) * data.bucketSize + data.start);
+      const startTime = Time.fromRaw(data.timestamps[i]);
 
       lastX = Math.floor(visibleTimeScale.timeToPx(startTime));
 
