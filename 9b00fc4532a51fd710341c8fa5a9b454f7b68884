@@ -309,6 +309,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d792a7_00a086c5",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-17T18:41:52Z",
+      "side": 1,
+      "message": "Ack you\u0027re right, the missing piece is that the objects being passed cannot be efficiently moved, fair enough.",
+      "parentUuid": "4adfd722_a0a4ead7",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 76
+      },
+      "revId": "9b00fc4532a51fd710341c8fa5a9b454f7b68884",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4607ba22_295a1df8",
