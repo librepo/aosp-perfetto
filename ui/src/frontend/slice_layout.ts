@@ -30,7 +30,7 @@ export const SLICE_LAYOUT_BASE_DEFAULTS: SliceLayoutBase = Object.freeze({
   minDepth: 0,
   // A realistic bound to avoid tracks with unlimited height. If somebody wants
   // extremely deep tracks they need to change this explicitly.
-  maxDepth: 128,
+  maxDepth: 10_000,
 });
 
 export interface SliceLayoutFixed extends SliceLayoutBase {

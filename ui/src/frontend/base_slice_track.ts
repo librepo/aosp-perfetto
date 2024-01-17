@@ -800,7 +800,7 @@ export abstract class BaseSliceTrack<
     // maxDepth = 42 and minDepth = 0. maxDepth === minDepth should not
     // occur but is could happen if there are zero slices I guess so
     // treat this as flat also.
-    return (this.sliceLayout.maxDepth - this.sliceLayout.minDepth) <= 1;
+    return this.sliceLayout.maxDepth === 1;
   }
 
   private depthColumn(): string {
