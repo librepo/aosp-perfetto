@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16fbca95_1a187f01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-18T16:28:45Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "36f7de4566e0e3b9286a314ade0026c0cd157ed4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b93d6de_28ad4fbc",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-18T16:28:45Z",
+      "side": 1,
+      "message": "nit: @dataclass is the much better way to do this IMO. Will make this nicer looking and will give you typing in VSCode for free.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "36f7de4566e0e3b9286a314ade0026c0cd157ed4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
