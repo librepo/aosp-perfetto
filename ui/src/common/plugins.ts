@@ -20,6 +20,7 @@ import {time} from '../base/time';
 import {globals} from '../frontend/globals';
 import {
   Command,
+  DetailsPanel,
   EngineProxy,
   MetricVisualisation,
   Migrate,
@@ -30,6 +31,7 @@ import {
   PluginDescriptor,
   PrimaryTrackSortKey,
   Store,
+  TabDescriptor,
   TrackDescriptor,
   TrackPredicate,
   TrackRef,
@@ -109,9 +111,11 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
   constructor(
       private ctx: PluginContext, readonly engine: EngineProxy,
       readonly trackRegistry: Map<string, TrackDescriptor>,
+      readonly tabRegistry: Map<string, TabDescriptor>,
+      readonly detailsPanelsRegistry: Set<DetailsPanel>,
       private defaultTracks: Set<TrackRef>,
       private commandRegistry: Map<string, Command>) {
-    this.trash.add(engine);
+    // this.trash.add(engine);
   }
 
   registerCommand(cmd: Command): void {
@@ -155,6 +159,28 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     return this.ctx.runCommand(id, ...args);
   }
 
+  registerTab(args: TabDescriptor): void {
+    // Silently ignore if context is dead.
+    if (!this.alive) return;
+
+    const uri = args.uri ?? uuidv4();
+    this.tabRegistry.set(uri, args);
+    this.trash.addCallback(() => this.tabRegistry.delete(uri));
+  }
+
+  removeTab(uri: string): void {
+    console.log('Removing a tab', uri);
+    this.tabRegistry.delete(uri);
+    // TODO(stevegolton): Should we remove this callback from the trash?
+  }
+
+  registerDetailsPanel(dpd: DetailsPanel): void {
+    // Silently ignore if context is dead.
+    if (!this.alive) return;
+    this.detailsPanelsRegistry.add(dpd);
+    this.trash.addCallback(() => this.detailsPanelsRegistry.delete(dpd));
+  }
+
   get sidebar() {
     return this.ctx.sidebar;
   }
@@ -163,6 +189,16 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     openQuery: (query: string, title: string) => {
       globals.openQuery(query, title);
     },
+
+    showTab(uri: string):
+        void {
+          globals.dispatch(Actions.openTab({uri}));
+        },
+
+    hideTab(uri: string):
+        void {
+          globals.dispatch(Actions.closeTab({uri}));
+        },
   };
 
   get pluginId(): string {
@@ -310,6 +346,8 @@ export class PluginManager {
   private plugins: Map<string, PluginDetails>;
   private engine?: Engine;
   readonly trackRegistry = new Map<string, TrackDescriptor>();
+  readonly tabRegistry = new Map<string, TabDescriptor>();
+  readonly detailsPanelsRegistry = new Set<DetailsPanel>();
   readonly commandRegistry = new Map<string, Command>();
   readonly defaultTracks = new Set<TrackRef>();
 
@@ -406,6 +444,18 @@ export class PluginManager {
     return this.trackRegistry.get(uri);
   }
 
+  resolveTab(uri: string): TabDescriptor|undefined {
+    return this.tabRegistry.get(uri);
+  }
+
+  tabs(): [string, TabDescriptor][] {
+    return Array.from(this.tabRegistry.entries());
+  }
+
+  detailsPanels(): DetailsPanel[] {
+    return Array.from(this.detailsPanelsRegistry.values());
+  }
+
   private doPluginTraceLoad(
       pluginDetails: PluginDetails, engine: Engine, pluginId: string): void {
     const {plugin, context} = pluginDetails;
@@ -416,6 +466,8 @@ export class PluginManager {
         context,
         engineProxy,
         this.trackRegistry,
+        this.tabRegistry,
+        this.detailsPanelsRegistry,
         this.defaultTracks,
         this.commandRegistry);
     pluginDetails.traceContext = traceCtx;

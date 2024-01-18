@@ -26,6 +26,7 @@ import {TrackTags} from '../public';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {DetailsPanel} from './details_panel';
+import {DetailsPanelV2} from './details_panel_v2';
 import {globals} from './globals';
 import {NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
@@ -45,6 +46,13 @@ const OVERVIEW_PANEL_FLAG = featureFlags.register({
   name: 'Overview Panel',
   description: 'Show the panel providing an overview of the trace',
   defaultValue: true,
+});
+
+const TABS_V2 = featureFlags.register({
+  id: 'tabsv2',
+  name: 'Tabs V2',
+  description: 'Use Tabs V2',
+  defaultValue: false,
 });
 
 // Checks if the mousePos is within 3px of the start or end of the
@@ -322,7 +330,7 @@ class TraceViewer implements m.ClassComponent {
                 panels: scrollingPanels,
                 kind: 'TRACKS',
               })))),
-        m(DetailsPanel));
+        this.renderDetailsPanel());
 
     this.trackCache.flushOldTracks();
     return result;
@@ -345,6 +353,14 @@ class TraceViewer implements m.ClassComponent {
       labels,
       trackIds,
     };
+  }
+
+  private renderDetailsPanel() {
+    if (TABS_V2.get()) {
+      return m(DetailsPanelV2);
+    } else {
+      return m(DetailsPanel);
+    }
   }
 }
 
