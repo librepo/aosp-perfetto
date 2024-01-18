@@ -16,6 +16,213 @@
       "message": "Hey Primiano and Daniele, I\u0027m starting to add the protos for Input Tracing. PTAL, thanks!",
       "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87a0712_5befecd4",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "can you either:\n\n- Prefix this (And the one below) with Android\n- Nest them under AndroidInputEvent?\n\nAs they will be seen at the global namespace as protos::MotionEvent and might collide in the future for motionevent for chrome or other platforms",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a5d5f46_5ca88009",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "what\u0027s the axis in here / what\u0027s the range? Can we just flatten this and make it a \"repeated float axis_value\" where the axis number is just the position in the array?\n\nEvery Nesting level eats ~1-4 bytes (plus makes the code extra verbose) so i\u0027d try to avoid if it doesn\u0027t add too much value.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d86a762a_f0163a66",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "could you add comments explaining where these ids/enums come from?\nA cs.android.com link to some file is usually enough\nSame applies to most fields in this proto.",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2cc43485_74d23e5d",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "what\u0027s the difference between this and the timestamp of the packet itself?\nI suppose this is when the event is seen by the HW, which might predate the time when we emit the event, right? (fine, let\u0027s just document it)",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b233e0_952eb999",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "is this often negative? how come the sint32?",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cdb517b_fd8e43ee",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "should these be uint32 (if they are flags and get or-ed)?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "217f1160_cf44bccd",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "how come Pointer is repeated? in which case you can have more than one pointer for the same MotionEvent?",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a546e203_18a80118",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "are these big numbers (i.e. often 32-bit?) if not int32 saves some space",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b455cc5_91ab8b4a",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T14:32:27Z",
+      "side": 1,
+      "message": "let\u0027s discuss these in a quick chat offline. I need some reminder on how the sensitive vs non-sensitive events should work here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 39,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
