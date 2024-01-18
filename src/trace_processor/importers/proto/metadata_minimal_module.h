@@ -20,6 +20,8 @@
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 
+#include "perfetto/ext/base/string_view.h"
+
 #include "src/trace_processor/storage/trace_storage.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
@@ -44,6 +46,8 @@ class MetadataMinimalModule : public ProtoImporterModule {
   void ParseChromeMetadataPacket(ConstBytes);
 
   TraceProcessorContext* context_;
+
+  uint32_t chrome_metadata_count_ = 0;
 };
 
 }  // namespace trace_processor
