@@ -69,7 +69,7 @@ class HeapProfileTrackerDupTest : public ::testing::Test {
 
  protected:
   ProfilePacketSequenceState& profile_packet_sequence_state() {
-    return packet_sequence_state->profile_packet_sequence_state();
+    return *packet_sequence_state->GetOrCreate<ProfilePacketSequenceState>();
   }
   void InsertMapping(const Packet& packet) {
     profile_packet_sequence_state().AddString(packet.mapping_name_id,
@@ -197,7 +197,8 @@ TEST(HeapProfileTrackerTest, SourceMappingPath) {
   context.storage.reset(new TraceStorage());
   context.stack_profile_tracker.reset(new StackProfileTracker(&context));
   PacketSequenceState pss(&context);
-  ProfilePacketSequenceState& ppss = pss.profile_packet_sequence_state();
+  ProfilePacketSequenceState& ppss =
+      *pss.GetOrCreate<ProfilePacketSequenceState>();
 
   constexpr auto kBuildId = 1u;
   constexpr auto kMappingNameId1 = 2u;
@@ -230,7 +231,8 @@ TEST(HeapProfileTrackerTest, Functional) {
   context.stack_profile_tracker.reset(new StackProfileTracker(&context));
 
   PacketSequenceState pss(&context);
-  ProfilePacketSequenceState& ppss = pss.profile_packet_sequence_state();
+  ProfilePacketSequenceState& ppss =
+      *pss.GetOrCreate<ProfilePacketSequenceState>();
 
   uint32_t next_string_intern_id = 1;
 

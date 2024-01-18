@@ -19,13 +19,14 @@
 
 #include <stdint.h>
 
+#include <atomic>
+#include <memory>
+#include <type_traits>
 #include <unordered_map>
 #include <vector>
 
 #include "perfetto/base/compiler.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
-#include "src/trace_processor/importers/proto/profile_packet_sequence_state.h"
-#include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/interned_message_view.h"
@@ -35,24 +36,48 @@ namespace trace_processor {
 
 class PacketSequenceState {
  public:
-  // Helper to keep per sequence state. These are not reset when the generation
-  // changes.
-  // Trackers or parsers can add their custom per sequence state here instead of
-  // keeping a map from seq_id to some internal state.
-  // TODO(carlscab): We should come up with a nicer API that allows extensions
-  // to be notified of generation changes.
-  // TODO(carlscab): There is some existing code that could use this. Migrate.
-  struct ExtensibleSequenceState {
-    std::unique_ptr<Destructible> v8_sequence_state;
+  // Parameters passed to Extensions. Only PacketSequenceState is allowed to
+  // create these parameters and thus only  PacketSequenceState is allowed to
+  // create instances of Extensions. That way we are in full control of the
+  // lifetime of these objects and can guarantee that they are attached to the
+  // right sequences.
+  class ExtensionParams {
+   private:
+    friend class PacketSequenceState;
+    explicit ExtensionParams(PacketSequenceState* state) : state_(state) {}
+    PacketSequenceState* state_;
+  };
+
+  // Base class to add custom sequence state.
+  class ExtensionBase {
+   public:
+    explicit ExtensionBase(ExtensionParams params) : state_(params.state_) {}
+    virtual ~ExtensionBase();
+
+    PacketSequenceState* packet_sequence_state() const { return state_; }
+
+    TraceProcessorContext* context() const { return state_->context(); }
+
+    RefPtr<PacketSequenceStateGeneration> current_generation() const {
+      return state_->current_generation();
+    }
+
+   private:
+    PacketSequenceState* state_;
   };
 
   explicit PacketSequenceState(TraceProcessorContext* context)
-      : context_(context),
-        stack_profile_sequence_state_(this),
-        profile_packet_sequence_state_(this) {
+      : context_(context) {
     current_generation_.reset(
         new PacketSequenceStateGeneration(this, generation_index_++));
   }
+
+  // Extension point for custom sequence state. To add new per sequence state
+  // just subclass ExtensionBase and get your sequence bound instance by calling
+  // this method.
+  // NOTE: There can only be one instance of `T` registered per sequence.
+  template <typename T>
+  std::remove_cv_t<T>* GetOrCreate();
 
   int64_t IncrementAndGetTrackEventTimeNs(int64_t delta_ns) {
     PERFETTO_DCHECK(track_event_timestamps_valid());
@@ -122,18 +147,6 @@ class PacketSequenceState {
 
   bool IsIncrementalStateValid() const { return !packet_loss_; }
 
-  StackProfileSequenceState& stack_profile_sequence_state() {
-    return stack_profile_sequence_state_;
-  }
-
-  ProfilePacketSequenceState& profile_packet_sequence_state() {
-    return profile_packet_sequence_state_;
-  }
-
-  ExtensibleSequenceState& extensible_sequence_state() {
-    return extensible_sequence_state_;
-  }
-
   // Returns a ref-counted ptr to the current generation.
   RefPtr<PacketSequenceStateGeneration> current_generation() const {
     return current_generation_;
@@ -151,6 +164,21 @@ class PacketSequenceState {
   TraceProcessorContext* context() const { return context_; }
 
  private:
+  // Used in conjunction with `GetTypeIndex()` to assign unique indices into the
+  // `custom_sequence_states_` vector.
+  static size_t GetNextIndex() {
+    static std::atomic<size_t> next_index;
+    return next_index++;
+  }
+
+  // Assigns every type a unique index into the `custom_sequence_states_`
+  // vector.
+  template <typename Type>
+  static size_t GetTypeIndex() {
+    static size_t index = GetNextIndex();
+    return index;
+  }
+
   TraceProcessorContext* context_;
 
   size_t generation_index_ = 0;
@@ -182,9 +210,7 @@ class PacketSequenceState {
 
   RefPtr<PacketSequenceStateGeneration> current_generation_;
 
-  StackProfileSequenceState stack_profile_sequence_state_;
-  ProfilePacketSequenceState profile_packet_sequence_state_;
-  ExtensibleSequenceState extensible_sequence_state_;
+  std::vector<std::unique_ptr<ExtensionBase>> custom_sequence_states_;
 };
 
 template <uint32_t FieldId, typename MessageType>
@@ -195,6 +221,19 @@ PacketSequenceStateGeneration::LookupInternedMessage(uint64_t iid) {
     return nullptr;
 
   return interned_message_view->template GetOrCreateDecoder<MessageType>();
+}
+
+template <typename T>
+std::remove_cv_t<T>* PacketSequenceState::GetOrCreate() {
+  size_t index = GetTypeIndex<std::remove_cv_t<T>>();
+  if (custom_sequence_states_.size() > index) {
+    return static_cast<std::remove_cv_t<T>*>(
+        custom_sequence_states_[index].get());
+  }
+  auto* ptr = new T(ExtensionParams(this));
+  custom_sequence_states_.resize(index + 1);
+  custom_sequence_states_[index].reset(ptr);
+  return ptr;
 }
 
 }  // namespace trace_processor

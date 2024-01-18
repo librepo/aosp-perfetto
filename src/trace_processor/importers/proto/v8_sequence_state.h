@@ -32,17 +32,9 @@ namespace trace_processor {
 class V8Tracker;
 
 // Helper class to deal with V8 related interned data.
-class V8SequenceState : public Destructible {
+class V8SequenceState : public PacketSequenceState::ExtensionBase {
  public:
-  static V8SequenceState* GetOrCreate(PacketSequenceState* sequence_state) {
-    auto& v8_sequence_state =
-        sequence_state->extensible_sequence_state().v8_sequence_state;
-    if (!v8_sequence_state) {
-      v8_sequence_state.reset(new V8SequenceState(sequence_state));
-    }
-    return static_cast<V8SequenceState*>(v8_sequence_state.get());
-  }
-
+  explicit V8SequenceState(PacketSequenceState::ExtensionParams params);
   ~V8SequenceState() override;
 
   std::optional<tables::V8IsolateTable::Id> GetOrInsertIsolate(uint64_t iid);
@@ -54,13 +46,11 @@ class V8SequenceState : public Destructible {
       tables::V8IsolateTable::Id isolate_id);
 
  private:
-  explicit V8SequenceState(PacketSequenceState* sequence_state);
   std::optional<tables::V8JsScriptTable::Id> GetOrInsertJsScript(
       uint64_t iid,
       tables::V8IsolateTable::Id isolate_id);
   std::optional<StringId> GetOrInsertJsFunctionName(uint64_t iid);
 
-  PacketSequenceState* const sequence_state_;
   V8Tracker* const v8_tracker_;
 
   using InterningId = uint64_t;
