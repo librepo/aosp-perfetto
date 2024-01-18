@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05d105de_23f50471",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-18T11:12:42Z",
+      "side": 1,
+      "message": "Refactored in https://r.android.com/2916846",
+      "parentUuid": "828f8a0e_5a6bbe3b",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 60
+      },
+      "revId": "ee505c10a5890661f20947ffa1eeba5d00a7796f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97647405_95b416a5",
