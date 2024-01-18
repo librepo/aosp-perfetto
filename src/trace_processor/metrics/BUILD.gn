@@ -70,6 +70,7 @@ perfetto_unittest_source_set("unittests") {
     "../../../gn:default_deps",
     "../../../gn:gtest_and_gmock",
     "../../../gn:sqlite",
+    "../../base:test_support",
     "../../../protos/perfetto/common:zero",
   ]
 }
