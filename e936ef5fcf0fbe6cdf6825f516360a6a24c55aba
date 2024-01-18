@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8112633_d1f08f62",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-18T19:11:10Z",
+      "side": 1,
+      "message": "Please revert: there should be a gap between src and protos which should fix this.",
+      "range": {
+        "startLine": 68,
+        "startChar": 66,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "e936ef5fcf0fbe6cdf6825f516360a6a24c55aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "126422d6_491ab0d2",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-18T19:11:10Z",
+      "side": 1,
+      "message": "I don\u0027t see the need for the indirection here: can we not just pass the `PacketSequenceState*` directly?",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 4
+      },
+      "revId": "e936ef5fcf0fbe6cdf6825f516360a6a24c55aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95b8ca75_8a13672c",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-18T19:11:10Z",
+      "side": 1,
+      "message": "Two problems:\na) trace processor is single threaded, there is no reason to have atomics at all.\nb) there can be multiple instances of trace processor in a process: in that case, this will explode size of the vector.",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "e936ef5fcf0fbe6cdf6825f516360a6a24c55aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
