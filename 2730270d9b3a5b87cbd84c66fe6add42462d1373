@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8c9dfaf_e204e8cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-18T14:52:26Z",
+      "side": 1,
+      "message": "Alex: PTAL at the metrics changes\nDaniele: PTAL at the status matchers.\n\nThanks both!",
+      "revId": "2730270d9b3a5b87cbd84c66fe6add42462d1373",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
