@@ -105,6 +105,13 @@ void MetadataMinimalModule::ParseChromeBenchmarkMetadata(ConstBytes blob) {
 void MetadataMinimalModule::ParseChromeMetadataPacket(ConstBytes blob) {
   TraceStorage* storage = context_->storage.get();
   MetadataTracker* metadata = context_->metadata_tracker.get();
+  uint32_t metadata_index = ++chrome_metadata_count_;
+  std::string metadata_prefix;
+  metadata_prefix += "cr-";
+  if (metadata_index > 1) {
+    metadata_prefix += std::to_string(metadata_index);
+    metadata_prefix += "-";
+  }
 
   // Typed chrome metadata proto. The untyped metadata is parsed below in
   // ParseChromeEvents().
@@ -113,14 +120,47 @@ void MetadataMinimalModule::ParseChromeMetadataPacket(ConstBytes blob) {
 
   if (packet_decoder.has_chrome_version_code()) {
     metadata->SetDynamicMetadata(
-        storage->InternString("cr-playstore_version_code"),
+        storage->InternString(
+            base::StringView(metadata_prefix + "playstore_version_code")),
         Variadic::Integer(packet_decoder.chrome_version_code()));
   }
   if (packet_decoder.has_enabled_categories()) {
     auto categories_id =
         storage->InternString(packet_decoder.enabled_categories());
-    metadata->SetDynamicMetadata(storage->InternString("cr-enabled_categories"),
+    metadata->SetDynamicMetadata(storage->InternString(base::StringView(
+                                     metadata_prefix + "enabled_categories")),
                                  Variadic::String(categories_id));
+  }
+
+  if (packet_decoder.has_field_trial_hashes()) {
+    std::string field_trials;
+
+    // Add  a line break after every 2 field trial hashes to better utilize the
+    // UI space.
+    int line_size = 0;
+    for (auto it = packet_decoder.field_trial_hashes(); it; ++it) {
+      if (line_size == 2) {
+        field_trials.append("\n");
+        line_size = 1;
+      } else {
+        line_size++;
+      }
+
+      perfetto::protos::pbzero::ChromeMetadataPacket::FinchHash::Decoder
+          field_trial(*it);
+
+      field_trials.append("{ name: ");
+      field_trials.append(std::to_string(field_trial.name()));
+      field_trials.append(", group: ");
+      field_trials.append(std::to_string(field_trial.group()));
+      field_trials.append(" } ");
+    }
+
+    StringId field_trials_string =
+        context_->storage->InternString(base::StringView(field_trials));
+    metadata->SetDynamicMetadata(storage->InternString(base::StringView(
+                                     metadata_prefix + "field_trial_hashes")),
+                                 Variadic::String(field_trials_string));
   }
 
   if (packet_decoder.has_background_tracing_metadata()) {
