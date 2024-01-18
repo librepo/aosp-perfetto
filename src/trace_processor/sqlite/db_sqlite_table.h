@@ -17,13 +17,20 @@
 #ifndef SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_
 #define SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_
 
+#include <cstdint>
+#include <functional>
 #include <memory>
+#include <optional>
+#include <string>
+#include <vector>
+
 #include "perfetto/base/status.h"
-#include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
 #include "src/trace_processor/sqlite/query_cache.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
 namespace perfetto {
@@ -34,8 +41,11 @@ struct DbSqliteTableContext {
     // Table is statically defined.
     kStatic,
 
-    // Table is defined as a function.
-    kTableFunction,
+    // Table is defined as a static table function.
+    kStaticTableFunction,
+
+    // Table is defined as a legacy static table function.
+    kLegacyStaticTableFunction,
 
     // Table is defined in runtime.
     kRuntime
@@ -46,6 +56,8 @@ struct DbSqliteTableContext {
                        std::function<void(std::string)> erase_table);
   DbSqliteTableContext(QueryCache* query_cache,
                        std::unique_ptr<StaticTableFunction> table);
+  DbSqliteTableContext(QueryCache* query_cache,
+                       std::unique_ptr<LegacyStaticTableFunction> table);
 
   QueryCache* cache;
   Computation computation;
@@ -60,8 +72,12 @@ struct DbSqliteTableContext {
   std::function<RuntimeTable*(std::string)> get_runtime_table;
   std::function<void(std::string)> erase_runtime_table;
 
-  // Only valid when computation == TableComputation::kTableFunction.
-  std::unique_ptr<StaticTableFunction> generator;
+  // Only valid when computation == TableComputation::kStaticTableFunction.
+  std::unique_ptr<StaticTableFunction> static_table_function;
+
+  // Only valid when computation ==
+  // TableComputation::kLegacyStaticTableFunction.
+  std::unique_ptr<LegacyStaticTableFunction> legacy_static_table_function;
 };
 
 // Implements the SQLite table interface for db tables.
@@ -113,8 +129,9 @@ class DbSqliteTable final
     const Table* upstream_table_ = nullptr;
 
     // Only valid for |db_sqlite_table_->computation_| ==
-    // TableComputation::kDynamic.
-    std::unique_ptr<Table> dynamic_table_;
+    // TableComputation::kStaticTableFunction or
+    // TableComputation::kLegacyStaticTableFunction.
+    std::unique_ptr<Table> table_function_table_;
 
     // Only valid for Mode::kSingleRow.
     std::optional<uint32_t> single_row_;

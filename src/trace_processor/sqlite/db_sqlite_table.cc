@@ -15,16 +15,41 @@
  */
 
 #include "src/trace_processor/sqlite/db_sqlite_table.h"
-#include <optional>
 
+#include <algorithm>
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <functional>
+#include <iterator>
+#include <memory>
+#include <optional>
+#include <string>
+#include <utility>
+#include <vector>
+
+#include <sqlite3.h>
+
+#include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/small_vector.h"
-#include "perfetto/ext/base/string_writer.h"
+#include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
+#include "src/trace_processor/db/column/types.h"
+#include "src/trace_processor/db/runtime_table.h"
+#include "src/trace_processor/db/table.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
 #include "src/trace_processor/sqlite/query_cache.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
+#include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/regex.h"
+
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -153,8 +178,11 @@ base::Status DbSqliteTable::Init(int, const char* const*, Schema* schema) {
       PERFETTO_CHECK(!runtime_table_->columns().empty());
       schema_ = runtime_table_->ComputeSchema();
       break;
-    case TableComputation::kTableFunction:
-      schema_ = context_->generator->CreateSchema();
+    case TableComputation::kStaticTableFunction:
+      schema_ = context_->static_table_function->CreateSchema();
+      break;
+    case TableComputation::kLegacyStaticTableFunction:
+      schema_ = context_->legacy_static_table_function->CreateSchema();
       break;
   }
   *schema = ComputeSchema(schema_, name().c_str());
@@ -191,11 +219,24 @@ int DbSqliteTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
     case TableComputation::kRuntime:
       BestIndex(schema_, runtime_table_->row_count(), qc, info);
       break;
-    case TableComputation::kTableFunction:
-      base::Status status = context_->generator->ValidateConstraints(qc);
+    case TableComputation::kStaticTableFunction: {
+      base::Status status = ValidateStaticTableFunctionArgs(qc);
+      if (!status.ok()) {
+        SetStatusAndReturn(status);
+        return SQLITE_CONSTRAINT;
+      }
+      BestIndex(schema_, context_->static_table_function->EstimateRowCount(),
+                qc, info);
+      break;
+    }
+    case TableComputation::kLegacyStaticTableFunction:
+      base::Status status =
+          context_->legacy_static_table_function->ValidateConstraints(qc);
       if (!status.ok())
         return SQLITE_CONSTRAINT;
-      BestIndex(schema_, context_->generator->EstimateRowCount(), qc, info);
+      BestIndex(schema_,
+                context_->legacy_static_table_function->EstimateRowCount(), qc,
+                info);
       break;
   }
   return SQLITE_OK;
@@ -505,9 +546,25 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       // filters below.
       TryCacheCreateSortedTable(qc, history);
       break;
-    case TableComputation::kTableFunction: {
+    case TableComputation::kStaticTableFunction: {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY_DETAILED,
                         "TABLE_FUNCTION_CALL", [this](metatrace::Record* r) {
+                          r->AddArg("Name", db_sqlite_table_->name());
+                        });
+      base::StatusOr<std::unique_ptr<Table>> table =
+          db_sqlite_table_->context_->static_table_function->Run(constraints_);
+      if (!table.ok()) {
+        return base::ErrStatus("%s: %s", db_sqlite_table_->name().c_str(),
+                               table.status().c_message());
+      }
+      table_function_table_ = std::move(*table);
+      upstream_table_ = table_function_table_.get();
+      break;
+    }
+    case TableComputation::kLegacyStaticTableFunction: {
+      PERFETTO_TP_TRACE(metatrace::Category::QUERY_DETAILED,
+                        "LEGACY_TABLE_FUNCTION_CALL",
+                        [this](metatrace::Record* r) {
                           r->AddArg("Name", db_sqlite_table_->name());
                         });
       // If we have a dynamically created table, regenerate the table based on
@@ -515,16 +572,17 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
       std::unique_ptr<Table> computed_table;
       BitVector cols_used_bv = ColsUsedBitVector(
           qc.cols_used(), db_sqlite_table_->schema_.columns.size());
-      auto status = db_sqlite_table_->context_->generator->ComputeTable(
-          constraints_, orders_, cols_used_bv, computed_table);
+      auto status = db_sqlite_table_->context_->legacy_static_table_function
+                        ->ComputeTable(constraints_, orders_, cols_used_bv,
+                                       computed_table);
 
       if (!status.ok()) {
         return base::ErrStatus("%s: %s", db_sqlite_table_->name().c_str(),
                                status.c_message());
       }
       PERFETTO_DCHECK(computed_table);
-      dynamic_table_ = std::move(computed_table);
-      upstream_table_ = dynamic_table_.get();
+      table_function_table_ = std::move(computed_table);
+      upstream_table_ = table_function_table_.get();
       break;
     }
   }
@@ -693,8 +751,15 @@ DbSqliteTableContext::DbSqliteTableContext(
     QueryCache* query_cache,
     std::unique_ptr<StaticTableFunction> table)
     : cache(query_cache),
-      computation(Computation::kTableFunction),
-      generator(std::move(table)) {}
+      computation(Computation::kStaticTableFunction),
+      static_table_function(std::move(table)) {}
+
+DbSqliteTableContext::DbSqliteTableContext(
+    QueryCache* query_cache,
+    std::unique_ptr<LegacyStaticTableFunction> table)
+    : cache(query_cache),
+      computation(Computation::kLegacyStaticTableFunction),
+      legacy_static_table_function(std::move(table)) {}
 
 }  // namespace trace_processor
 }  // namespace perfetto

@@ -29,7 +29,7 @@ namespace trace_processor {
 
 class TraceProcessorContext;
 
-class TableInfo : public StaticTableFunction {
+class TableInfo : public LegacyStaticTableFunction {
  public:
   explicit TableInfo(StringPool*, const PerfettoSqlEngine*);
 

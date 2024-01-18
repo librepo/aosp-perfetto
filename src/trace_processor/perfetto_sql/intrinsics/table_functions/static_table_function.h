@@ -17,20 +17,44 @@
 #ifndef SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_TABLE_FUNCTIONS_STATIC_TABLE_FUNCTION_H_
 #define SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_TABLE_FUNCTIONS_STATIC_TABLE_FUNCTION_H_
 
+#include <cstdint>
+#include <memory>
+#include <string>
+#include <vector>
+
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/status_or.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/table.h"
 #include "src/trace_processor/sqlite/query_constraints.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
-// Interface which can be subclassed to allow generation of tables dynamically
-// at filter time.
-// This class is used to implement table-valued functions and other similar
-// tables.
+// Interface which can be subclassed to implement SQL table functions in C++.
 class StaticTableFunction {
  public:
   virtual ~StaticTableFunction();
+
+  // Returns the schema of the table.
+  virtual Table::Schema CreateSchema() = 0;
+
+  // Returns the estimated number of rows the table would generate.
+  virtual uint32_t EstimateRowCount() = 0;
+
+  // Dynamically computes the table given the arguments.
+  virtual base::StatusOr<std::unique_ptr<Table>> Run(
+      const std::vector<SqlValue>& arguments) = 0;
+};
+
+// Legacy class for implementing StaticTableFunction.
+//
+// TODO(mayzner): remove this function when flamegraph is migrated to a macro
+// based implementation.
+class LegacyStaticTableFunction {
+ public:
+  virtual ~LegacyStaticTableFunction();
 
   // Returns the schema of the table that will be returned by ComputeTable.
   virtual Table::Schema CreateSchema() = 0;
@@ -59,7 +83,6 @@ class StaticTableFunction {
                                     std::unique_ptr<Table>& table_return) = 0;
 };
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
 
 #endif  // SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_TABLE_FUNCTIONS_STATIC_TABLE_FUNCTION_H_

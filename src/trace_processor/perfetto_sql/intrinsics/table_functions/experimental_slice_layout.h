@@ -25,7 +25,7 @@
 namespace perfetto {
 namespace trace_processor {
 
-class ExperimentalSliceLayout : public StaticTableFunction {
+class ExperimentalSliceLayout : public LegacyStaticTableFunction {
  public:
   ExperimentalSliceLayout(StringPool* string_pool,
                           const tables::SliceTable* table);

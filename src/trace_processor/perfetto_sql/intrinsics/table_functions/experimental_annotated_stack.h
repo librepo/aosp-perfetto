@@ -29,7 +29,7 @@ class TraceProcessorContext;
 // Given a leaf callsite id, returns the full callstack (including the leaf),
 // with optional (currently Android-specific) annotations. A given callsite will
 // always have the same annotation.
-class ExperimentalAnnotatedStack : public StaticTableFunction {
+class ExperimentalAnnotatedStack : public LegacyStaticTableFunction {
  public:
   explicit ExperimentalAnnotatedStack(TraceProcessorContext* context)
       : context_(context) {}

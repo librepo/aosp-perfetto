@@ -32,7 +32,7 @@ class TraceProcessorContext;
 // * descendant_slice_by_stack
 //
 // See docs/analysis/trace-processor for usage.
-class Descendant : public StaticTableFunction {
+class Descendant : public LegacyStaticTableFunction {
  public:
   enum class Type { kSlice = 1, kSliceByStack = 2 };
 
