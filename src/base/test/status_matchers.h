@@ -17,15 +17,13 @@
 #ifndef SRC_BASE_TEST_STATUS_MATCHERS_H_
 #define SRC_BASE_TEST_STATUS_MATCHERS_H_
 
-#include <string>
+#include <ostream>
 
-#include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
 #include "test/gtest_and_gmock.h"
 
-namespace perfetto {
-namespace base {
+namespace perfetto::base {
 namespace gtest_matchers {
 namespace internal_status {
 
@@ -90,13 +88,13 @@ class IsErrorMatcher {
 
 // Returns a gMock matcher that matches a Status or StatusOr<> which is OK.
 inline internal_status::IsOkMatcher IsOk() {
-  return internal_status::IsOkMatcher();
+  return {};
 }
 
 // Returns a gMock matcher that matches a Status or StatusOr<> which is an
 // error.
 inline internal_status::IsErrorMatcher IsError() {
-  return internal_status::IsErrorMatcher();
+  return {};
 }
 
 // Macros for testing the results of functions that return absl::Status or
@@ -107,7 +105,13 @@ inline internal_status::IsErrorMatcher IsError() {
   ASSERT_THAT(expression, ::perfetto::base::gtest_matchers::IsOk())
 
 }  // namespace gtest_matchers
-}  // namespace base
-}  // namespace perfetto
+
+// Add a |PrintTo| function to allow easily determining what the cause of the
+// failure is.
+inline void PrintTo(const Status& status, std::ostream* os) {
+  *os << "Status(ok=" << status.ok() << ", message=" << status.message() << ")";
+}
+
+}  // namespace perfetto::base
 
 #endif  // SRC_BASE_TEST_STATUS_MATCHERS_H_
