@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "864fc8b7_2a26e18f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-01-18T15:30:39Z",
+      "side": 1,
+      "message": "Updated the parsing to include the metadata instance id; this only applies to fields required to parse/associate finch hashes. The other fields are not updated, as the Chrometto pipeline currently relies on those names, and we\u0027d potentially need to update the pipeline to handle things before landing any changes here.",
+      "revId": "144cb1198ef2011a19d1b91fc8ef40b3aa15be50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
