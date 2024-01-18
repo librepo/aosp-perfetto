@@ -39,6 +39,30 @@
       },
       "revId": "36f7de4566e0e3b9286a314ade0026c0cd157ed4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762b6137_24a1d225",
+        "filename": "infra/perfetto-get.appspot.com/main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-18T16:31:01Z",
+      "side": 1,
+      "message": "TIL. although sorry given this is a tiny thing that we touch once in 3 years, and i\u0027ve already deployed it and moved on, if you dont\u0027 mind will leave it as it is, as I don\u0027t want to re-test everything.",
+      "parentUuid": "6b93d6de_28ad4fbc",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 65
+      },
+      "revId": "36f7de4566e0e3b9286a314ade0026c0cd157ed4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
