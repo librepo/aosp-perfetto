@@ -16,6 +16,29 @@
       "message": "PTAL thanks!",
       "revId": "1fcfd086c1e9afebaedb84c3a1a8e8f211a8cc01",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b7e5c3f_3fe1299d",
+        "filename": "src/base/test/status_matchers.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-01-18T17:42:17Z",
+      "side": 1,
+      "message": "I wonder if it would be simpler to read if we emit different messages conditionally, e.g. just as `OK` or `Error(msg\u003d${msg})`.\n\n(oh, he AI is generating quite a good suggestion here).\n\n```suggestion\n  if (status.ok()) {\n    *os \u003c\u003c \"OK\";\n  } else {\n    *os \u003c\u003c \"Error(message\u003d\" \u003c\u003c status.message() \u003c\u003c \")\";\n  }\n```",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 80
+      },
+      "revId": "1fcfd086c1e9afebaedb84c3a1a8e8f211a8cc01",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
