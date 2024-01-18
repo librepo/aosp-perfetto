@@ -19,9 +19,11 @@
 
 #include <sqlite3.h>
 
+#include <string_view>
 #include <unordered_map>
 #include <vector>
 
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/protozero/field.h"
 #include "perfetto/protozero/message.h"
@@ -68,23 +70,6 @@ class ProtoBuilder {
   base::Status AppendSqlValue(const std::string& field_name,
                               const SqlValue& value);
 
-  // Note: all external callers to these functions should not
-  // |is_inside_repeated| to this function and instead rely on the default
-  // value.
-  base::Status AppendLong(const std::string& field_name,
-                          int64_t value,
-                          bool is_inside_repeated = false);
-  base::Status AppendDouble(const std::string& field_name,
-                            double value,
-                            bool is_inside_repeated = false);
-  base::Status AppendString(const std::string& field_name,
-                            base::StringView value,
-                            bool is_inside_repeated = false);
-  base::Status AppendBytes(const std::string& field_name,
-                           const uint8_t* data,
-                           size_t size,
-                           bool is_inside_repeated = false);
-
   // Returns the serialized |protos::ProtoBuilderResult| with the built proto
   // as the nested |protobuf| message.
   // Note: no other functions should be called on this class after this method
@@ -100,13 +85,21 @@ class ProtoBuilder {
   std::vector<uint8_t> SerializeRaw();
 
  private:
-  base::Status AppendSingleMessage(const FieldDescriptor& field,
-                                   const uint8_t* ptr,
-                                   size_t size);
-
+  base::Status AppendSingleLong(const FieldDescriptor& field_name,
+                                int64_t value);
+  base::Status AppendSingleDouble(const FieldDescriptor& field_name,
+                                  double value);
+  base::Status AppendSingleString(const FieldDescriptor&,
+                                  base::StringView value);
+  base::Status AppendSingleBytes(const FieldDescriptor&,
+                                 const uint8_t* data,
+                                 size_t size);
   base::Status AppendRepeated(const FieldDescriptor& field,
                               const uint8_t* ptr,
                               size_t size);
+
+  base::StatusOr<const FieldDescriptor*> FindFieldByName(
+      const std::string& field_name);
 
   const DescriptorPool* pool_ = nullptr;
   const ProtoDescriptor* descriptor_ = nullptr;
