@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa197092_f00aa0c2",
+        "filename": "src/base/test/status_matchers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-18T16:57:48Z",
+      "side": 1,
+      "message": "Single namespace with `perfetto::base::gtest_matchers`",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "85677aa7d0f2a06d2f4631ce577864c3d48fc816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29356610_e34f823e",
+        "filename": "src/base/test/status_matchers.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-18T16:57:48Z",
+      "side": 1,
+      "message": "Simply:\n\n```\nMATCHER(IsOk, negation ? \"is not OK\" : \"is OK\") { return arg.ok(); }\nMATCHER(IsError, negation ? \"is not error\" : \"is error\") { return !arg.ok(); }\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "85677aa7d0f2a06d2f4631ce577864c3d48fc816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
