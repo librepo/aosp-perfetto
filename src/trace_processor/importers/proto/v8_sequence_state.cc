@@ -41,9 +41,9 @@ protozero::ConstBytes ToConstBytes(const TraceBlobView& view) {
 
 }  // namespace
 
-V8SequenceState::V8SequenceState(PacketSequenceState* sequence_state)
-    : sequence_state_(sequence_state),
-      v8_tracker_(V8Tracker::GetOrCreate(sequence_state->context())) {}
+V8SequenceState::V8SequenceState(PacketSequenceState::ExtensionParams params)
+    : PacketSequenceState::ExtensionBase(std::move(params)),
+      v8_tracker_(V8Tracker::GetOrCreate(context())) {}
 
 V8SequenceState::~V8SequenceState() = default;
 
@@ -53,11 +53,10 @@ std::optional<tables::V8IsolateTable::Id> V8SequenceState::GetOrInsertIsolate(
     return *id;
   }
 
-  auto* view = sequence_state_->current_generation()->GetInternedMessageView(
+  auto* view = current_generation()->GetInternedMessageView(
       InternedData::kV8IsolateFieldNumber, iid);
   if (!view) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::v8_intern_errors);
+    context()->storage->IncrementStats(stats::v8_intern_errors);
     return std::nullopt;
   }
 
@@ -73,11 +72,10 @@ V8SequenceState::GetOrInsertJsFunction(uint64_t iid,
     return *id;
   }
 
-  auto* view = sequence_state_->current_generation()->GetInternedMessageView(
+  auto* view = current_generation()->GetInternedMessageView(
       InternedData::kV8JsFunctionFieldNumber, iid);
   if (!view) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::v8_intern_errors);
+    context()->storage->IncrementStats(stats::v8_intern_errors);
     return std::nullopt;
   }
 
@@ -107,11 +105,10 @@ V8SequenceState::GetOrInsertWasmScript(uint64_t iid,
   if (auto* id = wasm_scripts_.Find(iid); id != nullptr) {
     return *id;
   }
-  auto* view = sequence_state_->current_generation()->GetInternedMessageView(
+  auto* view = current_generation()->GetInternedMessageView(
       InternedData::kV8WasmScriptFieldNumber, iid);
   if (!view) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::v8_intern_errors);
+    context()->storage->IncrementStats(stats::v8_intern_errors);
     return std::nullopt;
   }
 
@@ -127,11 +124,10 @@ std::optional<tables::V8JsScriptTable::Id> V8SequenceState::GetOrInsertJsScript(
   if (auto* id = js_scripts_.Find(iid); id != nullptr) {
     return *id;
   }
-  auto* view = sequence_state_->current_generation()->GetInternedMessageView(
+  auto* view = current_generation()->GetInternedMessageView(
       InternedData::kV8JsScriptFieldNumber, iid);
   if (!view) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::v8_intern_errors);
+    context()->storage->IncrementStats(stats::v8_intern_errors);
     return std::nullopt;
   }
 
@@ -147,17 +143,16 @@ std::optional<StringId> V8SequenceState::GetOrInsertJsFunctionName(
     return *id;
   }
 
-  auto* view = sequence_state_->current_generation()->GetInternedMessageView(
+  auto* view = current_generation()->GetInternedMessageView(
       InternedData::kV8JsFunctionNameFieldNumber, iid);
 
   if (!view) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::v8_intern_errors);
+    context()->storage->IncrementStats(stats::v8_intern_errors);
     return std::nullopt;
   }
 
   InternedV8String::Decoder function_name(ToConstBytes(view->message()));
-  auto& storage = *sequence_state_->context()->storage;
+  auto& storage = *context()->storage;
   StringId id;
   if (function_name.has_latin1()) {
     id = storage.InternString(
