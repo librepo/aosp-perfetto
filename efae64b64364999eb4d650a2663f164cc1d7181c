@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d65bdd6d_543a5461",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "Added `Android-` prefix to the top-level messages.",
+      "parentUuid": "d87a0712_5befecd4",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 19
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1a5d5f46_5ca88009",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-01-18T14:32:27Z",
       "side": 1,
       "message": "what\u0027s the axis in here / what\u0027s the range? Can we just flatten this and make it a \"repeated float axis_value\" where the axis number is just the position in the array?\n\nEvery Nesting level eats ~1-4 bytes (plus makes the code extra verbose) so i\u0027d try to avoid if it doesn\u0027t add too much value.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 38
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f5c870_bcfe3b3d",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "These range from 0-52 right now, and each event can have up to 30 axes, but we usually see around 9 axes per pointer.\n\nThere are commonly used axis values in the upper end of that range, so I don\u0027t think using `repeated float axis_value` will be more efficient, especially since `float`s aren\u0027t varints.",
+      "parentUuid": "1a5d5f46_5ca88009",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bfc0e95_45f12699",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "Added a link to the Android docs for MotionEvent.\n\nSince this MotionEvent proto should correspond almost exactly with the Android class, I won\u0027t document each field individually.",
+      "parentUuid": "d86a762a_f0163a66",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2cc43485_74d23e5d",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-01-18T14:32:27Z",
       "side": 1,
       "message": "what\u0027s the difference between this and the timestamp of the packet itself?\nI suppose this is when the event is seen by the HW, which might predate the time when we emit the event, right? (fine, let\u0027s just document it)",
+      "range": {
+        "startLine": 35,
+        "startChar": 17,
+        "endLine": 35,
+        "endChar": 33
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f694173_f39949cd",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "Yeah, the timestamp of the packet will be when we _traced_ the event.\n\nTo implement the privacy sensitivity features (e.g. allowlist, based on where the event was sent), we cannot trace the event as soon as we process it - we have to wait to figure out whether it\u0027s sensitive or not. So the events may not even be traced in the order that they\u0027re processed.\n\nThis is also the timestamp used in the MotionEvent API. Added a comment.",
+      "parentUuid": "2cc43485_74d23e5d",
       "range": {
         "startLine": 35,
         "startChar": 17,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1e94f1f_0801b97f",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "Yeah, -1 is a common value, added a comment.",
+      "parentUuid": "10b233e0_952eb999",
+      "range": {
+        "startLine": 39,
+        "startChar": 11,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cdb517b_fd8e43ee",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-01-18T14:32:27Z",
       "side": 1,
       "message": "should these be uint32 (if they are flags and get or-ed)?",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7be4c83_4f146eeb",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize there was a `uint32`!",
+      "parentUuid": "8cdb517b_fd8e43ee",
       "range": {
         "startLine": 41,
         "startChar": 11,
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "324080c1_29449792",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "For touchscreens, each pointer represents a finger touching the screen. So when touching with two or more fingers, there will be more than one pointer inside one MotionEvent.",
+      "parentUuid": "217f1160_cf44bccd",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 10
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a546e203_18a80118",
@@ -202,6 +370,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ef1a00a_31310898",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "These are randomly generated 32-bit numbers, so it\u0027ll be more efficient to use fixed encoding here. Added a comment.",
+      "parentUuid": "a546e203_18a80118",
+      "range": {
+        "startLine": 62,
+        "startChar": 11,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b455cc5_91ab8b4a",
@@ -215,6 +407,30 @@
       "writtenOn": "2024-01-18T14:32:27Z",
       "side": 1,
       "message": "let\u0027s discuss these in a quick chat offline. I need some reminder on how the sensitive vs non-sensitive events should work here.",
+      "range": {
+        "startLine": 104,
+        "startChar": 39,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "efae64b64364999eb4d650a2663f164cc1d7181c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2797241_d22fd253",
+        "filename": "protos/perfetto/trace/android/android_input_event.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T00:29:20Z",
+      "side": 1,
+      "message": "Ack.\n\nFor now, I\u0027m thinking that the tracer implementation will both: 1) omit tracing the sensitive fields inside a sensitive event, and 2) differentiate them from non-sensitive events by tracing them in the `_sensitive` fields.\n\nThat way, 1 will ensure that sensitive fields won\u0027t show up in bugreports, and 2 will let us add an trace filter to block even more sensitive fields from sensitive events for the non-bugreport cases, if needed.\n\nWe can discuss more offline.",
+      "parentUuid": "0b455cc5_91ab8b4a",
       "range": {
         "startLine": 104,
         "startChar": 39,
