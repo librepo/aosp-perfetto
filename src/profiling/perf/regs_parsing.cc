@@ -214,7 +214,7 @@ std::unique_ptr<unwindstack::Regs> ToLibUnwindstackRegs(
                           static_cast<int>(PERF_REG_RISCV_PC) &&
                       static_cast<int>(unwindstack::RISCV64_REG_PC) == 0,
                   "register layout mismatch");
-    static_assert(static_cast<int>(unwindstack::RISCV64_REG_MAX) ==
+    static_assert(static_cast<int>(unwindstack::RISCV64_REG_LAST_REAL) ==
                       static_cast<int>(PERF_REG_RISCV_MAX),
                   "register layout mismatch");
     // Register layout should match, memcpy the 32 registers directly.
