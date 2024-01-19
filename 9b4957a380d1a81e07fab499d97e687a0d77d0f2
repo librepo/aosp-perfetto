@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9925e795_a9a2e2d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-01-19T21:36:34Z",
+      "side": 1,
+      "message": "The Perfetto CI failure seems to be a flake, so ignoring it.",
+      "revId": "9b4957a380d1a81e07fab499d97e687a0d77d0f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
