@@ -239,6 +239,8 @@ class PERFETTO_EXPORT_COMPONENT ConsumerEndpoint {
 
   // Used to obtain the list of connected data sources and other info about
   // the tracing service.
+  // TODO this should take an Args argument, to filter only sessions for
+  // bugreport. However.... castlite strikes again :(
   using QueryServiceStateCallback =
       std::function<void(bool success, const TracingServiceState&)>;
   virtual void QueryServiceState(QueryServiceStateCallback) = 0;
