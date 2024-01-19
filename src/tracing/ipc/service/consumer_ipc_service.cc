@@ -186,7 +186,7 @@ void ConsumerIPCService::ObserveEvents(
 
 // Called by the IPC layer.
 void ConsumerIPCService::QueryServiceState(
-    const protos::gen::QueryServiceStateRequest&,
+    const protos::gen::QueryServiceStateRequest& req,
     DeferredQueryServiceStateResponse resp) {
   RemoteConsumer* remote_consumer = GetConsumerForCurrentRequest();
   auto it = pending_query_service_responses_.insert(
@@ -197,7 +197,9 @@ void ConsumerIPCService::QueryServiceState(
     if (weak_this)
       weak_this->OnQueryServiceCallback(success, svc_state, std::move(it));
   };
-  remote_consumer->service_endpoint->QueryServiceState(callback);
+  ConsumerEndpoint::QueryServiceStateArgs args;
+  args.sessions_only = req.sessions_only();
+  remote_consumer->service_endpoint->QueryServiceState(args, callback);
 }
 
 // Called by the service in response to service_endpoint->QueryServiceState().

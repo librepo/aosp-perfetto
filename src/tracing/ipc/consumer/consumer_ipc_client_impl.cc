@@ -356,7 +356,7 @@ void ConsumerIPCClientImpl::ObserveEvents(uint32_t enabled_event_types) {
 }
 
 void ConsumerIPCClientImpl::QueryServiceState(
-    QueryServiceStateCallback callback) {
+  const QueryServiceStateArgs& args, QueryServiceStateCallback callback) {
   if (!connected_) {
     PERFETTO_DLOG(
         "Cannot QueryServiceState(), not connected to tracing service");
@@ -366,6 +366,7 @@ void ConsumerIPCClientImpl::QueryServiceState(
   auto it = pending_query_svc_reqs_.insert(pending_query_svc_reqs_.end(),
                                            {std::move(callback), {}});
   protos::gen::QueryServiceStateRequest req;
+  req.set_sessions_only(args.sessions_only);
   ipc::Deferred<protos::gen::QueryServiceStateResponse> async_response;
   auto weak_this = weak_ptr_factory_.GetWeakPtr();
   async_response.Bind(

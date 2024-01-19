@@ -193,7 +193,7 @@ TracingServiceState MockConsumer::QueryServiceState() {
     res = svc_state;
     checkpoint();
   };
-  service_endpoint_->QueryServiceState(callback);
+  service_endpoint_->QueryServiceState({}, callback);
   task_runner_->RunUntilCheckpoint(checkpoint_name);
   return res;
 }

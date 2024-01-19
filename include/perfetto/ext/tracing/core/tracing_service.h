@@ -239,9 +239,13 @@ class PERFETTO_EXPORT_COMPONENT ConsumerEndpoint {
 
   // Used to obtain the list of connected data sources and other info about
   // the tracing service.
+  struct QueryServiceStateArgs {
+    // If set, only the TracingServiceState.tracing_sessions is filled.
+    bool sessions_only = false;
+  };
   using QueryServiceStateCallback =
       std::function<void(bool success, const TracingServiceState&)>;
-  virtual void QueryServiceState(QueryServiceStateCallback) = 0;
+  virtual void QueryServiceState(const QueryServiceStateArgs&, QueryServiceStateCallback) = 0;
 
   // Used for feature detection. Makes sense only when the consumer and the
   // service talk over IPC and can be from different versions.
@@ -330,17 +334,7 @@ class PERFETTO_EXPORT_COMPONENT TracingService {
   //    once the Producer::OnDisconnect() has been invoked.
   //
   // |uid| is the trusted user id of the producer process, used by the consumers
-  // for validating the origin of trace data. |shared_memory_size_hint_bytes|
-  // and |shared_memory_page_size_hint_bytes| are optional hints on the size of
-  // the shared memory buffer and its pages. The service can ignore the hints
-  // (e.g., if the hints are unreasonably large or other sizes were configured
-  // in a tracing session's config). |in_process| enables the ProducerEndpoint
-  // to manage its own shared memory and enables use of
-  // |ProducerEndpoint::CreateTraceWriter|.
-  //
-  // The producer can optionally provide a non-null |shm|, which the service
-  // will adopt for the connection to the producer, provided it is correctly
-  // sized. In this case, |shared_memory_page_size_hint_bytes| indicates the
+  // for vConsumerEndpointIn this case, |shared_memory_page_size_hint_bytes| indicates the
   // page size used in this SMB. The producer can use this mechanism to record
   // tracing data to an SMB even before the tracing session is started by the
   // service. This is used in Chrome to implement startup tracing. If the buffer

@@ -645,6 +645,16 @@ base::Status TracingServiceImpl::EnableTracing(ConsumerEndpointImpl* consumer,
         "duration_ms was set, this must not be set for traces with triggers.");
   }
 
+  for (char c : cfg.bugreport_filename()) {
+    if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') ||
+          (c >= '0' && c <= '9') || c == '-' || c == '_' || c == '.')) {
+      MaybeLogUploadEvent(cfg, uuid,
+                          PerfettoStatsdAtom::kTracedEnableTracingUnknown);
+      return PERFETTO_SVC_ERR(
+          "bugreport_filename contains invalid chars. Use [a-zA-Z0-9-_.]+");
+    }
+  }
+
   if ((GetTriggerMode(cfg) == TraceConfig::TriggerConfig::STOP_TRACING ||
        GetTriggerMode(cfg) == TraceConfig::TriggerConfig::CLONE_SNAPSHOT) &&
       cfg.write_into_file()) {
@@ -4079,6 +4089,7 @@ TracingServiceImpl::ConsumerEndpointImpl::AddObservableEvents() {
 }
 
 void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
+    const QueryServiceStateArgs& args,
     QueryServiceStateCallback callback) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   TracingServiceState svc_state;
@@ -4093,6 +4104,8 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
   svc_state.set_num_sessions_started(static_cast<int>(num_started));
 
   for (const auto& kv : service_->producers_) {
+    if (args.sessions_only)
+      break;
     auto* producer = svc_state.add_producers();
     producer->set_id(static_cast<int>(kv.first));
     producer->set_name(kv.second->name_);
@@ -4102,6 +4115,8 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
   }
 
   for (const auto& kv : service_->data_sources_) {
+    if (args.sessions_only)
+      break;
     const auto& registered_data_source = kv.second;
     auto* data_source = svc_state.add_data_sources();
     *data_source->mutable_ds_descriptor() = registered_data_source.descriptor;
@@ -4122,6 +4137,10 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
     session->set_num_data_sources(
         static_cast<uint32_t>(s.data_source_instances.size()));
     session->set_unique_session_name(s.config.unique_session_name());
+    if (s.config.has_bugreport_score())
+      session->set_bugreport_score(s.config.bugreport_score());
+    if (s.config.has_bugreport_filename())
+      session->set_bugreport_filename(s.config.bugreport_filename());
     for (const auto& snap_kv : s.initial_clock_snapshot) {
       if (snap_kv.first == protos::pbzero::BUILTIN_CLOCK_REALTIME)
         session->set_start_realtime_ns(static_cast<int64_t>(snap_kv.second));
@@ -4137,6 +4156,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
         session->set_state("CONFIGURED");
         break;
       case TracingSession::State::STARTED:
+        session->set_is_started(true);
         session->set_state("STARTED");
         break;
       case TracingSession::State::DISABLING_WAITING_STOP_ACKS:

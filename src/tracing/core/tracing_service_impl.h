@@ -226,7 +226,8 @@ class TracingServiceImpl : public TracingService {
     void Attach(const std::string& key) override;
     void GetTraceStats() override;
     void ObserveEvents(uint32_t enabled_event_types) override;
-    void QueryServiceState(QueryServiceStateCallback) override;
+    void QueryServiceState(const QueryServiceStateArgs&,
+                           QueryServiceStateCallback) override;
     void QueryCapabilities(QueryCapabilitiesCallback) override;
     void SaveTraceForBugreport(SaveTraceForBugreportCallback) override;
     void CloneSession(TracingSessionID) override;

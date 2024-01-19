@@ -129,7 +129,8 @@ class UnsupportedConsumerEndpoint : public ConsumerEndpoint {
 
   void GetTraceStats() override {}
   void ObserveEvents(uint32_t /*events_mask*/) override {}
-  void QueryServiceState(QueryServiceStateCallback) override {}
+  void QueryServiceState(const QueryServiceStateArgs&,
+                         QueryServiceStateCallback) override {}
   void QueryCapabilities(QueryCapabilitiesCallback) override {}
 
   void SaveTraceForBugreport(SaveTraceForBugreportCallback) override {}
