@@ -250,7 +250,9 @@ message ObserveEventsResponse {
 }
 
 // Arguments for rpc QueryServiceState.
-message QueryServiceStateRequest {}
+message QueryServiceStateRequest {
+  // TODO add only_tracing_sessions.
+}
 
 message QueryServiceStateResponse {
   // In order to avoid hitting IPC message size limitations, the service will
@@ -286,6 +288,8 @@ message CloneSessionRequest {
   // The session ID to clone. If session_id == kBugreportSessionId (0xff...ff)
   // the session with the highest bugreport score is cloned (if any exists).
   optional uint64 session_id = 1;
+
+  // TODO add skip_filter.
 }
 
 message CloneSessionResponse {

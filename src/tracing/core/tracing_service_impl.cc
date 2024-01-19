@@ -4122,6 +4122,8 @@ void TracingServiceImpl::ConsumerEndpointImpl::QueryServiceState(
     session->set_num_data_sources(
         static_cast<uint32_t>(s.data_source_instances.size()));
     session->set_unique_session_name(s.config.unique_session_name());
+    if (s.config.has_bugreport_score())
+      session->set_bugreport_score(s.config.bugreport_score());
     for (const auto& snap_kv : s.initial_clock_snapshot) {
       if (snap_kv.first == protos::pbzero::BUILTIN_CLOCK_REALTIME)
         session->set_start_realtime_ns(static_cast<int64_t>(snap_kv.second));

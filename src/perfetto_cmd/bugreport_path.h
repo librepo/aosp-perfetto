@@ -25,13 +25,15 @@
 namespace perfetto {
 
 // Expose for testing
-inline std::string GetBugreportTracePath() {
+inline std::string GetBugreportTracePath(std::string filename = "") {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) && \
     PERFETTO_BUILDFLAG(PERFETTO_ANDROID_BUILD)
-  return "/data/misc/perfetto-traces/bugreport/systrace.pftrace";
+  filename = filename.empty() ? "systrace.pftrace" : filename;
+  return "/data/misc/perfetto-traces/bugreport/" + filename;
 #else
   // Only for tests, SaveTraceForBugreport is not used on other OSes.
-  return base::GetSysTempDir() + "/bugreport.pftrace";
+  filename = filename.empty() ? "bugreport.pftrace" : filename;
+  return base::GetSysTempDir() + "/" + filename;
 #endif
 }
 
