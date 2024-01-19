@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4fdd13_46d68ac4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-19T00:39:43Z",
+      "side": 1,
+      "message": "Yeah no idea what happened here. Probably as you say I removed a new line and cl format did the rest.\n\nReverted",
+      "parentUuid": "c8112633_d1f08f62",
+      "range": {
+        "startLine": 68,
+        "startChar": 66,
+        "endLine": 87,
+        "endChar": 0
+      },
+      "revId": "e936ef5fcf0fbe6cdf6825f516360a6a24c55aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "126422d6_491ab0d2",
@@ -49,6 +73,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a6e0e55_73ce72ae",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-19T00:39:43Z",
+      "side": 1,
+      "message": "I wanted to prevent misuse of this API. By applying the passkey pattern here (https://chromium.googlesource.com/chromium/src/+/HEAD/docs/patterns/passkey.md) only PacketSequenceState can create these extensions. So this forces you to use the GetOrCreate API on PacketSequenceState and thus ensures the 1:1 relation between instances and sequences.\n\nIn hindsight this might be a bit of an overkill. Sorry maybe I got carried away 😄",
+      "parentUuid": "126422d6_491ab0d2",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 4
+      },
+      "revId": "e936ef5fcf0fbe6cdf6825f516360a6a24c55aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95b8ca75_8a13672c",
         "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-18T19:11:10Z",
       "side": 1,
       "message": "Two problems:\na) trace processor is single threaded, there is no reason to have atomics at all.\nb) there can be multiple instances of trace processor in a process: in that case, this will explode size of the vector.",
+      "range": {
+        "startLine": 166,
+        "startChar": 9,
+        "endLine": 181,
+        "endChar": 0
+      },
+      "revId": "e936ef5fcf0fbe6cdf6825f516360a6a24c55aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23261a21_ea1d29b0",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-19T00:39:43Z",
+      "side": 1,
+      "message": "\u003e Two problems:\n\u003e a) trace processor is single threaded, there is no reason to have atomics at all.\n\nRight I keep forgetting that.\n\n\u003e b) there can be multiple instances of trace processor in a process: in that case, this will explode size of the vector.\n\nNote the size of the vector only depends on the number of different Extension types. GetNextIndex (which \"grows\" the vector) is only called once per distinct type (i.e. per distinct instantiation of the GetTypeIndex template). So for now it would be 3. The number of instances has no impact. There is one vector instance per sequence state though, but even then it only grows if GetOrCreate is called for that instance.",
+      "parentUuid": "95b8ca75_8a13672c",
       "range": {
         "startLine": 166,
         "startChar": 9,
