@@ -12,6 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import m from 'mithril';
+
+import {Selection} from '../common/state';
+import {BottomTab} from '../frontend/bottom_tab';
+
+import {DetailsPanel} from '.';
+
 export function getTrackName(args: Partial<{
   name: string | null,
   utid: number,
@@ -85,4 +92,28 @@ export function getTrackName(args: Partial<{
     return `Unnamed ${kind}`;
   }
   return 'Unknown';
+}
+
+export interface BottomTabAdapterAttrs {
+  tabFactory: (sel: Selection) => BottomTab | undefined;
+}
+
+// This adapter wraps a BottomTab, converting it into a DetailsPanel.
+export class BottomTabAdapter implements DetailsPanel {
+  private oldSelection?: Selection;
+  private bottomTab?: BottomTab;
+
+  constructor(private attrs: BottomTabAdapterAttrs) {
+    //
+  }
+
+  render(selection: Selection): m.Children {
+    // Detect selection changes, and create new tab
+    if (selection !== this.oldSelection) {
+      this.oldSelection = selection;
+      this.bottomTab = this.attrs.tabFactory(selection);
+    }
+
+    return this.bottomTab?.renderPanel();
+  }
 }
