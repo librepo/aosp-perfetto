@@ -285,6 +285,7 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
   enum LongOption {
     OPT_ALERT_ID = 1000,
     OPT_BUGREPORT,
+    OPT_BUGREPORT_ALL,
     OPT_CLONE,
     OPT_CONFIG_ID,
     OPT_CONFIG_UID,
@@ -332,6 +333,7 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
       {"query-raw", no_argument, nullptr, OPT_QUERY_RAW},
       {"version", no_argument, nullptr, OPT_VERSION},
       {"save-for-bugreport", no_argument, nullptr, OPT_BUGREPORT},
+      {"save-all-for-bugreport", no_argument, nullptr, OPT_BUGREPORT_ALL},
       {nullptr, 0, nullptr, 0}};
 
   std::string config_file_name;
@@ -544,6 +546,11 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
       continue;
     }
 
+    if (option == OPT_BUGREPORT_ALL) {
+      clone_all_bugreport_traces_ = true;
+      continue;
+    }
+
     PrintUsage(argv[0]);
     return 1;
   }
@@ -578,8 +585,9 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
     return 1;
   }
 
-  if (bugreport_ && (is_attach() || is_detach() || query_service_ ||
-                     has_config_options || background_wait_)) {
+  if ((bugreport_ || clone_all_bugreport_traces_) &&
+      (is_attach() || is_detach() || query_service_ || has_config_options ||
+       background_wait_)) {
     PERFETTO_ELOG("--save-for-bugreport cannot take any other argument");
     return 1;
   }
@@ -602,7 +610,8 @@ std::optional<int> PerfettoCmd::ParseCmdlineAndMaybeDaemonize(int argc,
 
   bool parsed = false;
   bool cfg_could_be_txt = false;
-  const bool will_trace_or_trigger = !is_attach() && !query_service_;
+  const bool will_trace_or_trigger =
+      !is_attach() && !query_service_ && !clone_all_bugreport_traces_;
   if (!will_trace_or_trigger) {
     if ((!trace_config_raw.empty() || has_config_options)) {
       PERFETTO_ELOG("Cannot specify a trace config with this option");
@@ -1063,6 +1072,14 @@ void PerfettoCmd::OnConnect() {
     return;
   }
 
+  if (clone_all_bugreport_traces_) {
+    consumer_endpoint_->QueryServiceState(
+        [this](bool success, const TracingServiceState& svc_state) {
+          CloneAllBugreportTraces(success, svc_state);
+        });
+    return;
+  }
+
   if (is_attach()) {
     consumer_endpoint_->Attach(attach_key_);
     return;
@@ -1504,6 +1521,26 @@ void PerfettoCmd::OnObservableEvents(
 }
 
 void PerfettoCmd::OnCloneSnapshotTriggerReceived(TracingSessionID tsid) {
+  std::vector<std::string> args;
+  args.emplace_back("perfetto");
+  args.emplace_back("--config");
+  args.emplace_back(":mem");  // Use the copied config from `snapshot_config_`.
+  args.emplace_back("--clone");
+  args.emplace_back(std::to_string(tsid));
+  if (upload_flag_) {
+    args.emplace_back("--upload");
+  } else if (!trace_out_path_.empty()) {
+    args.emplace_back("--out");
+    args.emplace_back(trace_out_path_ + "." +
+                      std::to_string(snapshot_count_++));
+  } else {
+    PERFETTO_FATAL("Cannot use CLONE_SNAPSHOT with the current cmdline args");
+  }
+  CloneSessionOnThread(tsid, args);
+}
+
+void PerfettoCmd::CloneSessionOnThread(TracingSessionID tsid,
+                                       const std::vector<std::string>& args) {
   PERFETTO_DLOG("Creating snapshot for tracing session %" PRIu64, tsid);
 
   // Only the main thread instance should be handling snapshots.
@@ -1511,30 +1548,17 @@ void PerfettoCmd::OnCloneSnapshotTriggerReceived(TracingSessionID tsid) {
   // instance handles other snapshots and creates other threads.
   PERFETTO_CHECK(g_perfetto_cmd == this);
 
-  std::string cmdline;
-  auto add_argv = [&cmdline](const std::string& str) {
-    cmdline.append(str);
-    cmdline.append("\0", 1);
-  };
-  add_argv("perfetto");
-  add_argv("--config");
-  add_argv(":mem");  // Use the copied config from `snapshot_config_`.
-  add_argv("--clone");
-  add_argv(std::to_string(tsid));
-  if (upload_flag_) {
-    add_argv("--upload");
-  } else if (!trace_out_path_.empty()) {
-    add_argv("--out");
-    add_argv(trace_out_path_ + "." + std::to_string(snapshot_count_++));
-  } else {
-    PERFETTO_FATAL("Cannot use CLONE_SNAPSHOT with the current cmdline args");
-  }
-
   if (!snapshot_thread_) {
     // The destructor of the main-thread's PerfettoCmdMain will destroy and
     // join the secondary thread that we are crating here.
     snapshot_thread_.reset(new base::ThreadTaskRunner(
         base::ThreadTaskRunner::CreateAndStart("snapshot")));
+  }
+
+  std::string cmdline;
+  for (const std::string& arg : args) {
+    cmdline.append(arg);
+    cmdline.append("\0", 1);
   }
 
   // We need to pass a copy of the trace config to the new PerfettoCmd instance
@@ -1560,6 +1584,57 @@ void PerfettoCmd::OnCloneSnapshotTriggerReceived(TracingSessionID tsid) {
     if (res)
       PERFETTO_ELOG("Cloning session %" PRIu64 " failed (%d)", tsid, res);
   });
+}
+
+void PerfettoCmd::CloneAllBugreportTraces(
+    bool success,
+    const TracingServiceState& service_state) {
+  if (!success)
+    PERFETTO_FATAL("Failed to list active tracing sessions");
+
+  struct SessionToClone {
+    int32_t bugreport_score;
+    uint64_t id;
+    std::string out_path;
+    bool operator<(const SessionToClone& other) const {
+      // for the std::sort below. Sort highest scores first.
+      return bugreport_score > other.bugreport_score;
+    }
+  };
+  std::vector<SessionToClone> sessions;
+  int trace_num = 0;
+  for (const auto& session : service_state.tracing_sessions()) {
+    if (session.bugreport_score() <= 0)
+      continue;
+    if (session.state() != "STARTED")
+      continue;
+    std::string fname;
+    if (!session.unique_session_name().empty()) {
+      fname = session.unique_session_name() + ".pftrace";
+    } else {
+      fname = "trace_" + std::to_string(trace_num++) + ".pftrace";
+    }
+    sessions.emplace_back(SessionToClone{
+        session.bugreport_score(), session.id(), GetBugreportTracePath(fname)});
+  }  // for(session)
+
+  // Clone the sessions in order, starting with the higest score first.
+  std::sort(sessions.begin(), sessions.end());
+  for (const auto& s : sessions) {
+    PERFETTO_DLOG("%d %llu : %s", s.bugreport_score, s.id,
+                  s.out_path.c_str());  // DNS
+    std::vector<std::string> args{"perfetto", "--clone", std::to_string(s.id),
+                                  "--out", s.out_path};
+    CloneSessionOnThread(s.id, args);
+  }
+
+  // TODO timeout
+
+  // After all sessions are done, quit the main thread task runner.
+  // That in turn will destroy and join snapshot_thread_.
+  auto* main_thread_task_runner = &task_runner_;
+  snapshot_thread_->PostTask(
+      [main_thread_task_runner] { main_thread_task_runner->Quit(); });
 }
 
 void PerfettoCmd::LogUploadEvent(PerfettoStatsdAtom atom) {
