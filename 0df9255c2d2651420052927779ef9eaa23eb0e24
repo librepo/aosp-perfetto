@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37295663_4d0b9967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-19T13:39:40Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "0df9255c2d2651420052927779ef9eaa23eb0e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31d0ca75_e1ac7607",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-01-19T12:54:44Z",
       "side": 1,
       "message": "typo_ compress_from_cli (without \"ed\")",
+      "range": {
+        "startLine": 449,
+        "startChar": 21,
+        "endLine": 449,
+        "endChar": 40
+      },
+      "revId": "0df9255c2d2651420052927779ef9eaa23eb0e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f815ec28_71ac78d6",
+        "filename": "protos/perfetto/config/trace_config.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-19T13:39:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d0ca75_e1ac7607",
       "range": {
         "startLine": 449,
         "startChar": 21,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8e6503_1965df44",
+        "filename": "src/perfetto_cmd/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-19T13:39:40Z",
+      "side": 1,
+      "message": "I must have added by mistake. Let me remove it.",
+      "parentUuid": "64c23754_64530682",
+      "range": {
+        "startLine": 61,
+        "startChar": 33,
+        "endLine": 61,
+        "endChar": 49
+      },
+      "revId": "0df9255c2d2651420052927779ef9eaa23eb0e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "246fa160_82c03d74",
@@ -60,6 +125,30 @@
       "writtenOn": "2024-01-19T12:54:44Z",
       "side": 1,
       "message": "for the future, these sort of CHECKS are not really useful because if writer_ is null, the next line will unavoidably crash, so the check doesn\u0027t add much.\nusually these checks are more useful if:\n\n- nullity would cause a potential out of bound access\n- the value is stored somewhere, and if null might cause a problem **later on** which is harder to debug",
+      "range": {
+        "startLine": 1141,
+        "startChar": 2,
+        "endLine": 1141,
+        "endChar": 45
+      },
+      "revId": "0df9255c2d2651420052927779ef9eaa23eb0e24",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "118a84d4_153198fe",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1141,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-19T13:39:40Z",
+      "side": 1,
+      "message": "True, but `packet_writer_` is an std::optional, that\u0027s why I added the CHECK :-)",
+      "parentUuid": "246fa160_82c03d74",
       "range": {
         "startLine": 1141,
         "startChar": 2,
