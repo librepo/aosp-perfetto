@@ -149,12 +149,17 @@ export interface OmniboxAttrs {
   // Callback for when the user pressed up/down, expressing a desire to change
   // the |selectedOptionIndex|.
   onSelectedOptionChanged?: (index: number) => void;
+
+  hasAnimation?: boolean;
 }
 
 export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
   private popupElement?: HTMLElement;
   private dom?: Element;
   private attrs?: OmniboxAttrs;
+  private static readonly OMNIBOX_CLASS = "omnibox";
+  private isAnimationEnd: boolean = false;
+  private initializedAnimation: boolean = false;
 
   view({attrs}: m.Vnode<OmniboxAttrs>): m.Children {
     const {
@@ -175,12 +180,12 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
         {
           onPopupMount: (dom: HTMLElement) => this.popupElement = dom,
           onPopupUnMount: (_dom: HTMLElement) => this.popupElement = undefined,
-          isOpen: exists(options),
+          isOpen: exists(options) && this.isAnimationEnd,
           showArrow: false,
           matchWidth: true,
           offset: 2,
           trigger: m(
-              '.omnibox',
+              `.${Omnibox.OMNIBOX_CLASS}`,
               {
                 class: classNames(extraClasses),
               },
@@ -319,6 +324,29 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
     }
   }
 
+  onbeforeupdate({attrs}: m.Vnode<OmniboxAttrs, this>): boolean | void {
+    const omniboxElement = document.getElementsByClassName(Omnibox.OMNIBOX_CLASS)[0];
+
+    const registAnimationListener = () => {
+      omniboxElement.addEventListener('transitionend', this.onAnimationEnd);}
+
+    const unregitAnimationListener = () => {
+      omniboxElement.removeEventListener('transitionend', this.onAnimationEnd);
+    }
+
+    if (attrs.hasAnimation) {
+      if (!this.initializedAnimation) {
+        this.isAnimationEnd = false;
+        registAnimationListener();
+        this.initializedAnimation = true;
+      }
+    } else {
+      this.isAnimationEnd = true;
+      unregitAnimationListener();
+      this.initializedAnimation = false;
+    }
+  }
+
   onupdate({attrs, dom}: m.VnodeDOM<OmniboxAttrs, this>) {
     this.attrs = attrs;
     this.dom = dom;
@@ -334,6 +362,13 @@ export class Omnibox implements m.ClassComponent<OmniboxAttrs> {
     this.attrs = undefined;
     this.dom = undefined;
     document.removeEventListener('mousedown', this.onMouseDown);
+  }
+
+  private onAnimationEnd = (e: Event) => {
+    if ((e as TransitionEvent).propertyName === 'width') {
+      this.isAnimationEnd = true;
+      raf.scheduleFullRedraw();
+    }
   }
 
   private onMouseDown = (e: Event) => {
