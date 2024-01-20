@@ -99,7 +99,8 @@ enum OmniboxMode {
 export class App implements m.ClassComponent {
   private trash = new Trash();
 
-  private omniboxMode: OmniboxMode = OmniboxMode.Search;
+  private _omniboxMode: OmniboxMode = OmniboxMode.Search;
+  private lastOmniboxMode: OmniboxMode = this.omniboxMode;
   private omniboxText = '';
   private queryText = '';
   private omniboxSelectionIndex = 0;
@@ -534,6 +535,8 @@ export class App implements m.ClassComponent {
         this.addRecentCommand(key);
         cmdMgr.runCommand(key);
       },
+      hasAnimation: (this.omniboxMode === OmniboxMode.Command
+          && this.lastOmniboxMode === OmniboxMode.Query),
     });
   }
 
@@ -705,6 +708,15 @@ export class App implements m.ClassComponent {
       }
       this.focusOmniboxNextRender = false;
     }
+  }
+
+  private set omniboxMode(mode: OmniboxMode) {
+    this.lastOmniboxMode = this._omniboxMode;
+    this._omniboxMode = mode;
+  }
+
+  private get omniboxMode() {
+    return this._omniboxMode;
   }
 }
 
