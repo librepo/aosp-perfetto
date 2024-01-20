@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1551996_be2ab27c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1945881
+      },
+      "writtenOn": "2024-01-20T01:09:40Z",
+      "side": 1,
+      "message": "Hi @stevegolton@google.com, Some conflicts have been resolved, please help to review again. Thanks!",
+      "revId": "f16e9f43cf8d4b99bb8892fb20e5a5b3d98639f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
