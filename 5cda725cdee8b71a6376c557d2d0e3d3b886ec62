@@ -421,6 +421,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa053b2_da7fe933",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-21T19:30:52Z",
+      "side": 1,
+      "message": "We can always add fields to the tables. Lets discuss this and send a followp.",
+      "parentUuid": "2854400a_3b3f93e5",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 44
+      },
+      "revId": "5cda725cdee8b71a6376c557d2d0e3d3b886ec62",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ffb13096_3e95e0ae",
