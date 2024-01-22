@@ -25,6 +25,8 @@ source_set("table_functions") {
     "connected_flow.h",
     "descendant.cc",
     "descendant.h",
+    "dominator_tree.cc",
+    "dominator_tree.h",
     "experimental_annotated_stack.cc",
     "experimental_annotated_stack.h",
     "experimental_counter_dur.cc",
@@ -87,6 +89,7 @@ source_set("unittests") {
     "ancestor_unittest.cc",
     "connected_flow_unittest.cc",
     "descendant_unittest.cc",
+    "dominator_tree_unittest.cc",
     "experimental_counter_dur_unittest.cc",
     "experimental_flat_slice_unittest.cc",
     "experimental_slice_layout_unittest.cc",
@@ -96,8 +99,10 @@ source_set("unittests") {
     ":tables",
     "../../../../../gn:default_deps",
     "../../../../../gn:gtest_and_gmock",
+    "../../../../../gn:sqlite",
     "../../../containers",
     "../../../importers/common",
+    "../../../sqlite",
     "../../../types",
   ]
 }
