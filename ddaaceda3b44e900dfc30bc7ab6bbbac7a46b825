@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7615a9f1_83d43b1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-22T18:04:16Z",
+      "side": 1,
+      "message": "Cool. No objections as long as we\u0027re getting the expected binary/library size split.",
+      "revId": "ddaaceda3b44e900dfc30bc7ab6bbbac7a46b825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0352e2f2_b0d158d1",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-22T18:04:16Z",
+      "side": 1,
+      "message": "Should this become just `PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)`? Bit hazy on the details but if the only difference is building out of tree with NDK, this code should still build.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 43
+      },
+      "revId": "ddaaceda3b44e900dfc30bc7ab6bbbac7a46b825",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
