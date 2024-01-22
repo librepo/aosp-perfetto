@@ -14,11 +14,11 @@
 
 import("//gn/test.gni")
 
-source_set("lib") {
+source_set("trace_redaction") {
   sources = [ "trace_redaction.cc" ]
   deps = [
-    "framework:context",
-    "framework:primitive",
+    "framework",
+    "primitives",
     "//gn:default_deps",
     "//include/perfetto/base",
     "//protos/perfetto/trace:lite",
@@ -27,5 +27,5 @@ source_set("lib") {
 
 source_set("integrationtests") {
   testonly = true
-  deps = [ ":lib" ]
+  deps = [ "primitives:integrationtests" ]
 }

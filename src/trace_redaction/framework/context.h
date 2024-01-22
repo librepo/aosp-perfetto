@@ -36,9 +36,7 @@ class Context {
    */
   std::string package_name;
 
-  // TODO(vaage): Add additional context values here. All future values should
-  //  be std::optional or std::unique_ptr so it is obvious if the value has been
-  //  populated by a primitive.
+  std::optional<uint64_t> package_uid;
 };
 
 }  // namespace perfetto::trace_redaction

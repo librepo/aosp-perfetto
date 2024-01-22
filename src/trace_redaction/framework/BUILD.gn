@@ -12,22 +12,17 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-source_set("primitive") {
+source_set("framework") {
   sources = [
     "build_primitive.cc",
     "build_primitive.h",
+    "context.h",
     "transform_primitive.cc",
     "transform_primitive.h",
   ]
   deps = [
-    ":context",
     "//gn:default_deps",
     "//include/perfetto/base",
     "//protos/perfetto/trace:lite",
   ]
-}
-
-source_set("context") {
-  sources = [ "context.h" ]
-  deps = [ "//gn:default_deps" ]
 }
