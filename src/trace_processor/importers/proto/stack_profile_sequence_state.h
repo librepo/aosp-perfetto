@@ -19,20 +19,23 @@
 
 #include <cstdint>
 #include <optional>
+#include <utility>
 
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-class PacketSequenceState;
-
-class StackProfileSequenceState {
+class StackProfileSequenceState : public PacketSequenceState::ExtensionBase {
  public:
-  explicit StackProfileSequenceState(PacketSequenceState* sequence_state)
-      : sequence_state_(sequence_state) {}
+  explicit StackProfileSequenceState(
+      PacketSequenceState::ExtensionParams params)
+      : PacketSequenceState::ExtensionBase(std::move(params)) {}
+
+  virtual ~StackProfileSequenceState() override;
 
   std::optional<MappingId> FindOrInsertMapping(uint64_t iid);
   std::optional<CallsiteId> FindOrInsertCallstack(uint64_t iid);
@@ -42,8 +45,6 @@ class StackProfileSequenceState {
   std::optional<base::StringView> LookupInternedMappingPath(uint64_t iid);
   std::optional<base::StringView> LookupInternedFunctionName(uint64_t iid);
   std::optional<FrameId> FindOrInsertFrame(uint64_t iid);
-
-  PacketSequenceState* const sequence_state_;
 
   base::FlatHashMap<uint64_t, MappingId> cached_mappings_;
   base::FlatHashMap<uint64_t, CallsiteId> cached_callstacks_;

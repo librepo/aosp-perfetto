@@ -18,22 +18,22 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_PROFILE_PACKET_SEQUENCE_STATE_H_
 
 #include <cstdint>
+#include <utility>
 
 #include "perfetto/base/flat_set.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/string_view.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-class PacketSequenceState;
-
 // Keeps sequence specific state for profile packets.
-class ProfilePacketSequenceState {
+class ProfilePacketSequenceState : public PacketSequenceState::ExtensionBase {
  public:
   using SourceStringId = uint64_t;
 
@@ -70,8 +70,11 @@ class ProfilePacketSequenceState {
     uint64_t free_count = 0;
   };
 
-  explicit ProfilePacketSequenceState(PacketSequenceState* sequence_state)
-      : sequence_state_(sequence_state) {}
+  explicit ProfilePacketSequenceState(
+      PacketSequenceState::ExtensionParams params)
+      : PacketSequenceState::ExtensionBase(std::move(params)) {}
+
+  virtual ~ProfilePacketSequenceState() override;
 
   // Profile packets keep track of a index to detect packet loss. Call this
   // method to update this index with the latest seen value.
@@ -123,7 +126,6 @@ class ProfilePacketSequenceState {
   std::optional<MappingId> FindOrInsertMapping(uint64_t iid);
   std::optional<CallsiteId> FindOrInsertCallstack(uint64_t iid);
 
-  PacketSequenceState* const sequence_state_;
   base::FlatHashMap<SourceStringId, std::string> strings_;
   base::FlatHashMap<SourceMappingId, MappingId> mappings_;
   base::FlatHashMap<SourceFrameId, FrameId> frames_;

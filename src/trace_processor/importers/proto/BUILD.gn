@@ -36,6 +36,7 @@ source_set("minimal") {
     "network_trace_module.h",
     "packet_analyzer.cc",
     "packet_analyzer.h",
+    "packet_sequence_state.cc",
     "packet_sequence_state.h",
     "packet_sequence_state_generation.cc",
     "perf_sample_tracker.cc",

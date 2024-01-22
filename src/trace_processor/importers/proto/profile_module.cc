@@ -153,7 +153,7 @@ void ProfileModule::ParseStreamingProfilePacket(
   ProcessTracker* procs = context_->process_tracker.get();
   TraceStorage* storage = context_->storage.get();
   StackProfileSequenceState& stack_profile_sequence_state =
-      sequence_state->state()->stack_profile_sequence_state();
+      *sequence_state->state()->GetOrCreate<StackProfileSequenceState>();
 
   uint32_t pid = static_cast<uint32_t>(sequence_state->state()->pid());
   uint32_t tid = static_cast<uint32_t>(sequence_state->state()->tid());
@@ -247,7 +247,7 @@ void ProfileModule::ParsePerfSample(
       sampling_stream.timebase_track_id);
 
   StackProfileSequenceState& stack_profile_sequence_state =
-      sequence_state->state()->stack_profile_sequence_state();
+      *sequence_state->state()->GetOrCreate<StackProfileSequenceState>();
   uint64_t callstack_iid = sample.callstack_iid();
   std::optional<CallsiteId> cs_id =
       stack_profile_sequence_state.FindOrInsertCallstack(callstack_iid);
@@ -300,7 +300,7 @@ void ProfileModule::ParseProfilePacket(int64_t ts,
                                        PacketSequenceState* sequence_state,
                                        ConstBytes blob) {
   ProfilePacketSequenceState& profile_packet_sequence_state =
-      sequence_state->profile_packet_sequence_state();
+      *sequence_state->GetOrCreate<ProfilePacketSequenceState>();
   protos::pbzero::ProfilePacket::Decoder packet(blob.data, blob.size);
   profile_packet_sequence_state.SetProfilePacketIndex(packet.index());
 

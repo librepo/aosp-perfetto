@@ -38,18 +38,19 @@ base::StringView ToStringView(protozero::ConstBytes bytes) {
 }
 }  // namespace
 
+StackProfileSequenceState::~StackProfileSequenceState() = default;
+
 std::optional<MappingId> StackProfileSequenceState::FindOrInsertMapping(
     uint64_t iid) {
   if (MappingId* id = cached_mappings_.Find(iid); id) {
     return *id;
   }
-  auto* decoder = sequence_state_->current_generation()
+  auto* decoder = current_generation()
                       ->LookupInternedMessage<
                           protos::pbzero::InternedData::kMappingsFieldNumber,
                           protos::pbzero::Mapping>(iid);
   if (!decoder) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_mapping_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     return std::nullopt;
   }
 
@@ -82,20 +83,19 @@ std::optional<MappingId> StackProfileSequenceState::FindOrInsertMapping(
   params.load_bias = decoder->load_bias();
   params.name = base::StringView(path);
   MappingId mapping_id =
-      sequence_state_->context()->stack_profile_tracker->InternMapping(params);
+      context()->stack_profile_tracker->InternMapping(params);
   cached_mappings_.Insert(iid, mapping_id);
   return mapping_id;
 }
 
 std::optional<base::StringView>
 StackProfileSequenceState::LookupInternedBuildId(uint64_t iid) {
-  auto* decoder = sequence_state_->current_generation()
+  auto* decoder = current_generation()
                       ->LookupInternedMessage<
                           protos::pbzero::InternedData::kBuildIdsFieldNumber,
                           protos::pbzero::InternedString>(iid);
   if (!decoder) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_string_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     return std::nullopt;
   }
 
@@ -105,13 +105,12 @@ StackProfileSequenceState::LookupInternedBuildId(uint64_t iid) {
 std::optional<base::StringView>
 StackProfileSequenceState::LookupInternedMappingPath(uint64_t iid) {
   auto* decoder =
-      sequence_state_->current_generation()
+      current_generation()
           ->LookupInternedMessage<
               protos::pbzero::InternedData::kMappingPathsFieldNumber,
               protos::pbzero::InternedString>(iid);
   if (!decoder) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_string_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     return std::nullopt;
   }
 
@@ -123,12 +122,12 @@ std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
   if (CallsiteId* id = cached_callstacks_.Find(iid); id) {
     return *id;
   }
-  auto* decoder = sequence_state_->current_generation()
+  auto* decoder = current_generation()
                       ->LookupInternedMessage<
                           protos::pbzero::InternedData::kCallstacksFieldNumber,
                           protos::pbzero::Callstack>(iid);
   if (!decoder) {
-    sequence_state_->context()->storage->IncrementStats(
+    context()->storage->IncrementStats(
         stats::stackprofile_invalid_callstack_id);
     return std::nullopt;
   }
@@ -140,15 +139,13 @@ std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
     if (!frame_id) {
       return std::nullopt;
     }
-    parent_callsite_id =
-        sequence_state_->context()->stack_profile_tracker->InternCallsite(
-            parent_callsite_id, *frame_id, depth);
+    parent_callsite_id = context()->stack_profile_tracker->InternCallsite(
+        parent_callsite_id, *frame_id, depth);
     ++depth;
   }
 
   if (!parent_callsite_id) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_empty_callstack);
+    context()->storage->IncrementStats(stats::stackprofile_empty_callstack);
     return std::nullopt;
   }
 
@@ -162,13 +159,12 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
   if (FrameId* id = cached_frames_.Find(iid); id) {
     return *id;
   }
-  auto* decoder = sequence_state_->current_generation()
+  auto* decoder = current_generation()
                       ->LookupInternedMessage<
                           protos::pbzero::InternedData::kFramesFieldNumber,
                           protos::pbzero::Frame>(iid);
   if (!decoder) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_frame_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
     return std::nullopt;
   }
 
@@ -188,9 +184,8 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
     function_name = *func;
   }
 
-  FrameId frame_id =
-      sequence_state_->context()->stack_profile_tracker->InternFrame(
-          *mapping_id, decoder->rel_pc(), function_name);
+  FrameId frame_id = context()->stack_profile_tracker->InternFrame(
+      *mapping_id, decoder->rel_pc(), function_name);
 
   cached_frames_.Insert(iid, frame_id);
 
@@ -200,13 +195,12 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
 std::optional<base::StringView>
 StackProfileSequenceState::LookupInternedFunctionName(uint64_t iid) {
   auto* decoder =
-      sequence_state_->current_generation()
+      current_generation()
           ->LookupInternedMessage<
               protos::pbzero::InternedData::kFunctionNamesFieldNumber,
               protos::pbzero::InternedString>(iid);
   if (!decoder) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_string_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     return std::nullopt;
   }
 

@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+#include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 
 #include "perfetto/base/logging.h"
