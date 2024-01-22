@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1824a005_ef055743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-22T11:02:16Z",
+      "side": 1,
+      "message": "LGTM \u0026 nit",
+      "revId": "4b57b3d182b6cb305f45a6aca191173505078a14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05139aa5_53d7bd27",
+        "filename": "ui/src/tracks/debug/counter_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-22T11:02:16Z",
+      "side": 1,
+      "message": "Nit: I think the idiomatic way of conditionally rendering nodes is using the logical and operator: `condition \u0026\u0026 m(...)`. \n\n```suggestion\n    return [\n      this.getCounterContextMenu(),\n      this.config.closeable \u0026\u0026 m(TrackButton, {\n        action: () \u003d\u003e {\n          globals.dispatch(Actions.removeTracks({trackKeys: [this.trackKey]}));\n        },\n        i: \u0027close\u0027,\n        tooltip: \u0027Close\u0027,\n        showButton: true,\n      }),\n    ];\n```",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "4b57b3d182b6cb305f45a6aca191173505078a14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
