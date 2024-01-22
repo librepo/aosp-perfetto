@@ -108,13 +108,13 @@ export interface SqlDataSource {
   columns?: string[];
 }
 
-export async function addDebugSliceTrack(
+export async function createDebugSliceTrack(
     engine: EngineProxy,
     data: SqlDataSource,
     trackName: string,
     sliceColumns: SliceColumns,
     argColumns: string[],
-    config?: DebugTrackV2CreateConfig) {
+    config?: DebugTrackV2CreateConfig): Promise<DeferredAction<{}>[]> {
   // To prepare displaying the provided data as a track, materialize it and
   // compute depths.
   const debugTrackId = ++debugTrackCount;
@@ -168,5 +168,17 @@ export async function addDebugSliceTrack(
   if (config?.pinned ?? true) {
     actions.push(Actions.toggleTrackPinned({trackKey}));
   }
+  return actions;
+}
+
+export async function addDebugSliceTrack(
+    engine: EngineProxy,
+    data: SqlDataSource,
+    trackName: string,
+    sliceColumns: SliceColumns,
+    argColumns: string[],
+    config?: DebugTrackV2CreateConfig) {
+  const actions = await createDebugSliceTrack(
+      engine, data, trackName, sliceColumns, argColumns, config);
   globals.dispatchMultiple(actions);
 }
