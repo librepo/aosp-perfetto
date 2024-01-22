@@ -17,6 +17,7 @@
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {

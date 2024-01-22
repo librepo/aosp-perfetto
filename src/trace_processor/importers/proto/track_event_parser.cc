@@ -34,6 +34,7 @@
 #include "src/trace_processor/importers/proto/packet_analyzer.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
+#include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/importers/proto/track_event_tracker.h"
 #include "src/trace_processor/util/debug_annotation_parser.h"
 #include "src/trace_processor/util/proto_to_args_parser.h"
@@ -197,8 +198,8 @@ std::optional<base::Status> MaybeParseUnsymbolizedSourceLocation(
   // to get an id from stack_profile_mapping table.
   auto mapping_id = delegate.seq_state()
                         ->state()
-                        ->stack_profile_sequence_state()
-                        .FindOrInsertMapping(decoder->mapping_id());
+                        ->GetOrCreate<StackProfileSequenceState>()
+                        ->FindOrInsertMapping(decoder->mapping_id());
   if (!mapping_id) {
     return std::nullopt;
   }

@@ -22,6 +22,7 @@
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
+#include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -31,6 +32,8 @@ namespace trace_processor {
 namespace {
 const char kArtHeapName[] = "com.android.art";
 }
+
+ProfilePacketSequenceState::~ProfilePacketSequenceState() = default;
 
 void ProfilePacketSequenceState::SetProfilePacketIndex(uint64_t index) {
   bool dropped_packet = false;
@@ -44,8 +47,7 @@ void ProfilePacketSequenceState::SetProfilePacketIndex(uint64_t index) {
   }
 
   if (dropped_packet) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::heapprofd_missing_packet);
+    context()->storage->IncrementStats(stats::heapprofd_missing_packet);
   }
   prev_index = index;
 }
@@ -61,8 +63,7 @@ void ProfilePacketSequenceState::AddMapping(SourceMappingId id,
   if (std::string* str = strings_.Find(mapping.build_id); str) {
     params.build_id = base::StringView(*str);
   } else {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_string_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     return;
   }
   params.exact_offset = mapping.exact_offset;
@@ -77,15 +78,14 @@ void ProfilePacketSequenceState::AddMapping(SourceMappingId id,
     if (std::string* str = strings_.Find(string_id); str) {
       path_components.push_back(base::StringView(*str));
     } else {
-      sequence_state_->context()->storage->IncrementStats(
-          stats::stackprofile_invalid_string_id);
+      context()->storage->IncrementStats(stats::stackprofile_invalid_string_id);
       return;
     }
   }
   std::string path = ProfilePacketUtils::MakeMappingName(path_components);
   params.name = base::StringView(path);
   MappingId mapping_id =
-      sequence_state_->context()->stack_profile_tracker->InternMapping(params);
+      context()->stack_profile_tracker->InternMapping(params);
   mappings_.Insert(id, mapping_id);
 }
 
@@ -93,21 +93,18 @@ void ProfilePacketSequenceState::AddFrame(SourceFrameId id,
                                           const SourceFrame& frame) {
   MappingId* mapping_id = mappings_.Find(frame.mapping_id);
   if (!mapping_id) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_mapping_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     return;
   }
 
   std::string* function_name = strings_.Find(frame.name_id);
   if (!function_name) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_invalid_string_id);
+    context()->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     return;
   }
 
-  FrameId frame_id =
-      sequence_state_->context()->stack_profile_tracker->InternFrame(
-          *mapping_id, frame.rel_pc, base::StringView(*function_name));
+  FrameId frame_id = context()->stack_profile_tracker->InternFrame(
+      *mapping_id, frame.rel_pc, base::StringView(*function_name));
 
   frames_.Insert(id, frame_id);
 }
@@ -120,19 +117,16 @@ void ProfilePacketSequenceState::AddCallstack(
   for (SourceFrameId source_frame_id : callstack) {
     FrameId* frame_id = frames_.Find(source_frame_id);
     if (!frame_id) {
-      sequence_state_->context()->storage->IncrementStats(
-          stats::stackprofile_invalid_frame_id);
+      context()->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
       return;
     }
-    parent_callsite_id =
-        sequence_state_->context()->stack_profile_tracker->InternCallsite(
-            parent_callsite_id, *frame_id, depth);
+    parent_callsite_id = context()->stack_profile_tracker->InternCallsite(
+        parent_callsite_id, *frame_id, depth);
     ++depth;
   }
 
   if (!parent_callsite_id) {
-    sequence_state_->context()->storage->IncrementStats(
-        stats::stackprofile_empty_callstack);
+    context()->storage->IncrementStats(stats::stackprofile_empty_callstack);
     return;
   }
 
@@ -175,9 +169,8 @@ void ProfilePacketSequenceState::AddAllocation(const SourceAllocation& alloc) {
 
   CallsiteId callstack_id = *opt_callstack_id;
 
-  UniquePid upid =
-      sequence_state_->context()->process_tracker->GetOrCreateProcess(
-          static_cast<uint32_t>(alloc.pid));
+  UniquePid upid = context()->process_tracker->GetOrCreateProcess(
+      static_cast<uint32_t>(alloc.pid));
 
   tables::HeapProfileAllocationTable::Row alloc_row{
       alloc.timestamp,
@@ -247,28 +240,25 @@ void ProfilePacketSequenceState::AddAllocation(const SourceAllocation& alloc) {
   if (alloc_delta.count < 0 || alloc_delta.size < 0 || free_delta.count > 0 ||
       free_delta.size > 0) {
     PERFETTO_DLOG("Non-monotonous allocation.");
-    sequence_state_->context()->storage->IncrementIndexedStats(
-        stats::heapprofd_malformed_packet, static_cast<int>(upid));
+    context()->storage->IncrementIndexedStats(stats::heapprofd_malformed_packet,
+                                              static_cast<int>(upid));
     return;
   }
 
   // Dump at max profiles do not have .count set.
   if (alloc_delta.count || alloc_delta.size) {
-    sequence_state_->context()
-        ->storage->mutable_heap_profile_allocation_table()
-        ->Insert(alloc_delta);
+    context()->storage->mutable_heap_profile_allocation_table()->Insert(
+        alloc_delta);
   }
 
   // ART only reports allocations, and not frees. This throws off our logic
   // that assumes that if a new object was allocated with the same address,
   // the old one has to have been freed in the meantime.
   // See HeapTracker::RecordMalloc in bookkeeping.cc.
-  if (sequence_state_->context()->storage->GetString(alloc.heap_name) !=
-          kArtHeapName &&
+  if (context()->storage->GetString(alloc.heap_name) != kArtHeapName &&
       (free_delta.count || free_delta.size)) {
-    sequence_state_->context()
-        ->storage->mutable_heap_profile_allocation_table()
-        ->Insert(free_delta);
+    context()->storage->mutable_heap_profile_allocation_table()->Insert(
+        free_delta);
   }
 
   *prev_alloc = alloc_row;
@@ -280,8 +270,9 @@ std::optional<CallsiteId> ProfilePacketSequenceState::FindOrInsertCallstack(
   if (CallsiteId* id = callstacks_.Find(iid); id) {
     return *id;
   }
-  return sequence_state_->stack_profile_sequence_state().FindOrInsertCallstack(
-      iid);
+  return packet_sequence_state()
+      ->GetOrCreate<StackProfileSequenceState>()
+      ->FindOrInsertCallstack(iid);
 }
 
 }  // namespace trace_processor
