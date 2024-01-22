@@ -28,4 +28,12 @@
       return status_macro_internal_status;              \
   } while (0)
 
+#define CONCAT_IMPL(x, y) x##y
+#define MACRO_CONCAT(x, y) CONCAT_IMPL(x, y)
+
+#define ASSIGN_OR_RETURN(lhs, rhs)                             \
+  MACRO_CONCAT(auto status_or, __LINE__) = rhs;                \
+  RETURN_IF_ERROR(MACRO_CONCAT(status_or, __LINE__).status()); \
+  lhs = std::move(rhs.value())
+
 #endif  // SRC_TRACE_PROCESSOR_UTIL_STATUS_MACROS_H_
