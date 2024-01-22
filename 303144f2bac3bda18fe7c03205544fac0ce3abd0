@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9717eda5_3c435497",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-22T20:17:15Z",
+      "side": 1,
+      "message": "LGTM. i suggest we land this ASAP as it\u0027s going to conflict soon.\nOne question thoguh: is this going to be another castlite drama? we need to try rolling into g3 very soon to find out",
+      "revId": "303144f2bac3bda18fe7c03205544fac0ce3abd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae2e313e_14b57b80",
+        "filename": "src/profiling/perf/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-22T20:17:15Z",
+      "side": 1,
+      "message": "you don\u0027t need the :service because it\u0027s implicit if it matches the folder name, so just \"../../../src/tracing/service\"",
+      "range": {
+        "startLine": 49,
+        "startChar": 34,
+        "endLine": 49,
+        "endChar": 41
+      },
+      "revId": "303144f2bac3bda18fe7c03205544fac0ce3abd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9373c5e5_dcfabe1d",
+        "filename": "src/profiling/perf/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-22T20:17:15Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 93,
+        "startChar": 33,
+        "endLine": 93,
+        "endChar": 41
+      },
+      "revId": "303144f2bac3bda18fe7c03205544fac0ce3abd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72315c69_5cf6ad05",
+        "filename": "src/tracing/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-22T20:17:15Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 229,
+        "startChar": 12,
+        "endLine": 229,
+        "endChar": 20
+      },
+      "revId": "303144f2bac3bda18fe7c03205544fac0ce3abd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "024c2e3d_a53fd3c8",
+        "filename": "src/tracing/ipc/service/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-22T20:17:15Z",
+      "side": 1,
+      "message": "ditto",
+      "range": {
+        "startLine": 40,
+        "startChar": 18,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "303144f2bac3bda18fe7c03205544fac0ce3abd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0227cf_bcb8f7c3",
+        "filename": "src/tracing/test/BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-22T20:17:15Z",
+      "side": 1,
+      "message": "ditto (here and below)",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "303144f2bac3bda18fe7c03205544fac0ce3abd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

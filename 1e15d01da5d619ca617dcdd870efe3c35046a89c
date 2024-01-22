@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4395f398_e498f395",
+        "filename": "docs/design-docs/security-model.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-22T20:17:15Z",
+      "side": 0,
+      "message": "note: the trailing spaces have a semantic in markdown, they emit \u003cbr\u003e\n\nIf you use vscode, there\u0027s an option to avoid stripping whitespaces:\n\n```\n    \"[markdown]\": {\n        \"files.trimTrailingWhitespace\": false\n    },\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "1e15d01da5d619ca617dcdd870efe3c35046a89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
