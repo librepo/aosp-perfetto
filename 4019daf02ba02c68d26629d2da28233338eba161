@@ -16,6 +16,167 @@
       "message": "Please take a look thanks",
       "revId": "4019daf02ba02c68d26629d2da28233338eba161",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e096535b_b2d405a2",
+        "filename": "src/trace_processor/importers/etw/etw_module_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-22T19:44:36Z",
+      "side": 1,
+      "message": "This file isn\u0027t added in this CL (and EtwParser below doesn\u0027t exist yet).\nLet\u0027s fix compile!",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "4019daf02ba02c68d26629d2da28233338eba161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1b0707_05675a5e",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-22T19:44:36Z",
+      "side": 1,
+      "message": "It\u0027s actually the other way around; EtwTraceEvent.cpu is used first, otherwise fallback to EtwTraceEventBundle.cpu.",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "4019daf02ba02c68d26629d2da28233338eba161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "742b4e6a_15f28c55",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-22T19:44:36Z",
+      "side": 1,
+      "message": "Let\u0027s use std::optional",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 21
+      },
+      "revId": "4019daf02ba02c68d26629d2da28233338eba161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b918f85_3f348ad1",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-22T19:44:36Z",
+      "side": 1,
+      "message": "I\u0027d be useful if TokenizeEtwEvent returned base::Status, then errors can be propagated up.",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 20
+      },
+      "revId": "4019daf02ba02c68d26629d2da28233338eba161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b55f8f72_4d119a34",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-22T19:44:36Z",
+      "side": 1,
+      "message": "With TokenizeEtwEvent returning base::Status, this can return base::ErrStatus.",
+      "range": {
+        "startLine": 79,
+        "startChar": 6,
+        "endLine": 79,
+        "endChar": 19
+      },
+      "revId": "4019daf02ba02c68d26629d2da28233338eba161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2e962fd_dceab9e0",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-22T19:44:36Z",
+      "side": 1,
+      "message": "Ditto, this can return base::ErrStatus.",
+      "range": {
+        "startLine": 86,
+        "startChar": 4,
+        "endLine": 86,
+        "endChar": 17
+      },
+      "revId": "4019daf02ba02c68d26629d2da28233338eba161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "717efd49_097e5d02",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-22T19:44:36Z",
+      "side": 1,
+      "message": "Considering we already create a etw_decoder above, I don\u0027t think this saves any computation. We can thus simplify this to \n\n```\nif (etw_decoder.has_timestamp()) {\n  raw_timestamp \u003d etw_decoder.timestamp();\n}\n```\n\nWe could consider optimizing this later on, but we have to be careful about avoiding decoding at all, thus it\u0027s better to land the simpler approach first to have something to compare against.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 3
+      },
+      "revId": "4019daf02ba02c68d26629d2da28233338eba161",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
