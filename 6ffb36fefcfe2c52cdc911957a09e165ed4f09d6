@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28c85089_8eb89ab5",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af2da217_21c660c4",
+      "range": {
+        "startLine": 420,
+        "startChar": 8,
+        "endLine": 420,
+        "endChar": 21
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37c70a14_ca1f0fd7",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba847c11_9529ba3d",
+        "filename": "protos/perfetto/ipc/relay_port.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37c70a14_ca1f0fd7",
+      "range": {
+        "startLine": 39,
+        "startChar": 55,
+        "endLine": 39,
+        "endChar": 72
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "007e1cb2_ea989ebf",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "can we call this RemoteClockSync or MachineClockSync to avoid confusing it with ClockSnapshot? Same with the field name",
+      "range": {
+        "startLine": 5580,
+        "startChar": 8,
+        "endLine": 5580,
+        "endChar": 17
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e97bfc45_912056d1",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 5580,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "007e1cb2_ea989ebf",
       "range": {
         "startLine": 5580,
         "startChar": 8,
@@ -175,6 +247,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b774b3a_3afbb99c",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 5587,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f06cad9_2806bee4",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3161dd10_fc6fc19b",
@@ -188,6 +278,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "can you use ../tracing/core  (same with the previous one)\nwe avoid using absolute paths as it messes up in chromium GN builds",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 7
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c4c6f0_471f3123",
+        "filename": "src/traced_relay/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3161dd10_fc6fc19b",
       "range": {
         "startLine": 49,
         "startChar": 5,
@@ -221,6 +335,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b071f6e_5bdc889a",
+        "filename": "src/traced_relay/BUILD.gn",
+        "patchSetId": 11
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd7667b7_ec4c5c8c",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 10
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56ff79d4_13f9a056",
@@ -234,6 +372,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "you actually need to do `on_error_callback_ \u003d nullptr`. \nTHe std::move on a std::function will do nothing (it\u0027s okay for documentation purpsoes, but will keep leaking the bind state)",
+      "range": {
+        "startLine": 98,
+        "startChar": 37,
+        "endLine": 98,
+        "endChar": 55
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ccec89_8fc72f5b",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56ff79d4_13f9a056",
       "range": {
         "startLine": 98,
         "startChar": 37,
@@ -291,6 +453,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eade763_3b4a855a",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d053dea_fef88263",
+      "range": {
+        "startLine": 162,
+        "startChar": 7,
+        "endLine": 162,
+        "endChar": 35
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3da5b1c9_6138b34a",
@@ -338,6 +524,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b125904_23a436a4",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e272de_6bf35828",
+      "range": {
+        "startLine": 179,
+        "startChar": 20,
+        "endLine": 179,
+        "endChar": 35
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48857d1_492d1d22",
@@ -351,6 +561,30 @@
       "writtenOn": "2024-01-16T01:42:21Z",
       "side": 1,
       "message": "uber-nit: Initialize with kInvalidPid and override with peer_pid_linux() below to avoid an awkward #if-split statement.",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad1e705_27c4ef86",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48857d1_492d1d22",
       "range": {
         "startLine": 232,
         "startChar": 2,
@@ -408,6 +642,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a15b436_baa755f0",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aba355d7_d7442feb",
+      "range": {
+        "startLine": 289,
+        "startChar": 33,
+        "endLine": 289,
+        "endChar": 37
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7317d598_71114bdd",
@@ -421,6 +679,30 @@
       "writtenOn": "2024-01-16T01:42:21Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 309,
+        "startChar": 28,
+        "endLine": 309,
+        "endChar": 33
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f83eab7_5be28b6f",
+        "filename": "src/traced_relay/relay_service.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7317d598_71114bdd",
       "range": {
         "startLine": 309,
         "startChar": 28,
@@ -448,6 +730,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bdc01ba_f3439841",
+        "filename": "src/tracing/core/clock_snapshots.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b5d859_0acd4640",
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24df9301_ce6751dc",
@@ -461,6 +761,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "and another one here.\nThe order we use is:\n\n```\n#include header_for_this_cc_file\n\\n\n#include \"perfetto/various/headers.h\"\n\\n\n#include \"protos/generated_headers.{pbzero,gen}.h\"\n\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 30,
+        "endLine": 19,
+        "endChar": 31
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91e52b0d_8a4dd220",
+        "filename": "src/tracing/core/clock_snapshots.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24df9301_ce6751dc",
       "range": {
         "startLine": 19,
         "startChar": 30,
@@ -494,6 +818,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e944bdb_a1850591",
+        "filename": "src/tracing/core/clock_snapshots.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea69bf8f_e3cd7179",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 22
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c10b70f1_2819bdbe",
@@ -507,6 +855,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "call it ClockSnapshotVector or ClockSnapshots, it\u0027s more intuitive to read. \"Data\" adds very little",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36848675_0aee04bd",
+        "filename": "src/tracing/core/clock_snapshots.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c10b70f1_2819bdbe",
       "range": {
         "startLine": 36,
         "startChar": 6,
@@ -540,6 +912,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4916aa3_e07e18c7",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4587,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "This is removed in the latest revision.",
+      "parentUuid": "145c658d_07b7a952",
+      "range": {
+        "startLine": 4587,
+        "startChar": 2,
+        "endLine": 4587,
+        "endChar": 6
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df8b5fa6_2bb91061",
@@ -553,6 +949,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "add the machine id as well?",
+      "range": {
+        "startLine": 4615,
+        "startChar": 28,
+        "endLine": 4615,
+        "endChar": 31
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ed09ed7_8a4cd3b9",
+        "filename": "src/tracing/core/tracing_service_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4615,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "This is removed in the latest revision. I don\u0027t intend to log the raw posix clock readings as it\u0027s of little value. We can inspect the trace packets to see the clock readings.",
+      "parentUuid": "df8b5fa6_2bb91061",
       "range": {
         "startLine": 4615,
         "startChar": 28,
@@ -586,6 +1006,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "39722552_a6b390c2",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "This is removed since we don\u0027t calculate the offsets in the service.",
+      "parentUuid": "6f48eaf0_af7c9c3c",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 282,
+        "endChar": 33
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69d888b2_da95663f",
@@ -609,6 +1053,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0081a53_faf4fd46",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Thanks for catching this. std::set isn\u0027t used in the latest patch since we don\u0027t emit calculated offsets in the service.",
+      "parentUuid": "69d888b2_da95663f",
+      "range": {
+        "startLine": 285,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 7
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d6ecf1df_347486f9",
@@ -622,6 +1090,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "just return the whole const vector by ref? It\u0027s very weird to return only begin without an end. how can you make use of it?",
+      "range": {
+        "startLine": 297,
+        "startChar": 0,
+        "endLine": 299,
+        "endChar": 5
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f82b10e_bd6095cc",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "This is removed in the latest revision.",
+      "parentUuid": "d6ecf1df_347486f9",
       "range": {
         "startLine": 297,
         "startChar": 0,
@@ -679,6 +1171,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1687d739_a3dc37e6",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Removed since we are emitting clock snapshot raw data.",
+      "parentUuid": "b4d9b3fb_99f2b0f1",
+      "range": {
+        "startLine": 312,
+        "startChar": 4,
+        "endLine": 312,
+        "endChar": 42
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa17fb53_eb260a9b",
@@ -692,6 +1208,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "can you add \"relay_\" or \"remote_\" in the name here to disambiguate from clock snapshots?",
+      "range": {
+        "startLine": 624,
+        "startChar": 9,
+        "endLine": 624,
+        "endChar": 32
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3509b16_5d9475da",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa17fb53_eb260a9b",
       "range": {
         "startLine": 624,
         "startChar": 9,
@@ -725,6 +1265,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4171db65_52230046",
+        "filename": "src/tracing/core/tracing_service_impl.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcd34d99_d05913e8",
+      "range": {
+        "startLine": 877,
+        "startChar": 0,
+        "endLine": 877,
+        "endChar": 57
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f0cb5ed_924bc6d5",
@@ -748,6 +1312,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f0b6fd6_75d43b97",
+        "filename": "src/tracing/ipc/service/relay_ipc_service.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "This is removed in the latest revision.",
+      "parentUuid": "3f0cb5ed_924bc6d5",
+      "range": {
+        "startLine": 64,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 10
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "370d96c9_5ab5026b",
@@ -761,6 +1349,30 @@
       "writtenOn": "2024-01-16T12:45:42Z",
       "side": 1,
       "message": "can we make this optional, so we don\u0027t open an unnecessary door on Android?\n\nLike pass a boolean flag plumbed somewhere.\nOr for now fine to make it #ifdef LINUX only",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 69
+      },
+      "revId": "6ffb36fefcfe2c52cdc911957a09e165ed4f09d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a2643dc_114274c7",
+        "filename": "src/tracing/ipc/service/service_ipc_host_impl.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-01-22T10:02:32Z",
+      "side": 1,
+      "message": "What about exposing for non-unix sockets only?",
+      "parentUuid": "370d96c9_5ab5026b",
       "range": {
         "startLine": 132,
         "startChar": 0,
