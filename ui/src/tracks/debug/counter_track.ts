@@ -86,7 +86,7 @@ export interface SqlDataSource {
   columns: string[];
 }
 
-export async function addDebugCounterTrack(
+export async function createDebugCounterTrack(
     engine: EngineProxy,
     data: SqlDataSource,
     trackName: string,
@@ -128,5 +128,16 @@ export async function addDebugCounterTrack(
   if (config?.pinned ?? true) {
     actions.push(Actions.toggleTrackPinned({trackKey}));
   }
+  return actions;
+}
+
+export async function addDebugCounterTrack(
+    engine: EngineProxy,
+    data: SqlDataSource,
+    trackName: string,
+    columns: CounterColumns,
+    config?: CounterDebugTrackCreateConfig) {
+  const actions =
+      await createDebugCounterTrack(engine, data, trackName, columns, config);
   globals.dispatchMultiple(actions);
 }
