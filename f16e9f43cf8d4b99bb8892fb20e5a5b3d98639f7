@@ -16,6 +16,23 @@
       "message": "Hi @stevegolton@google.com, Some conflicts have been resolved, please help to review again. Thanks!",
       "revId": "f16e9f43cf8d4b99bb8892fb20e5a5b3d98639f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "607f109f_8d867c76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-22T08:48:50Z",
+      "side": 1,
+      "message": "Please could you run `git cl format --js` before submitting. You should be seeing some git presubmit warnings when you upload your patches. Other than that, looks good, thanks!",
+      "revId": "f16e9f43cf8d4b99bb8892fb20e5a5b3d98639f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
