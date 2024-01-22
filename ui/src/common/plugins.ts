@@ -20,6 +20,7 @@ import {time} from '../base/time';
 import {globals} from '../frontend/globals';
 import {
   Command,
+  CurrentSelectionSection,
   EngineProxy,
   MetricVisualisation,
   Migrate,
@@ -30,6 +31,7 @@ import {
   PluginDescriptor,
   PrimaryTrackSortKey,
   Store,
+  TabDescriptor,
   TrackDescriptor,
   TrackPredicate,
   TrackRef,
@@ -155,6 +157,23 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     return this.ctx.runCommand(id, ...args);
   }
 
+  registerTab(args: TabDescriptor): void {
+    if (!this.alive) return;
+
+    const uri = args.uri ?? uuidv4();
+    globals.tabManager.registry.set(uri, args);
+    this.trash.addCallback(() => globals.tabManager.registry.delete(uri));
+  }
+
+  registerCurrentSelectionSection(panel: CurrentSelectionSection): void {
+    if (!this.alive) return;
+
+    const tabMan = globals.tabManager;
+    tabMan.currentSelectionSectionReg.add(panel);
+    this.trash.addCallback(
+        () => tabMan.currentSelectionSectionReg.delete(panel));
+  }
+
   get sidebar() {
     return this.ctx.sidebar;
   }
@@ -163,6 +182,16 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
     openQuery: (query: string, title: string) => {
       globals.openQuery(query, title);
     },
+
+    showTab(uri: string):
+        void {
+          globals.dispatch(Actions.showTab({uri}));
+        },
+
+    hideTab(uri: string):
+        void {
+          globals.dispatch(Actions.hideTab({uri}));
+        },
   };
 
   get pluginId(): string {
