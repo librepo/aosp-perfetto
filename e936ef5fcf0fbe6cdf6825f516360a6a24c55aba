@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5f79dd76_e2bba72c",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-22T11:00:46Z",
+      "side": 1,
+      "message": "IMHO I even if this was a bit of an overkill I would still leave it this way to make sure nobody accidentally creates one of these objects.",
+      "parentUuid": "5a6e0e55_73ce72ae",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 4
+      },
+      "revId": "e936ef5fcf0fbe6cdf6825f516360a6a24c55aba",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95b8ca75_8a13672c",
         "filename": "src/trace_processor/importers/proto/packet_sequence_state.h",
         "patchSetId": 1
