@@ -42,8 +42,9 @@ source_set("lib") {
     "../../gn:default_deps",
     "../../protos/perfetto/ipc",
     "../../protos/perfetto/ipc:wire_protocol_cpp",
+    "../../src/ipc:perfetto_ipc",
     "../base",
-    "//src/ipc:perfetto_ipc",
+    "../tracing/ipc/producer",  # For relay_ipc_client.h
   ]
 }
 
@@ -53,10 +54,10 @@ perfetto_unittest_source_set("unittests") {
     ":lib",
     "../../gn:default_deps",
     "../../gn:gtest_and_gmock",
+    "../../src/ipc:perfetto_ipc",
     "../base",
     "../base:test_support",
     "../base/threading",
-    "//src/ipc:perfetto_ipc",
   ]
   sources = [
     "relay_service_unittest.cc",
