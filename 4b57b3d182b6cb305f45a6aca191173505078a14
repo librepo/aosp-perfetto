@@ -39,6 +39,30 @@
       },
       "revId": "4b57b3d182b6cb305f45a6aca191173505078a14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c467e425_32c56318",
+        "filename": "ui/src/tracks/debug/counter_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-01-22T11:26:30Z",
+      "side": 1,
+      "message": "Ah, right, didn\u0027t realise it was OK to leave a `false` there but it works fine. Done.",
+      "parentUuid": "05139aa5_53d7bd27",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 74,
+        "endChar": 19
+      },
+      "revId": "4b57b3d182b6cb305f45a6aca191173505078a14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
