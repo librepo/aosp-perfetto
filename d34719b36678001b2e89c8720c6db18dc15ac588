@@ -16,6 +16,24 @@
       "message": "There is one UI test failing and I believe this might be an existing issue that my refactor just surfaced. I would like to discuss this with you Lalit. Let me know if I should schedule something this week or rather wait for next week when you are back.\n\nThanks!",
       "revId": "d34719b36678001b2e89c8720c6db18dc15ac588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc81f8e3_f6fc46e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-01-22T14:51:02Z",
+      "side": 1,
+      "message": "Great! Was collecting the evidence as why I think there is an existing bug and just came across: https://r.android.com/2897485. Seems I was right but only until the rules where changed on Jan 5th 😄\n\nThis now means that there are 2 different types of data sources, those with unique and those with non-unique ids. The new comment states that it is up to the data sources to decide which way to go, but some interned fields are used by different data sources. So it should be the interned data field who mandates whether or not the iid have to be unique.\n\nBut PaquetSequenceState does not really support those two options (unique and non-unique) which is what indirectly made the test fail.\n\nI am happy to look into all this and clean it up as part of this refactor.",
+      "parentUuid": "83d05289_fa1b1751",
+      "revId": "d34719b36678001b2e89c8720c6db18dc15ac588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
