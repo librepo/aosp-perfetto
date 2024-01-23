@@ -22,6 +22,30 @@
       },
       "revId": "1e15d01da5d619ca617dcdd870efe3c35046a89c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caa4ba47_081bf254",
+        "filename": "docs/design-docs/security-model.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-23T11:03:44Z",
+      "side": 0,
+      "message": "I did not know that trailing whitespaces had special meaning in markdown. Reverted the changes, thanks!",
+      "parentUuid": "4395f398_e498f395",
+      "range": {
+        "startLine": 49,
+        "startChar": 45,
+        "endLine": 49,
+        "endChar": 47
+      },
+      "revId": "1e15d01da5d619ca617dcdd870efe3c35046a89c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
