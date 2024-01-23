@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5471d32c_8d1346c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "Doh, thanks!",
+      "parentUuid": "5542d3e5_4306d5f3",
+      "range": {
+        "startLine": 7,
+        "startChar": 15,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3d41b35d_10164290",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 11
@@ -77,6 +101,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce7ba195_30a21574",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "How do you mean? Attempts to hide `current_selection` won\u0027t do anything as the tab is never exists in `openTabs`. It\u0027s just added to the beginning of the list when rendering the tabs.",
+      "parentUuid": "ffc7680a_89881059",
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87dbc1f4_0a6598fa",
         "filename": "ui/src/common/plugins.ts",
         "patchSetId": 11
@@ -88,6 +130,30 @@
       "writtenOn": "2024-01-23T14:42:13Z",
       "side": 1,
       "message": "maybe tabManager could expose a delete method taking URI? Directly mutating the registry seems unfortunate - like if later internal storage method of tab manager changed (or if we needed to run some bookkeeping code post delete) we would have to audit all users of `tabManager.registry`",
+      "range": {
+        "startLine": 165,
+        "startChar": 41,
+        "endLine": 165,
+        "endChar": 61
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73204954_c070b006",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "Makes sense to me. Done.\n\nAlso added `registerTab(), `registerCurrentSelectionSection()`, and `unregisterCurrentSelectionSection()` for the same reason.",
+      "parentUuid": "87dbc1f4_0a6598fa",
       "range": {
         "startLine": 165,
         "startChar": 41,
@@ -111,6 +177,30 @@
       "writtenOn": "2024-01-23T14:42:13Z",
       "side": 1,
       "message": "I think we should bump state version when adding this.",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 20
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "661fd8ff_06d0526a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "Good call.",
+      "parentUuid": "57b6642f_ca1ef2c8",
       "range": {
         "startLine": 596,
         "startChar": 0,
@@ -146,6 +236,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eba8c2d0_a7da16ef",
+        "filename": "ui/src/common/tab_registry.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "I don\u0027t think we necessarily need one. `TabManager` should be fairly agnostic of trace lifecycle. Tabs registered through plugins should automatically get removed when a new trace is loaded. Other tabs added from random places should control their own lifecycle. If we want to clear all, we should just create a new instance of `TabManager` IMO.",
+      "parentUuid": "2c5194aa_0f665d07",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ebfccf21_22c275c6",
         "filename": "ui/src/frontend/details_panel.ts",
         "patchSetId": 11
@@ -157,6 +271,30 @@
       "writtenOn": "2024-01-23T14:42:13Z",
       "side": 1,
       "message": "nit: remove?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f504f5_51eb040c",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ebfccf21_22c275c6",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -190,6 +328,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23b3b7ee_ee0f00b4",
+        "filename": "ui/src/frontend/tab_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b48bcf3c_b2464f6f",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66406fc3_fa95f256",
@@ -213,6 +375,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08e2293_75d87eb5",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "Good catch. I think this is only relevant for ephemeral tabs. Removed and turned into a TODO.",
+      "parentUuid": "66406fc3_fa95f256",
+      "range": {
+        "startLine": 317,
+        "startChar": 19,
+        "endLine": 317,
+        "endChar": 29
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6a39f67_336f7dec",
@@ -226,6 +412,30 @@
       "writtenOn": "2024-01-23T14:42:13Z",
       "side": 1,
       "message": "? are these TODO or should they be removed",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 25
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f870c02_2606164c",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T15:39:49Z",
+      "side": 1,
+      "message": "Added a TODO - will be implemented in a future CL.",
+      "parentUuid": "c6a39f67_336f7dec",
       "range": {
         "startLine": 320,
         "startChar": 0,
