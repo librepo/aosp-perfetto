@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5492d1d_123799eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-23T16:03:24Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f0f503cbafe0499f47ce07312338a57b3ba74620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc08aac6_b1dd9d5e",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3718,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-01-23T16:03:24Z",
+      "side": 1,
+      "message": "Let\u0027s rename this one as well?",
+      "range": {
+        "startLine": 3718,
+        "startChar": 53,
+        "endLine": 3718,
+        "endChar": 66
+      },
+      "revId": "f0f503cbafe0499f47ce07312338a57b3ba74620",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
