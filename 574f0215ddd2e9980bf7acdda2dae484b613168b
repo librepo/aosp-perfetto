@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d23c457_3de438b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-23T21:05:21Z",
+      "side": 1,
+      "message": "Mostly looks good.",
+      "revId": "574f0215ddd2e9980bf7acdda2dae484b613168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa1043a_3ee98456",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-23T21:05:21Z",
+      "side": 1,
+      "message": "Nit: pass",
+      "range": {
+        "startLine": 49,
+        "startChar": 33,
+        "endLine": 49,
+        "endChar": 37
+      },
+      "revId": "574f0215ddd2e9980bf7acdda2dae484b613168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb749b96_918d58a5",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-23T21:05:21Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "574f0215ddd2e9980bf7acdda2dae484b613168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c6ea46f_896f106d",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-23T21:05:21Z",
+      "side": 1,
+      "message": "Let\u0027s move to right before it\u0027s used (line 70).",
+      "range": {
+        "startLine": 65,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 15
+      },
+      "revId": "574f0215ddd2e9980bf7acdda2dae484b613168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87ffa99a_c7aba153",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-23T21:05:21Z",
+      "side": 1,
+      "message": "Discussed offline: I think we should call TraceSorter::PushEtwEvent() in this CL.",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "574f0215ddd2e9980bf7acdda2dae484b613168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "664eaaa8_388a2c6b",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-23T21:05:21Z",
+      "side": 1,
+      "message": "EtwTokenizer() \u003d default;",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "574f0215ddd2e9980bf7acdda2dae484b613168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fa7742_77ced5db",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-23T21:05:21Z",
+      "side": 1,
+      "message": "It might make sense to implement this in this CL (by calling UpdateAppendMaxTs()).\nSince ParseEtwPacket() is implemented.",
+      "range": {
+        "startLine": 142,
+        "startChar": 77,
+        "endLine": 142,
+        "endChar": 78
+      },
+      "revId": "574f0215ddd2e9980bf7acdda2dae484b613168b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
