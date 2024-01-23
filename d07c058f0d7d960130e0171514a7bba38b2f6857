@@ -16,6 +16,69 @@
       "message": "PTAL, thanks!",
       "revId": "d07c058f0d7d960130e0171514a7bba38b2f6857",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73d9bbbe_27cad2bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:17:01Z",
+      "side": 1,
+      "message": "lgtm % nits",
+      "revId": "d07c058f0d7d960130e0171514a7bba38b2f6857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b708a7_6a83b093",
+        "filename": "ui/src/assets/widgets/empty_state.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:17:01Z",
+      "side": 1,
+      "message": "nit: extra ws",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 2
+      },
+      "revId": "d07c058f0d7d960130e0171514a7bba38b2f6857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d99c76c4_bbcf11f3",
+        "filename": "ui/src/assets/widgets/empty_state.scss",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:17:01Z",
+      "side": 1,
+      "message": "nit: dito",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 2
+      },
+      "revId": "d07c058f0d7d960130e0171514a7bba38b2f6857",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
