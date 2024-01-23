@@ -137,6 +137,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1100fb7b_3062dad1",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T20:08:30Z",
+      "side": 1,
+      "message": "I see what you\u0027re saying, but I don\u0027t really want to push knowledge about \"current_selection\" in the actions.\n\nI guess we could throw if the uri passed is not present in the list, which would make it more obvious that attempting to remove \"current_selection\" is not going to work. I didn\u0027t see many other errors getting thrown inside actions elsewhere though, and I\u0027m not convinced removing a tab that doesn\u0027t exist is necessarily an error.\n\nI considered explicitly adding \"current_selection\" as a permanent resident at slot 0 in the openTabs list - and having the actions attempt to keep it there. That way there would be explicit checks for \"current_selection\" in the actions like you suggest. This would make it technically possible to close the current_selection tab through raw edits to the store, but I think that\u0027s OK.\n\nI think it would be best to make this a comment for the sake of this CL if that works for you?",
+      "parentUuid": "d24fd25a_eef212aa",
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87dbc1f4_0a6598fa",
         "filename": "ui/src/common/plugins.ts",
         "patchSetId": 11
