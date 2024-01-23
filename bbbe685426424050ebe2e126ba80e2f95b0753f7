@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87a05d52_41801eaf",
+        "filename": "ui/src/tracks/debug/slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-23T19:35:45Z",
+      "side": 1,
+      "message": "I\u0027m not thrilled about having functions exported functions with such similar names.\n\nI know this whole thing is a bit of a hack but could you choose a better name for this function and `createDebugCounterTrack`.",
+      "revId": "bbbe685426424050ebe2e126ba80e2f95b0753f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
