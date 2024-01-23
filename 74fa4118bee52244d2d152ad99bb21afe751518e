@@ -119,6 +119,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d24fd25a_eef212aa",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T16:26:31Z",
+      "side": 1,
+      "message": "right but people will end up passing `\u0027current_selection\u0027` here without really thinking about it. (For example they\u0027ll do stuff like `closeTab({uri: state.tabs.currentTab})`) and there\u0027s not an obvious behaviour callers could expect (both throw an error and do nothing are reasonable). So probably the behaviour of this function on that input should have a comment if not an explicit case handling that.\n\nI agree at the moment it does nothing if you pass `current_selection` which is probably reasonable.",
+      "parentUuid": "ce7ba195_30a21574",
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "87dbc1f4_0a6598fa",
         "filename": "ui/src/common/plugins.ts",
         "patchSetId": 11
@@ -248,6 +266,30 @@
       "side": 1,
       "message": "I don\u0027t think we necessarily need one. `TabManager` should be fairly agnostic of trace lifecycle. Tabs registered through plugins should automatically get removed when a new trace is loaded. Other tabs added from random places should control their own lifecycle. If we want to clear all, we should just create a new instance of `TabManager` IMO.",
       "parentUuid": "2c5194aa_0f665d07",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f17eaf3_2947f6be",
+        "filename": "ui/src/common/tab_registry.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T16:26:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eba8c2d0_a7da16ef",
       "range": {
         "startLine": 36,
         "startChar": 0,
