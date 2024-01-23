@@ -39,6 +39,201 @@
       "message": "PTAL, thanks!",
       "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fcab5b5_13cd3af3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "Generally looks great! A few small comments here and there but I tried out the CL above this one and it\u0027s pretty nice already 😊",
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffc7680a_89881059",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1030,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "Maybe we should reject attempts to hide the `current_selection` tab explicitly?",
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87dbc1f4_0a6598fa",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "maybe tabManager could expose a delete method taking URI? Directly mutating the registry seems unfortunate - like if later internal storage method of tab manager changed (or if we needed to run some bookkeeping code post delete) we would have to audit all users of `tabManager.registry`",
+      "range": {
+        "startLine": 165,
+        "startChar": 41,
+        "endLine": 165,
+        "endChar": 61
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57b6642f_ca1ef2c8",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "I think we should bump state version when adding this.",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 20
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5194aa_0f665d07",
+        "filename": "ui/src/common/tab_registry.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "Do we need a \u0027clear all\u0027/\u0027reset\u0027 method? I think I remember that coming up for one of the other plugin interfaces to remove everything on trace load.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 1
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebfccf21_22c275c6",
+        "filename": "ui/src/frontend/details_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b48bcf3c_b2464f6f",
+        "filename": "ui/src/frontend/tab_panel.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66406fc3_fa95f256",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "It can\u0027t be omitted per the type. Should this be \u0027If empty\u0027? Or maybe the type is wrong.",
+      "range": {
+        "startLine": 317,
+        "startChar": 19,
+        "endLine": 317,
+        "endChar": 29
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6a39f67_336f7dec",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-01-23T14:42:13Z",
+      "side": 1,
+      "message": "? are these TODO or should they be removed",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 25
+      },
+      "revId": "74fa4118bee52244d2d152ad99bb21afe751518e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
