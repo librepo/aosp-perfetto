@@ -1,0 +1,573 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61db12cf_75f714bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "WOW",
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93c18d87_b273c769",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "Can you please tell me why it is the preferred formatting? I remember writing something like that once (maybe even here) and you told me that this format should only be used in assignment.",
+      "range": {
+        "startLine": 840,
+        "startChar": 2,
+        "endLine": 840,
+        "endChar": 48
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa39f917_796789aa",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1fbfc2_7853a115",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "I think forward declarations should be at the top",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbc6b8f1_df1c7610",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "at the top",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 13
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "492ac281_73e68c92",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "containing",
+      "range": {
+        "startLine": 67,
+        "startChar": 16,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb718fb2_7d7aa5c4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "new line lower",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 3
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f63efe4_b45508f4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "NodeState",
+      "range": {
+        "startLine": 197,
+        "startChar": 9,
+        "endLine": 197,
+        "endChar": 14
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dbe83b0_ee9cfde7",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 321,
+        "startChar": 64,
+        "endLine": 321,
+        "endChar": 67
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71a1d80_0e14a142",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "a repeated",
+      "range": {
+        "startLine": 325,
+        "startChar": 46,
+        "endLine": 325,
+        "endChar": 54
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13e9d599_3f6f2846",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 328,
+        "startChar": 63,
+        "endLine": 328,
+        "endChar": 71
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88d8d03e_9aae4c06",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "more verbose?",
+      "range": {
+        "startLine": 338,
+        "startChar": 44,
+        "endLine": 338,
+        "endChar": 65
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bb1c68d_0a6414e8",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 347,
+        "startChar": 44,
+        "endLine": 347,
+        "endChar": 64
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4388e69_07066c75",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "the graph",
+      "range": {
+        "startLine": 355,
+        "startChar": 64,
+        "endLine": 355,
+        "endChar": 69
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c56bc70d_8aa82bcc",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "2024 man",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27405be_86d58f2e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dominator_tree.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "Are you sure it would not be cleaner with \"root_id\"?",
+      "range": {
+        "startLine": 48,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 21
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1d2e4b_bd002b76",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "964c868b_4cef732c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/BUILD.gn",
+        "patchSetId": 13
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "shouldn\u0027t experimental flame graph and heap graphs and all of those be moved here?",
+      "range": {
+        "startLine": 17,
+        "startChar": 25,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dfe1e21_592f5946",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/dominator_tree.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4ac33e9_b203775c",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "unique PID. UniquePID is not something we have been using in the documentation",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 32
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec66fe97_3efba223",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "as mentioned before (by you): if you touch docs you should fix them",
+      "range": {
+        "startLine": 465,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 22
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f2849a7_54a40e88",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 515,
+        "startChar": 0,
+        "endLine": 516,
+        "endChar": 22
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d282590a_0a2ca61a",
+        "filename": "src/trace_processor/tables/profiler_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "change the order. \"The deobfuscated name if field_name ...\"",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 555,
+        "endChar": 24
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9780a24b_2ad396a2",
+        "filename": "test/trace_processor/diff_tests/stdlib/graphs/dominator_tree_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6ab49f0_b16cac93",
+        "filename": "test/trace_processor/diff_tests/stdlib/graphs/dominator_tree_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-23T14:24:29Z",
+      "side": 1,
+      "message": "Please use a trace from data/ if the trace is supposed to be trivial/ignored. It would make it easier for future cleanups. We should also have an empty trace for this need. Here and below.",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 18
+      },
+      "revId": "f8bfa5f9bf242769a287aa07298496fe41069365",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
