@@ -136,6 +136,11 @@ class TraceSorter {
     AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTrackEvent, id);
   }
 
+  inline void PushEtwEvent(uint32_t /*cpu*/,
+                           int64_t /*timestamp*/,
+                           TraceBlobView /*tbv*/,
+                           RefPtr<PacketSequenceStateGeneration> /*state*/) {}
+
   inline void PushFtraceEvent(uint32_t cpu,
                               int64_t timestamp,
                               TraceBlobView tbv,
@@ -213,6 +218,7 @@ class TraceSorter {
       kFuchsiaRecord,
       kTrackEvent,
       kSystraceLine,
+      kEtwEvent,
       kMax = kSystraceLine,
     };
 
@@ -327,6 +333,7 @@ class TraceSorter {
 
   void ParseTracePacket(const TimestampedEvent&);
   void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
+  void ParseEtwPacket(uint32_t cpu, const TimestampedEvent&);
 
   void MaybeExtractEvent(size_t queue_idx, const TimestampedEvent&);
   void ExtractAndDiscardTokenizedObject(const TimestampedEvent& event);
