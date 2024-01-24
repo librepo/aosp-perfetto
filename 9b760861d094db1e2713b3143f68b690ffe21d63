@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc36a8b8_83fb0fec",
+        "filename": "ui/src/tracks/debug/counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-24T10:27:41Z",
+      "side": 1,
+      "message": "Nit: `addDebugCounterTrack`",
+      "range": {
+        "startLine": 92,
+        "startChar": 3,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "9b760861d094db1e2713b3143f68b690ffe21d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dcab313_acd9df8a",
+        "filename": "ui/src/tracks/debug/counter_track.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-24T10:27:41Z",
+      "side": 1,
+      "message": "Nit: `createDebugCounterTrackActions`",
+      "range": {
+        "startLine": 138,
+        "startChar": 39,
+        "endLine": 138,
+        "endChar": 67
+      },
+      "revId": "9b760861d094db1e2713b3143f68b690ffe21d63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
