@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13bddd62_1a3b2a70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3257526
+      },
+      "writtenOn": "2024-01-24T09:12:34Z",
+      "side": 1,
+      "message": "Hello! My colleagues have many systrace files they want to analyze with Perfetto UI, but they always complain about not being able to directly see the \"blocked functions\" on uninterruptible sleep slices\u0027 details panel in Perfetto UI. Therefore, I made this modification to support systrace analysis. Please review it. Thank you.",
+      "revId": "ba829d998995a55d0c9b04e872fd9c04e409675f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
