@@ -98,6 +98,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6b17e9b_c99f1b20",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-01-24T15:27:59Z",
+      "side": 1,
+      "message": "Another possibility if we want to land this quickly would be to not use a number but rather \"a\", \"b\" suffixes and then leave it up to the user to determine if \"a\" matches cr- or cr-2. If we go this route please file a fix it bug to fix this more generically.",
+      "parentUuid": "9978de39_4fc6516e",
+      "range": {
+        "startLine": 108,
+        "startChar": 30,
+        "endLine": 108,
+        "endChar": 52
+      },
+      "revId": "83770ddc0d260ac4ec073233f200f4336abe1f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8af4c53_a5f46b49",
         "filename": "test/trace_processor/diff_tests/parser/parsing/chrome_metadata.out",
         "patchSetId": 12
