@@ -83,3 +83,6 @@ if (enable_perfetto_trace_processor) {
 if (enable_perfetto_traced_relay) {
   perfetto_unittests_targets += [ "src/traced_relay:unittests" ]
 }
+
+# TODO(vaage): Should the trace redaction tests be behind a flag(s).
+perfetto_unittests_targets += [ "src/trace_redaction:unittests" ]

@@ -20,6 +20,8 @@
 #include <optional>
 #include <string>
 
+#include "../components/timeline/timeline.h"
+
 namespace perfetto::trace_redaction {
 
 /**
@@ -37,6 +39,11 @@ class Context {
   std::string package_name;
 
   std::optional<uint64_t> package_uid;
+
+  /**
+   * A timeline containing spans for every pid in the trace.
+   */
+  std::optional<Timeline> general_timeline_;
 };
 
 }  // namespace perfetto::trace_redaction

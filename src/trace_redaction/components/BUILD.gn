@@ -1,0 +1,8 @@
+source_set("components") {
+  public_deps = [ "timeline" ]
+}
+
+source_set("unittests") {
+  testonly = true
+  public_deps = [ "timeline:unittests" ]
+}

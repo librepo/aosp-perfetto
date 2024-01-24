@@ -21,6 +21,7 @@ source_set("framework") {
     "transform_primitive.h",
   ]
   deps = [
+    "../components",
     "//gn:default_deps",
     "//include/perfetto/base",
     "//protos/perfetto/trace:lite",
