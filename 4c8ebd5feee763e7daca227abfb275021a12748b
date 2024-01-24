@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "846c3863_1f4631db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Thanks! +Hector, +Steve: FYI as this is touching UI code.",
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd5bcc7b_0916e567",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-01-23T08:41:58Z",
       "side": 1,
       "message": "please inline a comment for each of those values",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 6
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "280973b6_3307cd63",
+        "filename": "docs/data-sources/java-heap-profiler.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd5bcc7b_0916e567",
       "range": {
         "startLine": 80,
         "startChar": 0,
@@ -47,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c74d4bea_30a55cd4",
+        "filename": "docs/data-sources/native-heap-profiler.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "615c8874_8b9c4ad4",
+      "range": {
+        "startLine": 662,
+        "startChar": 0,
+        "endLine": 667,
+        "endChar": 6
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "697466d2_6cc605f7",
@@ -60,6 +125,30 @@
       "writtenOn": "2024-01-23T08:41:58Z",
       "side": 1,
       "message": "Is this really needed? We can\u0027t submit anything without listing all types",
+      "range": {
+        "startLine": 120,
+        "startChar": 20,
+        "endLine": 120,
+        "endChar": 37
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e134fb3c_7244efb2",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/descendant.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "697466d2_6cc605f7",
       "range": {
         "startLine": 120,
         "startChar": 20,
@@ -93,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "075b1f4f_8739ecc8",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/descendant.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bfb2617_22f88072",
+      "range": {
+        "startLine": 146,
+        "startChar": 18,
+        "endLine": 146,
+        "endChar": 36
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "198f41cd_46037298",
@@ -106,6 +219,30 @@
       "writtenOn": "2024-01-23T08:41:58Z",
       "side": 1,
       "message": "offset?",
+      "range": {
+        "startLine": 61,
+        "startChar": 55,
+        "endLine": 61,
+        "endChar": 58
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778490c7_2af6b43f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "198f41cd_46037298",
       "range": {
         "startLine": 61,
         "startChar": 55,
@@ -162,6 +299,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e51dc782_999216d4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a246f9_e3225ff0",
+      "range": {
+        "startLine": 122,
+        "startChar": 51,
+        "endLine": 122,
+        "endChar": 52
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87bc5c23_7277353d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d412c8e3_d7b2992a",
+      "range": {
+        "startLine": 122,
+        "startChar": 28,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccfe3756_25fb85e2",
@@ -175,6 +360,30 @@
       "writtenOn": "2024-01-23T08:41:58Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 126,
+        "startChar": 28,
+        "endLine": 126,
+        "endChar": 30
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d8b3b4_4a057f91",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccfe3756_25fb85e2",
       "range": {
         "startLine": 126,
         "startChar": 28,
@@ -208,6 +417,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b35c896_dd9044a1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3353a3e5_bf440b00",
+      "range": {
+        "startLine": 152,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 3
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa255bb0_8022b1cb",
@@ -221,6 +454,30 @@
       "writtenOn": "2024-01-23T08:41:58Z",
       "side": 1,
       "message": "switch?",
+      "range": {
+        "startLine": 324,
+        "startChar": 2,
+        "endLine": 324,
+        "endChar": 4
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c169408_52a44401",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/experimental_flamegraph.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa255bb0_8022b1cb",
       "range": {
         "startLine": 324,
         "startChar": 2,
@@ -254,6 +511,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44f9d1c3_0d790e0b",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e81250b6_27a20ea8",
+      "range": {
+        "startLine": 415,
+        "startChar": 66,
+        "endLine": 415,
+        "endChar": 69
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "501e54e1_0c1a8b50",
@@ -267,6 +548,30 @@
       "writtenOn": "2024-01-23T08:41:58Z",
       "side": 1,
       "message": "Can we test those nulls somewhere?",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 192,
+        "endChar": 14
+      },
+      "revId": "4c8ebd5feee763e7daca227abfb275021a12748b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38b3c566_4402c7ce",
+        "filename": "test/trace_processor/diff_tests/parser/profiling/tests.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-24T01:10:33Z",
+      "side": 1,
+      "message": "Unfortunately if you look at the implementation, you\u0027ll see these parameters have no effect so testing them is meaningless.",
+      "parentUuid": "501e54e1_0c1a8b50",
       "range": {
         "startLine": 189,
         "startChar": 0,
