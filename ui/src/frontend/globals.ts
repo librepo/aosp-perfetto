@@ -42,6 +42,7 @@ import {
   ProfileType,
   RESOLUTION_DEFAULT,
   State,
+  TabsV2State,
 } from '../common/state';
 import {TabManager} from '../common/tab_registry';
 import {TimestampFormat, timestampFormat} from '../common/timestamp_format';
@@ -285,7 +286,7 @@ class Globals {
   private _utcOffset = Time.ZERO;
   private _traceTzOffset = Time.ZERO;
   private _openQueryHandler?: OpenQueryHandler;
-  private _tabManager = new TabManager();
+  private _tabManager?: TabManager;
 
   scrollToTrackKey?: string|number;
   httpRpcState: HttpRpcState = {connected: false};
@@ -317,6 +318,9 @@ class Globals {
     this._dispatch = dispatch;
     this._router = router;
     this._store = createStore(initialState);
+    const tabStore =
+        this._store.createSubStore(['tabs'], (x) => x as TabsV2State);
+    this._tabManager = new TabManager(tabStore);
     this._cmdManager = cmdManager;
     this._timeline = new Timeline();
 
@@ -781,7 +785,7 @@ class Globals {
   }
 
   get tabManager() {
-    return this._tabManager;
+    return assertExists(this._tabManager);
   }
 
   // Offset between t=0 and the configured time domain.
