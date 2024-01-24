@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02e27475_dd48ab55",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-01-24T14:58:14Z",
+      "side": 1,
+      "message": "My concern with using this metadata counter is that we seem to use it only when parsing out [ChromeMetadata](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/importers/proto/proto_trace_parser.cc;l\u003d248;drc\u003d3d752071fdcd58590cad8d7cbd9e3ed2f5d20253) rather than ChromeMetadataPacket, and that ChromeMetadata appears to be a deprecated field per [this](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/protos/perfetto/trace/chrome/chrome_trace_event.proto;l\u003d117;bpv\u003d1;bpt\u003d1?q\u003dlanguage:proto%20chromemetadata\u0026ss\u003dchromium%2Fchromium%2Fsrc) spec. \n\nI think we may want to know if and when the ChromeMetadata and ChromeMetadataPacket need to have the same counters.",
+      "parentUuid": "689d4201_790dc888",
+      "range": {
+        "startLine": 108,
+        "startChar": 30,
+        "endLine": 108,
+        "endChar": 52
+      },
+      "revId": "83770ddc0d260ac4ec073233f200f4336abe1f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c8af4c53_a5f46b49",
         "filename": "test/trace_processor/diff_tests/parser/parsing/chrome_metadata.out",
         "patchSetId": 12
