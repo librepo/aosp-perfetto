@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8af4c53_a5f46b49",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/chrome_metadata.out",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-01-24T10:52:42Z",
+      "side": 1,
+      "message": "Should we have a trace with multiple chromes?\n\nIn particular I\u0027m interested in ensuring that the cr-field_trial_hashes has the same number as json provided ones.\n\nSo I would want a test trace that used both this one and the json one here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/importers/proto/proto_trace_parser.cc;l\u003d273;drc\u003dd9f288711b4175fa775fb57f6c931a3836fa324d and validated they get the same number.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 39
+      },
+      "revId": "83770ddc0d260ac4ec073233f200f4336abe1f97",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
