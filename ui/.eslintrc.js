@@ -33,8 +33,7 @@ module.exports = {
       },
     ],
 
-    // Indentation handled by clang-format --js:
-    'indent': 'off',
+    "indent": ["error", 2],
 
     // clang-format --js formats EOL comments after (e.g.) an if like:
     // if (foo) {  // insightful comment

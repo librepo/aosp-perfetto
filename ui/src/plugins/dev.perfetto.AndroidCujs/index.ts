@@ -27,7 +27,7 @@ class AndroidCujs implements Plugin {
       id: 'dev.perfetto.AndroidCujs#ListJankCUJs',
       name: 'Run query: Android Jank CUJs',
       callback: () => ctx.tabs.openQuery(
-          `
+        `
             SELECT RUN_METRIC('android/android_jank_cuj.sql');
             SELECT RUN_METRIC('android/jank/internal/counters.sql');
 
@@ -89,14 +89,14 @@ class AndroidCujs implements Plugin {
               AND cuj.dur > 0
             ORDER BY state asc, cuj.ts desc;
           `,
-          'Android Jank CUJs'),
+        'Android Jank CUJs'),
     });
 
     ctx.registerCommand({
       id: 'dev.perfetto.AndroidCujs#ListLatencyCUJs',
       name: 'Run query: Android Latency CUJs',
       callback: () => ctx.tabs.openQuery(
-          `
+        `
             SELECT
               CASE
                 WHEN
@@ -128,7 +128,7 @@ class AndroidCujs implements Plugin {
               AND cuj.dur > 0
             ORDER BY state asc, ts desc;
           `,
-          'Android Latency CUJs'),
+        'Android Latency CUJs'),
     });
   }
 }
