@@ -338,6 +338,7 @@ class TraceSorter {
   }
 
   void ParseTracePacket(const TimestampedEvent&);
+  void ParseEtwPacket(uint32_t cpu, const TimestampedEvent&);
   void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
   void ParseEtwPacket(uint32_t cpu, const TimestampedEvent&);
 
