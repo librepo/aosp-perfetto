@@ -16,6 +16,24 @@
       "message": "as discussed offline lets all or nothing this if we\u0027re disabling `CheckPatchFormatted`",
       "revId": "c787c75c9cd59ac49fad648e9264e43fef64f1fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b078b60_ab5b81a3",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-24T14:02:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e94635d_9c5ffb52",
+      "revId": "c787c75c9cd59ac49fad648e9264e43fef64f1fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
