@@ -46,6 +46,7 @@ import {onClickCopy} from './clipboard';
 import {CookieConsent} from './cookie_consent';
 import {globals} from './globals';
 import {toggleHelp} from './help_modal';
+import {Notes} from './notes';
 import {Omnibox, OmniboxOption} from './omnibox';
 import {verticalScrollToTrack} from './scroll_helper';
 import {executeSearch} from './search_handler';
@@ -113,6 +114,7 @@ export class App implements m.ClassComponent {
   constructor() {
     const unreg = globals.commandManager.registerCommandSource(this);
     this.trash.add(unreg);
+    this.trash.add(new Notes());
   }
 
   private enterCommandMode(): void {
