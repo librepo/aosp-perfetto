@@ -29,3 +29,8 @@ source_set("integrationtests") {
   testonly = true
   deps = [ "primitives:integrationtests" ]
 }
+
+source_set("unittests") {
+  testonly = true
+  deps = [ "components:unittests" ]
+}

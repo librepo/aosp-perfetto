@@ -1,0 +1,23 @@
+source_set("timeline") {
+  sources = [
+    "timeline.cc",
+    "timeline.h",
+  ]
+  deps = [
+    "//gn:default_deps",
+    "//include/perfetto/ext/base",
+  ]
+}
+
+source_set("unittests") {
+  testonly = true
+
+  sources = [ "timeline_unittest.cc" ]
+
+  deps = [
+    ":timeline",
+    "//gn:default_deps",
+    "//gn:gtest_and_gmock",
+    "//src/base:test_support",
+  ]
+}
