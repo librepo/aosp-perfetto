@@ -43,7 +43,7 @@ class Context {
   /**
    * A timeline containing spans for every pid in the trace.
    */
-  std::optional<Timeline> general_timeline_;
+  std::unique_ptr<Timeline> general_timeline_;
 };
 
 }  // namespace perfetto::trace_redaction

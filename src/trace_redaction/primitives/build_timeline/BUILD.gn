@@ -1,0 +1,24 @@
+source_set("build_timeline") {
+  sources = [
+    "build_timeline.cc",
+    "build_timeline.h",
+  ]
+  deps = [
+    "../../framework",
+    "//gn:default_deps",
+    "//include/perfetto/base",
+    "//protos/perfetto/trace:lite",
+  ]
+}
+
+source_set("integrationtests") {
+  testonly = true
+  sources = [ "build_timeline_integrationtest.cc" ]
+  deps = [
+    ":build_timeline",
+    "../../framework",
+    "//gn:default_deps",
+    "//gn:gtest_and_gmock",
+    "//src/base:test_support",
+  ]
+}

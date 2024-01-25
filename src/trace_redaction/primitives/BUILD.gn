@@ -13,10 +13,16 @@
 # limitations under the License.
 
 source_set("primitives") {
-  public_deps = [ "find_package_info" ]
+  public_deps = [
+    "build_timeline",
+    "find_package_info",
+  ]
 }
 
 source_set("integrationtests") {
   testonly = true
-  public_deps = [ "find_package_info:integrationtests" ]
+  public_deps = [
+    "build_timeline:integrationtests",
+    "find_package_info:integrationtests",
+  ]
 }
