@@ -13,13 +13,13 @@
 // limitations under the License.
 
 import {runQuery} from '../../common/queries';
+import {addDebugSliceTrack} from '../../core/debug_tracks';
 import {
   Plugin,
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
-import {addDebugSliceTrack} from '../../tracks/debug/slice_track';
 
 
 const JANK_CUJ_QUERY_PRECONDITIONS = `
@@ -140,7 +140,7 @@ class AndroidCujs implements Plugin {
       name: 'Pin: Android Jank CUJs',
       callback: () => {
         runQuery(JANK_CUJ_QUERY_PRECONDITIONS, ctx.engine).then(() => {
-          addDebugSliceTrack(
+          ctx.timeline.addDebugSliceTrack(
             ctx.engine,
             {
               sqlSource: JANK_CUJ_QUERY,

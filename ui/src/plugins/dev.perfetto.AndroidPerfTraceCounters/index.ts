@@ -18,7 +18,6 @@ import {
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
-import {addDebugSliceTrack} from '../../tracks/debug/slice_track';
 
 class AndroidPerfTraceCounters implements Plugin {
   onActivate(_: PluginContext): void {}
@@ -78,7 +77,7 @@ WITH
   )
 `;
 
-        await addDebugSliceTrack(
+        await ctx.timeline.addDebugSliceTrack(
           ctx.engine,
           {
             sqlSource: sqlPrefix + `

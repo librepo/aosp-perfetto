@@ -22,9 +22,7 @@ import {Select} from '../../widgets/select';
 import {TextInput} from '../../widgets/text_input';
 
 import {addDebugCounterTrack} from './counter_track';
-import {addDebugSliceTrack, SqlDataSource} from './slice_track';
-
-export const ARG_PREFIX = 'arg_';
+import {SqlDataSource, addDebugSliceTrack} from '../../core/debug_tracks';
 
 export function uuidToViewName(uuid: string): string {
   return `view_${uuid.split('-').join('_')}`;
