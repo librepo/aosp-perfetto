@@ -129,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0744457b_989193f3",
+        "filename": "ui/src/public/utils.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1967833
+      },
+      "writtenOn": "2024-01-25T10:47:14Z",
+      "side": 1,
+      "message": "Done, aosp/2912626",
+      "parentUuid": "213c8be4_7b9baf6b",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 40
+      },
+      "revId": "7465e6e296713aa33997f0161bc538b0a0ad15d1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7873f72_a06cf074",
