@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5daf75_dc361e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-01-25T10:53:13Z",
+      "side": 1,
+      "message": "Updated to use the letter format instead of the numeric.",
+      "revId": "8cd8eeb0b557a56d05aca85ea4a21619acfdf1af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
