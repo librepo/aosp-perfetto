@@ -21,6 +21,7 @@ import {Selection} from '../common/state';
 import {PanelSize} from '../frontend/panel';
 import {Migrate, Store} from '../frontend/store';
 import {EngineProxy} from '../trace_processor/engine';
+import {DebugTrackV2CreateConfig, SliceColumns, SqlDataSource} from '../core/debug_tracks';
 
 export {createStore, Migrate, Store} from '../frontend/store';
 export {EngineProxy} from '../trace_processor/engine';
@@ -33,6 +34,7 @@ export {
   STR_NULL,
 } from '../trace_processor/query_result';
 export {BottomTabAdapter} from './utils';
+export {DEBUG_SLICE_TRACK_URI} from '../core/debug_tracks';
 
 export interface Slice {
   // These properties are updated only once per query result when the Slice
@@ -361,6 +363,13 @@ export interface PluginContextTrace extends PluginContext {
 
     // Bring a timestamp into view.
     panToTimestamp(ts: time): void;
+
+    addDebugSliceTrack(engine: EngineProxy,
+      data: SqlDataSource,
+      trackName: string,
+      sliceColumns: SliceColumns,
+      argColumns: string[],
+      config?: DebugTrackV2CreateConfig): Promise<void>;
   }
 
   // Control over the bottom details pane.

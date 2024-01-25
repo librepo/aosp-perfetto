@@ -28,7 +28,6 @@ import {
   TimeSpan,
 } from '../base/time';
 import {Actions} from '../common/actions';
-import {pluginManager} from '../common/plugins';
 import {runQuery} from '../common/queries';
 import {
   DurationPrecision,
@@ -39,7 +38,6 @@ import {
 import {raf} from '../core/raf_scheduler';
 import {Command} from '../public';
 import {EngineProxy} from '../trace_processor/engine';
-import {addDebugSliceTrack} from '../tracks/debug/slice_track';
 import {THREAD_STATE_TRACK_KIND} from '../tracks/thread_state';
 import {HotkeyConfig, HotkeyContext} from '../widgets/hotkey_context';
 import {HotkeyGlyphs} from '../widgets/hotkey_glyphs';
@@ -61,6 +59,7 @@ import {Utid} from './sql_types';
 import {getThreadInfo} from './thread_and_process_info';
 import {Topbar} from './topbar';
 import {shareTrace} from './trace_attrs';
+import {addDebugSliceTrack} from '../core/debug_tracks';
 
 function renderPermalink(): m.Children {
   const permalink = globals.state.permalink;
@@ -245,7 +244,7 @@ export class App implements m.ClassComponent {
 
       if (firstThreadStateTrack) {
         const trackInfo = globals.state.tracks[firstThreadStateTrack];
-        const trackDesc = pluginManager.resolveTrackInfo(trackInfo.uri);
+        const trackDesc = globals.trackManager.resolveTrackInfo(trackInfo.uri);
         if (trackDesc?.kind === THREAD_STATE_TRACK_KIND &&
             trackDesc?.utid !== undefined) {
           return trackDesc?.utid;
@@ -507,7 +506,7 @@ export class App implements m.ClassComponent {
       name: 'Find track by URI',
       callback:
           async () => {
-            const tracks = Array.from(pluginManager.trackRegistry.values());
+            const tracks = globals.trackManager.getAllTracks();
             const options = tracks.map(({uri}): PromptOption => {
               return {key: uri, displayName: uri};
             });
