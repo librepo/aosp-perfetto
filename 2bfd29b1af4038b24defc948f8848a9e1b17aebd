@@ -16,6 +16,52 @@
       "message": "Hi Lalit, do you mind checking if these TraceProcessor changes are okay to submit? Thanks!",
       "revId": "2bfd29b1af4038b24defc948f8848a9e1b17aebd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2de204b5_11d717d5",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-25T18:12:33Z",
+      "side": 1,
+      "message": "nit: please use base::StackString for this. It will be a lot easier to understand.",
+      "range": {
+        "startLine": 107,
+        "startChar": 63,
+        "endLine": 118,
+        "endChar": 27
+      },
+      "revId": "2bfd29b1af4038b24defc948f8848a9e1b17aebd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7858935a_a4265456",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-25T18:12:33Z",
+      "side": 1,
+      "message": "nit: again base::StackString.",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 160,
+        "endChar": 33
+      },
+      "revId": "2bfd29b1af4038b24defc948f8848a9e1b17aebd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
