@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import {Time} from '../base/time';
+
 import {pluginManager} from '../common/plugins';
 import {Area} from '../common/state';
 import {featureFlags} from '../core/feature_flags';
