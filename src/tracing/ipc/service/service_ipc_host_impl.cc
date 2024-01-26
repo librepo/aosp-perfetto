@@ -15,14 +15,17 @@
  */
 
 #include "src/tracing/ipc/service/service_ipc_host_impl.h"
+#include <memory>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/ipc/host.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "src/tracing/ipc/service/consumer_ipc_service.h"
 #include "src/tracing/ipc/service/producer_ipc_service.h"
+#include "src/tracing/ipc/service/relay_ipc_service.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include "src/tracing/ipc/shared_memory_windows.h"
@@ -61,7 +64,8 @@ bool ServiceIPCHostImpl::Start(
   // Initialize the IPC transport.
   for (const auto& producer_socket_name : producer_socket_names)
     producer_ipc_ports_.emplace_back(
-        ipc::Host::CreateInstance(producer_socket_name.c_str(), task_runner_));
+        ipc::Host::CreateInstance(producer_socket_name.c_str(), task_runner_),
+        producer_socket_name);
   consumer_ipc_port_ =
       ipc::Host::CreateInstance(consumer_socket_name, task_runner_);
   return DoStart();
@@ -73,7 +77,8 @@ bool ServiceIPCHostImpl::Start(base::ScopedSocketHandle producer_socket_fd,
 
   // Initialize the IPC transport.
   producer_ipc_ports_.emplace_back(
-      ipc::Host::CreateInstance(std::move(producer_socket_fd), task_runner_));
+      ipc::Host::CreateInstance(std::move(producer_socket_fd), task_runner_),
+      "");
   consumer_ipc_port_ =
       ipc::Host::CreateInstance(std::move(consumer_socket_fd), task_runner_);
   return DoStart();
@@ -86,7 +91,7 @@ bool ServiceIPCHostImpl::Start(std::unique_ptr<ipc::Host> producer_host,
   PERFETTO_DCHECK(consumer_host);
 
   // Initialize the IPC transport.
-  producer_ipc_ports_.emplace_back(std::move(producer_host));
+  producer_ipc_ports_.emplace_back(std::move(producer_host), "");
   consumer_ipc_port_ = std::move(consumer_host);
 
   return DoStart();
@@ -118,14 +123,24 @@ bool ServiceIPCHostImpl::DoStart() {
   // consumer port ipcs might exhaust the send buffer under normal operation
   // due to large messages such as ReadBuffersResponse.
   for (auto& producer_ipc_port : producer_ipc_ports_)
-    producer_ipc_port->SetSocketSendTimeoutMs(kProducerSocketTxTimeoutMs);
+    producer_ipc_port.first->SetSocketSendTimeoutMs(kProducerSocketTxTimeoutMs);
 
   // TODO(fmayer): add a test that destroyes the ServiceIPCHostImpl soon after
   // Start() and checks that no spurious callbacks are issued.
-  for (auto& producer_ipc_port : producer_ipc_ports_) {
+  for (auto& [producer_ipc_port, sock_name] : producer_ipc_ports_) {
     bool producer_service_exposed = producer_ipc_port->ExposeService(
         std::unique_ptr<ipc::Service>(new ProducerIPCService(svc_.get())));
     PERFETTO_CHECK(producer_service_exposed);
+
+    auto sock_family = base::GetSockFamily(sock_name.c_str());
+    if (sock_family == base::SockFamily::kUnix ||
+        sock_family == base::SockFamily::kUnspec)
+      continue;
+    // Expose a secondary service for sync with remote relay service only if
+    // |sock_name| shows that the producer socket family isn't kUnix.
+    bool relay_service_exposed = producer_ipc_port->ExposeService(
+        std::unique_ptr<ipc::Service>(new RelayIPCService(svc_.get())));
+    PERFETTO_CHECK(relay_service_exposed);
   }
 
   bool consumer_service_exposed = consumer_ipc_port_->ExposeService(
