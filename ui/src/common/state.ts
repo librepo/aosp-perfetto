@@ -132,7 +132,8 @@ export const MAX_TIME = 180;
 // 42. Rename trackId -> trackKey.
 // 43. Remove visibleTracks.
 // 44. Add TabsV2 state
-export const STATE_VERSION = 44;
+// 45. Remove trackKeyByTrackId.
+export const STATE_VERSION = 45;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -547,7 +548,6 @@ export interface State {
   traceUuid?: string;
   trackGroups: ObjectById<TrackGroupState>;
   tracks: ObjectByKey<TrackState>;
-  trackKeyByTrackId: {[key: number]: string;};
   utidToThreadSortKey: UtidToTrackSortKey;
   areas: ObjectById<AreaById>;
   aggregatePreferences: ObjectById<AggregationState>;
