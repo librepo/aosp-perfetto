@@ -96,3 +96,4 @@ SELECT
 FROM internal_startup_start_events start_events
   LEFT JOIN internal_launch_causes launches
   USING(activity_id, browser_upid);
+
