@@ -146,11 +146,6 @@ export class App implements m.ClassComponent {
   private omniboxInputEl?: HTMLInputElement;
   private recentCommands: string[] = [];
 
-  constructor() {
-    const unreg = globals.commandManager.registerCommandSource(this);
-    this.trash.add(unreg);
-  }
-
   private getEngine(): EngineProxy|undefined {
     const engineId = globals.getCurrentEngine()?.id;
     if (engineId === undefined) {
@@ -837,6 +832,12 @@ export class App implements m.ClassComponent {
   oncreate({dom}: m.VnodeDOM) {
     this.updateOmniboxInputRef(dom);
     this.maybeFocusOmnibar();
+
+    // Register each command with the command manager
+    this.cmds.forEach((cmd) => {
+      const dispose = globals.commandManager.registry.register(cmd);
+      this.trash.add(dispose);
+    });
   }
 
   onupdate({dom}: m.VnodeDOM) {
