@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "175a1230_e009c975",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-01-26T14:27:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac830f5a_0b852e94",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 6
+      },
+      "revId": "059cd0eeac5c3a11804bc41a77deee37a7591d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b58cb8ce_fcda81f0",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-26T13:59:15Z",
       "side": 1,
       "message": "Why is this 255 when we\u0027re appending only a single name + group hash and then adding it to the dynamic field_trials (which is an std::string), only this never grow that large 20 chars for the digits, name + group like 40 tops no?",
+      "range": {
+        "startLine": 156,
+        "startChar": 24,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "059cd0eeac5c3a11804bc41a77deee37a7591d8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "846edc53_0de7accc",
+        "filename": "src/trace_processor/importers/proto/metadata_minimal_module.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-01-26T14:27:51Z",
+      "side": 1,
+      "message": "Apologies, this should definitely have been smaller; updated to 45 accordingly",
+      "parentUuid": "b58cb8ce_fcda81f0",
       "range": {
         "startLine": 156,
         "startChar": 24,
