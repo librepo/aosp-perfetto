@@ -34,6 +34,7 @@
 #include "src/base/test/utils.h"
 #include "src/protozero/filtering/filter_bytecode_generator.h"
 #include "test/gtest_and_gmock.h"
+#include "test/null_consumer_endpoint.h"
 #include "test/test_helper.h"
 
 #include "protos/perfetto/config/test_config.gen.h"
@@ -56,6 +57,11 @@ using ::testing::Property;
 using ::testing::SizeIs;
 
 }  // namespace
+
+TEST(PerfettoTracedIntegrationTest, tNullConsumerEndpointBuilds) {
+  NullConsumerEndpoint npe;
+  npe.StartTracing();
+}
 
 TEST(PerfettoTracedIntegrationTest, TestFakeProducer) {
   base::TestTaskRunner task_runner;
