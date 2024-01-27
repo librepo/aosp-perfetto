@@ -37,7 +37,7 @@ SharedMemory::Factory::~Factory() = default;
 SharedMemoryArbiter::~SharedMemoryArbiter() = default;
 
 // TODO(primiano): make pure virtual after various 3way patches.
-void ConsumerEndpoint::CloneSession(TracingSessionID) {}
+void ConsumerEndpoint::CloneSession(TracingSessionID, CloneSessionArgs) {}
 void Consumer::OnSessionCloned(const OnSessionClonedArgs&) {}
 
 void ConsumerEndpoint::Flush(uint32_t, FlushCallback, FlushFlags) {
