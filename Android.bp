@@ -9586,6 +9586,22 @@ filegroup {
     name: "perfetto_src_android_stats_perfetto_atoms",
 }
 
+// GN: //src/base/argparser:argparser
+filegroup {
+    name: "perfetto_src_base_argparser_argparser",
+    srcs: [
+        "src/base/argparser/argparser.cc",
+    ],
+}
+
+// GN: //src/base/argparser:unittests
+filegroup {
+    name: "perfetto_src_base_argparser_unittests",
+    srcs: [
+        "src/base/argparser/argparser_unittest.cc",
+    ],
+}
+
 // GN: //src/base:base
 filegroup {
     name: "perfetto_src_base_base",
@@ -13475,6 +13491,8 @@ cc_test {
         ":perfetto_src_android_internal_lazy_library_loader",
         ":perfetto_src_android_stats_android_stats",
         ":perfetto_src_android_stats_perfetto_atoms",
+        ":perfetto_src_base_argparser_argparser",
+        ":perfetto_src_base_argparser_unittests",
         ":perfetto_src_base_base",
         ":perfetto_src_base_http_http",
         ":perfetto_src_base_http_unittests",
