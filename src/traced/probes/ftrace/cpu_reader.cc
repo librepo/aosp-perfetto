@@ -794,9 +794,18 @@ bool CpuReader::ParseField(const Field& field,
       return true;
     case kInt32ToInt32:
     case kInt32ToInt64:
+    case kUint32ToInt64:
+      // For kUint32ToInt64 see comment on kUint64ToInt64
       ReadIntoVarInt<int32_t>(field_start, field_id, message);
       return true;
     case kInt64ToInt64:
+    case kUint64ToInt64:
+      // For the kUint64ToInt64 case we have a choice between
+      // saturating and 'reinterpret_cast'ing. We choose to cast.
+      // The common case is a field that was:
+      // s64 timestamp; is now u64 timestamp;
+      // Casting preserves the underlying data such that trace_processor
+      // can choose the correct parsing behaviour.
       ReadIntoVarInt<int64_t>(field_start, field_id, message);
       return true;
     case kFixedCStringToString:

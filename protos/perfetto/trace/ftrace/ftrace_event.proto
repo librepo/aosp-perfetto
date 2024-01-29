@@ -23,6 +23,7 @@ syntax = "proto2";
 import "protos/perfetto/trace/ftrace/android_fs.proto";
 import "protos/perfetto/trace/ftrace/binder.proto";
 import "protos/perfetto/trace/ftrace/block.proto";
+import "protos/perfetto/trace/ftrace/cfg80211.proto";
 import "protos/perfetto/trace/ftrace/cgroup.proto";
 import "protos/perfetto/trace/ftrace/clk.proto";
 import "protos/perfetto/trace/ftrace/cma.proto";
@@ -604,5 +605,6 @@ message FtraceEvent {
     BinderReturnFtraceEvent binder_return = 486;
     SchedSwitchWithCtrsFtraceEvent sched_switch_with_ctrs = 487;
     GpuWorkPeriodFtraceEvent gpu_work_period = 488;
+    Cfg80211CqmPktlossNotifyFtraceEvent cfg80211_cqm_pktloss_notify = 489;
   }
 }

@@ -229,10 +229,15 @@ ProtoType InferProtoType(const FtraceEvent::Field& field) {
   }
 
   // Ints of various sizes:
-  if (field.size <= 4)
+  if (field.size == 4 || field.size == 2 || field.size == 1) {
     return ProtoType::Numeric(32, field.is_signed);
-  if (field.size <= 8)
+  }
+  if (field.size == 8) {
     return ProtoType::Numeric(64, field.is_signed);
+  }
+  // Code above needs to be == not <= since fields of type u8 foo[6];
+  // are size=6 but should be byte buffers not ints.
+
   return ProtoType::Invalid();
 }
 

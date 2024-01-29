@@ -70,6 +70,8 @@ enum TranslationStrategy {
   kInt32ToInt32,
   kInt32ToInt64,
   kInt64ToInt64,
+  kUint32ToInt64,
+  kUint64ToInt64,
   kFixedCStringToString,
   kCStringToString,
   kStringPtrToString,
