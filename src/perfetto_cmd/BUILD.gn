@@ -67,6 +67,8 @@ source_set("perfetto_cmd") {
     "../tracing/ipc/consumer",
   ]
   sources = [
+    "cmdline_parser.cc",
+    "cmdline_parser.h",
     "config.cc",
     "config.h",
     "packet_writer.cc",
