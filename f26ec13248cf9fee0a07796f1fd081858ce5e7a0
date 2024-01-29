@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89f22c9_4db6cb48",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_messages_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-29T20:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81d5da5a_a1416f93",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b458e65_bb3bf485",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e85a18a_e9f80672",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-29T20:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b458e65_bb3bf485",
+      "range": {
+        "startLine": 87,
+        "startChar": 61,
+        "endLine": 88,
+        "endChar": 77
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e2d99a6_6d4663bd",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-01-29T18:34:09Z",
       "side": 1,
       "message": "All constants should be interned in the constructor instead. See FtraceParser for the common pattern of creating a vector of StringIds and looking them up by enum value.",
+      "range": {
+        "startLine": 161,
+        "startChar": 39,
+        "endLine": 185,
+        "endChar": 9
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "908a8693_20eb650d",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-29T20:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e2d99a6_6d4663bd",
       "range": {
         "startLine": 161,
         "startChar": 39,
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41ed3fff_71a17d99",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-29T20:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77963d52_b74a8e9e",
+      "range": {
+        "startLine": 252,
+        "startChar": 32,
+        "endLine": 253,
+        "endChar": 63
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77cbf722_32c69780",
@@ -139,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "847aafad_4627fafb",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-29T20:23:21Z",
+      "side": 1,
+      "message": "this log message should have been removed anyways...",
+      "parentUuid": "77cbf722_32c69780",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a8ce9e87_6a5b703b",
@@ -152,6 +272,30 @@
       "writtenOn": "2024-01-29T18:34:09Z",
       "side": 1,
       "message": "Please keep the list sorted.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02b8163f_04c1719a",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-29T20:23:21Z",
+      "side": 1,
+      "message": "alphabetically I assume. If so, done.",
+      "parentUuid": "a8ce9e87_6a5b703b",
       "range": {
         "startLine": 127,
         "startChar": 14,
