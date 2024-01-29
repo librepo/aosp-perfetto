@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6b2ac4_d7dfb5e7",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T15:52:06Z",
+      "side": 1,
+      "message": "Please add a test for this.",
+      "range": {
+        "startLine": 100,
+        "startChar": 54,
+        "endLine": 101,
+        "endChar": 55
+      },
+      "revId": "006ecce1801f29b6e40c370dee359ea5045ab063",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
