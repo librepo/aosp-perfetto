@@ -85,6 +85,51 @@ FROM sched
 WHERE utid = $utid;
 ```
 
+## Defining macros
+`CREATE PEFETTO MACRO` allows macros to be defined in SQL. The design of macros
+is inspired by the implementation in Rust.
+
+Macros operate on SQL tokens, taking as input one or more tokens and returning
+one or more tokens which compose of a fragment of a single SQL statement. Note
+that this means macros cannot return fragments spanning multiple statements.
+
+The following are recommended uses of macros:
+- Passing tables as arguments to a "function-like" snippet of SQL.
+
+Macros are powerful but also dangerous if used incorrectly, making debugging
+extremely difficult. For this reason, it's recommended that they be used
+sparingly when they are needed and only for the recommended uses described
+above. If only passing around scalars SQL values, consider using
+functions as discussed above.
+
+Example:
+```sql
+-- Create a macro taking no arguments.
+-- Note: this is *not* a recommended use of macros as a simple SQL function
+-- would also work here.
+CREATE PERFETTO MACRO constant_macro() RETURNS Expr AS (SELECT 1);
+
+-- Using the above macro. Macros are invoked by suffixing their names with !.
+-- This is similar to how macros are invoked in Rust.
+SELECT constant_macro!();
+
+-- Creating a macro taking a single scalar argument and returning a scalar.
+-- Note: again this is not a recommended use of macros as functions can also
+-- do this.
+CREATE PERFETTO MACRO single_arg_macro(x Expr) RETURNS Expr AS (SELECT $x);
+SELECT constant_macro!() + single_arg_macro!(100);
+
+-- Creating a macro taking both a table and a scalar expression as an argument
+-- and returning a table.
+--
+-- Note: if tables are reused multiple times, it's recommended that they be
+-- "cached" with a CTE for performance reasons.
+CREATE PERFETTO MACRO multi_arg_macro(x TableOrSubquery, y Expr)
+RETURNS TableOrSubquery AS
+SELECT input_tab.input_col + $y
+FROM $x AS input_tab;
+```
+
 ## Creating efficient tables
 `CREATE PERFETTO TABLE` allows defining tables optimized for analytic queries
 on traces. These tables are both more performant and more memory efficient than
@@ -125,7 +170,7 @@ CREATE PERFETTO TABLE foo(x INT, y STRING) AS
 SELECT 1 as x, 'test' as y
 ```
 
-## CREATE PERFETTO VIEW
+## Creating views with a schema
 
 Views can be created via `CREATE PERFETTO VIEW`, taking an optional schema.
 With the exception of the schema, they behave exactly the same as regular
