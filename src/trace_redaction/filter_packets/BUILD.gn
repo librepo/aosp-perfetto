@@ -1,0 +1,12 @@
+source_set("filter_packets") {
+  sources = [
+    "filter_trace_packets.cc",
+    "filter_trace_packets.h",
+  ]
+  deps = [
+    "../framework",
+    "//gn:default_deps",
+    "//include/perfetto/base",
+    "//protos/perfetto/trace:lite",
+  ]
+}

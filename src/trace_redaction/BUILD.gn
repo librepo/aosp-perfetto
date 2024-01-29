@@ -17,6 +17,8 @@ import("//gn/test.gni")
 source_set("lib") {
   sources = [ "trace_redaction.cc" ]
   deps = [
+    "create_packet_filters",
+    "filter_packets",
     "framework",
     "//gn:default_deps",
     "//include/perfetto/base",
