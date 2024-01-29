@@ -16,6 +16,29 @@
       "message": "ptal, thanks!",
       "revId": "e2e1137e81cd0b2ba585fc2a4829d084b8d1a63c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e21e99e2_156d4db3",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-29T19:51:33Z",
+      "side": 1,
+      "message": "I think you want to use the ftrace type for ReadIntoVarInt. The current code will probably end up sign-extending a top-bit-set 32 bit value when going from in32_t to int64_t in the varint encoder (ExtendValueForVarIntSerialization).\n\nIn other words:\n* `kUint32ToInt64 -\u003e ReadIntoVarInt\u003cuint32_t\u003e(...)`\n* `kUint64ToInt64 -\u003e ReadIntoVarInt\u003cuint64_t\u003e(...)`\n\n(That\u0027s the case for all varint fields, the proto type doesn\u0027t matter to the serialising code. In fact even the width is not strict, but I think too many proto validators will complain if we start putting 64 bit varints into 32 bit proto fields.)",
+      "range": {
+        "startLine": 797,
+        "startChar": 9,
+        "endLine": 797,
+        "endChar": 23
+      },
+      "revId": "e2e1137e81cd0b2ba585fc2a4829d084b8d1a63c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
