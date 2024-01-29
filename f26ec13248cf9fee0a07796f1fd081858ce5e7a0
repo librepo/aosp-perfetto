@@ -165,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69bc7904_d00171f5",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-01-29T21:08:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc4eec32_7de7e7b3",
+      "range": {
+        "startLine": 204,
+        "startChar": 52,
+        "endLine": 205,
+        "endChar": 23
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77963d52_b74a8e9e",
