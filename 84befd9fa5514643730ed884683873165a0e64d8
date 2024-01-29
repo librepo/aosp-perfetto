@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc895c07_6bb476ee",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_messages_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T21:46:48Z",
+      "side": 1,
+      "message": "Yes, that\u0027s how insert/emplace works in C++ in general",
+      "parentUuid": "a3d277e9_4a542145",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "84befd9fa5514643730ed884683873165a0e64d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7bdbb0c_37f6a4f5",
