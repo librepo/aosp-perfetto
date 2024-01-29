@@ -15,7 +15,9 @@
  */
 
 #include "src/trace_processor/db/column/dummy_storage.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include "src/trace_processor/db/column/types.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -27,6 +29,10 @@ SearchValidationResult DummyStorage::ValidateSearchConstraints(SqlValue,
 }
 
 RangeOrBitVector DummyStorage::Search(FilterOp, SqlValue, Range) const {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
+bool DummyStorage::SearchSingle(FilterOp, SqlValue, uint32_t) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 

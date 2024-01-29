@@ -26,6 +26,7 @@
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
@@ -432,6 +433,65 @@ RangeOrBitVector NumericStorageBase::Search(FilterOp op,
   }
 
   return RangeOrBitVector(LinearSearchInternal(op, val, search_range));
+}
+
+bool NumericStorageBase::SearchSingle(FilterOp op,
+                                      SqlValue sql_val,
+                                      uint32_t i) const {
+  if (sql_val.type == SqlValue::kDouble &&
+      storage_type_ != ColumnType::kDouble) {
+    auto comp = IntColumnToDouble(&sql_val, op);
+    switch (comp) {
+      case SearchValidationResult::kOk:
+        break;
+      case SearchValidationResult::kAllData:
+        return true;
+      case SearchValidationResult::kNoData:
+        return false;
+    }
+  }
+
+  if (sql_val.type != SqlValue::kDouble &&
+      storage_type_ == ColumnType::kDouble) {
+    auto comp = DoubleColumnWithInt(&sql_val, op);
+    switch (comp) {
+      case SearchValidationResult::kOk:
+        break;
+      case SearchValidationResult::kAllData:
+        return true;
+      case SearchValidationResult::kNoData:
+        return false;
+    }
+  }
+
+  NumericValue val = GetNumericTypeVariant(storage_type_, sql_val);
+
+  return std::visit(
+      [this, i, op](auto val) {
+        using T = decltype(val);
+        T data_at_i = static_cast<const T*>(data_)[i];
+        switch (op) {
+          case FilterOp::kEq:
+            return std::equal_to<T>()(data_at_i, val);
+          case FilterOp::kNe:
+            return std::not_equal_to<T>()(data_at_i, val);
+          case FilterOp::kGe:
+            return std::greater_equal<T>()(data_at_i, val);
+          case FilterOp::kGt:
+            return std::greater<T>()(data_at_i, val);
+          case FilterOp::kLe:
+            return std::less_equal<T>()(data_at_i, val);
+          case FilterOp::kLt:
+            return std::less<T>()(data_at_i, val);
+          case FilterOp::kGlob:
+          case FilterOp::kRegex:
+          case FilterOp::kIsNotNull:
+          case FilterOp::kIsNull:
+            PERFETTO_FATAL("Not a valid operation on numeric type.");
+        }
+        PERFETTO_FATAL("For GCC");
+      },
+      val);
 }
 
 RangeOrBitVector NumericStorageBase::IndexSearch(FilterOp op,

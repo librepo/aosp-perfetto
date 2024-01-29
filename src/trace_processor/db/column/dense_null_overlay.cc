@@ -19,6 +19,8 @@
 #include <cstdint>
 #include <variant>
 
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/column/types.h"
@@ -151,6 +153,30 @@ RangeOrBitVector DenseNullOverlay::IndexSearch(FilterOp op,
 
   PERFETTO_DCHECK(res.size() == indices_size);
   return RangeOrBitVector(std::move(res));
+}
+
+bool DenseNullOverlay::SearchSingle(FilterOp op,
+                                    SqlValue sql_val,
+                                    uint32_t i) const {
+  switch (op) {
+    case FilterOp::kIsNull:
+      return !non_null_->IsSet(i);
+    case FilterOp::kIsNotNull:
+      return non_null_->IsSet(i);
+    case FilterOp::kEq:
+    case FilterOp::kGe:
+    case FilterOp::kGt:
+    case FilterOp::kLt:
+    case FilterOp::kLe:
+    case FilterOp::kNe:
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+      if (non_null_->IsSet(i)) {
+        return inner_->SearchSingle(op, sql_val, i);
+      }
+      return false;
+  }
+  PERFETTO_FATAL("For GCC");
 }
 
 void DenseNullOverlay::StableSort(uint32_t*, uint32_t) const {

@@ -19,6 +19,7 @@
 #include <memory>
 #include <vector>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/column/fake_storage.h"
 #include "src/trace_processor/db/column/numeric_storage.h"
@@ -112,6 +113,33 @@ TEST(DenseNullOverlay, IsNullIndexSearch) {
   auto res = storage.IndexSearch(FilterOp::kIsNull, SqlValue(), index.data(),
                                  static_cast<uint32_t>(index.size()), false);
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(0, 1, 2, 3));
+}
+
+TEST(DenseNullOverlay, SearchSingle) {
+  BitVector bv{0, 1, 0, 1, 1, 1};
+  DenseNullOverlay storage(
+      FakeStorage::SearchSubset(5, std::vector<uint32_t>{1, 2}), &bv);
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(0u), 1));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kGe, SqlValue::Long(0u), 2));
+}
+
+TEST(DenseNullOverlay, SearchSingleIsNull) {
+  BitVector bv{0, 1, 0, 1, 1, 1};
+  DenseNullOverlay storage(
+      FakeStorage::SearchSubset(5, std::vector<uint32_t>{1, 2}), &bv);
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kIsNull, SqlValue(), 0));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kIsNull, SqlValue(), 1));
+}
+
+TEST(DenseNullOverlay, SearchSingleIsNotNull) {
+  BitVector bv{0, 1, 0, 1, 1, 1};
+  DenseNullOverlay storage(
+      FakeStorage::SearchSubset(5, std::vector<uint32_t>{1, 2}), &bv);
+
+  ASSERT_TRUE(storage.SearchSingle(FilterOp::kIsNotNull, SqlValue(), 1));
+  ASSERT_FALSE(storage.SearchSingle(FilterOp::kIsNotNull, SqlValue(), 0));
 }
 
 }  // namespace
