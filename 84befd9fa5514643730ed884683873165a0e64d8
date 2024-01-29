@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fba11e0_f91bac95",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_messages_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T21:20:57Z",
+      "side": 1,
+      "message": "Insert returns a pointer to the newly inserted message or the previously inserted one so this can all be rewritten.\n```suggestion\n    TrackedProtoLogMessage tracked_protolog_message) {\n  tracked_protolog_messages\n      .Insert(tracked_protolog_message.message_id,\n              std::vector\u003cTrackedProtoLogMessage\u003e())\n      -\u003eemplace_back(tracked_protolog_message);\n}\n\nconst std::optional\u003c\n    std::vector\u003cProtoLogMessagesTracker::TrackedProtoLogMessage\u003e*\u003e\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 54,
+        "endLine": 38,
+        "endChar": 47
+      },
+      "revId": "84befd9fa5514643730ed884683873165a0e64d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7bdbb0c_37f6a4f5",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T21:20:57Z",
+      "side": 1,
+      "message": "not needed: there is implicit conversion between char* and std::string.",
+      "range": {
+        "startLine": 96,
+        "startChar": 37,
+        "endLine": 96,
+        "endChar": 48
+      },
+      "revId": "84befd9fa5514643730ed884683873165a0e64d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc160507_11cfab0c",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T21:20:57Z",
+      "side": 1,
+      "message": "Please remove.",
+      "range": {
+        "startLine": 98,
+        "startChar": 74,
+        "endLine": 99,
+        "endChar": 77
+      },
+      "revId": "84befd9fa5514643730ed884683873165a0e64d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ade2288a_4cefffcf",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T21:20:57Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 65
+      },
+      "revId": "84befd9fa5514643730ed884683873165a0e64d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13aef530_70344e3f",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T21:20:57Z",
+      "side": 1,
+      "message": "nit: leftover?",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 28
+      },
+      "revId": "84befd9fa5514643730ed884683873165a0e64d8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
