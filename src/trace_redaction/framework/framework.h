@@ -89,8 +89,9 @@ class TransformPrimitive {
    * raw packet buffer. Any modifications made to `packet_buffer` will be
    * passed unto later `TransformPrimitives`.
    */
-  [[nodiscard]] virtual base::Status Invoke(const Context& context,
-                                            std::string* packet_buffer) = 0;
+  [[nodiscard]] virtual base::Status Invoke(
+      const Context& context,
+      std::string* packet_buffer) const = 0;
 };
 
 }  // namespace perfetto::trace_redaction
