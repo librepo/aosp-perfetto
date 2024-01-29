@@ -11,8 +11,18 @@ syscalls = {}
 def print_table(name):
   tab = syscalls[name]
   print('\n\n----------------- BEGIN OF %s -----------------' % name)
+  strings = ''
+  offsets = []
+  last_off = 0
   for i in range(max(tab.keys()) + 1):
-    print('"%s",  // %d' % (tab.get(i, ''), i))
+    syscall_name = tab.get(i, '')
+    strings += '"%s\\0"  // %d\n' % (syscall_name, i)
+    offsets.append(str(last_off))
+    last_off += len(syscall_name) + 1
+  print('struct SyscallTable_%s {\n' % name)
+  print('  static constexpr char names[] =\n%s;\n' % strings)
+  print('  static constexpr uint32_t offsets[] {%s};\n' % ', '.join(offsets))
+  print('};\n')
   print('----------------- END OF %s -----------------' % name)
 
 

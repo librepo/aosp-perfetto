@@ -22,6 +22,7 @@
 #include <string>
 
 #include "perfetto/ext/base/string_view.h"
+#include "perfetto/ext/base/utils.h"
 
 namespace perfetto {
 
@@ -38,11 +39,16 @@ enum Architecture {
 
 class SyscallTable {
  public:
-  explicit SyscallTable(Architecture arch);
+  // Exposed for testing.
+  template <typename Table>
+  static SyscallTable Load() {
+    static_assert(base::ArraySize(Table::offsets) <= kMaxSyscalls,
+                  "kMaxSyscalls too small");
+    return SyscallTable(Table::names, Table::offsets,
+                        base::ArraySize(Table::offsets));
+  }
 
-  // Use for testing.
-  SyscallTable(const char* const* table, size_t count)
-      : syscall_count_(count), syscall_table_(table) {}
+  explicit SyscallTable(Architecture arch);
 
   // Return the architecture enum for the given uname machine string.
   static Architecture ArchFromString(base::StringView machine);
@@ -60,8 +66,12 @@ class SyscallTable {
   const char* GetById(size_t id) const;
 
  private:
-  size_t syscall_count_;
-  const char* const* syscall_table_;
+  SyscallTable(const char* names, const uint32_t* off, size_t count)
+      : syscall_names_(names), syscall_offsets_(off), syscall_count_(count) {}
+
+  const char* syscall_names_ = "";
+  const uint32_t* syscall_offsets_ = {};
+  size_t syscall_count_ = 0;
 };
 }  // namespace perfetto
 
