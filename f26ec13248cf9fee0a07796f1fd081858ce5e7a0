@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81d5da5a_a1416f93",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_messages_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T18:34:09Z",
+      "side": 1,
+      "message": "plase use base::FlatHashMap.",
+      "range": {
+        "startLine": 55,
+        "startChar": 9,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b458e65_bb3bf485",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T18:34:09Z",
+      "side": 1,
+      "message": "Please do not ELOG in trace_processor. Prefer to increment stats instead.",
+      "range": {
+        "startLine": 87,
+        "startChar": 61,
+        "endLine": 88,
+        "endChar": 77
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e2d99a6_6d4663bd",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T18:34:09Z",
+      "side": 1,
+      "message": "All constants should be interned in the constructor instead. See FtraceParser for the common pattern of creating a vector of StringIds and looking them up by enum value.",
+      "range": {
+        "startLine": 161,
+        "startChar": 39,
+        "endLine": 185,
+        "endChar": 9
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc4eec32_7de7e7b3",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T18:34:09Z",
+      "side": 1,
+      "message": "Please do not use stringstream in trace processor: it significantly bloats binary size. Instead use base::StackString or similar.",
+      "range": {
+        "startLine": 204,
+        "startChar": 52,
+        "endLine": 205,
+        "endChar": 23
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77963d52_b74a8e9e",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T18:34:09Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 252,
+        "startChar": 32,
+        "endLine": 253,
+        "endChar": 63
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77cbf722_32c69780",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T18:34:09Z",
+      "side": 1,
+      "message": "Please do not ELOG.",
+      "range": {
+        "startLine": 262,
+        "startChar": 3,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8ce9e87_6a5b703b",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 22
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T18:34:09Z",
+      "side": 1,
+      "message": "Please keep the list sorted.",
+      "range": {
+        "startLine": 127,
+        "startChar": 14,
+        "endLine": 134,
+        "endChar": 1
+      },
+      "revId": "f26ec13248cf9fee0a07796f1fd081858ce5e7a0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
