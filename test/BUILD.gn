@@ -141,6 +141,7 @@ if (enable_perfetto_benchmarks || is_fuzzer ||
     sources = [
       "fake_producer.cc",
       "fake_producer.h",
+      "null_consumer_endpoint.h",
       "test_helper.cc",
       "test_helper.h",
     ]
