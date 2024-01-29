@@ -16,6 +16,52 @@
       "message": "+@lalitm as reviewer.",
       "revId": "400445b368ca6d6f474490d036b78718c2dce259",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f803ba_af099ecf",
+        "filename": "src/trace_processor/importers/etw/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T15:51:31Z",
+      "side": 1,
+      "message": "I don\u0027t understand the need for this, why not just have the full module?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf470034_916b6a10",
+        "filename": "src/trace_processor/importers/proto/default_modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-29T15:51:31Z",
+      "side": 1,
+      "message": "Why do we need this? We don\u0027t expect this to ever be present in minimal.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
