@@ -30,40 +30,25 @@
 
 namespace perfetto {
 
-template <typename T>
-constexpr size_t GetSyscalls(const T&) {
-  static_assert(std::extent<T>::value <= kMaxSyscalls,
-                "kMaxSyscalls too small");
-  return std::extent<T>::value;
-}
-
 SyscallTable::SyscallTable(Architecture arch) {
-  static const char* kSyscalls_Unknown[] = {nullptr};
-
   switch (arch) {
     case kArmEabi:
-      syscall_count_ = GetSyscalls(kSyscalls_ArmEabi);
-      syscall_table_ = &kSyscalls_ArmEabi[0];
+      *this = SyscallTable::Load<SyscallTable_ArmEabi>();
       break;
     case kAarch32:
-      syscall_count_ = GetSyscalls(kSyscalls_Aarch32);
-      syscall_table_ = &kSyscalls_Aarch32[0];
+      *this = SyscallTable::Load<SyscallTable_Aarch32>();
       break;
     case kAarch64:
-      syscall_count_ = GetSyscalls(kSyscalls_Aarch64);
-      syscall_table_ = &kSyscalls_Aarch64[0];
+      *this = SyscallTable::Load<SyscallTable_Aarch64>();
       break;
     case kX86_64:
-      syscall_count_ = GetSyscalls(kSyscalls_x86_64);
-      syscall_table_ = &kSyscalls_x86_64[0];
+      *this = SyscallTable::Load<SyscallTable_x86_64>();
       break;
     case kX86:
-      syscall_count_ = GetSyscalls(kSyscalls_x86);
-      syscall_table_ = &kSyscalls_x86[0];
+      *this = SyscallTable::Load<SyscallTable_x86>();
       break;
     case kUnknown:
-      syscall_count_ = 0;
-      syscall_table_ = &kSyscalls_Unknown[0];
+      // The default field initializers take care of the null initialization.
       break;
   }
 }
@@ -100,7 +85,7 @@ SyscallTable SyscallTable::FromCurrentArch() {
 
 std::optional<size_t> SyscallTable::GetByName(const std::string& name) const {
   for (size_t i = 0; i < syscall_count_; i++) {
-    if (name == syscall_table_[i]) {
+    if (name == &syscall_names_[syscall_offsets_[i]]) {
       return i;
     }
   }
@@ -109,7 +94,7 @@ std::optional<size_t> SyscallTable::GetByName(const std::string& name) const {
 
 const char* SyscallTable::GetById(size_t id) const {
   if (id < syscall_count_) {
-    return syscall_table_[id];
+    return &syscall_names_[syscall_offsets_[id]];
   }
   return nullptr;
 }
