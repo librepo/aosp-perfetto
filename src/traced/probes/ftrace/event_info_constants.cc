@@ -93,6 +93,10 @@ bool SetTranslationStrategy(FtraceFieldType ftrace,
     *out = kInt32ToInt64;
   } else if (ftrace == kFtraceInt64 && proto == ProtoSchemaType::kInt64) {
     *out = kInt64ToInt64;
+  } else if (ftrace == kFtraceUint32 && proto == ProtoSchemaType::kInt64) {
+    *out = kUint32ToInt64;
+  } else if (ftrace == kFtraceUint64 && proto == ProtoSchemaType::kInt64) {
+    *out = kUint64ToInt64;
   } else if (ftrace == kFtraceFixedCString &&
              proto == ProtoSchemaType::kString) {
     *out = kFixedCStringToString;

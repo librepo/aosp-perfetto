@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 489> descriptors{{
+std::array<FtraceMessageDescriptor, 490> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5385,6 +5385,17 @@ std::array<FtraceMessageDescriptor, 489> descriptors{{
             {"start_time_ns", ProtoSchemaType::kUint64},
             {"end_time_ns", ProtoSchemaType::kUint64},
             {"total_active_duration_ns", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "cfg80211_cqm_pktloss_notify",
+        4,
+        {
+            {},
+            {"name", ProtoSchemaType::kString},
+            {"ifindex", ProtoSchemaType::kInt32},
+            {},
+            {"num_packets", ProtoSchemaType::kUint32},
         },
     },
 }};

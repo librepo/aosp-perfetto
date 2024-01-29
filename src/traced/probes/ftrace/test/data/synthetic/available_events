@@ -13,3 +13,5 @@ g2d:tracing_mark_write
 power:suspend_resume
 cpuhp:cpuhp_pause
 lwis:tracing_mark_write
+cfg80211:cfg80211_cqm_pktloss_notify
+v4l2:vb2_v4l2_buf_done
