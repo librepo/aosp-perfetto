@@ -166,6 +166,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4eadcca_f0371219",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:57:38Z",
+      "side": 1,
+      "message": "I would really like to keep as-is, I really think you are underestimating how leaving hints like this can guide future documentation.",
+      "parentUuid": "60a8dd07_68b78fa0",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4688bf0f_ba3a5aee",
