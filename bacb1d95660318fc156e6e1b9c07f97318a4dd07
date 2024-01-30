@@ -52,6 +52,24 @@
       "parentUuid": "cbc644d1_42fa0472",
       "revId": "bacb1d95660318fc156e6e1b9c07f97318a4dd07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea408602_f88d858b",
+        "filename": "test/null_consumer_endpoint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-30T14:20:32Z",
+      "side": 1,
+      "message": "Actually on a 2nd thought, it needs to be in include/ext because test/ is not in the include path for other projects. i\u0027ll move it soon and call it _for_testing.h",
+      "parentUuid": "35df9742_efd14af0",
+      "revId": "bacb1d95660318fc156e6e1b9c07f97318a4dd07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
