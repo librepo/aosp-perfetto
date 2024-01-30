@@ -16,6 +16,24 @@
       "message": "Can we put this in `include/ext`, since it\u0027s used by other projects?",
       "revId": "bacb1d95660318fc156e6e1b9c07f97318a4dd07",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbc644d1_42fa0472",
+        "filename": "test/null_consumer_endpoint.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-30T11:15:29Z",
+      "side": 1,
+      "message": "it\u0027s used only by tests though, I don\u0027t want to make it look like something you can use in production.",
+      "parentUuid": "35ce91df_3a6ca703",
+      "revId": "bacb1d95660318fc156e6e1b9c07f97318a4dd07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
