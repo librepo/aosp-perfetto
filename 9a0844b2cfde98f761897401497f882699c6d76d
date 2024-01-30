@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d179bcb_b81a2dfb",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "I don\u0027t want to standardise this yet, I think there are better ways to do this in the future.",
+      "parentUuid": "c0c0687f_ec310a94",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 35
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f284129c_6b677d6b",
@@ -58,6 +82,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f92a9b_38247303",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f284129c_6b677d6b",
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "943caf8b_d3ed43b5",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-01-30T08:34:25Z",
       "side": 1,
       "message": "I\u0027m having second thoughts about macros not having ! suffix when they are being created. Is this really helping with readability?",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d17c133_6995f167",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "This is also how rust is implemented, I do not want to change this.",
+      "parentUuid": "943caf8b_d3ed43b5",
       "range": {
         "startLine": 44,
         "startChar": 22,
@@ -104,6 +170,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a802906_a1ca0289",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "I\u0027d prefer to do in another CL.",
+      "parentUuid": "dee8c916_24a75ec4",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3e61437_90b8b0f8",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-01-29T23:31:40Z",
       "side": 1,
       "message": "Should we materialize this table? Is SQLite smart enough to avoid computing the $graph_table twice without it?",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 57
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02c3af3_c50d2512",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "SQLite is smart enough.",
+      "parentUuid": "b3e61437_90b8b0f8",
       "range": {
         "startLine": 62,
         "startChar": 0,
@@ -150,6 +264,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "625e9768_c1109f7a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "Discussed offline",
+      "parentUuid": "c48f69d2_a2df0a8f",
+      "range": {
+        "startLine": 65,
+        "startChar": 26,
+        "endLine": 65,
+        "endChar": 40
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d77ac9fe_4bcd1da9",
@@ -173,6 +311,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddb059f4_42f2ef01",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "d77ac9fe_4bcd1da9",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3efc0f1f_0c5470d1",
@@ -186,6 +348,30 @@
       "writtenOn": "2024-01-30T08:34:25Z",
       "side": 1,
       "message": "remove",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6601a43f_e9d11c01",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:33:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3efc0f1f_0c5470d1",
       "range": {
         "startLine": 38,
         "startChar": 26,
