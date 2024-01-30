@@ -767,47 +767,36 @@ bool CpuReader::ParseField(const Field& field,
   PERFETTO_DCHECK(start + field.ftrace_offset + field.ftrace_size <= end);
   const uint8_t* field_start = start + field.ftrace_offset;
   uint32_t field_id = field.proto_field_id;
+  FtraceFieldType ftrace_type = field.ftrace_type;
 
   switch (field.strategy) {
-    case kUint8ToUint32:
-    case kUint8ToUint64:
-      ReadIntoVarInt<uint8_t>(field_start, field_id, message);
-      return true;
-    case kUint16ToUint32:
-    case kUint16ToUint64:
-      ReadIntoVarInt<uint16_t>(field_start, field_id, message);
-      return true;
-    case kUint32ToUint32:
-    case kUint32ToUint64:
-      ReadIntoVarInt<uint32_t>(field_start, field_id, message);
-      return true;
-    case kUint64ToUint64:
-      ReadIntoVarInt<uint64_t>(field_start, field_id, message);
-      return true;
-    case kInt8ToInt32:
-    case kInt8ToInt64:
-      ReadIntoVarInt<int8_t>(field_start, field_id, message);
-      return true;
-    case kInt16ToInt32:
-    case kInt16ToInt64:
-      ReadIntoVarInt<int16_t>(field_start, field_id, message);
-      return true;
-    case kInt32ToInt32:
-    case kInt32ToInt64:
-    case kUint32ToInt64:
-      // For kUint32ToInt64 see comment on kUint64ToInt64
-      ReadIntoVarInt<int32_t>(field_start, field_id, message);
-      return true;
-    case kInt64ToInt64:
-    case kUint64ToInt64:
-      // For the kUint64ToInt64 case we have a choice between
-      // saturating and 'reinterpret_cast'ing. We choose to cast.
-      // The common case is a field that was:
-      // s64 timestamp; is now u64 timestamp;
-      // Casting preserves the underlying data such that trace_processor
-      // can choose the correct parsing behaviour.
-      ReadIntoVarInt<int64_t>(field_start, field_id, message);
-      return true;
+    case kVarintEncoding:
+      if (ftrace_type == kFtraceUint8 || ftrace_type == kFtraceBool) {
+        ReadIntoVarInt<uint8_t>(field_start, field_id, message);
+        return true;
+      } else if (ftrace_type == kFtraceInt8) {
+        ReadIntoVarInt<int8_t>(field_start, field_id, message);
+        return true;
+      } else if (ftrace_type == kFtraceUint16) {
+        ReadIntoVarInt<uint16_t>(field_start, field_id, message);
+        return true;
+      } else if (ftrace_type == kFtraceInt16) {
+        ReadIntoVarInt<int16_t>(field_start, field_id, message);
+        return true;
+      } else if (ftrace_type == kFtraceUint32) {
+        ReadIntoVarInt<uint32_t>(field_start, field_id, message);
+        return true;
+      } else if (ftrace_type == kFtraceInt32) {
+        ReadIntoVarInt<int32_t>(field_start, field_id, message);
+        return true;
+      } else if (ftrace_type == kFtraceUint64) {
+        ReadIntoVarInt<uint64_t>(field_start, field_id, message);
+        return true;
+      } else if (ftrace_type == kFtraceInt64) {
+        ReadIntoVarInt<int64_t>(field_start, field_id, message);
+        return true;
+      }
+      break;
     case kFixedCStringToString:
       // TODO(hjd): Kernel-dive to check this how size:0 char fields work.
       ReadIntoString(field_start, field.ftrace_size, field_id, message);
@@ -834,10 +823,6 @@ bool CpuReader::ParseField(const Field& field,
     }
     case kDataLocToString:
       return ReadDataLoc(start, field_start, end, field, message);
-    case kBoolToUint32:
-    case kBoolToUint64:
-      ReadIntoVarInt<uint8_t>(field_start, field_id, message);
-      return true;
     case kInode32ToUint64:
       ReadInode<uint32_t>(field_start, field_id, message, metadata);
       return true;

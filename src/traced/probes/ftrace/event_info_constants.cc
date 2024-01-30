@@ -49,6 +49,36 @@ std::vector<Field> GetStaticCommonFieldsInfo() {
 bool SetTranslationStrategy(FtraceFieldType ftrace,
                             ProtoSchemaType proto,
                             TranslationStrategy* out) {
+  // Number -> varint case. Sign mismatch is acceptable because kernel types
+  // change over time. The wire proto type is the same in all cases.
+  switch (static_cast<int32_t>(ftrace)) {
+    case kFtraceUint8:
+    case kFtraceUint16:
+    case kFtraceUint32:
+    case kFtraceInt8:
+    case kFtraceInt16:
+    case kFtraceInt32:
+    case kFtraceBool:
+      if (proto == ProtoSchemaType::kInt32 ||
+          proto == ProtoSchemaType::kInt64 ||
+          proto == ProtoSchemaType::kUint32 ||
+          proto == ProtoSchemaType::kUint64) {
+        *out = kVarintEncoding;
+        return true;
+      }
+      break;
+    case kFtraceUint64:
+    case kFtraceInt64:
+      if (proto == ProtoSchemaType::kInt64 ||
+          proto == ProtoSchemaType::kUint64) {
+        *out = kVarintEncoding;
+        return true;
+      }
+      break;
+    default:
+      break;
+  }
+
   if (ftrace == kFtraceCommonPid32 && proto == ProtoSchemaType::kInt32) {
     *out = kCommonPid32ToInt32;
   } else if (ftrace == kFtraceCommonPid32 && proto == ProtoSchemaType::kInt64) {
@@ -65,38 +95,6 @@ bool SetTranslationStrategy(FtraceFieldType ftrace,
     *out = kDevId32ToUint64;
   } else if (ftrace == kFtraceDevId64 && proto == ProtoSchemaType::kUint64) {
     *out = kDevId64ToUint64;
-  } else if (ftrace == kFtraceUint8 && proto == ProtoSchemaType::kUint32) {
-    *out = kUint8ToUint32;
-  } else if (ftrace == kFtraceUint8 && proto == ProtoSchemaType::kUint64) {
-    *out = kUint8ToUint64;
-  } else if (ftrace == kFtraceUint16 && proto == ProtoSchemaType::kUint32) {
-    *out = kUint16ToUint32;
-  } else if (ftrace == kFtraceUint16 && proto == ProtoSchemaType::kUint64) {
-    *out = kUint16ToUint64;
-  } else if (ftrace == kFtraceUint32 && proto == ProtoSchemaType::kUint32) {
-    *out = kUint32ToUint32;
-  } else if (ftrace == kFtraceUint32 && proto == ProtoSchemaType::kUint64) {
-    *out = kUint32ToUint64;
-  } else if (ftrace == kFtraceUint64 && proto == ProtoSchemaType::kUint64) {
-    *out = kUint64ToUint64;
-  } else if (ftrace == kFtraceInt8 && proto == ProtoSchemaType::kInt32) {
-    *out = kInt8ToInt32;
-  } else if (ftrace == kFtraceInt8 && proto == ProtoSchemaType::kInt64) {
-    *out = kInt8ToInt64;
-  } else if (ftrace == kFtraceInt16 && proto == ProtoSchemaType::kInt32) {
-    *out = kInt16ToInt32;
-  } else if (ftrace == kFtraceInt16 && proto == ProtoSchemaType::kInt64) {
-    *out = kInt16ToInt64;
-  } else if (ftrace == kFtraceInt32 && proto == ProtoSchemaType::kInt32) {
-    *out = kInt32ToInt32;
-  } else if (ftrace == kFtraceInt32 && proto == ProtoSchemaType::kInt64) {
-    *out = kInt32ToInt64;
-  } else if (ftrace == kFtraceInt64 && proto == ProtoSchemaType::kInt64) {
-    *out = kInt64ToInt64;
-  } else if (ftrace == kFtraceUint32 && proto == ProtoSchemaType::kInt64) {
-    *out = kUint32ToInt64;
-  } else if (ftrace == kFtraceUint64 && proto == ProtoSchemaType::kInt64) {
-    *out = kUint64ToInt64;
   } else if (ftrace == kFtraceFixedCString &&
              proto == ProtoSchemaType::kString) {
     *out = kFixedCStringToString;
@@ -104,10 +102,6 @@ bool SetTranslationStrategy(FtraceFieldType ftrace,
     *out = kCStringToString;
   } else if (ftrace == kFtraceStringPtr && proto == ProtoSchemaType::kString) {
     *out = kStringPtrToString;
-  } else if (ftrace == kFtraceBool && proto == ProtoSchemaType::kUint32) {
-    *out = kBoolToUint32;
-  } else if (ftrace == kFtraceBool && proto == ProtoSchemaType::kUint64) {
-    *out = kBoolToUint64;
   } else if (ftrace == kFtraceDataLoc && proto == ProtoSchemaType::kString) {
     *out = kDataLocToString;
   } else if (ftrace == kFtraceSymAddr64 && proto == ProtoSchemaType::kUint64) {

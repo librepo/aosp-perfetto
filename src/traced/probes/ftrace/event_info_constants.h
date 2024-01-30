@@ -51,32 +51,13 @@ enum FtraceFieldType {
   kFtraceSymAddr64,
 };
 
-// Joint enum of FtraceFieldType (left) and ProtoFieldType (right).
-// where there exists a way to convert from the FtraceFieldType
-// into the ProtoFieldType.
+// Implemented ways of converting FtraceFieldType -> ProtoFieldType.
 enum TranslationStrategy {
   kInvalidTranslationStrategy = 0,
-  kUint8ToUint32,
-  kUint8ToUint64,
-  kUint16ToUint32,
-  kUint16ToUint64,
-  kUint32ToUint32,
-  kUint32ToUint64,
-  kUint64ToUint64,
-  kInt8ToInt32,
-  kInt8ToInt64,
-  kInt16ToInt32,
-  kInt16ToInt64,
-  kInt32ToInt32,
-  kInt32ToInt64,
-  kInt64ToInt64,
-  kUint32ToInt64,
-  kUint64ToInt64,
+  kVarintEncoding,
   kFixedCStringToString,
   kCStringToString,
   kStringPtrToString,
-  kBoolToUint32,
-  kBoolToUint64,
   kInode32ToUint64,
   kInode64ToUint64,
   kPid32ToInt32,
