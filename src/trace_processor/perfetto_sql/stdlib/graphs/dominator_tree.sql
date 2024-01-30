@@ -40,7 +40,7 @@
 -- WHERE root_type IS NOT NULL;
 --
 -- SELECT *
--- FROM dominator_tree!(
+-- FROM graph_dominator_tree!(
 --   dominator_compatible_heap_graph,
 --   (SELECT max(id) + 1 FROM heap_graph_object)
 -- );
