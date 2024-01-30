@@ -16,20 +16,16 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_STRING_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_STRING_STORAGE_H_
 
+#include <cstdint>
+#include <vector>
+
 #include "perfetto/trace_processor/basic_types.h"
-#include "src/trace_processor/containers/row_map.h"
+#include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 
-namespace perfetto {
-
-namespace protos::pbzero {
-class SerializedColumn_Storage;
-}
-
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 // Storage for String columns.
 class StringStorage final : public Column {
@@ -51,9 +47,11 @@ class StringStorage final : public Column {
                                uint32_t* indices,
                                uint32_t indices_count,
                                bool sorted = false) const override;
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
 
-  void Sort(uint32_t* rows, uint32_t rows_size) const override;
+  void StableSort(uint32_t* rows,
+                  uint32_t rows_size,
+                  uint32_t* offset,
+                  SortDirection direction) const override;
 
   void Serialize(StorageProto*) const override;
 
@@ -82,7 +80,6 @@ class StringStorage final : public Column {
   const bool is_sorted_ = false;
 };
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
+
 #endif  // SRC_TRACE_PROCESSOR_DB_COLUMN_STRING_STORAGE_H_

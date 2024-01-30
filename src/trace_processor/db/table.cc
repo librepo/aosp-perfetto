@@ -16,10 +16,23 @@
 
 #include "src/trace_processor/db/table.h"
 
-namespace perfetto {
-namespace trace_processor {
+#include <cstdint>
+#include <numeric>
+#include <utility>
+#include <vector>
+
+#include "perfetto/base/logging.h"
+#include "src/trace_processor/containers/row_map.h"
+#include "src/trace_processor/containers/string_pool.h"
+#include "src/trace_processor/db/column.h"
+#include "src/trace_processor/db/column/types.h"
+#include "src/trace_processor/db/column_storage_overlay.h"
+#include "src/trace_processor/db/query_executor.h"
+
+namespace perfetto::trace_processor {
 
 bool Table::kUseFilterV2 = true;
+bool Table::kUseSortV2 = false;
 
 Table::Table() = default;
 Table::~Table() = default;
@@ -108,8 +121,12 @@ Table Table::Sort(const std::vector<Order>& od) const {
     // in DbSqliteTable which currently eliminates constraints on sorted
     // columns.
     std::iota(idx.begin(), idx.end(), 0);
-    for (auto it = od.rbegin(); it != od.rend(); ++it) {
-      columns_[it->col_idx].StableSort(it->desc, &idx);
+    if (Table::kUseSortV2) {
+      QueryExecutor::SortLegacy(this, od, idx);
+    } else {
+      for (auto it = od.rbegin(); it != od.rend(); ++it) {
+        columns_[it->col_idx].StableSort(it->desc, &idx);
+      }
     }
   }
 
@@ -137,5 +154,4 @@ Table Table::Sort(const std::vector<Order>& od) const {
   return table;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

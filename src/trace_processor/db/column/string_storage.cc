@@ -16,27 +16,32 @@
 
 #include "src/trace_processor/db/column/string_storage.h"
 
-#include "perfetto/ext/base/scoped_file.h"
-#include "perfetto/ext/base/status_or.h"
-#include "perfetto/ext/base/string_utils.h"
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include <algorithm>
+#include <cstdint>
+#include <functional>
+#include <iterator>
+#include <string>
+#include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/status_or.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/null_term_string_view.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
-
 #include "src/trace_processor/db/column/utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/glob.h"
 #include "src/trace_processor/util/regex.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+
+namespace perfetto::trace_processor::column {
 
 namespace {
 
@@ -139,7 +144,7 @@ uint32_t LowerBoundIntrinsic(StringPool* pool,
                              NullTermStringView val,
                              Range search_range) {
   Less comp{pool};
-  auto lower =
+  const auto* lower =
       std::lower_bound(data + search_range.start, data + search_range.end, val,
                        [comp](StringPool::Id id, NullTermStringView val) {
                          return comp(id, val);
@@ -152,7 +157,7 @@ uint32_t UpperBoundIntrinsic(StringPool* pool,
                              NullTermStringView val,
                              Range search_range) {
   Greater comp{pool};
-  auto upper =
+  const auto* upper =
       std::upper_bound(data + search_range.start, data + search_range.end, val,
                        [comp](NullTermStringView val, StringPool::Id id) {
                          return comp(id, val);
@@ -268,8 +273,7 @@ BitVector StringStorage::LinearSearch(FilterOp op,
   BitVector::Builder builder(range.end, range.start);
   switch (op) {
     case FilterOp::kEq:
-      utils::LinearSearchWithComparator(
-          val, start, std::equal_to<StringPool::Id>(), builder);
+      utils::LinearSearchWithComparator(val, start, std::equal_to<>(), builder);
       break;
     case FilterOp::kNe:
       utils::LinearSearchWithComparator(val, start, NotEqual(), builder);
@@ -480,20 +484,27 @@ Range StringStorage::BinarySearchExtrinsic(FilterOp,
                                            uint32_t) const {
   PERFETTO_FATAL("Not implemented");
 }
-void StringStorage::StableSort(uint32_t* indices, uint32_t indices_size) const {
-  std::stable_sort(indices, indices + indices_size,
-                   [this](uint32_t a_idx, uint32_t b_idx) {
-                     return string_pool_->Get(values_->data()[a_idx]) <
-                            string_pool_->Get(values_->data()[b_idx]);
-                   });
-}
 
-void StringStorage::Sort(uint32_t* indices, uint32_t indices_size) const {
-  std::sort(indices, indices + indices_size,
-            [this](uint32_t a_idx, uint32_t b_idx) {
-              return string_pool_->Get(values_->data()[a_idx]) <
-                     string_pool_->Get(values_->data()[b_idx]);
-            });
+void StringStorage::StableSort(uint32_t* rows,
+                               uint32_t rows_size,
+                               uint32_t* offset,
+                               SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::stable_sort(rows, rows + rows_size,
+                       [this, offset](uint32_t a_idx, uint32_t b_idx) {
+                         return string_pool_->Get((*values_)[offset[a_idx]]) <
+                                string_pool_->Get((*values_)[offset[b_idx]]);
+                       });
+      break;
+    case SortDirection::kDescending:
+      std::stable_sort(rows, rows + rows_size,
+                       [this, offset](uint32_t a_idx, uint32_t b_idx) {
+                         return string_pool_->Get((*values_)[offset[a_idx]]) >
+                                string_pool_->Get((*values_)[offset[b_idx]]);
+                       });
+      break;
+  }
 }
 
 void StringStorage::Serialize(StorageProto* msg) const {
@@ -505,6 +516,4 @@ void StringStorage::Serialize(StorageProto* msg) const {
       sizeof(StringPool::Id) * size());
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
