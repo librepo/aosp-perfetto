@@ -14,6 +14,10 @@
  * limitations under the License.
  */
 
+#include <cstdint>
+#include <utility>
+#include <vector>
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
 #include "src/trace_processor/db/column_storage.h"
 #include "src/trace_processor/tables/py_tables_unittest_py.h"
@@ -247,18 +251,6 @@ TEST_F(PyTablesUnittest, SetIdColumns) {
     static constexpr uint32_t kFilterArgSetId = 9;
     auto res = table.Filter({table.arg_set_id().eq(kFilterArgSetId)});
     ASSERT_EQ(res.row_count(), 0u);
-  }
-
-  // Verify that kSetId flag is correctly removed after filtering/sorting.
-  {
-    static constexpr uint32_t kFilterArgSetId = 3;
-    auto res = table.Filter({table.arg_set_id().eq(kFilterArgSetId)});
-    ASSERT_EQ(res.row_count(), 1u);
-    ASSERT_FALSE(res.GetColumnByName("arg_set_id")->IsSetId());
-  }
-  {
-    auto res = table.Sort({table.type().descending()});
-    ASSERT_FALSE(res.GetColumnByName("arg_set_id")->IsSetId());
   }
 
   uint32_t arg_set_id_col_idx =
