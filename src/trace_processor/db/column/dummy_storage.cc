@@ -15,11 +15,14 @@
  */
 
 #include "src/trace_processor/db/column/dummy_storage.h"
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+#include <cstdint>
+
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/db/column/types.h"
+
+namespace perfetto::trace_processor::column {
 
 SearchValidationResult DummyStorage::ValidateSearchConstraints(SqlValue,
                                                                FilterOp) const {
@@ -38,11 +41,10 @@ RangeOrBitVector DummyStorage::IndexSearch(FilterOp,
   PERFETTO_FATAL("Shouldn't be called");
 }
 
-void DummyStorage::StableSort(uint32_t*, uint32_t) const {
-  PERFETTO_FATAL("Shouldn't be called");
-}
-
-void DummyStorage::Sort(uint32_t*, uint32_t) const {
+void DummyStorage::StableSort(uint32_t*,
+                              uint32_t,
+                              uint32_t*,
+                              SortDirection) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 
@@ -54,6 +56,4 @@ void DummyStorage::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

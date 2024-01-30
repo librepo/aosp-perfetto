@@ -16,18 +16,15 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_SET_ID_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_SET_ID_STORAGE_H_
 
-#include "src/trace_processor/containers/row_map.h"
+#include <cstdint>
+#include <vector>
+
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 
-namespace perfetto {
-
-namespace protos::pbzero {
-class SerializedColumn_Storage;
-}
-
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 // Storage for SetId columns.
 class SetIdStorage final : public Column {
@@ -49,9 +46,10 @@ class SetIdStorage final : public Column {
                                uint32_t indices_count,
                                bool sorted) const override;
 
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
-
-  void Sort(uint32_t* rows, uint32_t rows_size) const override;
+  void StableSort(uint32_t* rows,
+                  uint32_t rows_size,
+                  uint32_t* offset,
+                  SortDirection direction) const override;
 
   void Serialize(StorageProto*) const override;
 
@@ -63,12 +61,9 @@ class SetIdStorage final : public Column {
   BitVector IndexSearch(FilterOp, SetId, uint32_t*, uint32_t) const;
   Range BinarySearchIntrinsic(FilterOp, SetId, Range search_range) const;
 
-  // TODO(b/307482437): After the migration vectors should be owned by storage,
-  // so change from pointer to value.
   const std::vector<SetId>* values_ = nullptr;
 };
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
+
 #endif  // SRC_TRACE_PROCESSOR_DB_COLUMN_SET_ID_STORAGE_H_

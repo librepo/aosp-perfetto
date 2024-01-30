@@ -16,17 +16,23 @@
 
 #include "src/trace_processor/db/column/dense_null_overlay.h"
 
+#include <algorithm>
 #include <cstdint>
-#include <variant>
+#include <iterator>
+#include <memory>
+#include <utility>
+#include <vector>
 
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 DenseNullOverlay::DenseNullOverlay(std::unique_ptr<Column> inner,
                                    const BitVector* non_null)
@@ -153,14 +159,18 @@ RangeOrBitVector DenseNullOverlay::IndexSearch(FilterOp op,
   return RangeOrBitVector(std::move(res));
 }
 
-void DenseNullOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void DenseNullOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void DenseNullOverlay::StableSort(uint32_t* rows,
+                                  uint32_t rows_size,
+                                  uint32_t* offset,
+                                  SortDirection direction) const {
+  uint32_t* it = std::stable_partition(
+      rows, rows + rows_size,
+      [this, offset](uint32_t idx) { return non_null_->IsSet(offset[idx]); });
+  inner_->StableSort(it, static_cast<uint32_t>(rows_size - (it - rows)), offset,
+                     direction);
+  if (direction == SortDirection::kDescending) {
+    std::rotate(rows, it, rows + rows_size);
+  }
 }
 
 void DenseNullOverlay::Serialize(StorageProto* storage) const {
@@ -169,6 +179,4 @@ void DenseNullOverlay::Serialize(StorageProto* storage) const {
   inner_->Serialize(null_overlay->set_storage());
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

@@ -15,14 +15,18 @@
  */
 
 #include "src/trace_processor/db/column/fake_storage.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <utility>
+
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 FakeStorage::FakeStorage(uint32_t size, SearchStrategy strategy)
     : size_(size), strategy_(strategy) {}
@@ -71,12 +75,10 @@ RangeOrBitVector FakeStorage::IndexSearch(FilterOp,
   PERFETTO_FATAL("For GCC");
 }
 
-void FakeStorage::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void FakeStorage::Sort(uint32_t*, uint32_t) const {
+void FakeStorage::StableSort(uint32_t*,
+                             uint32_t,
+                             uint32_t*,
+                             SortDirection) const {
   // TODO(b/307482437): Implement.
   PERFETTO_FATAL("Not implemented");
 }
@@ -86,6 +88,4 @@ void FakeStorage::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Not implemented");
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

@@ -18,16 +18,20 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <memory>
+#include <utility>
 #include <vector>
 
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/column/column.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
-namespace {}  // namespace
+namespace perfetto::trace_processor::column {
 
 ArrangementOverlay::ArrangementOverlay(std::unique_ptr<Column> inner,
                                        const std::vector<uint32_t>* arrangement)
@@ -106,14 +110,14 @@ RangeOrBitVector ArrangementOverlay::IndexSearch(FilterOp op,
                              static_cast<uint32_t>(storage_iv.size()), sorted);
 }
 
-void ArrangementOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void ArrangementOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void ArrangementOverlay::StableSort(uint32_t* rows,
+                                    uint32_t rows_size,
+                                    uint32_t* offset,
+                                    SortDirection direction) const {
+  for (const uint32_t* it = rows; it != rows + rows_size; ++it) {
+    offset[*it] = (*arrangement_)[offset[*it]];
+  }
+  inner_->StableSort(rows, rows_size, offset, direction);
 }
 
 void ArrangementOverlay::Serialize(StorageProto* storage) const {
@@ -124,6 +128,4 @@ void ArrangementOverlay::Serialize(StorageProto* storage) const {
   inner_->Serialize(arrangement_overlay->set_storage());
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

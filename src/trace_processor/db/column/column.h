@@ -16,8 +16,10 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_COLUMN_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_COLUMN_H_
 
-#include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
+#include <cstdint>
+#include <vector>
+
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/column/types.h"
 
 namespace perfetto {
@@ -25,13 +27,16 @@ namespace protos::pbzero {
 class SerializedColumn_Storage;
 }
 
-namespace trace_processor {
-namespace column {
+namespace trace_processor::column {
 
 // Defines an API of a Column. Storages and Overlays both inherit from
 // Column.
 class Column {
  public:
+  enum SortDirection {
+    kAscending,
+    kDescending,
+  };
   using StorageProto = protos::pbzero::SerializedColumn_Storage;
 
   virtual ~Column();
@@ -91,13 +96,12 @@ class Column {
                                        uint32_t indices_count,
                                        bool sorted) const = 0;
 
-  // Sorts |rows| in ascending order with the comparator:
-  // data[rows[a]] < data[rows[b]].
-  virtual void Sort(uint32_t* rows, uint32_t rows_size) const = 0;
-
-  // Stable sorts |rows| in ascending order with the comparator:
-  // data[rows[a]] < data[rows[b]].
-  virtual void StableSort(uint32_t* rows, uint32_t rows_size) const = 0;
+  // Stably sorts |rows| in ascending order with the comparator:
+  // data[offset[rows[a]]] < data[offset[rows[b]]].
+  virtual void StableSort(uint32_t* rows,
+                          uint32_t rows_size,
+                          uint32_t* offset,
+                          SortDirection) const = 0;
 
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;
@@ -106,7 +110,7 @@ class Column {
   virtual uint32_t size() const = 0;
 };
 
-}  // namespace column
-}  // namespace trace_processor
+}  // namespace trace_processor::column
 }  // namespace perfetto
+
 #endif  // SRC_TRACE_PROCESSOR_DB_COLUMN_COLUMN_H_
