@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e841ca9b_23d8fc11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "PTanL, Thanks",
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f803ba_af099ecf",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-01-29T15:51:31Z",
       "side": 1,
       "message": "I don\u0027t understand the need for this, why not just have the full module?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cd60235_d40a4412",
+        "filename": "src/trace_processor/importers/etw/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "I thought it would be practical for the proto_trace_parser since it will need to include the module into the \"minimal\" build source set.",
+      "parentUuid": "a0f803ba_af099ecf",
       "range": {
         "startLine": 16,
         "startChar": 0,
@@ -64,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd673be2_9f6e4ef3",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25da1ba2_79c548fa",
+      "range": {
+        "startLine": 48,
+        "startChar": 69,
+        "endLine": 48,
+        "endChar": 78
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b42fafca_01e5e292",
@@ -77,6 +142,30 @@
       "writtenOn": "2024-01-29T19:09:15Z",
       "side": 1,
       "message": "If present at this level,",
+      "range": {
+        "startLine": 49,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27705989_aa0ca8d8",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b42fafca_01e5e292",
       "range": {
         "startLine": 49,
         "startChar": 5,
@@ -110,6 +199,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2423b46_dc85c973",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf8188f_c9d1234f",
+      "range": {
+        "startLine": 50,
+        "startChar": 9,
+        "endLine": 50,
+        "endChar": 18
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6172b3e_14004a13",
@@ -123,6 +236,30 @@
       "writtenOn": "2024-01-29T19:09:15Z",
       "side": 1,
       "message": "Some ETW events lack CPU info; in that case, the bundle may provide it.\n```suggestion\n  // Some ETW events lack CPU info; in that case, the bundle may\n  // provide it.\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 5,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a48c3684_a8acb19d",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6172b3e_14004a13",
       "range": {
         "startLine": 68,
         "startChar": 5,
@@ -152,6 +289,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "467acb93_ee38460c",
+        "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "I included this based on a CL from @lalitm I cannot access the CL in question, but I can see the comment through blame:\n\"tp: limit max CPU number when tokenizing ftrace\nPrevents OOMs due to unreasonably large CPU numbers.\"\n\nTherefore, I thought of applying the same logic for etw here.\n\nWe could possibly make a constant or function outside (maybe in common) since this is a check that is also done in ftrace_tokenizer.cc",
+      "parentUuid": "a2ddfe41_c87351d7",
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b713772_60a9fb54",
         "filename": "src/trace_processor/importers/proto/default_modules.cc",
         "patchSetId": 8
@@ -163,6 +318,24 @@
       "writtenOn": "2024-01-29T19:09:15Z",
       "side": 1,
       "message": "Maybe you can de-duplicate this comment with the prior ftrace_module one (e.g. by moving the ftrace_module setter down here)?",
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ffa2e42_2ab8c0dc",
+        "filename": "src/trace_processor/importers/proto/default_modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b713772_60a9fb54",
       "revId": "400445b368ca6d6f474490d036b78718c2dce259",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -216,6 +389,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ced295d5_27a27aea",
+        "filename": "src/trace_processor/importers/proto/default_modules.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "I thought it would be present in minimal once the 3rd CL[1] in the chain lands since we will need to add ParseEtwEvent to proto_trace_parser.\n\n[1] (https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2907199/3/src/trace_processor/importers/proto/proto_trace_parser.cc)",
+      "parentUuid": "12ff0b62_6583c8d0",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "582287c5_ace7dc23",
         "filename": "src/trace_processor/sorter/trace_sorter.h",
         "patchSetId": 8
@@ -227,6 +424,30 @@
       "writtenOn": "2024-01-29T19:09:15Z",
       "side": 1,
       "message": "kEtwEvent\n```suggestion\n      kMax \u003d kEtwEvent,\n```",
+      "range": {
+        "startLine": 228,
+        "startChar": 13,
+        "endLine": 228,
+        "endChar": 26
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be78e32_dd897133",
+        "filename": "src/trace_processor/sorter/trace_sorter.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-01-30T16:02:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "582287c5_ace7dc23",
       "range": {
         "startLine": 228,
         "startChar": 13,
