@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b725580e_8b9db0ed",
+        "filename": "src/trace_processor/importers/etw/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-01-30T16:37:34Z",
+      "side": 1,
+      "message": "I think the reason for this is to expose ProtoTraceParser::Parse(EtwStuff)() calling in EtwModule::Parse(EtwStuff)(), similar to what FtraceModule does\nhttps://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/src/trace_processor/importers/proto/proto_trace_parser.cc;l\u003d130;drc\u003d400bd0d71fb18ec50bd4fb36cfe59b7b90411244;bpv\u003d1;bpt\u003d1\n\nProtoTraceParser is in minimal and will depend on EtwModule. This will be the case in a follow-up though, and the current CL doesn\u0027t reveal that. I think it makes sense to create the EtwModule interface, but maybe we could postpone creating \u0027minimal\u0027 target to the later CL.",
+      "parentUuid": "8cd60235_d40a4412",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 1
+      },
+      "revId": "400445b368ca6d6f474490d036b78718c2dce259",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "25da1ba2_79c548fa",
         "filename": "src/trace_processor/importers/etw/etw_tokenizer.cc",
         "patchSetId": 8
