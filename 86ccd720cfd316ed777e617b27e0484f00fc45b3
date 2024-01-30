@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa030fde_de637670",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "this is not true",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc3ede2c_4d3d381a",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "Now that we have documentation of all of those Perfetto SQL types, maybe we should add a link to the documentation at the top of the summary of each of them?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4ddd4ec_0b442e2d",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "if not any?",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 84
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41e75aca_1f0e03cb",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "Maybe we should say what should be done instead?",
+      "range": {
+        "startLine": 380,
+        "startChar": 36,
+        "endLine": 380,
+        "endChar": 78
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4868c24_c37f212d",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "Hmm, are we sure about that? Maybe macros should be consistent with everything else and use EXPR and TABLE_OR_QUERY?",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d3be81_0f158584",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/startups.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "We should add enums to cengine/perfetto sql.",
+      "range": {
+        "startLine": 86,
+        "startChar": 15,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f87d6189_c5b723b9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "utid. Or maybe just `Utid of the thread the critical path...`",
+      "range": {
+        "startLine": 909,
+        "startChar": 14,
+        "endLine": 909,
+        "endChar": 18
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b08c93_dd831d8e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/dominator_tree.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:15:15Z",
+      "side": 1,
+      "message": "Consistency. Either always |node_id| or never.",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
