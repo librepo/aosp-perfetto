@@ -29,7 +29,7 @@ SELECT
       SELECT
         RepeatedField(
           AdServicesUiMetric(
-            'main_actitivity_creation_latency', (
+            'main_activity_creation_latency', (
               GET_LATENCY('AdServicesSettingsMainActivity#OnCreate')
             ),
             'consent_manager_read_latency', (
@@ -56,4 +56,27 @@ SELECT
       SELECT
         RepeatedField(
           AdServicesAdIdMetric('latency', GET_LATENCY('AppSetIdEvent')))
-    ));
+    ),
+    'odp_metric',
+    (
+      SELECT
+        RepeatedField(
+          OnDevicePersonalizationMetric(
+            'managing_service_initialization_latency', (
+              GET_LATENCY('OdpManagingService#Initialization')
+          ),
+          OnDevicePersonalizationMetric(
+            'service_delegate_execute_flow_latency', (
+               GET_LATENCY('OdpManagingServiceDelegate#Execute')
+          ),
+          OnDevicePersonalizationMetric(
+            'service_delegate_request_surface_package_latency', (
+               GET_LATENCY('OdpManagingServiceDelegate#RequestSurfacePackage')
+          ),
+          OnDevicePersonalizationMetric(
+            'service_delegate_register_web_trigger_latency', (
+               GET_LATENCY('OdpManagingServiceDelegate#RegisterWebTrigger')
+         )
+       )
+    ),
+);
