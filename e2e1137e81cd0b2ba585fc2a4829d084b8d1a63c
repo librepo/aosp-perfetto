@@ -39,6 +39,30 @@
       },
       "revId": "e2e1137e81cd0b2ba585fc2a4829d084b8d1a63c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f11ec08_df06b493",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-01-30T02:27:47Z",
+      "side": 1,
+      "message": "In fact, we could consider going further with ignoring signedness. Here\u0027s my 2 AM bad idea: aosp/2935390.",
+      "parentUuid": "e21e99e2_156d4db3",
+      "range": {
+        "startLine": 797,
+        "startChar": 9,
+        "endLine": 797,
+        "endChar": 23
+      },
+      "revId": "e2e1137e81cd0b2ba585fc2a4829d084b8d1a63c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
