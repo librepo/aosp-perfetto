@@ -16,17 +16,12 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_DUMMY_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_DUMMY_STORAGE_H_
 
+#include <cstdint>
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 
-namespace perfetto {
-
-namespace protos::pbzero {
-class SerializedColumn_Storage;
-}
-
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 // Dummy storage. Used for columns that are not supposed to have operations done
 // on them.
@@ -45,16 +40,15 @@ class DummyStorage final : public Column {
                                uint32_t,
                                bool) const override;
 
-  void StableSort(uint32_t*, uint32_t) const override;
-
-  void Sort(uint32_t*, uint32_t) const override;
+  void StableSort(SortIndex* start,
+                  SortIndex* end,
+                  SortDirection) const override;
 
   void Serialize(StorageProto*) const override;
 
   uint32_t size() const override;
 };
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
+
 #endif  // SRC_TRACE_PROCESSOR_DB_COLUMN_DUMMY_STORAGE_H_
