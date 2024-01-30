@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18c92f35_f585d313",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:26:48Z",
+      "side": 1,
+      "message": "I think it would be cleaner as a single if statement",
+      "range": {
+        "startLine": 175,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 31
+      },
+      "revId": "551f92fc9b178d778b764c65176cf32740eaa2e1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
