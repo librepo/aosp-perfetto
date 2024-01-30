@@ -22,6 +22,30 @@
       },
       "revId": "62ae18d2f762aa88d2adf72b4b65c9554eaa723f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be31af89_82320798",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:42:03Z",
+      "side": 1,
+      "message": "This is not possible, we will throw an error as internal_ does not match the module name and is not allowlisted.",
+      "parentUuid": "c2be99d1_74caacf7",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "62ae18d2f762aa88d2adf72b4b65c9554eaa723f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
