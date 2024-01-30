@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2be99d1_74caacf7",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:17:22Z",
+      "side": 1,
+      "message": "We should do sth so people don\u0027t submit `internal_{name}` and be surprised when it shows in documentation",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 59
+      },
+      "revId": "62ae18d2f762aa88d2adf72b4b65c9554eaa723f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
