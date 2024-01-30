@@ -43,6 +43,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f284129c_6b677d6b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:34:25Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "943caf8b_d3ed43b5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:34:25Z",
+      "side": 1,
+      "message": "I\u0027m having second thoughts about macros not having ! suffix when they are being created. Is this really helping with readability?",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 41
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dee8c916_24a75ec4",
         "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
         "patchSetId": 1
@@ -105,6 +145,52 @@
         "startChar": 26,
         "endLine": 65,
         "endChar": 40
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d77ac9fe_4bcd1da9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:34:25Z",
+      "side": 1,
+      "message": "and we will just replace it with C++ function as mentioned yesterday?",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 40
+      },
+      "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3efc0f1f_0c5470d1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/slices.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:34:25Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 27
       },
       "revId": "9a0844b2cfde98f761897401497f882699c6d76d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
