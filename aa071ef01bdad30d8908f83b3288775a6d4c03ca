@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae75eae7_bd0006d0",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "Rust implementation.",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 41
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6152dfde_2de89899",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "This is incredibly difficult to understand for someone who is not an SQL developer. It can be at the further part of this paragraph, but not as an explanation of how to use them.\n\nYou should not mention here: \"tokens\", \"SQL statement\", \"fragments spanning statements\". Just write what is the idea of a macro and what is the idea of what it takes.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 76
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d46bf84_c3883f09",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "It doesn\u0027t work with one example :)",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4688bf0f_ba3a5aee",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "\"they are used\"",
+      "range": {
+        "startLine": 100,
+        "startChar": 55,
+        "endLine": 100,
+        "endChar": 67
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2d8087_bde3124b",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "use",
+      "range": {
+        "startLine": 101,
+        "startChar": 60,
+        "endLine": 101,
+        "endChar": 64
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a29d08_90d820db",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "I think it should be stated more strongly. \"Use functions as discussed above\".",
+      "range": {
+        "startLine": 102,
+        "startChar": 50,
+        "endLine": 102,
+        "endChar": 64
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23041a69_7cb35ee7",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "\"scalar SQL values\". Or \"scalars\" or \"SQL values\"",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 37
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bd43d6f_e0007176",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "You need to define return and argument types somewhere above. What is `Expr` and `TableOrSubquery`? It might help you with very difficult first paragraph.",
+      "range": {
+        "startLine": 110,
+        "startChar": 47,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22106bb7_d43f2255",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "I think you should explain what is the deal with brackets. And that the usage example could be without select (whether it should be is a different story) if there would be no brackets here. And here you could have simply `1` as another option (again, whether it should be?).",
+      "range": {
+        "startLine": 110,
+        "startChar": 55,
+        "endLine": 110,
+        "endChar": 65
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18846551_485c650d",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "\"a strongly discouraged\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0109a81d_352b372b",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "CTE?",
+      "range": {
+        "startLine": 126,
+        "startChar": 19,
+        "endLine": 126,
+        "endChar": 22
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03c9cd7d_1f2d7a2b",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T08:03:52Z",
+      "side": 1,
+      "message": "I would explain somewhere why would anybody do that",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
