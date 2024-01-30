@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "808ec13c_bf2e0ca2",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae75eae7_bd0006d0",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 41
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6152dfde_2de89899",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-30T08:03:52Z",
       "side": 1,
       "message": "This is incredibly difficult to understand for someone who is not an SQL developer. It can be at the further part of this paragraph, but not as an explanation of how to use them.\n\nYou should not mention here: \"tokens\", \"SQL statement\", \"fragments spanning statements\". Just write what is the idea of a macro and what is the idea of what it takes.",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 94,
+        "endChar": 76
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b03d82a_e902dab9",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Sorry but if you are writing complex macros these are nuances you *need* to understand. This knowledge needs to be written somewhere. I\u0027ve moved it down to be a bit later but this needs to be here.",
+      "parentUuid": "6152dfde_2de89899",
       "range": {
         "startLine": 92,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15716bf_5f6a6ba4",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "It\u0027s a list which can be expanded with time, it\u0027s intentionally written like this to encourager future stuff to be added here.",
+      "parentUuid": "3d46bf84_c3883f09",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4688bf0f_ba3a5aee",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5fba1eb_8427486d",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4688bf0f_ba3a5aee",
+      "range": {
+        "startLine": 100,
+        "startChar": 55,
+        "endLine": 100,
+        "endChar": 67
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e2d8087_bde3124b",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-01-30T08:03:52Z",
       "side": 1,
       "message": "use",
+      "range": {
+        "startLine": 101,
+        "startChar": 60,
+        "endLine": 101,
+        "endChar": 64
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0e8037f_ad3fa2ad",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e2d8087_bde3124b",
       "range": {
         "startLine": 101,
         "startChar": 60,
@@ -162,6 +282,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0acfa387_26ef055e",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a29d08_90d820db",
+      "range": {
+        "startLine": 102,
+        "startChar": 50,
+        "endLine": 102,
+        "endChar": 64
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9f590b_79b08a44",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23041a69_7cb35ee7",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 37
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bd43d6f_e0007176",
@@ -208,6 +376,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bbdc64e_3d17bec3",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22106bb7_d43f2255",
+      "range": {
+        "startLine": 110,
+        "startChar": 55,
+        "endLine": 110,
+        "endChar": 65
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927c9e13_ebcd0aac",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bd43d6f_e0007176",
+      "range": {
+        "startLine": 110,
+        "startChar": 47,
+        "endLine": 110,
+        "endChar": 51
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18846551_485c650d",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-01-30T08:03:52Z",
       "side": 1,
       "message": "\"a strongly discouraged\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 23,
+        "endLine": 117,
+        "endChar": 40
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "830759b5_790951d8",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18846551_485c650d",
       "range": {
         "startLine": 117,
         "startChar": 23,
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "464cf5b5_e2c2e792",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0109a81d_352b372b",
+      "range": {
+        "startLine": 126,
+        "startChar": 19,
+        "endLine": 126,
+        "endChar": 22
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "03c9cd7d_1f2d7a2b",
@@ -267,6 +531,30 @@
       "writtenOn": "2024-01-30T08:03:52Z",
       "side": 1,
       "message": "I would explain somewhere why would anybody do that",
+      "range": {
+        "startLine": 173,
+        "startChar": 3,
+        "endLine": 173,
+        "endChar": 31
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0de61a5b_835c5f6d",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T13:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03c9cd7d_1f2d7a2b",
       "range": {
         "startLine": 173,
         "startChar": 3,
