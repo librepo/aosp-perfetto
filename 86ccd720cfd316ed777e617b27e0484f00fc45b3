@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "64c536d3_664bef1c",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa030fde_de637670",
+      "range": {
+        "startLine": 26,
+        "startChar": 10,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc3ede2c_4d3d381a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-01-30T08:15:15Z",
       "side": 1,
       "message": "Now that we have documentation of all of those Perfetto SQL types, maybe we should add a link to the documentation at the top of the summary of each of them?",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 29
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6001934_34096e42",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:47:39Z",
+      "side": 1,
+      "message": "Happy to have that in a followup but out of scope in this CL.",
+      "parentUuid": "bc3ede2c_4d3d381a",
       "range": {
         "startLine": 73,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efa5e56d_2707cc1b",
+        "filename": "infra/perfetto.dev/src/gen_stdlib_docs_md.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ddd4ec_0b442e2d",
+      "range": {
+        "startLine": 81,
+        "startChar": 9,
+        "endLine": 81,
+        "endChar": 84
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41e75aca_1f0e03cb",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5380956_fd5a1576",
+        "filename": "python/generators/sql_processing/docs_parse.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:47:39Z",
+      "side": 1,
+      "message": "You cannot use any alternative either, it\u0027s just straight up banned.",
+      "parentUuid": "41e75aca_1f0e03cb",
+      "range": {
+        "startLine": 380,
+        "startChar": 36,
+        "endLine": 380,
+        "endChar": 78
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4868c24_c37f212d",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-01-30T08:15:15Z",
       "side": 1,
       "message": "Hmm, are we sure about that? Maybe macros should be consistent with everything else and use EXPR and TABLE_OR_QUERY?",
+      "range": {
+        "startLine": 23,
+        "startChar": 10,
+        "endLine": 23,
+        "endChar": 13
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a761625a_a0c03966",
+        "filename": "python/generators/sql_processing/utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:47:39Z",
+      "side": 1,
+      "message": "Disagree, I actually want to move normal function types to camel case actually (but it\u0027s not a priority).",
+      "parentUuid": "b4868c24_c37f212d",
       "range": {
         "startLine": 23,
         "startChar": 10,
@@ -162,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a2c41cf_b01acc07",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/experimental/thread_executing_span.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 909,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f87d6189_c5b723b9",
+      "range": {
+        "startLine": 909,
+        "startChar": 14,
+        "endLine": 909,
+        "endChar": 18
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "39b08c93_dd831d8e",
@@ -175,6 +319,30 @@
       "writtenOn": "2024-01-30T08:15:15Z",
       "side": 1,
       "message": "Consistency. Either always |node_id| or never.",
+      "range": {
+        "startLine": 65,
+        "startChar": 3,
+        "endLine": 65,
+        "endChar": 10
+      },
+      "revId": "86ccd720cfd316ed777e617b27e0484f00fc45b3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c746d9a_2b255400",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/dominator_tree.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-30T12:47:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b08c93_dd831d8e",
       "range": {
         "startLine": 65,
         "startChar": 3,
