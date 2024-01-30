@@ -14,18 +14,20 @@
  * limitations under the License.
  */
 
-#include <array>
-#include <cmath>
-#include <cstddef>
+#include <algorithm>
+#include <cstdint>
 #include <memory>
 #include <numeric>
 #include <optional>
+#include <utility>
 #include <vector>
 
 #include "perfetto/base/logging.h"
-#include "perfetto/ext/base/status_or.h"
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
+#include "src/trace_processor/db/column.h"
 #include "src/trace_processor/db/column/arrangement_overlay.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/dense_null_overlay.h"
@@ -40,13 +42,104 @@
 #include "src/trace_processor/db/query_executor.h"
 #include "src/trace_processor/db/table.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 namespace {
 
 using Range = RowMap::Range;
-using Storage = column::Column;
+using Column = column::Column;
+
+std::unique_ptr<column::Column> CreateColumn(const ColumnLegacy& col,
+                                             const Table* table,
+                                             uint32_t column_size) {
+  // Create storage
+  std::unique_ptr<column::Column> column;
+  if (col.IsSetId()) {
+    if (col.IsNullable()) {
+      column = std::make_unique<column::SetIdStorage>(
+          &col.storage<std::optional<uint32_t>>().non_null_vector());
+    } else {
+      column = std::make_unique<column::SetIdStorage>(
+          &col.storage<uint32_t>().vector());
+    }
+  } else {
+    switch (col.col_type()) {
+      case ColumnType::kDummy:
+        column = std::make_unique<column::DummyStorage>();
+        break;
+      case ColumnType::kId:
+        column = std::make_unique<column::IdStorage>(column_size);
+        break;
+      case ColumnType::kString:
+        column = std::make_unique<column::StringStorage>(
+            table->string_pool(), &col.storage<StringPool::Id>().vector(),
+            col.IsSorted());
+        break;
+      case ColumnType::kInt64:
+        if (col.IsNullable()) {
+          column = std::make_unique<column::NumericStorage<int64_t>>(
+              &col.storage<std::optional<int64_t>>().non_null_vector(),
+              col.col_type(), col.IsSorted());
+
+        } else {
+          column = std::make_unique<column::NumericStorage<int64_t>>(
+              &col.storage<int64_t>().vector(), col.col_type(), col.IsSorted());
+        }
+        break;
+      case ColumnType::kUint32:
+        if (col.IsNullable()) {
+          column = std::make_unique<column::NumericStorage<uint32_t>>(
+              &col.storage<std::optional<uint32_t>>().non_null_vector(),
+              col.col_type(), col.IsSorted());
+        } else {
+          column = std::make_unique<column::NumericStorage<uint32_t>>(
+              &col.storage<uint32_t>().vector(), col.col_type(),
+              col.IsSorted());
+        }
+        break;
+      case ColumnType::kInt32:
+        if (col.IsNullable()) {
+          column = std::make_unique<column::NumericStorage<int32_t>>(
+              &col.storage<std::optional<int32_t>>().non_null_vector(),
+              col.col_type(), col.IsSorted());
+        } else {
+          column = std::make_unique<column::NumericStorage<int32_t>>(
+              &col.storage<int32_t>().vector(), col.col_type(), col.IsSorted());
+        }
+        break;
+      case ColumnType::kDouble:
+        if (col.IsNullable()) {
+          column = std::make_unique<column::NumericStorage<double>>(
+              &col.storage<std::optional<double>>().non_null_vector(),
+              col.col_type(), col.IsSorted());
+        } else {
+          column = std::make_unique<column::NumericStorage<double>>(
+              &col.storage<double>().vector(), col.col_type(), col.IsSorted());
+        }
+    }
+  }
+  if (col.IsNullable()) {
+    // String columns are inherently nullable: null values are signified
+    // with Id::Null().
+    PERFETTO_CHECK(col.col_type() != ColumnType::kString);
+    if (col.IsDense()) {
+      column = std::make_unique<column::DenseNullOverlay>(
+          std::move(column), col.storage_base().bv());
+    } else {
+      column = std::make_unique<column::NullOverlay>(std::move(column),
+                                                     col.storage_base().bv());
+    }
+  }
+  if (col.overlay().row_map().IsIndexVector()) {
+    column = std::make_unique<column::ArrangementOverlay>(
+        std::move(column), col.overlay().row_map().GetIfIndexVector());
+  }
+  if (col.overlay().row_map().IsBitVector()) {
+    column = std::make_unique<column::SelectorOverlay>(
+        std::move(column), col.overlay().row_map().GetIfBitVector());
+  }
+  return column;
+}
 
 }  // namespace
 
@@ -182,100 +275,30 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
       continue;
     }
 
-    // Create storage
-    std::unique_ptr<column::Column> storage;
-    if (col.IsSetId()) {
-      if (col.IsNullable()) {
-        storage = std::make_unique<column::SetIdStorage>(
-            &col.storage<std::optional<uint32_t>>().non_null_vector());
-      } else {
-        storage = std::make_unique<column::SetIdStorage>(
-            &col.storage<uint32_t>().vector());
-      }
-    } else {
-      switch (col.col_type()) {
-        case ColumnType::kDummy:
-          storage = std::make_unique<column::DummyStorage>();
-          break;
-        case ColumnType::kId:
-          storage = std::make_unique<column::IdStorage>(column_size);
-          break;
-        case ColumnType::kString:
-          storage = std::make_unique<column::StringStorage>(
-              table->string_pool(), &col.storage<StringPool::Id>().vector(),
-              col.IsSorted());
-          break;
-        case ColumnType::kInt64:
-          if (col.IsNullable()) {
-            storage = std::make_unique<column::NumericStorage<int64_t>>(
-                &col.storage<std::optional<int64_t>>().non_null_vector(),
-                col.col_type(), col.IsSorted());
-
-          } else {
-            storage = std::make_unique<column::NumericStorage<int64_t>>(
-                &col.storage<int64_t>().vector(), col.col_type(),
-                col.IsSorted());
-          }
-          break;
-        case ColumnType::kUint32:
-          if (col.IsNullable()) {
-            storage = std::make_unique<column::NumericStorage<uint32_t>>(
-                &col.storage<std::optional<uint32_t>>().non_null_vector(),
-                col.col_type(), col.IsSorted());
-          } else {
-            storage = std::make_unique<column::NumericStorage<uint32_t>>(
-                &col.storage<uint32_t>().vector(), col.col_type(),
-                col.IsSorted());
-          }
-          break;
-        case ColumnType::kInt32:
-          if (col.IsNullable()) {
-            storage = std::make_unique<column::NumericStorage<int32_t>>(
-                &col.storage<std::optional<int32_t>>().non_null_vector(),
-                col.col_type(), col.IsSorted());
-          } else {
-            storage = std::make_unique<column::NumericStorage<int32_t>>(
-                &col.storage<int32_t>().vector(), col.col_type(),
-                col.IsSorted());
-          }
-          break;
-        case ColumnType::kDouble:
-          if (col.IsNullable()) {
-            storage = std::make_unique<column::NumericStorage<double>>(
-                &col.storage<std::optional<double>>().non_null_vector(),
-                col.col_type(), col.IsSorted());
-          } else {
-            storage = std::make_unique<column::NumericStorage<double>>(
-                &col.storage<double>().vector(), col.col_type(),
-                col.IsSorted());
-          }
-      }
-    }
-    if (col.IsNullable()) {
-      // String columns are inherently nullable: null values are signified
-      // with Id::Null().
-      PERFETTO_CHECK(col.col_type() != ColumnType::kString);
-      if (col.IsDense()) {
-        storage = std::make_unique<column::DenseNullOverlay>(
-            std::move(storage), col.storage_base().bv());
-      } else {
-        storage = std::make_unique<column::NullOverlay>(
-            std::move(storage), col.storage_base().bv());
-      }
-    }
-    if (col.overlay().row_map().IsIndexVector()) {
-      storage = std::make_unique<column::ArrangementOverlay>(
-          std::move(storage), col.overlay().row_map().GetIfIndexVector());
-    }
-    if (col.overlay().row_map().IsBitVector()) {
-      storage = std::make_unique<column::SelectorOverlay>(
-          std::move(storage), col.overlay().row_map().GetIfBitVector());
-    }
+    auto column = CreateColumn(col, table, column_size);
     uint32_t pre_count = rm.size();
-    FilterColumn(c, *storage.get(), &rm);
+    FilterColumn(c, *column, &rm);
     PERFETTO_DCHECK(rm.size() <= pre_count);
   }
   return rm;
+}
+
+void QueryExecutor::SortLegacy(const Table* table,
+                               const std::vector<Order>& ob,
+                               std::vector<uint32_t>& rows) {
+  for (auto it = ob.rbegin(); it != ob.rend(); ++it) {
+    std::vector<uint32_t> offset(table->row_count());
+    std::iota(offset.begin(), offset.end(), 0);
+
+    const ColumnLegacy& col = table->columns()[it->col_idx];
+    uint32_t column_size =
+        col.IsId() ? col.overlay().row_map().Max() : col.storage_base().size();
+    auto column = CreateColumn(col, table, column_size);
+    column->StableSort(rows.data(), static_cast<uint32_t>(rows.size()),
+                       offset.data(),
+                       it->desc ? column::Column::SortDirection::kDescending
+                                : column::Column::SortDirection::kAscending);
+  }
 }
 
 void QueryExecutor::BoundedColumnFilterForTesting(const Constraint& c,
@@ -310,5 +333,4 @@ void QueryExecutor::IndexedColumnFilterForTesting(const Constraint& c,
   IndexSearch(c, col, rm);
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

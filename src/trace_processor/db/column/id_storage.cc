@@ -15,21 +15,26 @@
  */
 
 #include "src/trace_processor/db/column/id_storage.h"
-#include <optional>
+
+#include <algorithm>
+#include <cstdint>
+#include <functional>
+#include <limits>
+#include <string>
+#include <utility>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column/utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
+namespace perfetto::trace_processor::column {
 namespace {
 
 template <typename Comparator>
@@ -122,9 +127,9 @@ SearchValidationResult IdStorage::ValidateSearchConstraints(SqlValue val,
   }
 
   // Bounds of the value.
-  double_t num_val = val.type == SqlValue::kLong
-                         ? static_cast<double_t>(val.AsLong())
-                         : val.AsDouble();
+  double num_val = val.type == SqlValue::kLong
+                       ? static_cast<double>(val.AsLong())
+                       : val.AsDouble();
 
   if (PERFETTO_UNLIKELY(num_val > std::numeric_limits<uint32_t>::max())) {
     if (op == FilterOp::kLe || op == FilterOp::kLt || op == FilterOp::kNe) {
@@ -210,22 +215,22 @@ RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
   switch (op) {
     case FilterOp::kEq:
       return IndexSearchWithComparator(val, indices, indices_size,
-                                       std::equal_to<uint32_t>());
+                                       std::equal_to<>());
     case FilterOp::kNe:
       return IndexSearchWithComparator(val, indices, indices_size,
-                                       std::not_equal_to<uint32_t>());
+                                       std::not_equal_to<>());
     case FilterOp::kLe:
       return IndexSearchWithComparator(val, indices, indices_size,
-                                       std::less_equal<uint32_t>());
+                                       std::less_equal<>());
     case FilterOp::kLt:
       return IndexSearchWithComparator(val, indices, indices_size,
-                                       std::less<uint32_t>());
+                                       std::less<>());
     case FilterOp::kGt:
       return IndexSearchWithComparator(val, indices, indices_size,
-                                       std::greater<uint32_t>());
+                                       std::greater<>());
     case FilterOp::kGe:
       return IndexSearchWithComparator(val, indices, indices_size,
-                                       std::greater_equal<uint32_t>());
+                                       std::greater_equal<>());
     case FilterOp::kIsNotNull:
     case FilterOp::kIsNull:
     case FilterOp::kGlob:
@@ -257,13 +262,22 @@ Range IdStorage::BinarySearchIntrinsic(FilterOp op, Id val, Range range) const {
   PERFETTO_FATAL("FilterOp not matched");
 }
 
-void IdStorage::StableSort(uint32_t* indices, uint32_t indices_size) const {
-  // We can use sort, as |indices| will not have duplicates.
-  Sort(indices, indices_size);
-}
-
-void IdStorage::Sort(uint32_t* indices, uint32_t indices_size) const {
-  std::sort(indices, indices + indices_size);
+void IdStorage::StableSort(uint32_t* rows,
+                           uint32_t rows_size,
+                           uint32_t* offset,
+                           SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::stable_sort(
+          rows, rows + rows_size,
+          [offset](uint32_t a, uint32_t b) { return offset[a] < offset[b]; });
+      break;
+    case SortDirection::kDescending:
+      std::stable_sort(
+          rows, rows + rows_size,
+          [offset](uint32_t a, uint32_t b) { return offset[a] > offset[b]; });
+      break;
+  }
 }
 
 void IdStorage::Serialize(StorageProto* storage) const {
@@ -271,6 +285,4 @@ void IdStorage::Serialize(StorageProto* storage) const {
   id_storage->set_size(size_);
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

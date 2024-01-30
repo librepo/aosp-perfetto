@@ -16,8 +16,14 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_QUERY_EXECUTOR_H_
 #define SRC_TRACE_PROCESSOR_DB_QUERY_EXECUTOR_H_
 
+#include <cstdint>
+#include <numeric>
+#include <utility>
 #include <vector>
 
+#include "column/types.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column.h"
 #include "src/trace_processor/db/column/column.h"
@@ -45,17 +51,28 @@ class QueryExecutor {
   }
 
   // Sorts using vector of Order.
-  // TODO(b/283763282): Implement.
-  RowMap Sort(const std::vector<Order>&) { PERFETTO_FATAL("Not implemented."); }
+  RowMap Sort(const std::vector<Order>& ob) {
+    std::vector<uint32_t> rows(row_count_);
+    std::iota(rows.begin(), rows.end(), 0);
+
+    for (auto it = ob.rbegin(); it != ob.rend(); ++it) {
+      std::vector<uint32_t> offset(row_count_);
+      std::iota(offset.begin(), offset.end(), 0);
+      columns_[it->col_idx]->StableSort(
+          rows.data(), static_cast<uint32_t>(rows.size()), offset.data(),
+          it->desc ? column::Column::SortDirection::kDescending
+                   : column::Column::SortDirection::kAscending);
+    }
+    return RowMap(std::move(rows));
+  }
 
   // Enables QueryExecutor::Filter on Table columns.
   static RowMap FilterLegacy(const Table*, const std::vector<Constraint>&);
 
   // Enables QueryExecutor::Sort on Table columns.
-  // TODO(b/283763282): Implement.
-  static RowMap SortLegacy(const Table*, const std::vector<Order>&) {
-    PERFETTO_FATAL("Not implemented.");
-  }
+  static void SortLegacy(const Table*,
+                         const std::vector<Order>&,
+                         std::vector<uint32_t>&);
 
   // Used only in unittests. Exposes private function.
   static void BoundedColumnFilterForTesting(const Constraint&,

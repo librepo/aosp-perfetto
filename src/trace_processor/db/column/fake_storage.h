@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_FAKE_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_FAKE_STORAGE_H_
 
+#include <cstdint>
 #include <memory>
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
@@ -43,9 +44,10 @@ class FakeStorage final : public Column {
                                uint32_t indices_count,
                                bool sorted) const override;
 
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
-
-  void Sort(uint32_t* rows, uint32_t rows_size) const override;
+  void StableSort(uint32_t* rows,
+                  uint32_t rows_size,
+                  uint32_t* offset,
+                  SortDirection) const override;
 
   void Serialize(StorageProto*) const override;
 
