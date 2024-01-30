@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/etw/etw_module_impl.h"
+
 #include "perfetto/base/build_config.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/etw/etw_tokenizer.h"
