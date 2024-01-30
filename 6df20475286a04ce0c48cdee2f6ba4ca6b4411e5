@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "485e5244_e01e4c1c",
+        "filename": "src/tracing/ipc/service/service_ipc_host_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-01-30T10:04:19Z",
+      "side": 1,
+      "message": "As discussed offline, let\u0027s make this an explicit cmdline option in traced (something like --enable-relay-endpoint) rather than this magic",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 15
+      },
+      "revId": "6df20475286a04ce0c48cdee2f6ba4ca6b4411e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
