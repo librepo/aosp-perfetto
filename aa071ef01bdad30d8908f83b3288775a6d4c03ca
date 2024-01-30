@@ -144,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60a8dd07_68b78fa0",
+        "filename": "docs/analysis/perfetto-sql-syntax.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-01-30T13:47:49Z",
+      "side": 1,
+      "message": "Yes, but it can be easily changed later and the state now is ugly. I don\u0027t see the real gain",
+      "parentUuid": "e15716bf_5f6a6ba4",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 45
+      },
+      "revId": "aa071ef01bdad30d8908f83b3288775a6d4c03ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4688bf0f_ba3a5aee",
         "filename": "docs/analysis/perfetto-sql-syntax.md",
         "patchSetId": 1
