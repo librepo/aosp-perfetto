@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b4ec3e1_3ae42cc6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1277133
+      },
+      "writtenOn": "2024-01-31T21:23:05Z",
+      "side": 1,
+      "message": "This is amazing, thanks Primiano!",
+      "revId": "9512f4ef08cac422e5d12a4e6126491c050c8e32",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
