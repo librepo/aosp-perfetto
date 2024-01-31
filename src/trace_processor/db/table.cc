@@ -16,8 +16,8 @@
 
 #include "src/trace_processor/db/table.h"
 
+#include <algorithm>
 #include <cstdint>
-#include <numeric>
 #include <utility>
 #include <vector>
 
