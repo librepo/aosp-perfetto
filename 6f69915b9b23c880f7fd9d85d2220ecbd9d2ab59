@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca209d4d_a168edb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-31T15:32:00Z",
+      "side": 1,
+      "message": "Would be ideal if in PS1 you have the original, PS2 you have the changes to make it eaiser to diff. Also if the CL description said what the fix was.",
+      "revId": "6f69915b9b23c880f7fd9d85d2220ecbd9d2ab59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
