@@ -33,6 +33,24 @@
       "message": "in this specific example maybe we should do _experimental_proto_path_to_frame?",
       "revId": "3e16bfdc3fee4e84ead52ce6bbea32a2088a8c1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bfd2f87_021b40c6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/proto_path/proto_path.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-31T13:21:27Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s worth bothering tbh.",
+      "parentUuid": "77ce30ca_a0b748ed",
+      "revId": "3e16bfdc3fee4e84ead52ce6bbea32a2088a8c1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
