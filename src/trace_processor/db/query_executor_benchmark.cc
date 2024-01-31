@@ -233,7 +233,7 @@ void BenchmarkSliceTableFilter(benchmark::State& state,
                                std::initializer_list<Constraint> c) {
   Table::kUseFilterV2 = state.range(0) == 1;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.FilterToRowMap(c));
+    benchmark::DoNotOptimize(table.table_.QueryToRowMap(c, {}));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -246,7 +246,7 @@ void BenchmarkSliceTableSort(benchmark::State& state,
                              std::initializer_list<Order> ob) {
   Table::kUseSortV2 = state.range(0) == 1;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.Sort(ob));
+    benchmark::DoNotOptimize(table.table_.QueryToRowMap({}, ob));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -260,7 +260,7 @@ void BenchmarkExpectedFrameTableFilter(
     Constraint c) {
   Table::kUseFilterV2 = state.range(0) == 1;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.FilterToRowMap({c}));
+    benchmark::DoNotOptimize(table.table_.QueryToRowMap({c}, {}));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -273,7 +273,7 @@ void BenchmarkFtraceEventTableFilter(benchmark::State& state,
                                      std::initializer_list<Constraint> c) {
   Table::kUseFilterV2 = state.range(0) == 1;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.FilterToRowMap(c));
+    benchmark::DoNotOptimize(table.table_.QueryToRowMap(c, {}));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -286,7 +286,7 @@ void BenchmarkFtraceEventTableSort(benchmark::State& state,
                                    std::initializer_list<Order> ob) {
   Table::kUseSortV2 = state.range(0) == 1;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.Sort(ob));
+    benchmark::DoNotOptimize(table.table_.QueryToRowMap({}, ob));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -410,7 +410,7 @@ void BM_QEFilterWithArrangement(benchmark::State& state) {
   Constraint c{table.table_.track_id().index_in_table(), FilterOp::kGt,
                SqlValue::Long(10)};
   for (auto _ : state) {
-    benchmark::DoNotOptimize(slice_sorted_with_duration.FilterToRowMap({c}));
+    benchmark::DoNotOptimize(slice_sorted_with_duration.QueryToRowMap({c}, {}));
   }
   state.counters["s/row"] = benchmark::Counter(
       static_cast<double>(slice_sorted_with_duration.row_count()),
@@ -427,7 +427,7 @@ void BM_QEDenseNullFilter(benchmark::State& state) {
   Constraint c{table.table_.reference_set_id().index_in_table(), FilterOp::kGt,
                SqlValue::Long(1000)};
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.FilterToRowMap({c}));
+    benchmark::DoNotOptimize(table.table_.QueryToRowMap({c}, {}));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
@@ -443,7 +443,7 @@ void BM_QEDenseNullFilterIsNull(benchmark::State& state) {
   Constraint c{table.table_.reference_set_id().index_in_table(),
                FilterOp::kIsNull, SqlValue()};
   for (auto _ : state) {
-    benchmark::DoNotOptimize(table.table_.FilterToRowMap({c}));
+    benchmark::DoNotOptimize(table.table_.QueryToRowMap({c}, {}));
   }
   state.counters["s/row"] =
       benchmark::Counter(static_cast<double>(table.table_.row_count()),
