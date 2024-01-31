@@ -33,6 +33,24 @@
       "message": "Hey, happy to +2 but I\u0027m seeing a lot of formatting errors.\n\nCould you run: `ui/eslint-all --fix`.\n\nYou should have got presubmit warnings, did you not see any?",
       "revId": "e96cc5cf8a4dc7a2f5fe1c1cdd410d4c1b984468",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e2d47a_6124f09d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-01-31T14:08:07Z",
+      "side": 1,
+      "message": "Oh, didn\u0027t know about this command. I\u0027ve been pushing manually with git so I guess I don\u0027t get presubmit locally. Know how I can trigger that?\n\nFixed these with eslint anyways",
+      "parentUuid": "6af30eb4_2aa0948b",
+      "revId": "e96cc5cf8a4dc7a2f5fe1c1cdd410d4c1b984468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
