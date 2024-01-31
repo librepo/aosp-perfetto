@@ -112,6 +112,8 @@ const IRQ_REGEX = new RegExp('^Irq Cpu.*');
 const CHROME_TRACK_REGEX = new RegExp('^Chrome.*|^InputLatency::.*');
 const CHROME_TRACK_GROUP = 'Chrome Global Tracks';
 const MISC_GROUP = 'Misc Global Tracks';
+const DEVICE_GROUP = 'Devices';
+const DEVICE_REGEX = new RegExp('^Device*');
 
 export async function decideTracks(engine: Engine): Promise<DeferredAction[]> {
   return (new TrackDecider(engine)).decideTracks();
@@ -1794,6 +1796,7 @@ class TrackDecider {
     await this.groupTracksByRegex(TEMPERATURE_REGEX, TEMPERATURE_GROUP);
     await this.groupTracksByRegex(IRQ_REGEX, IRQ_GROUP);
     await this.groupTracksByRegex(CHROME_TRACK_REGEX, CHROME_TRACK_GROUP);
+    await this.groupTracksByRegex(DEVICE_REGEX, DEVICE_GROUP);
     await this.groupMiscNonAllowlistedTracks(MISC_GROUP);
 
     // Add user slice tracks before listing the processes. These tracks will

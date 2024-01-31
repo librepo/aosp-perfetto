@@ -66,6 +66,7 @@
 #include "protos/perfetto/trace/ftrace/oom.pbzero.h"
 #include "protos/perfetto/trace/ftrace/power.pbzero.h"
 #include "protos/perfetto/trace/ftrace/raw_syscalls.pbzero.h"
+#include "protos/perfetto/trace/ftrace/rpm.pbzero.h"
 #include "protos/perfetto/trace/ftrace/samsung.pbzero.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 #include "protos/perfetto/trace/ftrace/scm.pbzero.h"
@@ -1095,6 +1096,18 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       case FtraceEvent::kGpuWorkPeriodFieldNumber: {
         gpu_work_period_tracker_.ParseGpuWorkPeriodEvent(ts, fld_bytes);
         break;
+      }
+      case FtraceEvent::kRpmSuspendFieldNumber: {
+	ParseRpmSuspend(fld_bytes);
+	break;
+      }
+      case FtraceEvent::kRpmResumeFieldNumber: {
+	ParseRpmResume(fld_bytes);
+	break;
+      }
+      case FtraceEvent::kRpmReturnIntFieldNumber: {
+	ParseRpmReturnInt(ts, fld_bytes);
+	break;
       }
       default:
         break;
@@ -3195,6 +3208,58 @@ void FtraceParser::ParseAndroidFsDatareadEnd(int64_t ts, ConstBytes data) {
                                args_inserter);
   // Erase the entry from the map.
   inode_offset_thread_map_.Erase(key);
+}
+
+void FtraceParser::ParseRpmSuspend(protozero::ConstBytes blob) {
+  protos::pbzero::RpmSuspendFtraceEvent::Decoder rpm_event(blob.data, blob.size);
+  if (device_rpm_status[rpm_event.name().ToStdString()] == RPM_SUSPENDED) {
+	return;
+  }
+  device_rpm_status[rpm_event.name().ToStdString()] = RPM_SUSPENDING;
+}
+
+void FtraceParser::ParseRpmResume(protozero::ConstBytes blob) {
+  protos::pbzero::RpmResumeFtraceEvent::Decoder rpm_event(blob.data, blob.size);
+  device_rpm_status[rpm_event.name().ToStdString()] = RPM_RESUMING;
+}
+
+void FtraceParser::ParseRpmReturnInt(int64_t ts, protozero::ConstBytes blob) {
+  protos::pbzero::RpmReturnIntFtraceEvent::Decoder rpm_event(blob.data, blob.size);
+  std::string device_name = rpm_event.name().ToStdString();
+
+  if (device_rpm_status[device_name] == RPM_SUSPENDING) {
+	if (rpm_event.ret() == 0) {
+		device_rpm_status[device_name] = RPM_SUSPENDED;
+
+		base::StackString<32> device_track_label("Device %s", device_name.c_str());
+		StringId stream_id = 
+			context_->storage->InternString(device_track_label.string_view());
+
+  		auto async_track =
+      			context_->async_track_set_tracker->InternGlobalTrackSet(stream_id);
+ 		TrackId start_id = context_->async_track_set_tracker->Begin(async_track, 0);
+		context_->slice_tracker->Begin(ts, start_id,
+				kNullStringId, suspend_resume_minimal_slice_name_id_);
+	} else { // if (rpm_event.ret() == -11 || rpm_event.ret() == -16) {
+		device_rpm_status[device_name] = RPM_ACTIVE;
+	} 
+  } else if (device_rpm_status[device_name] == RPM_RESUMING) {
+	if (rpm_event.ret() == 0) {
+		device_rpm_status[device_name] = RPM_ACTIVE;
+
+		base::StackString<32> device_track_label("Device %s", device_name.c_str());
+		StringId stream_id =
+			context_->storage->InternString(device_track_label.string_view());
+
+  		auto async_track =
+      			context_->async_track_set_tracker->InternGlobalTrackSet(stream_id);
+ 		TrackId end_id = context_->async_track_set_tracker->End(async_track, 0);
+		context_->slice_tracker->End(ts, end_id);
+	}
+        //	else {
+	//	device_rpm_status[device_name] = RPM_SUSPENDED;
+	//}
+  }
 }
 
 StringId FtraceParser::InternedKernelSymbolOrFallback(

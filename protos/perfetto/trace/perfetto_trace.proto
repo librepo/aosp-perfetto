@@ -8231,8 +8231,10 @@ message DrmSchedProcessJobFtraceEvent {
 
 // Begin of protos/perfetto/trace/ftrace/hyp.proto
 
-message HypEnterFtraceEvent {}
-message HypExitFtraceEvent {}
+message HypEnterFtraceEvent {
+}
+message HypExitFtraceEvent {
+}
 message HostHcallFtraceEvent {
   optional uint32 id = 1;
   optional uint32 invalid = 2;
@@ -9220,6 +9222,36 @@ message RegulatorSetVoltageCompleteFtraceEvent {
 
 // End of protos/perfetto/trace/ftrace/regulator.proto
 
+// Begin of protos/perfetto/trace/ftrace/rpm.proto
+
+message RpmSuspendFtraceEvent {
+  optional string name = 1;
+  optional int32 flags = 2;
+  optional int32 usage_count = 3;
+  optional int32 disable_depth = 4;
+  optional int32 runtime_auto = 5;
+  optional int32 request_pending = 6;
+  optional int32 irq_safe = 7;
+  optional int32 child_count = 8;
+}
+message RpmResumeFtraceEvent {
+  optional string name = 1;
+  optional int32 flags = 2;
+  optional int32 usage_count = 3;
+  optional int32 disable_depth = 4;
+  optional int32 runtime_auto = 5;
+  optional int32 request_pending = 6;
+  optional int32 irq_safe = 7;
+  optional int32 child_count = 8;
+}
+message RpmReturnIntFtraceEvent {
+  optional string name = 1;
+  optional uint64 ip = 2;
+  optional int32 ret = 3;
+}
+
+// End of protos/perfetto/trace/ftrace/rpm.proto
+
 // Begin of protos/perfetto/trace/ftrace/samsung.proto
 
 message SamsungTracingMarkWriteFtraceEvent {
@@ -9338,7 +9370,8 @@ message ScmCallStartFtraceEvent {
   optional uint64 x0 = 2;
   optional uint64 x5 = 3;
 }
-message ScmCallEndFtraceEvent {}
+message ScmCallEndFtraceEvent {
+}
 
 // End of protos/perfetto/trace/ftrace/scm.proto
 
@@ -10404,6 +10437,9 @@ message FtraceEvent {
     BinderReturnFtraceEvent binder_return = 486;
     SchedSwitchWithCtrsFtraceEvent sched_switch_with_ctrs = 487;
     GpuWorkPeriodFtraceEvent gpu_work_period = 488;
+    RpmSuspendFtraceEvent rpm_suspend = 489;
+    RpmResumeFtraceEvent rpm_resume = 490;
+    RpmReturnIntFtraceEvent rpm_return_int = 491;
   }
 }
 

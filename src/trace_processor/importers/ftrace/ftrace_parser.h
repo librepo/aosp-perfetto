@@ -294,6 +294,10 @@ class FtraceParser {
                                    uint32_t pid,
                                    protozero::ConstBytes);
 
+  void ParseRpmSuspend(protozero::ConstBytes);
+  void ParseRpmResume(protozero::ConstBytes);
+  void ParseRpmReturnInt(int64_t ts, protozero::ConstBytes);
+
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
   DrmTracker drm_tracker_;
@@ -456,7 +460,18 @@ class FtraceParser {
 
   base::FlatHashMap<std::pair<uint64_t, int64_t>, uint32_t, PairHash>
       inode_offset_thread_map_;
+
+  enum rpm_status {
+      RPM_INVALID,
+      RPM_ACTIVE,
+      RPM_RESUMING,
+      RPM_SUSPENDED,
+      RPM_SUSPENDING,
+  };
+
+  std::unordered_map<std::string, rpm_status> device_rpm_status;
 };
+
 
 }  // namespace trace_processor
 }  // namespace perfetto
