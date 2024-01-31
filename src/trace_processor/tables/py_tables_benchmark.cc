@@ -12,10 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+#include <cstdint>
 #include <random>
 
 #include <benchmark/benchmark.h>
 
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/tables/py_tables_benchmark_py.h"
 
 namespace perfetto {
@@ -39,8 +41,7 @@ void TableFilterArgs(benchmark::internal::Benchmark* b) {
   if (IsBenchmarkFunctionalOnly()) {
     b->Arg(1024);
   } else {
-    b->RangeMultiplier(8);
-    b->Range(1024, 2 * 1024 * 1024);
+    b->Arg(2ull * 1024 * 1024);
   }
 }
 
@@ -48,8 +49,7 @@ void TableSortArgs(benchmark::internal::Benchmark* b) {
   if (IsBenchmarkFunctionalOnly()) {
     b->Arg(64);
   } else {
-    b->RangeMultiplier(8);
-    b->Range(1024, 256 * 1024);
+    b->Arg(256ull * 1024);
   }
 }
 
@@ -88,8 +88,7 @@ static void BM_TableIteratorChild(benchmark::State& state) {
     for (uint32_t i = 0; i < child.columns().size(); ++i) {
       benchmark::DoNotOptimize(it.Get(i));
     }
-    it.Next();
-    if (!it)
+    if (!++it)
       it = static_cast<Table&>(child).IterateRows();
   }
 }
@@ -99,7 +98,7 @@ static void BM_TableFilterAndSortRoot(benchmark::State& state) {
   StringPool pool;
   RootTestTable root(&pool);
 
-  uint32_t size = static_cast<uint32_t>(state.range(0));
+  auto size = static_cast<uint32_t>(state.range(0));
   uint32_t partitions = 8;
 
   std::minstd_rand0 rnd_engine(45);
