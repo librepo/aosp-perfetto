@@ -251,3 +251,10 @@ export const TABS_V2_FLAG = featureFlags.register({
   description: 'Use Tabs V2',
   defaultValue: false,
 });
+
+export const ENABLE_EXPERIMENTAL_PLUGINS = featureFlags.register({
+  id: 'experimentalPlugins',
+  name: 'Enable Experimental Plugins',
+  description: 'Enables plugins marked with the experimental flag',
+  defaultValue: false,
+});

@@ -21,6 +21,7 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
+  PluginStatus,
   PrimaryTrackSortKey,
 } from '../../public';
 import {EngineProxy} from '../../trace_processor/engine';
@@ -1319,4 +1320,5 @@ class AndroidLongBatteryTracing implements Plugin {
 export const plugin: PluginDescriptor = {
   pluginId: 'dev.perfetto.AndroidLongBatteryTracing',
   plugin: AndroidLongBatteryTracing,
+  status: PluginStatus.Experimental,
 };

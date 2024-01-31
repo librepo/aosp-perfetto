@@ -162,9 +162,15 @@ export class DragHandle implements m.ClassComponent<DragHandleAttrs> {
         tag,
         {
           key,
-          onclick: (event: Event) => {
+          onclick: (event: MouseEvent) => {
             if (!event.defaultPrevented) {
               onTabClick(key);
+            }
+          },
+          // Middle click to close
+          onauxclick: (event: MouseEvent) => {
+            if (!event.defaultPrevented) {
+              onTabClose(key);
             }
           },
         },
