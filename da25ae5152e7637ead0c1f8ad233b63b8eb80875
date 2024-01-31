@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e19294af_b10938aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-01-31T23:55:44Z",
+      "side": 1,
+      "message": "Hey Primiano and Lalit,\n\nThis CL implements the \"runner\" (code that executes the primitive in the correct order) and two primitives that pull information from the package list and then removes information from the package list. This is a very simple example of primitives, but helps introduce some tests.\n\nOne thing that is wrong - the tests are not properly set-up (and the other targets are probably wrong). Please advise on how to do that correctly.\n\nI also don\u0027t know the general code review practices in this repo (e.g. +1 to tell reviewers you\u0027re ready to review). Can you fill be in on that?\n\nIf it would be easier to do a live code review, let me know and we can set-up a time.\n\nHey Yisroel,\n\nI\u0027ve added you to this CL, and will add you to later CLs, as a simple way to keep an eye on velocity.",
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
