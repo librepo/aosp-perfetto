@@ -16,14 +16,30 @@
 
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/flamegraph_construction_algorithms.h"
 
-#include <set>
+#include <algorithm>
+#include <cstdint>
+#include <map>
+#include <memory>
+#include <optional>
+#include <string>
+#include <tuple>
 #include <unordered_set>
+#include <utility>
+#include <vector>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/row_map.h"
+#include "src/trace_processor/db/column/types.h"
+#include "src/trace_processor/db/table.h"
+#include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/metadata_tables_py.h"
+#include "src/trace_processor/tables/profiler_tables_py.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 namespace {
 struct MergedCallsite {
@@ -389,17 +405,17 @@ BuildNativeCallStackSamplingFlamegraph(
   }
 
   // 4.Filter rows that correspond to the selected utids
-  RowMap filtered_rm = RowMap(std::move(cs_rows));
+  RowMap filtered_rm(std::move(cs_rows));
   Table filtered = storage->perf_sample_table().Apply(std::move(filtered_rm));
 
   // 5.Filter rows by time constraints
   for (const auto& tc : time_constraints) {
-    if (!(tc.op == FilterOp::kGt || tc.op == FilterOp::kLt ||
-          tc.op == FilterOp::kGe || tc.op == FilterOp::kLe)) {
+    if (tc.op != FilterOp::kGt && tc.op != FilterOp::kLt &&
+        tc.op != FilterOp::kGe && tc.op != FilterOp::kLe) {
       PERFETTO_FATAL("Filter operation %d not permitted for perf.",
                      static_cast<int>(tc.op));
     }
-    Constraint cs = Constraint{
+    auto cs = Constraint{
         static_cast<uint32_t>(tables::PerfSampleTable::ColumnIndex::ts), tc.op,
         SqlValue::Long(tc.value)};
     filtered = filtered.Filter({cs});
@@ -418,7 +434,7 @@ BuildNativeCallStackSamplingFlamegraph(
   // table ExperimentalFlamegraphTable in this class.
   int64_t default_timestamp = 0;
   if (!time_constraints.empty()) {
-    auto& tc = time_constraints[0];
+    const auto& tc = time_constraints[0];
     if (tc.op == FilterOp::kGt) {
       default_timestamp = tc.value + 1;
     } else if (tc.op == FilterOp::kLt) {
@@ -436,5 +452,4 @@ BuildNativeCallStackSamplingFlamegraph(
       table_and_callsites.callsite_to_merged_callsite, filtered);
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

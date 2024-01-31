@@ -17,27 +17,22 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_TABLE_H_
 #define SRC_TRACE_PROCESSOR_DB_TABLE_H_
 
-#include <stdint.h>
-
 #include <algorithm>
-#include <iterator>
-#include <limits>
-#include <memory>
-#include <numeric>
-#include <optional>
+#include <cstdint>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 #include "perfetto/base/logging.h"
-#include "perfetto/base/status.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
+#include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
 #include "src/trace_processor/db/query_executor.h"
 #include "src/trace_processor/db/typed_column.h"
-#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -111,35 +106,32 @@ class Table {
   Table(Table&& other) noexcept { *this = std::move(other); }
   Table& operator=(Table&& other) noexcept;
 
-  // Filters the Table using the specified filter constraints.
-  Table Filter(
-      const std::vector<Constraint>& cs,
-      RowMap::OptimizeFor optimize_for = RowMap::OptimizeFor::kMemory) const {
-    if (cs.empty())
-      return Copy();
-    return Apply(FilterToRowMap(cs, optimize_for));
-  }
-
-  // Filters the Table using the specified filter constraints optionally
-  // specifying what the returned RowMap should optimize for.
-  // Returns a RowMap which, if applied to the table, would contain the rows
-  // post filter.
   RowMap FilterToRowMap(
       const std::vector<Constraint>& cs,
       RowMap::OptimizeFor optimize_for = RowMap::OptimizeFor::kMemory) const {
+    if (cs.empty()) {
+      return {0, row_count_, optimize_for};
+    }
+
     if (kUseFilterV2) {
       if (optimize_for == RowMap::OptimizeFor::kMemory) {
         return QueryExecutor::FilterLegacy(this, cs);
       }
       return RowMap(QueryExecutor::FilterLegacy(this, cs).TakeAsIndexVector());
     }
-
     RowMap rm(0, row_count_, optimize_for);
     for (const Constraint& c : cs) {
       columns_[c.col_idx].FilterInto(c.op, c.value, &rm);
     }
     return rm;
   }
+
+  RowMap QueryToRowMap(
+      const std::vector<Constraint>&,
+      const std::vector<Order>&,
+      RowMap::OptimizeFor = RowMap::OptimizeFor::kMemory) const;
+
+  Iterator ApplyAndIterateRows(RowMap) const;
 
   // Applies the given RowMap to the current table by picking out the rows
   // specified in the RowMap to be present in the output table.
@@ -161,9 +153,6 @@ class Table {
     return table;
   }
 
-  // Sorts the Table using the specified order by constraints.
-  Table Sort(const std::vector<Order>& od) const;
-
   // Returns the column at index |idx| in the Table.
   const ColumnLegacy& GetColumn(uint32_t idx) const { return columns_[idx]; }
 
@@ -180,9 +169,6 @@ class Table {
   const TypedColumn<T>& GetTypedColumnByName(const char* name) const {
     return *TypedColumn<T>::FromColumn(GetColumnByName(name));
   }
-
-  // Returns an iterator into the Table.
-  Iterator IterateRows() const { return Iterator(this); }
 
   // Creates a copy of this table.
   Table Copy() const;
