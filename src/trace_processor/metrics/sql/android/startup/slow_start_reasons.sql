@@ -200,50 +200,54 @@ RETURNS PROTO AS
         'details', details))
       FROM (
         SELECT 'No baseline or cloud profiles' AS slow_cause,
+          'No baseline or cloud profiles' || ' / ' ||
           get_missing_baseline_profile_for_launch(launch.startup_id, launch.package) as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND missing_baseline_profile_for_launch(launch.startup_id, launch.package)
 
         UNION ALL
-        SELECT 'Optimized artifacts missing, run from apk' as slow_cause, NULL as details
+        SELECT 'Optimized artifacts missing, run from apk' as slow_cause,
+          'Optimized artifacts missing, run from apk' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND  run_from_apk_for_launch(launch.startup_id)
 
         UNION ALL
-        SELECT 'Unlock running during launch' as slow_cause, NULL as details
+        SELECT 'Unlock running during launch' as slow_cause,
+          'Unlock running during launch' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
          AND is_unlock_running_during_launch(launch.startup_id)
 
         UNION ALL
-        SELECT 'App in debuggable mode' as slow_cause, NULL as details
+        SELECT 'App in debuggable mode' as slow_cause,
+          'App in debuggable mode' || ' / ' as details
        	FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND is_process_debuggable(launch.package)
 
         UNION ALL
-        SELECT 'GC Activity' as slow_cause, NULL as details
+        SELECT 'GC Activity' as slow_cause, 'GC Activity' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND total_gc_time_by_launch(launch.startup_id) > 0
 
         UNION ALL
-        SELECT 'dex2oat running during launch' AS slow_cause, NULL as details
+        SELECT 'dex2oat running during launch' AS slow_cause, 'dex2oat running during launch' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id AND
           dur_of_process_running_concurrent_to_launch(launch.startup_id, '*dex2oat64') > 0
 
         UNION ALL
-        SELECT 'installd running during launch' AS slow_cause, NULL as details
+        SELECT 'installd running during launch' AS slow_cause, 'installd running during launch' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id AND
           dur_of_process_running_concurrent_to_launch(launch.startup_id, '*installd') > 0
 
         UNION ALL
         SELECT 'Main Thread - Time spent in Runnable state' as slow_cause,
-          get_main_thread_time_for_launch_in_runnable_state(
+          'Main Thread - Time spent in Runnable state' || ' / ' || get_main_thread_time_for_launch_in_runnable_state(
             launch.startup_id, launch.dur) as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
@@ -251,20 +255,20 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'Main Thread - Time spent in interruptible sleep state'
-          AS slow_cause, NULL as details
+          AS slow_cause, 'Main Thread - Time spent in interruptible sleep state' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND main_thread_time_for_launch_and_state(launch.startup_id, 'S') > 2900e6
 
         UNION ALL
-        SELECT 'Main Thread - Time spent in Blocking I/O' as slow_cause, NULL as details
+        SELECT 'Main Thread - Time spent in Blocking I/O' as slow_cause, 'Main Thread - Time spent in Blocking I/O' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND main_thread_time_for_launch_state_and_io_wait(launch.startup_id, 'D*', TRUE) > 450e6
 
         UNION ALL
         SELECT 'Main Thread - Time spent in OpenDexFilesFromOat*' as slow_cause,
-          get_android_sum_dur_on_main_thread_for_startup_and_slice(
+          'Main Thread - Time spent in OpenDexFilesFromOat*' || ' / ' || get_android_sum_dur_on_main_thread_for_startup_and_slice(
             launch.startup_id, 'OpenDexFilesFromOat*', launch.dur) as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id AND
@@ -273,20 +277,20 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'Time spent in bindApplication'
-          AS slow_cause, NULL as details
+          AS slow_cause, 'Time spent in bindApplication' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND android_sum_dur_for_startup_and_slice(launch.startup_id, 'bindApplication') > 1250e6
 
         UNION ALL
-        SELECT 'Time spent in view inflation' as slow_cause, NULL as details
+        SELECT 'Time spent in view inflation' as slow_cause, 'Time spent in view inflation' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND android_sum_dur_for_startup_and_slice(launch.startup_id, 'inflate') > 450e6
 
         UNION ALL
         SELECT 'Time spent in ResourcesManager#getResources' as slow_cause,
-          get_android_sum_dur_for_startup_and_slice(
+          'Time spent in ResourcesManager#getResources' || ' / ' || get_android_sum_dur_for_startup_and_slice(
             launch.startup_id, 'ResourcesManager#getResources', 130) as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
@@ -295,7 +299,7 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'Time spent verifying classes'
-          AS slow_cause, NULL as details
+          AS slow_cause, 'Time spent verifying classes' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id AND
           android_sum_dur_for_startup_and_slice(launch.startup_id, 'VerifyClass*')
@@ -303,7 +307,7 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'Potential CPU contention with another process' AS slow_cause,
-          get_potential_cpu_contention_with_another_process(launch.startup_id) as details
+          'Potential CPU contention with another process' || ' / ' || get_potential_cpu_contention_with_another_process(launch.startup_id) as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id AND
           main_thread_time_for_launch_in_runnable_state(launch.startup_id) > 100e6 AND
@@ -311,7 +315,7 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'JIT Activity' as slow_cause,
-          get_jit_activity(launch.startup_id) as details
+          'JIT Activity' || ' / ' || get_jit_activity(launch.startup_id) as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
         AND thread_time_for_launch_state_and_thread(
@@ -322,7 +326,7 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'Main Thread - Lock contention'
-          AS slow_cause, NULL as details
+          AS slow_cause, 'Main Thread - Lock contention' || ' / '  as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND android_sum_dur_on_main_thread_for_startup_and_slice(
@@ -332,7 +336,7 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'Main Thread - Monitor contention'
-          AS slow_cause, NULL as details
+          AS slow_cause, 'Main Thread - Monitor contention' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND android_sum_dur_on_main_thread_for_startup_and_slice(
@@ -341,7 +345,7 @@ RETURNS PROTO AS
         ) > launch.dur * 0.15
 
         UNION ALL
-        SELECT 'JIT compiled methods' as slow_cause, NULL as details
+        SELECT 'JIT compiled methods' as slow_cause, 'JIT compiled methods' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND (
@@ -351,7 +355,7 @@ RETURNS PROTO AS
         ) > 65
 
         UNION ALL
-        SELECT 'Broadcast dispatched count' as slow_cause, NULL as details
+        SELECT 'Broadcast dispatched count' as slow_cause, 'Broadcast dispatched count' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND count_slices_concurrent_to_launch(
@@ -360,7 +364,7 @@ RETURNS PROTO AS
         ) > 15
 
         UNION ALL
-        SELECT 'Broadcast received count' as slow_cause, NULL as details
+        SELECT 'Broadcast received count' as slow_cause, 'Broadcast received count' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND count_slices_concurrent_to_launch(
@@ -369,7 +373,7 @@ RETURNS PROTO AS
         ) > 50
 
         UNION ALL
-        SELECT 'Startup running concurrent to launch' as slow_cause, NULL as details
+        SELECT 'Startup running concurrent to launch' as slow_cause, 'Startup running concurrent to launch' || ' / ' as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND EXISTS(
@@ -381,11 +385,12 @@ RETURNS PROTO AS
 
         UNION ALL
         SELECT 'Main Thread - Binder transactions blocked' as slow_cause,
-          get_main_thread_binder_transactions_blocked(launch.startup_id, 2e7) as details
+          'Main Thread - Binder transactions blocked' || ' / ' || get_main_thread_binder_transactions_blocked(launch.startup_id, 2e7) as details
         FROM android_startups launch
         WHERE launch.startup_id = $startup_id
           AND (
           SELECT COUNT(1)
           FROM BINDER_TRANSACTION_REPLY_SLICES_FOR_LAUNCH(launch.startup_id, 2e7)
         ) > 0
+
       );
