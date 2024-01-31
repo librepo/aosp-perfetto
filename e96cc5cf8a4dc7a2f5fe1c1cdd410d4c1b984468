@@ -16,6 +16,23 @@
       "message": "https://screenshot.googleplex.com/BKFRz26LZAtin55",
       "revId": "e96cc5cf8a4dc7a2f5fe1c1cdd410d4c1b984468",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af30eb4_2aa0948b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-01-31T12:45:39Z",
+      "side": 1,
+      "message": "Hey, happy to +2 but I\u0027m seeing a lot of formatting errors.\n\nCould you run: `ui/eslint-all --fix`.\n\nYou should have got presubmit warnings, did you not see any?",
+      "revId": "e96cc5cf8a4dc7a2f5fe1c1cdd410d4c1b984468",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
