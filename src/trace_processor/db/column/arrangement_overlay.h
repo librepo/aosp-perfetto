@@ -59,6 +59,8 @@ class ArrangementOverlay : public Column {
     return static_cast<uint32_t>(arrangement_->size());
   }
 
+  base::StringView name() const override { return "ArrangementOverlay"; }
+
  private:
   std::unique_ptr<Column> inner_;
   const std::vector<uint32_t>* arrangement_;
