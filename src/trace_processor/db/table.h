@@ -101,6 +101,7 @@ class Table {
   };
 
   static bool kUseFilterV2;
+  static bool kUseSortV2;
 
   Table();
   virtual ~Table();

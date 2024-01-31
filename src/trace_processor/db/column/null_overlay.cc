@@ -16,14 +16,22 @@
 
 #include "src/trace_processor/db/column/null_overlay.h"
 
+#include <algorithm>
 #include <cstdint>
+#include <memory>
+#include <utility>
+#include <vector>
 
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include "perfetto/base/logging.h"
+#include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
+
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -77,14 +85,13 @@ SearchValidationResult NullOverlay::ValidateSearchConstraints(
   if (op == FilterOp::kIsNull) {
     return SearchValidationResult::kOk;
   }
-
-  return storage_->ValidateSearchConstraints(sql_val, op);
+  return inner_->ValidateSearchConstraints(sql_val, op);
 }
 
-NullOverlay::NullOverlay(std::unique_ptr<Column> storage,
+NullOverlay::NullOverlay(std::unique_ptr<Column> inner,
                          const BitVector* non_null)
-    : storage_(std::move(storage)), non_null_(non_null) {
-  PERFETTO_DCHECK(non_null_->CountSetBits() <= storage_->size());
+    : inner_(std::move(inner)), non_null_(non_null) {
+  PERFETTO_DCHECK(non_null_->CountSetBits() <= inner_->size());
 }
 
 RangeOrBitVector NullOverlay::Search(FilterOp op,
@@ -93,7 +100,7 @@ RangeOrBitVector NullOverlay::Search(FilterOp op,
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NullOverlay::Search");
 
   if (op == FilterOp::kIsNull) {
-    switch (storage_->ValidateSearchConstraints(sql_val, op)) {
+    switch (inner_->ValidateSearchConstraints(sql_val, op)) {
       case SearchValidationResult::kNoData: {
         // There is no need to search in underlying storage. It's enough to
         // intersect the |non_null_|.
@@ -114,7 +121,7 @@ RangeOrBitVector NullOverlay::Search(FilterOp op,
   uint32_t start = non_null_->CountSetBits(in.start);
   uint32_t end = non_null_->CountSetBits(in.end);
   BitVector res = ReconcileStorageResult(
-      op, *non_null_, storage_->Search(op, sql_val, Range(start, end)), in);
+      op, *non_null_, inner_->Search(op, sql_val, Range(start, end)), in);
 
   PERFETTO_DCHECK(res.size() == in.end);
   return RangeOrBitVector(std::move(res));
@@ -128,7 +135,7 @@ RangeOrBitVector NullOverlay::IndexSearch(FilterOp op,
   PERFETTO_TP_TRACE(metatrace::Category::DB, "NullOverlay::IndexSearch");
 
   if (op == FilterOp::kIsNull) {
-    switch (storage_->ValidateSearchConstraints(sql_val, op)) {
+    switch (inner_->ValidateSearchConstraints(sql_val, op)) {
       case SearchValidationResult::kNoData: {
         BitVector::Builder null_indices(indices_size);
         for (uint32_t* it = indices; it != indices + indices_size; it++) {
@@ -156,8 +163,8 @@ RangeOrBitVector NullOverlay::IndexSearch(FilterOp op,
     storage_non_null.Append(is_non_null);
   }
   RangeOrBitVector range_or_bv =
-      storage_->IndexSearch(op, sql_val, storage_iv.data(),
-                            static_cast<uint32_t>(storage_iv.size()), sorted);
+      inner_->IndexSearch(op, sql_val, storage_iv.data(),
+                          static_cast<uint32_t>(storage_iv.size()), sorted);
   BitVector res =
       ReconcileStorageResult(op, std::move(storage_non_null).Build(),
                              std::move(range_or_bv), Range(0, indices_size));
@@ -166,20 +173,26 @@ RangeOrBitVector NullOverlay::IndexSearch(FilterOp op,
   return RangeOrBitVector(std::move(res));
 }
 
-void NullOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void NullOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void NullOverlay::StableSort(SortIndex* start,
+                             SortIndex* end,
+                             SortDirection direction) const {
+  SortIndex* middle =
+      std::stable_partition(start, end, [this](const SortIndex& idx) {
+        return non_null_->IsSet(idx.real_index);
+      });
+  for (SortIndex* it = middle; it != end; ++it) {
+    it->real_index = non_null_->CountSetBits(it->real_index);
+  }
+  inner_->StableSort(middle, end, direction);
+  if (direction == SortDirection::kDescending) {
+    std::rotate(start, middle, end);
+  }
 }
 
 void NullOverlay::Serialize(StorageProto* storage) const {
   auto* null_overlay = storage->set_null_overlay();
   non_null_->Serialize(null_overlay->set_bit_vector());
-  storage_->Serialize(null_overlay->set_storage());
+  inner_->Serialize(null_overlay->set_storage());
 }
 
 }  // namespace column

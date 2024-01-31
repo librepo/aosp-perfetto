@@ -16,14 +16,23 @@
 
 #include "src/trace_processor/db/column/selector_overlay.h"
 
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include <algorithm>
+#include <cstdint>
+#include <memory>
+#include <utility>
+#include <vector>
+
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+
+namespace perfetto::trace_processor::column {
 
 SelectorOverlay::SelectorOverlay(std::unique_ptr<Column> inner,
                                  const BitVector* selector)
@@ -88,14 +97,13 @@ RangeOrBitVector SelectorOverlay::IndexSearch(FilterOp op,
                              static_cast<uint32_t>(storage_iv.size()), sorted);
 }
 
-void SelectorOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void SelectorOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void SelectorOverlay::StableSort(SortIndex* start,
+                                 SortIndex* end,
+                                 SortDirection direction) const {
+  for (SortIndex* it = start; it != end; ++it) {
+    it->real_index = selector_->IndexOfNthSet(it->real_index);
+  }
+  inner_->StableSort(start, end, direction);
 }
 
 void SelectorOverlay::Serialize(StorageProto* storage) const {
@@ -104,6 +112,4 @@ void SelectorOverlay::Serialize(StorageProto* storage) const {
   selector_->Serialize(selector_overlay->set_bit_vector());
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

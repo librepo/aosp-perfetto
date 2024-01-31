@@ -17,26 +17,29 @@
 
 #include "src/trace_processor/db/column/numeric_storage.h"
 
+#include <algorithm>
 #include <cmath>
 #include <cstddef>
 #include <cstdint>
 #include <functional>
+#include <limits>
 #include <string>
+#include <utility>
+#include <variant>
 
-#include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column/utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+
+namespace perfetto::trace_processor::column {
 namespace {
 
 using NumericValue = std::variant<uint32_t, int32_t, int64_t, double>;
@@ -105,8 +108,9 @@ uint32_t LowerBoundIntrinsic(const void* data,
       [data, search_range](auto val_data) {
         using T = decltype(val_data);
         const T* typed_start = static_cast<const T*>(data);
-        auto lower = std::lower_bound(typed_start + search_range.start,
-                                      typed_start + search_range.end, val_data);
+        const auto* lower =
+            std::lower_bound(typed_start + search_range.start,
+                             typed_start + search_range.end, val_data);
         return static_cast<uint32_t>(std::distance(typed_start, lower));
       },
       val);
@@ -119,8 +123,9 @@ uint32_t UpperBoundIntrinsic(const void* data,
       [data, search_range](auto val_data) {
         using T = decltype(val_data);
         const T* typed_start = static_cast<const T*>(data);
-        auto upper = std::upper_bound(typed_start + search_range.start,
-                                      typed_start + search_range.end, val_data);
+        const auto* upper =
+            std::upper_bound(typed_start + search_range.start,
+                             typed_start + search_range.end, val_data);
         return static_cast<uint32_t>(std::distance(typed_start, upper));
       },
       val);
@@ -134,7 +139,7 @@ uint32_t LowerBoundExtrinsic(const void* data,
       [data, indices, indices_count](auto val_data) {
         using T = decltype(val_data);
         const T* typed_start = static_cast<const T*>(data);
-        auto lower =
+        auto* lower =
             std::lower_bound(indices, indices + indices_count, val_data,
                              [typed_start](uint32_t index, T val) {
                                return typed_start[index] < val;
@@ -152,7 +157,7 @@ uint32_t UpperBoundExtrinsic(const void* data,
       [data, indices, indices_count](auto val_data) {
         using T = decltype(val_data);
         const T* typed_start = static_cast<const T*>(data);
-        auto upper =
+        auto* upper =
             std::upper_bound(indices, indices + indices_count, val_data,
                              [typed_start](T val, uint32_t index) {
                                return val < typed_start[index];
@@ -324,9 +329,9 @@ SearchValidationResult NumericStorageBase::ValidateSearchConstraints(
   enum ExtremeVal { kTooBig, kTooSmall, kOk };
   ExtremeVal extreme_validator = kOk;
 
-  double_t num_val = val.type == SqlValue::kLong
-                         ? static_cast<double_t>(val.AsLong())
-                         : val.AsDouble();
+  double num_val = val.type == SqlValue::kLong
+                       ? static_cast<double>(val.AsLong())
+                       : val.AsDouble();
 
   switch (storage_type_) {
     case ColumnType::kDouble:
@@ -486,16 +491,16 @@ BitVector NumericStorageBase::LinearSearchInternal(FilterOp op,
                                                    Range range) const {
   BitVector::Builder builder(range.end, range.start);
   if (const auto* u32 = std::get_if<uint32_t>(&val)) {
-    auto* start = static_cast<const uint32_t*>(data_) + range.start;
+    const auto* start = static_cast<const uint32_t*>(data_) + range.start;
     TypedLinearSearch(*u32, start, op, builder);
   } else if (const auto* i64 = std::get_if<int64_t>(&val)) {
-    auto* start = static_cast<const int64_t*>(data_) + range.start;
+    const auto* start = static_cast<const int64_t*>(data_) + range.start;
     TypedLinearSearch(*i64, start, op, builder);
   } else if (const auto* i32 = std::get_if<int32_t>(&val)) {
-    auto* start = static_cast<const int32_t*>(data_) + range.start;
+    const auto* start = static_cast<const int32_t*>(data_) + range.start;
     TypedLinearSearch(*i32, start, op, builder);
   } else if (const auto* db = std::get_if<double>(&val)) {
-    auto* start = static_cast<const double*>(data_) + range.start;
+    const auto* start = static_cast<const double*>(data_) + range.start;
     TypedLinearSearch(*db, start, op, builder);
   } else {
     PERFETTO_DFATAL("Invalid");
@@ -529,21 +534,18 @@ Range NumericStorageBase::BinarySearchIntrinsic(FilterOp op,
                                                 Range search_range) const {
   switch (op) {
     case FilterOp::kEq:
-      return Range(LowerBoundIntrinsic(data_, val, search_range),
-                   UpperBoundIntrinsic(data_, val, search_range));
-    case FilterOp::kLe: {
-      return Range(search_range.start,
-                   UpperBoundIntrinsic(data_, val, search_range));
-    }
+      return {LowerBoundIntrinsic(data_, val, search_range),
+              UpperBoundIntrinsic(data_, val, search_range)};
+    case FilterOp::kLe:
+      return {search_range.start,
+              UpperBoundIntrinsic(data_, val, search_range)};
     case FilterOp::kLt:
-      return Range(search_range.start,
-                   LowerBoundIntrinsic(data_, val, search_range));
+      return {search_range.start,
+              LowerBoundIntrinsic(data_, val, search_range)};
     case FilterOp::kGe:
-      return Range(LowerBoundIntrinsic(data_, val, search_range),
-                   search_range.end);
+      return {LowerBoundIntrinsic(data_, val, search_range), search_range.end};
     case FilterOp::kGt:
-      return Range(UpperBoundIntrinsic(data_, val, search_range),
-                   search_range.end);
+      return {UpperBoundIntrinsic(data_, val, search_range), search_range.end};
     case FilterOp::kNe:
     case FilterOp::kIsNull:
     case FilterOp::kIsNotNull:
@@ -577,29 +579,46 @@ Range NumericStorageBase::BinarySearchExtrinsic(FilterOp op,
     case FilterOp::kIsNotNull:
     case FilterOp::kGlob:
     case FilterOp::kRegex:
-      return Range();
+      return {};
   }
-  return Range();
+  return {};
 }
 
-void NumericStorageBase::StableSort(uint32_t* rows, uint32_t rows_size) const {
-  std::visit(
-      [this, &rows, rows_size](auto val_data) {
-        using T = decltype(val_data);
-        const T* typed_start = static_cast<const T*>(data_);
-        std::stable_sort(rows, rows + rows_size,
-                         [typed_start](uint32_t a_idx, uint32_t b_idx) {
-                           T first_val = typed_start[a_idx];
-                           T second_val = typed_start[b_idx];
-                           return first_val < second_val;
-                         });
-      },
-      GetNumericTypeVariant(storage_type_, SqlValue::Long(0)));
-}
-
-void NumericStorageBase::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_ELOG("Not implemented");
+void NumericStorageBase::StableSort(SortIndex* start,
+                                    SortIndex* end,
+                                    SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::visit(
+          [this, start, end](auto val_data) {
+            using T = decltype(val_data);
+            const T* typed_start = static_cast<const T*>(data_);
+            std::stable_sort(
+                start, end,
+                [typed_start](const SortIndex& a, const SortIndex& b) {
+                  T first_val = typed_start[a.real_index];
+                  T second_val = typed_start[b.real_index];
+                  return first_val < second_val;
+                });
+          },
+          GetNumericTypeVariant(storage_type_, SqlValue::Long(0)));
+      break;
+    case SortDirection::kDescending:
+      std::visit(
+          [this, start, end](auto val_data) {
+            using T = decltype(val_data);
+            const T* typed_start = static_cast<const T*>(data_);
+            std::stable_sort(
+                start, end,
+                [typed_start](const SortIndex& a, const SortIndex& b) {
+                  T first_val = typed_start[a.real_index];
+                  T second_val = typed_start[b.real_index];
+                  return first_val > second_val;
+                });
+          },
+          GetNumericTypeVariant(storage_type_, SqlValue::Long(0)));
+      break;
+  }
 }
 
 void NumericStorageBase::Serialize(StorageProto* msg) const {
@@ -619,7 +638,7 @@ void NumericStorageBase::Serialize(StorageProto* msg) const {
       type_size = sizeof(uint32_t);
       break;
     case ColumnType::kDouble:
-      type_size = sizeof(double_t);
+      type_size = sizeof(double);
       break;
     case ColumnType::kDummy:
     case ColumnType::kId:
@@ -630,6 +649,4 @@ void NumericStorageBase::Serialize(StorageProto* msg) const {
                                   static_cast<size_t>(type_size) * size_);
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
