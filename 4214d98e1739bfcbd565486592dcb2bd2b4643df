@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6deb01ae_c2c81755",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-01-31T17:42:01Z",
+      "side": 1,
+      "message": "can we return std::string_view instead.",
+      "range": {
+        "startLine": 120,
+        "startChar": 10,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "4214d98e1739bfcbd565486592dcb2bd2b4643df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
