@@ -16,20 +16,26 @@
 
 #include "src/trace_processor/db/column/set_id_storage.h"
 
+#include <algorithm>
+#include <cstdint>
 #include <functional>
+#include <iterator>
+#include <limits>
+#include <string>
+#include <utility>
 
 #include "perfetto/base/logging.h"
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
+#include "perfetto/public/compiler.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column/utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
+namespace perfetto::trace_processor::column {
 namespace {
 
 using SetId = SetIdStorage::SetId;
@@ -38,7 +44,7 @@ uint32_t UpperBoundIntrinsic(const SetId* data, SetId id, Range range) {
   if (id >= range.end) {
     return range.end;
   }
-  auto upper =
+  const auto* upper =
       std::upper_bound(data + std::max(range.start, id), data + range.end, id);
   return static_cast<uint32_t>(std::distance(data, upper));
 }
@@ -108,9 +114,9 @@ SearchValidationResult SetIdStorage::ValidateSearchConstraints(
   }
 
   // Bounds of the value.
-  double_t num_val = val.type == SqlValue::kLong
-                         ? static_cast<double_t>(val.AsLong())
-                         : val.AsDouble();
+  double num_val = val.type == SqlValue::kLong
+                       ? static_cast<double>(val.AsLong())
+                       : val.AsDouble();
 
   if (PERFETTO_UNLIKELY(num_val > std::numeric_limits<uint32_t>::max())) {
     if (op == FilterOp::kLe || op == FilterOp::kLt || op == FilterOp::kNe) {
@@ -154,7 +160,7 @@ RangeOrBitVector SetIdStorage::Search(FilterOp op,
     }
   }
 
-  uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
+  auto val = static_cast<uint32_t>(sql_val.AsLong());
 
   if (op == FilterOp::kNe) {
     // Not equal is a special operation on binary search, as it doesn't define a
@@ -194,7 +200,7 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
     }
   }
 
-  uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
+  auto val = static_cast<uint32_t>(sql_val.AsLong());
 
   BitVector::Builder builder(indices_size);
 
@@ -203,27 +209,27 @@ RangeOrBitVector SetIdStorage::IndexSearch(FilterOp op,
   switch (op) {
     case FilterOp::kEq:
       utils::IndexSearchWithComparator(val, values_->data(), indices,
-                                       std::equal_to<uint32_t>(), builder);
+                                       std::equal_to<>(), builder);
       break;
     case FilterOp::kNe:
       utils::IndexSearchWithComparator(val, values_->data(), indices,
-                                       std::not_equal_to<uint32_t>(), builder);
+                                       std::not_equal_to<>(), builder);
       break;
     case FilterOp::kLe:
       utils::IndexSearchWithComparator(val, values_->data(), indices,
-                                       std::less_equal<uint32_t>(), builder);
+                                       std::less_equal<>(), builder);
       break;
     case FilterOp::kLt:
       utils::IndexSearchWithComparator(val, values_->data(), indices,
-                                       std::less<uint32_t>(), builder);
+                                       std::less<>(), builder);
       break;
     case FilterOp::kGt:
       utils::IndexSearchWithComparator(val, values_->data(), indices,
-                                       std::greater<uint32_t>(), builder);
+                                       std::greater<>(), builder);
       break;
     case FilterOp::kGe:
       utils::IndexSearchWithComparator(val, values_->data(), indices,
-                                       std::greater_equal<uint32_t>(), builder);
+                                       std::greater_equal<>(), builder);
       break;
     case FilterOp::kIsNotNull:
       return RangeOrBitVector(Range(0, indices_size));
@@ -241,19 +247,17 @@ Range SetIdStorage::BinarySearchIntrinsic(FilterOp op,
                                           Range range) const {
   switch (op) {
     case FilterOp::kEq:
-      return Range(LowerBoundIntrinsic(values_->data(), val, range),
-                   UpperBoundIntrinsic(values_->data(), val, range));
+      return {LowerBoundIntrinsic(values_->data(), val, range),
+              UpperBoundIntrinsic(values_->data(), val, range)};
     case FilterOp::kLe: {
-      return Range(range.start,
-                   UpperBoundIntrinsic(values_->data(), val, range));
+      return {range.start, UpperBoundIntrinsic(values_->data(), val, range)};
     }
     case FilterOp::kLt:
-      return Range(range.start,
-                   LowerBoundIntrinsic(values_->data(), val, range));
+      return {range.start, LowerBoundIntrinsic(values_->data(), val, range)};
     case FilterOp::kGe:
-      return Range(LowerBoundIntrinsic(values_->data(), val, range), range.end);
+      return {LowerBoundIntrinsic(values_->data(), val, range), range.end};
     case FilterOp::kGt:
-      return Range(UpperBoundIntrinsic(values_->data(), val, range), range.end);
+      return {UpperBoundIntrinsic(values_->data(), val, range), range.end};
     case FilterOp::kIsNotNull:
       return range;
     case FilterOp::kNe:
@@ -261,19 +265,28 @@ Range SetIdStorage::BinarySearchIntrinsic(FilterOp op,
     case FilterOp::kIsNull:
     case FilterOp::kGlob:
     case FilterOp::kRegex:
-      return Range();
+      return {};
   }
-  return Range();
+  return {};
 }
 
-void SetIdStorage::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_ELOG("Not implemented");
-}
-
-void SetIdStorage::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_ELOG("Not implemented");
+void SetIdStorage::StableSort(SortIndex* start,
+                              SortIndex* end,
+                              SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::stable_sort(start, end,
+                       [this](const SortIndex& a, const SortIndex& b) {
+                         return values_[a.real_index] < values_[b.real_index];
+                       });
+      break;
+    case SortDirection::kDescending:
+      std::stable_sort(start, end,
+                       [this](const SortIndex& a, const SortIndex& b) {
+                         return values_[a.real_index] > values_[b.real_index];
+                       });
+      break;
+  }
 }
 
 void SetIdStorage::Serialize(StorageProto* msg) const {
@@ -282,6 +295,4 @@ void SetIdStorage::Serialize(StorageProto* msg) const {
                       sizeof(SetId) * size());
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
