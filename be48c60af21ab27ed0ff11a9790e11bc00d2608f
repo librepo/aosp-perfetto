@@ -143,6 +143,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e386977_50c513d1",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-01T17:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03a86505_4ee90e14",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91c94cc4_f9df76fb",
