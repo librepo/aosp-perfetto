@@ -16,6 +16,9 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_COLUMN_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_COLUMN_H_
 
+#include <cstdint>
+#include <string>
+#include <string_view>
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/containers/row_map.h"
@@ -113,11 +116,15 @@ class Column {
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;
 
+  // Returns a string which represents the column for debugging purposes.
+  //
+  // Warning: the format of the string returned by this class is *not* stable
+  // and should be relied upon for anything except printing for debugging
+  // purposes.
+  virtual std::string DebugString() const = 0;
+
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;
-
-  // Returns the name of the class. Used for debugging.
-  virtual std::string_view name() const = 0;
 };
 
 }  // namespace column
