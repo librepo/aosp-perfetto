@@ -34,6 +34,24 @@
       "parentUuid": "83d05289_fa1b1751",
       "revId": "d34719b36678001b2e89c8720c6db18dc15ac588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e25567_5f2d8212",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-01T11:09:47Z",
+      "side": 1,
+      "message": "For context, the reason the test is failing is that in the arg parsing bit of track_events we need to resolve addresses to a source location. In this test, we were doing a lookup for a symbol whose info was interned in generation N, but the current generation was already N + 1, STackProfilerTracker after the change uses current_generation() to access interned data, which is wrong.\n\nI think the solution would be to tie these trackers to a Generation instance and use that generation for lookups into interned data. \n\nThe next question is whether we store cached lookup results (iid-\u003eSQL Row) at generation level or sequence level. \n\nThis is where https://r.android.com/2897485 comes into play. It seems that the safest thing to do would be to keep this cache at a generation level. This might be a bit more inefficient at parse time for data sources that ensure uniqueness but doesn\u0027t seem too bad. \n\nSo I am going to rework this patch so that caches are per generation. (This actually means that they are also cleared for trace_packet default changes, but these should be rare outside of incremental state clear events.\n\nLalit, Eric, WDYT?",
+      "parentUuid": "cc81f8e3_f6fc46e2",
+      "revId": "d34719b36678001b2e89c8720c6db18dc15ac588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
