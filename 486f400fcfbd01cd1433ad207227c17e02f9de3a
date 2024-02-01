@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0955b04_b0072e6e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:45:53Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "486f400fcfbd01cd1433ad207227c17e02f9de3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48196c35_e0fef19a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:45:53Z",
+      "side": 1,
+      "message": "You can just use `TRACE_END()`",
+      "range": {
+        "startLine": 30,
+        "startChar": 16,
+        "endLine": 30,
+        "endChar": 22
+      },
+      "revId": "486f400fcfbd01cd1433ad207227c17e02f9de3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92d6f5ac_883ec7b3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/garbage_collection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:45:53Z",
+      "side": 1,
+      "message": "Should not be necessary with above.",
+      "range": {
+        "startLine": 39,
+        "startChar": 25,
+        "endLine": 39,
+        "endChar": 37
+      },
+      "revId": "486f400fcfbd01cd1433ad207227c17e02f9de3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
