@@ -34,6 +34,139 @@
       "parentUuid": "d53a10f9_cbcffa36",
       "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5311dcc9_a1bee0c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T19:03:56Z",
+      "side": 1,
+      "message": "TBH I\u0027m very opposed to magic + templates except where they are needed. I\u0027d very much like to have a explicit solution (e.g. enum like we discussed yesterday or GetOrCreate like you suggest).",
+      "parentUuid": "88a151ad_b622bd99",
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9212a027_b93be909",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T19:03:56Z",
+      "side": 1,
+      "message": "nit: please order this in groups of \"include/\" \"src/\" \"protos/\" (if you put spaces between the groups, it should fix everything).",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de71ade4_6b20178c",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T19:03:56Z",
+      "side": 1,
+      "message": "Let\u0027s change this as we discussed or what you propose with GetOrCreate below, I very much dislike templates except where they add to code clarity and I don\u0027t believe this meets the bar here.",
+      "range": {
+        "startLine": 125,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afca0042_9e9dcad8",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T19:03:56Z",
+      "side": 1,
+      "message": "ALl of these should be base::FlatHashMaps: I thought we fixed these in a previous patch?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 23
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e4c6b52_50281b9e",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T19:03:56Z",
+      "side": 1,
+      "message": "Should be at the bottom.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 66
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "902ca70d_eda3a6fa",
+        "filename": "src/trace_processor/importers/proto/v8_sequence_state.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T19:03:56Z",
+      "side": 1,
+      "message": "Why are these being reverted?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
