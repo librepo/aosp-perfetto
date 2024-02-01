@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470b8c26_fda525d7",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:20:40Z",
+      "side": 1,
+      "message": "Can we add the addition of `CREATE PERFETTO MACRO` to the trace processor section?",
+      "range": {
+        "startLine": 15,
+        "startChar": 72,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
