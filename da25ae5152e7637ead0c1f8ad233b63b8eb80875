@@ -16,6 +16,305 @@
       "message": "Hey Primiano and Lalit,\n\nThis CL implements the \"runner\" (code that executes the primitive in the correct order) and two primitives that pull information from the package list and then removes information from the package list. This is a very simple example of primitives, but helps introduce some tests.\n\nOne thing that is wrong - the tests are not properly set-up (and the other targets are probably wrong). Please advise on how to do that correctly.\n\nI also don\u0027t know the general code review practices in this repo (e.g. +1 to tell reviewers you\u0027re ready to review). Can you fill be in on that?\n\nIf it would be easier to do a live code review, let me know and we can set-up a time.\n\nHey Yisroel,\n\nI\u0027ve added you to this CL, and will add you to later CLs, as a simple way to keep an eye on velocity.",
       "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00eebe84_e9891267",
+        "filename": "gn/perfetto_integrationtests.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "I wouldn\u0027t bother.",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc9bf21_8c73ce1b",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand the need for this separation, do we every expect the framework and the redaction to be used separately? For now, I\u0027d consider merging everything into a single `trace_redaction` target (see below where I propose removing the sub-division of folders as well.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee68b921_3954846a",
+        "filename": "src/trace_redaction/find_package_uid/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "Generally we don\u0027t overcreate folders in Perfetto. Can we just merge `framework` and `find_package_uid` into the `trace_redaction`? Until we get 10-15+ classes, we\u0027ve found it\u0027s best not to sub-divide.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4de79d_5b4d5e6f",
+        "filename": "src/trace_redaction/find_package_uid/find_package_uid.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "nit: here and throughout: Perfetto uses `//` comment style pretty much everywhere, not `/* */` style.",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08a10376_053b331e",
+        "filename": "src/trace_redaction/find_package_uid/find_package_uid.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "nit: std::string_view should be passed by value, not reference.",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8558239_0bc2e9ad",
+        "filename": "src/trace_redaction/find_package_uid/find_package_uid.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "ConstChars is implicitly convertible to base::StringView. If you use that class, there is is a `CaseInsensitiveEq` function.",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a5eb4f_51342f74",
+        "filename": "src/trace_redaction/framework/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "This should be a dependency on zero not lite afaik?",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "893e6aae_0d956da0",
+        "filename": "src/trace_redaction/framework/framework.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "Here and below: `[[nodiscard]]` seems a very noisy thing to introduce everywhere: can we just remove them as I\u0027m not sure they\u0027re adding too much value?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "648ce25e_722a100e",
+        "filename": "src/trace_redaction/prune_package_list/prune_package_list.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "base::ignore_result or just don\u0027t specify the parameter if you don\u0027t need it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 71,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8252242c_8e3024b0",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "nit: I think `TraceRedactor` would be a more approprate name: we tend to make class names nouns not verbs.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74e7b24c_2f1202d1",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "Here and below: some comments explaining the purpose of each of the classes making up TraceRedaction would be appreciated.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb96afd_796c7e50",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "Sorry I don\u0027t quite get the need for the Listener class. This was not in the design we discussed for Collector/Builder/Transformer. What is the need for this?",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e58a8469_52cdd975",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:41:44Z",
+      "side": 1,
+      "message": "nit: getters should be lower case (i.e. collectors)",
+      "range": {
+        "startLine": 46,
+        "startChar": 64,
+        "endLine": 46,
+        "endChar": 74
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
