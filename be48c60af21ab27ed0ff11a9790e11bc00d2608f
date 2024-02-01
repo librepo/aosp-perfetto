@@ -70,6 +70,69 @@
       },
       "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8037ddff_b2936ef2",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-01T17:03:05Z",
+      "side": 1,
+      "message": "* Changed exprimental.slices to slices.slices\n\nMaybe? Lalit has details.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91c94cc4_f9df76fb",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-01T17:03:05Z",
+      "side": 1,
+      "message": "* Added tab support to the plugin API\n* Added a plugin for visualizing power\n* Added support for running multiple accelerated UIs in parallel \n* Added audio and video categories to the Chrome recording dialog\n* Fixed OOM detection message on in-memory tables\n* Fixed rendering of events at the every beginning and end of the trace\n* Fixed rendering of low density slices\n* Fixed bug in filterVisibleSlices (Thanks to Liangliang Sui)",
+      "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19a6ac14_b91e441b",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-01T17:03:05Z",
+      "side": 1,
+      "message": "XD\nI was like... \"surely we released at some point after January 2023!?\"",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
