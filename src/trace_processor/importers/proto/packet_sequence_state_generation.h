@@ -17,8 +17,11 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_PACKET_SEQUENCE_STATE_GENERATION_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_PROTO_PACKET_SEQUENCE_STATE_GENERATION_H_
 
+#include <array>
+#include <cstddef>
 #include <memory>
 #include <optional>
+#include <tuple>
 #include <type_traits>
 #include <unordered_map>
 
@@ -37,7 +40,13 @@ using InternedFieldMap =
     std::unordered_map<uint32_t /*field_id*/, InternedMessageMap>;
 
 class PacketSequenceState;
-class TraceProcessorContext;
+
+class StackProfileSequenceState;
+class ProfilePacketSequenceState;
+class V8SequenceState;
+using InternedDataTrackers = std::tuple<StackProfileSequenceState,
+                                        ProfilePacketSequenceState,
+                                        V8SequenceState>;
 
 class PacketSequenceStateGeneration : public RefCounted {
  public:
@@ -124,24 +133,6 @@ class PacketSequenceStateGeneration : public RefCounted {
  private:
   friend class PacketSequenceState;
 
-  // Used in conjunction with `GetTypeIndex()` to assign unique indices into the
-  // `custom_sequence_states_` vector.
-  static size_t GetNextIndex() {
-    static size_t next_index = 0;
-    return next_index++;
-  }
-
-  // Assigns every type a unique index into the `custom_sequence_states_`
-  // vector.
-  template <typename Type>
-  static size_t GetTypeIndex() {
-    // There will be one instance of this function per type, and thus one
-    // instance of this static index per type, and thus every type will have a
-    // unique index into the vector.
-    static size_t index = GetNextIndex();
-    return index;
-  }
-
   PacketSequenceStateGeneration(PacketSequenceState* state,
                                 size_t generation_index)
       : state_(state), generation_index_(generation_index) {}
@@ -164,23 +155,58 @@ class PacketSequenceStateGeneration : public RefCounted {
     trace_packet_defaults_ = InternedMessageView(std::move(defaults));
   }
 
+  template <typename Type, typename Tuple>
+  struct FindTupleElement;
+
+  template <typename Type>
+  struct FindTupleElement<Type, std::tuple<>> {
+    static constexpr size_t value = 0;
+  };
+
+  template <typename Type, typename... Rest>
+  struct FindTupleElement<Type, std::tuple<Type, Rest...>> {
+    using RestTuple = std::tuple<Rest...>;
+    static constexpr size_t value = 0;
+    static_assert(FindTupleElement<Type, RestTuple>::value ==
+                      std::tuple_size_v<RestTuple>,
+                  "Duplicate type");
+  };
+
+  template <typename Type, typename Front, typename... Rest>
+  struct FindTupleElement<Type, std::tuple<Front, Rest...>> {
+    using RestTuple = std::tuple<Rest...>;
+    static constexpr size_t value =
+        1 + FindTupleElement<Type, RestTuple>::value;
+  };
+
+  template <typename Type>
+  static constexpr size_t GetTypeIndex() {
+    constexpr size_t value =
+        FindTupleElement<Type, InternedDataTrackers>::value;
+    static_assert(value != std::tuple_size_v<InternedDataTrackers>,
+                  "Type not found");
+    return value;
+  }
+
   PacketSequenceState* state_;
   size_t generation_index_;
   InternedFieldMap interned_data_;
   std::optional<InternedMessageView> trace_packet_defaults_;
-  std::vector<RefPtr<InternedDataTracker>> trackers_;
+  std::array<RefPtr<InternedDataTracker>,
+             std::tuple_size_v<InternedDataTrackers>>
+      trackers_;
 };
 
 template <typename T>
 std::remove_cv_t<T>* PacketSequenceStateGeneration::GetOrCreate() {
   size_t index = GetTypeIndex<std::remove_cv_t<T>>();
-  if (trackers_.size() > index) {
-    return static_cast<std::remove_cv_t<T>*>(trackers_[index].get());
+  auto& tracker = trackers_[index];
+  if (tracker.get() != nullptr) {
+    return static_cast<std::remove_cv_t<T>*>(tracker.get());
   }
   auto* ptr = new T(this);
 
-  trackers_.resize(index + 1);
-  trackers_[index].reset(ptr);
+  tracker.reset(ptr);
   return ptr;
 }
 
