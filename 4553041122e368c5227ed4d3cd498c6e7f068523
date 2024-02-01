@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2602e538_a749547a",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-01T20:04:17Z",
+      "side": 1,
+      "message": "This is redefined in FtraceSchedEventTracker. Can we move the common code in the base class and avoid defining PushSchedSwitch here (either making it pure virtual and defined in derived class, or only defined in base class)?\n\nIdea to share more code:\n- Make AddStartSlice virtual and pass all the parameters that are given to AddRawEventAndStartSlice\n- FtraceSchedEventTracker::AddStartSlice calls AddRawEventAndStartSlice\n- If that\u0027s the only difference, then we can have SchedEventTracker::PushSchedSwitch only.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 60
+      },
+      "revId": "4553041122e368c5227ed4d3cd498c6e7f068523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e532c5_7ba03b7a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-01T20:04:17Z",
+      "side": 1,
+      "message": "These are also defined in the parent. If they are reused in ETWSchedEventTracker, lets remove it here.",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 132,
+        "endChar": 28
+      },
+      "revId": "4553041122e368c5227ed4d3cd498c6e7f068523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
