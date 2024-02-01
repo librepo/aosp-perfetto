@@ -75,6 +75,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "942625bf_3ef3fb16",
+        "filename": "gn/perfetto_integrationtests.gni",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "00eebe84_e9891267",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 68
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6dc9bf21_8c73ce1b",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-02-01T15:41:44Z",
       "side": 1,
       "message": "I\u0027m not sure I understand the need for this separation, do we every expect the framework and the redaction to be used separately? For now, I\u0027d consider merging everything into a single `trace_redaction` target (see below where I propose removing the sub-division of folders as well.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 1
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3229cbad_f2616b28",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dc9bf21_8c73ce1b",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -121,6 +169,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52a67482_2d56d633",
+        "filename": "src/trace_redaction/find_package_uid/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee68b921_3954846a",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 35
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb4de79d_5b4d5e6f",
@@ -134,6 +206,30 @@
       "writtenOn": "2024-02-01T15:41:44Z",
       "side": 1,
       "message": "nit: here and throughout: Perfetto uses `//` comment style pretty much everywhere, not `/* */` style.",
+      "range": {
+        "startLine": 29,
+        "startChar": 50,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1d85f7_6fbc48d5",
+        "filename": "src/trace_redaction/find_package_uid/find_package_uid.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4de79d_5b4d5e6f",
       "range": {
         "startLine": 29,
         "startChar": 50,
@@ -167,6 +263,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb35960_5192a0de",
+        "filename": "src/trace_redaction/find_package_uid/find_package_uid.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a10376_053b331e",
+      "range": {
+        "startLine": 36,
+        "startChar": 15,
+        "endLine": 36,
+        "endChar": 48
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8558239_0bc2e9ad",
@@ -180,6 +300,30 @@
       "writtenOn": "2024-02-01T15:41:44Z",
       "side": 1,
       "message": "ConstChars is implicitly convertible to base::StringView. If you use that class, there is is a `CaseInsensitiveEq` function.",
+      "range": {
+        "startLine": 37,
+        "startChar": 15,
+        "endLine": 37,
+        "endChar": 50
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf0b766f_87e63c40",
+        "filename": "src/trace_redaction/find_package_uid/find_package_uid.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8558239_0bc2e9ad",
       "range": {
         "startLine": 37,
         "startChar": 15,
@@ -215,6 +359,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2182f966_69cd4c13",
+        "filename": "src/trace_redaction/framework/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "We need access to gen (transforms). If we use zero, we lose access, don\u0027t we?",
+      "parentUuid": "46a5eb4f_51342f74",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "893e6aae_0d956da0",
         "filename": "src/trace_redaction/framework/framework.h",
         "patchSetId": 6
@@ -226,6 +394,30 @@
       "writtenOn": "2024-02-01T15:41:44Z",
       "side": 1,
       "message": "Here and below: `[[nodiscard]]` seems a very noisy thing to introduce everywhere: can we just remove them as I\u0027m not sure they\u0027re adding too much value?",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 15
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82ab7876_ebad5afc",
+        "filename": "src/trace_redaction/framework/framework.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "893e6aae_0d956da0",
       "range": {
         "startLine": 60,
         "startChar": 2,
@@ -249,6 +441,30 @@
       "writtenOn": "2024-02-01T15:41:44Z",
       "side": 1,
       "message": "base::ignore_result or just don\u0027t specify the parameter if you don\u0027t need it.",
+      "range": {
+        "startLine": 38,
+        "startChar": 71,
+        "endLine": 39,
+        "endChar": 29
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c307f86_c8a0f391",
+        "filename": "src/trace_redaction/prune_package_list/prune_package_list.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Acknowledged - I think that was an artifact from earlier. That parameter is being used.",
+      "parentUuid": "648ce25e_722a100e",
       "range": {
         "startLine": 38,
         "startChar": 71,
@@ -305,6 +521,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "350dc119_8396cb5e",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "74e7b24c_2f1202d1",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96a63496_0dae64dc",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8252242c_8e3024b0",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cb96afd_796c7e50",
@@ -330,6 +594,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "157d8f92_17c0128d",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "This is a case where I think you\u0027ll know a better way of doing this.\n\nI have an integration test which uses a subset of primitives together (i.e. find uid and prune package list).\n\nRight now this is mostly being used to test the runner, but it is also testing primitives working together. I see these cases growing over time.\n\nI need a way to evaluate the modified trace. This stops me from writing the trace to disk and then loading the whole trace again, but that seems extreme. If that\u0027s the way we go, where do I write temporary files?\n\nDo you have a suggestion on how to do this? I don\u0027t like this listener approach - but it was a quick way to unblock myself.",
+      "parentUuid": "8cb96afd_796c7e50",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e58a8469_52cdd975",
         "filename": "src/trace_redaction/trace_redaction.h",
         "patchSetId": 6
@@ -341,6 +629,30 @@
       "writtenOn": "2024-02-01T15:41:44Z",
       "side": 1,
       "message": "nit: getters should be lower case (i.e. collectors)",
+      "range": {
+        "startLine": 46,
+        "startChar": 64,
+        "endLine": 46,
+        "endChar": 74
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c129236_7dd5c8f8",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-01T21:02:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e58a8469_52cdd975",
       "range": {
         "startLine": 46,
         "startChar": 64,
