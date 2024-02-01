@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "597d844e_f870ae46",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "It\u0027s complicated enough so could you please explain what you mean by original and real? Also, I think the part `_index` doesn\u0027t add anything. And I wouldn\u0027t call it real, becase it\u0027s kinda very metaphysical. Maybe current?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "156f1da1_95269a81",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "you can pass both sort directions. Not true",
+      "range": {
+        "startLine": 103,
+        "startChar": 28,
+        "endLine": 103,
+        "endChar": 37
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb0b0fdf_aae457e2",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "\u003c\u003d or \u003c?",
+      "range": {
+        "startLine": 104,
+        "startChar": 31,
+        "endLine": 104,
+        "endChar": 32
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c15a729_542f954c",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "Data seem like an implementation detail. I believe you should just explain how it works here, not use data.",
+      "range": {
+        "startLine": 104,
+        "startChar": 5,
+        "endLine": 104,
+        "endChar": 9
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8dae94_714bf336",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "Please add unittests for all column implementations.",
+      "range": {
+        "startLine": 105,
+        "startChar": 15,
+        "endLine": 105,
+        "endChar": 25
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d1a228e_8ccade65",
+        "filename": "src/trace_processor/db/column/column.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "Maybe it could be one struct if those values are always passed together and make no sense separately? Or not, I feel both ways.",
+      "range": {
+        "startLine": 105,
+        "startChar": 26,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ba9962f_2d807657",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 34
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d13d4cb_4a16bf13",
+        "filename": "src/trace_processor/db/column/id_storage.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "gcc will complain",
+      "range": {
+        "startLine": 268,
+        "startChar": 2,
+        "endLine": 268,
+        "endChar": 8
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ab3d734_cb98109c",
+        "filename": "src/trace_processor/db/column/id_storage_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "Remove, there is no point in trying to keep it",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 280,
+        "endChar": 4
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c141bfdc_6fcb2572",
+        "filename": "src/trace_processor/db/column/numeric_storage_unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "Please remove",
+      "range": {
+        "startLine": 150,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 4
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8331b757_821afe41",
+        "filename": "src/trace_processor/db/query_executor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "Can you add some comments inside the function to explain the algorithm a little bit?",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 13
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d69ceb_811370f2",
+        "filename": "src/trace_processor/db/query_executor.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-01T17:36:13Z",
+      "side": 1,
+      "message": "I think it might be \"order by\" but this should not be the name, not clear enough.",
+      "range": {
+        "startLine": 54,
+        "startChar": 40,
+        "endLine": 54,
+        "endChar": 42
+      },
+      "revId": "7404599f337bd442045eea0ba72f6dda02790cd6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
