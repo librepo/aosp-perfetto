@@ -16,6 +16,24 @@
       "message": "Lalit, I found a way to use a static array to track the additional state. It heavily uses templates too, it is not as convenient as this solution (for each new type you need to add it to the std::tuple\u003c\u003e in packet_sequence_state_generation.h) but I think it is still quite convenient. If you like that approach more I can merge it into this cl.\n\nAlternatively if you think this is all an overkill we could go with the tracker approach, where you just add a new abstract member to PacketSequenceStateGeneration and provide a MyStateClass::GetOrCreate(PacketSequenceStateGeneration* generation) method. This would mean that you need to write this extra method for each state class, add a new member variable to PacketSequenceStateGeneration and (what I personally dislike the most) make this member public so that the factory can set it.",
       "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88a151ad_b622bd99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-01T18:29:04Z",
+      "side": 1,
+      "message": "BTW we could reuse this pattern for TraceProcessorContext too. If we were to do this it would probably make sense to move all this template vodoo into a new class (probably templated on the pointer type so that we can have std::unique_ptr or RefPtr)\n\ntemplate\u003ctypename Types...\u003e\nclass CoolSmartPtrArray {\npublic:\n  template\u003ctypename Type\u003e\n  std::unique_ptr\u003cType\u003e\u0026 get();\n};",
+      "parentUuid": "d53a10f9_cbcffa36",
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
