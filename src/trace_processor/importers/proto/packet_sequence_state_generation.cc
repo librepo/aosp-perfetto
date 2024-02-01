@@ -17,9 +17,13 @@
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+PacketSequenceStateGeneration::InternedDataTracker::~InternedDataTracker() =
+    default;
 
 void PacketSequenceStateGeneration::InternMessage(uint32_t field_id,
                                                   TraceBlobView message) {
