@@ -52,6 +52,24 @@
       "parentUuid": "cc81f8e3_f6fc46e2",
       "revId": "d34719b36678001b2e89c8720c6db18dc15ac588",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13d31644_fb0660db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-01T15:43:39Z",
+      "side": 1,
+      "message": "Making caches per generation sounds reasonable and fits with my mental model as well.",
+      "parentUuid": "93e25567_5f2d8212",
+      "revId": "d34719b36678001b2e89c8720c6db18dc15ac588",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
