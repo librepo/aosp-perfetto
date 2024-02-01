@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ec5c35f_734b44cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-01T09:19:37Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "e69e9ddd6348bd2bbf55384ce628ebaa576a788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16f3d255_f99cc850",
+        "filename": "ui/src/base/mithril_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-01T09:19:37Z",
+      "side": 1,
+      "message": "Nit: Arguably don\u0027t need the Passthrough component here anymore\n```suggestion\n      children,\n```",
+      "revId": "e69e9ddd6348bd2bbf55384ce628ebaa576a788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
