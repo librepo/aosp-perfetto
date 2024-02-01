@@ -22,6 +22,30 @@
       },
       "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "849c4978_ec578a80",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-01T15:29:33Z",
+      "side": 1,
+      "message": "Wasn\u0027t it already announced?\n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/CHANGELOG;l\u003d72;drc\u003de65359b872fed73b9acad64eea0fed9bbfc4884f\n\nUnless you mean something else",
+      "parentUuid": "470b8c26_fda525d7",
+      "range": {
+        "startLine": 15,
+        "startChar": 72,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
