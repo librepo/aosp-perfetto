@@ -118,6 +118,30 @@
       },
       "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6020ee4_1c8af269",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T15:58:52Z",
+      "side": 1,
+      "message": "Yep your approach is a nice simplification, I like it. I would add a check to prevent duplicates though. If you are happy with this amount of templates I would go for it.\n\nWhat about applying the same to TraceProcessorContext? (In a folloup of course 😊)",
+      "parentUuid": "793153e0_357a949a",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
