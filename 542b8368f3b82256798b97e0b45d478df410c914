@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc980fc_036668ec",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-02T13:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afad46d0_f24bae7b",
+      "range": {
+        "startLine": 22,
+        "startChar": 12,
+        "endLine": 22,
+        "endChar": 42
+      },
+      "revId": "542b8368f3b82256798b97e0b45d478df410c914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "63c811b7_b0d01969",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-02T11:19:29Z",
       "side": 1,
       "message": "Added support to attach the UI via ?rpc_port\u003d1234 to multiple instances of trace_processor --httpd --http-port\u003d1234 (see UI docs).",
+      "range": {
+        "startLine": 23,
+        "startChar": 32,
+        "endLine": 23,
+        "endChar": 68
+      },
+      "revId": "542b8368f3b82256798b97e0b45d478df410c914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c76966f3_acfa9be3",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-02T13:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63c811b7_b0d01969",
       "range": {
         "startLine": 23,
         "startChar": 32,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d991e6e2_d22386a7",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-02T13:10:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98cca3cc_28c39200",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 70
+      },
+      "revId": "542b8368f3b82256798b97e0b45d478df410c914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c806fab3_a55ddf2f",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-02-02T11:19:29Z",
       "side": 1,
       "message": "Fixed a bug that would cause DataSource::OnStop to be called twice upon service disconnection",
+      "revId": "542b8368f3b82256798b97e0b45d478df410c914",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b678872b_4cea6eed",
+        "filename": "CHANGELOG",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-02T13:10:11Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "c806fab3_a55ddf2f",
       "revId": "542b8368f3b82256798b97e0b45d478df410c914",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
