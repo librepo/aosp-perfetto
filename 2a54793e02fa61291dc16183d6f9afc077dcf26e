@@ -46,6 +46,30 @@
       },
       "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a5ed60b_1d7988f1",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T15:42:11Z",
+      "side": 1,
+      "message": "Not sure there is a way to get the index at which a type would be located (the std::variant must be doing something like what we do here though...).\n\nO waitt... yes there seems to be. HAhaha just learned something. Let me give it a try.",
+      "parentUuid": "745c2aa9_61d5b395",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
