@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "00916839_b17cf808",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "nit: here and elsewhere, we use relative paths in GN.\n unfortunately these don\u0027t work when we embed perfetto in other projects that use GN like Chromium or V8",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ac45758_5e922ba9",
         "filename": "src/trace_redaction/find_package_uid.cc",
         "patchSetId": 7
@@ -20,6 +43,69 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36922908_4d962dcd",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "nit: you just need \"protos/perfetto/....\". The \"out/.../gen\" folder will be in the include path from the build rules (if it doesn\u0027t you are missing a dependency on some proto:zero dependency",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8716583e_410100f1",
+        "filename": "src/trace_redaction/framework.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "nit: always use full paths for include, \"src/trace_redaction/framework.cc\"\nhere and elsewhere",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0d4f55_40338d29",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "can we call this file \"trace_redaction_framework.h\" or similar?\n\nI try  to avoid generic names in file names, because 99% of the editors only show the file name in the tab, and you can\u0027t tell what is what (I hate for instance when it happens with BUILD files, where I have N tabes all called \"BUILD\")",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24993d63_cef539db",
         "filename": "src/trace_redaction/framework.h",
         "patchSetId": 7
@@ -31,6 +117,29 @@
       "writtenOn": "2024-02-02T00:16:52Z",
       "side": 1,
       "message": "Something that I want to clarify with the design: Primitives do not (are not allowed to) carry any state (i.e., no fields, no carry-over from packet-to-packet), all state must be stored in `Context`, right?\n\n(even though nothing would prevent someone from writing a stateful primitive)",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62794f83_24e6d54f",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "nit: \"only only\"\nAlso, just FYI, that\u0027s not true if you have a work profile. But also it\u0027s fine to keep only one UID here as long as you are careful about subtracting doing some modulo arithmetic (see mroe below)\n\nFor instance on my phone there are two gmail UIDs, one for each profile (personal and work)\n\n```\npanther:/ # ps -An | grep \u0027gm$\u0027\n1010199      18920  1049   19666252 141780 do_freezer_trap     0 S com.google.android.gm\n10199        24954  1049   19200312 125868 do_freezer_trap     0 S com.google.android.gm\n```\n\nBut only one in the package list:\n\n```\npanther:/ # cat /data/system/packages.list | grep 10199\ncom.google.android.gm 10199 0 /data/user/0/com.google.android.gm google:targetSdkVersion\u003d34:partition\u003dproduct 3003,3003 1 64387379 1 @system\n```\n\nYou\u0027ll notice they differ only by a 100000 constant.\nWhat happens is that the work profile (or any other android user added) will get a multiple of  AID_USER 100000 for each user + the UID of the app.\nSo you\u0027ll see gmail apps at\n\n10199, 100000+10199, 200000+10199 and so on.\n\nYou can still keep only one UID here, but when you look up a UID from a process you need to remember to remove the N*100000 part and keep only the lower (which I believe is a matter of doing (uid % 100000)\n\n\nAlso, just FYI, technically speaking an app can involve multiple UIDs (regardless of user) in the following cases:\n\n1. If they use an isolated_process (AFAIK only webview users do)\n2. If they use the rubidium Ads SDK\n\nBut they are both niche cases and I don\u0027t think we care about them at this stage.\n\nAlso the isolated_process case is very very hard to solve even if wanted.",
+      "range": {
+        "startLine": 46,
+        "startChar": 27,
+        "endLine": 46,
+        "endChar": 37
+      },
       "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -77,6 +186,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b12695b9_8dcf5fda",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "very small stylistic nit: if you call all of these Invoke, the code is harder to search.\nIf instead you pick different names (e.g. ,Collect(), Build(), Transform()), it becomes a bit obvious what comes from where.",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7daa9102_0e3887c2",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "out of curiosity how come this is not a gen::packet? (or a vector/list of it)?",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f01c45f7_35341b1a",
         "filename": "src/trace_redaction/prune_package_list.cc",
         "patchSetId": 7
@@ -88,6 +243,30 @@
       "writtenOn": "2024-02-02T00:16:52Z",
       "side": 1,
       "message": "Seems not needed? (I may be wrong)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d437dd2_1ca2947f",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "yep also please don\u0027t use c++ streams in general, prefer std::string / string.h / base::StackString\u003c\u003e, sprintf.\n\nC++ streams inflate binary size ridiculously  See aosp/589153",
+      "parentUuid": "f01c45f7_35341b1a",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -123,6 +302,53 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94551d9b_41254d4a",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "yep, you only need the  \"protosp/erfetto/trace/...\" part",
+      "parentUuid": "aaeb1096_4d134edd",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77092cf_92b6d28f",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "just to complement my other comment. Here you are doing the right thing even in case of multiple users / work profile. Because the package list will only list the primary UIDs, not all the other profiles. \nThere\u0027s nothing else you need to do here.",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 18
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b3925da_ef98d7d0",
         "filename": "src/trace_redaction/prune_package_list.cc",
         "patchSetId": 7
@@ -134,6 +360,70 @@
       "writtenOn": "2024-02-02T00:16:52Z",
       "side": 1,
       "message": "nit: This line is not covered by the unit test. Add another test case?",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d710dd7_80ada4f2",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "it\u0027s fine, you don\u0027t need 100% coverage :)",
+      "parentUuid": "8b3925da_ef98d7d0",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f003aa0_62c3de1c",
+        "filename": "src/trace_redaction/prune_package_list.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "Just FYI honestly we never bother with final in C++.\nDoes little and often just gets in the way of testing.",
+      "range": {
+        "startLine": 26,
+        "startChar": 23,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6683dc86_b1465afe",
+        "filename": "src/trace_redaction/prune_package_list_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "nit: comment style, we use just // everywhere as most editors deal nicely with them these days.",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 3
+      },
       "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -163,6 +453,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8847ca38_81aba0c6",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "+1 :)",
+      "parentUuid": "9f5231a1_29f054d1",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1de98fc_2fdc2b97",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "please delete the copy and move operators with\n\n```\nPage(const Page\u0026) \u003d delete;\nPage\u0026 operator\u003d(const Page\u0026) \u003d delete;\nPage(Page\u0026\u0026) \u003d delete;\nPage\u0026 operator\u003d(Page\u0026\u0026) \u003d delete;\n```\n\nOne of the most canonical bugs I\u0027ve seen for code like this is:\n- You accidentally create a copy while passing this thing around  (very easy in c++, you just need to forget a \u0026)\n- The copy dtor invokes mmap (but the original object doesn\u0027t kwow)\n- You start crashing :)",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3d7f9b56_087548cc",
         "filename": "src/trace_redaction/trace_redactor.cc",
         "patchSetId": 7
@@ -179,6 +510,53 @@
         "startChar": 5,
         "endLine": 101,
         "endChar": 15
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "099850b5_bf26d8c2",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "yeah technically mmap doesn\u0027t care about the file offset so this is superfluous. However, I also like the idea of resetting just in case in future somebody tries to read the file and spends hours debugging the fact that we seeked at the end.\nNot mandatory but it\u0027s a nice practice.\nI\u0027m personally fine either way, you two decide 😊",
+      "parentUuid": "3d7f9b56_087548cc",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecd20b26_28bce214",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-02T17:02:54Z",
+      "side": 1,
+      "message": "can we just skip them and invalidate them with some .enabled\u003dfalse?\nWill be cheaper than rebuilding arrays all the time.\nOtherwise use a std::list at least",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 17
       },
       "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
