@@ -70,6 +70,30 @@
       },
       "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a078311f_b68bf0f1",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-02T15:43:14Z",
+      "side": 1,
+      "message": "PTAL at approach in r.android.com/2944172. I stuck to tuple but simplified the way of getting indices out (turns out there\u0027s no compile time way of getting index out of a variant without writing similarish code).",
+      "parentUuid": "6a5ed60b_1d7988f1",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
