@@ -43,7 +43,6 @@ void RegisterAdditionalModules(TraceProcessorContext* context) {
   context->modules.emplace_back(new AndroidCameraEventModule(context));
   context->modules.emplace_back(new MetadataModule(context));
   context->modules.emplace_back(new V8Module(context));
-  context->modules.emplace_back(new WinscopeModule(context));
   context->modules.emplace_back(new EtwModule(context));
 
   // Ftrace module is special, because it has one extra method for parsing
