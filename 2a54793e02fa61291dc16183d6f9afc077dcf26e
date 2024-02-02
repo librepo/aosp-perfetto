@@ -22,6 +22,30 @@
       },
       "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "745c2aa9_61d5b395",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T15:07:38Z",
+      "side": 1,
+      "message": "Not sure how this would work. variant actually holds a value, but here we are not storing anything in the tuple, we are just using it to access the index. To do the same in a variant we would have to set the value to a type. and then we could do the lookup. But that would mean, to get the index we need to allocate a temp varint, initialize the type (that is call the constructor for this type, effectively creating state) and then access the index of the set varint, with that index we can access the array, and then finally destroy this temporary varint (and the state we created).",
+      "parentUuid": "470b260a_aa20c6ce",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
