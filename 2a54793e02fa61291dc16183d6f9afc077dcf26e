@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "470b260a_aa20c6ce",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-02T14:15:44Z",
+      "side": 1,
+      "message": "Can we leverage std::variant instead? I think we can get rid of some of the template magic below by doing so.",
+      "range": {
+        "startLine": 46,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "2a54793e02fa61291dc16183d6f9afc077dcf26e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
