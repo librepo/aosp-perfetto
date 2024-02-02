@@ -410,6 +410,31 @@ export class App implements m.ClassComponent {
           },
     },
     {
+      id: 'perfetto.BlockedKernelFunctions',
+      name: `Blocked kernel functions`,
+      callback:
+          () => {
+            const trackUtid = this.getFirstUtidOfSelectionOrVisibleWindow();
+            const window = getTimeSpanOfSelectionOrVisibleWindow();
+            const engine = this.getEngine();
+
+            if (engine !== undefined && trackUtid != 0) {
+              addQueryResultsTab({
+                query: `
+                SELECT name AS thread_name, blocked_function, SUM(dur) / 1e6 AS dur_ms
+                FROM thread_state
+                JOIN thread USING(utid)
+                WHERE
+                  utid = ${trackUtid}
+                  AND ts BETWEEN ${window.start} AND ${window.end}
+                GROUP BY blocked_function
+                ORDER BY dur_ms DESC
+                `,
+                title: 'Blocked kernel functions'});
+            }
+          },
+    },
+    {
       id: 'perfetto.ShowSliceTable',
       name: 'Show slice table',
       callback:
