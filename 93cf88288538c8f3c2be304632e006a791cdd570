@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ac45758_5e922ba9",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "Should there be a unittest for this file? (todo?)",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24993d63_cef539db",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "Something that I want to clarify with the design: Primitives do not (are not allowed to) carry any state (i.e., no fields, no carry-over from packet-to-packet), all state must be stored in `Context`, right?\n\n(even though nothing would prevent someone from writing a stateful primitive)",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9182282_1d4423c7",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "Consider comments for the enum values.",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0603f15_d92459e6",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "s/true/kContinue/",
+      "range": {
+        "startLine": 58,
+        "startChar": 73,
+        "endLine": 58,
+        "endChar": 77
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f01c45f7_35341b1a",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "Seems not needed? (I may be wrong)",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaeb1096_4d134edd",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "`../../out/default` part should probably be removed.",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3925da_ef98d7d0",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "nit: This line is not covered by the unit test. Add another test case?",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5231a1_29f054d1",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "I\u0027d call this something like `MappedMemory` or `MappedFile` and it\u0027s `page` variable as `address` (or `start_address`).",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d7f9b56_087548cc",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "`Transform` does not take `file_handle` as input. Why does it need this `seek`? (maybe will be needed in the future?)",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5901e7b1_306845a4",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-02T00:16:52Z",
+      "side": 1,
+      "message": "Front/Back seems very graphics oriented. Maybe use current/next instead?\n\nAlso, maybe double buffer can be replaced with buffer.",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
