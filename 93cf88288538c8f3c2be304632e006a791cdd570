@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e15ea507_47824d22",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00916839_b17cf808",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 7
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ac45758_5e922ba9",
@@ -43,6 +67,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4e7559c9_70f2c475",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "I still need to do this.",
+      "parentUuid": "4ac45758_5e922ba9",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "36922908_4d962dcd",
         "filename": "src/trace_redaction/find_package_uid.cc",
         "patchSetId": 7
@@ -54,6 +96,30 @@
       "writtenOn": "2024-02-02T17:02:54Z",
       "side": 1,
       "message": "nit: you just need \"protos/perfetto/....\". The \"out/.../gen\" folder will be in the include path from the build rules (if it doesn\u0027t you are missing a dependency on some proto:zero dependency",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 28
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600d45ea_272613fa",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "36922908_4d962dcd",
       "range": {
         "startLine": 19,
         "startChar": 10,
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff7f5af_b18edf92",
+        "filename": "src/trace_redaction/framework.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8716583e_410100f1",
+      "range": {
+        "startLine": 17,
+        "startChar": 9,
+        "endLine": 17,
+        "endChar": 11
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d0d4f55_40338d29",
@@ -104,6 +194,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1db33b_4b916121",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d0d4f55_40338d29",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24993d63_cef539db",
@@ -117,6 +225,24 @@
       "writtenOn": "2024-02-02T00:16:52Z",
       "side": 1,
       "message": "Something that I want to clarify with the design: Primitives do not (are not allowed to) carry any state (i.e., no fields, no carry-over from packet-to-packet), all state must be stored in `Context`, right?\n\n(even though nothing would prevent someone from writing a stateful primitive)",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ffd65fe_292fc3aa",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24993d63_cef539db",
       "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -144,6 +270,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37fef402_f2a6757e",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "62794f83_24e6d54f",
+      "range": {
+        "startLine": 46,
+        "startChar": 27,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9182282_1d4423c7",
@@ -161,6 +311,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70907b7d_9c9de808",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9182282_1d4423c7",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0603f15_d92459e6",
@@ -174,6 +342,30 @@
       "writtenOn": "2024-02-02T00:16:52Z",
       "side": 1,
       "message": "s/true/kContinue/",
+      "range": {
+        "startLine": 58,
+        "startChar": 73,
+        "endLine": 58,
+        "endChar": 77
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ed49f12_91b273e2",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0603f15_d92459e6",
       "range": {
         "startLine": 58,
         "startChar": 73,
@@ -207,6 +399,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d14e382_07806208",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b12695b9_8dcf5fda",
+      "range": {
+        "startLine": 60,
+        "startChar": 37,
+        "endLine": 60,
+        "endChar": 43
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7daa9102_0e3887c2",
@@ -220,6 +436,30 @@
       "writtenOn": "2024-02-02T17:02:54Z",
       "side": 1,
       "message": "out of curiosity how come this is not a gen::packet? (or a vector/list of it)?",
+      "range": {
+        "startLine": 83,
+        "startChar": 30,
+        "endLine": 83,
+        "endChar": 42
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5037e819_9589629b",
+        "filename": "src/trace_redaction/framework.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "We need a way to drop the packet. In this case, I check if the buffer is empty. We can change this to follow a similar pattern as the build primitive (i.e. enum return value).",
+      "parentUuid": "7daa9102_0e3887c2",
       "range": {
         "startLine": 83,
         "startChar": 30,
@@ -277,6 +517,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8a6a97b_d2b9bae4",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f01c45f7_35341b1a",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 19
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaeb1096_4d134edd",
@@ -313,6 +577,30 @@
       "writtenOn": "2024-02-02T17:02:54Z",
       "side": 1,
       "message": "yep, you only need the  \"protosp/erfetto/trace/...\" part",
+      "parentUuid": "aaeb1096_4d134edd",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 27
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "473395a7_f542b59a",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "aaeb1096_4d134edd",
       "range": {
         "startLine": 22,
@@ -428,6 +716,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa7c6538_58aa9862",
+        "filename": "src/trace_redaction/prune_package_list_unittest.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6683dc86_b1465afe",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 3
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5231a1_29f054d1",
@@ -475,6 +787,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1e835e1_4366e86c",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5231a1_29f054d1",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1de98fc_2fdc2b97",
@@ -488,6 +824,24 @@
       "writtenOn": "2024-02-02T17:02:54Z",
       "side": 1,
       "message": "please delete the copy and move operators with\n\n```\nPage(const Page\u0026) \u003d delete;\nPage\u0026 operator\u003d(const Page\u0026) \u003d delete;\nPage(Page\u0026\u0026) \u003d delete;\nPage\u0026 operator\u003d(Page\u0026\u0026) \u003d delete;\n```\n\nOne of the most canonical bugs I\u0027ve seen for code like this is:\n- You accidentally create a copy while passing this thing around  (very easy in c++, you just need to forget a \u0026)\n- The copy dtor invokes mmap (but the original object doesn\u0027t kwow)\n- You start crashing :)",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83302802_b728300d",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done - Thanks.",
+      "parentUuid": "a1de98fc_2fdc2b97",
       "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -539,6 +893,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6858b4a0_b039793b",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "That\u0027s me forgetting how memory mapped files worked (thinking back to reading a file rather than mapped pages). This can be removed.",
+      "parentUuid": "3d7f9b56_087548cc",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 15
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ecd20b26_28bce214",
@@ -562,6 +940,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "31913e2e_1ca2f9b5",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Primitives should not have state. I\u0027ve updated it to use a vector of pointers. When the primitive should no longer run, the pointer will be nullptr.",
+      "parentUuid": "ecd20b26_28bce214",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5901e7b1_306845a4",
@@ -575,6 +977,24 @@
       "writtenOn": "2024-02-02T00:16:52Z",
       "side": 1,
       "message": "Front/Back seems very graphics oriented. Maybe use current/next instead?\n\nAlso, maybe double buffer can be replaced with buffer.",
+      "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1862f79_c90e1838",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-02T23:09:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5901e7b1_306845a4",
       "revId": "93cf88288538c8f3c2be304632e006a791cdd570",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
