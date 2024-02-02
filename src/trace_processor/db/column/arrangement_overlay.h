@@ -27,9 +27,7 @@
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 // Storage responsible for rearranging the elements of another Storage. It deals
 // with duplicates, permutations and selection; for selection only, it's more
@@ -53,9 +51,9 @@ class ArrangementOverlay : public Column {
     PERFETTO_FATAL("OrderedIndexSearch can't be called on ArrangementOverlay");
   }
 
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
-
-  void Sort(uint32_t* rows, uint32_t rows_size) const override;
+  void StableSort(SortIndex* start,
+                  SortIndex* end,
+                  SortDirection) const override;
 
   void Serialize(StorageProto*) const override;
 
@@ -72,8 +70,6 @@ class ArrangementOverlay : public Column {
   const bool does_arrangement_order_storage_;
 };
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
 
 #endif  // SRC_TRACE_PROCESSOR_DB_COLUMN_ARRANGEMENT_OVERLAY_H_

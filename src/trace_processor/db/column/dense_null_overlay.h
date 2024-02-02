@@ -19,15 +19,14 @@
 
 #include <cstdint>
 #include <memory>
-#include <variant>
+#include <string_view>
 
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 // Overlay which introduces the layer of nullability but without changing the
 // "spacing" of the underlying storage i.e. this overlay simply "masks" out
@@ -45,9 +44,9 @@ class DenseNullOverlay : public Column {
 
   Range OrderedIndexSearch(FilterOp, SqlValue, Indices) const override;
 
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
-
-  void Sort(uint32_t* rows, uint32_t rows_size) const override;
+  void StableSort(SortIndex* start,
+                  SortIndex* end,
+                  SortDirection) const override;
 
   void Serialize(StorageProto*) const override;
 
@@ -60,8 +59,6 @@ class DenseNullOverlay : public Column {
   const BitVector* non_null_ = nullptr;
 };
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column
 
 #endif  // SRC_TRACE_PROCESSOR_DB_COLUMN_DENSE_NULL_OVERLAY_H_

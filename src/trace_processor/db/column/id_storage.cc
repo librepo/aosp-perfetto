@@ -15,23 +15,27 @@
  */
 
 #include "src/trace_processor/db/column/id_storage.h"
+
 #include <algorithm>
-#include <optional>
+#include <cstdint>
+#include <functional>
+#include <iterator>
+#include <limits>
+#include <string>
+#include <utility>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column/utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
+namespace perfetto::trace_processor::column {
 namespace {
 
 template <typename Comparator>
@@ -124,9 +128,9 @@ SearchValidationResult IdStorage::ValidateSearchConstraints(SqlValue val,
   }
 
   // Bounds of the value.
-  double_t num_val = val.type == SqlValue::kLong
-                         ? static_cast<double_t>(val.AsLong())
-                         : val.AsDouble();
+  double num_val = val.type == SqlValue::kLong
+                       ? static_cast<double>(val.AsLong())
+                       : val.AsDouble();
 
   if (PERFETTO_UNLIKELY(num_val > std::numeric_limits<uint32_t>::max())) {
     if (op == FilterOp::kLe || op == FilterOp::kLt || op == FilterOp::kNe) {
@@ -205,27 +209,26 @@ RangeOrBitVector IdStorage::IndexSearch(FilterOp op,
     }
   }
 
-  uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
-
+  auto val = static_cast<uint32_t>(sql_val.AsLong());
   switch (op) {
     case FilterOp::kEq:
       return IndexSearchWithComparator(val, indices.data, indices.size,
-                                       std::equal_to<uint32_t>());
+                                       std::equal_to<>());
     case FilterOp::kNe:
       return IndexSearchWithComparator(val, indices.data, indices.size,
-                                       std::not_equal_to<uint32_t>());
+                                       std::not_equal_to<>());
     case FilterOp::kLe:
       return IndexSearchWithComparator(val, indices.data, indices.size,
-                                       std::less_equal<uint32_t>());
+                                       std::less_equal<>());
     case FilterOp::kLt:
       return IndexSearchWithComparator(val, indices.data, indices.size,
-                                       std::less<uint32_t>());
+                                       std::less<>());
     case FilterOp::kGt:
       return IndexSearchWithComparator(val, indices.data, indices.size,
-                                       std::greater<uint32_t>());
+                                       std::greater<>());
     case FilterOp::kGe:
       return IndexSearchWithComparator(val, indices.data, indices.size,
-                                       std::greater_equal<uint32_t>());
+                                       std::greater_equal<>());
     case FilterOp::kIsNotNull:
     case FilterOp::kIsNull:
     case FilterOp::kGlob:
@@ -254,12 +257,12 @@ Range IdStorage::OrderedIndexSearch(FilterOp op,
       case SearchValidationResult::kOk:
         break;
       case SearchValidationResult::kAllData:
-        return Range(0, indices.size);
+        return {0, indices.size};
       case SearchValidationResult::kNoData:
-        return Range();
+        return {};
     }
   }
-  uint32_t val = static_cast<uint32_t>(sql_val.AsLong());
+  auto val = static_cast<uint32_t>(sql_val.AsLong());
 
   // Indices are monotonic non contiguous values if OrderedIndexSearch was
   // called.
@@ -269,27 +272,27 @@ Range IdStorage::OrderedIndexSearch(FilterOp op,
   Range indices_range(indices.data[0], indices.data[indices.size - 1] + 1);
   Range bin_search_ret = BinarySearchIntrinsic(op, val, indices_range);
 
-  auto start_ptr = std::lower_bound(indices.data, indices.data + indices.size,
-                                    bin_search_ret.start);
-  auto end_ptr = std::lower_bound(start_ptr, indices.data + indices.size,
-                                  bin_search_ret.end);
+  const auto* start_ptr = std::lower_bound(
+      indices.data, indices.data + indices.size, bin_search_ret.start);
+  const auto* end_ptr = std::lower_bound(start_ptr, indices.data + indices.size,
+                                         bin_search_ret.end);
 
-  return Range(static_cast<uint32_t>(std::distance(indices.data, start_ptr)),
-               static_cast<uint32_t>(std::distance(indices.data, end_ptr)));
+  return {static_cast<uint32_t>(std::distance(indices.data, start_ptr)),
+          static_cast<uint32_t>(std::distance(indices.data, end_ptr))};
 }
 
-Range IdStorage::BinarySearchIntrinsic(FilterOp op, Id val, Range range) const {
+Range IdStorage::BinarySearchIntrinsic(FilterOp op, Id val, Range range) {
   switch (op) {
     case FilterOp::kEq:
-      return Range(val, val + (range.start <= val && val < range.end));
+      return {val, val + (range.start <= val && val < range.end)};
     case FilterOp::kLe:
-      return Range(range.start, std::min(val + 1, range.end));
+      return {range.start, std::min(val + 1, range.end)};
     case FilterOp::kLt:
-      return Range(range.start, std::min(val, range.end));
+      return {range.start, std::min(val, range.end)};
     case FilterOp::kGe:
-      return Range(std::max(val, range.start), range.end);
+      return {std::max(val, range.start), range.end};
     case FilterOp::kGt:
-      return Range(std::max(val + 1, range.start), range.end);
+      return {std::max(val + 1, range.start), range.end};
     case FilterOp::kIsNotNull:
     case FilterOp::kNe:
     case FilterOp::kIsNull:
@@ -300,13 +303,21 @@ Range IdStorage::BinarySearchIntrinsic(FilterOp op, Id val, Range range) const {
   PERFETTO_FATAL("FilterOp not matched");
 }
 
-void IdStorage::StableSort(uint32_t* indices, uint32_t indices_size) const {
-  // We can use sort, as |indices| will not have duplicates.
-  Sort(indices, indices_size);
-}
-
-void IdStorage::Sort(uint32_t* indices, uint32_t indices_size) const {
-  std::sort(indices, indices + indices_size);
+void IdStorage::StableSort(SortIndex* start,
+                           SortIndex* end,
+                           SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::stable_sort(start, end, [](const SortIndex& a, const SortIndex& b) {
+        return a.real_index < b.real_index;
+      });
+      break;
+    case SortDirection::kDescending:
+      std::stable_sort(start, end, [](const SortIndex& a, const SortIndex& b) {
+        return a.real_index > b.real_index;
+      });
+      break;
+  }
 }
 
 void IdStorage::Serialize(StorageProto* storage) const {
@@ -314,6 +325,4 @@ void IdStorage::Serialize(StorageProto* storage) const {
   id_storage->set_size(size_);
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

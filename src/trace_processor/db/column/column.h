@@ -33,6 +33,14 @@ namespace trace_processor::column {
 // Column.
 class Column {
  public:
+  struct SortIndex {
+    uint32_t original_index;
+    uint32_t real_index;
+  };
+  enum SortDirection {
+    kAscending,
+    kDescending,
+  };
   using StorageProto = protos::pbzero::SerializedColumn_Storage;
 
   virtual ~Column();
@@ -102,13 +110,11 @@ class Column {
   //    to positions in |indices| *not* positions in the storage.
   virtual Range OrderedIndexSearch(FilterOp, SqlValue, Indices) const = 0;
 
-  // Sorts |rows| in ascending order with the comparator:
-  // data[rows[a]] < data[rows[b]].
-  virtual void Sort(uint32_t* rows, uint32_t rows_size) const = 0;
-
-  // Stable sorts |rows| in ascending order with the comparator:
-  // data[rows[a]] < data[rows[b]].
-  virtual void StableSort(uint32_t* rows, uint32_t rows_size) const = 0;
+  // Stably sorts |rows| in ascending order with the comparator:
+  // data[start[a].real_index] < data[start[b].real_index].
+  virtual void StableSort(SortIndex* start,
+                          SortIndex* end,
+                          SortDirection) const = 0;
 
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;

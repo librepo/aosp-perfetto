@@ -286,8 +286,7 @@ BitVector StringStorage::LinearSearch(FilterOp op,
   BitVector::Builder builder(range.end, range.start);
   switch (op) {
     case FilterOp::kEq:
-      utils::LinearSearchWithComparator(
-          val, start, std::equal_to<StringPool::Id>(), builder);
+      utils::LinearSearchWithComparator(val, start, std::equal_to<>(), builder);
       break;
     case FilterOp::kNe:
       utils::LinearSearchWithComparator(val, start, NotEqual(), builder);
@@ -533,20 +532,25 @@ Range StringStorage::BinarySearchIntrinsic(FilterOp op,
   PERFETTO_FATAL("For gcc");
 }
 
-void StringStorage::StableSort(uint32_t* indices, uint32_t indices_size) const {
-  std::stable_sort(indices, indices + indices_size,
-                   [this](uint32_t a_idx, uint32_t b_idx) {
-                     return string_pool_->Get((*data_)[a_idx]) <
-                            string_pool_->Get((*data_)[b_idx]);
-                   });
-}
-
-void StringStorage::Sort(uint32_t* indices, uint32_t indices_size) const {
-  std::sort(indices, indices + indices_size,
-            [this](uint32_t a_idx, uint32_t b_idx) {
-              return string_pool_->Get((*data_)[a_idx]) <
-                     string_pool_->Get((*data_)[b_idx]);
-            });
+void StringStorage::StableSort(SortIndex* start,
+                               SortIndex* end,
+                               SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::stable_sort(start, end,
+                       [this](const SortIndex& a, const SortIndex& b) {
+                         return string_pool_->Get((*data_)[a.real_index]) <
+                                string_pool_->Get((*data_)[b.real_index]);
+                       });
+      break;
+    case SortDirection::kDescending:
+      std::stable_sort(start, end,
+                       [this](const SortIndex& a, const SortIndex& b) {
+                         return string_pool_->Get((*data_)[a.real_index]) >
+                                string_pool_->Get((*data_)[b.real_index]);
+                       });
+      break;
+  }
 }
 
 void StringStorage::Serialize(StorageProto* msg) const {

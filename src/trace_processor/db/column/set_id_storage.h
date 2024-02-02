@@ -43,9 +43,9 @@ class SetIdStorage final : public Column {
 
   Range OrderedIndexSearch(FilterOp, SqlValue, Indices) const override;
 
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
-
-  void Sort(uint32_t* rows, uint32_t rows_size) const override;
+  void StableSort(SortIndex* start,
+                  SortIndex* end,
+                  SortDirection direction) const override;
 
   void Serialize(StorageProto*) const override;
 
@@ -59,8 +59,6 @@ class SetIdStorage final : public Column {
   BitVector IndexSearch(FilterOp, SetId, uint32_t*, uint32_t) const;
   Range BinarySearchIntrinsic(FilterOp, SetId, Range search_range) const;
 
-  // TODO(b/307482437): After the migration vectors should be owned by storage,
-  // so change from pointer to value.
   const std::vector<SetId>* values_ = nullptr;
 };
 

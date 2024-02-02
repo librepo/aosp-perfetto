@@ -113,14 +113,13 @@ Range SelectorOverlay::OrderedIndexSearch(FilterOp op,
               indices.state});
 }
 
-void SelectorOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void SelectorOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void SelectorOverlay::StableSort(SortIndex* start,
+                                 SortIndex* end,
+                                 SortDirection direction) const {
+  for (SortIndex* it = start; it != end; ++it) {
+    it->real_index = selector_->IndexOfNthSet(it->real_index);
+  }
+  inner_->StableSort(start, end, direction);
 }
 
 void SelectorOverlay::Serialize(StorageProto* storage) const {

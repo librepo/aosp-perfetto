@@ -40,9 +40,9 @@ class IdStorage final : public Column {
 
   Range OrderedIndexSearch(FilterOp, SqlValue, Indices) const override;
 
-  void StableSort(uint32_t* rows, uint32_t rows_size) const override;
-
-  void Sort(uint32_t* rows, uint32_t rows_size) const override;
+  void StableSort(SortIndex* start,
+                  SortIndex* end,
+                  SortDirection) const override;
 
   void Serialize(StorageProto*) const override;
 
@@ -54,7 +54,7 @@ class IdStorage final : public Column {
   using Id = uint32_t;
 
   BitVector IndexSearch(FilterOp, Id, uint32_t*, uint32_t) const;
-  Range BinarySearchIntrinsic(FilterOp op, Id, Range search_range) const;
+  static Range BinarySearchIntrinsic(FilterOp op, Id, Range search_range);
 
   const uint32_t size_ = 0;
 };

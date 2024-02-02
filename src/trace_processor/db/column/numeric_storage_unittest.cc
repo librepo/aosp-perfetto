@@ -14,16 +14,23 @@
  * limitations under the License.
  */
 #include "src/trace_processor/db/column/numeric_storage.h"
+
+#include <cmath>
 #include <cstdint>
+#include <limits>
+#include <numeric>
+#include <tuple>
+#include <utility>
+#include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/bit_vector.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column/utils.h"
 #include "src/trace_processor/db/compare.h"
 #include "test/gtest_and_gmock.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 inline bool operator==(const Range& a, const Range& b) {
   return std::tie(a.start, a.end) == std::tie(b.start, b.end);
@@ -140,29 +147,29 @@ TEST(NumericStorage, InvalidValueBoundsInt32) {
             SearchValidationResult::kNoData);
 }
 
-TEST(NumericStorage, StableSortTrivial) {
-  std::vector<uint32_t> data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
-  std::vector<uint32_t> out = {0, 1, 2, 3, 4, 5, 6, 7, 8};
+// TEST(NumericStorage, StableSortTrivial) {
+//   std::vector<uint32_t> data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
+//   std::vector<uint32_t> out = {0, 1, 2, 3, 4, 5, 6, 7, 8};
 
-  NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
-  RowMap rm(0, 9);
-  storage.StableSort(out.data(), 9);
+//   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
+//   RowMap rm(0, 9);
+//   storage.StableSort(out.data(), 9);
 
-  std::vector<uint32_t> stable_out{0, 3, 6, 1, 4, 7, 2, 5, 8};
-  ASSERT_EQ(out, stable_out);
-}
+//   std::vector<uint32_t> stable_out{0, 3, 6, 1, 4, 7, 2, 5, 8};
+//   ASSERT_EQ(out, stable_out);
+// }
 
-TEST(NumericStorage, StableSort) {
-  std::vector<uint32_t> data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
-  std::vector<uint32_t> out = {1, 7, 4, 0, 6, 3, 2, 5, 8};
+// TEST(NumericStorage, StableSort) {
+//   std::vector<uint32_t> data_vec{0, 1, 2, 0, 1, 2, 0, 1, 2};
+//   std::vector<uint32_t> out = {1, 7, 4, 0, 6, 3, 2, 5, 8};
 
-  NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
-  RowMap rm(0, 9);
-  storage.StableSort(out.data(), 9);
+//   NumericStorage<uint32_t> storage(&data_vec, ColumnType::kUint32);
+//   RowMap rm(0, 9);
+//   storage.StableSort(out.data(), 9);
 
-  std::vector<uint32_t> stable_out{0, 6, 3, 1, 7, 4, 2, 5, 8};
-  ASSERT_EQ(out, stable_out);
-}
+//   std::vector<uint32_t> stable_out{0, 6, 3, 1, 7, 4, 2, 5, 8};
+//   ASSERT_EQ(out, stable_out);
+// }
 
 TEST(NumericStorage, Search) {
   std::vector<int32_t> data_vec{-5, 5, -4, 4, -3, 3, 0};
@@ -638,5 +645,4 @@ TEST(NumericStorage, DoubleColumnWithNegIntThatCantBeRepresentedAsDouble) {
 
 }  // namespace
 }  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

@@ -15,14 +15,19 @@
  */
 
 #include "src/trace_processor/db/column/fake_storage.h"
+
+#include <algorithm>
+#include <cstdint>
+#include <iterator>
+#include <utility>
+
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
+namespace perfetto::trace_processor::column {
 
 FakeStorage::FakeStorage(uint32_t size, SearchStrategy strategy)
     : size_(size), strategy_(strategy) {}
@@ -74,11 +79,11 @@ Range FakeStorage::OrderedIndexSearch(FilterOp,
                                       SqlValue,
                                       Indices indices) const {
   if (strategy_ == kAll) {
-    return Range(0, indices.size);
+    return {0, indices.size};
   }
 
   if (strategy_ == kNone) {
-    return Range();
+    return {};
   }
 
   if (strategy_ == kRange) {
@@ -89,10 +94,9 @@ Range FakeStorage::OrderedIndexSearch(FilterOp,
     const uint32_t* first_outside_range =
         std::partition_point(first_in_range, indices.data + indices.size,
                              [this](uint32_t i) { return range_.Contains(i); });
-    return Range(
-        static_cast<uint32_t>(std::distance(indices.data, first_in_range)),
-        static_cast<uint32_t>(
-            std::distance(indices.data, first_outside_range)));
+    return {static_cast<uint32_t>(std::distance(indices.data, first_in_range)),
+            static_cast<uint32_t>(
+                std::distance(indices.data, first_outside_range))};
   }
 
   PERFETTO_DCHECK(strategy_ == kBitVector);
@@ -103,17 +107,11 @@ Range FakeStorage::OrderedIndexSearch(FilterOp,
   const uint32_t* first_non_set =
       std::partition_point(first_set, indices.data + indices.size,
                            [this](uint32_t i) { return bit_vector_.IsSet(i); });
-  return Range(
-      static_cast<uint32_t>(std::distance(indices.data, first_set)),
-      static_cast<uint32_t>(std::distance(indices.data, first_non_set)));
+  return {static_cast<uint32_t>(std::distance(indices.data, first_set)),
+          static_cast<uint32_t>(std::distance(indices.data, first_non_set))};
 }
 
-void FakeStorage::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void FakeStorage::Sort(uint32_t*, uint32_t) const {
+void FakeStorage::StableSort(SortIndex*, SortIndex*, SortDirection) const {
   // TODO(b/307482437): Implement.
   PERFETTO_FATAL("Not implemented");
 }
@@ -123,6 +121,4 @@ void FakeStorage::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Not implemented");
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

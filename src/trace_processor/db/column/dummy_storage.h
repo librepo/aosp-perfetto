@@ -40,9 +40,9 @@ class DummyStorage final : public Column {
 
   Range OrderedIndexSearch(FilterOp, SqlValue, Indices) const override;
 
-  void StableSort(uint32_t*, uint32_t) const override;
-
-  void Sort(uint32_t*, uint32_t) const override;
+  void StableSort(SortIndex* start,
+                  SortIndex* end,
+                  SortDirection) const override;
 
   void Serialize(StorageProto*) const override;
 

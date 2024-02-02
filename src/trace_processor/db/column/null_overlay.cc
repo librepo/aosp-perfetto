@@ -16,15 +16,23 @@
 
 #include "src/trace_processor/db/column/null_overlay.h"
 
+#include <algorithm>
 #include <cstdint>
+#include <iterator>
+#include <memory>
+#include <utility>
+#include <vector>
 
+#include "perfetto/base/logging.h"
+#include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/basic_types.h"
-#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
-#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
+
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -78,13 +86,12 @@ SearchValidationResult NullOverlay::ValidateSearchConstraints(
   if (op == FilterOp::kIsNull) {
     return SearchValidationResult::kOk;
   }
-
   return inner_->ValidateSearchConstraints(sql_val, op);
 }
 
-NullOverlay::NullOverlay(std::unique_ptr<Column> storage,
+NullOverlay::NullOverlay(std::unique_ptr<Column> inner,
                          const BitVector* non_null)
-    : inner_(std::move(storage)), non_null_(non_null) {
+    : inner_(std::move(inner)), non_null_(non_null) {
   PERFETTO_DCHECK(non_null_->CountSetBits() <= inner_->size());
 }
 
@@ -182,21 +189,21 @@ Range NullOverlay::OrderedIndexSearch(FilterOp op,
   const uint32_t* first_non_null =
       std::partition_point(indices.data, indices.data + indices.size,
                            [this](uint32_t i) { return !non_null_->IsSet(i); });
-  const uint32_t non_null_offset =
+  auto non_null_offset =
       static_cast<uint32_t>(std::distance(indices.data, first_non_null));
-  const uint32_t non_null_size = static_cast<uint32_t>(
+  auto non_null_size = static_cast<uint32_t>(
       std::distance(first_non_null, indices.data + indices.size));
 
   if (op == FilterOp::kIsNull) {
-    return Range(0, non_null_offset);
+    return {0, non_null_offset};
   }
 
   if (op == FilterOp::kIsNotNull) {
     switch (inner_->ValidateSearchConstraints(sql_val, op)) {
       case SearchValidationResult::kNoData:
-        return Range();
+        return {};
       case SearchValidationResult::kAllData:
-        return Range(non_null_offset, indices.size);
+        return {non_null_offset, indices.size};
       case SearchValidationResult::kOk:
         break;
     }
@@ -211,24 +218,30 @@ Range NullOverlay::OrderedIndexSearch(FilterOp op,
 
   Range inner_range = inner_->OrderedIndexSearch(
       op, sql_val, Indices{storage_iv.data(), non_null_size, indices.state});
-  return Range(inner_range.start + non_null_offset,
-               inner_range.end + non_null_offset);
+  return {inner_range.start + non_null_offset,
+          inner_range.end + non_null_offset};
 }
 
-void NullOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void NullOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void NullOverlay::StableSort(SortIndex* start,
+                             SortIndex* end,
+                             SortDirection direction) const {
+  SortIndex* middle =
+      std::stable_partition(start, end, [this](const SortIndex& idx) {
+        return non_null_->IsSet(idx.real_index);
+      });
+  for (SortIndex* it = middle; it != end; ++it) {
+    it->real_index = non_null_->CountSetBits(it->real_index);
+  }
+  inner_->StableSort(middle, end, direction);
+  if (direction == SortDirection::kDescending) {
+    std::rotate(start, middle, end);
+  }
 }
 
 void NullOverlay::Serialize(StorageProto* storage) const {
-  auto* null_storage = storage->set_null_overlay();
-  non_null_->Serialize(null_storage->set_bit_vector());
-  inner_->Serialize(null_storage->set_storage());
+  auto* null_overlay = storage->set_null_overlay();
+  non_null_->Serialize(null_overlay->set_bit_vector());
+  inner_->Serialize(null_overlay->set_storage());
 }
 
 }  // namespace column

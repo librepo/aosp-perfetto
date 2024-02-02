@@ -18,17 +18,20 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <memory>
+#include <utility>
 #include <vector>
 
+#include "perfetto/base/logging.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/db/column/column.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
 
-namespace perfetto {
-namespace trace_processor {
-namespace column {
-namespace {}  // namespace
+namespace perfetto::trace_processor::column {
 
 ArrangementOverlay::ArrangementOverlay(std::unique_ptr<Column> inner,
                                        const std::vector<uint32_t>* arrangement,
@@ -136,14 +139,13 @@ RangeOrBitVector ArrangementOverlay::IndexSearch(FilterOp op,
               Indices::State::kNonmonotonic});
 }
 
-void ArrangementOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void ArrangementOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void ArrangementOverlay::StableSort(SortIndex* start,
+                                    SortIndex* end,
+                                    SortDirection direction) const {
+  for (SortIndex* it = start; it != end; ++it) {
+    it->real_index = (*arrangement_)[it->real_index];
+  }
+  inner_->StableSort(start, end, direction);
 }
 
 void ArrangementOverlay::Serialize(StorageProto* storage) const {
@@ -154,6 +156,4 @@ void ArrangementOverlay::Serialize(StorageProto* storage) const {
   inner_->Serialize(arrangement_overlay->set_storage());
 }
 
-}  // namespace column
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor::column

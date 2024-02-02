@@ -172,21 +172,21 @@ Range DenseNullOverlay::OrderedIndexSearch(FilterOp op,
       std::partition_point(indices.data, indices.data + indices.size,
                            [this](uint32_t i) { return !non_null_->IsSet(i); });
 
-  uint32_t non_null_offset =
+  auto non_null_offset =
       static_cast<uint32_t>(std::distance(indices.data, first_non_null));
-  uint32_t non_null_size = static_cast<uint32_t>(
+  auto non_null_size = static_cast<uint32_t>(
       std::distance(first_non_null, indices.data + indices.size));
 
   if (op == FilterOp::kIsNull) {
-    return Range(0, non_null_offset);
+    return {0, non_null_offset};
   }
 
   if (op == FilterOp::kIsNotNull) {
     switch (inner_->ValidateSearchConstraints(sql_val, op)) {
       case SearchValidationResult::kNoData:
-        return Range();
+        return {};
       case SearchValidationResult::kAllData:
-        return Range(non_null_offset, indices.size);
+        return {non_null_offset, indices.size};
       case SearchValidationResult::kOk:
         break;
     }
@@ -195,18 +195,21 @@ Range DenseNullOverlay::OrderedIndexSearch(FilterOp op,
   Range inner_range = inner_->OrderedIndexSearch(
       op, sql_val,
       Indices{first_non_null, non_null_size, Indices::State::kNonmonotonic});
-  return Range(inner_range.start + non_null_offset,
-               inner_range.end + non_null_offset);
+  return {inner_range.start + non_null_offset,
+          inner_range.end + non_null_offset};
 }
 
-void DenseNullOverlay::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void DenseNullOverlay::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void DenseNullOverlay::StableSort(SortIndex* start,
+                                  SortIndex* end,
+                                  SortDirection direction) const {
+  SortIndex* it =
+      std::stable_partition(start, end, [this](const SortIndex& idx) {
+        return non_null_->IsSet(idx.real_index);
+      });
+  inner_->StableSort(it, end, direction);
+  if (direction == SortDirection::kDescending) {
+    std::rotate(start, it, end);
+  }
 }
 
 void DenseNullOverlay::Serialize(StorageProto* storage) const {
