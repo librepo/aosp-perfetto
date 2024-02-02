@@ -316,7 +316,6 @@ void TraceSorter::MaybeExtractEvent(size_t queue_idx,
     // Ftrace queues start at offset 1. So queues_[1] = cpu[0] and so on.
     uint32_t cpu = static_cast<uint32_t>(queue_idx - 1);
     auto event_type = static_cast<TimestampedEvent::Type>(event.event_type);
-
     if (event_type == TimestampedEvent::Type::kEtwEvent) {
       ParseEtwPacket(static_cast<uint32_t>(cpu), event);
     } else {

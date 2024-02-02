@@ -97,6 +97,7 @@ source_set("minimal") {
     "../../util:stack_traces_util",
     "../common",
     "../common:parser_types",
+    "../etw:minimal",
     "../ftrace:minimal",
     "../json:minimal",
     "../memory_tracker:graph_processor",
