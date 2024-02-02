@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c66b17ca_ad7377fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T11:59:02Z",
+      "side": 1,
+      "message": "Well it is a bit of template meta programming but I believe it makes it way more convenient to attach state here. The enum approach will require some templates too (in the form of type traits) + probably some validation that you do not reuse the same enum value for two different types. I guess we could leave the validation out to keep things simple (or maybe you have a simpler idea to validate this). Feels a bit to easy to misuse for my taste.\n\nI was not going to push more for it and started the GetOrCreate approach... but then realized I also need to be able to copy this over when a new Generation is created for a packet default update. Which means you also need to remember to add the new member to the copy constructor or copy assignment operator. Not ideal either.\n\nLet me summarize the options I see here:\n\nDynamic vector\n  + Zero effort to write new state class.\n  + Get\u003cState\u003e just works\n  +/- Some template magic\n  - Dynamic vector -\u003e extra pointer dereference to access the state.\n\nFixed size Array\n  + Very low effort to write a new state class (just add a typedef to PacketSequenceStateGeneration)\n  + Get\u003cState\u003e just works\n  + Fastest access\n  +/- Template meta programming (but this is just written once, i.e. no need to review anything for new classes)\n\nEnum like solution\n  + Little effort to write new class (add a new value to the enum + link to type)\n  +/- Will require some templating for the enum -\u003e type mapping\n  - Validation against misuse relies on review (unless we want to go crazy with template meta programming)\n \nGetOrCreate\n  + Very explicit code\n  - Boilerplate code when adding new state\n  - Several places need to be updated for new state classes (e.g. copy constructor). \n  +/- We won\u0027t be adding that many state classes (and we hopefully are not rewriting this anytime soon) so you might argue that this is not that bad.\n\nLet me know if I missed something or if you have any better ideas.\n\nMy personal preference would be \"Fixed size Array\", but I can be convinced of any of the others. So I\u0027ll leave it to the code OWNER to decide 😊 Happy to create extra patches with some these alternatives if it helps us decide.",
+      "parentUuid": "5311dcc9_a1bee0c4",
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9212a027_b93be909",
         "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
         "patchSetId": 16
@@ -67,6 +85,30 @@
       "writtenOn": "2024-02-01T19:03:56Z",
       "side": 1,
       "message": "nit: please order this in groups of \"include/\" \"src/\" \"protos/\" (if you put spaces between the groups, it should fix everything).",
+      "range": {
+        "startLine": 21,
+        "startChar": 44,
+        "endLine": 23,
+        "endChar": 65
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "513287fd_8120d2cf",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T11:59:02Z",
+      "side": 1,
+      "message": "I hate it that `cl format` does not fix this automatically.",
+      "parentUuid": "9212a027_b93be909",
       "range": {
         "startLine": 21,
         "startChar": 44,
@@ -100,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ded91eb8_862f3bf3",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T11:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de71ade4_6b20178c",
+      "range": {
+        "startLine": 125,
+        "startChar": 35,
+        "endLine": 142,
+        "endChar": 17
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "afca0042_9e9dcad8",
@@ -113,6 +179,30 @@
       "writtenOn": "2024-02-01T19:03:56Z",
       "side": 1,
       "message": "ALl of these should be base::FlatHashMaps: I thought we fixed these in a previous patch?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 23
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7cdd32b_2b108c85",
+        "filename": "src/trace_processor/importers/proto/profile_packet_sequence_state.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T11:59:02Z",
+      "side": 1,
+      "message": "No idea what happened here. I merged in the generation changes and something must have gone wrong. sorry about that.",
+      "parentUuid": "afca0042_9e9dcad8",
       "range": {
         "startLine": 126,
         "startChar": 0,
@@ -146,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "99666ef7_518ec97a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T11:59:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e4c6b52_50281b9e",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 66
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "902ca70d_eda3a6fa",
@@ -159,6 +273,30 @@
       "writtenOn": "2024-02-01T19:03:56Z",
       "side": 1,
       "message": "Why are these being reverted?",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 2
+      },
+      "revId": "dfec345547504ca8c01abfb4e920d869f9aee531",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb831409_d26a1401",
+        "filename": "src/trace_processor/importers/proto/v8_sequence_state.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-02T11:59:02Z",
+      "side": 1,
+      "message": "Sorry my mistake.",
+      "parentUuid": "902ca70d_eda3a6fa",
       "range": {
         "startLine": 61,
         "startChar": 0,
