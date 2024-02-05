@@ -46,6 +46,30 @@
       },
       "revId": "7db4b32a756e43fa46d7e49a0c54dc148a3691d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696f49ff_c71f8508",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/freezer.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T18:15:21Z",
+      "side": 1,
+      "message": "I think the general principle is to find the last : and go from there.\n\nHowever, I don\u0027t particularily think this is the right way to go: having the pid exposed here is contrary to how every other table is exposed in TP (i.e. exposing upid instead). I\u0027d prefer to figure out how to do this properly instead.",
+      "parentUuid": "9cea59ad_6043986b",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "7db4b32a756e43fa46d7e49a0c54dc148a3691d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
