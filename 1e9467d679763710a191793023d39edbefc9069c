@@ -63,6 +63,30 @@
       },
       "revId": "1e9467d679763710a191793023d39edbefc9069c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dcbc4c8_06eb3203",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-05T15:31:27Z",
+      "side": 1,
+      "message": "We could take this even a step further and make InternedDataTracker no longer extend RefCounted and use some implementation magic instead to keep the count. Not sure this is really worth it though.",
+      "parentUuid": "05789d3c_da91c0f0",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 40
+      },
+      "revId": "1e9467d679763710a191793023d39edbefc9069c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
