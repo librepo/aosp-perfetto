@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e034cd8_cf2f571f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2024-02-05T22:59:01Z",
+      "side": 1,
+      "message": "Hey Daniele! I was hoping to have this new shared library target available via bazel, let me know if you see any issues with that.",
+      "revId": "1323a58a5e66dbddf13e4225255413802778b209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
