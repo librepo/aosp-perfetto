@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f28972f8_8b7a3fd5",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-02-05T18:46:58Z",
+      "side": 1,
+      "message": "Just an FYI: You can also switch to an iterator based loop without auto-increment:\n\n```\nfor (auto iter \u003d collectors.begin(); iter !\u003d collectors.end();) {\n  if (error) return;\n  if (kStop) {\n    iter \u003d iter.erase();  // erase and move to next\n  } else {\n    iter++;\n  }\n}\n```\n\nThen, `ran_collector` goes back to being `is_empty` check.",
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
