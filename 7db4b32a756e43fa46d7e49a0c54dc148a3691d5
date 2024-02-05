@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7a81901_d0ea52cf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/freezer.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T15:26:11Z",
+      "side": 1,
+      "message": "This is going to be a somewhat error-prone join because of pid reuse. Let\u0027s discuss this.",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "7db4b32a756e43fa46d7e49a0c54dc148a3691d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
