@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2058f900_41aeaaf3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-05T10:01:30Z",
+      "side": 1,
+      "message": "This CL implements the \"fork the TraceProcessorContext object graph\" approach for handling multiple-machine tracing:\n\n* When ProtoTraceReader sees a non-default machine ID, it get or create a TraceProcessorContext object graph for the machine.\n* Only trace token buffer of TraceSorter and trace storage is shared (using shared_ptr\u003c\u003e).\n* Testing is done using diff_test by injecting machine ID to the trace data to check if trace data of non-default machines behaves like without machine ID.",
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4079e891_0a9b6f4d",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
         "patchSetId": 22
