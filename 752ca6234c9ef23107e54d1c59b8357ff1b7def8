@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c83eeb_e14c23ce",
+        "filename": "src/trace_processor/db/column/data_node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T16:35:09Z",
+      "side": 1,
+      "message": "This is a rename so not necessary.",
+      "parentUuid": "eeec8b07_fde64741",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "752ca6234c9ef23107e54d1c59b8357ff1b7def8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11c974e5_185cbf9e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-05T13:45:04Z",
       "side": 1,
       "message": "formatting",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 38
+      },
+      "revId": "752ca6234c9ef23107e54d1c59b8357ff1b7def8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cbe6569_70987ae5",
+        "filename": "src/trace_processor/db/column/data_node.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T16:35:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11c974e5_185cbf9e",
       "range": {
         "startLine": 100,
         "startChar": 0,
