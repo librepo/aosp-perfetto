@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4079e891_0a9b6f4d",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-05T09:55:50Z",
+      "side": 1,
+      "message": "This is where a new TraceProcessorContext is created for a remote machine.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962ea093_4927f25f",
+        "filename": "src/trace_processor/trace_processor_context.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-05T09:55:50Z",
+      "side": 1,
+      "message": "This method is called on the \"primary context\" to create \"secondary\" contexts for remote machines. Currently only the storage and the trace token buffer are shared between different machines.",
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
