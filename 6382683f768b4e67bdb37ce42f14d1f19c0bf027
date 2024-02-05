@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fee309a6_6d5c4b2c",
+        "filename": "ui/src/assets/common.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T15:21:40Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 387,
+        "startChar": 11,
+        "endLine": 387,
+        "endChar": 12
+      },
+      "revId": "6382683f768b4e67bdb37ce42f14d1f19c0bf027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
