@@ -87,6 +87,30 @@
       },
       "revId": "1e9467d679763710a191793023d39edbefc9069c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9a3a26d_74917c5a",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T16:11:58Z",
+      "side": 1,
+      "message": "I was thinking we could just not expose in the API of GetOrCreate and make this an implementation detail. Would also improve performance from not constantly incrementing/decrementing refcounts.",
+      "parentUuid": "2dcbc4c8_06eb3203",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 40
+      },
+      "revId": "1e9467d679763710a191793023d39edbefc9069c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
