@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0a18f29_998ae759",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2024-02-05T17:32:52Z",
+      "side": 1,
+      "message": "Hello Eric and Alexander,\n\nIt looks like (one of) your CR+2 is required for this to be submitted. Could you please take a look?\n\nThanks!",
+      "revId": "c2d9b850c938068ea4789c06f9a8775154c2ac1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
