@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69b66d7_e39078a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T15:16:31Z",
+      "side": 1,
+      "message": "LG % a question.",
+      "revId": "1e9467d679763710a191793023d39edbefc9069c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ca3366_c4d9fb0f",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-05T15:16:31Z",
+      "side": 1,
+      "message": "Just thinking now: do we actually need this to be RefPtr? Given that these are initialized once and then never freed again, feels like these could be unique_ptrs instead?",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 40
+      },
+      "revId": "1e9467d679763710a191793023d39edbefc9069c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
