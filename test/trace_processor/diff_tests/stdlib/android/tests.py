@@ -1140,3 +1140,25 @@ class AndroidStdlib(TestSuite):
         "pid","process_name","ts","dur"
         8361,"com.android.music",588092720937,576298685
       """))
+
+  def test_job_scheduler_events(self):
+    return DiffTestBlueprint(
+        trace=DataPath('post_boot_trace.atr'),
+        query="""
+        INCLUDE PERFETTO MODULE android.job_scheduler;
+        SELECT job_id, uid, package_name, job_service_name, ts, dur FROM android_job_scheduler_events ORDER BY ts
+      """,
+        out=Csv("""
+        "job_id","uid","package_name","job_service_name","ts","dur"
+        237039804,1000,"android","com.android.server.notification.NotificationHistoryJobService$system",575488743679,10909825
+        201,10060,"com.android.dialer","com.android.voicemail.impl.StatusCheckJobService",579210443477,15650722
+        -300,10089,"com.android.providers.media.module","com.android.providers.media.MediaService",579448376938,1716731633
+        7,10085,"com.android.devicelockcontroller","androidx.work.impl.background.systemjob.SystemJobService",579645356805,148784109
+        2,10058,"com.android.imsserviceentitlement",".fcm.FcmRegistrationService",580025518616,47458225
+        1000,10071,"com.android.messaging",".datamodel.action.ActionServiceImpl",581680366145,327541238
+        1001,10071,"com.android.messaging",".datamodel.action.BackgroundWorkerService",581948976360,90502706
+        1000,10071,"com.android.messaging",".datamodel.action.ActionServiceImpl",582038224048,65747884
+        7,10088,"com.android.rkpdapp","androidx.work.impl.background.systemjob.SystemJobService",582582119592,103911382
+        7,10037,"com.android.statementservice","androidx.work.impl.background.systemjob.SystemJobService",583151483122,115767494
+        27950934,10022,"com.android.providers.calendar",".CalendarProviderJobService",587237955847,37434516
+      """))
