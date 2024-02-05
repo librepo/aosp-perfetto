@@ -39,6 +39,30 @@
       },
       "revId": "1e9467d679763710a191793023d39edbefc9069c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05789d3c_da91c0f0",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-05T15:29:25Z",
+      "side": 1,
+      "message": "They need to be tied to the lifetime of multiple PacketSequenceStateGeneration instances. We could move to std::unique_ptr if the association were 1:1, but that would mean that we need to make a copy of the PacketSequenceStateGeneration when TracePacketDefaults are updated. That means we need a clone() like method on the base class and given that most of these state subclasses use base::FlatHashMap (which has no default copy constructor) it means we would need to implement custom copy constructors for all these classes.\n\nBut there is no need to expose that at the public api, i.e GetOrCreate could just return a plain pointer. WDYT?",
+      "parentUuid": "c3ca3366_c4d9fb0f",
+      "range": {
+        "startLine": 199,
+        "startChar": 13,
+        "endLine": 199,
+        "endChar": 40
+      },
+      "revId": "1e9467d679763710a191793023d39edbefc9069c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
