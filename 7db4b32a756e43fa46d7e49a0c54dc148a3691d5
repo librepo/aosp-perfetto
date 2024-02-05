@@ -22,6 +22,30 @@
       },
       "revId": "7db4b32a756e43fa46d7e49a0c54dc148a3691d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cea59ad_6043986b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/freezer.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-02-05T17:19:34Z",
+      "side": 1,
+      "message": "Actually, we have the process_name in the string. Sample string:\n\nFreeze com.google.android.gms:9243 -1\n\nThe problem is actually that the delimeter \u0027:\u0027 can also be part of a process_name and I don\u0027t know how to find the last \u0027:\u0027. Any thoughts?\n\n\nE.g\n\nUnfreeze com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0:4736 5",
+      "parentUuid": "a7a81901_d0ea52cf",
+      "range": {
+        "startLine": 59,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "7db4b32a756e43fa46d7e49a0c54dc148a3691d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
