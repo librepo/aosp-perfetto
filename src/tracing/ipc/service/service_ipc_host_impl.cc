@@ -15,14 +15,17 @@
  */
 
 #include "src/tracing/ipc/service/service_ipc_host_impl.h"
+#include <memory>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/task_runner.h"
 #include "perfetto/ext/base/string_splitter.h"
+#include "perfetto/ext/base/unix_socket.h"
 #include "perfetto/ext/ipc/host.h"
 #include "perfetto/ext/tracing/core/tracing_service.h"
 #include "src/tracing/ipc/service/consumer_ipc_service.h"
 #include "src/tracing/ipc/service/producer_ipc_service.h"
+#include "src/tracing/ipc/service/relay_ipc_service.h"
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include "src/tracing/ipc/shared_memory_windows.h"
@@ -42,14 +45,18 @@ constexpr uint32_t kProducerSocketTxTimeoutMs = 10;
 // include/tracing/posix_ipc/posix_service_host.h.
 std::unique_ptr<ServiceIPCHost> ServiceIPCHost::CreateInstance(
     base::TaskRunner* task_runner,
-    TracingService::InitOpts init_opts) {
+    TracingService::InitOpts init_opts,
+    bool enable_relay_endpoint) {
   return std::unique_ptr<ServiceIPCHost>(
-      new ServiceIPCHostImpl(task_runner, init_opts));
+      new ServiceIPCHostImpl(task_runner, init_opts, enable_relay_endpoint));
 }
 
 ServiceIPCHostImpl::ServiceIPCHostImpl(base::TaskRunner* task_runner,
-                                       TracingService::InitOpts init_opts)
-    : task_runner_(task_runner), init_opts_(init_opts) {}
+                                       TracingService::InitOpts init_opts,
+                                       bool enable_relay_endpoint)
+    : task_runner_(task_runner),
+      init_opts_(init_opts),
+      enable_relay_endpoint_(enable_relay_endpoint) {}
 
 ServiceIPCHostImpl::~ServiceIPCHostImpl() {}
 
@@ -126,6 +133,14 @@ bool ServiceIPCHostImpl::DoStart() {
     bool producer_service_exposed = producer_ipc_port->ExposeService(
         std::unique_ptr<ipc::Service>(new ProducerIPCService(svc_.get())));
     PERFETTO_CHECK(producer_service_exposed);
+
+    if (!enable_relay_endpoint_)
+      continue;
+    // Expose a secondary service for sync with remote relay service
+    // if requested.
+    bool relay_service_exposed = producer_ipc_port->ExposeService(
+        std::unique_ptr<ipc::Service>(new RelayIPCService(svc_.get())));
+    PERFETTO_CHECK(relay_service_exposed);
   }
 
   bool consumer_service_exposed = consumer_ipc_port_->ExposeService(

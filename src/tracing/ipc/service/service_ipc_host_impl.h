@@ -34,7 +34,8 @@ class Host;
 class ServiceIPCHostImpl : public ServiceIPCHost {
  public:
   explicit ServiceIPCHostImpl(base::TaskRunner*,
-                              TracingService::InitOpts init_opts = {});
+                              TracingService::InitOpts init_opts = {},
+                              bool enable_relay_endpoint = false);
   ~ServiceIPCHostImpl() override;
 
   // ServiceIPCHost implementation.
@@ -64,6 +65,9 @@ class ServiceIPCHostImpl : public ServiceIPCHost {
 
   // As above, but for the Consumer port.
   std::unique_ptr<ipc::Host> consumer_ipc_port_;
+
+  // Whether we should enable the relay enpoint on producer sockets.
+  bool enable_relay_endpoint_ = false;
 };
 
 }  // namespace perfetto

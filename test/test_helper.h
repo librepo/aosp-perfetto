@@ -118,8 +118,11 @@ class TestEnvCleaner {
 class ServiceThread {
  public:
   ServiceThread(const std::string& producer_socket,
-                const std::string& consumer_socket)
-      : producer_socket_(producer_socket), consumer_socket_(consumer_socket) {}
+                const std::string& consumer_socket,
+                bool enable_relay_endpoint = false)
+      : producer_socket_(producer_socket),
+        consumer_socket_(consumer_socket),
+        enable_relay_endpoint_(enable_relay_endpoint) {}
 
   ~ServiceThread() { Stop(); }
 
@@ -128,7 +131,8 @@ class ServiceThread {
         {"PERFETTO_PRODUCER_SOCK_NAME", "PERFETTO_CONSUMER_SOCK_NAME"});
     runner_ = base::ThreadTaskRunner::CreateAndStart("perfetto.svc");
     runner_->PostTaskAndWaitForTesting([this]() {
-      svc_ = ServiceIPCHost::CreateInstance(runner_->get());
+      svc_ = ServiceIPCHost::CreateInstance(runner_->get(), {},
+                                            enable_relay_endpoint_);
       auto producer_sockets = TokenizeProducerSockets(producer_socket_.c_str());
       for (const auto& producer_socket : producer_sockets) {
         // In some cases the socket is a TCP or abstract unix.
@@ -169,6 +173,7 @@ class ServiceThread {
 
   std::string producer_socket_;
   std::string consumer_socket_;
+  bool enable_relay_endpoint_;
   std::unique_ptr<ServiceIPCHost> svc_;
 };
 
@@ -289,7 +294,8 @@ class TestHelper : public Consumer {
 
   explicit TestHelper(base::TestTaskRunner* task_runner,
                       Mode mode,
-                      const char* producer_socket);
+                      const char* producer_socket,
+                      bool enable_relay_endpoint = false);
 
   // Consumer implementation.
   void OnConnect() override;

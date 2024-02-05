@@ -44,7 +44,8 @@ class PERFETTO_EXPORT_COMPONENT ServiceIPCHost {
  public:
   static std::unique_ptr<ServiceIPCHost> CreateInstance(
       base::TaskRunner*,
-      TracingService::InitOpts = {});
+      TracingService::InitOpts = {},
+      bool enable_relay_endpoint = false);
   virtual ~ServiceIPCHost();
 
   // The overload to wrap the multi-value producer socket name in the
