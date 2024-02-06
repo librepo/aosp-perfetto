@@ -33,6 +33,23 @@
       "message": "Fantastic, thank you so much.\n\nI guess we should figure out:\n\n* If we should remove `linkstatic \u003d true` at some point.\n* How to build on linux with `-fvisibility\u003dhidden` (otherwise all symbols are exported)\n\nBut I guess this is a good first step!",
       "revId": "1323a58a5e66dbddf13e4225255413802778b209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79687d73_c4756a97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2024-02-06T19:39:45Z",
+      "side": 1,
+      "message": "Is it ok to submit if the Perfetto CI failed but the presubmit passed? I don\u0027t think the build errors in the PerfettoCI are related to this change, but I\u0027m not 100% sure.",
+      "revId": "1323a58a5e66dbddf13e4225255413802778b209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
