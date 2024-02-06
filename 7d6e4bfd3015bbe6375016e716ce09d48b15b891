@@ -123,6 +123,24 @@
       "parentUuid": "9143582f_07ef7837",
       "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b34d2681_55f8e5dc",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T17:57:06Z",
+      "side": 1,
+      "message": "OK I see.\nOkay for now. I\u0027ll figure out if we can do better in some other occasion.\n\nCan I ask you to add just a comment saying:\n\n```\n// On Windows shm is negotiated by sharing an unguessable token\n// over TCP sockets. In theory works on any socket type, in practice\n// we need to tell the difference between a local and a remote\n// connection. For now we assume everything is local.\n// See comments on r.android.com/2951909 .\n```",
+      "parentUuid": "6a575162_20a6fd28",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
