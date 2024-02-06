@@ -51,6 +51,24 @@
       "parentUuid": "e38b4ce8_13d51ca5",
       "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11a347eb_8c9d6f51",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-06T13:00:03Z",
+      "side": 1,
+      "message": "I suppose this is what happens on Windows: Windows uses a combination of TCP socket and Shmem. After we supoorted shmem-less ABI, Windows automatically switched to it, and if the client and service both supports shmem-less ABI there will be a performance degradation because trace data is serialized over the socket. If the client is compiled with an older SDK then the client will fail to produce data.\n\nGiven that, it\u0027s OK by returning true here for Windows, but this disables the shmem-less ABI for tracing across machines. So we should leave a comment that this needs to be revisited.",
+      "parentUuid": "b4bc66fe_b10809f3",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
