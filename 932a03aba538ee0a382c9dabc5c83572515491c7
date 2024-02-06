@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5ed9cb_17eeb83e",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-06T15:21:49Z",
+      "side": 1,
+      "message": "Great! More of this please! (i.e. incremental improvements as you notice them).",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "932a03aba538ee0a382c9dabc5c83572515491c7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
