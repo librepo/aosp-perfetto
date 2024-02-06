@@ -294,6 +294,10 @@ TEST_F(PerfettoSqlEngineTest, Include_Module) {
       engine_.FindModule("bar")->include_key_to_file["bar.bar"].included);
 }
 
+TEST_F(PerfettoSqlEngineTest, InitPrelude) {
+  engine_.InitializePerfettoTables();
+}
+
 }  // namespace
 }  // namespace trace_processor
 }  // namespace perfetto

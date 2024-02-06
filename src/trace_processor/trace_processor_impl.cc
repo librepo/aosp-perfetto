@@ -301,17 +301,6 @@ sql_modules::NameToModule GetStdlibModules() {
   return modules;
 }
 
-void InitializePreludeTablesViews(sqlite3* db) {
-  for (const auto& file_to_sql : prelude::tables_views::kFileToSql) {
-    char* errmsg_raw = nullptr;
-    int err = sqlite3_exec(db, file_to_sql.sql, nullptr, nullptr, &errmsg_raw);
-    ScopedSqliteString errmsg(errmsg_raw);
-    if (err != SQLITE_OK) {
-      PERFETTO_FATAL("Failed to initialize prelude %s", errmsg_raw);
-    }
-  }
-}
-
 }  // namespace
 
 TraceProcessorImpl::TraceProcessorImpl(const Config& cfg)
@@ -722,7 +711,16 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
       "window", storage, SqliteTable::TableType::kExplicitCreate, true);
 
   // Initalize the tables and views in the prelude.
-  InitializePreludeTablesViews(db);
+  engine_->InitializePerfettoTables();
+  for (const auto& file_to_sql : prelude::tables_views::kFileToSql) {
+    char* errmsg_raw = nullptr;
+    int err = sqlite3_exec(engine_->sqlite_engine()->db(), file_to_sql.sql,
+                           nullptr, nullptr, &errmsg_raw);
+    ScopedSqliteString errmsg(errmsg_raw);
+    if (err != SQLITE_OK) {
+      PERFETTO_FATAL("Failed to initialize prelude %s", errmsg_raw);
+    }
+  }
 
   // Register stdlib modules.
   auto stdlib_modules = GetStdlibModules();

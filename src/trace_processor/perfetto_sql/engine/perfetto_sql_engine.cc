@@ -72,8 +72,7 @@
 // * PerfettoSqlPreprocessor: this class is responsible for taking a chunk of
 //   SQL and breaking them into statements, while also expanding any macros
 //   which might be present inside.
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 namespace {
 
 void IncrementCountForStmt(const SqliteEngine::PreparedStatement& p_stmt,
@@ -855,5 +854,15 @@ const Table* PerfettoSqlEngine::GetStaticTableOrNull(
   return table_ptr ? *table_ptr : nullptr;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+void PerfettoSqlEngine::InitializePerfettoTables() {
+  char* errmsg_raw = nullptr;
+  int err =
+      sqlite3_exec(engine_->db(), "CREATE TABLE perfetto_tables(name STRING);",
+                   nullptr, nullptr, &errmsg_raw);
+  ScopedSqliteString errmsg(errmsg_raw);
+  if (err != SQLITE_OK) {
+    PERFETTO_FATAL("Failed to initialize perfetto_tables: %s", errmsg_raw);
+  }
+}
+
+}  // namespace perfetto::trace_processor
