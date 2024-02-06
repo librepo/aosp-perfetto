@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7aed8c71_a46c9644",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-06T10:25:02Z",
+      "side": 1,
+      "message": "You could do that but I really don\u0027t find the Nx memory cost to be a huge deal, it\u0027s totally fine (in the grand scheme of things, this is nothing).",
+      "parentUuid": "ce69f2f6_c73c4d34",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 75
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4079e891_0a9b6f4d",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
         "patchSetId": 22
