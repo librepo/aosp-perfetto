@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ce69f2f6_c73c4d34",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-06T09:59:05Z",
+      "side": 1,
+      "message": "Or can this be a shared_ptr\u003cvector\u003cThreadNamePriority\u003e\u003e? It\u0027s because this class is also one-instance-per-machine.",
+      "parentUuid": "0fef4f62_b5e3f758",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 75
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4079e891_0a9b6f4d",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
         "patchSetId": 22
