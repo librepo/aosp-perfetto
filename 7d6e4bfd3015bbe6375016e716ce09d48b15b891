@@ -69,6 +69,24 @@
       "parentUuid": "b4bc66fe_b10809f3",
       "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e6546e_a3394abf",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T14:24:04Z",
+      "side": 1,
+      "message": "Oh maybe for windows we need to return true on kInet then?\n\nHow do we go back to where we were before?\nYou are right on Windows we use TCP and handshake the shmem by generating a random unguessable string and sending it over the TCP socket, so both sides can map it.\n\nhow do we go back to that?",
+      "parentUuid": "11a347eb_8c9d6f51",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
