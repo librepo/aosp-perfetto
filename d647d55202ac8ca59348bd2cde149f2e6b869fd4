@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c37aa68b_fd780a92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T22:03:26Z",
+      "side": 1,
+      "message": "Daniele, PTAL. I did split the previous CL into two  to make it easier to review.",
+      "revId": "d647d55202ac8ca59348bd2cde149f2e6b869fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
