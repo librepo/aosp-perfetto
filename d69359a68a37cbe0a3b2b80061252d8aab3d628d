@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83c81d8_e99864cf",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T21:52:38Z",
+      "side": 1,
+      "message": "Ah you are right. this was done automatically in TracingServiceImpl but now won\u0027t happen anymore, because was tied to the kBugreportSessionId, which i\u0027m dismantling.\n\nAddressed separately in aosp/2953851 (which is a parent of this CL now)",
+      "parentUuid": "c3a09fbc_64b2c3cc",
+      "range": {
+        "startLine": 1687,
+        "startChar": 4,
+        "endLine": 1687,
+        "endChar": 24
+      },
+      "revId": "d69359a68a37cbe0a3b2b80061252d8aab3d628d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf4d9f95_96010e99",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-06T16:49:59Z",
       "side": 1,
       "message": "How are we waiting for the sessions to be done here?\n\nIIUC posting a task is not enough, because the task runner might be idle, waiting for `OnTraceData()`, right?",
+      "range": {
+        "startLine": 1694,
+        "startChar": 5,
+        "endLine": 1694,
+        "endChar": 32
+      },
+      "revId": "d69359a68a37cbe0a3b2b80061252d8aab3d628d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0bfba0d_41cec9f1",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1694,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T21:52:38Z",
+      "side": 1,
+      "message": "Added a comment. There are two nested task runners here, the task here is the whole \"main()\" invocation, which inside has mounts a task runner that takes control of execution until completion.",
+      "parentUuid": "bf4d9f95_96010e99",
       "range": {
         "startLine": 1694,
         "startChar": 5,

@@ -22,6 +22,30 @@
       },
       "revId": "94e1bc5cc8b14c159b7ec1d871c3cce15f751930",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9f9642a_ea9b8019",
+        "filename": "src/base/waitable_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T21:52:38Z",
+      "side": 1,
+      "message": "Nope, that\u0027s the beauty of int64. It doesn\u0027t overflow by incrementing it, for all practical purposes.\nEven if you increment notification every 1ns, it takes 584 years to overflow.\nIf I have to make the assumption that int64 can overflow by single increments, a bazilion places within our codebase need to be revised.",
+      "parentUuid": "83513b60_255fb0e5",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "94e1bc5cc8b14c159b7ec1d871c3cce15f751930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
