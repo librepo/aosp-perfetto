@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83513b60_255fb0e5",
+        "filename": "src/base/waitable_event.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-06T16:49:59Z",
+      "side": 1,
+      "message": "Nit:\n\n```\nif (notifications_ !\u003d std::numeric_limits\u003cuint64_t\u003e::max()) {\n  notifications_++;\n}\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 2,
+        "endLine": 32,
+        "endChar": 19
+      },
+      "revId": "94e1bc5cc8b14c159b7ec1d871c3cce15f751930",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
