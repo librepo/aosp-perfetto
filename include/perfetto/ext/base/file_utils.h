@@ -34,8 +34,10 @@ namespace base {
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 using FileOpenMode = int;
+constexpr char kDevNull[] = "NUL";
 #else
 using FileOpenMode = mode_t;
+constexpr char kDevNull[] = "/dev/null";
 #endif
 
 constexpr FileOpenMode kFileModeInvalid = static_cast<FileOpenMode>(-1);
