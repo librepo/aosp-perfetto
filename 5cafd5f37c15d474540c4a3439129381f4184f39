@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3fc602f_665c8f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-06T13:11:00Z",
+      "side": 1,
+      "message": "PTAL. Still waiting on CI, but I think this should do the trick.",
+      "revId": "5cafd5f37c15d474540c4a3439129381f4184f39",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
