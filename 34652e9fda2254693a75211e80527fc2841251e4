@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3e289aa_e0a1f91a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T22:06:23Z",
+      "side": 1,
+      "message": "Daniele, PTANL. I did split the previous CL into three, see chain here.",
+      "revId": "34652e9fda2254693a75211e80527fc2841251e4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
