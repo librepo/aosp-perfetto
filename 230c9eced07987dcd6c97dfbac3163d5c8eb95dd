@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f7e05dc_5088b0fa",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-06T01:09:40Z",
+      "side": 1,
+      "message": "Why is this being changed? This is very intentionally an std::vector becuase UniqueTids are dense from zero.",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 75
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4079e891_0a9b6f4d",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
         "patchSetId": 22
@@ -43,6 +66,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "02b71e23_fdf0970b",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-06T01:09:40Z",
+      "side": 1,
+      "message": "This approach of having multiple sorters is quite confusing IMO from a conceptual view-point. Is there no way to have only a single sorter and share it? Maybe only the main-machine ftrace events get their own queue for now and all other machines use the shared queue? It will hurt performance of secondary machines (something we can fix if needed) but at least won\u0027t make this code much more difficult to reason about.",
+      "range": {
+        "startLine": 111,
+        "startChar": 43,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "962ea093_4927f25f",
         "filename": "src/trace_processor/trace_processor_context.cc",
         "patchSetId": 22
@@ -54,6 +100,29 @@
       "writtenOn": "2024-02-05T09:55:50Z",
       "side": 1,
       "message": "This method is called on the \"primary context\" to create \"secondary\" contexts for remote machines. Currently only the storage and the trace token buffer are shared between different machines.",
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac90c6a_7abbf512",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-06T01:09:40Z",
+      "side": 1,
+      "message": "I don\u0027t think this is right place for this code to live: we should keep this in some side-struct which is shared between ProtoTraceReader and TraceSorter. Having it here just feels very confusing.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 65
+      },
       "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
