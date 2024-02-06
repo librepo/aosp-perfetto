@@ -87,6 +87,24 @@
       "parentUuid": "11a347eb_8c9d6f51",
       "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9143582f_07ef7837",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-06T14:39:10Z",
+      "side": 1,
+      "message": "Just return true for kInet on Windows to disable shmem-less ABI. If we need cross-machine tracing, which needs shmem-less ABI, we need more subtle decision (e.g. whether the IP address belongs to the local machine) and we can revisit when we need it.",
+      "parentUuid": "61e6546e_a3394abf",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
