@@ -105,6 +105,24 @@
       "parentUuid": "61e6546e_a3394abf",
       "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a575162_20a6fd28",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2024-02-06T16:37:28Z",
+      "side": 1,
+      "message": "For context on how you hit this error:\n\nI built traced.exe, perfetto.exe, libperfetto_c.dll, and a rust binary that uses libperfetto_c.dll. These are all built using the latest version of perfetto from aosp.  \n\nIf I run traced and the rust executable they run fine, until I connect a consumer by running perfetto.exe. At that point the rust executable crashes with the following assert:\n```\n[094.023] acing_muxer_impl.cc:211 Producer connected\n[094.026] acing_muxer_impl.cc:211 Producer connected\n[098.365] _ipc_client_impl.cc:359 PERFETTO_CHECK(!ipc_shared_memory)\n\n-----BEGIN PERFETTO PRE-CRASH LOG-----\n[094.023] acing_muxer_impl.cc:211 Producer connected\n[094.026] acing_muxer_impl.cc:211 Producer connected\n[098.365] _ipc_client_impl.cc:359 PERFETTO_CHECK(!ipc_shared_memory)\n\n-----END PERFETTO PRE-CRASH LOG-----\n```",
+      "parentUuid": "9143582f_07ef7837",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
