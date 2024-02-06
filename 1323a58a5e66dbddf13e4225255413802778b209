@@ -16,6 +16,23 @@
       "message": "Hey Daniele! I was hoping to have this new shared library target available via bazel, let me know if you see any issues with that.",
       "revId": "1323a58a5e66dbddf13e4225255413802778b209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80019453_ca4c9613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-06T17:39:41Z",
+      "side": 1,
+      "message": "Fantastic, thank you so much.\n\nI guess we should figure out:\n\n* If we should remove `linkstatic \u003d true` at some point.\n* How to build on linux with `-fvisibility\u003dhidden` (otherwise all symbols are exported)\n\nBut I guess this is a good first step!",
+      "revId": "1323a58a5e66dbddf13e4225255413802778b209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
