@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c00a8d8_21d56197",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2024-02-06T00:41:50Z",
+      "side": 1,
+      "message": "For more context, I get the following crash when I connect both a producer and a consumer without this fix:\n```\n[094.023] acing_muxer_impl.cc:211 Producer connected\n[094.026] acing_muxer_impl.cc:211 Producer connected\n[098.365] _ipc_client_impl.cc:359 PERFETTO_CHECK(!ipc_shared_memory)\n\n-----BEGIN PERFETTO PRE-CRASH LOG-----\n[094.023] acing_muxer_impl.cc:211 Producer connected\n[094.026] acing_muxer_impl.cc:211 Producer connected\n[098.365] _ipc_client_impl.cc:359 PERFETTO_CHECK(!ipc_shared_memory)\n\n-----END PERFETTO PRE-CRASH LOG-----\n```",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
