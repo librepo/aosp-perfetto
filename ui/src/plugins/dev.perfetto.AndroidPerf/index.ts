@@ -12,8 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {addDebugCounterTrack} from '../../frontend/debug_tracks';
 import {addDebugSliceTrack, Plugin, PluginContext, PluginContextTrace, PluginDescriptor} from '../../public';
 import {EngineProxy} from '../../trace_processor/engine';
+import {NUM, STR} from '../../trace_processor/query_result';
+
 
 class AndroidPerf implements Plugin {
   onActivate(_ctx: PluginContext): void {}
@@ -44,6 +47,29 @@ class AndroidPerf implements Plugin {
       sliceColumns,
     );
   }
+
+  async addInputEventChannelDebugTrack(
+    engine: EngineProxy, processName: string,
+    eventChannel: string): Promise<void> {
+    await addDebugCounterTrack(
+      engine,
+      {
+        sqlSource: `
+SELECT dispatch_ts AS ts, dispatch_latency_dur/1e6 AS latency_ms
+FROM android_input_events
+WHERE event_channel = '${eventChannel}' AND process_name = '${processName}'
+UNION ALL
+SELECT receive_ts AS ts, 0 AS latency_ms
+FROM android_input_events
+WHERE event_channel = '${eventChannel}' AND process_name = '${processName}'
+                 `,
+        columns: ['ts', 'latency_ms'],
+      },
+      'event_channel: ' + processName + '->' + eventChannel,
+      {ts: 'ts', value: 'latency_ms'},
+    );
+  }
+
 
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     ctx.registerCommand({
@@ -161,6 +187,33 @@ class AndroidPerf implements Plugin {
         for (const reason of startReason) {
           await this.addAppProcessStartsDebugTrack(
             ctx.engine, reason, 'intent');
+        }
+      },
+    });
+
+    ctx.registerCommand({
+      id: 'dev.perfetto.AndroidPerf#InputEvents',
+      name: 'Add tracks: input event channels',
+      callback: async () => {
+        const result = await ctx.engine.query(`
+      include perfetto module android.input;
+      select
+       pid,
+        process_name AS processName,
+        event_channel AS eventChannel
+        from android_input_events
+        group by pid, event_channel order by process_name`);
+
+        const it = result.iter({
+          pid: NUM,
+          processName: STR,
+          eventChannel: STR,
+        });
+        for (; it.valid(); it.next()) {
+          const processName = it.processName;
+          const eventChannel = it.eventChannel;
+          await this.addInputEventChannelDebugTrack(
+            ctx.engine, processName, eventChannel);
         }
       },
     });
