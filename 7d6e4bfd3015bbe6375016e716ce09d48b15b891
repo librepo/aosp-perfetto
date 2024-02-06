@@ -33,6 +33,24 @@
       "message": "AFAIK AF_UNIX is supported on Windows and above should work unless Windows is using a combination of AF_INET/AF_INET6 and shmem?",
       "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4bc66fe_b10809f3",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-06T11:44:25Z",
+      "side": 1,
+      "message": "No actually AF_UNIX on Windows is full of lies, we don\u0027t support it at all\n\nfrom ipc/basic_types.h\n\n```\n// AF_UNIX on Windows is supported only on Windows 10 from build 17063.\n// Also it doesn\u0027t bring major advantages compared to a TCP socket.\n// See go/perfetto-win .\n```\n\nAlso even when supported, AF_UNIX on windows doesn\u0027t support FD passing.\nSo it\u0027s really a bad copy of a TCP socket, and we should just use TCP sockets.\n\nColin, can I ask you how did you hit the error? is it a build error on runtime error?\nif runtime what were you trying to do?",
+      "parentUuid": "e38b4ce8_13d51ca5",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
