@@ -95,6 +95,12 @@ class RowMap {
     inline bool Contains(uint32_t val) const {
       return val >= start && val < end;
     }
+    inline Range MoveRight(uint32_t dist) const {
+      return Range(start + dist, end + dist);
+    }
+    inline Range MoveLeft(uint32_t dist) const {
+      return Range(start - dist, end - dist);
+    }
   };
 
   // Allows efficient iteration over the rows of a RowMap.
@@ -488,6 +494,10 @@ class RowMap {
   const std::vector<uint32_t>* GetIfIndexVector() const {
     return std::get_if<IndexVector>(&data_);
   }
+
+  // Returns the data in RowMap Range, nullptr if RowMap is in a different
+  // mode.
+  const Range* GetIfIRange() const { return std::get_if<Range>(&data_); }
 
   // Returns the iterator over the rows in this RowMap.
   Iterator IterateRows() const { return Iterator(this); }
