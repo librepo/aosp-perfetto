@@ -313,7 +313,7 @@ class TracingServiceImpl : public TracingService {
   void FlushAndDisableTracing(TracingSessionID);
   void FlushAndCloneSession(ConsumerEndpointImpl*,
                             TracingSessionID,
-                            bool skip_filter);
+                            ConsumerEndpoint::CloneSessionArgs);
 
   // Starts reading the internal tracing buffers from the tracing session `tsid`
   // and sends them to `*consumer` (which must be != nullptr).

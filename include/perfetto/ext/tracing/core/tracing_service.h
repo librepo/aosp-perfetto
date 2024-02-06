@@ -197,6 +197,7 @@ class PERFETTO_EXPORT_COMPONENT ConsumerEndpoint {
   // TODO(primiano): make pure virtual after various 3way patches.
   struct CloneSessionArgs {
     bool skip_trace_filter = false;
+    bool for_bugreport = false;
   };
   virtual void CloneSession(TracingSessionID, CloneSessionArgs);
 

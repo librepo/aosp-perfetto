@@ -3633,13 +3633,20 @@ size_t TracingServiceImpl::PurgeExpiredAndCountTriggerInWindow(
   return trigger_count;
 }
 
-void TracingServiceImpl::FlushAndCloneSession(ConsumerEndpointImpl* consumer,
-                                              TracingSessionID tsid,
-                                              bool skip_filter) {
+void TracingServiceImpl::FlushAndCloneSession(
+    ConsumerEndpointImpl* consumer,
+    TracingSessionID tsid,
+    ConsumerEndpoint::CloneSessionArgs args) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
+  const bool skip_filter = args.skip_trace_filter;
   auto clone_target = FlushFlags::CloneTarget::kUnknown;
 
   if (tsid == kBugreportSessionId) {
+    // TODO(primiano): this code is only here to support the legacy protocol
+    // where we could clone only a single session using kBugreportSessionId.
+    // The newer perfetto --clone-all-for-bugreport issues individual clone
+    // requests on specific session IDs, setting explicilty
+    // `args.for_bugreport` and `args.skip_trace_filter`.
     PERFETTO_LOG("Looking for sessions for bugreport");
     TracingSession* session = FindTracingSessionWithMaxBugreportScore();
     if (!session) {
@@ -3649,7 +3656,10 @@ void TracingServiceImpl::FlushAndCloneSession(ConsumerEndpointImpl* consumer,
     }
     tsid = session->id;
     clone_target = FlushFlags::CloneTarget::kBugreport;
-    skip_filter = true;
+    args.skip_trace_filter = true;
+  }
+  if (args.for_bugreport) {
+    clone_target = FlushFlags::CloneTarget::kBugreport;
   }
 
   TracingSession* session = GetTracingSession(tsid);
@@ -4197,7 +4207,7 @@ void TracingServiceImpl::ConsumerEndpointImpl::CloneSession(
     CloneSessionArgs args) {
   PERFETTO_DCHECK_THREAD(thread_checker_);
   // FlushAndCloneSession will call OnSessionCloned after the async flush.
-  service_->FlushAndCloneSession(this, tsid, args.skip_trace_filter);
+  service_->FlushAndCloneSession(this, tsid, std::move(args));
 }
 
 ////////////////////////////////////////////////////////////////////////////////
