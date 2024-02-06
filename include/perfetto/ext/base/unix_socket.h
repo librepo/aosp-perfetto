@@ -84,7 +84,11 @@ SockFamily GetSockFamily(const char* addr);
 
 // Returns whether inter-process shared memory is supported for the socket.
 inline bool SockShmemSupported(SockFamily sock_family) {
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   return sock_family == SockFamily::kUnix;
+#else
+  return true;
+#endif
 }
 inline bool SockShmemSupported(const char* addr) {
   return SockShmemSupported(GetSockFamily(addr));
