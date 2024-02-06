@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "21e1101e_67fe1ebc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/services.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-02-06T12:28:20Z",
+      "side": 1,
+      "message": "Correct. Good idea!",
+      "parentUuid": "b3e44d7f_794aa34e",
+      "range": {
+        "startLine": 24,
+        "startChar": 14,
+        "endLine": 33,
+        "endChar": 17
+      },
+      "revId": "4891889c4e44dffcb1dd20cf2244e02c7f3b358b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a1be5ab_5f081068",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-05T19:01:23Z",
       "side": 1,
       "message": "nit: ancestor_slice",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 24
+      },
+      "revId": "4891889c4e44dffcb1dd20cf2244e02c7f3b358b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7200662_bd5c8037",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/services.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-02-06T12:28:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a1be5ab_5f081068",
       "range": {
         "startLine": 132,
         "startChar": 10,
