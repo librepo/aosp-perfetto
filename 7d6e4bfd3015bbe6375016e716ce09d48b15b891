@@ -141,6 +141,24 @@
       "parentUuid": "6a575162_20a6fd28",
       "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adbd9b7f_e770866d",
+        "filename": "include/perfetto/ext/base/unix_socket.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2024-02-06T18:24:06Z",
+      "side": 1,
+      "message": "Added, and updated commit message.",
+      "parentUuid": "b34d2681_55f8e5dc",
+      "revId": "7d6e4bfd3015bbe6375016e716ce09d48b15b891",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
