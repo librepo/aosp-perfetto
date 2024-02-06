@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3f8a6d60_7e054820",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-06T09:27:47Z",
+      "side": 1,
+      "message": "Having multiple machines breaks this assumption: imagine 2 machines are emitting trace packets concurrently, the trace processor can see interleaving trace packets emitted from both machines\n\nmachine 0: getting utid 0, 1, 2, 3, 4\nmachine 1: getting utid 5, 6, 7, 8, 9\nmachine 0: getting utid 10, 11, 12\n\nthread_name_priorities_ for machine 0: 0, 1, 2, 3, 4, 10, 11, 12\nthread_name_priorities_ for machine 1: 5, 6, 7, 8, 9\n\nThe vector will be sparse if we want to keep the assertion that the index of the element is \u003d\u003d utid. And this can be worse if machine 0 takes a lot of utids and then tp sees the first packet for machine 1.",
+      "parentUuid": "3f7e05dc_5088b0fa",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 75
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4079e891_0a9b6f4d",
         "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
         "patchSetId": 22
@@ -89,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8cbf2c63_c1195756",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-06T09:27:47Z",
+      "side": 1,
+      "message": "\u003e Is there no way to have only a single sorter and share it?\n\nThe problem is more than performance hit. The queue index also assumes different trace data types: the shared queue (idnex \u003d 0) is extracted by calling ParseTracePacket() and ftrace queues (index \u003e 0) is extracted by calling ParseFtracePacket() or ParseETWPacket() for Windows.\n\nIn a multi-machine tracing session, the trace sorter has 2 different parts:\n\n1. The states that still must be global across machines and should be shared: sorting_mode_, token_buffer_, alloc_id_for_extraction_, flushes_since_extraction_, append_max_ts_, latest_pushed_event_ts_.\n\n2. The states that are machine-local: context_ (which hosts the machine ID), parser_ (owned by the sorter, and also assumes machine ID through its context_).\n\nWhen a TraceReader or some ProtoImporterModule calls pushes some data to the sorter:\n```\ncontext_-\u003esorter-\u003ePushTracePacket()\n```\nthe machine ID is assumed in the context, whether when it\u0027s pushed (by the reader), the event staying in the queue (using multi-sorter), or being extracted and parsed (using sorter-owned parser_). We are taking this approach to avoid needing to pass machine ID in function calls, and I\u0027d like to keep only a small set of types machine-ID-aware.\n\nSo a cleaner approach is taking a further step like what this CL does for the token buffer by splitting 1 and 2 into separate types. What needs to be global goes to 1 and is referenced by 2 using shared_ptr\u003c\u003e. 2 keeps the context of the current machine.\n\n```\nTraceSorter --shared_ptr--\u003e TraceSorterShared (queues, bookkeeping)\nTraceSorter ------shared_ptr-----^\n(context, parser)\n```\n\nTraceSorterShared needs to remember which parser the queue is associated with so the Parse*() methods goes to the right instance of parser and the record is inserted with the right machine ID in the trace storage.",
+      "parentUuid": "02b71e23_fdf0970b",
+      "range": {
+        "startLine": 111,
+        "startChar": 43,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "962ea093_4927f25f",
         "filename": "src/trace_processor/trace_processor_context.cc",
         "patchSetId": 22
@@ -117,6 +165,30 @@
       "writtenOn": "2024-02-06T01:09:40Z",
       "side": 1,
       "message": "I don\u0027t think this is right place for this code to live: we should keep this in some side-struct which is shared between ProtoTraceReader and TraceSorter. Having it here just feels very confusing.",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 65
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e631649b_7b492cba",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-06T09:27:47Z",
+      "side": 1,
+      "message": "I will move it to another struct/class (e.g. MachineTracker or some similar named type) and have TraceProcessorContext refer to it if we\u0027ll need cross-reference (hopefully not).",
+      "parentUuid": "6ac90c6a_7abbf512",
       "range": {
         "startLine": 176,
         "startChar": 0,
