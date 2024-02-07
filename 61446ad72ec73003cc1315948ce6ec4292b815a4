@@ -56,6 +56,30 @@
       },
       "revId": "61446ad72ec73003cc1315948ce6ec4292b815a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78d8bd51_e89ba6ce",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-07T19:42:49Z",
+      "side": 1,
+      "message": "I\u0027m confident that it\u0027s fine to hide this data at import time. The suffix is basically immediately useless once you read the long name out of procfs. I don\u0027t expect anyone other than kernel devs to even be aware of it in the first place.",
+      "parentUuid": "c3fb1179_2adb4f9d",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 15
+      },
+      "revId": "61446ad72ec73003cc1315948ce6ec4292b815a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
