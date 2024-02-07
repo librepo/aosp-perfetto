@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16751d7_09e65b6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-07T14:24:12Z",
+      "side": 1,
+      "message": "This is a lot closer to what I was thinking thanks! I looked at the few areas of interest, will do a full in-depth review once the outline looks good.",
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "047881eb_67c1aa79",
@@ -31,6 +48,52 @@
       "writtenOn": "2024-02-07T10:23:27Z",
       "side": 1,
       "message": "And also need to call free up secondary TraceProcessorContext instances.",
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10525459_b4466e91",
+        "filename": "src/trace_processor/types/machine_tracker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-07T14:24:12Z",
+      "side": 1,
+      "message": "We should share this logic with the existing code which fills in the context.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82b6c7b1_f04a611a",
+        "filename": "src/trace_processor/types/machine_tracker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-07T14:24:12Z",
+      "side": 1,
+      "message": "We should probably instead have two implementation of additional modules: one which is a noop included in minimal and one which includes everything. That way, you won\u0027t need the virtual indirection you have here.",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 0
+      },
       "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
