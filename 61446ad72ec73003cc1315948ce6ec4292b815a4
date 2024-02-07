@@ -16,6 +16,46 @@
       "message": "PTAL, it\u0027s not the cleanest code and I\u0027m abusing std::min(npos,x), but the damage is local so I feel it\u0027s ok.",
       "revId": "61446ad72ec73003cc1315948ce6ec4292b815a4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37bb9bfd_2ff9417c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-07T19:29:56Z",
+      "side": 1,
+      "message": "LGTM % question.",
+      "revId": "61446ad72ec73003cc1315948ce6ec4292b815a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fb1179_2adb4f9d",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-07T19:29:56Z",
+      "side": 1,
+      "message": "Is this something we should do in trace processor or leave to a SQL function at query time? Basically, is there any reason why someone would want to know the transient name?",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 470,
+        "endChar": 15
+      },
+      "revId": "61446ad72ec73003cc1315948ce6ec4292b815a4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
