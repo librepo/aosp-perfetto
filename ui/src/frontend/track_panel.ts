@@ -313,6 +313,7 @@ interface TrackComponentAttrs {
   tags?: TrackTags;
   track?: Track;
   error?: Error | undefined;
+  revealOnCreate?: boolean;
 }
 
 class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
@@ -352,6 +353,10 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
       globals.scrollToTrackKey = undefined;
     }
     this.onupdate(vnode);
+
+    if (attrs.revealOnCreate) {
+      vnode.dom.scrollIntoView();
+    }
   }
 
   onupdate(vnode: m.VnodeDOM<TrackComponentAttrs>) {
@@ -391,6 +396,7 @@ interface TrackPanelAttrs {
   title: string;
   tags?: TrackTags;
   trackFSM?: TrackCacheEntry;
+  revealOnCreate?: boolean;
 }
 
 export class TrackPanel implements Panel {
@@ -428,12 +434,14 @@ export class TrackPanel implements Panel {
         tags: attrs.tags,
         track: attrs.trackFSM.track,
         error: attrs.trackFSM.getError(),
+        revealOnCreate: attrs.revealOnCreate,
       });
     } else {
       return m(TrackComponent, {
         key: attrs.key,
         trackKey: attrs.trackKey,
         title: attrs.title,
+        revealOnCreate: attrs.revealOnCreate,
       });
     }
   }
