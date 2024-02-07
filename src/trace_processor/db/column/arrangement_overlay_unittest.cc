@@ -36,7 +36,7 @@ TEST(ArrangementOverlay, SearchAll) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   auto fake = FakeStorage::SearchAll(5);
   ArrangementOverlay storage(&arrangement, false);
-  auto queriable = storage.MakeQueryable(fake->MakeQueryable());
+  auto queriable = storage.MakeChain(fake->MakeChain());
 
   auto res = queriable->Search(FilterOp::kGe, SqlValue::Long(0u), Range(2, 4));
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(2u, 3u));
@@ -46,7 +46,7 @@ TEST(ArrangementOverlay, SearchNone) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   auto fake = FakeStorage::SearchNone(5);
   ArrangementOverlay storage(&arrangement, false);
-  auto queriable = storage.MakeQueryable(fake->MakeQueryable());
+  auto queriable = storage.MakeChain(fake->MakeChain());
 
   auto res = queriable->Search(FilterOp::kGe, SqlValue::Long(0u), Range(2, 4));
   ASSERT_THAT(utils::ToIndexVectorForTests(res), IsEmpty());
@@ -56,7 +56,7 @@ TEST(ArrangementOverlay, DISABLED_SearchLimited) {
   std::vector<uint32_t> arrangement{1, 1, 2, 2, 3, 3, 4, 4, 1, 1};
   auto fake = FakeStorage::SearchSubset(5, Range(4, 5));
   ArrangementOverlay storage(&arrangement, false);
-  auto queriable = storage.MakeQueryable(fake->MakeQueryable());
+  auto queriable = storage.MakeChain(fake->MakeChain());
 
   auto res = queriable->Search(FilterOp::kGe, SqlValue::Long(0u), Range(2, 7));
   ASSERT_THAT(utils::ToIndexVectorForTests(res), ElementsAre(6u));
@@ -67,7 +67,7 @@ TEST(ArrangementOverlay, SearchBitVector) {
   auto fake = FakeStorage::SearchSubset(
       5, BitVector({false, true, false, true, false}));
   ArrangementOverlay storage(&arrangement, false);
-  auto queriable = storage.MakeQueryable(fake->MakeQueryable());
+  auto queriable = storage.MakeChain(fake->MakeChain());
 
   // Table bv:
   // 1, 1, 0, 0, 1, 1, 0, 0, 1, 1
@@ -80,7 +80,7 @@ TEST(ArrangementOverlay, IndexSearch) {
   auto fake = FakeStorage::SearchSubset(
       5, BitVector({false, true, false, true, false}));
   ArrangementOverlay storage(&arrangement, false);
-  auto queriable = storage.MakeQueryable(fake->MakeQueryable());
+  auto queriable = storage.MakeChain(fake->MakeChain());
 
   std::vector<uint32_t> table_idx{7u, 1u, 3u};
   RangeOrBitVector res = queriable->IndexSearch(
@@ -96,7 +96,7 @@ TEST(ArrangementOverlay, OrderingSearch) {
   auto fake = FakeStorage::SearchSubset(
       5, BitVector({false, true, false, true, false}));
   ArrangementOverlay storage(&arrangement, true);
-  auto queriable = storage.MakeQueryable(fake->MakeQueryable());
+  auto queriable = storage.MakeChain(fake->MakeChain());
 
   RangeOrBitVector res =
       queriable->Search(FilterOp::kGe, SqlValue::Long(0u), Range(0, 5));

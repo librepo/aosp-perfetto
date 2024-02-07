@@ -29,7 +29,7 @@
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column/arrangement_overlay.h"
-#include "src/trace_processor/db/column/data_node.h"
+#include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/fake_storage.h"
 #include "src/trace_processor/db/column/id_storage.h"
 #include "src/trace_processor/db/column/null_overlay.h"
@@ -55,11 +55,11 @@ using SelectorOverlay = column::SelectorOverlay;
 TEST(QueryExecutor, OnlyStorageRange) {
   std::vector<int64_t> storage_data{1, 2, 3, 4, 5};
   column::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
-  RowMap rm(0, queryable->size());
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  RowMap rm(0, chain->size());
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 3u);
   ASSERT_EQ(rm.Get(0), 2u);
@@ -68,11 +68,11 @@ TEST(QueryExecutor, OnlyStorageRange) {
 TEST(QueryExecutor, OnlyStorageRangeIsNull) {
   std::vector<int64_t> storage_data{1, 2, 3, 4, 5};
   column::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
   RowMap rm(0, 5);
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 0u);
 }
@@ -84,11 +84,11 @@ TEST(QueryExecutor, OnlyStorageIndex) {
   std::transform(storage_data.begin(), storage_data.end(), storage_data.begin(),
                  [](int64_t n) { return n % 5; });
   column::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   Constraint c{0, FilterOp::kLt, SqlValue::Long(2)};
   RowMap rm(0, 10);
-  QueryExecutor::IndexedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 4u);
   ASSERT_EQ(rm.Get(0), 0u);
@@ -100,11 +100,11 @@ TEST(QueryExecutor, OnlyStorageIndex) {
 TEST(QueryExecutor, OnlyStorageIndexIsNull) {
   std::vector<int64_t> storage_data{1, 2, 3, 4, 5};
   column::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
   RowMap rm(0, 5);
-  QueryExecutor::IndexedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 0u);
 }
@@ -116,11 +116,11 @@ TEST(QueryExecutor, NullBounds) {
       &storage_data, ColumnType::kInt64);
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
   column::NullOverlay storage(&bv);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
   RowMap rm(0, 10);
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 2u);
   ASSERT_EQ(rm.Get(0), 4u);
@@ -135,11 +135,11 @@ TEST(QueryExecutor, NullRangeIsNull) {
 
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
   column::NullOverlay storage(&bv);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
-  RowMap rm(0, queryable->size());
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  RowMap rm(0, chain->size());
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 5u);
   ASSERT_EQ(rm.Get(0), 2u);
@@ -159,11 +159,11 @@ TEST(QueryExecutor, NullIndex) {
 
   BitVector bv{1, 1, 0, 1, 1, 0, 1, 0, 0, 1};
   column::NullOverlay storage(&bv);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(1)};
   RowMap rm(0, 10);
-  QueryExecutor::IndexedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 4u);
   ASSERT_EQ(rm.Get(0), 1u);
@@ -180,11 +180,11 @@ TEST(QueryExecutor, NullIndexIsNull) {
 
   BitVector bv{1, 1, 0, 1, 1, 0, 0, 0, 1, 0};
   column::NullOverlay storage(&bv);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
   RowMap rm(0, 10);
-  QueryExecutor::IndexedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_EQ(rm.size(), 5u);
   ASSERT_EQ(rm.Get(0), 2u);
@@ -202,11 +202,11 @@ TEST(QueryExecutor, SelectorOverlayBounds) {
 
   BitVector bv{1, 1, 0, 0, 1};
   SelectorOverlay storage(&bv);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kGt, SqlValue::Long(1)};
   RowMap rm(0, 3);
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_THAT(rm.GetAllIndices(), ElementsAre(2u));
 }
@@ -221,11 +221,11 @@ TEST(QueryExecutor, SelectorOverlayIndex) {
 
   BitVector bv{1, 1, 0, 1, 1, 0, 1, 0, 0, 1};
   SelectorOverlay storage(&bv);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(2)};
   RowMap rm(0, 6);
-  QueryExecutor::IndexedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_THAT(rm.GetAllIndices(), ElementsAre(2u, 3u, 5u));
 }
@@ -238,11 +238,11 @@ TEST(QueryExecutor, ArrangementOverlayBounds) {
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
   ArrangementOverlay storage(&arrangement, false);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
   RowMap rm(0, 5);
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_THAT(rm.GetAllIndices(), ElementsAre(0u, 4u));
 }
@@ -252,11 +252,11 @@ TEST(QueryExecutor, ArrangementOverlaySubsetInputRange) {
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
   ArrangementOverlay storage(&arrangement, false);
-  auto queryable = storage.MakeQueryable(fake->MakeQueryable());
+  auto chain = storage.MakeChain(fake->MakeChain());
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(0u)};
   RowMap rm(1, 3);
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_THAT(rm.GetAllIndices(), ElementsAre(2u));
 }
@@ -266,11 +266,11 @@ TEST(QueryExecutor, ArrangementOverlaySubsetInputBitvector) {
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
   ArrangementOverlay storage(&arrangement, false);
-  auto queryable = storage.MakeQueryable(fake->MakeQueryable());
+  auto chain = storage.MakeChain(fake->MakeChain());
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(0u)};
   RowMap rm(1, 3);
-  QueryExecutor::BoundedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::BoundedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_THAT(rm.GetAllIndices(), ElementsAre(2u));
 }
@@ -283,11 +283,11 @@ TEST(QueryExecutor, ArrangementOverlayIndex) {
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
   ArrangementOverlay storage(&arrangement, false);
-  auto queryable = storage.MakeQueryable(numeric->MakeQueryable());
+  auto chain = storage.MakeChain(numeric->MakeChain());
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
   RowMap rm(0, 5);
-  QueryExecutor::IndexedColumnFilterForTesting(c, *queryable, &rm);
+  QueryExecutor::IndexedColumnFilterForTesting(c, *chain, &rm);
 
   ASSERT_THAT(rm.GetAllIndices(), ElementsAre(0u, 4u));
 }
@@ -295,11 +295,11 @@ TEST(QueryExecutor, ArrangementOverlayIndex) {
 TEST(QueryExecutor, MismatchedTypeNullWithOtherOperations) {
   std::vector<int64_t> storage_data{0, 1, 2, 3, 0, 1, 2, 3};
   column::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue()};
-  QueryExecutor exec({queryable.get()}, 6);
+  QueryExecutor exec({chain.get()}, 6);
   RowMap res = exec.Filter({c});
 
   ASSERT_TRUE(res.empty());
@@ -319,12 +319,11 @@ TEST(QueryExecutor, SingleConstraintWithNullAndSelector) {
   // 0, NULL, 3, NULL, 1, 3
   BitVector selector_bv{1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0};
   SelectorOverlay storage(&selector_bv);
-  auto queryable =
-      storage.MakeQueryable(null->MakeQueryable(numeric->MakeQueryable()));
+  auto chain = storage.MakeChain(null->MakeChain(numeric->MakeChain()));
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue::Long(2)};
-  QueryExecutor exec({queryable.get()}, 6);
+  QueryExecutor exec({chain.get()}, 6);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 2u);
@@ -346,12 +345,11 @@ TEST(QueryExecutor, SingleConstraintWithNullAndArrangement) {
   // NULL, 3, NULL, NULL, 3, NULL
   std::vector<uint32_t> arrangement{2, 4, 6, 2, 4, 6};
   ArrangementOverlay storage(&arrangement, false);
-  auto queryable =
-      storage.MakeQueryable(null->MakeQueryable(numeric->MakeQueryable()));
+  auto chain = storage.MakeChain(null->MakeChain(numeric->MakeChain()));
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue::Long(1)};
-  QueryExecutor exec({queryable.get()}, 6);
+  QueryExecutor exec({chain.get()}, 6);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 2u);
@@ -373,12 +371,11 @@ TEST(QueryExecutor, IsNullWithSelector) {
   // 0, NULL, 3, NULL, 1, 3
   BitVector selector_bv{1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0};
   SelectorOverlay storage(&selector_bv);
-  auto queryable =
-      storage.MakeQueryable(null->MakeQueryable(numeric->MakeQueryable()));
+  auto chain = storage.MakeChain(null->MakeChain(numeric->MakeChain()));
 
   // Filter.
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
-  QueryExecutor exec({queryable.get()}, 6);
+  QueryExecutor exec({chain.get()}, 6);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 2u);
@@ -399,12 +396,11 @@ TEST(QueryExecutor, BinarySearch) {
   BitVector selector_bv{0, 1, 0, 1, 0, 1, 0, 1, 0, 1, 0, 1};
   SelectorOverlay storage(&selector_bv);
 
-  auto queryable =
-      storage.MakeQueryable(null->MakeQueryable(numeric->MakeQueryable()));
+  auto chain = storage.MakeChain(null->MakeChain(numeric->MakeChain()));
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue::Long(3)};
-  QueryExecutor exec({queryable.get()}, 6);
+  QueryExecutor exec({chain.get()}, 6);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 2u);
@@ -425,12 +421,11 @@ TEST(QueryExecutor, BinarySearchIsNull) {
   BitVector null_bv{0, 0, 0, 1, 1, 1, 1, 1, 1};
   column::NullOverlay storage(&null_bv);
 
-  auto queryable =
-      storage.MakeQueryable(selector->MakeQueryable(numeric->MakeQueryable()));
+  auto chain = storage.MakeChain(selector->MakeChain(numeric->MakeChain()));
 
   // Filter.
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
-  QueryExecutor exec({queryable.get()}, 9);
+  QueryExecutor exec({chain.get()}, 9);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 3u);
@@ -451,12 +446,11 @@ TEST(QueryExecutor, SetIdStorage) {
   BitVector null_bv{0, 1, 1, 0, 1, 1, 0, 1, 1, 0};
   column::NullOverlay storage(&null_bv);
 
-  auto queryable =
-      storage.MakeQueryable(selector->MakeQueryable(numeric->MakeQueryable()));
+  auto chain = storage.MakeChain(selector->MakeChain(numeric->MakeChain()));
 
   // Filter.
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
-  QueryExecutor exec({queryable.get()}, 10);
+  QueryExecutor exec({chain.get()}, 10);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 4u);
@@ -470,11 +464,11 @@ TEST(QueryExecutor, BinarySearchNotEq) {
   std::vector<int64_t> storage_data{0, 1, 2, 3, 4, 5, 6, 7, 8, 9};
   column::NumericStorage<int64_t> storage(&storage_data, ColumnType::kInt64,
                                           true);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kNe, SqlValue::Long(5)};
-  QueryExecutor exec({queryable.get()}, 10);
+  QueryExecutor exec({chain.get()}, 10);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 9u);
@@ -482,11 +476,11 @@ TEST(QueryExecutor, BinarySearchNotEq) {
 
 TEST(QueryExecutor, IdSearchIsNull) {
   IdStorage storage(5);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 0u);
@@ -494,11 +488,11 @@ TEST(QueryExecutor, IdSearchIsNull) {
 
 TEST(QueryExecutor, IdSearchIsNotNull) {
   IdStorage storage(5);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kIsNotNull, SqlValue()};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 5u);
@@ -506,11 +500,11 @@ TEST(QueryExecutor, IdSearchIsNotNull) {
 
 TEST(QueryExecutor, IdSearchNotEq) {
   IdStorage storage(5);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kNe, SqlValue::Long(3)};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 4u);
@@ -530,11 +524,11 @@ TEST(QueryExecutor, StringSearchIsNull) {
   // Final vec {"cheese", "pasta", "NULL", "pierogi", "fries"}.
   BitVector selector_bv{1, 1, 0, 1, 1, 0, 1};
   SelectorOverlay storage(&selector_bv);
-  auto queryable = storage.MakeQueryable(string->MakeQueryable());
+  auto chain = storage.MakeChain(string->MakeChain());
 
   // Filter.
   Constraint c{0, FilterOp::kIsNull, SqlValue()};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 1u);
@@ -554,11 +548,11 @@ TEST(QueryExecutor, StringSearchGtSorted) {
   // Final vec {"apple", "burger", "doughnut", "eggplant"}.
   BitVector selector_bv{1, 1, 0, 1, 1, 0};
   SelectorOverlay storage(&selector_bv);
-  auto queryable = storage.MakeQueryable(string->MakeQueryable());
+  auto chain = storage.MakeChain(string->MakeChain());
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue::String("camembert")};
-  QueryExecutor exec({queryable.get()}, 4);
+  QueryExecutor exec({chain.get()}, 4);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 2u);
@@ -578,11 +572,11 @@ TEST(QueryExecutor, StringSearchNeSorted) {
   // Final vec {"apple", "burger", "doughnut", "eggplant"}.
   BitVector selector_bv{1, 1, 0, 1, 1, 0};
   SelectorOverlay storage(&selector_bv);
-  auto queryable = storage.MakeQueryable(string->MakeQueryable());
+  auto chain = storage.MakeChain(string->MakeChain());
 
   // Filter.
   Constraint c{0, FilterOp::kNe, SqlValue::String("doughnut")};
-  QueryExecutor exec({queryable.get()}, 4);
+  QueryExecutor exec({chain.get()}, 4);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 3u);
@@ -591,11 +585,11 @@ TEST(QueryExecutor, StringSearchNeSorted) {
 
 TEST(QueryExecutor, MismatchedTypeIdWithString) {
   IdStorage storage(5);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue::String("cheese")};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 0u);
@@ -603,11 +597,11 @@ TEST(QueryExecutor, MismatchedTypeIdWithString) {
 
 TEST(QueryExecutor, MismatchedTypeIdWithDouble) {
   IdStorage storage(5);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue::Double(1.5)};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 3u);
@@ -616,11 +610,11 @@ TEST(QueryExecutor, MismatchedTypeIdWithDouble) {
 TEST(QueryExecutor, MismatchedTypeSetIdWithDouble) {
   std::vector<uint32_t> storage_data{0, 0, 0, 3, 3, 3, 6, 6, 6, 9, 9, 9};
   SetIdStorage storage(&storage_data);
-  auto queryable = storage.MakeQueryable();
+  auto chain = storage.MakeChain();
 
   // Filter.
   Constraint c{0, FilterOp::kGe, SqlValue::Double(1.5)};
-  QueryExecutor exec({queryable.get()}, queryable->size());
+  QueryExecutor exec({chain.get()}, chain->size());
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 9u);
@@ -641,11 +635,11 @@ TEST(QueryExecutor, StringBinarySearchRegex) {
   // Final vec {"cheese", "pasta", "NULL", "pierogi", "fries"}.
   BitVector selector_bv{1, 1, 0, 1, 1, 0, 1};
   SelectorOverlay storage(&selector_bv);
-  auto queryable = storage.MakeQueryable(string->MakeQueryable());
+  auto chain = storage.MakeChain(string->MakeChain());
 
   // Filter.
   Constraint c{0, FilterOp::kRegex, SqlValue::String("p.*")};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 2u);
@@ -667,11 +661,11 @@ TEST(QueryExecutor, StringBinarySearchRegexWithNum) {
   // Final vec {"cheese", "pasta", "NULL", "pierogi", "fries"}.
   BitVector selector_bv{1, 1, 0, 1, 1, 0, 1};
   SelectorOverlay storage(&selector_bv);
-  auto queryable = storage.MakeQueryable(string->MakeQueryable());
+  auto chain = storage.MakeChain(string->MakeChain());
 
   // Filter.
   Constraint c{0, FilterOp::kRegex, SqlValue::Long(4)};
-  QueryExecutor exec({queryable.get()}, 5);
+  QueryExecutor exec({chain.get()}, 5);
   RowMap res = exec.Filter({c});
 
   ASSERT_EQ(res.size(), 0u);
