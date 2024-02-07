@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfcb82e4_98dfbca9",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-07T20:20:52Z",
+      "side": 1,
+      "message": "nit: use relative paths plz\n\nI just added a presubmit (aosp/2955152) to avoid this in future 😊",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ccf8ab3_773938bf",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-07T20:20:52Z",
+      "side": 1,
+      "message": "this should be `perfetto_unittest_source_set(\"unittests\") {`",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f28972f8_8b7a3fd5",
         "filename": "src/trace_redaction/trace_redactor.cc",
         "patchSetId": 8
@@ -14,6 +60,47 @@
       "writtenOn": "2024-02-05T18:46:58Z",
       "side": 1,
       "message": "Just an FYI: You can also switch to an iterator based loop without auto-increment:\n\n```\nfor (auto iter \u003d collectors.begin(); iter !\u003d collectors.end();) {\n  if (error) return;\n  if (kStop) {\n    iter \u003d iter.erase();  // erase and move to next\n  } else {\n    iter++;\n  }\n}\n```\n\nThen, `ran_collector` goes back to being `is_empty` check.",
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54d19571_cc5721b3",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-07T20:20:52Z",
+      "side": 1,
+      "message": "regardless of the how, why do you mangle the collector list here? it\u0027s not obvious to me. Isn\u0027t kStop \u003d\u003d stop processing ? Might be worth a comment",
+      "parentUuid": "f28972f8_8b7a3fd5",
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd761f48_a8ed7cd1",
+        "filename": "src/trace_redaction/trace_redactor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-07T20:20:52Z",
+      "side": 1,
+      "message": "note for the future: if you want to handle non-movable types (which are a pain to do properly) std::list\u003cX\u003e also works, as std::list only moves pointers around and never the objects inside (unlike vector).\n\nIt also emits less code and uses less memory (but is slower if you want to iterate through many elements) ;)\n\nBut fine to keep this as is for the sake of moving on",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 48
+      },
       "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
