@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "185cc250_670e7b6d",
+        "filename": "src/trace_processor/db/column/range_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-07T14:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b76fd1d2_21612b0c",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 66
+      },
+      "revId": "3dfbbdf6312175f0016318179d849c7a937f56fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d6c1dc7_e6c8d63a",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-06T15:29:57Z",
       "side": 1,
       "message": "Please avoid using BitVector::Range: this is a function I\u0027m trying to get rid of.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 37
+      },
+      "revId": "3dfbbdf6312175f0016318179d849c7a937f56fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944ef7a9_9e0ad1d2",
+        "filename": "src/trace_processor/db/column/range_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-07T14:25:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d6c1dc7_e6c8d63a",
       "range": {
         "startLine": 57,
         "startChar": 0,
