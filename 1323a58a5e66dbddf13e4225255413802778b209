@@ -50,6 +50,24 @@
       "message": "Is it ok to submit if the Perfetto CI failed but the presubmit passed? I don\u0027t think the build errors in the PerfettoCI are related to this change, but I\u0027m not 100% sure.",
       "revId": "1323a58a5e66dbddf13e4225255413802778b209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57a089fa_d13a733c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-07T10:43:37Z",
+      "side": 1,
+      "message": "Yes, we fixed that error yesterday, the CI was completely red.\n\nI\u0027d rebase this and retry.\n\nIn general it\u0027s ok to submit even if Perfetto CI says -1, there are some flakes in tests that are hard to fix.",
+      "parentUuid": "79687d73_c4756a97",
+      "revId": "1323a58a5e66dbddf13e4225255413802778b209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
