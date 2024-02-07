@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
+#include "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h"
 
 #include <math.h>
 
@@ -24,7 +24,7 @@
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/system_info_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
-#include "src/trace_processor/importers/ftrace/thread_state_tracker.h"
+#include "src/trace_processor/importers/common/thread_state_tracker.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/types/task_state.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -36,9 +36,8 @@
 namespace perfetto {
 namespace trace_processor {
 
-SchedEventTracker::SchedEventTracker(TraceProcessorContext* context)
-    : waker_utid_id_(context->storage->InternString("waker_utid")),
-      context_(context) {
+FtraceSchedEventTracker::FtraceSchedEventTracker(TraceProcessorContext* context)
+    : SchedEventTracker(context) {
   // pre-parse sched_switch
   auto* switch_descriptor = GetMessageDescriptorForId(
       protos::pbzero::FtraceEvent::kSchedSwitchFieldNumber);
@@ -66,73 +65,9 @@ SchedEventTracker::SchedEventTracker(TraceProcessorContext* context)
   pending_sched_per_cpu_.reserve(128);
 }
 
-SchedEventTracker::~SchedEventTracker() = default;
+FtraceSchedEventTracker::~FtraceSchedEventTracker() = default;
 
-void SchedEventTracker::PushSchedSwitch(uint32_t cpu,
-                                        int64_t ts,
-                                        uint32_t prev_pid,
-                                        base::StringView prev_comm,
-                                        int32_t prev_prio,
-                                        int64_t prev_state,
-                                        uint32_t next_pid,
-                                        base::StringView next_comm,
-                                        int32_t next_prio) {
-  // At this stage all events should be globally timestamp ordered.
-  if (ts < context_->event_tracker->max_timestamp()) {
-    PERFETTO_ELOG(
-        "sched_switch event out of order by %.4f ms, skipping",
-        static_cast<double>(context_->event_tracker->max_timestamp() - ts) /
-            1e6);
-    context_->storage->IncrementStats(stats::sched_switch_out_of_order);
-    return;
-  }
-  context_->event_tracker->UpdateMaxTimestamp(ts);
-
-  StringId next_comm_id = context_->storage->InternString(next_comm);
-  UniqueTid next_utid = context_->process_tracker->UpdateThreadName(
-      next_pid, next_comm_id, ThreadNamePriority::kFtrace);
-
-  // First use this data to close the previous slice.
-  bool prev_pid_match_prev_next_pid = false;
-  auto* pending_sched = PendingSchedByCPU(cpu);
-  uint32_t pending_slice_idx = pending_sched->pending_slice_storage_idx;
-  StringId prev_state_string_id = TaskStateToStringId(prev_state);
-  if (prev_state_string_id == kNullStringId) {
-    context_->storage->IncrementStats(stats::task_state_invalid);
-  }
-  if (pending_slice_idx < std::numeric_limits<uint32_t>::max()) {
-    prev_pid_match_prev_next_pid = prev_pid == pending_sched->last_pid;
-    if (PERFETTO_LIKELY(prev_pid_match_prev_next_pid)) {
-      ClosePendingSlice(pending_slice_idx, ts, prev_state_string_id);
-    } else {
-      // If the pids are not consistent, make a note of this.
-      context_->storage->IncrementStats(stats::mismatched_sched_switch_tids);
-    }
-  }
-
-  // We have to intern prev_comm again because our assumption that
-  // this event's |prev_comm| == previous event's |next_comm| does not hold
-  // if the thread changed its name while scheduled.
-  StringId prev_comm_id = context_->storage->InternString(prev_comm);
-  UniqueTid prev_utid = context_->process_tracker->UpdateThreadName(
-      prev_pid, prev_comm_id, ThreadNamePriority::kFtrace);
-
-  auto new_slice_idx = AddRawEventAndStartSlice(
-      cpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
-      next_utid, next_pid, next_comm_id, next_prio);
-
-  // Finally, update the info for the next sched switch on this CPU.
-  pending_sched->pending_slice_storage_idx = new_slice_idx;
-  pending_sched->last_pid = next_pid;
-  pending_sched->last_utid = next_utid;
-  pending_sched->last_prio = next_prio;
-
-  // Update the ThreadState table.
-  ThreadStateTracker::GetOrCreate(context_)->PushSchedSwitchEvent(
-      ts, cpu, prev_utid, prev_state_string_id, next_utid);
-}
-
-void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
+void FtraceSchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
                                                int64_t ts,
                                                int64_t prev_state,
                                                uint32_t next_pid,
@@ -192,7 +127,7 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
       context_->storage->thread_table().name()[prev_utid].value_or(
           kNullStringId);
 
-  auto new_slice_idx = AddRawEventAndStartSlice(
+  auto new_slice_idx = AddEventAndStartSlice(
       cpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio, prev_state,
       next_utid, next_pid, next_comm_id, next_prio);
 
@@ -209,7 +144,7 @@ void SchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
 
 // Processes a sched_waking that was decoded from a compact representation,
 // adding to the raw and instants tables.
-void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
+void FtraceSchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
                                                int64_t ts,
                                                uint32_t wakee_pid,
                                                uint16_t target_cpu,
@@ -269,7 +204,7 @@ void SchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
 }
 
 PERFETTO_ALWAYS_INLINE
-uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
+uint32_t FtraceSchedEventTracker::AddEventAndStartSlice(uint32_t cpu,
                                                      int64_t ts,
                                                      UniqueTid prev_utid,
                                                      uint32_t prev_pid,
@@ -314,33 +249,6 @@ uint32_t SchedEventTracker::AddRawEventAndStartSlice(uint32_t cpu,
       {ts, /* duration */ -1, cpu, next_utid, kNullStringId, next_prio});
   SchedId sched_id = row_and_id.id;
   return *sched->id().IndexOf(sched_id);
-}
-
-StringId SchedEventTracker::TaskStateToStringId(int64_t task_state_int) {
-  using ftrace_utils::TaskState;
-
-  std::optional<VersionNumber> kernel_version =
-      SystemInfoTracker::GetOrCreate(context_)->GetKernelVersion();
-  TaskState task_state = TaskState::FromRawPrevState(
-      static_cast<uint16_t>(task_state_int), kernel_version);
-  return task_state.is_valid()
-             ? context_->storage->InternString(task_state.ToString().data())
-             : kNullStringId;
-}
-
-PERFETTO_ALWAYS_INLINE
-void SchedEventTracker::ClosePendingSlice(uint32_t pending_slice_idx,
-                                          int64_t ts,
-                                          StringId prev_state) {
-  auto* slices = context_->storage->mutable_sched_slice_table();
-
-  int64_t duration = ts - slices->ts()[pending_slice_idx];
-  slices->mutable_dur()->Set(pending_slice_idx, duration);
-
-  // We store the state as a uint16 as we only consider values up to 2048
-  // when unpacking the information inside; this allows savings of 48 bits
-  // per slice.
-  slices->mutable_end_state()->Set(pending_slice_idx, prev_state);
 }
 
 }  // namespace trace_processor
