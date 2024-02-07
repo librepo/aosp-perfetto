@@ -242,6 +242,7 @@ source_set("unittests") {
   testonly = true
   sources = [
     "active_chrome_processes_tracker_unittest.cc",
+    "ftrace_proto_trace_parser_unittest.cc",
     "heap_graph_tracker_unittest.cc",
     "heap_profile_tracker_unittest.cc",
     "network_trace_module_unittest.cc",
