@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc604e88_cc3e6161",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-07T10:23:27Z",
+      "side": 1,
+      "message": "Main update: use shared TraceSorter",
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "047881eb_67c1aa79",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-07T10:23:27Z",
+      "side": 1,
+      "message": "And also need to call free up secondary TraceProcessorContext instances.",
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

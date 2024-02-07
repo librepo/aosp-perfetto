@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b286efd0_0231290c",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-07T10:23:27Z",
+      "side": 0,
+      "message": "Should find a way to share the code with SetPidZeroIsUpidZeroIdleProcess() and StartNewThread()",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "d7fe3b71a4eaeac158e52c307e97ec56d66d3b9e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

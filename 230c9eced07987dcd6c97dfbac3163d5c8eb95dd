@@ -137,6 +137,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e9e72a2_9cf447ec",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-07T10:23:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aed8c71_a46c9644",
+      "range": {
+        "startLine": 237,
+        "startChar": 0,
+        "endLine": 237,
+        "endChar": 75
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4079e891_0a9b6f4d",
@@ -231,6 +255,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6e367c2_094847b1",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-07T10:23:27Z",
+      "side": 1,
+      "message": "Updated to share the sorter in the latest revision.",
+      "parentUuid": "f2fc3e82_1cfc9fe9",
+      "range": {
+        "startLine": 111,
+        "startChar": 43,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962ea093_4927f25f",
@@ -285,6 +333,30 @@
       "side": 1,
       "message": "I will move it to another struct/class (e.g. MachineTracker or some similar named type) and have TraceProcessorContext refer to it if we\u0027ll need cross-reference (hopefully not).",
       "parentUuid": "6ac90c6a_7abbf512",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 65
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9910309_282352fb",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-07T10:23:27Z",
+      "side": 1,
+      "message": "Moved to machine_tracker.h in the latest revision. May not be a good place to hold these but moved these out of the TraceProcessorContext.",
+      "parentUuid": "e631649b_7b492cba",
       "range": {
         "startLine": 176,
         "startChar": 0,
