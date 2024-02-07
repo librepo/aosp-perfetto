@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c620a3_7bd036bc",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-07T21:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfcb82e4_98dfbca9",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 10
+      },
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ccf8ab3_773938bf",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-07T20:20:52Z",
       "side": 1,
       "message": "this should be `perfetto_unittest_source_set(\"unittests\") {`",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 10
+      },
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e646e2f_7ca7d154",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 8
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-07T21:25:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ccf8ab3_773938bf",
       "range": {
         "startLine": 45,
         "startChar": 0,
@@ -84,6 +132,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a369cbf_d16df3f9",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-07T21:25:51Z",
+      "side": 1,
+      "message": "I think the name `kStop` is causing some confusion.\n\nIf a collector sees an unrecoverable error, it will return `Status::ErrStatus`. If the collector has completed its work (e.g. its found the package its looking for), it needs to tell the driver \"please don\u0027t invoke me again\". `kStop` is for the second case. It should not stop all collectors, just the one.\n\nCollectors, like the other primitives, are meant to be stateless. So having an \"active\" flag would go against that goal. This is why I\u0027ve always been doing it via the collector list.",
+      "parentUuid": "54d19571_cc5721b3",
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd761f48_a8ed7cd1",
         "filename": "src/trace_redaction/trace_redactor.h",
         "patchSetId": 8
@@ -95,6 +161,30 @@
       "writtenOn": "2024-02-07T20:20:52Z",
       "side": 1,
       "message": "note for the future: if you want to handle non-movable types (which are a pain to do properly) std::list\u003cX\u003e also works, as std::list only moves pointers around and never the objects inside (unlike vector).\n\nIt also emits less code and uses less memory (but is slower if you want to iterate through many elements) ;)\n\nBut fine to keep this as is for the sake of moving on",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a5e35a5_ff664e38",
+        "filename": "src/trace_redaction/trace_redactor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-07T21:25:51Z",
+      "side": 1,
+      "message": "I\u0027ll more into `std::list`, I am not use to it.\n\nIn this case specifically, we need pointers in order for the virtual functions to work properly. Or is there another way to handle that?",
+      "parentUuid": "cd761f48_a8ed7cd1",
       "range": {
         "startLine": 98,
         "startChar": 2,
