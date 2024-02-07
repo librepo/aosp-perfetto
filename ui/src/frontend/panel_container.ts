@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Trash} from '../base/disposable';
-import {getScrollbarWidth} from '../base/dom_utils';
+import {findRef, getScrollbarWidth} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {time} from '../base/time';
@@ -71,6 +71,7 @@ export interface Attrs {
   panels: PanelOrGroup[];
   doesScroll: boolean;
   kind: 'TRACKS'|'OVERVIEW';
+  className?: string;
 }
 
 interface PanelInfo {
@@ -112,6 +113,9 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private ctx?: CanvasRenderingContext2D;
 
   private trash: Trash;
+
+  private readonly SCROLL_LIMITER_REF = 'scroll-limiter';
+  private readonly PANELS_REF = 'panels';
 
   get canvasOverdrawFactor() {
     return this.attrs.doesScroll ? SCROLLING_CANVAS_OVERDRAW_FACTOR : 1;
@@ -203,40 +207,44 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
 
   oncreate({dom}: m.CVnodeDOM<Attrs>) {
     // Save the canvas context in the state.
-    const canvas = dom.querySelector('.main-canvas') as HTMLCanvasElement;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) {
-      throw Error('Cannot create canvas context');
-    }
-    this.ctx = ctx;
-
-    this.readParentSizeFromDom(dom);
-    this.readPanelHeightsFromDom(dom);
-
-    this.updateCanvasDimensions();
-    this.repositionCanvas();
-
-    this.trash.add(new SimpleResizeObserver(dom, () => {
-      const parentSizeChanged = this.readParentSizeFromDom(dom);
-      if (parentSizeChanged) {
-        this.updateCanvasDimensions();
-        this.repositionCanvas();
-        this.redrawCanvas();
+    const canvas = dom.querySelector('.main-canvas');
+    if (canvas && canvas instanceof HTMLCanvasElement) {
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        throw Error('Cannot create canvas context');
       }
-    }));
+      this.ctx = ctx;
 
-    // TODO(dproy): Handle change in doesScroll attribute.
-    if (this.attrs.doesScroll) {
-      const parentOnScroll = () => {
-        this.scrollTop = dom.parentElement!.scrollTop;
-        this.repositionCanvas();
-        raf.scheduleRedraw();
-      };
-      dom.parentElement!.addEventListener(
-        'scroll', parentOnScroll, {passive: true});
-      this.trash.addCallback(() => {
-        dom.parentElement!.removeEventListener('scroll', parentOnScroll);
-      });
+      this.readParentSizeFromDom(dom);
+      this.readPanelHeightsFromDom(dom);
+
+      this.updateCanvasDimensions();
+      this.repositionCanvas();
+
+      const scrollLimiter = assertExists(findRef(dom, this.SCROLL_LIMITER_REF));
+
+      this.trash.add(new SimpleResizeObserver(scrollLimiter, () => {
+        const parentSizeChanged = this.readParentSizeFromDom(dom);
+        if (parentSizeChanged) {
+          this.updateCanvasDimensions();
+          this.repositionCanvas();
+          this.redrawCanvas();
+        }
+      }));
+
+      // TODO(dproy): Handle change in doesScroll attribute.
+      if (this.attrs.doesScroll) {
+        const parentOnScroll = () => {
+          this.scrollTop = dom.scrollTop;
+          this.repositionCanvas();
+          raf.scheduleRedraw();
+        };
+        dom.addEventListener(
+          'scroll', parentOnScroll, {passive: true});
+        this.trash.addCallback(() => {
+          dom.removeEventListener('scroll', parentOnScroll);
+        });
+      }
     }
   }
 
@@ -279,13 +287,17 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     const children = attrs.panels.map(
       (panel, index) => this.renderTree(panel, `track-tree-${index}`));
 
-    return [
-      m(
-        '.scroll-limiter',
-        m('canvas.main-canvas'),
+    return m('.panel-container',
+      {
+        className: attrs.className,
+      },
+      m('.panels', {ref: this.PANELS_REF},
+        m('.scroll-limiter', {ref: this.SCROLL_LIMITER_REF},
+          m('canvas.main-canvas'),
+        ),
+        children,
       ),
-      m('.panels', children),
-    ];
+    );
   }
 
   onupdate({dom}: m.CVnodeDOM<Attrs>) {
@@ -305,33 +317,38 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   }
 
   private updateCanvasDimensions() {
-    this.canvasHeight = Math.floor(
-      this.attrs.doesScroll ? this.parentHeight * this.canvasOverdrawFactor :
-        this.totalPanelHeight);
-    const ctx = assertExists(this.ctx);
-    const canvas = assertExists(ctx.canvas);
-    canvas.style.height = `${this.canvasHeight}px`;
+    this.canvasHeight = Math.floor(this.attrs.doesScroll ?
+      this.parentHeight * this.canvasOverdrawFactor :
+      this.totalPanelHeight);
 
-    // If're we're non-scrolling canvas and the scroll-limiter should always
-    // have the same height. Enforce this by explicitly setting the height.
-    if (!this.attrs.doesScroll) {
-      const scrollLimiter = canvas.parentElement;
-      if (scrollLimiter) {
-        scrollLimiter.style.height = `${this.canvasHeight}px`;
+    if (this.ctx) {
+      const ctx = this.ctx;
+      const canvas = ctx.canvas;
+      canvas.style.height = `${this.canvasHeight}px`;
+
+      // If're we're non-scrolling canvas and the scroll-limiter should always
+      // have the same height. Enforce this by explicitly setting the height.
+      if (!this.attrs.doesScroll) {
+        const scrollLimiter = canvas.parentElement;
+        if (scrollLimiter) {
+          scrollLimiter.style.height = `${this.canvasHeight}px`;
+        }
       }
-    }
 
-    const dpr = window.devicePixelRatio;
-    ctx.canvas.width = this.parentWidth * dpr;
-    ctx.canvas.height = this.canvasHeight * dpr;
-    ctx.scale(dpr, dpr);
+      const dpr = window.devicePixelRatio;
+      ctx.canvas.width = this.parentWidth * dpr;
+      ctx.canvas.height = this.canvasHeight * dpr;
+      ctx.scale(dpr, dpr);
+    }
   }
 
   private repositionCanvas() {
-    const canvas = assertExists(assertExists(this.ctx).canvas);
-    const canvasYStart =
-        Math.floor(this.scrollTop - this.getCanvasOverdrawHeightPerSide());
-    canvas.style.transform = `translateY(${canvasYStart}px)`;
+    if (this.ctx) {
+      const canvas = this.ctx.canvas;
+      const canvasYStart =
+          Math.floor(this.scrollTop - this.getCanvasOverdrawHeightPerSide());
+      canvas.style.transform = `translateY(${canvasYStart}px)`;
+    }
   }
 
   // Reads dimensions of parent node. Returns true if read dimensions are
@@ -339,7 +356,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   private readParentSizeFromDom(dom: Element): boolean {
     const oldWidth = this.parentWidth;
     const oldHeight = this.parentHeight;
-    const clientRect = assertExists(dom.parentElement).getBoundingClientRect();
+    const clientRect = dom.getBoundingClientRect();
     // On non-MacOS if there is a solid scroll bar it can cover important
     // pixels, reduce the size of the canvas so it doesn't overlap with
     // the scroll bar.
@@ -354,11 +371,13 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     const prevHeight = this.totalPanelHeight;
     this.panelInfos = [];
     this.totalPanelHeight = 0;
-    const domRect = dom.getBoundingClientRect();
+
+    const panels = assertExists(findRef(dom, this.PANELS_REF));
+    const domRect = panels.getBoundingClientRect();
     this.panelContainerTop = domRect.y;
     this.panelContainerHeight = domRect.height;
 
-    dom.parentElement!.querySelectorAll('.panel').forEach((panelElement) => {
+    dom.querySelectorAll('.panel').forEach((panelElement) => {
       const key = assertExists(panelElement.getAttribute('data-key'));
       const panel = assertExists(this.panelByKey.get(key));
 
