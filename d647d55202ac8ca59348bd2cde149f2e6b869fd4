@@ -16,6 +16,52 @@
       "message": "Daniele, PTAL. I did split the previous CL into two  to make it easier to review.",
       "revId": "d647d55202ac8ca59348bd2cde149f2e6b869fd4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbcbdf8a_c4391bee",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-07T10:32:56Z",
+      "side": 1,
+      "message": "Also `inline`, perfetto CI is complaining (https://abseil.io/tips/140)\n```suggestion\ninline constexpr char kDevNull[] \u003d \"NUL\";\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "d647d55202ac8ca59348bd2cde149f2e6b869fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a354789_822f03c5",
+        "filename": "include/perfetto/ext/base/file_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-07T10:32:56Z",
+      "side": 1,
+      "message": "Also `inline`, perfetto CI is complaining (https://abseil.io/tips/140)\n```suggestion\ninline constexpr char kDevNull[] \u003d \"/dev/null\";\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "d647d55202ac8ca59348bd2cde149f2e6b869fd4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
