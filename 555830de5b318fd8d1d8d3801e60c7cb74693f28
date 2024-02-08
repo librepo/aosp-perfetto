@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78bb352c_477ed64a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/counters/intervals.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-02-08T12:12:13Z",
+      "side": 1,
+      "message": "It seems a bit odd that this becomes a macro rather than a function, and requires rather more boilerplate to use.\n\nCould there at least also be a function kept for the common case where the counter-like table we are using is a regular counter?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 48
+      },
+      "revId": "555830de5b318fd8d1d8d3801e60c7cb74693f28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
