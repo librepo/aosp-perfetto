@@ -22,6 +22,30 @@
       },
       "revId": "555830de5b318fd8d1d8d3801e60c7cb74693f28",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f58669f_5c5aff2f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/counters/intervals.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T12:48:28Z",
+      "side": 1,
+      "message": "Re, the common case: So I would argue the way you\u0027re writing the counter queries is really a rare case of how I expect people to use this function. It\u0027ll be much more common that you will filter on process/thread as well which is why I converted this to be a macro.\n\nI also think structuring the macro like this allows for pre-materialization of the input table, potentially speeding up operations in an easy way. Especially when it comes to lags/leads, it can often be useful to pre-materialize for performance reasons.",
+      "parentUuid": "78bb352c_477ed64a",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 48
+      },
+      "revId": "555830de5b318fd8d1d8d3801e60c7cb74693f28",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
