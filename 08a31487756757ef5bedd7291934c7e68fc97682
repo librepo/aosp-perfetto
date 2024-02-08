@@ -150,6 +150,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2f502baf_bafb4911",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "`kStop` is definitely a point of confusion, I\u0027d try to use a name which better indicates that it only affects this collector.",
+      "parentUuid": "7a369cbf_d16df3f9",
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd761f48_a8ed7cd1",
         "filename": "src/trace_redaction/trace_redactor.h",
         "patchSetId": 8
@@ -185,6 +203,30 @@
       "side": 1,
       "message": "I\u0027ll more into `std::list`, I am not use to it.\n\nIn this case specifically, we need pointers in order for the virtual functions to work properly. Or is there another way to handle that?",
       "parentUuid": "cd761f48_a8ed7cd1",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca14ed6_3d7e03f7",
+        "filename": "src/trace_redaction/trace_redactor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "Yeah std::list will not help you with virtual functions, you should continue doing what you are doing now.",
+      "parentUuid": "3a5e35a5_ff664e38",
       "range": {
         "startLine": 98,
         "startChar": 2,

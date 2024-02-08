@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53f0225e_86f4a8a0",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "nit: no const",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "921300cb_d2c7c8be",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "You don\u0027t need this, if there are no entries, we\u0027ll simply fall through the below loop.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86192205_d389b1a6",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "nit:\n```\nPackagesList::PackageInfo::Decoder pkg_info(*pkg_it)\n```",
+      "range": {
+        "startLine": 54,
+        "startChar": 69,
+        "endLine": 55,
+        "endChar": 80
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c899ce9b_b625994f",
+        "filename": "src/trace_redaction/find_package_uid_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "nit: here and below: capitalize the first letter of all C++ functions.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94ab7095_1995efc2",
+        "filename": "src/trace_redaction/find_package_uid_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "Please use https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/base/test/status_matchers.h;l\u003d49?q\u003dASSERT_OK_AND_ASSIGN%20f:perfetto",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef82f641_f3c4cb42",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "nit: here and below: no const for non-reference types.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "691802c3_6f9b3fe8",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-08T13:01:57Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer to call this `ContinueCollecion` and nest this under `CollectPrimitive` class",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
