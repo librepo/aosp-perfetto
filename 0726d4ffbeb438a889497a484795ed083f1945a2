@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b86cae_1224eac4",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "Unused",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 62
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5e6932a_23c06d6e",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "Remove if not use.\nI do like having AddStartSlice function though, perhaps we can split AddEventAndStartSlice and call both function individually.\n\n```\nSchedEventTracker::AddStartSlice(uint32_t cpu, int64_t ts,UniqueTid next_utid,int32_t next_prio);\n\nvirtual uint32_t SchedEventTracker::AddEvent(uint32_t cpu, ...)\n```\n\nFtraceSchedEventTracker::AddEvent() adds the event to ftrace event table, while ETW no-ops for now.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 4
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cdba3eb_df61292d",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75eee305_478c3958",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "These should be \"\u003d delete;\"",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1010a67_ae85efa4",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "I think this should be in protected",
+      "range": {
+        "startLine": 52,
+        "startChar": 19,
+        "endLine": 52,
+        "endChar": 40
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6896eb6f_17f59915",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "Let\u0027s put everything in protected, since the child class accesses PendingSchedInfo.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 63,
+        "endChar": 11
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa70403d_f8fff919",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "Looking at the code, these are used to fill ftrace event table, so let\u0027s move it doesn\u0027t to FtraceSchedEventTracker.",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 28
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3a34530_02845683",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "I don\u0027t see where this is used; let\u0027s remove it if possible.",
+      "range": {
+        "startLine": 103,
+        "startChar": 2,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc516c49_5c41ec88",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "This happens in parent, we can remove this.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 65,
+        "endChar": 38
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d13add6_19e93aa5",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-08T19:21:29Z",
+      "side": 1,
+      "message": "Let\u0027s move this into a new bool SchedEventTracker::UpdateEventTrackerTimestamp(\u0027sched_switch\u0027, sched_switch_out_of_order), and reuse in other functions.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "0726d4ffbeb438a889497a484795ed083f1945a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
