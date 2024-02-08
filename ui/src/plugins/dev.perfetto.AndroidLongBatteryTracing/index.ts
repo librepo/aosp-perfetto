@@ -1035,7 +1035,7 @@ class AndroidLongBatteryTracing implements Plugin {
       return [];
     }
 
-    const {groupId, groupActions} = this.addGroup('Device State', false);
+    const {groupId, groupActions} = this.addGroup('Device State');
 
     const query =
         (name: string, track: string): Promise<DeferredAction<{}>[]> =>
@@ -1341,7 +1341,7 @@ class AndroidLongBatteryTracing implements Plugin {
     ]);
   }
 
-  addGroup(groupName: string, collapsed = true):
+  addGroup(groupName: string):
       {groupId: string, groupActions: DeferredAction<{}>[]} {
     const summaryTrackKey = uuidv4();
     const groupUuid = uuidv4();
@@ -1360,7 +1360,7 @@ class AndroidLongBatteryTracing implements Plugin {
           summaryTrackKey,
           name: groupName,
           id: groupUuid,
-          collapsed,
+          collapsed: true,
         }),
       ],
     };
@@ -1428,6 +1428,17 @@ class AndroidLongBatteryTracing implements Plugin {
       if (globals.state.engine?.ready) {
         disposer.dispose();
         await this.addTracks(ctx);
+
+        // Open the 'Device State' group.
+        // Strictly this is incorrect, this runs for both:
+        // a. loading a trace from scratch and
+        // b. loading a permalink
+        // In the permalink case we should not be messing around with
+        // which groups are open/closed - however right now this is
+        // better than nothing.
+        ctx.timeline.expandGroupsByPredicate((ref) => {
+          return ref.displayName === 'Device State';
+        });
       }
     });
   }
