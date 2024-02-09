@@ -5266,10 +5266,9 @@ TEST_F(TracingServiceImplTest, CloneTransferFlush) {
     }
     EXPECT_THAT(actual_payloads, Contains("buf1_beforeflush"));
     EXPECT_THAT(actual_payloads, Contains("buf2_beforeflush"));
-    // Even though this packet was sent after producer1 acked the flush,
-    // producer2 had not acked the flush yet, so the buffer was still not
-    // cloned.
-    EXPECT_THAT(actual_payloads, Contains("buf1_afterflush"));
+    // This packet was sent after producer1 acked the flush. producer2 hadn't
+    // acked the flush yet, but producer2's buffer is on a separate flush group.
+    EXPECT_THAT(actual_payloads, Not(Contains("buf1_afterflush")));
     EXPECT_THAT(actual_payloads, Contains("buf2_afterflush"));
   }
 
