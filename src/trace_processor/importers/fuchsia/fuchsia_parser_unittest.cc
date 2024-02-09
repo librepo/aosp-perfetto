@@ -28,10 +28,10 @@
 #include "src/trace_processor/importers/common/flow_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/importers/common/sched_event_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
-#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
 #include "src/trace_processor/importers/proto/additional_modules.h"
 #include "src/trace_processor/importers/proto/default_modules.h"
 #include "src/trace_processor/importers/proto/proto_trace_parser.h"
@@ -97,6 +97,30 @@ class MockSchedEventTracker : public SchedEventTracker {
       : SchedEventTracker(context) {}
 
   MOCK_METHOD(void,
+              AddEvent,
+              (uint32_t cpu,
+               int64_t ts,
+               UniqueTid prev_utid,
+               uint32_t prev_pid,
+               StringId prev_comm_id,
+               int32_t prev_prio,
+               int64_t prev_state,
+               uint32_t next_pid,
+               StringId next_comm_id,
+               int32_t next_prio),
+              (override)
+
+  );
+
+  MOCK_METHOD(
+      uint32_t,
+      AddStartSlice,
+      (uint32_t cpu, int64_t ts, UniqueTid next_utid, int32_t next_prio),
+      (override)
+
+  );
+
+  MOCK_METHOD(void,
               PushSchedSwitch,
               (uint32_t cpu,
                int64_t timestamp,
@@ -106,8 +130,7 @@ class MockSchedEventTracker : public SchedEventTracker {
                int64_t prev_state,
                uint32_t next_pid,
                base::StringView next_comm,
-               int32_t next_prio),
-              (override));
+               int32_t next_prio));
 };
 
 class MockProcessTracker : public ProcessTracker {
