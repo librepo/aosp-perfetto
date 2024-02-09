@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "561f7f4f_647e9e03",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-09T12:49:02Z",
+      "side": 1,
+      "message": "Here and below: it was very confusing when I was writing code and constantly trying to figure out whether the class I was working with was the interface or implementation. Having Impl in the name makes the clear and given this is a private class, basically no one else needs to think about  this.",
+      "parentUuid": "397ef203_a021b5a9",
+      "range": {
+        "startLine": 44,
+        "startChar": 8,
+        "endLine": 44,
+        "endChar": 17
+      },
+      "revId": "b73df21fe2210fcba720b3c40a0ccba8e1f758c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bff5bf16_f909fbfb",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-08T11:48:56Z",
       "side": 1,
       "message": "It needs a good comment",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "b73df21fe2210fcba720b3c40a0ccba8e1f758c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8f85a5c_e0928e82",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-09T12:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bff5bf16_f909fbfb",
       "range": {
         "startLine": 35,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3025825_b54ebb80",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-09T12:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d87bf7_930c62fe",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 37
+      },
+      "revId": "b73df21fe2210fcba720b3c40a0ccba8e1f758c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53fd1bcf_3063982f",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-08T11:48:56Z",
       "side": 1,
       "message": "Comment, here and below. It\u0027s difficult enough to understand",
+      "range": {
+        "startLine": 132,
+        "startChar": 42,
+        "endLine": 132,
+        "endChar": 53
+      },
+      "revId": "b73df21fe2210fcba720b3c40a0ccba8e1f758c1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a420715_fb223097",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-09T12:49:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53fd1bcf_3063982f",
       "range": {
         "startLine": 132,
         "startChar": 42,
