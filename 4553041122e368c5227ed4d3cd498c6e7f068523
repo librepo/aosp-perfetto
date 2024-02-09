@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05996a85_828ba557",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-09T16:26:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2602e538_a749547a",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 60
+      },
+      "revId": "4553041122e368c5227ed4d3cd498c6e7f068523",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e532c5_7ba03b7a",
