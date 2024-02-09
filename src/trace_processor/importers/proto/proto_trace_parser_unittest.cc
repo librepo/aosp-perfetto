@@ -30,7 +30,7 @@
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
-#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
+#include "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h"
 #include "src/trace_processor/importers/proto/additional_modules.h"
 #include "src/trace_processor/importers/proto/default_modules.h"
 #include "src/trace_processor/importers/proto/proto_trace_parser.h"
@@ -106,10 +106,10 @@ MATCHER_P(DoubleEq, exp, "Double matcher that satisfies -Wfloat-equal") {
 }
 }  // namespace
 
-class MockSchedEventTracker : public SchedEventTracker {
+class MockSchedEventTracker : public FtraceSchedEventTracker {
  public:
   explicit MockSchedEventTracker(TraceProcessorContext* context)
-      : SchedEventTracker(context) {}
+      : FtraceSchedEventTracker(context) {}
 
   MOCK_METHOD(void,
               PushSchedSwitch,
@@ -121,6 +121,20 @@ class MockSchedEventTracker : public SchedEventTracker {
                int64_t prev_state,
                uint32_t next_pid,
                base::StringView next_comm,
+               int32_t next_prio),
+              (override));
+
+  MOCK_METHOD(void,
+              AddRawSchedSwitchEvent,
+              (uint32_t cpu,
+               int64_t ts,
+               UniqueTid prev_utid,
+               uint32_t prev_pid,
+               StringId prev_comm_id,
+               int32_t prev_prio,
+               int64_t prev_state,
+               uint32_t next_pid,
+               StringId next_comm_id,
                int32_t next_prio),
               (override));
 };
