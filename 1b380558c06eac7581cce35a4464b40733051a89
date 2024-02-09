@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9a88475_8f3d8a29",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1773,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-09T17:14:34Z",
+      "side": 1,
+      "message": "just `for (const auto\u0026 [producer_id, ds_inst]` in the loop above?",
+      "range": {
+        "startLine": 1772,
+        "startChar": 0,
+        "endLine": 1773,
+        "endChar": 48
+      },
+      "revId": "1b380558c06eac7581cce35a4464b40733051a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd1d45ce_60853d2f",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-09T17:14:34Z",
+      "side": 1,
+      "message": "nit: for cases like this you can remove the name, as it just adds noise in the header adding 0 useful content.",
+      "range": {
+        "startLine": 741,
+        "startChar": 10,
+        "endLine": 741,
+        "endChar": 31
+      },
+      "revId": "1b380558c06eac7581cce35a4464b40733051a89",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
