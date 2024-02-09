@@ -18,6 +18,8 @@
 
 #include <algorithm>
 #include <cstdint>
+#include <memory>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -25,10 +27,80 @@
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
+#include "src/trace_processor/db/column/arrangement_overlay.h"
+#include "src/trace_processor/db/column/data_layer.h"
+#include "src/trace_processor/db/column/dense_null_overlay.h"
+#include "src/trace_processor/db/column/dummy_storage.h"
+#include "src/trace_processor/db/column/id_storage.h"
+#include "src/trace_processor/db/column/null_overlay.h"
+#include "src/trace_processor/db/column/numeric_storage.h"
+#include "src/trace_processor/db/column/range_overlay.h"
+#include "src/trace_processor/db/column/selector_overlay.h"
+#include "src/trace_processor/db/column/set_id_storage.h"
+#include "src/trace_processor/db/column/string_storage.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
 
 namespace perfetto::trace_processor {
+
+namespace {
+
+std::unique_ptr<column::DataLayer> GetLayerForColumn(const ColumnLegacy& col,
+                                                     uint32_t row_count,
+                                                     StringPool* pool) {
+  if (col.IsSetId()) {
+    if (col.IsNullable()) {
+      return std::make_unique<column::SetIdStorage>(
+          &col.storage<std::optional<uint32_t>>().non_null_vector());
+    }
+    return std::make_unique<column::SetIdStorage>(
+        &col.storage<uint32_t>().vector());
+  }
+  switch (col.col_type()) {
+    case ColumnType::kDummy:
+      return std::make_unique<column::DummyStorage>();
+    case ColumnType::kId:
+      return std::make_unique<column::IdStorage>(row_count);
+    case ColumnType::kString:
+      return std::make_unique<column::StringStorage>(
+          pool, &col.storage<StringPool::Id>().vector(), col.IsSorted());
+    case ColumnType::kInt64:
+      if (col.IsNullable()) {
+        return std::make_unique<column::NumericStorage<int64_t>>(
+            &col.storage<std::optional<int64_t>>().non_null_vector(),
+            col.col_type(), col.IsSorted());
+      }
+      return std::make_unique<column::NumericStorage<int64_t>>(
+          &col.storage<int64_t>().vector(), col.col_type(), col.IsSorted());
+    case ColumnType::kUint32:
+      if (col.IsNullable()) {
+        return std::make_unique<column::NumericStorage<uint32_t>>(
+            &col.storage<std::optional<uint32_t>>().non_null_vector(),
+            col.col_type(), col.IsSorted());
+      }
+      return std::make_unique<column::NumericStorage<uint32_t>>(
+          &col.storage<uint32_t>().vector(), col.col_type(), col.IsSorted());
+    case ColumnType::kInt32:
+      if (col.IsNullable()) {
+        return std::make_unique<column::NumericStorage<int32_t>>(
+            &col.storage<std::optional<int32_t>>().non_null_vector(),
+            col.col_type(), col.IsSorted());
+      }
+      return std::make_unique<column::NumericStorage<int32_t>>(
+          &col.storage<int32_t>().vector(), col.col_type(), col.IsSorted());
+    case ColumnType::kDouble:
+      if (col.IsNullable()) {
+        return std::make_unique<column::NumericStorage<double>>(
+            &col.storage<std::optional<double>>().non_null_vector(),
+            col.col_type(), col.IsSorted());
+      }
+      return std::make_unique<column::NumericStorage<double>>(
+          &col.storage<double>().vector(), col.col_type(), col.IsSorted());
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+}  // namespace
 
 bool Table::kUseFilterV2 = true;
 
@@ -54,6 +126,9 @@ Table& Table::operator=(Table&& other) noexcept {
   for (ColumnLegacy& col : columns_) {
     col.table_ = this;
   }
+  data_layers_ = std::move(other.data_layers_);
+  chains_ = std::move(other.chains_);
+
   return *this;
 }
 
@@ -148,7 +223,6 @@ Table Table::Sort(const std::vector<Order>& ob) const {
     table.overlays_.emplace_back(overlay.SelectRows(rm));
     PERFETTO_DCHECK(table.overlays_.back().size() == table.row_count());
   }
-  table.OnConstructionCompleted();
 
   // Remove the sorted and row set flags from all the columns.
   for (auto& col : table.columns_) {
@@ -161,7 +235,45 @@ Table Table::Sort(const std::vector<Order>& ob) const {
   if (!ob.front().desc) {
     table.columns_[ob.front().col_idx].flags_ |= ColumnLegacy::Flag::kSorted;
   }
+  table.OnConstructionCompleted();
   return table;
+}
+
+void Table::OnConstructionCompleted() {
+  for (ColumnLegacy& col : columns_) {
+    col.BindToTable(this, string_pool_);
+    data_layers_.emplace_back(GetLayerForColumn(col, row_count_, string_pool_));
+    auto chain = data_layers_.back()->MakeChain();
+
+    if (col.IsNullable()) {
+      // String columns are inherently nullable: null values are signified
+      // with Id::Null().
+      PERFETTO_CHECK(col.col_type() != ColumnType::kString);
+      if (col.IsDense()) {
+        data_layers_.emplace_back(std::make_unique<column::DenseNullOverlay>(
+            col.storage_base().bv()));
+      } else {
+        data_layers_.emplace_back(
+            std::make_unique<column::NullOverlay>(col.storage_base().bv()));
+      }
+      chain = data_layers_.back()->MakeChain(std::move(chain));
+    }
+    const auto& overlay = overlays_[col.overlay_index()];
+    if (overlay.row_map().IsIndexVector()) {
+      data_layers_.emplace_back(std::make_unique<column::ArrangementOverlay>(
+          overlay.row_map().GetIfIndexVector(), Indices::State::kNonmonotonic,
+          col.IsSorted()));
+    } else if (overlay.row_map().IsBitVector()) {
+      data_layers_.emplace_back(std::make_unique<column::SelectorOverlay>(
+          overlay.row_map().GetIfBitVector()));
+    } else if (overlay.row_map().IsRange()) {
+      data_layers_.emplace_back(std::make_unique<column::RangeOverlay>(
+          overlay.row_map().GetIfIRange()));
+    } else {
+      PERFETTO_FATAL("Impossible state");
+    }
+    chains_.emplace_back(data_layers_.back()->MakeChain(std::move(chain)));
+  }
 }
 
 }  // namespace perfetto::trace_processor

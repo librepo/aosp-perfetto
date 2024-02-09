@@ -18,15 +18,18 @@
 #define SRC_TRACE_PROCESSOR_DB_TABLE_H_
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <utility>
 #include <vector>
 
+#include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
+#include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
 #include "src/trace_processor/db/query_executor.h"
@@ -123,6 +126,11 @@ class Table {
   Table(Table&& other) noexcept { *this = std::move(other); }
   Table& operator=(Table&& other) noexcept;
 
+  // Return a chain corresponding to a given column
+  const column::DataLayerChain& ChainForColumn(uint32_t col_idx) const {
+    return *chains_[col_idx];
+  }
+
   // Filters and sorts the tables with the arguments specified, returning the
   // result as a RowMap.
   RowMap QueryToRowMap(
@@ -172,11 +180,7 @@ class Table {
     overlays_.back().Insert(row_count_++);
   }
 
-  void OnConstructionCompleted() {
-    for (ColumnLegacy& col : columns_) {
-      col.BindToTable(this, string_pool_);
-    }
-  }
+  void OnConstructionCompleted();
 
   ColumnLegacy* GetColumn(uint32_t index) { return &columns_[index]; }
 
@@ -187,7 +191,7 @@ class Table {
  private:
   friend class ColumnLegacy;
 
-  RowMap FilterToRowMap(
+  PERFETTO_ALWAYS_INLINE RowMap FilterToRowMap(
       const std::vector<Constraint>& cs,
       RowMap::OptimizeFor optimize_for = RowMap::OptimizeFor::kMemory) const {
     if (cs.empty()) {
@@ -213,6 +217,9 @@ class Table {
   uint32_t row_count_ = 0;
   std::vector<ColumnStorageOverlay> overlays_;
   std::vector<ColumnLegacy> columns_;
+
+  std::vector<std::unique_ptr<column::DataLayer>> data_layers_;
+  std::vector<std::unique_ptr<column::DataLayerChain>> chains_;
 };
 
 }  // namespace perfetto::trace_processor
