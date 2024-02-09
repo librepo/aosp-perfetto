@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6f33390_c223bdbe",
+        "filename": "src/tracing/core/id_allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-09T16:39:27Z",
+      "side": 1,
+      "message": "why the optional? Can we not just use vector.empty() as a success/fail? We are not going to AllocateMultiple(0) right? (also who cares in that case?)",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 67,
+        "endChar": 31
+      },
+      "revId": "10d4b4e980659d8ecfeeb74ee14450a40f950b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21accbe9_d13674f6",
+        "filename": "src/tracing/core/id_allocator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-09T16:39:27Z",
+      "side": 1,
+      "message": "I thought clang complains about \"std::move on return value prevents optimization\" when you do this? anyhow, whatever makes the compiler happy",
+      "range": {
+        "startLine": 81,
+        "startChar": 10,
+        "endLine": 81,
+        "endChar": 26
+      },
+      "revId": "10d4b4e980659d8ecfeeb74ee14450a40f950b73",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
