@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e2da970_3ffb8ce9",
+        "filename": "src/trace_processor/importers/ftrace/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-09T21:03:33Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "a3445bcc_7f513380",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "12bb89fe9a582e7264c6cd5e1de34635f207d72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7c1b6d4_bcc27322",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-09T16:43:33Z",
       "side": 0,
       "message": "Why are some of these tests moved to ftrace_proto_trace_parser_unittest.cc and not others?\ne.g. LoadMultipleEvents below calls trace_-\u003eadd_packet()-\u003eset_ftrace_events(), but isn\u0027t moved.\nCould we simply keep all of these tests here instead?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 49
+      },
+      "revId": "12bb89fe9a582e7264c6cd5e1de34635f207d72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e376c0e2_bcf32e52",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-09T21:03:33Z",
+      "side": 0,
+      "message": "I did that change initially with the intention of moving all the test that are specific to ftrace and the tests moved happened that they called the PushSchedSwitchCompact() only present in FtraceSchedEventTracker.\n\nBut reverted these changes and change MockSchedEventTracker to inherite from FtraceSchedEventTracker. Ultimately going back to the way it was before the refactor.",
+      "parentUuid": "d7c1b6d4_bcc27322",
       "range": {
         "startLine": 356,
         "startChar": 0,
