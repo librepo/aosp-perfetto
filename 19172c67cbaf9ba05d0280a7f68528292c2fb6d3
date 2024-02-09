@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cf631bf_cd3bca2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-02-09T11:57:20Z",
+      "side": 1,
+      "message": "It would be nice if, in the long term, tracks evolved to have more of a compositional approach than an inheritance-based one. But I understand that\u0027s not compatible with \"quickly fix permalinks\".",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "19172c67cbaf9ba05d0280a7f68528292c2fb6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "175affd8_0e18b40f",
@@ -14,6 +37,46 @@
       "writtenOn": "2024-02-09T11:46:55Z",
       "side": 1,
       "message": "PTAnL, thanks!",
+      "revId": "19172c67cbaf9ba05d0280a7f68528292c2fb6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dd0ca3_5e8bede4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-02-09T11:57:20Z",
+      "side": 1,
+      "message": "LGTM although I can\u0027t really comment on the design of SimpleXTrack.",
+      "revId": "19172c67cbaf9ba05d0280a7f68528292c2fb6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b06551_6fdd8c07",
+        "filename": "ui/src/frontend/simple_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1674967
+      },
+      "writtenOn": "2024-02-09T11:57:20Z",
+      "side": 1,
+      "message": "It might be nice to allow specifying a SQL table name at creation time, then we might make tracks added by plugins queryable? I can imagine uses for that?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 68
+      },
       "revId": "19172c67cbaf9ba05d0280a7f68528292c2fb6d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
