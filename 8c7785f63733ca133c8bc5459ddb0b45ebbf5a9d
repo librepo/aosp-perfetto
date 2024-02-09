@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fa5a25_8e474061",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-09T13:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484e47b8_11390a4c",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 21
+      },
+      "revId": "8c7785f63733ca133c8bc5459ddb0b45ebbf5a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5da90c99_15bbfc60",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-01T14:51:37Z",
       "side": 1,
       "message": "Why?",
+      "range": {
+        "startLine": 51,
+        "startChar": 38,
+        "endLine": 51,
+        "endChar": 39
+      },
+      "revId": "8c7785f63733ca133c8bc5459ddb0b45ebbf5a9d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f56da6_92860358",
+        "filename": "test/trace_processor/diff_tests/parser/profiling/tests_llvm_symbolizer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-09T13:35:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5da90c99_15bbfc60",
       "range": {
         "startLine": 51,
         "startChar": 38,
