@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2020 The Android Open Source Project
+ * Copyright (C) 2023 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/importers/ftrace/sched_event_tracker.h"
+#include "src/trace_processor/importers/common/sched_event_tracker.h"
 
 #include "perfetto/base/logging.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -30,6 +30,33 @@ using ::testing::_;
 using ::testing::InSequence;
 using ::testing::Invoke;
 
+class SchedEventTrackerForTesting : public SchedEventTracker {
+ public:
+  SchedEventTrackerForTesting(TraceProcessorContext* context)
+      : SchedEventTracker(context) {}
+
+  static SchedEventTrackerForTesting* GetOrCreate(
+      TraceProcessorContext* context) {
+    if (!context->sched_tracker) {
+      context->sched_tracker.reset(new SchedEventTrackerForTesting(context));
+    }
+    return static_cast<SchedEventTrackerForTesting*>(
+        context->sched_tracker.get());
+  }
+
+  void AddRawSchedSwitchEvent(uint32_t /*cpu*/,
+                              int64_t /*ts*/,
+                              UniqueTid /*prev_utid*/,
+                              uint32_t /*prev_pid*/,
+                              StringId /*prev_comm_id*/,
+                              int32_t /*prev_prio*/,
+                              int64_t /*prev_state*/,
+                              uint32_t /*next_pid*/,
+                              StringId /*next_comm_id*/,
+                              int32_t /*next_prio) override*/) {
+  }
+};
+
 class SchedEventTrackerTest : public ::testing::Test {
  public:
   SchedEventTrackerTest() {
@@ -39,7 +66,7 @@ class SchedEventTrackerTest : public ::testing::Test {
     context.args_tracker.reset(new ArgsTracker(&context));
     context.event_tracker.reset(new EventTracker(&context));
     context.process_tracker.reset(new ProcessTracker(&context));
-    sched_tracker = SchedEventTracker::GetOrCreate(&context);
+    sched_tracker = SchedEventTrackerForTesting::GetOrCreate(&context);
   }
 
  protected:
