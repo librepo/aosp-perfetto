@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2122d45b_327ead39",
+        "filename": "protos/perfetto/config/android/protolog_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-02-09T16:28:13Z",
+      "side": 1,
+      "message": "actually should be maybe name this `ACTIVE`? would that maybe make more sense or is that less explicit in what it\u0027s intended to do?\n```suggestion\n    ACTIVE \u003d 1;\n```",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "36d2528ae1191b69f2b3abc6397ace6b7a55948e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
