@@ -22,6 +22,30 @@
       },
       "revId": "8212f40b02cb8f2daa7b555bd7f3cf4cc83a7481",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cb063cc_daa90401",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 9
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2024-02-09T13:01:04Z",
+      "side": 1,
+      "message": "Yes, I hadn\u0027t considered the case of configs with fixed duration. I had tested it only with Ctrl-C for stopping the trace.",
+      "parentUuid": "d78225f5_78d64fdd",
+      "range": {
+        "startLine": 829,
+        "startChar": 2,
+        "endLine": 836,
+        "endChar": 45
+      },
+      "revId": "8212f40b02cb8f2daa7b555bd7f3cf4cc83a7481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
