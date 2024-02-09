@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d78225f5_78d64fdd",
+        "filename": "tools/record_android_trace",
+        "patchSetId": 9
+      },
+      "lineNbr": 836,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-02-09T12:46:54Z",
+      "side": 1,
+      "message": "FYI this doesn\u0027t seem to terminate for me when running my trace.\n\n10s trace duration but I don\u0027t see --time-limit being passed to the screenrecord command so I think it keeps running for 180 seconds but this times out before it terminates.\n\nUsing Ctrl-C will kill the process and thus let this Poll succeed.",
+      "range": {
+        "startLine": 829,
+        "startChar": 2,
+        "endLine": 836,
+        "endChar": 45
+      },
+      "revId": "8212f40b02cb8f2daa7b555bd7f3cf4cc83a7481",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
