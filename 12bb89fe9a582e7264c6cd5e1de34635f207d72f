@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3445bcc_7f513380",
+        "filename": "src/trace_processor/importers/ftrace/BUILD.gn",
+        "patchSetId": 19
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-09T16:43:33Z",
+      "side": 0,
+      "message": "This should move to somewhere else; I think we\u0027re no longer building common/sched_event_tracker_unittest.cc",
+      "range": {
+        "startLine": 102,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 38
+      },
+      "revId": "12bb89fe9a582e7264c6cd5e1de34635f207d72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c1b6d4_bcc27322",
+        "filename": "src/trace_processor/importers/proto/proto_trace_parser_unittest.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-09T16:43:33Z",
+      "side": 0,
+      "message": "Why are some of these tests moved to ftrace_proto_trace_parser_unittest.cc and not others?\ne.g. LoadMultipleEvents below calls trace_-\u003eadd_packet()-\u003eset_ftrace_events(), but isn\u0027t moved.\nCould we simply keep all of these tests here instead?",
+      "range": {
+        "startLine": 356,
+        "startChar": 0,
+        "endLine": 356,
+        "endChar": 49
+      },
+      "revId": "12bb89fe9a582e7264c6cd5e1de34635f207d72f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
