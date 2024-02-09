@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a76ffd67_b421ce2a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-09T13:48:22Z",
+      "side": 1,
+      "message": "I couldn\u0027t agree more. I certainly would like to move more towards this model in the future.",
+      "parentUuid": "5cf631bf_cd3bca2a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 0
+      },
+      "revId": "19172c67cbaf9ba05d0280a7f68528292c2fb6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "175affd8_0e18b40f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-09T11:57:20Z",
       "side": 1,
       "message": "It might be nice to allow specifying a SQL table name at creation time, then we might make tracks added by plugins queryable? I can imagine uses for that?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 68
+      },
+      "revId": "19172c67cbaf9ba05d0280a7f68528292c2fb6d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9755a09b_10b0a113",
+        "filename": "ui/src/frontend/simple_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-09T13:48:22Z",
+      "side": 1,
+      "message": "Noted. The only caveat I\u0027d mention is this table will only exist while the track is visible on the screen, and destroyed otherwise (i.e. when its containing group is collapsed). However, we are planning move to a world where tracks are less fickle going forward.",
+      "parentUuid": "50b06551_6fdd8c07",
       "range": {
         "startLine": 44,
         "startChar": 0,
