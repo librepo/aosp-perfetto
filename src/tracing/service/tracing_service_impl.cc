@@ -3736,19 +3736,37 @@ void TracingServiceImpl::FlushAndCloneSession(ConsumerEndpointImpl* consumer,
   clone_op.weak_consumer = weak_consumer;
   clone_op.skip_trace_filter = skip_trace_filter;
 
-  std::set<BufferID> bufs;
+  // Issue separate flush requests for separate buffer groups. The buffer marked
+  // as transfer_on_clone will be flushed and cloned separately: even if they're
+  // slower, they will not delay the snapshot of the other buffers.
+  std::set<BufferID> bufs1, bufs2;
 
   for (size_t i = 0; i < session->buffers_index.size(); i++) {
-    bufs.insert(session->buffers_index[i]);
+    if (session->config.buffers()[i].transfer_on_clone()) {
+      bufs2.insert(session->buffers_index[i]);
+    } else {
+      bufs1.insert(session->buffers_index[i]);
+    }
   }
 
   clone_op.pending_flush_cnt++;
   FlushDataSourceInstances(
-      session, 0, GetFlushableDataSourceInstancesForBuffers(session, bufs),
-      [tsid, clone_id, bufs, weak_this](bool final_flush) {
+      session, 0, GetFlushableDataSourceInstancesForBuffers(session, bufs1),
+      [tsid, clone_id, bufs1, weak_this](bool final_flush) {
         if (!weak_this)
           return;
-        weak_this->OnFlushDoneForClone(tsid, clone_id, bufs, final_flush);
+        weak_this->OnFlushDoneForClone(tsid, clone_id, bufs1, final_flush);
+      },
+      FlushFlags(FlushFlags::Initiator::kTraced,
+                 FlushFlags::Reason::kTraceClone, clone_target));
+
+  clone_op.pending_flush_cnt++;
+  FlushDataSourceInstances(
+      session, 0, GetFlushableDataSourceInstancesForBuffers(session, bufs2),
+      [tsid, clone_id, bufs2, weak_this](bool final_flush) {
+        if (!weak_this)
+          return;
+        weak_this->OnFlushDoneForClone(tsid, clone_id, bufs2, final_flush);
       },
       FlushFlags(FlushFlags::Initiator::kTraced,
                  FlushFlags::Reason::kTraceClone, clone_target));
