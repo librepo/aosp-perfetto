@@ -19,6 +19,7 @@
 
 #include <stdint.h>
 
+#include <optional>
 #include <type_traits>
 #include <vector>
 
@@ -60,6 +61,26 @@ class IdAllocator : public IdAllocatorGeneric {
   }
 
   T Allocate() { return static_cast<T>(AllocateGeneric()); }
+
+  // Tries to allocate `n` IDs. Returns a vector of valid IDs or nullopt, if not
+  // enough IDs are available.
+  std::optional<std::vector<T>> AllocateMultiple(size_t n) {
+    std::vector<T> res;
+    res.reserve(n);
+    for (size_t i = 0; i < n; i++) {
+      T id = Allocate();
+      if (id) {
+        res.push_back(id);
+      } else {
+        for (T free_id : res) {
+          Free(free_id);
+        }
+        return std::nullopt;
+      }
+    }
+    return std::move(res);
+  }
+
   void Free(T id) { FreeGeneric(id); }
 };
 
