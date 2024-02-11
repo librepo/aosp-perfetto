@@ -17,6 +17,7 @@
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_NUMERIC_STORAGE_H_
 
 #include <cstdint>
+#include <memory>
 #include <string>
 #include <variant>
 #include <vector>
@@ -92,6 +93,10 @@ class NumericStorage final : public NumericStorageBase {
                  ColumnType type,
                  bool is_sorted = false)
       : NumericStorageBase(type, is_sorted), vector_(vec) {}
+
+  std::unique_ptr<DataLayerChain> MakeChain() override {
+    return std::make_unique<ChainImpl>(vector_, storage_type_, is_sorted_);
+  }
 
  private:
   class ChainImpl : public NumericStorageBase::ChainImpl {
