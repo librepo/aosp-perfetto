@@ -16,6 +16,23 @@
       "message": "As always, I have no idea what I\u0027m doing in python. Do point out any obvious mistakes.",
       "revId": "6e51379d16d2c607c6ac60f66c5393cbe5a54bb2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89cef5bf_b8cba018",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-11T20:25:32Z",
+      "side": 1,
+      "message": "Fine to land this but FYI you might just want to pip upgrade the version because it makes running diff tests significantly faster.",
+      "revId": "6e51379d16d2c607c6ac60f66c5393cbe5a54bb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
