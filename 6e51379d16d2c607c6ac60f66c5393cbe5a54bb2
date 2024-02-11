@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7baeb99e_de00d53a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-11T15:48:35Z",
+      "side": 1,
+      "message": "As always, I have no idea what I\u0027m doing in python. Do point out any obvious mistakes.",
+      "revId": "6e51379d16d2c607c6ac60f66c5393cbe5a54bb2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
