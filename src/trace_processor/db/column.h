@@ -436,7 +436,7 @@ class ColumnLegacy {
 
   // Returns the type of this Column in terms of SqlValue::Type.
   template <typename T>
-  static SqlValue::Type ToSqlValueType() {
+  static constexpr SqlValue::Type ToSqlValueType() {
     return ToSqlValueType(ColumnTypeHelper<T>::ToColumnType());
   }
 
@@ -642,7 +642,7 @@ class ColumnLegacy {
     return IsSorted(flags) && !IsNullable(flags) && type == ColumnType::kUint32;
   }
 
-  static SqlValue::Type ToSqlValueType(ColumnType type) {
+  static constexpr SqlValue::Type ToSqlValueType(ColumnType type) {
     switch (type) {
       case ColumnType::kInt32:
       case ColumnType::kUint32:
