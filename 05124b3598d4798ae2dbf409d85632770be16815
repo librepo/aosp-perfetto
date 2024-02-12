@@ -22,6 +22,30 @@
       },
       "revId": "05124b3598d4798ae2dbf409d85632770be16815",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b38623_787a55da",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-12T20:20:07Z",
+      "side": 1,
+      "message": "I don\u0027t want to change this until we migrate all of this to Table.",
+      "parentUuid": "cfc1dfd6_9c569f49",
+      "range": {
+        "startLine": 141,
+        "startChar": 22,
+        "endLine": 141,
+        "endChar": 34
+      },
+      "revId": "05124b3598d4798ae2dbf409d85632770be16815",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
