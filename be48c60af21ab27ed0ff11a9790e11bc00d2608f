@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f29dd15c_ef7ddc30",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-12T06:38:29Z",
+      "side": 1,
+      "message": "* Added `perfetto_table_info` function to get detailed information about each column of provided Perfetto table.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 18
+      },
+      "revId": "be48c60af21ab27ed0ff11a9790e11bc00d2608f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "470b8c26_fda525d7",
