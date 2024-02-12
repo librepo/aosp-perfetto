@@ -49,6 +49,14 @@ export const PluginsPage = createPage({
             raf.scheduleFullRedraw();
           },
         }),
+        m(Button, {
+          minimal: false,
+          label: 'Restore Defaults',
+          onclick: () => {
+            pluginManager.resetPluginFlags();
+            raf.scheduleFullRedraw();
+          },
+        }),
       ),
       m(
         '.pf-plugins-grid',

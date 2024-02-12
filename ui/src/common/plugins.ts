@@ -42,6 +42,7 @@ import {Actions} from './actions';
 import {Registry} from './registry';
 import {SCROLLING_TRACK_GROUP} from './state';
 import {addQueryResultsTab} from '../frontend/query_result_tab';
+import {Flag, featureFlags} from '../core/feature_flags';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -348,6 +349,7 @@ export class PluginManager {
   private registry: PluginRegistry;
   private _plugins: Map<string, PluginDetails>;
   private engine?: Engine;
+  private flags = new Map<string, Flag>();
 
   constructor(registry: PluginRegistry) {
     this.registry = registry;
@@ -358,7 +360,39 @@ export class PluginManager {
     return this._plugins;
   }
 
+  // Must only be called once on startup
+  initialize(): void {
+    for (const plugin of pluginRegistry.values()) {
+      const id = `plugin_${plugin.pluginId}`;
+      const name = `Plugin: ${plugin.pluginId}`;
+      const flag = featureFlags.register({
+        id,
+        name,
+        description: `Overrides '${id}' plugin.`,
+        defaultValue: true,
+      });
+      this.flags.set(plugin.pluginId, flag);
+      if (flag.get()) {
+        pluginManager.activatePluginInternal(plugin.pluginId);
+      }
+    }
+  }
+
   activatePlugin(id: string): void {
+    const flag = this.flags.get(id);
+    if (flag) {
+      flag.set(true);
+    }
+    this.activatePluginInternal(id);
+  }
+
+  resetPluginFlags(): void {
+    for (const flag of this.flags.values()) {
+      flag.reset();
+    }
+  }
+
+  private activatePluginInternal(id: string): void {
     if (this.isActive(id)) {
       return;
     }
@@ -397,6 +431,10 @@ export class PluginManager {
     context.dispose();
 
     this._plugins.delete(id);
+    const flag = this.flags.get(id);
+    if (flag) {
+      flag.set(false);
+    }
   }
 
   isActive(pluginId: string): boolean {
