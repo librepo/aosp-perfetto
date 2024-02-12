@@ -727,6 +727,7 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   // Register stdlib modules.
   auto stdlib_modules = GetStdlibModules();
   for (auto module_it = stdlib_modules.GetIterator(); module_it; ++module_it) {
+    PERFETTO_ELOG("%s", module_it.key().c_str());
     base::Status status =
         RegisterSqlModule({module_it.key(), module_it.value(), false});
     if (!status.ok())
