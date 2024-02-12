@@ -317,6 +317,11 @@ interface TrackComponentAttrs {
 
 class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
   view({attrs}: m.CVnode<TrackComponentAttrs>) {
+    const TRACK_HEIGHT_MIN_PX = 18;
+    const TRACK_HEIGHT_DEFAULT_PX = 24;
+    const trackHeightRaw = attrs.heightPx ?? TRACK_HEIGHT_DEFAULT_PX;
+    const trackHeight = Math.max(trackHeightRaw, TRACK_HEIGHT_MIN_PX);
+
     // TODO(hjd): The min height below must match the track_shell_title
     // max height in common.scss so we should read it from CSS to avoid
     // them going out of sync.
@@ -324,7 +329,7 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
       '.track',
       {
         style: {
-          height: `${Math.max(24, attrs.heightPx ?? 0)}px`,
+          height: `${trackHeight}px`,
         },
         id: 'track_' + attrs.trackKey,
       },
