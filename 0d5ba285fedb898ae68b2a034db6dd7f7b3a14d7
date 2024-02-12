@@ -16,6 +16,98 @@
       "message": "PTAL, thanks!",
       "revId": "0d5ba285fedb898ae68b2a034db6dd7f7b3a14d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a44f248_cb05f9bc",
+        "filename": "ui/src/assets/perfetto.scss",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-12T14:59:55Z",
+      "side": 1,
+      "message": "i\u0027d move it just below common so we reduce the risk of unintended bugs (as before was in that order)",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 26
+      },
+      "revId": "0d5ba285fedb898ae68b2a034db6dd7f7b3a14d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46de7536_9a81dbce",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-12T14:59:55Z",
+      "side": 1,
+      "message": "I find easier to read the code if you do the opposite, that is:\n\n`if (!this.ctx) return;`\n\nbecause avoids indentation below.",
+      "range": {
+        "startLine": 324,
+        "startChar": 0,
+        "endLine": 324,
+        "endChar": 19
+      },
+      "revId": "0d5ba285fedb898ae68b2a034db6dd7f7b3a14d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa16f4d1_6b2e9a47",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-12T14:59:55Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 19
+      },
+      "revId": "0d5ba285fedb898ae68b2a034db6dd7f7b3a14d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eff3226_767644c8",
+        "filename": "ui/src/frontend/track_panel.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-12T14:59:55Z",
+      "side": 1,
+      "message": "add a comment saying this issues a scrollTo if the container is scrollable.\nwas a bit unclear to me what \"reveal\" is, i thoguht had to do with the track lifecycle",
+      "range": {
+        "startLine": 316,
+        "startChar": 26,
+        "endLine": 316,
+        "endChar": 27
+      },
+      "revId": "0d5ba285fedb898ae68b2a034db6dd7f7b3a14d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
