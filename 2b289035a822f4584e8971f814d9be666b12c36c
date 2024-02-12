@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43c8d181_eb32f692",
+        "filename": "src/trace_processor/db/column/range_overlay.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-12T06:53:32Z",
+      "side": 1,
+      "message": "dcheck?",
+      "range": {
+        "startLine": 78,
+        "startChar": 11,
+        "endLine": 78,
+        "endChar": 16
+      },
+      "revId": "2b289035a822f4584e8971f814d9be666b12c36c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
