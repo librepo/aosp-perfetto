@@ -166,6 +166,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6eb402d_3cc294fb",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f502baf_bafb4911",
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd761f48_a8ed7cd1",
@@ -227,6 +245,30 @@
       "side": 1,
       "message": "Yeah std::list will not help you with virtual functions, you should continue doing what you are doing now.",
       "parentUuid": "3a5e35a5_ff664e38",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 48
+      },
+      "revId": "08a31487756757ef5bedd7291934c7e68fc97682",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34b7beb9_4d672cd3",
+        "filename": "src/trace_redaction/trace_redactor.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0ca14ed6_3d7e03f7",
       "range": {
         "startLine": 98,
         "startChar": 2,

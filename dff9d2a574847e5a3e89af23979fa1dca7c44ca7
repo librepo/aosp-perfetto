@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdc73877_6c74d10d",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53f0225e_86f4a8a0",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 71
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "921300cb_d2c7c8be",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-08T13:01:57Z",
       "side": 1,
       "message": "You don\u0027t need this, if there are no entries, we\u0027ll simply fall through the below loop.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 3
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "761f0dca_e24ef1ab",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "921300cb_d2c7c8be",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e60f123_27e21e19",
+        "filename": "src/trace_redaction/find_package_uid.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86192205_d389b1a6",
+      "range": {
+        "startLine": 54,
+        "startChar": 69,
+        "endLine": 55,
+        "endChar": 80
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c899ce9b_b625994f",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-08T13:01:57Z",
       "side": 1,
       "message": "nit: here and below: capitalize the first letter of all C++ functions.",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 15
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c29a2e2a_8ecb4d28",
+        "filename": "src/trace_redaction/find_package_uid_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c899ce9b_b625994f",
       "range": {
         "startLine": 109,
         "startChar": 5,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e8c7af_4476a8f2",
+        "filename": "src/trace_redaction/find_package_uid_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94ab7095_1995efc2",
+      "range": {
+        "startLine": 189,
+        "startChar": 0,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ef82f641_f3c4cb42",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "898cb681_0133a4ac",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef82f641_f3c4cb42",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 11
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "691802c3_6f9b3fe8",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-02-08T13:01:57Z",
       "side": 1,
       "message": "nit: I\u0027d prefer to call this `ContinueCollecion` and nest this under `CollectPrimitive` class",
+      "range": {
+        "startLine": 130,
+        "startChar": 11,
+        "endLine": 130,
+        "endChar": 21
+      },
+      "revId": "dff9d2a574847e5a3e89af23979fa1dca7c44ca7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff587ef0_065b5d33",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-12T18:26:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "691802c3_6f9b3fe8",
       "range": {
         "startLine": 130,
         "startChar": 11,
