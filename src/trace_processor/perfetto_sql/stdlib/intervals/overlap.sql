@@ -66,3 +66,42 @@ SELECT
 FROM _merged_events
 ORDER BY ts
 );
+
+-- Checks whether two spans are overlapping.
+CREATE PERFETTO FUNCTION intervals_are_overlapping(
+  -- Start of first span.
+  ts1 LONG,
+  -- End of first span.
+  ts_end1 LONG,
+  -- Start of second span.
+  ts2 LONG,
+  -- End of second span.
+  ts_end2 LONG)
+-- Whether two spans are overlapping.
+RETURNS BOOL AS
+SELECT (IIF($ts1 < $ts2, $ts2, $ts1)
+      < IIF($ts_end1 < $ts_end2, $ts_end1, $ts_end2));
+
+--Return the overlapping duration between two spans.
+--If either duration is less than 0 or there's no intersection, 0 is returned
+CREATE PERFETTO FUNCTION intervals_overlapping_dur(
+  -- Timestamp of first slice start.
+  ts1 LONG,
+  -- Duration of first slice.
+  dur1 LONG,
+  -- Timestamp of second slice start.
+  ts2 LONG,
+  -- Duration of second slice.
+  dur2 LONG
+)
+-- Overlapping duration
+RETURNS INT AS
+SELECT
+  CASE
+    WHEN $dur1 = -1 OR $dur2 = -1 THEN 0
+    WHEN $ts1 + $dur1 < $ts2 OR $ts2 + $dur2 < $ts1 THEN 0
+    WHEN ($ts1 >= $ts2) AND ($ts1 + $dur1 <= $ts2 + $dur2) THEN $dur1
+    WHEN ($ts1 < $ts2) AND ($ts1 + $dur1 < $ts2 + $dur2) THEN $ts1 + $dur1 - $ts2
+    WHEN ($ts1 > $ts2) AND ($ts1 + $dur1 > $ts2 + $dur2) THEN $ts2 + $dur2 - $ts1
+    ELSE $dur2
+  END;

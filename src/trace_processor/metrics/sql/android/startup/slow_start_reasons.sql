@@ -376,7 +376,7 @@ RETURNS PROTO AS
           SELECT package
           FROM android_startups l
           WHERE l.startup_id != launch.startup_id
-            AND is_spans_overlapping(l.ts, l.ts_end, launch.ts, launch.ts_end)
+            AND intervals_are_overlapping(l.ts, l.ts_end, launch.ts, launch.ts_end)
         )
 
         UNION ALL
