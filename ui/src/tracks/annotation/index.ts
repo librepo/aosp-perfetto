@@ -63,7 +63,7 @@ class AnnotationPlugin implements Plugin {
         tags: {
           metric: true,
         },
-        trackFactory: (({trackKey}) => {
+        track: (({trackKey}) => {
           return new ChromeSliceTrack(
             engine,
             0,
@@ -116,7 +116,7 @@ class AnnotationPlugin implements Plugin {
         tags: {
           metric: true,
         },
-        trackFactory: (trackCtx) => {
+        track: (trackCtx) => {
           return new CounterTrack(trackCtx, config, ctx.engine);
         },
       });

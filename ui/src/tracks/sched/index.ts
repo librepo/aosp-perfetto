@@ -32,12 +32,12 @@ class SchedPlugin implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace) {
     ctx.registerTrack({
       uri: RunnableThreadCountTrack.kind,
-      trackFactory: (trackCtx) => new RunnableThreadCountTrack(
+      track: (trackCtx) => new RunnableThreadCountTrack(
         {engine: ctx.engine, trackKey: trackCtx.trackKey}),
     });
     ctx.registerTrack({
       uri: ActiveCPUCountTrack.kind,
-      trackFactory: (trackCtx) => new ActiveCPUCountTrack(trackCtx, ctx.engine),
+      track: (trackCtx) => new ActiveCPUCountTrack(trackCtx, ctx.engine),
     });
   }
 

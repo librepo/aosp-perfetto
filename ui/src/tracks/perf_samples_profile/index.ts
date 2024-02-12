@@ -233,7 +233,7 @@ class PerfSamplesProfilePlugin implements Plugin {
         displayName: `Callstacks ${pid}`,
         kind: PERF_SAMPLES_PROFILE_TRACK_KIND,
         upid,
-        trackFactory: () => new PerfSamplesProfileTrack(ctx.engine, upid),
+        track: () => new PerfSamplesProfileTrack(ctx.engine, upid),
       });
     }
 

@@ -46,7 +46,7 @@ beforeEach(() => {
   track = makeMockTrack();
   td = {
     uri: 'test',
-    trackFactory: () => track,
+    track: () => track,
   };
   const store = createStore(createEmptyState());
   trackCache = new TrackManager(store);

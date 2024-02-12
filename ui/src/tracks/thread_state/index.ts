@@ -348,7 +348,7 @@ class ThreadState implements Plugin {
         displayName,
         kind: THREAD_STATE_TRACK_KIND,
         utid: utid,
-        trackFactory: ({trackKey}) => {
+        track: ({trackKey}) => {
           return new ThreadStateTrack(trackKey, ctx.engine, utid);
         },
       });
@@ -358,7 +358,7 @@ class ThreadState implements Plugin {
         displayName,
         kind: THREAD_STATE_TRACK_KIND,
         utid,
-        trackFactory: ({trackKey}) => {
+        track: ({trackKey}) => {
           return new ThreadStateTrackV2(
             {
               engine: ctx.engine,

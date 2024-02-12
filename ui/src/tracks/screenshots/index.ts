@@ -104,7 +104,7 @@ class ScreenshotsPlugin implements Plugin {
         uri,
         displayName,
         kind: ScreenshotsTrack.kind,
-        trackFactory: ({trackKey}) => {
+        track: ({trackKey}) => {
           return new ScreenshotsTrack({
             engine: ctx.engine,
             trackKey,
