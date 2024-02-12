@@ -19,7 +19,7 @@ import {raf} from '../core/raf_scheduler';
 import {Button} from '../widgets/button';
 
 import {exists} from '../base/utils';
-import {PluginDescriptor} from '../public';
+import {PluginDescriptor, PluginStatus} from '../public';
 import {createPage} from './pages';
 
 export const PluginsPage = createPage({
@@ -63,6 +63,7 @@ export const PluginsPage = createPage({
         [
           m('span', 'Plugin'),
           m('span', 'Status'),
+          m('span', 'Active'),
           m('span', 'Control'),
           m('span', 'Load Time'),
         ],
@@ -74,12 +75,16 @@ export const PluginsPage = createPage({
 });
 
 function renderPluginRow(plugin: PluginDescriptor): m.Children {
-  const pluginId = plugin.pluginId;
+  const {
+    pluginId,
+    status = PluginStatus.Stable,
+  } = plugin;
   const pluginDetails = pluginManager.plugins.get(pluginId);
   const isActive = pluginManager.isActive(pluginId);
   const loadTime = pluginDetails?.loadTime;
   return [
-    pluginId,
+    m('span', pluginId),
+    m('span', status),
     isActive ? m('.pf-tag.pf-active', 'Active') :
       m('.pf-tag.pf-inactive', 'Inactive'),
     m(Button, {

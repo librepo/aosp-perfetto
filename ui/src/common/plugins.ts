@@ -28,6 +28,7 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
+  PluginStatus,
   PrimaryTrackSortKey,
   Store,
   TabDescriptor,
@@ -363,17 +364,22 @@ export class PluginManager {
   // Must only be called once on startup
   initialize(): void {
     for (const plugin of pluginRegistry.values()) {
-      const id = `plugin_${plugin.pluginId}`;
-      const name = `Plugin: ${plugin.pluginId}`;
+      const {
+        pluginId,
+        status = PluginStatus.Stable,
+      } = plugin;
+
+      const id = `plugin_${pluginId}`;
+      const name = `Plugin: ${pluginId}`;
       const flag = featureFlags.register({
         id,
         name,
         description: `Overrides '${id}' plugin.`,
-        defaultValue: true,
+        defaultValue: status === PluginStatus.Stable,
       });
-      this.flags.set(plugin.pluginId, flag);
+      this.flags.set(pluginId, flag);
       if (flag.get()) {
-        pluginManager.activatePluginInternal(plugin.pluginId);
+        pluginManager.activatePluginInternal(pluginId);
       }
     }
   }

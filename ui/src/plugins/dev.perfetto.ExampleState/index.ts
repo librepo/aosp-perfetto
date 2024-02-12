@@ -18,6 +18,7 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
+  PluginStatus,
   Store,
 } from '../../public';
 
@@ -68,4 +69,5 @@ class ExampleState implements Plugin {
 export const plugin: PluginDescriptor = {
   pluginId: 'dev.perfetto.ExampleState',
   plugin: ExampleState,
+  status: PluginStatus.Example,
 };
