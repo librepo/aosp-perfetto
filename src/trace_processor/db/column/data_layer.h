@@ -39,6 +39,16 @@ class DataLayerChain;
 // table.
 class DataLayer : public RefCounted {
  public:
+  // Arguments for MakeChain tweaking how the inner chain should be interpreted.
+  struct MakeChainArgs {
+    constexpr explicit MakeChainArgs(bool _does_layer_order_chain = false)
+        : does_layer_order_chain(_does_layer_order_chain) {}
+
+    // Indicates whether the current data layer should be considered as ordering
+    // the inner chain.
+    bool does_layer_order_chain;
+  };
+
   virtual ~DataLayer();
 
   // Creates a DataLayerChain for a terminal DataLayer. This means the
@@ -50,7 +60,8 @@ class DataLayer : public RefCounted {
   // Creates a DataLayerChain for a non-terminal DataLayer. This means
   // the DataLayer should transform the contents of the inner chain.
   virtual std::unique_ptr<DataLayerChain> MakeChain(
-      std::unique_ptr<DataLayerChain>) {
+      std::unique_ptr<DataLayerChain>,
+      MakeChainArgs = MakeChainArgs()) {
     PERFETTO_FATAL("Unimplemented");
   }
 };
