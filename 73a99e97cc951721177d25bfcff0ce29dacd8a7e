@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e25619_0fc076ff",
+        "filename": "src/trace_processor/db/column/id_storage.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-12T06:41:40Z",
+      "side": 1,
+      "message": "Now that there is no size it\u0027s less obvious what this class is supposed to be. Can you please explain the usage in comment?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 42
+      },
+      "revId": "73a99e97cc951721177d25bfcff0ce29dacd8a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
