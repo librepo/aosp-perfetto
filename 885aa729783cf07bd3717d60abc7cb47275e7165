@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf6015b_539a0773",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-12T12:59:58Z",
+      "side": 1,
+      "message": "Yes I\u0027m sure. Validated \u003d the constraints have already be checked. Valid doesn\u0027t communicate the same intent. Note, it\u0027s also not a public API so the naming matters less.",
+      "parentUuid": "43a0a85a_5d8bbc4b",
+      "range": {
+        "startLine": 94,
+        "startChar": 15,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "885aa729783cf07bd3717d60abc7cb47275e7165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05b325bb_a7bb1397",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef131053_446c67b7",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-12T12:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05b325bb_a7bb1397",
+      "range": {
+        "startLine": 176,
+        "startChar": 43,
+        "endLine": 176,
+        "endChar": 45
+      },
+      "revId": "885aa729783cf07bd3717d60abc7cb47275e7165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c705bae_57e3e3d1",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-12T06:49:03Z",
       "side": 1,
       "message": "or",
+      "range": {
+        "startLine": 186,
+        "startChar": 47,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "885aa729783cf07bd3717d60abc7cb47275e7165",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5114f678_48bb76bf",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-12T12:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c705bae_57e3e3d1",
       "range": {
         "startLine": 186,
         "startChar": 47,
