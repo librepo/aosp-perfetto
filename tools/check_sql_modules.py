@@ -91,6 +91,10 @@ def main():
         sql = f.read()
 
       parsed = parse_file(rel_path, sql)
+
+      if not parsed:
+        continue
+
       modules.append((path, sql, parsed))
 
       if args.verbose:

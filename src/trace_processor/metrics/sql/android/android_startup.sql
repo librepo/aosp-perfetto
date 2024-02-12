@@ -23,7 +23,7 @@ SELECT RUN_METRIC('android/process_metadata.sql');
 -- Define the helper functions which will be used throught the remainder
 -- of the metric.
 SELECT RUN_METRIC('android/startup/slice_functions.sql');
-INCLUDE PERFETTO MODULE common.timestamps;
+INCLUDE PERFETTO MODULE intervals.overlap;
 
 -- Define helper functions related to slow start reasons
 SELECT RUN_METRIC('android/startup/slow_start_reasons.sql');
@@ -318,7 +318,7 @@ SELECT
       SELECT RepeatedField(package)
       FROM android_startups l
       WHERE l.startup_id != launches.startup_id
-        AND is_spans_overlapping(l.ts, l.ts_end, launches.ts, launches.ts_end)
+        AND intervals_are_overlapping(l.ts, l.ts_end, launches.ts, launches.ts_end)
     ),
     'dlopen_file', (
       SELECT RepeatedField(STR_SPLIT(slice_name, "dlopen: ", 1))
@@ -479,7 +479,7 @@ SELECT
           SELECT package
           FROM android_startups l
           WHERE l.startup_id != launches.startup_id
-            AND is_spans_overlapping(l.ts, l.ts_end, launches.ts, launches.ts_end)
+            AND intervals_are_overlapping(l.ts, l.ts_end, launches.ts, launches.ts_end)
         )
 
         UNION ALL
