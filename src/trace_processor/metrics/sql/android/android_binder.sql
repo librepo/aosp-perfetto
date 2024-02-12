@@ -61,6 +61,7 @@ SELECT AndroidBinderMetric(
         'server_package_version_code', server_package_version_code,
         'is_client_package_debuggable', is_client_package_debuggable,
         'is_server_package_debuggable', is_server_package_debuggable,
+        'is_server_frozen', is_server_frozen,
         'thread_states', (
           SELECT RepeatedField(
             AndroidBinderMetric_ThreadStateBreakdown(

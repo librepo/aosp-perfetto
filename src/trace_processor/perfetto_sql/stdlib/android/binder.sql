@@ -15,6 +15,7 @@
 --
 
 INCLUDE PERFETTO MODULE common.timestamps;
+INCLUDE PERFETTO MODULE android.freezer;
 INCLUDE PERFETTO MODULE android.process_metadata;
 
 -- Count Binder transactions per process.
@@ -456,7 +457,9 @@ CREATE PERFETTO TABLE android_binder_txns(
   -- Whether client package is debuggable.
   is_client_package_debuggable INT,
   -- Whether server package is debuggable.
-  is_server_package_debuggable INT
+  is_server_package_debuggable INT,
+  -- Whether the server process was frozen when the client process sent the transaction.
+  is_server_frozen BOOL
 ) AS WITH all_binder AS (
   SELECT *, 1 AS is_sync FROM _sync_binder_metrics_by_txn
 UNION ALL
@@ -466,10 +469,13 @@ SELECT *, 0 AS is_sync FROM _async_binder_metrics_by_txn
   client_process_metadata.version_code AS client_package_version_code,
   server_process_metadata.version_code AS server_package_version_code,
   client_process_metadata.debuggable AS is_client_package_debuggable,
-  server_process_metadata.debuggable AS is_server_package_debuggable
+  server_process_metadata.debuggable AS is_server_package_debuggable,
+  IIF(freezer.ts IS NULL, 0, 1) AS is_server_frozen
 FROM all_binder
 LEFT JOIN android_process_metadata client_process_metadata
   ON all_binder.client_upid = client_process_metadata.upid
+LEFT JOIN android_freezer_events freezer
+  ON freezer.upid = server_upid AND client_ts BETWEEN freezer.ts AND freezer.ts + freezer.dur
 LEFT JOIN android_process_metadata server_process_metadata
   ON all_binder.server_upid = client_process_metadata.upid;
 
