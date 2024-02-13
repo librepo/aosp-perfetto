@@ -16,6 +16,167 @@
       "message": "PTAL thanks!",
       "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e786db9_447c5843",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:27:51Z",
+      "side": 1,
+      "message": "We talked about it yesterday. There might be another layer that provides nulls, so we can\u0027t say now whether it value, if set, is for sure not a null. We have to call inner_",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 68
+      },
+      "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8dab41_3d9124db",
+        "filename": "src/trace_processor/db/column/id_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:27:51Z",
+      "side": 1,
+      "message": "Because of the convoluted logic around doubles and such? I\u0027d add a comment",
+      "range": {
+        "startLine": 165,
+        "startChar": 31,
+        "endLine": 165,
+        "endChar": 47
+      },
+      "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0a4bb52_d5c7b19b",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:27:51Z",
+      "side": 1,
+      "message": "as above in dense null overlay",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 64
+      },
+      "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd837b9_280d2844",
+        "filename": "src/trace_processor/db/column/numeric_storage.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:27:51Z",
+      "side": 1,
+      "message": "no else needed",
+      "range": {
+        "startLine": 119,
+        "startChar": 8,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d2df104_f2f88f5e",
+        "filename": "src/trace_processor/db/column/set_id_storage.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:27:51Z",
+      "side": 1,
+      "message": "comment as above",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 3
+      },
+      "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5861bb9c_35f00bc7",
+        "filename": "src/trace_processor/db/column/string_storage_unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:27:51Z",
+      "side": 1,
+      "message": "😊",
+      "range": {
+        "startLine": 50,
+        "startChar": 65,
+        "endLine": 50,
+        "endChar": 72
+      },
+      "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f35114_425c05f8",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:27:51Z",
+      "side": 1,
+      "message": "Why are you keeping this path still?",
+      "range": {
+        "startLine": 159,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 5
+      },
+      "revId": "05edf646333c644225d0dd391e9f4597532a0e4d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
