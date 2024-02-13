@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "2b62c441_72129cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "Thanks a lot!",
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "cff4f8d5_bd06df46",
         "filename": "src/tracing/service/tracing_service_impl.cc",
         "patchSetId": 4
@@ -64,6 +81,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49326281_4426d267",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3743,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "I think this way is easier for the next CL.",
+      "parentUuid": "405750d2_8b01fed8",
+      "range": {
+        "startLine": 3739,
+        "startChar": 25,
+        "endLine": 3743,
+        "endChar": 3
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "26b882fd_42f80829",
@@ -77,6 +118,30 @@
       "writtenOn": "2024-02-13T17:10:55Z",
       "side": 1,
       "message": "I find less confusing if you initialize flush_cnt to 1 here (and remove the already-redundant 0 assignment above).\nWhat\u0027s the point of initializing to 0 and then incrementing? Makes the code just harder to read (unles i\u0027m missing something)",
+      "range": {
+        "startLine": 3745,
+        "startChar": 0,
+        "endLine": 3745,
+        "endChar": 31
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "323c70eb_da06febd",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3745,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "It\u0027s done this way to make the next cl easier. Let me know what you think",
+      "parentUuid": "26b882fd_42f80829",
       "range": {
         "startLine": 3745,
         "startChar": 0,
@@ -104,6 +169,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "338ea02d_08957e43",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b02c5b3f_55e9b6d5",
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e79a5d0_8001a2c0",
@@ -117,6 +200,30 @@
       "writtenOn": "2024-02-13T17:10:55Z",
       "side": 1,
       "message": "add a comment that says that not all the slots of the vector will be populated",
+      "range": {
+        "startLine": 3798,
+        "startChar": 58,
+        "endLine": 3798,
+        "endChar": 59
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8956e78_95e9ad37",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3798,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e79a5d0_8001a2c0",
       "range": {
         "startLine": 3798,
         "startChar": 58,
@@ -150,6 +257,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "970f7e44_b47e04b6",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, thanks. I think I can actually let DoCloneBuffers write into PendingClone::buffers directly.",
+      "parentUuid": "23ab7f87_f845e52a",
+      "range": {
+        "startLine": 3801,
+        "startChar": 7,
+        "endLine": 3801,
+        "endChar": 29
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d887d7d_98156f06",
@@ -163,6 +294,30 @@
       "writtenOn": "2024-02-13T17:10:55Z",
       "side": 1,
       "message": "imho a bit more readable if you do the positive thing, i.e.\n\n```\nif (Buf_snaps[i])\n  pending_clone.buffers[i] \u003d std::move(bug_snaps[i])\n```",
+      "range": {
+        "startLine": 3807,
+        "startChar": 0,
+        "endLine": 3809,
+        "endChar": 7
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6dee4a1_84c4ebaf",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3809,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "I remove this code now",
+      "parentUuid": "9d887d7d_98156f06",
       "range": {
         "startLine": 3807,
         "startChar": 0,
@@ -196,6 +351,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e63509e9_ed6f5b7b",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "0f9c8126_afa76e08",
+      "range": {
+        "startLine": 3823,
+        "startChar": 13,
+        "endLine": 3823,
+        "endChar": 27
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d456c7d_3f5c7113",
@@ -209,6 +388,30 @@
       "writtenOn": "2024-02-13T17:10:55Z",
       "side": 1,
       "message": "I think before dereferencing this you should, at the beginning of this function:\n\n1. check if the consumer is gone, and return early (although maybe you need to destory the pending clone)\n2. Cache it into a local variable so you know you can dereference it safely\n\n\nAs a more general quesiton, what happens if a consumer goes away in the middle of all this?\nCheck that DisconnectConsumer/FreeBuffers does the right thing",
+      "range": {
+        "startLine": 3824,
+        "startChar": 8,
+        "endLine": 3824,
+        "endChar": 34
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "940c9753_39f90989",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "\u003e I think before dereferencing this you should\n\nAh yes, you\u0027re right, thanks  so much for catching this. I\u0027ve added the extra checks and a test.\n\n\u003e As a more general quesiton, what happens if a consumer goes away in the middle of all this?\nCheck that DisconnectConsumer/FreeBuffers does the right thing\n\nThis CL doesn\u0027t change much from that point of view. The clone only makes progress when a flush acknowledgement (or timeout) is received. When that happens, if the consumer has disconnected, the buffers will be freed.",
+      "parentUuid": "9d456c7d_3f5c7113",
       "range": {
         "startLine": 3824,
         "startChar": 8,
@@ -236,6 +439,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc185035_e8ce1791",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3867,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "Not here. DoCloneBuffers might leave some `nullptr`s, if you don\u0027t list every buffer in `buf_ids`",
+      "parentUuid": "8591dc39_f0921c34",
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e72cc864_aeb2da75",
@@ -259,6 +480,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e5d3e23_6e631c96",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3900,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e72cc864_aeb2da75",
+      "range": {
+        "startLine": 3900,
+        "startChar": 0,
+        "endLine": 3900,
+        "endChar": 1
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e07afce_dc7bf284",
@@ -272,6 +517,30 @@
       "writtenOn": "2024-02-13T17:10:55Z",
       "side": 1,
       "message": "mostly for the future: when it gets to this level i feel it\u0027s nicer to do\n\nbool DoCloneBuffers(TS, set\u003cid\u003e, std::vector\u003cptr\u003cTB\u003e\u003e* out_vec)\n\nGood luck figuring out the right amount of -\u003e -\u003e -\u003e on that returned object ;)\n\nalso not a big deal and feel free to ignore",
+      "range": {
+        "startLine": 762,
+        "startChar": 2,
+        "endLine": 762,
+        "endChar": 58
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be406d6b_1bbeb12a",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-13T18:30:26Z",
+      "side": 1,
+      "message": "Given your comment later, I think it makes much more sense to use out_vec as an inout param, so I\u0027ll do that, thanks!",
+      "parentUuid": "7e07afce_dc7bf284",
       "range": {
         "startLine": 762,
         "startChar": 2,
