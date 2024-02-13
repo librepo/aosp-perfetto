@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2275bf1_4eaac8ef",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/freezer.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T14:38:28Z",
+      "side": 1,
+      "message": "This integer seems very mysterious. Is there a way we can make it easier to understand for people (potentially a helper function to translate to a string if we want to preserve the raw value) or at least point to some documentation which explains the reason.",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "32d55ef118d579abd35c21c7bc4524ef522726c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
