@@ -47,7 +47,7 @@ class ExampleState implements Plugin {
     this.store = ctx.mountStore((init: unknown) => this.migrate(init));
 
     ctx.registerCommand({
-      id: 'dev.perfetto.ExampleState#ShowCounter',
+      id: 'com.example.ExampleState#ShowCounter',
       name: 'Show ExampleState counter',
       callback: () => {
         const counter = this.store.state.counter;
@@ -66,6 +66,6 @@ class ExampleState implements Plugin {
 }
 
 export const plugin: PluginDescriptor = {
-  pluginId: 'dev.perfetto.ExampleState',
+  pluginId: 'com.example.ExampleState',
   plugin: ExampleState,
 };
