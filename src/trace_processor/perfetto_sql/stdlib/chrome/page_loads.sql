@@ -7,7 +7,7 @@
 -- chrome instance. Chrome instance id needs to be recorded, and used here in
 -- combination with navigation id to uniquely identify page load metrics.
 
-INCLUDE PERFETTO MODULE common.slices;
+INCLUDE PERFETTO MODULE slices.joined;
 
 CREATE PERFETTO VIEW _fcp_metrics AS
 SELECT
@@ -16,7 +16,7 @@ SELECT
   EXTRACT_ARG(arg_set_id, 'page_load.navigation_id') AS navigation_id,
   EXTRACT_ARG(arg_set_id, 'page_load.url') AS url,
   upid AS browser_upid
-FROM process_slice
+FROM slices_process
 WHERE name = 'PageLoadMetrics.NavigationToFirstContentfulPaint';
 
 CREATE PERFETTO FUNCTION _page_load_metrics(event_name STRING)
@@ -32,7 +32,7 @@ SELECT
   EXTRACT_ARG(arg_set_id, 'page_load.navigation_id')
     AS navigation_id,
   upid AS browser_upid
-FROM process_slice
+FROM slices_process
 WHERE name = $event_name;
 
 -- Chrome page loads, including associated high-level metrics and properties.

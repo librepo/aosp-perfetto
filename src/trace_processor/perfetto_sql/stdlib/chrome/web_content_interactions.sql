@@ -2,7 +2,7 @@
 -- Use of this source code is governed by a BSD-style license that can be
 -- found in the LICENSE file.
 
-INCLUDE PERFETTO MODULE common.slices;
+INCLUDE PERFETTO MODULE slices.joined;
 
 -- Chrome web content interactions (InteractionToFirstPaint), including
 -- associated high-level metrics and properties.
@@ -40,5 +40,5 @@ SELECT
     'web_content_interaction.total_duration_ms'
   ) AS total_duration_ms,
   upid AS renderer_upid
-FROM process_slice
+FROM slices_process
 WHERE name = 'Web Interaction';
