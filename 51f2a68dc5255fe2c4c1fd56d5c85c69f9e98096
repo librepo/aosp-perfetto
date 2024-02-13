@@ -307,6 +307,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4831847_7b71c446",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T17:07:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "41be5a90_d7e03c8f",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "51f2a68dc5255fe2c4c1fd56d5c85c69f9e98096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f0f6dd62_e48d377b",
