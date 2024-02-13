@@ -157,4 +157,6 @@ void RangeOverlay::ChainImpl::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Not implemented");
 }
 
+// RangeOverlay::IteratorImpl::~IteratorImpl() = default;
+
 }  // namespace perfetto::trace_processor::column

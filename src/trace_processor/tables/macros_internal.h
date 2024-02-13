@@ -218,13 +218,13 @@ class AbstractConstIterator {
 
  protected:
   explicit AbstractConstIterator(const MacroTable* table,
-                                 Table::Iterator iterator)
+                                 Table::IteratorLegacy iterator)
       : iterator_(std::move(iterator)), table_(table) {
     static_assert(std::is_base_of<Table, MacroTable>::value,
                   "Template param should be a subclass of Table.");
   }
 
-  Table::Iterator iterator_;
+  Table::IteratorLegacy iterator_;
   const MacroTable* table_;
 
  private:

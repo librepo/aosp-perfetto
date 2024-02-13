@@ -38,6 +38,12 @@ class IdStorage final : public DataLayer {
  public:
   std::unique_ptr<DataLayerChain> MakeChain() override;
 
+  void GetStorageInfo(const char** ptr,
+                      ColumnType* data_type) override {
+    *ptr = nullptr;
+    *data_type = ColumnType::kId;
+  }
+
  private:
   class ChainImpl : public DataLayerChain {
    public:

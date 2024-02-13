@@ -263,7 +263,7 @@ TEST_F(PyTablesUnittest, SetIdColumns) {
     auto res =
         table.QueryToRowMap({table.arg_set_id().eq(kFilterArgSetId)}, {});
     ASSERT_EQ(res.size(), 4u);
-    for (auto it = table.ApplyAndIterateRows(std::move(res)); it; ++it) {
+    for (auto it = table.ApplyAndIterateRowsLegacy(std::move(res)); it; ++it) {
       auto arg_set_id =
           static_cast<uint32_t>(it.Get(arg_set_id_col_idx).AsLong());
       ASSERT_EQ(arg_set_id, kFilterArgSetId);
@@ -274,7 +274,7 @@ TEST_F(PyTablesUnittest, SetIdColumns) {
     auto res =
         table.QueryToRowMap({table.arg_set_id().eq(kFilterArgSetId)}, {});
     ASSERT_EQ(res.size(), 2u);
-    for (auto it = table.ApplyAndIterateRows(std::move(res)); it; ++it) {
+    for (auto it = table.ApplyAndIterateRowsLegacy(std::move(res)); it; ++it) {
       auto arg_set_id =
           static_cast<uint32_t>(it.Get(arg_set_id_col_idx).AsLong());
       ASSERT_EQ(arg_set_id, kFilterArgSetId);
@@ -285,7 +285,7 @@ TEST_F(PyTablesUnittest, SetIdColumns) {
     auto res =
         table.QueryToRowMap({table.arg_set_id().eq(kFilterArgSetId)}, {});
     ASSERT_EQ(res.size(), 1u);
-    for (auto it = table.ApplyAndIterateRows(std::move(res)); it; ++it) {
+    for (auto it = table.ApplyAndIterateRowsLegacy(std::move(res)); it; ++it) {
       auto arg_set_id =
           static_cast<uint32_t>(it.Get(arg_set_id_col_idx).AsLong());
       ASSERT_EQ(arg_set_id, kFilterArgSetId);
@@ -300,7 +300,7 @@ TEST_F(PyTablesUnittest, SetIdColumns) {
         {table.int_value().eq(200), table.arg_set_id().eq(kFilterArgSetId)},
         {});
     ASSERT_EQ(res.size(), 2u);
-    for (auto it = table.ApplyAndIterateRows(std::move(res)); it; ++it) {
+    for (auto it = table.ApplyAndIterateRowsLegacy(std::move(res)); it; ++it) {
       uint32_t arg_set_id =
           static_cast<uint32_t>(it.Get(arg_set_id_col_idx).AsLong());
       ASSERT_EQ(arg_set_id, kFilterArgSetId);

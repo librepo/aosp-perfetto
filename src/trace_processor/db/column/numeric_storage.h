@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_NUMERIC_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_NUMERIC_STORAGE_H_
 
+#include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <memory>
@@ -99,6 +100,11 @@ class NumericStorage final : public NumericStorageBase {
 
   std::unique_ptr<DataLayerChain> MakeChain() override {
     return std::make_unique<ChainImpl>(vector_, storage_type_, is_sorted_);
+  }
+
+  void GetStorageInfo(const char** ptr, ColumnType* data_type) override {
+    *ptr = reinterpret_cast<const char*>(vector_->data());
+    *data_type = storage_type_;
   }
 
  private:

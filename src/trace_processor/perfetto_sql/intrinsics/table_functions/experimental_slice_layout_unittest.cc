@@ -41,7 +41,7 @@ namespace {
 std::string ToVis(const Table& table) {
   using CI = tables::ExperimentalSliceLayoutTable::ColumnIndex;
   std::vector<std::string> lines;
-  for (auto it = table.IterateRows(); it; ++it) {
+  for (auto it = table.IterateRowsLegacy(); it; ++it) {
     int64_t layout_depth = it.Get(CI::layout_depth).long_value;
     int64_t ts = it.Get(CI::ts).long_value;
     int64_t dur = it.Get(CI::dur).long_value;

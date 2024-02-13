@@ -17,12 +17,16 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_DATA_LAYER_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_DATA_LAYER_H_
 
+#include <cstddef>
 #include <cstdint>
 #include <memory>
+#include <numeric>
 #include <string>
+#include <vector>
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/db/column/types.h"
@@ -36,7 +40,7 @@ class DataLayerChain;
 
 // Data structure which either directly or indirectly (i.e. by transforming
 // the contents of another DataLayer) provides the data of a column of a
-// table.
+// table.`
 class DataLayer : public RefCounted {
  public:
   // Arguments for MakeChain on how the inner chain should be interpreted.
@@ -52,7 +56,6 @@ class DataLayer : public RefCounted {
   };
 
   virtual ~DataLayer();
-
   // Creates a DataLayerChain for a terminal DataLayer. This means the
   // DataLayer directly should return the data it contains inside.
   virtual std::unique_ptr<DataLayerChain> MakeChain() {
@@ -66,10 +69,15 @@ class DataLayer : public RefCounted {
       ChainCreationArgs = ChainCreationArgs()) {
     PERFETTO_FATAL("Unimplemented");
   }
+
+  virtual void TranslateIndices(std::vector<uint32_t>&) {
+    PERFETTO_FATAL("Unimplemented");
+  }
+  virtual void GetStorageInfo(const char**, ColumnType*) {
+    PERFETTO_FATAL("Unimplemented");
+  }
 };
 
-// Corresponds to a series of DataLayer chained together. Provides
-// functionality for querying the transformed data of the entire chain.
 class DataLayerChain {
  public:
   using StorageProto = protos::pbzero::SerializedColumn_Storage;
