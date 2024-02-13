@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c496290_b3a6392e",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T16:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50068a70_ac440f70",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 39
+      },
+      "revId": "f4d093890448dacc4eb8f9c215f20674c2a0d4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80726dbe_6151c2a3",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "502b6a06_9c023792",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T16:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80726dbe_6151c2a3",
+      "range": {
+        "startLine": 119,
+        "startChar": 55,
+        "endLine": 119,
+        "endChar": 57
+      },
+      "revId": "f4d093890448dacc4eb8f9c215f20674c2a0d4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e6962efa_3a9707c6",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-13T07:40:45Z",
       "side": 1,
       "message": "This comment is in dire need of more punctuation",
+      "range": {
+        "startLine": 115,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 78
+      },
+      "revId": "f4d093890448dacc4eb8f9c215f20674c2a0d4cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbbfaa70_a66cc603",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T16:34:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6962efa_3a9707c6",
       "range": {
         "startLine": 115,
         "startChar": 0,
