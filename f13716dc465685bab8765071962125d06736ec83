@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b64a58d7_5e9c25fb",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T14:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c79d75b3_98896d49",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a3f3fa0_553f2e63",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-13T06:57:44Z",
       "side": 1,
       "message": "ChainCreationArgs or ChainArgs? MakeChainArgs doesn\u0027t sound like it\u0027s used for making, it sounds like it\u0027s a function",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d78fdf2a_0693e2d4",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T14:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a3f3fa0_553f2e63",
       "range": {
         "startLine": 42,
         "startChar": 6,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a84af4d6_367e54ed",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T14:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17a17108_c7d89991",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d677ff1f_249c303e",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1149a73_be8a00aa",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T14:54:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d677ff1f_249c303e",
+      "range": {
+        "startLine": 47,
+        "startChar": 48,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0514a766_c8ab278c",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-02-13T06:57:44Z",
       "side": 1,
       "message": "I don\u0027t have anything against this being here, but are you sure it didn\u0027t spill from other CLs in a tree?",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 77
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cc08911_dc494d38",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T14:54:27Z",
+      "side": 1,
+      "message": "Yes this was just a small cleanup I noticed while doing this CL.",
+      "parentUuid": "0514a766_c8ab278c",
       "range": {
         "startLine": 410,
         "startChar": 0,
