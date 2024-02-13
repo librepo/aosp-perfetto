@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b51b047_1edc2a28",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-13T12:02:11Z",
+      "side": 1,
+      "message": "Rather than `stable` maybe `default` or something - stable implies the eventual fate of all plugins is to become `stable` (e.g. enabled by default) but I don\u0027t think that is a desirable end goal.\n\nMore of a model where the android team has an easy way to turn on all the android plugins, dito for the chrome team, and there is a small number of critical plugins which are on by default seems better to me.",
+      "revId": "ec5361ba8d7b2aad12763dac4e387b6d46fb13cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1cd7de6_25a2917d",
+        "filename": "ui/src/public/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-13T12:02:11Z",
+      "side": 1,
+      "message": "So I think this is great - but I\u0027m not sure the best place to encode this information is in the plugin itself.\n\nI think of flipping a plugin to being enabled by default is the main \u0027quality gate\u0027 we have for what runs by default in the UI. I would want\nsomeone on the Perfetto team to have to be involved when a that happens, whereas for plugins themselves I think it\u0027s desirable that the authors have OWNERS and we kind of let them do whatever. \n\nI think a good story is:\n\n- \"Hey can I have crazy feature X yesterday?\"\n- \"We\u0027re not going to do it but why don\u0027t you make a plugin!\"\n- We stamp the the review where they add the empty plugin directory \u0026 OWNERS file\n- They iterate on the plugin amongst their own team\n- Once they are happy they ask the for plugin to be to be enabled by default for everyone.\n- We take a look and say, \"hmm can you rename these commands to be consistent with the others\", \"you have to sort out the stability/perf first\" etc\n- Once we are happy we add the plugin to a list of stable plugins.\n- In future should something go wrong (e.g. the plugin starts to crash all the time) we can easily remove it from the list and they can work to fix the crashes on there own schedule without us having to race to try to understand the issue.",
+      "range": {
+        "startLine": 506,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 1
+      },
+      "revId": "ec5361ba8d7b2aad12763dac4e387b6d46fb13cb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
