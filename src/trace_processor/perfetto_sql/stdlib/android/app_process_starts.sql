@@ -106,7 +106,7 @@ GROUP BY cold_start.upid;
 -- TODO(b/323052521): Refactor this table name to android_startups.
 -- All app cold starts with information about their cold start reason:
 -- broadcast, service, activity or provider.
-CREATE PERFETTO TABLE _android_app_process_starts(
+CREATE PERFETTO TABLE android_app_process_starts(
   -- Slice id of the bindApplication slice in the app. Uniquely identifies a process start.
   start_id INT,
   -- Slice id of intent received in the app.
