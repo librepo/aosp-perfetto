@@ -127,14 +127,13 @@ Range SelectorOverlay::ChainImpl::OrderedIndexSearchValidated(
               indices.state});
 }
 
-void SelectorOverlay::ChainImpl::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void SelectorOverlay::ChainImpl::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void SelectorOverlay::ChainImpl::StableSort(SortIndex* start,
+                                            SortIndex* end,
+                                            SortDirection direction) const {
+  for (SortIndex* it = start; it != end; ++it) {
+    it->real_index = selector_->IndexOfNthSet(it->real_index);
+  }
+  inner_->StableSort(start, end, direction);
 }
 
 void SelectorOverlay::ChainImpl::Serialize(StorageProto* storage) const {

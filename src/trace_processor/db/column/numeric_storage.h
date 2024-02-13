@@ -47,10 +47,6 @@ class NumericStorageBase : public DataLayer {
                                       SqlValue,
                                       Indices) const override;
 
-    void StableSort(uint32_t*, uint32_t) const override;
-
-    void Sort(uint32_t*, uint32_t) const override;
-
     void Serialize(StorageProto*) const override;
 
     std::string DebugString() const override { return "NumericStorage"; }
@@ -102,6 +98,26 @@ class NumericStorage final : public NumericStorageBase {
     ChainImpl(const std::vector<T>* vector, ColumnType type, bool is_sorted)
         : NumericStorageBase::ChainImpl(vector, type, is_sorted),
           vector_(vector) {}
+
+    void StableSort(SortIndex* start,
+                    SortIndex* end,
+                    SortDirection direction) const override {
+      const T* base = vector_->data();
+      switch (direction) {
+        case SortDirection::kAscending:
+          std::stable_sort(start, end,
+                           [base](const SortIndex& a, const SortIndex& b) {
+                             return base[a.real_index] < base[b.real_index];
+                           });
+          break;
+        case SortDirection::kDescending:
+          std::stable_sort(start, end,
+                           [base](const SortIndex& a, const SortIndex& b) {
+                             return base[a.real_index] > base[b.real_index];
+                           });
+          break;
+      }
+    }
 
     uint32_t size() const override {
       return static_cast<uint32_t>(vector_->size());

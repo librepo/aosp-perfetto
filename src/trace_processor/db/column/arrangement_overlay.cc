@@ -154,14 +154,13 @@ RangeOrBitVector ArrangementOverlay::ChainImpl::IndexSearchValidated(
               Indices::State::kNonmonotonic});
 }
 
-void ArrangementOverlay::ChainImpl::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void ArrangementOverlay::ChainImpl::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void ArrangementOverlay::ChainImpl::StableSort(SortIndex* start,
+                                               SortIndex* end,
+                                               SortDirection direction) const {
+  for (SortIndex* it = start; it != end; ++it) {
+    it->real_index = (*arrangement_)[it->real_index];
+  }
+  inner_->StableSort(start, end, direction);
 }
 
 void ArrangementOverlay::ChainImpl::Serialize(StorageProto* storage) const {

@@ -98,7 +98,6 @@ SearchValidationResult NullOverlay::ChainImpl::ValidateSearchConstraints(
   if (op == FilterOp::kIsNull) {
     return SearchValidationResult::kOk;
   }
-
   return inner_->ValidateSearchConstraints(op, sql_val);
 }
 
@@ -234,14 +233,20 @@ Range NullOverlay::ChainImpl::OrderedIndexSearchValidated(
           inner_range.end + non_null_offset};
 }
 
-void NullOverlay::ChainImpl::StableSort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
-}
-
-void NullOverlay::ChainImpl::Sort(uint32_t*, uint32_t) const {
-  // TODO(b/307482437): Implement.
-  PERFETTO_FATAL("Not implemented");
+void NullOverlay::ChainImpl::StableSort(SortIndex* start,
+                                        SortIndex* end,
+                                        SortDirection direction) const {
+  SortIndex* middle =
+      std::stable_partition(start, end, [this](const SortIndex& idx) {
+        return !non_null_->IsSet(idx.real_index);
+      });
+  for (SortIndex* it = middle; it != end; ++it) {
+    it->real_index = non_null_->CountSetBits(it->real_index);
+  }
+  inner_->StableSort(middle, end, direction);
+  if (direction == SortDirection::kDescending) {
+    std::rotate(start, middle, end);
+  }
 }
 
 void NullOverlay::ChainImpl::Serialize(StorageProto* storage) const {

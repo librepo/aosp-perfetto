@@ -16,7 +16,6 @@
 
 #include <algorithm>
 #include <cstdint>
-#include <optional>
 #include <utility>
 #include <vector>
 
@@ -58,8 +57,8 @@ void QueryExecutor::FilterColumn(const Constraint& c,
   uint32_t rm_last = rm->Get(rm_size - 1);
   uint32_t range_size = rm_last - rm_first;
 
-  // If the number of elements in the rowmap is small or the number of elements
-  // is less than 1/10th of the range, use indexed filtering.
+  // If the number of elements in the rowmap is small or the number of
+  // elements is less than 1/10th of the range, use indexed filtering.
   // TODO(b/283763282): use Overlay estimations.
   bool disallows_index_search = rm->IsRange();
   bool prefers_index_search =
@@ -85,8 +84,8 @@ void QueryExecutor::LinearSearch(const Constraint& c,
       Range range = std::move(res).TakeIfRange();
       *rm = RowMap(range.start, range.end);
     } else {
-      // The BitVector was already limited on the RowMap when created, so we can
-      // take it as it is.
+      // The BitVector was already limited on the RowMap when created, so we
+      // can take it as it is.
       *rm = RowMap(std::move(res).TakeIfBitVector());
     }
     return;
@@ -154,6 +153,28 @@ RowMap QueryExecutor::FilterLegacy(const Table* table,
     FilterColumn(c, table->ChainForColumn(c.col_idx), &rm);
   }
   return rm;
+}
+
+void QueryExecutor::SortLegacy(const Table* table,
+                               const std::vector<Order>& ob,
+                               std::vector<uint32_t>& out) {
+  std::vector<column::DataLayerChain::SortIndex> rows(out.size());
+  for (uint32_t i = 0; i < out.size(); ++i) {
+    rows[i].original_index = out[i];
+  }
+  for (auto it = ob.rbegin(); it != ob.rend(); ++it) {
+    for (uint32_t i = 0; i < out.size(); ++i) {
+      rows[i].real_index = rows[i].original_index;
+    }
+    table->ChainForColumn(it->col_idx)
+        .StableSort(rows.data(), rows.data() + rows.size(),
+                    it->desc
+                        ? column::DataLayerChain::SortDirection::kDescending
+                        : column::DataLayerChain::SortDirection::kAscending);
+  }
+  for (uint32_t i = 0; i < out.size(); ++i) {
+    out[i] = rows[i].original_index;
+  }
 }
 
 void QueryExecutor::BoundedColumnFilterForTesting(

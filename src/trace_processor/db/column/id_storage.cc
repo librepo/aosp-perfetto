@@ -38,7 +38,6 @@
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 namespace perfetto::trace_processor::column {
-
 namespace {
 
 template <typename Comparator>
@@ -309,15 +308,21 @@ Range IdStorage::ChainImpl::BinarySearchIntrinsic(FilterOp op,
   PERFETTO_FATAL("FilterOp not matched");
 }
 
-void IdStorage::ChainImpl::StableSort(uint32_t* indices,
-                                      uint32_t indices_size) const {
-  // We can use sort, as |indices| will not have duplicates.
-  Sort(indices, indices_size);
-}
-
-void IdStorage::ChainImpl::Sort(uint32_t* indices,
-                                uint32_t indices_size) const {
-  std::sort(indices, indices + indices_size);
+void IdStorage::ChainImpl::StableSort(SortIndex* start,
+                                      SortIndex* end,
+                                      SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::stable_sort(start, end, [](const SortIndex& a, const SortIndex& b) {
+        return a.real_index < b.real_index;
+      });
+      break;
+    case SortDirection::kDescending:
+      std::stable_sort(start, end, [](const SortIndex& a, const SortIndex& b) {
+        return a.real_index > b.real_index;
+      });
+      break;
+  }
 }
 
 void IdStorage::ChainImpl::Serialize(StorageProto* storage) const {

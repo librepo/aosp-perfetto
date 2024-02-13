@@ -550,22 +550,25 @@ Range StringStorage::ChainImpl::BinarySearchIntrinsic(
   PERFETTO_FATAL("For gcc");
 }
 
-void StringStorage::ChainImpl::StableSort(uint32_t* indices,
-                                          uint32_t indices_size) const {
-  std::stable_sort(indices, indices + indices_size,
-                   [this](uint32_t a_idx, uint32_t b_idx) {
-                     return string_pool_->Get((*data_)[a_idx]) <
-                            string_pool_->Get((*data_)[b_idx]);
-                   });
-}
-
-void StringStorage::ChainImpl::Sort(uint32_t* indices,
-                                    uint32_t indices_size) const {
-  std::sort(indices, indices + indices_size,
-            [this](uint32_t a_idx, uint32_t b_idx) {
-              return string_pool_->Get((*data_)[a_idx]) <
-                     string_pool_->Get((*data_)[b_idx]);
-            });
+void StringStorage::ChainImpl::StableSort(SortIndex* start,
+                                          SortIndex* end,
+                                          SortDirection direction) const {
+  switch (direction) {
+    case SortDirection::kAscending:
+      std::stable_sort(start, end,
+                       [this](const SortIndex& a, const SortIndex& b) {
+                         return string_pool_->Get((*data_)[a.real_index]) <
+                                string_pool_->Get((*data_)[b.real_index]);
+                       });
+      break;
+    case SortDirection::kDescending:
+      std::stable_sort(start, end,
+                       [this](const SortIndex& a, const SortIndex& b) {
+                         return string_pool_->Get((*data_)[a.real_index]) >
+                                string_pool_->Get((*data_)[b.real_index]);
+                       });
+      break;
+  }
 }
 
 void StringStorage::ChainImpl::Serialize(StorageProto* msg) const {
