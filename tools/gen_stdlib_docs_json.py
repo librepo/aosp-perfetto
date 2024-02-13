@@ -71,6 +71,9 @@ def main():
     import_key = path.split(".sql")[0].replace("/", ".")
 
     docs = parse_file(path, sql)
+    if not docs:
+      continue
+
     if len(docs.errors) > 0:
       for e in docs.errors:
         print(e)
