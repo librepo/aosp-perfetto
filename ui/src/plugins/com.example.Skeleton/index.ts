@@ -19,6 +19,7 @@ import {
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
+  PluginStatus,
   Store,
 } from '../../public';
 
@@ -61,4 +62,5 @@ export const plugin: PluginDescriptor = {
   // SKELETON: Update pluginId to match the directory of the plugin.
   pluginId: 'com.example.Skeleton',
   plugin: Skeleton,
+  status: PluginStatus.Example,
 };

@@ -499,6 +499,12 @@ export type TrackTags = Partial<WellKnownTrackTags>&{
 // implementations.
 export type PluginFactory = PluginClass|Plugin|(() => Plugin);
 
+export enum PluginStatus {
+  Experimental = 'experimental',
+  Stable = 'stable',
+  Example = 'example',
+}
+
 export interface PluginDescriptor {
   // A unique string for your plugin. To ensure the name is unique you
   // may wish to use a URL with reversed components in the manner of
@@ -508,4 +514,8 @@ export interface PluginDescriptor {
   // The plugin factory used to instantiate the plugin object, or if this is
   // an actual plugin implementation, it's just used as-is.
   plugin: PluginFactory;
+
+  // Communicates the development status of this plugin.
+  // Stable plugins will be enabled by default.
+  status?: PluginStatus;
 }
