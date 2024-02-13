@@ -80,6 +80,10 @@ class Flags {
     return flag;
   }
 
+  getFlag(id: string): Flag|undefined {
+    return this.flags.get(id);
+  }
+
   allFlags(): Flag[] {
     const includeDevFlags =
         ['127.0.0.1', '::1', 'localhost'].includes(window.location.hostname);
