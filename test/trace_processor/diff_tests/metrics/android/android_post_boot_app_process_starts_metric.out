@@ -1,0 +1,82 @@
+android_post_boot_app_process_starts_metric {
+  all_apps {
+    process_name: "com.google.android.providers.media.module"
+    intent: "com.android.providers.media.fuse.ExternalStorageServiceImpl"
+    reason: "service"
+    proc_start_dur: 11229493
+    intent_dur: 10584229
+    total_dur: 582811036
+  }
+  all_apps {
+    process_name: "com.google.android.googlequicksearchbox:interactor"
+    intent: "com.google.android.voiceinteraction.GsaVoiceInteractionService"
+    reason: "service"
+    proc_start_dur: 9032552
+    intent_dur: 201066650
+    total_dur: 1224463420
+  }
+  all_apps {
+    process_name: "com.google.android.apps.messaging:rcs"
+    intent: "com.google.android.ims.binding.SystemBindingService"
+    reason: "service"
+    proc_start_dur: 16897502
+    intent_dur: 53585938
+    total_dur: 935336101
+  }
+  all_apps {
+    process_name: "com.google.android.calendar"
+    intent: " android.appwidget.action.APPWIDGET_ENABLED"
+    reason: "broadcast"
+    proc_start_dur: 12347046
+    intent_dur: 51051310
+    total_dur: 1012425578
+  }
+  all_apps {
+    process_name: "com.google.android.googlequicksearchbox:search"
+    intent: "com.google.android.apps.search.podcasts.browser.PodcastBrowserService"
+    reason: "service"
+    proc_start_dur: 52551066
+    intent_dur: 12822713
+    total_dur: 905843466
+  }
+  all_apps {
+    process_name: "com.google.android.apps.dreamliner"
+    intent: "com.google.android.apps.dreamliner.notification.DreamlinerNotificationService"
+    reason: "service"
+    proc_start_dur: 13374675
+    intent_dur: 143158203
+    total_dur: 439490479
+  }
+  all_apps {
+    process_name: "com.google.android.as.oss"
+    intent: "com.google.android.gms.learning.internal.training.InAppJobService"
+    reason: "service"
+    proc_start_dur: 87438151
+    intent_dur: 459920
+    total_dur: 479233521
+  }
+  all_apps {
+    process_name: "com.google.ar.core"
+    intent: "com.google.ar.core.services.profiles.ProfileDownloadJobService"
+    reason: "service"
+    proc_start_dur: 22607056
+    intent_dur: 18350912
+    total_dur: 803594402
+  }
+  all_apps {
+    process_name: "com.android.keychain"
+    intent: "com.android.keychain.KeyChainService"
+    reason: "service"
+    proc_start_dur: 143594686
+    intent_dur: -1
+    total_dur: 583162190
+  }
+  started_by_broadcast {
+    process_name: "com.google.android.calendar"
+    intent: " android.appwidget.action.APPWIDGET_ENABLED"
+    reason: "broadcast"
+    proc_start_dur: 12347046
+    intent_dur: 51051310
+    total_dur: 1012425578
+  }
+}
