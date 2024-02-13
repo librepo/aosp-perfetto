@@ -59,19 +59,23 @@ CREATE PERFETTO TABLE android_freezer_events (
   -- Timestamp process was frozen.
   ts INT,
   -- Duration process was frozen for.
-  dur INT
+  dur INT,
+  -- Unfreeze reason.
+  unfreeze_reason INT
   )
 AS
 WITH
   freeze AS (
     SELECT ts, _extract_freezer_pid(name) AS pid,
-    _pid_to_upid(_extract_freezer_pid(name), ts) AS upid, 'freeze' AS type
+    _pid_to_upid(_extract_freezer_pid(name), ts) AS upid, 'freeze' AS type,
+    NULL AS unfreeze_reason
     FROM slice
     WHERE name GLOB 'Freeze *:*'
   ),
   unfreeze AS (
     SELECT ts, _extract_freezer_pid(name) AS pid,
-    _pid_to_upid(_extract_freezer_pid(name), ts) AS upid, 'unfreeze' AS type
+    _pid_to_upid(_extract_freezer_pid(name), ts) AS upid, 'unfreeze' AS type,
+    str_split(name, ' ', 2) AS unfreeze_reason
     FROM slice
     WHERE name GLOB 'Unfreeze *:*'
   ),
@@ -86,9 +90,10 @@ WITH
       upid,
       pid,
       ts,
-      ifnull(lead(ts) OVER (PARTITION BY upid ORDER BY ts), trace_end()) - ts AS dur
+      ifnull(lead(ts) OVER (PARTITION BY upid ORDER BY ts), trace_end()) - ts AS dur,
+      lead(unfreeze_reason) OVER (PARTITION BY upid ORDER BY ts) AS unfreeze_reason
     FROM merged
   )
-SELECT upid, pid, ts, dur
+SELECT upid, pid, ts, dur, unfreeze_reason
 FROM starts
 WHERE starts.type = 'freeze' AND upid IS NOT NULL;
