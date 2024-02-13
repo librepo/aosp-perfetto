@@ -67,6 +67,7 @@ import "protos/perfetto/metrics/android/unsymbolized_frames.proto";
 import "protos/perfetto/metrics/android/binder_metric.proto";
 import "protos/perfetto/metrics/android/monitor_contention_metric.proto";
 import "protos/perfetto/metrics/android/monitor_contention_agg_metric.proto";
+import "protos/perfetto/metrics/android/app_process_starts_metric.proto";
 
 // Trace processor metadata
 message TraceMetadata {
@@ -113,7 +114,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 61
+// Next id: 63
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -277,6 +278,12 @@ message TraceMetrics {
   optional SysuiNotifShadeListBuilderMetric sysui_notif_shade_list_builder_metric = 59;
 
   optional SysuiUpdateNotifOnUiModeChangedMetric sysui_update_notif_on_ui_mode_changed_metric = 60;
+
+  // Metrics for Process starts
+  optional AndroidAppProcessStartsMetric android_app_process_starts_metric = 61;
+
+  optional AndroidPostBootAppProcessStartsMetric android_post_boot_app_process_starts_metric = 62;
+
   // Demo extensions.
   extensions 450 to 499;
 

@@ -121,6 +121,7 @@ perfetto_sql_source_set("android") {
     "process_unagg_mem_view.sql",
     "profiler_smaps.sql",
     "span_view_stats.sql",
+    "startup/app_process_starts.sql",
     "startup/gc_slices.sql",
     "startup/hsc.sql",
     "startup/launches.sql",
