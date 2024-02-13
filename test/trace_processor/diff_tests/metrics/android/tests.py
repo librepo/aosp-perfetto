@@ -223,3 +223,17 @@ class AndroidMetrics(TestSuite):
            }
          }
         """))
+
+  def test_android_post_boot_app_process_starts(self):
+    return DiffTestBlueprint(
+      trace=DataPath('android_postboot_unlock.pftrace'),
+      query=Metric("android_post_boot_app_process_starts_metric"),
+      out=Path('android_post_boot_app_process_starts_metric.out')
+    )
+
+  def test_android_app_process_starts(self):
+    return DiffTestBlueprint(
+      trace=DataPath('android_postboot_unlock.pftrace'),
+      query=Metric("android_app_process_starts_metric"),
+      out=Path('android_app_process_starts_metric.out')
+    )
