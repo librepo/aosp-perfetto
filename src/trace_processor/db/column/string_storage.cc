@@ -210,6 +210,97 @@ StringStorage::ChainImpl::ChainImpl(StringPool* string_pool,
                                     bool is_sorted)
     : data_(data), string_pool_(string_pool), is_sorted_(is_sorted) {}
 
+SingleSearchResult StringStorage::ChainImpl::SingleSearch(FilterOp op,
+                                                          SqlValue sql_val,
+                                                          uint32_t i) const {
+  if (sql_val.type == SqlValue::kNull) {
+    if (op == FilterOp::kIsNull) {
+      return IsNull()((*data_)[i], StringPool::Id::Null())
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    }
+    if (op == FilterOp::kIsNotNull) {
+      return IsNotNull()((*data_)[i], StringPool::Id::Null())
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    }
+    return SingleSearchResult::kNeedsFullSearch;
+  }
+
+  if (sql_val.type != SqlValue::kString) {
+    return SingleSearchResult::kNeedsFullSearch;
+  }
+
+  StringPool::Id val =
+      string_pool_->InternString(base::StringView(sql_val.string_value));
+  switch (op) {
+    case FilterOp::kEq:
+      return std::equal_to<>()((*data_)[i], val) ? SingleSearchResult::kMatch
+                                                 : SingleSearchResult::kNoMatch;
+    case FilterOp::kNe:
+      return NotEqual()((*data_)[i], val) ? SingleSearchResult::kMatch
+                                          : SingleSearchResult::kNoMatch;
+    case FilterOp::kGe:
+      return GreaterEqual{string_pool_}((*data_)[i], string_pool_->Get(val))
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    case FilterOp::kGt:
+      return Greater{string_pool_}((*data_)[i], string_pool_->Get(val))
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    case FilterOp::kLe:
+      return LessEqual{string_pool_}((*data_)[i], string_pool_->Get(val))
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    case FilterOp::kLt:
+      return Less{string_pool_}((*data_)[i], string_pool_->Get(val))
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    case FilterOp::kGlob: {
+      util::GlobMatcher matcher =
+          util::GlobMatcher::FromPattern(sql_val.AsString());
+      // If glob pattern doesn't involve any special characters, the function
+      // called should be equality.
+      if (matcher.IsEquality()) {
+        return std::equal_to<>()((*data_)[i], val)
+                   ? SingleSearchResult::kMatch
+                   : SingleSearchResult::kNoMatch;
+      }
+      // For pools with large strings run a standard glob function.
+      if (string_pool_->HasLargeString()) {
+        return Glob{string_pool_}((*data_)[i], matcher)
+                   ? SingleSearchResult::kMatch
+                   : SingleSearchResult::kNoMatch;
+      }
+      return GlobFullStringPool{string_pool_, matcher}((*data_)[i],
+                                                       StringPool::Id::Null())
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    }
+    case FilterOp::kRegex: {
+      // Caller should ensure that the regex is valid.
+      base::StatusOr<regex::Regex> regex =
+          regex::Regex::Create(sql_val.AsString());
+      PERFETTO_CHECK(regex.status().ok());
+
+      // For pools with large strings run a standard regex function.
+      if (string_pool_->HasLargeString()) {
+        return Regex{string_pool_}((*data_)[i], regex.value())
+                   ? SingleSearchResult::kMatch
+                   : SingleSearchResult::kNoMatch;
+      }
+      return RegexFullStringPool{string_pool_, regex.value()}(
+                 (*data_)[i], StringPool::Id::Null())
+                 ? SingleSearchResult::kMatch
+                 : SingleSearchResult::kNoMatch;
+    }
+    case FilterOp::kIsNull:
+    case FilterOp::kIsNotNull:
+      PERFETTO_FATAL("Already handled above");
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
 SearchValidationResult StringStorage::ChainImpl::ValidateSearchConstraints(
     FilterOp op,
     SqlValue val) const {

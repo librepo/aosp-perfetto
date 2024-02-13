@@ -86,6 +86,32 @@ std::unique_ptr<DataLayerChain> NullOverlay::MakeChain(
   return std::make_unique<ChainImpl>(std::move(inner), non_null_);
 }
 
+SingleSearchResult NullOverlay::ChainImpl::SingleSearch(FilterOp op,
+                                                        SqlValue sql_val,
+                                                        uint32_t i) const {
+  switch (op) {
+    case FilterOp::kIsNull:
+      return non_null_->IsSet(i) ? SingleSearchResult::kNoMatch
+                                 : SingleSearchResult::kMatch;
+    case FilterOp::kIsNotNull:
+      return non_null_->IsSet(i) ? SingleSearchResult::kMatch
+                                 : SingleSearchResult::kNoMatch;
+    case FilterOp::kEq:
+    case FilterOp::kGe:
+    case FilterOp::kGt:
+    case FilterOp::kLt:
+    case FilterOp::kLe:
+    case FilterOp::kNe:
+    case FilterOp::kGlob:
+    case FilterOp::kRegex:
+      if (non_null_->IsSet(i)) {
+        return inner_->SingleSearch(op, sql_val, non_null_->CountSetBits(i));
+      }
+      return SingleSearchResult::kNoMatch;
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
 NullOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> innner,
                                   const BitVector* non_null)
     : inner_(std::move(innner)), non_null_(non_null) {

@@ -74,6 +74,18 @@ std::unique_ptr<DataLayerChain> SetIdStorage::MakeChain() {
   return std::make_unique<ChainImpl>(values_);
 }
 
+SingleSearchResult SetIdStorage::ChainImpl::SingleSearch(FilterOp op,
+                                                         SqlValue sql_val,
+                                                         uint32_t i) const {
+  if (sql_val.type != SqlValue::kLong ||
+      sql_val.long_value > std::numeric_limits<uint32_t>::max() ||
+      sql_val.long_value < std::numeric_limits<uint32_t>::min()) {
+    return SingleSearchResult::kNeedsFullSearch;
+  }
+  return utils::SingleSearchNumeric(op, (*values_)[i],
+                                    static_cast<uint32_t>(sql_val.long_value));
+}
+
 SetIdStorage::ChainImpl::ChainImpl(const std::vector<uint32_t>* values)
     : values_(values) {}
 
