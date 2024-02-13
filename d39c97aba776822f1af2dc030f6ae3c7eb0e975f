@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6875ead2_5d83463b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-13T14:08:13Z",
+      "side": 1,
+      "message": "I made some changes to the way plugins are marked as \"enabled by default\". PTAL, thanks!",
+      "revId": "d39c97aba776822f1af2dc030f6ae3c7eb0e975f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
