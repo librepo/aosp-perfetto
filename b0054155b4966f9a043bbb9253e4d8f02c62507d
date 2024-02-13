@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd859341_04ff3bea",
+        "filename": "src/trace_processor/db/table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T07:14:04Z",
+      "side": 1,
+      "message": "dot at the end.",
+      "range": {
+        "startLine": 130,
+        "startChar": 45,
+        "endLine": 130,
+        "endChar": 51
+      },
+      "revId": "b0054155b4966f9a043bbb9253e4d8f02c62507d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
