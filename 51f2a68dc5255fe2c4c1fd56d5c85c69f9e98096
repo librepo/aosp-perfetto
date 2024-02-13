@@ -285,6 +285,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "41be5a90_d7e03c8f",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-13T17:02:05Z",
+      "side": 1,
+      "message": "Well a comment here would be good then!",
+      "parentUuid": "aafe7fd4_8fd94b4e",
+      "range": {
+        "startLine": 94,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "51f2a68dc5255fe2c4c1fd56d5c85c69f9e98096",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f0f6dd62_e48d377b",
         "filename": "tools/gen_stdlib_docs_json.py",
         "patchSetId": 4
