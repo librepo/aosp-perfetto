@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c79d75b3_98896d49",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T06:57:44Z",
+      "side": 1,
+      "message": "The name has to be changed - the chain has links and it sounds like the layer is changing the links order. Maybe chain_values or chain_data?",
+      "range": {
+        "startLine": 46,
+        "startChar": 42,
+        "endLine": 46,
+        "endChar": 64
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a3f3fa0_553f2e63",
+        "filename": "src/trace_processor/db/column/arrangement_overlay.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T06:57:44Z",
+      "side": 1,
+      "message": "ChainCreationArgs or ChainArgs? MakeChainArgs doesn\u0027t sound like it\u0027s used for making, it sounds like it\u0027s a function",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 19
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17a17108_c7d89991",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T06:57:44Z",
+      "side": 1,
+      "message": "for MakeChain on how the inner chain should be interpreted. I don\u0027t thing the word `tweaking` here is good, as this is not a \"tweak\", its a substantial change.",
+      "range": {
+        "startLine": 42,
+        "startChar": 29,
+        "endLine": 42,
+        "endChar": 37
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d677ff1f_249c303e",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T06:57:44Z",
+      "side": 1,
+      "message": "why so defensive? \"... the current data layer has a property of ordering the inner chain.\" I would also add that currently used only by \"ArrangementOverlay\" which should help a lot with understanding what it really is and why.",
+      "range": {
+        "startLine": 47,
+        "startChar": 48,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0514a766_c8ab278c",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-13T06:57:44Z",
+      "side": 1,
+      "message": "I don\u0027t have anything against this being here, but are you sure it didn\u0027t spill from other CLs in a tree?",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 414,
+        "endChar": 77
+      },
+      "revId": "f13716dc465685bab8765071962125d06736ec83",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
