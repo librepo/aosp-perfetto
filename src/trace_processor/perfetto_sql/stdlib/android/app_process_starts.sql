@@ -13,13 +13,13 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 --
-INCLUDE PERFETTO MODULE common.slices;
+INCLUDE PERFETTO MODULE slices.joined;
 
 -- All process starts.
 CREATE PERFETTO VIEW _proc_start
 AS
 SELECT ts, dur, TRIM(SUBSTR(name, 12)) AS process_name
-FROM thread_slice
+FROM slices_thread
 WHERE name GLOB 'Start proc:*' AND process_name = 'system_server';
 
 -- Broadcast, service and activity cold starts.
@@ -47,7 +47,7 @@ WITH
         WHEN name GLOB 'serviceCreate:*' THEN STR_SPLIT(STR_SPLIT(name, '=', 2), ' ', 0)
         WHEN name GLOB 'broadcastReceive*' THEN STR_SPLIT(name, 'broadcastReceiveComp:', 1)
         END AS intent
-    FROM thread_slice slice
+    FROM slices_thread slice
     WHERE
       name GLOB 'bindApplication'
       OR name GLOB 'performCreate:*'
@@ -88,7 +88,7 @@ WITH
     EXCEPT
     SELECT bind_app_id FROM _cold_start
   )
-SELECT * FROM provider_start JOIN thread_slice ON id = bind_app_id;
+SELECT * FROM provider_start JOIN slices_thread ON id = bind_app_id;
 
 -- Join Provider cold starts with process starts.
 CREATE PERFETTO VIEW _provider_proc_start

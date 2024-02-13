@@ -2,7 +2,7 @@
 -- Use of this source code is governed by a BSD-style license that can be
 -- found in the LICENSE file.
 
-INCLUDE PERFETTO MODULE common.slices;
+INCLUDE PERFETTO MODULE slices.joined;
 
 -- Access all startups, including those that don't lead to any visible content.
 -- If TimeToFirstVisibleContent is available, then this event will be the
@@ -17,7 +17,7 @@ starts AS (
     ts,
     dur,
     upid AS browser_upid
-  FROM thread_slice
+  FROM slices_thread
   WHERE name = 'Startup.ActivityStart'
 ),
 times_to_first_visible_content AS (
@@ -65,7 +65,7 @@ SELECT
   EXTRACT_ARG(arg_set_id, 'startup.activity_id') AS activity_id,
   EXTRACT_ARG(arg_set_id, 'startup.launch_cause') AS launch_cause,
   upid AS browser_upid
-FROM thread_slice
+FROM slices_thread
 WHERE name = 'Startup.LaunchCause';
 
 -- Chrome startups, including launch cause.

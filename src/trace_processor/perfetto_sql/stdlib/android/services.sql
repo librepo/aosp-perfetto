@@ -14,7 +14,7 @@
 -- limitations under the License.
 --
 
-INCLUDE PERFETTO MODULE common.slices;
+INCLUDE PERFETTO MODULE slices.joined;
 INCLUDE PERFETTO MODULE android.binder;
 INCLUDE PERFETTO MODULE graphs.search;
 
@@ -42,7 +42,7 @@ WITH
       slice.utid,
       slice.name AS bind_seq_name
     FROM next_sibling
-    JOIN thread_slice slice
+    JOIN slices_thread slice
       ON slice.id = next_sibling.node_id
     JOIN slice next_slice
       ON next_slice.id = next_sibling.next_node_id
