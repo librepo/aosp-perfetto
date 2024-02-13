@@ -16,10 +16,13 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_TYPES_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_TYPES_H_
 
+#include <algorithm>
+#include <bitset>
 #include <cstdint>
 #include <utility>
 #include <variant>
 
+#include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
@@ -98,7 +101,7 @@ struct Order {
 // The enum type of the column.
 // Public only to stop GCC complaining about templates being defined in a
 // non-namespace scope (see ColumnTypeHelper below).
-enum class ColumnType {
+enum class ColumnType : uint8_t {
   // Standard primitive types.
   kInt32,
   kUint32,
@@ -111,6 +114,9 @@ enum class ColumnType {
 
   // Types which don't have any data backing them.
   kDummy,
+
+  // Alias for the max value.
+  kMax = kDummy,
 };
 
 // Index vector related data required to Filter using IndexSearch.
@@ -126,6 +132,26 @@ struct Indices {
   const uint32_t* data = nullptr;
   uint32_t size = 0;
   State state = Indices::State::kNonmonotonic;
+};
+
+class ColsUsed {
+ public:
+  constexpr explicit ColsUsed(std::bitset<64> cols_bitset)
+      : cols_bitset_(cols_bitset) {}
+  constexpr bool IsColUsed(uint32_t col_idx) const {
+    PERFETTO_DCHECK(col_idx < cols_bitset_.size());
+    return cols_bitset_[col_idx];
+  }
+  constexpr uint32_t Count() const {
+    return static_cast<uint32_t>(cols_bitset_.count());
+  }
+  uint32_t CountUntil(uint32_t col_idx) const {
+    return static_cast<uint32_t>(PERFETTO_POPCOUNT(
+        (cols_bitset_.to_ulong() << (63u - (col_idx & 63u))) << 1));
+  }
+
+ private:
+  std::bitset<64> cols_bitset_;
 };
 
 }  // namespace perfetto::trace_processor

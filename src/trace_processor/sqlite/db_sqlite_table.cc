@@ -51,7 +51,6 @@
 #include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
 
 namespace perfetto::trace_processor {
-
 namespace {
 
 std::optional<FilterOp> SqliteOpToFilterOp(int sqlite_op) {
@@ -671,7 +670,8 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
     eof_ = !single_row_.has_value();
   } else {
     mode_ = Mode::kTable;
-    iterator_ = SourceTable()->ApplyAndIterateRows(std::move(filter_map));
+    iterator_ = SourceTable()->ApplyAndIterateRows(ColsUsed{qc.cols_used()},
+                                                   std::move(filter_map));
     eof_ = !*iterator_;
   }
   return base::OkStatus();

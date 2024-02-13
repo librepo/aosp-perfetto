@@ -17,14 +17,15 @@
 #include "src/trace_processor/sqlite/query_constraints.h"
 
 #include <sqlite3.h>
-
+#include <cstddef>
+#include <cstdint>
 #include <string>
 
+#include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 QueryConstraints::QueryConstraints(uint64_t cols_used)
     : cols_used_(cols_used) {}
@@ -169,5 +170,4 @@ QueryConstraints QueryConstraints::FromString(const char* idxStr) {
   return qc;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
