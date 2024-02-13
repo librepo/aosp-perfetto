@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52588c6_720f6545",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:22:36Z",
+      "side": 1,
+      "message": "add a note saying \"in future we might want to separate the buffers in groups using distinct timeouts per buffer, but for now this solves the immediate problem\" i\u0027d also mention winscope explicilty so we can tell why this was invented.",
+      "range": {
+        "startLine": 3741,
+        "startChar": 66,
+        "endLine": 3741,
+        "endChar": 67
+      },
+      "revId": "f1e5481df0145c9338d7c3e357065e8263db7a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5716924_b3ecd82e",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3742,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:22:36Z",
+      "side": 1,
+      "message": "imho a bit more future-proof and readable if you do\n\n\nstd::array\u003cstd::set\u003cBufferID\u003e,2\u003e buf_groups;\n\nand below you do a for_loop.\nAvoids duplicated code (and the risk that goes out of sync) and avoids two distince instantiation of the lambda.",
+      "range": {
+        "startLine": 3742,
+        "startChar": 21,
+        "endLine": 3742,
+        "endChar": 34
+      },
+      "revId": "f1e5481df0145c9338d7c3e357065e8263db7a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a592562_03056fb6",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3761,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:22:36Z",
+      "side": 1,
+      "message": "if you assign this once before, the code becomes a bit nicer to read.\nalthoguh not necessary if you wrap in a for loop",
+      "range": {
+        "startLine": 3760,
+        "startChar": 5,
+        "endLine": 3761,
+        "endChar": 63
+      },
+      "revId": "f1e5481df0145c9338d7c3e357065e8263db7a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
