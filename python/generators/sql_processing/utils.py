@@ -111,6 +111,7 @@ ALLOWED_PREFIXES = {
     'counters': 'counter',
     'chrome/util': 'cr',
     'graphs': 'graph',
+    'slices': 'slice'
 }
 
 # Given a regex pattern and a string to match against, returns all the
