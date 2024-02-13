@@ -52,3 +52,31 @@ class StdlibIntervals(TestSuite):
         80,2
         90,1
         """))
+
+  def test_intervals_counter_leading(self):
+    return DiffTestBlueprint(
+      trace=DataPath('counters.json'),
+        query="""
+        INCLUDE PERFETTO MODULE counters.intervals;
+
+        WITH
+          foo AS (
+            SELECT 0 AS id, 0 AS ts, 10 AS value, 1 AS track_id
+            UNION ALL
+            SELECT 1 AS id, 0 AS ts, 10 AS value, 2 AS track_id
+            UNION ALL
+            SELECT 2 AS id, 10 AS ts, 10 AS value, 1 AS track_id
+            UNION ALL
+            SELECT 3 AS id, 10 AS ts, 20 AS value, 2 AS track_id
+            UNION ALL
+            SELECT 4 AS id, 20 AS ts, 30 AS value, 1 AS track_id
+          )
+        SELECT * FROM counter_leading_intervals !(foo);
+        """,
+        out=Csv("""
+        "id","ts","track_id","dur","value"
+        0,0,1,20,10
+        4,20,1,19980,30
+        1,0,2,10,10
+        3,10,2,19990,20
+        """))
