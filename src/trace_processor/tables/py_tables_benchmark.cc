@@ -84,13 +84,13 @@ static void BM_TableIteratorChild(benchmark::State& state) {
     root.Insert({});
   }
 
-  auto it = static_cast<Table&>(child).IterateRows();
+  auto it = static_cast<Table&>(child).IterateRowsLegacy();
   for (auto _ : state) {
     for (uint32_t i = 0; i < child.columns().size(); ++i) {
       benchmark::DoNotOptimize(it.Get(i));
     }
     if (!++it)
-      it = static_cast<Table&>(child).IterateRows();
+      it = static_cast<Table&>(child).IterateRowsLegacy();
   }
 }
 BENCHMARK(BM_TableIteratorChild)->Apply(TableFilterArgs);
@@ -111,7 +111,7 @@ static void BM_TableFilterAndSortRoot(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(root.QueryToRowMap(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(root.QueryToRowMap(
         {root.root_non_null().eq(5)}, {root.root_non_null_2().ascending()},
         RowMap::OptimizeFor::kLookupSpeed)));
   }
@@ -127,8 +127,8 @@ static void BM_TableFilterRootId(benchmark::State& state) {
     root.Insert({});
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(
-        root.ApplyAndIterateRows(root.QueryToRowMap({root.id().eq(30)}, {})));
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(
+        root.QueryToRowMap({root.id().eq(30)}, {})));
   }
 }
 BENCHMARK(BM_TableFilterRootId)->Apply(TableFilterArgs);
@@ -146,7 +146,7 @@ static void BM_TableFilterRootIdAndOther(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(root.QueryToRowMap(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(root.QueryToRowMap(
         {root.id().eq(root.row_count() - 1), root.root_non_null().gt(100)},
         {})));
   }
@@ -165,7 +165,7 @@ static void BM_TableFilterChildId(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({child.id().eq(30)}, {})));
   }
 }
@@ -188,8 +188,9 @@ static void BM_TableFilterChildIdAndSortedInRoot(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(child.QueryToRowMap(
-        {child.id().eq(30), child.root_sorted().gt(1024)}, {})));
+    benchmark::DoNotOptimize(
+        child.ApplyAndIterateRowsLegacy(child.QueryToRowMap(
+            {child.id().eq(30), child.root_sorted().gt(1024)}, {})));
   }
 }
 BENCHMARK(BM_TableFilterChildIdAndSortedInRoot)->Apply(TableFilterArgs);
@@ -208,7 +209,7 @@ static void BM_TableFilterRootNonNullEqMatchMany(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(
         root.QueryToRowMap({root.root_non_null().eq(0)}, {})));
   }
 }
@@ -230,7 +231,7 @@ static void BM_TableFilterRootMultipleNonNull(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(root.QueryToRowMap(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(root.QueryToRowMap(
         {root.root_non_null().lt(4), root.root_non_null_2().lt(10)}, {})));
   }
 }
@@ -254,7 +255,7 @@ static void BM_TableFilterRootNullableEqMatchMany(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(
         root.QueryToRowMap({root.root_nullable().eq(1)}, {})));
   }
 }
@@ -277,7 +278,7 @@ static void BM_TableFilterChildNonNullEqMatchMany(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({child.child_non_null().eq(0)}, {})));
   }
 }
@@ -303,7 +304,7 @@ static void BM_TableFilterChildNullableEqMatchMany(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({child.child_nullable().eq(1)}, {})));
   }
 }
@@ -327,7 +328,7 @@ static void BM_TableFilterChildNonNullEqMatchManyInParent(
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({child.root_non_null().eq(0)}, {})));
   }
 }
@@ -352,7 +353,7 @@ static void BM_TableFilterChildNullableEqMatchManyInParent(
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({child.root_nullable().eq(1)}, {})));
   }
 }
@@ -372,7 +373,7 @@ static void BM_TableFilterParentSortedEq(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(
         root.QueryToRowMap({root.root_sorted().eq(22)}, {})));
   }
 }
@@ -397,7 +398,7 @@ static void BM_TableFilterParentSortedAndOther(benchmark::State& state) {
   // be more easily visible.
   uint32_t last_group = ((size - 1) / 10) * 10;
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(root.QueryToRowMap(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(root.QueryToRowMap(
         {root.root_sorted().eq(last_group), root.root_non_null().eq(size - 1)},
         {})));
   }
@@ -419,7 +420,7 @@ static void BM_TableFilterChildSortedEq(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({child.child_sorted().eq(22)}, {})));
   }
 }
@@ -443,7 +444,7 @@ static void BM_TableFilterChildSortedEqInParent(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({child.root_sorted().eq(22)}, {})));
   }
 }
@@ -465,7 +466,7 @@ static void BM_TableSortRootNonNull(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(
         root.QueryToRowMap({}, {root.root_non_null().ascending()})));
   }
 }
@@ -488,7 +489,7 @@ static void BM_TableSortRootNullable(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(root.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(root.ApplyAndIterateRowsLegacy(
         root.QueryToRowMap({}, {root.root_nullable().ascending()})));
   }
 }
@@ -517,7 +518,7 @@ static void BM_TableSortChildNonNullInParent(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({}, {child.root_non_null().ascending()})));
   }
 }
@@ -548,7 +549,7 @@ static void BM_TableSortChildNullableInParent(benchmark::State& state) {
   }
 
   for (auto _ : state) {
-    benchmark::DoNotOptimize(child.ApplyAndIterateRows(
+    benchmark::DoNotOptimize(child.ApplyAndIterateRowsLegacy(
         child.QueryToRowMap({}, {child.root_nullable().ascending()})));
   }
 }

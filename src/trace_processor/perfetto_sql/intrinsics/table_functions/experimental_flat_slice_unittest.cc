@@ -57,7 +57,7 @@ class TableInseter {
 
 class TableAsserter {
  public:
-  explicit TableAsserter(Table::Iterator it) : iterator_(std::move(it)) {}
+  explicit TableAsserter(Table::IteratorLegacy it) : iterator_(std::move(it)) {}
 
   void NextSlice(int64_t ts, int64_t dur) {
     using CI = tables::ExperimentalFlatSliceTable::ColumnIndex;
@@ -70,7 +70,7 @@ class TableAsserter {
   bool HasMoreSlices() { return bool(iterator_); }
 
  private:
-  Table::Iterator iterator_;
+  Table::IteratorLegacy iterator_;
 };
 
 TEST(ExperimentalFlatSlice, Smoke) {
@@ -100,7 +100,7 @@ TEST(ExperimentalFlatSlice, Smoke) {
   inserter.Populate(table);
 
   auto out = ExperimentalFlatSlice::ComputeFlatSliceTable(table, &pool, 0, 400);
-  auto it = out->ApplyAndIterateRows(out->QueryToRowMap(
+  auto it = out->ApplyAndIterateRowsLegacy(out->QueryToRowMap(
       {}, {out->track_id().ascending(), out->ts().ascending()}));
 
   TableAsserter asserter(std::move(it));
@@ -183,7 +183,7 @@ TEST(ExperimentalFlatSlice, Bounds) {
 
   auto out =
       ExperimentalFlatSlice::ComputeFlatSliceTable(table, &pool, start, end);
-  auto it = out->ApplyAndIterateRows(out->QueryToRowMap(
+  auto it = out->ApplyAndIterateRowsLegacy(out->QueryToRowMap(
       {}, {out->track_id().ascending(), out->ts().ascending()}));
 
   TableAsserter asserter(std::move(it));

@@ -17,14 +17,15 @@
 #ifndef SRC_TRACE_PROCESSOR_SQLITE_QUERY_CONSTRAINTS_H_
 #define SRC_TRACE_PROCESSOR_SQLITE_QUERY_CONSTRAINTS_H_
 
+#include <algorithm>
+#include <bitset>
 #include <cstdint>
 #include <limits>
 #include <vector>
 
 #include "perfetto/ext/base/scoped_file.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 // This class stores the constraints (including the order-by information) for
 // a query on a sqlite3 virtual table and handles their de/serialization into
@@ -108,7 +109,6 @@ class QueryConstraints {
   uint64_t cols_used_ = std::numeric_limits<uint64_t>::max();
 };
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
 
 #endif  // SRC_TRACE_PROCESSOR_SQLITE_QUERY_CONSTRAINTS_H_

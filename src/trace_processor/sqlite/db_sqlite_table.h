@@ -17,8 +17,10 @@
 #ifndef SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_
 #define SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_
 
+#include <array>
 #include <cstdint>
 #include <functional>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <string>
@@ -29,6 +31,7 @@
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/status.h"
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
@@ -38,8 +41,47 @@
 #include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
+
+using ColumnFnPtr = void (*)(sqlite3_context*,
+                             StringPool*,
+                             const void*,
+                             uint32_t);
+static constexpr uint32_t kColumnPointerSize =
+    static_cast<uint32_t>(ColumnType::kMax) + 1;
+constexpr std::array<ColumnFnPtr, kColumnPointerSize> InitColumnPointers() {
+  std::array<ColumnFnPtr, kColumnPointerSize> res{};
+  res[static_cast<uint32_t>(ColumnType::kId)] =
+      [](sqlite3_context* ctx, StringPool*, const void*, uint32_t index) {
+        sqlite3_result_int64(ctx, index);
+      };
+  res[static_cast<uint32_t>(ColumnType::kDouble)] =
+      [](sqlite3_context* ctx, StringPool*, const void* ptr, uint32_t index) {
+        sqlite3_result_double(ctx, static_cast<const double*>(ptr)[index]);
+      };
+  res[static_cast<uint32_t>(ColumnType::kInt32)] =
+      [](sqlite3_context* ctx, StringPool*, const void* ptr, uint32_t index) {
+        sqlite3_result_int64(ctx, static_cast<const int32_t*>(ptr)[index]);
+      };
+  res[static_cast<uint32_t>(ColumnType::kInt64)] =
+      [](sqlite3_context* ctx, StringPool*, const void* ptr, uint32_t index) {
+        sqlite3_result_int64(ctx, static_cast<const int64_t*>(ptr)[index]);
+      };
+  res[static_cast<uint32_t>(ColumnType::kUint32)] =
+      [](sqlite3_context* ctx, StringPool*, const void* ptr, uint32_t index) {
+        sqlite3_result_int64(ctx, static_cast<const uint32_t*>(ptr)[index]);
+      };
+  res[static_cast<uint32_t>(ColumnType::kString)] = [](sqlite3_context* ctx,
+                                                       StringPool* pool,
+                                                       const void* ptr,
+                                                       uint32_t index) {
+    sqlite3_result_text(
+        ctx, pool->Get(static_cast<const StringPool::Id*>(ptr)[index]).c_str(),
+        -1, sqlite_utils::kSqliteStatic);
+  };
+  return res;
+}
+constexpr auto kColummnPtrs = InitColumnPointers();
 
 struct DbSqliteTableContext {
   enum class Computation {
@@ -113,18 +155,26 @@ class DbSqliteTable final
     PERFETTO_ALWAYS_INLINE void Column(sqlite3_context* ctx,
                                        int raw_col) const {
       auto column = static_cast<uint32_t>(raw_col);
-      SqlValue value = mode_ == Mode::kSingleRow
-                           ? SourceTable()->columns()[column].Get(*single_row_)
-                           : iterator_->Get(column);
-      // We can say kSqliteStatic for strings because all strings are expected
-      // to come from the string pool. Thus they will be valid for the lifetime
-      // of trace processor. Similarily, for bytes, we can also use
-      // kSqliteStatic because for our iterator will hold onto the pointer as
-      // long as we don't call Next(). However, that only happens when Next() is
-      // called on the Cursor itself, at which point SQLite no longer cares
-      // about the bytes pointer.
-      sqlite_utils::ReportSqlValue(ctx, value, sqlite_utils::kSqliteStatic,
-                                   sqlite_utils::kSqliteStatic);
+      if (mode_ == Mode::kSingleRow) {
+        SqlValue value = SourceTable()->columns()[column].Get(*single_row_);
+        // We can say kSqliteStatic for strings because all strings are expected
+        // to come from the string pool. Thus they will be valid for the
+        // lifetime of trace processor. Similarily, for bytes, we can also use
+        // kSqliteStatic because for our iterator will hold onto the pointer as
+        // long as we don't call Next(). However, that only happens when Next()
+        // is called on the Cursor itself, at which point SQLite no longer cares
+        // about the bytes pointer.
+        sqlite_utils::ReportSqlValue(ctx, value, sqlite_utils::kSqliteStatic,
+                                     sqlite_utils::kSqliteStatic);
+      } else {
+        Table::Iterator::Result result = iterator_->Get(column);
+        if (result.index == std::numeric_limits<uint32_t>::max()) {
+          sqlite3_result_null(ctx);
+          return;
+        }
+        kColummnPtrs[static_cast<uint32_t>(result.type)](
+            ctx, SourceTable()->string_pool(), result.base_ptr, result.index);
+      }
     }
 
    private:
@@ -223,7 +273,6 @@ class DbSqliteTable final
   RuntimeTable* runtime_table_;
 };
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
 
 #endif  // SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_

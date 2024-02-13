@@ -35,6 +35,12 @@ class SetIdStorage final : public DataLayer {
 
   explicit SetIdStorage(const std::vector<uint32_t>*);
 
+  void GetStorageInfo(const char** ptr,
+                      ColumnType* data_type) override {
+    *ptr = reinterpret_cast<const char*>(values_->data());
+    *data_type = ColumnType::kUint32;
+  }
+
   std::unique_ptr<DataLayerChain> MakeChain() override;
 
  private:
