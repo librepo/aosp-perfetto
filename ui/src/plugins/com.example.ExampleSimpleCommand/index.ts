@@ -22,7 +22,7 @@ import {
 class ExampleSimpleCommand implements Plugin {
   onActivate(ctx: PluginContext): void {
     ctx.registerCommand({
-      id: 'dev.perfetto.ExampleSimpleCommand#LogHelloWorld',
+      id: 'com.example.ExampleSimpleCommand#LogHelloWorld',
       name: 'Log "Hello, world!"',
       callback: () => console.log('Hello, world!'),
     });
@@ -30,6 +30,6 @@ class ExampleSimpleCommand implements Plugin {
 }
 
 export const plugin: PluginDescriptor = {
-  pluginId: 'dev.perfetto.ExampleSimpleCommand',
+  pluginId: 'com.example.ExampleSimpleCommand',
   plugin: ExampleSimpleCommand,
 };
