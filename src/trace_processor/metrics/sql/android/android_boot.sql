@@ -15,6 +15,10 @@
 --
 
 INCLUDE PERFETTO MODULE android.process_metadata;
+INCLUDE PERFETTO MODULE android.app_process_starts;
+
+SELECT RUN_METRIC('android/startup/android_post_boot_app_process_starts_metric.sql');
+
 
 CREATE OR REPLACE PERFETTO FUNCTION get_durations(process_name STRING)
 RETURNS TABLE(uint_sleep_dur LONG, total_dur LONG) AS
@@ -51,5 +55,18 @@ SELECT AndroidBootMetric(
     'launcher_breakdown', (
         SELECT NULL_IF_EMPTY(AndroidBootMetric_LauncherBreakdown(
             'cold_start_dur', dur))
-        FROM slice where name="LauncherColdStartup")
+        FROM slice where name="LauncherColdStartup"),
+    'full_trace_process_start_aggregation', (
+        SELECT NULL_IF_EMPTY(AndroidBootMetric_ProcessStartAggregation(
+            'total_start_sum', (SELECT SUM(total_dur) FROM _android_app_process_starts),
+            'num_of_processes', (SELECT COUNT(process_name) FROM _android_app_process_starts GROUP BY process_name),
+            'average_start_time', (SELECT AVG(total_dur) FROM _android_app_process_starts)))
+            FROM _android_app_process_starts),
+    'post_boot_process_start_aggregation', (
+        SELECT NULL_IF_EMPTY(AndroidBootMetric_ProcessStartAggregation(
+            'total_start_sum', (SELECT SUM(total_dur) FROM _postboot_app_process_start),
+            'num_of_processes', (SELECT COUNT(process_name) FROM _postboot_app_process_start GROUP BY process_name),
+            'average_start_time', (SELECT AVG(total_dur) FROM _postboot_app_process_start)))
+        FROM android_post_boot_app_process_starts_metric_output
+    )
 );
