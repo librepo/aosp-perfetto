@@ -1,0 +1,285 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a31c6c_0ff138b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "Thanks... that\u0027s was quite a page-in of TSImpl :)\n\nvery cool cl. some comments",
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cff4f8d5_bd06df46",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3170,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "hah, I was betting you would forget about this :P",
+      "range": {
+        "startLine": 3170,
+        "startChar": 3,
+        "endLine": 3170,
+        "endChar": 42
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "405750d2_8b01fed8",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3743,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "I think you can just do\n\nstd::set\u003cBufferID\u003e bufs(sessions-\u003ebuffers_index.begin(), sessions-\u003ebuffers_index.end());",
+      "range": {
+        "startLine": 3739,
+        "startChar": 25,
+        "endLine": 3743,
+        "endChar": 3
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26b882fd_42f80829",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3745,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "I find less confusing if you initialize flush_cnt to 1 here (and remove the already-redundant 0 assignment above).\nWhat\u0027s the point of initializing to 0 and then incrementing? Makes the code just harder to read (unles i\u0027m missing something)",
+      "range": {
+        "startLine": 3745,
+        "startChar": 0,
+        "endLine": 3745,
+        "endChar": 31
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b02c5b3f_55e9b6d5",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3790,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "imho this whole function becomes more readable if at this point you do:\n\nauto\u0026 pending_clone \u003d it-\u003esecond;\n\nthere are so many maps and vectors going aroudn that it\u0027s hard to follow what \"it-\u003esecond\" is",
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e79a5d0_8001a2c0",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3798,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "add a comment that says that not all the slots of the vector will be populated",
+      "range": {
+        "startLine": 3798,
+        "startChar": 58,
+        "endLine": 3798,
+        "endChar": 59
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ab7f87_f845e52a",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3801,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "imho the code below would have been a bit more legible if DoCloneBUffers returned a book and took a vector and here you did\n\n```\nstd::vector\u003cuptr\u003cTB\u003e\u003e buf_snaps;\nif (!DoCloneBuffers(src, buf_ids, \u0026buf_snaps)) {\n  ...\n}\n\n...\n```",
+      "range": {
+        "startLine": 3801,
+        "startChar": 7,
+        "endLine": 3801,
+        "endChar": 29
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d887d7d_98156f06",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3809,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "imho a bit more readable if you do the positive thing, i.e.\n\n```\nif (Buf_snaps[i])\n  pending_clone.buffers[i] \u003d std::move(bug_snaps[i])\n```",
+      "range": {
+        "startLine": 3807,
+        "startChar": 0,
+        "endLine": 3809,
+        "endChar": 7
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9c8126_afa76e08",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3823,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "imho at this point this should be called FinishCloneSession, because now it\u0027s the last part of a multi-stage process, wdyt?",
+      "range": {
+        "startLine": 3823,
+        "startChar": 13,
+        "endLine": 3823,
+        "endChar": 27
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d456c7d_3f5c7113",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3824,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "I think before dereferencing this you should, at the beginning of this function:\n\n1. check if the consumer is gone, and return early (although maybe you need to destory the pending clone)\n2. Cache it into a local variable so you know you can dereference it safely\n\n\nAs a more general quesiton, what happens if a consumer goes away in the middle of all this?\nCheck that DisconnectConsumer/FreeBuffers does the right thing",
+      "range": {
+        "startLine": 3824,
+        "startChar": 8,
+        "endLine": 3824,
+        "endChar": 34
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8591dc39_f0921c34",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3867,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "can you add a\n\n```suggestion\n\n  // Check that all the buffers are valid.\n  PERFETTO_DCHECK(std::all_of(buf_snaps.begin(), buf_snaps.end(),\n                                    [](const std::unique_ptr\u003cTraceBuffer\u003e\u0026 buf) {\n                                      return !!buf;\n                                    }));\n  return std::move(buf_snaps);\n}\n```",
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72cc864_aeb2da75",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3900,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "I think at this point we should have a `CHECK(std::all_of(buf_snaps.begin, end, not_empty))` right?",
+      "range": {
+        "startLine": 3900,
+        "startChar": 0,
+        "endLine": 3900,
+        "endChar": 1
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e07afce_dc7bf284",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "mostly for the future: when it gets to this level i feel it\u0027s nicer to do\n\nbool DoCloneBuffers(TS, set\u003cid\u003e, std::vector\u003cptr\u003cTB\u003e\u003e* out_vec)\n\nGood luck figuring out the right amount of -\u003e -\u003e -\u003e on that returned object ;)\n\nalso not a big deal and feel free to ignore",
+      "range": {
+        "startLine": 762,
+        "startChar": 2,
+        "endLine": 762,
+        "endChar": 58
+      },
+      "revId": "b699ef333072523e429e629ca30283a79af57402",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

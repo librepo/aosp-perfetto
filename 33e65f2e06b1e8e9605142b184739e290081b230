@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5046647e_6f063278",
+        "filename": "src/tracing/service/tracing_service_impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:10:55Z",
+      "side": 1,
+      "message": "Use FlatSet?\n\nEither that or pass a vector around, as you need set semantics only when you populate it (but then you can just use std::count() before inserting to avoid dupes)\n\nAlso, actually, I believe you do NOT want set here, because it\u0027s going to change the order of the buffers based on their ID, which is not necessarily monotonic.\nYou want to preserve the original order, right?",
+      "range": {
+        "startLine": 762,
+        "startChar": 44,
+        "endLine": 762,
+        "endChar": 62
+      },
+      "revId": "33e65f2e06b1e8e9605142b184739e290081b230",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
