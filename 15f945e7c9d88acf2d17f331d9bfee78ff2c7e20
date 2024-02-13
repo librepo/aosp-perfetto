@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eaf3c1bc_4bb1cc4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:46:50Z",
+      "side": 1,
+      "message": "Neat! LG with small comments",
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5cf6fff_7a780320",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:46:50Z",
+      "side": 1,
+      "message": "!name.empty() \u0026\u0026 ...\n\notherwise if name happens to be empty this will do weird things",
+      "range": {
+        "startLine": 152,
+        "startChar": 19,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0061b103_65e9d093",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:46:50Z",
+      "side": 1,
+      "message": "out of curiosity why the -1 here? You seem correct given the tests are quite comprehensive and pass... but couldn\u0027t figure this one out.",
+      "range": {
+        "startLine": 164,
+        "startChar": 45,
+        "endLine": 164,
+        "endChar": 49
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "167f9f29_c3c6f94b",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:46:50Z",
+      "side": 1,
+      "message": "i don\u0027t know if the compiler is smart enough, but I\u0027d probably manually hoist these outside of the ForEachSym (given it\u0027s already catpturing eveyrthing by ref with `[\u0026]`)",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 46
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f20f8bfb_b6272705",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-13T17:46:50Z",
+      "side": 1,
+      "message": "nit: +else\n```suggestion\n    else if (name.EndsWith(cfi_jt))\n```",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 5
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
