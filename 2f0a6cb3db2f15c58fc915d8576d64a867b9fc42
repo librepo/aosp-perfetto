@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87470872_6da725e3",
+        "filename": "src/trace_processor/db/column/make_chain.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-14T19:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2e77b65_ac78060e",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "2f0a6cb3db2f15c58fc915d8576d64a867b9fc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "47254cea_1e6bf832",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0f1c452_5cde7f13",
+        "filename": "src/trace_processor/db/column/make_chain_minimal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-14T19:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47254cea_1e6bf832",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 15
+      },
+      "revId": "2f0a6cb3db2f15c58fc915d8576d64a867b9fc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ce61ad6_329e460d",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-14T18:56:53Z",
       "side": 1,
       "message": "Can you add a comment for why is MakeChain() in here when it\u0027s not in most of different implementations?",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 55
+      },
+      "revId": "2f0a6cb3db2f15c58fc915d8576d64a867b9fc42",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf63675_4c7774c8",
+        "filename": "src/trace_processor/db/column/numeric_storage.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-14T19:08:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ce61ad6_329e460d",
       "range": {
         "startLine": 96,
         "startChar": 2,
