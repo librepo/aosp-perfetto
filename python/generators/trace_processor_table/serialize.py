@@ -487,7 +487,7 @@ class TableSerializer(object):
 
    protected:
     explicit ConstIterator(const {self.table_name}* table,
-                           Table::Iterator iterator)
+                           Table::IteratorLegacy iterator)
         : AbstractConstIterator(table, std::move(iterator)) {{}}
 
     uint32_t CurrentRowNumber() const {{
@@ -516,7 +516,7 @@ class TableSerializer(object):
     private:
      friend class {self.table_name};
 
-     explicit Iterator({self.table_name}* table, Table::Iterator iterator)
+     explicit Iterator({self.table_name}* table, Table::IteratorLegacy iterator)
         : ConstIterator(table, std::move(iterator)),
           mutable_table_(table) {{}}
 
@@ -669,22 +669,22 @@ class {self.table_name} : public macros_internal::MacroTable {{
   }}
 
   ConstIterator IterateRows() const {{
-    return ConstIterator(this, Table::IterateRows());
+    return ConstIterator(this, Table::IterateRowsLegacy());
   }}
 
-  Iterator IterateRows() {{ return Iterator(this, Table::IterateRows()); }}
+  Iterator IterateRows() {{ return Iterator(this, Table::IterateRowsLegacy()); }}
 
   ConstIterator FilterToIterator(
       const std::vector<Constraint>& cs,
       RowMap::OptimizeFor opt = RowMap::OptimizeFor::kMemory) const {{
     return ConstIterator(
-      this, ApplyAndIterateRows(QueryToRowMap(cs, {{}}, opt)));
+      this, ApplyAndIterateRowsLegacy(QueryToRowMap(cs, {{}}, opt)));
   }}
 
   Iterator FilterToIterator(
       const std::vector<Constraint>& cs,
       RowMap::OptimizeFor opt = RowMap::OptimizeFor::kMemory) {{
-    return Iterator(this, ApplyAndIterateRows(QueryToRowMap(cs, {{}}, opt)));
+    return Iterator(this, ApplyAndIterateRowsLegacy(QueryToRowMap(cs, {{}}, opt)));
   }}
 
   void ShrinkToFit() {{

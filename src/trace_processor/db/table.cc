@@ -19,6 +19,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <memory>
+#include <numeric>
 #include <utility>
 #include <vector>
 
@@ -224,6 +225,30 @@ void Table::OnConstructionCompleted(
           column::DataLayer::ChainCreationArgs{columns_[i].IsSorted()});
     }
     chains_.emplace_back(std::move(chain));
+  }
+}
+
+Table::Iterator::Iterator(const Table* table, ColsUsed cols_used, RowMap rm)
+    : cols_used_(cols_used), row_count_(rm.size()) {
+  std::vector<std::vector<uint32_t>> overlay_indices(table->overlays_.size());
+  for (uint32_t x = 0; x < table->columns().size(); ++x) {
+    if (!cols_used.IsColUsed(x)) {
+      continue;
+    }
+    const auto& col = table->columns()[x];
+    uint32_t col_idx = cols_used.CountUntil(x);
+
+    if (overlay_indices[col.overlay_index()].empty()) {
+      overlay_indices[col.overlay_index()] =
+          col.overlay().row_map().SelectRows(rm).TakeAsIndexVector();
+    }
+    indices_[col_idx] = overlay_indices[col.overlay_index()];
+    if (table->null_layers_[x]) {
+      table->null_layers_[x]->TranslateIndices(indices_[col_idx]);
+    }
+    PERFETTO_CHECK(row_count_ == indices_[col_idx].size());
+    table->storage_layers_[x]->GetStorageInfo(&base_ptrs_[col_idx],
+                                              &column_types_[col_idx]);
   }
 }
 

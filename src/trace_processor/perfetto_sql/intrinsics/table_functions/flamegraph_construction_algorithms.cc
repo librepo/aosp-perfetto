@@ -285,7 +285,7 @@ static std::unique_ptr<tables::ExperimentalFlamegraphTable>
 BuildFlamegraphTableCallstackSizeAndCount(
     std::unique_ptr<tables::ExperimentalFlamegraphTable> tbl,
     const std::vector<uint32_t>& callsite_to_merged_callsite,
-    Table::Iterator it) {
+    Table::IteratorLegacy it) {
   for (; it; ++it) {
     int64_t callsite_id =
         it.Get(tables::PerfSampleTable::ColumnIndex::callsite_id).long_value;
@@ -428,7 +428,7 @@ BuildNativeCallStackSamplingFlamegraph(
   return BuildFlamegraphTableCallstackSizeAndCount(
       std::move(table_and_callsites.tbl),
       table_and_callsites.callsite_to_merged_callsite,
-      storage->perf_sample_table().ApplyAndIterateRows(
+      storage->perf_sample_table().ApplyAndIterateRowsLegacy(
           RowMap(std::move(cs_rows))));
 }
 

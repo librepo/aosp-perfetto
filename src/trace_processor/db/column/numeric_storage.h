@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_NUMERIC_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_NUMERIC_STORAGE_H_
 
+#include <cstddef>
 #include <cstdint>
 #include <limits>
 #include <memory>
@@ -97,6 +98,11 @@ class NumericStorage final : public NumericStorageBase {
   // make_chain.cc/make_chain_minimal.cc depending on whether this is a minimal
   // or full build of trace processor.
   std::unique_ptr<DataLayerChain> MakeChain() override;
+
+  void GetStorageInfo(const char** ptr, ColumnType* data_type) override {
+    *ptr = reinterpret_cast<const char*>(vector_->data());
+    *data_type = storage_type_;
+  }
 
  private:
   class ChainImpl : public NumericStorageBase::ChainImpl {

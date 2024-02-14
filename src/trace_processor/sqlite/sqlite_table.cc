@@ -16,29 +16,33 @@
 
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
-#include <string.h>
+#include <sqlite3.h>
 #include <algorithm>
 #include <cinttypes>
-#include <map>
+#include <cstddef>
+#include <cstdint>
 #include <memory>
+#include <string>
+#include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
-#include "sqlite3.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/status_macros.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 namespace {
 
 std::string TypeToSqlString(SqlValue::Type type) {
   switch (type) {
-    case SqlValue::Type::kString:
+    case perfetto::trace_processor::SqlValue::Type::kString:
       return "TEXT";
     case SqlValue::Type::kLong:
       return "BIGINT";
@@ -439,5 +443,4 @@ int TypedSqliteTableBase::xBestIndex(sqlite3_vtab* t, sqlite3_index_info* idx) {
   return SQLITE_OK;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

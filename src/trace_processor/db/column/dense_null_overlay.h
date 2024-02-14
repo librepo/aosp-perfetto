@@ -18,8 +18,10 @@
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_DENSE_NULL_OVERLAY_H_
 
 #include <cstdint>
+#include <limits>
 #include <memory>
 #include <string>
+#include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
@@ -38,6 +40,12 @@ class DenseNullOverlay final : public DataLayer {
   std::unique_ptr<DataLayerChain> MakeChain(
       std::unique_ptr<DataLayerChain>,
       ChainCreationArgs = ChainCreationArgs()) override;
+
+  void TranslateIndices(std::vector<uint32_t>& res) override {
+    for (uint32_t& x : res) {
+      x = non_null_->IsSet(x) ? x : std::numeric_limits<uint32_t>::max();
+    }
+  }
 
  private:
   class ChainImpl : public DataLayerChain {

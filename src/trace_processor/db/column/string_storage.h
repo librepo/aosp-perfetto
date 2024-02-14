@@ -38,6 +38,11 @@ class StringStorage final : public DataLayer {
 
   std::unique_ptr<DataLayerChain> MakeChain() override;
 
+  void GetStorageInfo(const char** ptr, ColumnType* data_type) override {
+    *ptr = reinterpret_cast<const char*>(data_->data());
+    *data_type = ColumnType::kString;
+  }
+
  private:
   class ChainImpl : public DataLayerChain {
    public:
