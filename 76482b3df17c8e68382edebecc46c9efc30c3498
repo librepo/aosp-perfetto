@@ -33,6 +33,24 @@
       "message": "Even before I review, this just want to say that I\u0027m very much *not* a fan of inheritance for this: this seems perfectly possible to implement this with composition instead i.e. where the ftrace tracker depends on the common sched tracker.\n\nInheritance is complicating something which is already complicated and I\u0027d like to avoid it.",
       "revId": "76482b3df17c8e68382edebecc46c9efc30c3498",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36745f3d_6f4734b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-14T14:26:19Z",
+      "side": 1,
+      "message": "I don\u0027t have a strong opinion on it, so I\u0027ll follow your recommendation and reimplement a solution using composition instead of inheritance. \nLet\u0027s just way for the review then. \nThanks",
+      "parentUuid": "e32d327b_4e760ae2",
+      "revId": "76482b3df17c8e68382edebecc46c9efc30c3498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
