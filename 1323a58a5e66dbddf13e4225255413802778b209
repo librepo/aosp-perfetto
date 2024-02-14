@@ -86,6 +86,24 @@
       "parentUuid": "57a089fa_d13a733c",
       "revId": "1323a58a5e66dbddf13e4225255413802778b209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2417ecd7_1dd274e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-14T17:24:26Z",
+      "side": 1,
+      "message": "No need to retry, we can submit this. In this run the `bazel` configuration managed to finish. The failure is known and unrelated. Sorry about this.\n\nThanks!",
+      "parentUuid": "e2bff06f_2033e721",
+      "revId": "1323a58a5e66dbddf13e4225255413802778b209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
