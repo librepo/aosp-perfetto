@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23fda267_80319503",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/joined.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-14T13:58:26Z",
+      "side": 1,
+      "message": "I\u0027d call this \"track_context\" or \"with_track_context\" or similar. \"joined\" doesn\u0027t communicate the intent of this module.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "7a236096c9cfdb351d7cecadcd18de52d5d0a7c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
