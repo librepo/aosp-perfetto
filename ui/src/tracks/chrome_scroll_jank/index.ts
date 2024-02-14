@@ -181,6 +181,7 @@ class ChromeScrollJankPlugin implements Plugin {
     // Initialise the chrome_tasks_delaying_input_processing table. It will be
     // used in the tracks above.
     await ctx.engine.query(`
+      INCLUDE PERFETTO MODULE common.slices;
       select RUN_METRIC(
         'chrome/chrome_tasks_delaying_input_processing.sql',
         'duration_causing_jank_ms',
