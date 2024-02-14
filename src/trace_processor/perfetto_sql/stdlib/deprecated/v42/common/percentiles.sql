@@ -24,6 +24,13 @@ WITH nums AS
     WHERE num < $upper_limit)
 SELECT num FROM nums;
 
+CREATE PERFETTO FUNCTION _earliest_timestamp_for_counter_track(
+  -- Id of a counter track with a counter.
+  counter_track_id INT)
+-- Timestamp of first counter value. Null if doesn't exist.
+RETURNS LONG AS
+SELECT MIN(ts) FROM counter WHERE counter.track_id = $counter_track_id;
+
 --
 -- Get durations for percentile
 --
@@ -55,7 +62,7 @@ WITH percentiles_for_value AS (
     SELECT
         value,
         (CAST(SUM(dur) OVER(ORDER BY value ASC) AS DOUBLE) /
-            ($end_ts - MAX($start_ts, earliest_timestamp_for_counter_track($counter_track_id)))) * 100
+            ($end_ts - MAX($start_ts, _earliest_timestamp_for_counter_track($counter_track_id)))) * 100
         AS percentile_for_value
     FROM COUNTER_FOR_TIME_RANGE($counter_track_id, $start_ts, $end_ts)
     ORDER BY value ASC
