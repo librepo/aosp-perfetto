@@ -49,6 +49,12 @@ class StringStorage final : public DataLayer {
                                     SqlValue,
                                     uint32_t) const override;
 
+    UniqueSearchResult UniqueSearch(FilterOp,
+                                    SqlValue,
+                                    uint32_t*) const override {
+      return UniqueSearchResult::kNeedsFullSearch;
+    }
+
     SearchValidationResult ValidateSearchConstraints(FilterOp,
                                                      SqlValue) const override;
 
