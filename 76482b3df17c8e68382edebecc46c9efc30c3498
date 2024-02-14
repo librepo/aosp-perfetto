@@ -16,6 +16,23 @@
       "message": "PTAL,\nThanks",
       "revId": "76482b3df17c8e68382edebecc46c9efc30c3498",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e32d327b_4e760ae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-14T14:19:01Z",
+      "side": 1,
+      "message": "Even before I review, this just want to say that I\u0027m very much *not* a fan of inheritance for this: this seems perfectly possible to implement this with composition instead i.e. where the ftrace tracker depends on the common sched tracker.\n\nInheritance is complicating something which is already complicated and I\u0027d like to avoid it.",
+      "revId": "76482b3df17c8e68382edebecc46c9efc30c3498",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
