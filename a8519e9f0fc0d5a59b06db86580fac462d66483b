@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "762d4211_11e5b0af",
+        "filename": "Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-14T19:46:25Z",
+      "side": 1,
+      "message": "Lalit and Primiano, presubmit failed because this file was out-of-date. I ran the command to re-generate it and added it to the CL, but now it says it\u0027s not formatted. The formatting tool the linter says to run doesn\u0027t appear to be where it says it should be. The \"show fix\" doesn\u0027t apply to the new lines.\n\nAm I doing something wrong? Am I suppose to re-generate this file?",
+      "range": {
+        "startLine": 2390,
+        "startChar": 0,
+        "endLine": 2391,
+        "endChar": 56
+      },
+      "revId": "a8519e9f0fc0d5a59b06db86580fac462d66483b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
