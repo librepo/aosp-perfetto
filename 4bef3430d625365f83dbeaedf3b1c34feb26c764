@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4497a4c9_32a59b13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-14T21:29:45Z",
+      "side": 1,
+      "message": "Sorry, old CL. Please ignore.",
+      "revId": "4bef3430d625365f83dbeaedf3b1c34feb26c764",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
