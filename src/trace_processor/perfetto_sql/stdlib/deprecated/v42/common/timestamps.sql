@@ -15,7 +15,7 @@
 
 INCLUDE PERFETTO MODULE time.conversion;
 
-CREATE PERFETTO FUNCTION is_spans_overlapping(
+CREATE OR REPLACE PERFETTO FUNCTION is_spans_overlapping(
   ts1 LONG,
   ts_end1 LONG,
   ts2 LONG,
