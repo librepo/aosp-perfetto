@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f7b99c8_35ad749f",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3741,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-14T11:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c52588c6_720f6545",
+      "range": {
+        "startLine": 3741,
+        "startChar": 66,
+        "endLine": 3741,
+        "endChar": 67
+      },
+      "revId": "f1e5481df0145c9338d7c3e357065e8263db7a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5716924_b3ecd82e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a10ebeb2_557b9063",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3742,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-14T11:31:00Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "b5716924_b3ecd82e",
+      "range": {
+        "startLine": 3742,
+        "startChar": 21,
+        "endLine": 3742,
+        "endChar": 34
+      },
+      "revId": "f1e5481df0145c9338d7c3e357065e8263db7a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a592562_03056fb6",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-13T17:22:36Z",
       "side": 1,
       "message": "if you assign this once before, the code becomes a bit nicer to read.\nalthoguh not necessary if you wrap in a for loop",
+      "range": {
+        "startLine": 3760,
+        "startChar": 5,
+        "endLine": 3761,
+        "endChar": 63
+      },
+      "revId": "f1e5481df0145c9338d7c3e357065e8263db7a94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33fe9d9a_6d0fa57d",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3761,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-14T11:31:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a592562_03056fb6",
       "range": {
         "startLine": 3760,
         "startChar": 5,
