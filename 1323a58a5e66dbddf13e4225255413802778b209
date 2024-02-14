@@ -68,6 +68,24 @@
       "parentUuid": "79687d73_c4756a97",
       "revId": "1323a58a5e66dbddf13e4225255413802778b209",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2bff06f_2033e721",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1798295
+      },
+      "writtenOn": "2024-02-14T17:11:07Z",
+      "side": 1,
+      "message": "It looks like it\u0027s still failing, seemingly unrelated to my change, and other CLs are failing with the similar errors, like this one:\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/2964022\n\nShould I continue to rebase and retry until it works?",
+      "parentUuid": "57a089fa_d13a733c",
+      "revId": "1323a58a5e66dbddf13e4225255413802778b209",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
