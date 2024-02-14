@@ -14,7 +14,7 @@
 -- limitations under the License.
 --
 
-INCLUDE PERFETTO MODULE common.slices;
+INCLUDE PERFETTO MODULE slices.joined;
 
 -- Collect all GC slices. There's typically one enclosing slice but sometimes the
 -- CompactionPhase is outside the nesting and we need to include that.
@@ -36,7 +36,7 @@ SELECT
   upid,
   thread_name,
   process_name
-FROM thread_slice slice
+FROM slices_thread slice
 WHERE depth = 0
 ) SELECT
   gc_id,
