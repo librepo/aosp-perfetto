@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63945075_e7bd9e06",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-14T01:56:33Z",
+      "side": 1,
+      "message": "Good catch, done.",
+      "parentUuid": "c5cf6fff_7a780320",
+      "range": {
+        "startLine": 152,
+        "startChar": 19,
+        "endLine": 152,
+        "endChar": 20
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0061b103_65e9d093",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-13T17:46:50Z",
       "side": 1,
       "message": "out of curiosity why the -1 here? You seem correct given the tests are quite comprehensive and pass... but couldn\u0027t figure this one out.",
+      "range": {
+        "startLine": 164,
+        "startChar": 45,
+        "endLine": 164,
+        "endChar": 49
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee0f9671_57f8c854",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-14T01:56:33Z",
+      "side": 1,
+      "message": "In this case our token is a run of underscores, but the token re-joining will be adding one underscore as the implicit separator, so the net effect is that we\u0027ll need to subtract \"one underscore\" here.\n\nYou did the same before on line 162. (side note: the original function was surprisingly tricky to understand).",
+      "parentUuid": "0061b103_65e9d093",
       "range": {
         "startLine": 164,
         "startChar": 45,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "febb7723_064ab32f",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-14T01:56:33Z",
+      "side": 1,
+      "message": "The StringViews get compiled out. We\u0027re left with the short strings either assembled out of instruction constants (both cases on x64 and the short case on arm64), or a memcmp against a pointer to the constant in .rodata (arm64 \".cfi_jt\").\n\nSo I\u0027d rather keep the declarations close to their use for readability.\n\nExample from arm64:\n```\n~ \u003e printf \".cfi\" | xxd\n00000000: 2e63 6669                                .cfi\n~ \u003e objdump ...\n;     if (name.EndsWith(cfi)) {\n  108344: 528c65ca      mov     w10, #0x632e\n  108348: 72ad2cca      movk    w10, #0x6966, lsl #16\n  10834c: 6b0a013f      cmp     w9, w10\n```",
+      "parentUuid": "167f9f29_c3c6f94b",
+      "range": {
+        "startLine": 287,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 46
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f20f8bfb_b6272705",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-02-13T17:46:50Z",
       "side": 1,
       "message": "nit: +else\n```suggestion\n    else if (name.EndsWith(cfi_jt))\n```",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 291,
+        "endChar": 5
+      },
+      "revId": "15f945e7c9d88acf2d17f331d9bfee78ff2c7e20",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6582967f_49fd6cbd",
+        "filename": "src/kallsyms/kernel_symbol_map.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-14T01:56:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20f8bfb_b6272705",
       "range": {
         "startLine": 291,
         "startChar": 4,
