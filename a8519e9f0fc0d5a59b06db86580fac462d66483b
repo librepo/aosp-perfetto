@@ -22,6 +22,30 @@
       },
       "revId": "a8519e9f0fc0d5a59b06db86580fac462d66483b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f73f3f50_779ed641",
+        "filename": "Android.bp",
+        "patchSetId": 12
+      },
+      "lineNbr": 2391,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-14T19:47:45Z",
+      "side": 1,
+      "message": "Ignore the Bpfmt lint: as long as the CI is happy with it, all other Android side lints can be ignored.",
+      "parentUuid": "762d4211_11e5b0af",
+      "range": {
+        "startLine": 2390,
+        "startChar": 0,
+        "endLine": 2391,
+        "endChar": 56
+      },
+      "revId": "a8519e9f0fc0d5a59b06db86580fac462d66483b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
