@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0d5ceb0_f7d0a507",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/deprecated/v42/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-14T13:59:23Z",
+      "side": 1,
+      "message": "I\u0027m confused: where is the source for these? Surely there should be a corresponding deletion here?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "a214d37a435101a6b5aa7af49d89c01301e6ef93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
