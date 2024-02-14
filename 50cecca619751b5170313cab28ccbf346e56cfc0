@@ -16,6 +16,92 @@
       "message": "LG from my side thanks!",
       "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3783015_571d7233",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-14T18:19:51Z",
+      "side": 1,
+      "message": "LG with few minor comments left",
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb0bd1a_ffe03900",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-14T18:19:51Z",
+      "side": 1,
+      "message": "nit: ../../protos here and below (I think there is a presubmit that  should warn about this recently, but maybe your checkout doesn\u0027t have it eyt)",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "483ea06c_ad2ff894",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-14T18:19:51Z",
+      "side": 1,
+      "message": "Note: either here or in another CL you need to normalize UIDs so you don\u0027t filter out uids coming from non-primary profiles.\n\nWe do in trace processor when we do\n```\nvoid ProcessTracker::SetProcessUid(UniquePid upid, uint32_t uid) {\n  auto* process_table \u003d context_-\u003estorage-\u003emutable_process_table();\n  process_table-\u003emutable_uid()-\u003eSet(upid, uid);\n\n  // The notion of the app ID (as derived from the uid) is defined in\n  // frameworks/base/core/java/android/os/UserHandle.java\n  process_table-\u003emutable_android_appid()-\u003eSet(upid, uid % 100000);\n}\n```",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "590324cb_4e5179ca",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-14T18:19:51Z",
+      "side": 1,
+      "message": "I think this is unused?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
