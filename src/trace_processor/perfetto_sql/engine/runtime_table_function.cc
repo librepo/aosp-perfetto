@@ -125,7 +125,7 @@ RuntimeTableFunction::Cursor::~Cursor() {
 
 base::Status RuntimeTableFunction::Cursor::Filter(const QueryConstraints& qc,
                                                   sqlite3_value** argv,
-                                                  FilterHistory) {
+                                                  FilterArgs) {
   PERFETTO_TP_TRACE(metatrace::Category::FUNCTION_CALL, "TABLE_FUNCTION_CALL",
                     [this](metatrace::Record* r) {
                       r->AddArg("Function",

@@ -62,7 +62,7 @@ StatsTable::Cursor::~Cursor() = default;
 
 base::Status StatsTable::Cursor::Filter(const QueryConstraints&,
                                         sqlite3_value**,
-                                        FilterHistory) {
+                                        FilterArgs) {
   *this = Cursor(table_);
   return base::OkStatus();
 }

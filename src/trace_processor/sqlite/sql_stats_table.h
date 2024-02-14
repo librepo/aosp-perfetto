@@ -48,9 +48,7 @@ class SqlStatsTable final
     ~Cursor() final;
 
     // Implementation of SqliteTable::Cursor.
-    base::Status Filter(const QueryConstraints&,
-                        sqlite3_value**,
-                        FilterHistory);
+    base::Status Filter(const QueryConstraints&, sqlite3_value**, FilterArgs);
     base::Status Next();
     bool Eof();
     base::Status Column(sqlite3_context*, int N);

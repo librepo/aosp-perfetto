@@ -330,7 +330,7 @@ class SpanJoinOperatorTable final
 
     base::Status Filter(const QueryConstraints& qc,
                         sqlite3_value** argv,
-                        FilterHistory);
+                        FilterArgs);
     base::Status Next();
     base::Status Column(sqlite3_context* context, int N);
     bool Eof();

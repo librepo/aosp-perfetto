@@ -196,12 +196,32 @@ SqliteTable::Schema DbSqliteTable::ComputeSchema(const Table::Schema& schema,
 
 int DbSqliteTable::BestIndex(const QueryConstraints& qc, BestIndexInfo* info) {
   switch (context_->computation) {
-    case TableComputation::kStatic:
+    case TableComputation::kStatic: {
       BestIndex(schema_, context_->static_table->row_count(), qc, info);
+      std::vector<Constraint> cs;
+      for (const auto& c : qc.constraints()) {
+        std::optional<FilterOp> opt_op = SqliteOpToFilterOp(c.op);
+        if (opt_op) {
+          cs.push_back(
+              Constraint{static_cast<uint32_t>(c.column), *opt_op, SqlValue()});
+        }
+      }
+      info->unique_row = context_->static_table->IsUniqueQueryEligible(cs);
       break;
-    case TableComputation::kRuntime:
+    }
+    case TableComputation::kRuntime: {
       BestIndex(schema_, runtime_table_->row_count(), qc, info);
+      std::vector<Constraint> cs;
+      for (const auto& c : qc.constraints()) {
+        std::optional<FilterOp> opt_op = SqliteOpToFilterOp(c.op);
+        if (opt_op) {
+          cs.push_back(
+              Constraint{static_cast<uint32_t>(c.column), *opt_op, SqlValue()});
+        }
+      }
+      info->unique_row = runtime_table_->IsUniqueQueryEligible(cs);
       break;
+    }
     case TableComputation::kTableFunction:
       base::Status status = ValidateTableFunctionArguments(schema_, qc);
       if (!status.ok()) {
@@ -434,7 +454,18 @@ std::unique_ptr<SqliteTable::BaseCursor> DbSqliteTable::CreateCursor() {
 DbSqliteTable::Cursor::Cursor(DbSqliteTable* sqlite_table, QueryCache* cache)
     : SqliteTable::BaseCursor(sqlite_table),
       db_sqlite_table_(sqlite_table),
-      cache_(cache) {}
+      cache_(cache) {
+  switch (db_sqlite_table_->context_->computation) {
+    case TableComputation::kStatic:
+      upstream_table_ = db_sqlite_table_->context_->static_table;
+      break;
+    case TableComputation::kRuntime:
+      upstream_table_ = db_sqlite_table_->runtime_table_;
+      break;
+    case TableComputation::kTableFunction:
+      break;
+  }
+}
 DbSqliteTable::Cursor::~Cursor() = default;
 
 void DbSqliteTable::Cursor::TryCacheCreateSortedTable(
@@ -491,10 +522,20 @@ void DbSqliteTable::Cursor::TryCacheCreateSortedTable(
 
 base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
                                            sqlite3_value** argv,
-                                           FilterHistory history) {
+                                           FilterArgs args) {
   // Clear out the iterator before filtering to ensure the destructor is run
   // before the table's destructor.
   iterator_ = std::nullopt;
+
+  if (args.unique_row && args.history == FilterHistory::kSame) {
+    for (uint32_t i = 0; i < qc.constraints().size(); ++i) {
+      constraints_[i].value = SqliteValueToSqlValue(argv[i]);
+    }
+    mode_ = Mode::kSingleRow;
+    single_row_ = upstream_table_->UniqueQuery(constraints_);
+    eof_ = !single_row_.has_value();
+    return base::OkStatus();
+  }
 
   // We reuse this vector to reduce memory allocations on nested subqueries.
   constraints_.resize(qc.constraints().size());
@@ -524,6 +565,13 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
   }
   constraints_.resize(constraints_pos);
 
+  if (args.unique_row) {
+    mode_ = Mode::kSingleRow;
+    single_row_ = upstream_table_->UniqueQuery(constraints_);
+    eof_ = !single_row_.has_value();
+    return base::OkStatus();
+  }
+
   // We reuse this vector to reduce memory allocations on nested subqueries.
   orders_.resize(qc.order_by().size());
   for (size_t i = 0; i < qc.order_by().size(); ++i) {
@@ -535,20 +583,10 @@ base::Status DbSqliteTable::Cursor::Filter(const QueryConstraints& qc,
   // Setup the upstream table based on the computation state.
   switch (db_sqlite_table_->context_->computation) {
     case TableComputation::kStatic:
-      // If we have a static table, just set the upstream table to be the static
-      // table.
-      upstream_table_ = db_sqlite_table_->context_->static_table;
-
-      // Tries to create a sorted cached table which can be used to speed up
-      // filters below.
-      TryCacheCreateSortedTable(qc, history);
-      break;
     case TableComputation::kRuntime:
-      upstream_table_ = db_sqlite_table_->runtime_table_;
-
       // Tries to create a sorted cached table which can be used to speed up
       // filters below.
-      TryCacheCreateSortedTable(qc, history);
+      TryCacheCreateSortedTable(qc, args.history);
       break;
     case TableComputation::kTableFunction: {
       PERFETTO_TP_TRACE(metatrace::Category::QUERY_DETAILED,

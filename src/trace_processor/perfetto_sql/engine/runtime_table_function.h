@@ -72,7 +72,7 @@ class RuntimeTableFunction final
 
     base::Status Filter(const QueryConstraints& qc,
                         sqlite3_value**,
-                        FilterHistory);
+                        FilterArgs);
     base::Status Next();
     bool Eof();
     base::Status Column(sqlite3_context* context, int N);

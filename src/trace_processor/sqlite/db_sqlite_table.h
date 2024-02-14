@@ -38,8 +38,7 @@
 #include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 struct DbSqliteTableContext {
   enum class Computation {
@@ -92,13 +91,16 @@ class DbSqliteTable final
     Cursor(DbSqliteTable*, QueryCache*);
     ~Cursor() final;
 
+    Cursor(const Cursor&) = delete;
+    Cursor& operator=(const Cursor&) = delete;
+
     Cursor(Cursor&&) noexcept = default;
     Cursor& operator=(Cursor&&) = default;
 
     // Implementation of SqliteTable::Cursor.
     base::Status Filter(const QueryConstraints& qc,
                         sqlite3_value** argv,
-                        FilterHistory);
+                        FilterArgs);
 
     PERFETTO_ALWAYS_INLINE void Next() {
       if (mode_ == Mode::kSingleRow) {
@@ -147,9 +149,6 @@ class DbSqliteTable final
         const Table::Schema&,
         std::vector<Constraint>& constraints,
         std::vector<SqlValue>& function_arguments);
-
-    Cursor(const Cursor&) = delete;
-    Cursor& operator=(const Cursor&) = delete;
 
     DbSqliteTable* db_sqlite_table_ = nullptr;
     QueryCache* cache_ = nullptr;
@@ -223,7 +222,6 @@ class DbSqliteTable final
   RuntimeTable* runtime_table_;
 };
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
 
 #endif  // SRC_TRACE_PROCESSOR_SQLITE_DB_SQLITE_TABLE_H_

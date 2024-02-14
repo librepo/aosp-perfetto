@@ -64,7 +64,7 @@ SqlStatsTable::Cursor::~Cursor() = default;
 
 base::Status SqlStatsTable::Cursor::Filter(const QueryConstraints&,
                                            sqlite3_value**,
-                                           FilterHistory) {
+                                           FilterArgs) {
   *this = Cursor(table_);
   num_rows_ = storage_->sql_stats().size();
   return base::OkStatus();

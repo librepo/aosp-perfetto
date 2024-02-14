@@ -18,6 +18,9 @@
 #define SRC_TRACE_PROCESSOR_SQLITE_SQLITE_TABLE_H_
 
 #include <sqlite3.h>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
 #include <memory>
 #include <string>
 #include <type_traits>
@@ -46,7 +49,7 @@ class SqliteTable : public sqlite3_vtab {
   // Describes a column of this table.
   class Column {
    public:
-    Column(size_t idx,
+    Column(size_t index,
            std::string name,
            SqlValue::Type type,
            bool hidden = false);
@@ -81,9 +84,16 @@ class SqliteTable : public sqlite3_vtab {
       // nested subqueries.
       kSame = 1,
     };
+    struct FilterArgs {
+      FilterHistory history;
+      bool unique_row;
+    };
 
     explicit BaseCursor(SqliteTable* table);
     virtual ~BaseCursor();
+
+    BaseCursor(BaseCursor&) = delete;
+    BaseCursor& operator=(const BaseCursor&) = delete;
 
     // Methods to be implemented by derived table classes.
     // Note: these methods are intentionally not virtual for performance
@@ -93,7 +103,7 @@ class SqliteTable : public sqlite3_vtab {
     // Called to intialise the cursor with the constraints of the query.
     base::Status Filter(const QueryConstraints& qc,
                         sqlite3_value**,
-                        FilterHistory);
+                        FilterArgs);
 
     // Called to forward the cursor to the next row in the table.
     void Next();
@@ -108,9 +118,6 @@ class SqliteTable : public sqlite3_vtab {
     SqliteTable* table() const { return table_; }
 
    protected:
-    BaseCursor(BaseCursor&) = delete;
-    BaseCursor& operator=(const BaseCursor&) = delete;
-
     BaseCursor(BaseCursor&&) noexcept = default;
     BaseCursor& operator=(BaseCursor&&) = default;
 
@@ -129,12 +136,15 @@ class SqliteTable : public sqlite3_vtab {
     Schema(const Schema&);
     Schema& operator=(const Schema& t);
 
+    Schema(Schema&&);
+    Schema& operator=(Schema&& t);
+
     std::string ToCreateTableStmt() const;
 
     const std::vector<Column>& columns() const { return columns_; }
     std::vector<Column>* mutable_columns() { return &columns_; }
 
-    const std::vector<size_t> primary_keys() { return primary_keys_; }
+    const std::vector<size_t>& primary_keys() { return primary_keys_; }
 
    private:
     // The names and types of the columns of the table.
@@ -158,6 +168,9 @@ class SqliteTable : public sqlite3_vtab {
 
   // Public for unique_ptr destructor calls.
   virtual ~SqliteTable();
+
+  SqliteTable(const SqliteTable&) = delete;
+  SqliteTable& operator=(const SqliteTable&) = delete;
 
   // When set it logs all BestIndex and Filter actions on the console.
   static bool debug;
@@ -186,6 +199,9 @@ class SqliteTable : public sqlite3_vtab {
 
     // Estimated row count.
     int64_t estimated_rows = 0;
+
+    // TODO
+    bool unique_row = false;
   };
 
   SqliteTable();
@@ -213,9 +229,6 @@ class SqliteTable : public sqlite3_vtab {
   template <typename, typename>
   friend class TypedSqliteTable;
   friend class TypedSqliteTableBase;
-
-  SqliteTable(const SqliteTable&) = delete;
-  SqliteTable& operator=(const SqliteTable&) = delete;
 
   // The engine class this table is registered with. Used for restoring/saving
   // the table.
@@ -269,7 +282,7 @@ class TypedSqliteTableBase : public SqliteTable {
                             int argc,
                             const char* const* argv);
 
-  int SetStatusAndReturn(base::Status status) {
+  int SetStatusAndReturn(const base::Status& status) {
     if (!status.ok()) {
       sqlite3_free(zErrMsg);
       zErrMsg = sqlite3_mprintf("%s", status.c_message());
@@ -384,8 +397,9 @@ class TypedSqliteTable : public TypedSqliteTableBase {
     auto history = is_cached ? BaseCursor::FilterHistory::kSame
                              : BaseCursor::FilterHistory::kDifferent;
     auto* table = static_cast<SubTable*>(cursor->table());
-    return table->SetStatusAndReturn(
-        cursor->Filter(cursor->table()->qc_cache_, v, history));
+    return table->SetStatusAndReturn(cursor->Filter(
+        cursor->table()->qc_cache_, v,
+        BaseCursor::FilterArgs{history, static_cast<bool>(i & 1)}));
   }
   static int xNext(sqlite3_vtab_cursor* c) {
     auto* cursor = static_cast<typename SubTable::Cursor*>(c);

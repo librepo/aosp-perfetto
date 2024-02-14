@@ -16,23 +16,29 @@
 
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
-#include <string.h>
+#include <sqlite3.h>
 #include <algorithm>
 #include <cinttypes>
-#include <map>
+#include <cstdint>
+#include <cstring>
 #include <memory>
+#include <string>
+#include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
-#include "sqlite3.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/status_macros.h"
 
-namespace perfetto {
-namespace trace_processor {
+#include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+
+namespace perfetto::trace_processor {
 
 namespace {
 
@@ -222,7 +228,7 @@ SqliteTable::Column::Column(size_t index,
                             std::string name,
                             SqlValue::Type type,
                             bool hidden)
-    : index_(index), name_(name), type_(type), hidden_(hidden) {}
+    : index_(index), name_(std::move(name)), type_(type), hidden_(hidden) {}
 
 ////////////////////////////////////////////////////////////////////////////////
 // SqliteTable::Schema implementation
@@ -243,6 +249,9 @@ SqliteTable::Schema::Schema(std::vector<Column> columns,
 
 SqliteTable::Schema::Schema(const Schema&) = default;
 SqliteTable::Schema& SqliteTable::Schema::operator=(const Schema&) = default;
+
+SqliteTable::Schema::Schema(Schema&&) = default;
+SqliteTable::Schema& SqliteTable::Schema::operator=(Schema&&) = default;
 
 std::string SqliteTable::Schema::ToCreateTableStmt() const {
   std::string stmt = "CREATE TABLE x(";
@@ -434,10 +443,9 @@ int TypedSqliteTableBase::xBestIndex(sqlite3_vtab* t, sqlite3_index_info* idx) {
 
   idx->idxStr = out_qc_str.release();
   idx->needToFreeIdxStr = true;
-  idx->idxNum = ++table->best_index_num_;
+  idx->idxNum = ++table->best_index_num_ << 1 | info.unique_row;
 
   return SQLITE_OK;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

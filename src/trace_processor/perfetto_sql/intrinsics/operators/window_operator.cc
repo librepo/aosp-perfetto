@@ -102,7 +102,7 @@ WindowOperatorTable::Cursor::~Cursor() = default;
 
 base::Status WindowOperatorTable::Cursor::Filter(const QueryConstraints& qc,
                                                  sqlite3_value** argv,
-                                                 FilterHistory) {
+                                                 FilterArgs) {
   *this = Cursor(table_);
   window_start_ = table_->window_start_;
   window_end_ = table_->window_start_ + table_->window_dur_;
