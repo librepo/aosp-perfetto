@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca6cd5ce_1d78a6c9",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-14T19:22:02Z",
+      "side": 1,
+      "message": "Done - I\u0027m not use to `git cl upload` and used a lower-level command, which probably didn\u0027t execute the presubmit. I used `git cl upload` this time and it caught a couple things.",
+      "parentUuid": "dfb0bd1a_ffe03900",
+      "range": {
+        "startLine": 33,
+        "startChar": 5,
+        "endLine": 33,
+        "endChar": 7
+      },
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "483ea06c_ad2ff894",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dc4306d6_07714007",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-14T19:22:02Z",
+      "side": 1,
+      "message": "`uid` here is of type `Uid` which handles normalization. The uid in the context is of type `Uid` to ensure that comparisons are normalized. Rather than a type, should I change it to be a function, something like `uid_equals(a, b)`?\n\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/2909019/10/src/trace_redaction/trace_redaction_framework.h#32",
+      "parentUuid": "483ea06c_ad2ff894",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "590324cb_4e5179ca",
         "filename": "src/trace_redaction/trace_redactor.cc",
         "patchSetId": 10
@@ -94,6 +142,30 @@
       "writtenOn": "2024-02-14T18:19:51Z",
       "side": 1,
       "message": "I think this is unused?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 19
+      },
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8508167_2253beba",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-14T19:22:02Z",
+      "side": 1,
+      "message": "Done - I am amazed that you were able to notice that.",
+      "parentUuid": "590324cb_4e5179ca",
       "range": {
         "startLine": 23,
         "startChar": 0,
