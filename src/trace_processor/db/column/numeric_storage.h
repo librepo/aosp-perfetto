@@ -37,6 +37,12 @@ class NumericStorageBase : public DataLayer {
  protected:
   class ChainImpl : public DataLayerChain {
    public:
+    UniqueSearchResult UniqueSearch(FilterOp,
+                                    SqlValue,
+                                    uint32_t*) const override {
+      return UniqueSearchResult::kNeedsFullSearch;
+    }
+
     SearchValidationResult ValidateSearchConstraints(FilterOp,
                                                      SqlValue) const override;
 
