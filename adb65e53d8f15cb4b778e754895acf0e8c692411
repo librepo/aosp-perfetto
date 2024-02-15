@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89b77422_f15317e7",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T16:41:09Z",
+      "side": 1,
+      "message": "All of these should be moved to the header otherwise the ALWAYS_INLINE will be meaningless.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 0
+      },
+      "revId": "adb65e53d8f15cb4b778e754895acf0e8c692411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6831eed8_9a0debe9",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T16:41:09Z",
+      "side": 1,
+      "message": "GetPendingSchedInfoForCpu",
+      "range": {
+        "startLine": 79,
+        "startChar": 20,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "revId": "adb65e53d8f15cb4b778e754895acf0e8c692411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65ec216a_d30a7859",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T16:41:09Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure not all of this needs to be public: please separate into public/private.",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 85,
+        "endChar": 2
+      },
+      "revId": "adb65e53d8f15cb4b778e754895acf0e8c692411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5355171d_4b4d72cb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T16:41:09Z",
+      "side": 1,
+      "message": "Surely this should be calling into SchedEventTracker in the context instead of creating a separate instance? Otherwise I\u0027m not sure how you\u0027re planning on using in follow up patches.",
+      "range": {
+        "startLine": 105,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 41
+      },
+      "revId": "adb65e53d8f15cb4b778e754895acf0e8c692411",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
