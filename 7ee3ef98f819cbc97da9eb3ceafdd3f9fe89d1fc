@@ -22,6 +22,30 @@
       },
       "revId": "7ee3ef98f819cbc97da9eb3ceafdd3f9fe89d1fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eeaa042e_80e6e1d6",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-02-15T23:14:14Z",
+      "side": 1,
+      "message": "I guess we should probably also rename `interned_str_params` then",
+      "parentUuid": "44c8f50d_2b48620e",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "7ee3ef98f819cbc97da9eb3ceafdd3f9fe89d1fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
