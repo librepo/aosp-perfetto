@@ -22,6 +22,30 @@
       },
       "revId": "a214d37a435101a6b5aa7af49d89c01301e6ef93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0f9ae1_6eed7851",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/deprecated/v42/common/percentiles.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T11:46:24Z",
+      "side": 1,
+      "message": "No, as the source of this is in the deprecated module which will be deprecated later.",
+      "parentUuid": "a0d5ceb0_f7d0a507",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 16
+      },
+      "revId": "a214d37a435101a6b5aa7af49d89c01301e6ef93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
