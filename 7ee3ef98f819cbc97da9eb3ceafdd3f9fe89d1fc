@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44c8f50d_2b48620e",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T17:50:09Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t catch this previously but for consistency with every other interned field in trace processor, this needs to be called stacktrace_iid or similar (important is iid at the end).",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "7ee3ef98f819cbc97da9eb3ceafdd3f9fe89d1fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
