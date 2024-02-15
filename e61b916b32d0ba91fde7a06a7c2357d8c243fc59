@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf537aa_29f88040",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-15T16:33:12Z",
+      "side": 1,
+      "message": "Ok, I added a TODO",
+      "parentUuid": "b26876a9_32ba4582",
+      "range": {
+        "startLine": 3764,
+        "startChar": 24,
+        "endLine": 3764,
+        "endChar": 26
+      },
+      "revId": "e61b916b32d0ba91fde7a06a7c2357d8c243fc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "beb089dd_9d186911",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-02-15T13:15:25Z",
       "side": 1,
       "message": "micro-nit: imho adding a trailing comment ` // if (result.ok)` helps legibility a bit here",
+      "revId": "e61b916b32d0ba91fde7a06a7c2357d8c243fc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc73e630_f3006b80",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3821,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-15T16:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "beb089dd_9d186911",
       "revId": "e61b916b32d0ba91fde7a06a7c2357d8c243fc59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
