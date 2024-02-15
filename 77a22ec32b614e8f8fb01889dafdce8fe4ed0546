@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8f20a8c_8609475c",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "I don\u0027t understand how the index can be bigger. If it can be as an implementation detail of any other overlay then please add a comment.",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee038e95_a4499a7e",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "From how I understand it, if it is not IsSet then we want to do full search because we don\u0027t have the unique property? If yes, please add a comment. If no, please add a comment too :)",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "573f48f0_fc304b84",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "wouldn\u0027t it be cleaner to make an if statement on result of inner_-\u003eUniqueSearch being kMatch and otherwise return the result?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 50
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd990339_2288cdf8",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "022e3dfc_2c13c6d7",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "Maybe if statement?",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3a82e55_6ae989b7",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "I would add a comment in the DataLayer that this is best effort, i.e the fact that UniqueSearch returned kNeedsFullSearch doesn\u0027t mean that there is not one unique result, it\u0027s just that we can\u0027t fast-path it.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 46
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6b5ea25_981a7581",
+        "filename": "src/trace_processor/db/column/selector_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "I don\u0027t understand this constraint here, as above. Please add a comment",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6e7b864_7004a5d7",
+        "filename": "src/trace_processor/db/column/set_id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "Are you sure it\u0027s not worth here checking whether data_[sql_val.long_val] !\u003d sql_val? Should we really go through all the hoops when this result is quite common",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a074ddb_c382fcc9",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "I don\u0027t really understand why we should have two structs for this. In here it\u0027s not only syntactically similar, its also full semantic identity. Which you noticed, as you literally copy pasted the comments and didn\u0027t change them (so they still have `SingleSearch` mentioned)",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1f47b8e_0fdb27c1",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-15T06:56:33Z",
+      "side": 1,
+      "message": "Can you add a comment that we are attempting to fast path by maybe looking for unique result and why is it worth it? (it\u0027s a common result or whathaveyou)",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
