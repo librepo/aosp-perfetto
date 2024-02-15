@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c916320_8b26bbe4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T14:05:44Z",
+      "side": 1,
+      "message": "nit: android_oom_adj_score_to_bucket_name I think would be better. It\u0027s not clear what you\u0027re \"translating\" to with the current name",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 56
+      },
+      "revId": "9b19deec419151c7fc164ec0c8664a91cc41f5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74ec40f9_c39c893e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T14:05:44Z",
+      "side": 1,
+      "message": "I would expect transition \u003d the actual points of transition. Seeing \"dur\" on such a table IMO is confusing as it\u0027s not clear what that dur refers to.\n\nandroid_oom_adj_intervals IMO would be better",
+      "range": {
+        "startLine": 56,
+        "startChar": 22,
+        "endLine": 56,
+        "endChar": 49
+      },
+      "revId": "9b19deec419151c7fc164ec0c8664a91cc41f5b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
