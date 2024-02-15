@@ -31,45 +31,38 @@
 namespace perfetto::trace_processor::column {
 
 // Fake implementation of Storage for use in tests.
-class FakeStorage final : public DataLayer {
+class FakeStorage {
  public:
-  std::unique_ptr<DataLayerChain> MakeChain() override;
-
-  static std::unique_ptr<DataLayer> SearchAll(uint32_t size) {
-    return std::unique_ptr<DataLayer>(
-        new FakeStorage(size, SearchStrategy::kAll));
+  static std::unique_ptr<DataLayerChain> SearchAll(uint32_t size) {
+    return std::make_unique<ChainImpl>(size, SearchStrategy::kAll, Range(),
+                                       BitVector());
   }
 
-  static std::unique_ptr<DataLayer> SearchNone(uint32_t size) {
-    return std::unique_ptr<DataLayer>(
-        new FakeStorage(size, SearchStrategy::kNone));
+  static std::unique_ptr<DataLayerChain> SearchNone(uint32_t size) {
+    return std::make_unique<ChainImpl>(size, SearchStrategy::kNone, Range(),
+                                       BitVector());
   }
 
-  static std::unique_ptr<DataLayer> SearchSubset(uint32_t size, Range r) {
-    std::unique_ptr<FakeStorage> storage(
-        new FakeStorage(size, SearchStrategy::kRange));
-    storage->range_ = r;
-    return std::move(storage);
+  static std::unique_ptr<DataLayerChain> SearchSubset(uint32_t size, Range r) {
+    return std::make_unique<ChainImpl>(size, SearchStrategy::kRange, r,
+                                       BitVector());
   }
 
-  static std::unique_ptr<DataLayer> SearchSubset(uint32_t size, BitVector bv) {
-    std::unique_ptr<FakeStorage> storage(
-        new FakeStorage(size, SearchStrategy::kBitVector));
-    storage->bit_vector_ = std::move(bv);
-    return std::move(storage);
+  static std::unique_ptr<DataLayerChain> SearchSubset(uint32_t size,
+                                                      BitVector bv) {
+    return std::make_unique<ChainImpl>(size, SearchStrategy::kBitVector,
+                                       Range(), std::move(bv));
   }
 
-  static std::unique_ptr<DataLayer> SearchSubset(
+  static std::unique_ptr<DataLayerChain> SearchSubset(
       uint32_t size,
       const std::vector<uint32_t>& index_vec) {
-    std::unique_ptr<FakeStorage> storage(
-        new FakeStorage(size, SearchStrategy::kBitVector));
     BitVector bv(size);
     for (uint32_t i : index_vec) {
       bv.Set(i);
     }
-    storage->bit_vector_ = std::move(bv);
-    return std::move(storage);
+    return std::make_unique<ChainImpl>(size, SearchStrategy::kBitVector,
+                                       Range(), std::move(bv));
   }
 
  private:
@@ -112,13 +105,6 @@ class FakeStorage final : public DataLayer {
     Range range_;
     BitVector bit_vector_;
   };
-
-  FakeStorage(uint32_t size, SearchStrategy strategy);
-
-  uint32_t size_ = 0;
-  SearchStrategy strategy_ = SearchStrategy::kNone;
-  Range range_;
-  BitVector bit_vector_;
 };
 
 }  // namespace perfetto::trace_processor::column

@@ -256,7 +256,7 @@ TEST(QueryExecutor, ArrangementOverlaySubsetInputRange) {
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
   ArrangementOverlay storage(&arrangement, Indices::State::kNonmonotonic);
-  auto chain = storage.MakeChain(fake->MakeChain());
+  auto chain = storage.MakeChain(std::move(fake));
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(0u)};
   RowMap rm(1, 3);
@@ -270,7 +270,7 @@ TEST(QueryExecutor, ArrangementOverlaySubsetInputBitvector) {
 
   std::vector<uint32_t> arrangement{4, 1, 2, 2, 3};
   ArrangementOverlay storage(&arrangement, Indices::State::kNonmonotonic);
-  auto chain = storage.MakeChain(fake->MakeChain());
+  auto chain = storage.MakeChain(std::move(fake));
 
   Constraint c{0, FilterOp::kGe, SqlValue::Long(0u)};
   RowMap rm(1, 3);

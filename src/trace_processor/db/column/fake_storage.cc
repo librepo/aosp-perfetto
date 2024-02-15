@@ -19,7 +19,6 @@
 #include <algorithm>
 #include <cstdint>
 #include <iterator>
-#include <memory>
 #include <utility>
 
 #include "perfetto/base/logging.h"
@@ -29,14 +28,6 @@
 #include "src/trace_processor/db/column/types.h"
 
 namespace perfetto::trace_processor::column {
-
-FakeStorage::FakeStorage(uint32_t size, SearchStrategy strategy)
-    : size_(size), strategy_(strategy) {}
-
-std::unique_ptr<DataLayerChain> FakeStorage::MakeChain() {
-  return std::make_unique<ChainImpl>(size_, strategy_, range_,
-                                     bit_vector_.Copy());
-}
 
 FakeStorage::ChainImpl::ChainImpl(uint32_t size,
                                   SearchStrategy strategy,
