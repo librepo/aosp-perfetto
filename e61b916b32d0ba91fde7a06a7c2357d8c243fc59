@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8207802_8172de6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-15T13:15:25Z",
+      "side": 1,
+      "message": "lg with tiny final comments",
+      "revId": "e61b916b32d0ba91fde7a06a7c2357d8c243fc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b26876a9_32ba4582",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3764,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-15T13:15:25Z",
+      "side": 1,
+      "message": "just realized now something that is not related with your change, but might have been a lingering bug. should we also continue if `ds_inst.state !\u003d DataSourceInstanceState::STARTED`, like:\n\n```\n if (ds_inst.no_flush || ds_inst.state !\u003d DataSourceInstance::STARTED) {\n\n```\n\nI think this might prevent some failing flushes if they happen too late while stopping.\n\nIf you don\u0027t want to change it now, maybe add a TODO to re-evaluate this in future",
+      "range": {
+        "startLine": 3764,
+        "startChar": 24,
+        "endLine": 3764,
+        "endChar": 26
+      },
+      "revId": "e61b916b32d0ba91fde7a06a7c2357d8c243fc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beb089dd_9d186911",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3821,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-15T13:15:25Z",
+      "side": 1,
+      "message": "micro-nit: imho adding a trailing comment ` // if (result.ok)` helps legibility a bit here",
+      "revId": "e61b916b32d0ba91fde7a06a7c2357d8c243fc59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
