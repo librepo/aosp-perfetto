@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67e2ff96_c2a8a220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T11:43:05Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "21ea77448976ebc0eec054768b3f82b0c3500bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a0feb76_51a8b436",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-15T11:43:05Z",
+      "side": 1,
+      "message": "nit: we might need to do something special for this in the future as ftrace events are where we will spend almost all redaction time on. I\u0027d leave a TODO to look into the performance implications of this in the future.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "21ea77448976ebc0eec054768b3f82b0c3500bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
