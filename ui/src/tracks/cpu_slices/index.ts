@@ -525,10 +525,11 @@ class CpuSlices implements Plugin {
   async guessCpuSizes(engine: EngineProxy): Promise<Map<number, string>> {
     const cpuToSize = new Map<number, string>();
     await engine.query(`
-      INCLUDE PERFETTO MODULE common.cpus;
+      INCLUDE PERFETTO MODULE cpu.size;
     `);
     const result = await engine.query(`
-      SELECT cpu, GUESS_CPU_SIZE(cpu) as size FROM cpu_counter_track;
+      SELECT cpu, CPU_GUESS_SIZE(cpu) as size
+      FROM cpu_counter_track;
     `);
 
     const it = result.iter({
