@@ -46,6 +46,30 @@
       },
       "revId": "0590e1c23d6232f35b8c8d61fdd5358120ea88fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "725a5bae_9529e9c4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:12:34Z",
+      "side": 1,
+      "message": "As an FYI left joins kill performance for reasons I don\u0027t fully understand yet. Just something to keep in mind, I\u0027d avoid them where possible.",
+      "parentUuid": "1c4cd528_95a576eb",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "0590e1c23d6232f35b8c8d61fdd5358120ea88fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
