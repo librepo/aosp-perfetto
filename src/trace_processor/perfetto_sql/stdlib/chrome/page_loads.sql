@@ -7,7 +7,7 @@
 -- chrome instance. Chrome instance id needs to be recorded, and used here in
 -- combination with navigation id to uniquely identify page load metrics.
 
-INCLUDE PERFETTO MODULE slices.with_context;
+INCLUDE PERFETTO MODULE common.slices;
 
 CREATE PERFETTO VIEW _fcp_metrics AS
 SELECT
