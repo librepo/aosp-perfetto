@@ -56,7 +56,39 @@ SingleSearchResult FakeStorageChain::SingleSearch(FilterOp,
   PERFETTO_FATAL("For GCC");
 }
 
+<<<<<<< HEAD
 SearchValidationResult FakeStorageChain::ValidateSearchConstraints(
+=======
+UniqueSearchResult FakeStorage::ChainImpl::UniqueSearch(FilterOp,
+                                                        SqlValue,
+                                                        uint32_t* i) const {
+  switch (strategy_) {
+    case kAll:
+      if (size_ != 1) {
+        return UniqueSearchResult::kNeedsFullSearch;
+      }
+      *i = 0;
+      return UniqueSearchResult::kMatch;
+    case kNone:
+      return UniqueSearchResult::kNoMatch;
+    case kBitVector:
+      if (bit_vector_.CountSetBits() != 1) {
+        return UniqueSearchResult::kNeedsFullSearch;
+      }
+      *i = bit_vector_.IndexOfNthSet(0);
+      return UniqueSearchResult::kMatch;
+    case kRange:
+      if (range_.size() != 1) {
+        return UniqueSearchResult::kNeedsFullSearch;
+      }
+      *i = range_.start;
+      return UniqueSearchResult::kMatch;
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
+SearchValidationResult FakeStorage::ChainImpl::ValidateSearchConstraints(
+>>>>>>> 50567cb2f (tp: implement UniqueSearch for finding elements fast)
     FilterOp,
     SqlValue) const {
   return SearchValidationResult::kOk;
