@@ -70,6 +70,30 @@
       },
       "revId": "7ee3ef98f819cbc97da9eb3ceafdd3f9fe89d1fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79b2ce9_68b4310b",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-02-16T12:10:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2a56c4d_5be7c8d5",
+      "range": {
+        "startLine": 119,
+        "startChar": 33,
+        "endLine": 119,
+        "endChar": 52
+      },
+      "revId": "7ee3ef98f819cbc97da9eb3ceafdd3f9fe89d1fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
