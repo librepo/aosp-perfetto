@@ -70,6 +70,30 @@
       },
       "revId": "0590e1c23d6232f35b8c8d61fdd5358120ea88fc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8a79f6_ec719c4d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/oom_adjuster.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-02-16T12:29:06Z",
+      "side": 1,
+      "message": "Good to know. On a large post-boot trace, it takes about 1min vs 50s (with the join). Seems theres\u0027s a bigger bottleneck somewhere I\u0027ll investigate",
+      "parentUuid": "725a5bae_9529e9c4",
+      "range": {
+        "startLine": 95,
+        "startChar": 21,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "0590e1c23d6232f35b8c8d61fdd5358120ea88fc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
