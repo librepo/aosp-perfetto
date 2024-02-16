@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5b13792_1e037408",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_app_process_starts_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-16T13:48:07Z",
+      "side": 1,
+      "message": "You should not depend on internal implementations of module. If it\u0027s a good table/view, please expose it properly and document.",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 33
+      },
+      "revId": "df448589c3d8856d88345219c7b4fba1c1103e8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c37c01c2_3f1047ae",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_post_boot_app_process_starts_metric.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-16T13:48:07Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 32
+      },
+      "revId": "df448589c3d8856d88345219c7b4fba1c1103e8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
