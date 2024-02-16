@@ -1,0 +1,25 @@
+# Persistent tracing configuration. Only enabled on some devices for debugging
+# purposes when the property persist.debug.perfetto.persistent is set to 1.
+
+bugreport_score: 5
+bugreport_filename: "systrace.pftrace"
+flush_timeout_ms: 10000
+compression_type: COMPRESSION_TYPE_DEFLATE
+
+buffers {
+  size_kb: 409600
+  fill_policy: RING_BUFFER
+  transfer_on_clone: true
+  clear_before_clone: true
+}
+
+data_sources: {
+  config {
+    name: "android.surfaceflinger.layers"
+    surfaceflinger_layers_config: {
+        mode: MODE_GENERATED_BUGREPORT_ONLY
+        trace_flags: TRACE_FLAG_INPUT
+        trace_flags: TRACE_FLAG_BUFFERS
+    }
+  }
+}
