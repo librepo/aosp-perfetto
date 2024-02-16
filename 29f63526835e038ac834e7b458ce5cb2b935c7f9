@@ -22,6 +22,30 @@
       },
       "revId": "29f63526835e038ac834e7b458ce5cb2b935c7f9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce9431df_522f6414",
+        "filename": "protos/perfetto/metrics/android/app_process_starts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T14:51:44Z",
+      "side": 1,
+      "message": "I\u0027ve aggregated these metrics in the boot metric. This is a more unaggregated one. Should I rename this to something like unaggregated boot metric to make it clearer?",
+      "parentUuid": "0d0f3e15_522e4798",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "29f63526835e038ac834e7b458ce5cb2b935c7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
