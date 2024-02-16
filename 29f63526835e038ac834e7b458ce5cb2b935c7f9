@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d0f3e15_522e4798",
+        "filename": "protos/perfetto/metrics/android/app_process_starts_metric.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T14:25:12Z",
+      "side": 1,
+      "message": "This feels like it belongs in the boot metric. Any reason why it\u0027s separated out into it\u0027s own sub-metric?",
+      "range": {
+        "startLine": 19,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "29f63526835e038ac834e7b458ce5cb2b935c7f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
