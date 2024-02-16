@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd6beee0_3c9a7e4f",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "b8f20a8c_8609475c",
+      "range": {
+        "startLine": 79,
+        "startChar": 10,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee038e95_a4499a7e",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-15T06:56:33Z",
       "side": 1,
       "message": "From how I understand it, if it is not IsSet then we want to do full search because we don\u0027t have the unique property? If yes, please add a comment. If no, please add a comment too :)",
+      "range": {
+        "startLine": 82,
+        "startChar": 13,
+        "endLine": 82,
+        "endChar": 37
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3332a9b3_3ccb8b99",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee038e95_a4499a7e",
       "range": {
         "startLine": 82,
         "startChar": 13,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5b122f7_22270692",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Yes except if we add to the enum - then I\u0027d like every place to consider how to handle the result separately.",
+      "parentUuid": "573f48f0_fc304b84",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 50
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd990339_2288cdf8",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-15T06:56:33Z",
       "side": 1,
       "message": "As above",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a92bdf1_936b933a",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd990339_2288cdf8",
       "range": {
         "startLine": 120,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36d5ab38_fa3c4f7e",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "022e3dfc_2c13c6d7",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 50
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3a82e55_6ae989b7",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-02-15T06:56:33Z",
       "side": 1,
       "message": "I would add a comment in the DataLayer that this is best effort, i.e the fact that UniqueSearch returned kNeedsFullSearch doesn\u0027t mean that there is not one unique result, it\u0027s just that we can\u0027t fast-path it.",
+      "range": {
+        "startLine": 310,
+        "startChar": 0,
+        "endLine": 310,
+        "endChar": 46
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af4006cb_2740c506",
+        "filename": "src/trace_processor/db/column/numeric_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a82e55_6ae989b7",
       "range": {
         "startLine": 310,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdffbd99_9148e166",
+        "filename": "src/trace_processor/db/column/selector_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Discussed offline.",
+      "parentUuid": "a6b5ea25_981a7581",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 37
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6e7b864_7004a5d7",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-02-15T06:56:33Z",
       "side": 1,
       "message": "Are you sure it\u0027s not worth here checking whether data_[sql_val.long_val] !\u003d sql_val? Should we really go through all the hoops when this result is quite common",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 46
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "131af82c_bb1b4a8b",
+        "filename": "src/trace_processor/db/column/set_id_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "That\u0027s not unique: there can be multiple rows for a single setid.",
+      "parentUuid": "b6e7b864_7004a5d7",
       "range": {
         "startLine": 96,
         "startChar": 0,
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1278d1ac_9020a5bb",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "For now: I\u0027m also considering the future where there might be divergence between the two.",
+      "parentUuid": "2a074ddb_c382fcc9",
+      "range": {
+        "startLine": 41,
+        "startChar": 11,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1f47b8e_0fdb27c1",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-02-15T06:56:33Z",
       "side": 1,
       "message": "Can you add a comment that we are attempting to fast path by maybe looking for unique result and why is it worth it? (it\u0027s a common result or whathaveyou)",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 3
+      },
+      "revId": "77a22ec32b614e8f8fb01889dafdce8fe4ed0546",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa914884_f6990ce2",
+        "filename": "src/trace_processor/db/query_executor.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T16:03:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1f47b8e_0fdb27c1",
       "range": {
         "startLine": 60,
         "startChar": 0,
