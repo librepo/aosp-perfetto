@@ -332,6 +332,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8e775938_12e95055",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-16T12:09:22Z",
+      "side": 1,
+      "message": "If thats the case there should be a comment that this enum has to go.",
+      "parentUuid": "f77deeb1_afb7cc38",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "41bf19ef_6f0f4c13",
         "filename": "src/trace_processor/db/column/fake_storage.h",
         "patchSetId": 2
