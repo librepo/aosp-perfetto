@@ -89,10 +89,6 @@ function mkSpan(start: bigint, end: bigint) {
 }
 
 describe('TimeSpan', () => {
-  it('throws when start is later than end', () => {
-    expect(() => mkSpan(1n, 0n)).toThrow();
-  });
-
   it('can calc duration', () => {
     expect(mkSpan(10n, 20n).duration).toBe(10n);
   });
@@ -130,12 +126,12 @@ describe('TimeSpan', () => {
   it('checks intersection with span', () => {
     const x = mkSpan(10n, 20n);
 
-    expect(x.intersectsInterval(mkSpan(0n, 10n))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan(5n, 15n))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan(12n, 18n))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan(15n, 25n))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan(20n, 30n))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan(5n, 25n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(0n, 10n))).toBeFalsy();
+    expect(x.intersectsSpan(mkSpan(5n, 15n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(12n, 18n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(15n, 25n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(20n, 30n))).toBeFalsy();
+    expect(x.intersectsSpan(mkSpan(5n, 25n))).toBeTruthy();
   });
 
   it('checks intersection', () => {
@@ -157,5 +153,25 @@ describe('TimeSpan', () => {
   it('can pad', () => {
     const x = mkSpan(10n, 20n);
     expect(x.pad(5n)).toEqual(mkSpan(5n, 25n));
+  });
+
+  test('sanity check span with 0 duration', () => {
+    const x = mkSpan(10n, 10n);
+
+    // 0 duration spans cannot contain anything
+    expect(x.contains(Time.fromRaw(10n))).toBeFalsy();
+
+    // They can mathematically intersect with something
+    expect(x.intersects(Time.fromRaw(9n), Time.fromRaw(11n))).toBeTruthy();
+  });
+
+  test('sanity check span with negative duration', () => {
+    const x = mkSpan(10n, 0n);
+
+    // Negative spans cannot contain anything
+    expect(x.contains(Time.fromRaw(5n))).toBeFalsy();
+
+    // They can still technically intersect
+    expect(x.intersects(Time.fromRaw(-2n), Time.fromRaw(12n))).toBeTruthy();
   });
 });

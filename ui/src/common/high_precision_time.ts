@@ -12,7 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertTrue} from '../base/logging';
 import {Span, Time, time} from '../base/time';
 
 export type RoundMode = 'round'|'floor'|'ceil';
@@ -219,24 +218,16 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
     HighPrecisionTime.ZERO,
   );
 
-  constructor(start: time|HighPrecisionTime, end: time|HighPrecisionTime) {
-    this.start = (start instanceof HighPrecisionTime) ?
-      start :
-      HighPrecisionTime.fromTime(start);
-    this.end = (end instanceof HighPrecisionTime) ?
-      end :
-      HighPrecisionTime.fromTime(end);
-    assertTrue(
-      this.start.lte(this.end),
-      `TimeSpan start [${this.start}] cannot be greater than end [${
-        this.end}]`);
-  }
-
   static fromTime(start: time, end: time): HighPrecisionTimeSpan {
     return new HighPrecisionTimeSpan(
       HighPrecisionTime.fromTime(start),
       HighPrecisionTime.fromTime(end),
     );
+  }
+
+  constructor(start: HighPrecisionTime, end: HighPrecisionTime) {
+    this.start = start;
+    this.end = end;
   }
 
   get duration(): HighPrecisionTime {
@@ -259,7 +250,7 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
     }
   }
 
-  intersectsInterval(x: Span<HighPrecisionTime>): boolean {
+  intersectsSpan(x: Span<HighPrecisionTime>): boolean {
     return !(x.end.lte(this.start) || x.start.gte(this.end));
   }
 

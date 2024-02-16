@@ -1161,7 +1161,8 @@ async function computeVisibleTime(
 
   const ftraceBounds = await computeFtraceBounds(engine);
   if (ftraceBounds !== null) {
-    visibleStart = ftraceBounds.start;
+    // Don't push the start past the end!
+    visibleStart = Time.min(ftraceBounds.start, visibleEnd);
   }
   return HighPrecisionTimeSpan.fromTime(visibleStart, visibleEnd);
 }
