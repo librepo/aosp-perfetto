@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6973862_f5663765",
+        "filename": "protos/perfetto/metrics/android/app_process_starts_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T13:43:09Z",
+      "side": 1,
+      "message": "I\u0027ve added the aggregated metric to AndroidBootMetric.\nBut I think having the unaggregated metric separate is different.",
+      "parentUuid": "ff8a15e5_262e907f",
+      "range": {
+        "startLine": 22,
+        "startChar": 8,
+        "endLine": 22,
+        "endChar": 45
+      },
+      "revId": "4127d617be20b8b667963ace9d82b69ef64ce862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b26119a_f568960c",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-14T12:00:48Z",
       "side": 1,
       "message": "I thought EngProd wants aggregated metrics already or can they aggregate this?",
+      "range": {
+        "startLine": 24,
+        "startChar": 12,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "4127d617be20b8b667963ace9d82b69ef64ce862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93e4d100_5847c38d",
+        "filename": "protos/perfetto/metrics/android/app_process_starts_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T13:43:09Z",
+      "side": 1,
+      "message": "confirmed with Gopi and made a separate aggregated metric.",
+      "parentUuid": "6b26119a_f568960c",
       "range": {
         "startLine": 24,
         "startChar": 12,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9981e4c5_9dd9b009",
+        "filename": "protos/perfetto/metrics/android/app_process_starts_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T13:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b66d3914_50f72dbc",
+      "range": {
+        "startLine": 28,
+        "startChar": 23,
+        "endLine": 28,
+        "endChar": 37
+      },
+      "revId": "4127d617be20b8b667963ace9d82b69ef64ce862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8581db50_9ac592ca",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-02-14T12:00:48Z",
       "side": 1,
       "message": "Do you also want to special case service starts?",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "4127d617be20b8b667963ace9d82b69ef64ce862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "723df9d8_0097b0c7",
+        "filename": "protos/perfetto/metrics/android/app_process_starts_metric.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T13:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8581db50_9ac592ca",
       "range": {
         "startLine": 38,
         "startChar": 26,
@@ -133,6 +229,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bbc2275_7b0400fe",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_post_boot_app_process_starts_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T13:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c123ab8b_77001761",
+      "range": {
+        "startLine": 25,
+        "startChar": 7,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "4127d617be20b8b667963ace9d82b69ef64ce862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8817726f_d43bdbf7",
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eee77609_a81b5ccc",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_post_boot_app_process_starts_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T13:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8817726f_d43bdbf7",
+      "range": {
+        "startLine": 27,
+        "startChar": 39,
+        "endLine": 27,
+        "endChar": 48
+      },
+      "revId": "4127d617be20b8b667963ace9d82b69ef64ce862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "310a1b48_13ef65f9",
@@ -169,6 +313,30 @@
       "writtenOn": "2024-02-14T12:00:48Z",
       "side": 1,
       "message": "Can you add a more specific match? Maybe with \u0027\u003d\u0027 or at \u0027USER_UNLOCKED*\u0027?\n\nAlso, GLOB is preferred over LIKE",
+      "range": {
+        "startLine": 28,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "4127d617be20b8b667963ace9d82b69ef64ce862",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff32cfa0_b1358480",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_post_boot_app_process_starts_metric.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-16T13:43:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "310a1b48_13ef65f9",
       "range": {
         "startLine": 28,
         "startChar": 36,
