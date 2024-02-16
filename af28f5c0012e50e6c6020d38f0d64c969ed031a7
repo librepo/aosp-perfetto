@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d932ff5b_fac54cd3",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:14:17Z",
+      "side": 1,
+      "message": "This seems not formatted, please run git cl format.",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 130,
+        "endChar": 12
+      },
+      "revId": "af28f5c0012e50e6c6020d38f0d64c969ed031a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
