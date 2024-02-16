@@ -47,6 +47,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd8cba2_b70c5aa5",
+        "filename": "src/trace_processor/db/column/data_layer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15b38c7c_904ea779",
+      "range": {
+        "startLine": 47,
+        "startChar": 66,
+        "endLine": 47,
+        "endChar": 75
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "463aaa0a_d99d331f",
+        "filename": "src/trace_processor/db/column/data_layer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8e258c5_e5621a9d",
+      "range": {
+        "startLine": 47,
+        "startChar": 3,
+        "endLine": 47,
+        "endChar": 7
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19f25636_d60569f1",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-16T07:07:37Z",
       "side": 1,
       "message": "If only there would be a way to not have to list people but rather list bugs :)",
+      "range": {
+        "startLine": 49,
+        "startChar": 3,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c731154_829c50d2",
+        "filename": "src/trace_processor/db/column/data_layer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19f25636_d60569f1",
       "range": {
         "startLine": 49,
         "startChar": 3,
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c62ceebf_4300ab77",
+        "filename": "src/trace_processor/db/column/data_layer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0d34d97_31fd5946",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 55
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9334e364_e42325c3",
@@ -106,6 +202,30 @@
       "writtenOn": "2024-02-16T07:07:37Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 69
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1169b8_e532ee73",
+        "filename": "src/trace_processor/db/column/data_layer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9334e364_e42325c3",
       "range": {
         "startLine": 98,
         "startChar": 0,
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d843da71_d4d22229",
+        "filename": "src/trace_processor/db/column/data_layer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "845158e0_5650df28",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 39
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8845bef0_01fde311",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-02-16T07:07:37Z",
       "side": 1,
       "message": "Add a comment. And maybe change the name, because from what I gathered this is here to stay.",
+      "range": {
+        "startLine": 66,
+        "startChar": 13,
+        "endLine": 66,
+        "endChar": 17
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f77deeb1_afb7cc38",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "No this will not stay, this is a temporary thing until you disentangle table. Once that happens, I have a plan to remove this.",
+      "parentUuid": "8845bef0_01fde311",
       "range": {
         "startLine": 66,
         "startChar": 13,
@@ -185,6 +353,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd11c6fa_660d5d01",
+        "filename": "src/trace_processor/db/column/fake_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41bf19ef_6f0f4c13",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 22
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bf51955_3aadc973",
@@ -208,6 +400,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41231e5e_3b80db03",
+        "filename": "src/trace_processor/db/column/fake_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bf51955_3aadc973",
+      "range": {
+        "startLine": 36,
+        "startChar": 41,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c0ae574_eea5753f",
@@ -221,6 +437,30 @@
       "writtenOn": "2024-02-16T07:07:37Z",
       "side": 1,
       "message": "Can you add in the commint description if there are any performance costs of this change? Maybe benchmark results if there are",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 3
+      },
+      "revId": "d64072fbfac91df447442db97a8e6765a5154f03",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b91155_40a33fab",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-16T12:00:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c0ae574_eea5753f",
       "range": {
         "startLine": 101,
         "startChar": 0,
