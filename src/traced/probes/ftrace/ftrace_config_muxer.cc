@@ -23,11 +23,13 @@
 
 #include <algorithm>
 #include <iterator>
+#include <limits>
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/ext/base/utils.h"
 #include "src/traced/probes/ftrace/atrace_wrapper.h"
 #include "src/traced/probes/ftrace/compact_sched.h"
+#include "src/traced/probes/ftrace/ftrace_config_utils.h"
 #include "src/traced/probes/ftrace/ftrace_stats.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
@@ -765,12 +767,11 @@ bool FtraceConfigMuxer::SetupConfig(FtraceConfigId id,
   std::vector<std::string> categories(request.atrace_categories());
   ds_configs_.emplace(
       std::piecewise_construct, std::forward_as_tuple(id),
-      std::forward_as_tuple(std::move(filter), std::move(syscall_filter),
-                            compact_sched, std::move(ftrace_print_filter),
-                            std::move(apps), std::move(categories),
-                            request.symbolize_ksyms(),
-                            request.preserve_ftrace_buffer(),
-                            GetSyscallsReturningFds(syscalls_)));
+      std::forward_as_tuple(
+          std::move(filter), std::move(syscall_filter), compact_sched,
+          std::move(ftrace_print_filter), std::move(apps),
+          std::move(categories), request.symbolize_ksyms(),
+          request.drain_buffer_percent(), GetSyscallsReturningFds(syscalls_)));
   return true;
 }
 
@@ -780,15 +781,21 @@ bool FtraceConfigMuxer::ActivateConfig(FtraceConfigId id) {
     return false;
   }
 
-  // Enable tracing_on to activate ftrace ring buffer before activate the first
-  // config.
+  // Pick the lowest buffer_percent across the new set of active configs.
+  if (!UpdateBufferPercent(id)) {
+    PERFETTO_ELOG(
+        "Invalid FtraceConfig.drain_buffer_percent or "
+        "/sys/kernel/tracing/buffer_percent file permissions.");
+    // carry on, non-critical error
+  }
+
+  // Enable kernel event writer.
   if (active_configs_.empty()) {
     if (!ftrace_->SetTracingOn(true)) {
       PERFETTO_ELOG("Failed to enable ftrace.");
       return false;
     }
   }
-
   active_configs_.insert(id);
   return true;
 }
@@ -849,12 +856,16 @@ bool FtraceConfigMuxer::RemoveConfig(FtraceConfigId config_id) {
     }
   }
 
+  // Update buffer_percent to the minimum of the remaining configs.
+  UpdateBufferPercent(/*new_cfg_id=*/std::optional<FtraceConfigId>{});
+
   // Even if we don't have any other active configs, we might still have idle
   // configs around. Tear down the rest of the ftrace config only if all
   // configs are removed.
   if (ds_configs_.empty()) {
     if (ftrace_->SetCpuBufferSizeInPages(1))
       current_state_.cpu_buffer_size_pages = 1;
+    ftrace_->SetBufferPercent(50);
     ftrace_->DisableAllEvents();
     ftrace_->ClearTrace();
     ftrace_->SetTracingOn(current_state_.saved_tracing_on);
@@ -952,6 +963,30 @@ void FtraceConfigMuxer::SetupBufferSize(const FtraceConfig& request) {
 
 size_t FtraceConfigMuxer::GetPerCpuBufferSizePages() {
   return current_state_.cpu_buffer_size_pages;
+}
+
+// If new_cfg_id is set, consider it in addition to already active configs
+// as we're trying to activate it.
+bool FtraceConfigMuxer::UpdateBufferPercent(
+    std::optional<FtraceConfigId> new_cfg_id) {
+  uint32_t kUnsetPercent = std::numeric_limits<uint32_t>::max();
+  uint32_t min_percent = kUnsetPercent;
+  auto update_min_percent = [this, &min_percent](FtraceConfigId cfg_id) {
+    auto ds_it = ds_configs_.find(cfg_id);
+    if (ds_it != ds_configs_.end() && ds_it->second.buffer_percent > 0) {
+      min_percent = std::min(min_percent, ds_it->second.buffer_percent);
+    }
+  };
+
+  if (new_cfg_id.has_value())
+    update_min_percent(new_cfg_id.value());
+  for (auto cfg_id : active_configs_)
+    update_min_percent(cfg_id);
+
+  if (min_percent == kUnsetPercent)
+    return true;
+  // Let the kernel ignore values >100.
+  return ftrace_->SetBufferPercent(min_percent);
 }
 
 void FtraceConfigMuxer::UpdateAtrace(const FtraceConfig& request,
