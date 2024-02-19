@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da7b6e3_9c9b53c9",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-19T13:52:52Z",
+      "side": 1,
+      "message": "@natanieljr@google.com @keanmariotti@google.com\n\nWhat other data sources should we have here?",
+      "revId": "6cba312acac598d6c84486e9d19871830418377f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
