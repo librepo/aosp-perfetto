@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c623b7a2_b0790186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-19T10:06:49Z",
+      "side": 1,
+      "message": "Primiano, would you please take a look? Thanks.\n\nUpdates:\n* Use RelayClientID in connecting the relay client in ConnectRelayClient()\n* Optionally enable the relay endpoint using TracingServiceInitOpts.",
+      "revId": "7c54087c195107d14bdc02f7caa8415ebc269770",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

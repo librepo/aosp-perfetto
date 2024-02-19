@@ -330,6 +330,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfc23768_00fb68d7",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-19T10:06:49Z",
+      "side": 1,
+      "message": "As discussed offline, this is updated to use RelayClientID, which is a pair of machine ID and client ID, to identify the connected client. Also leave a TODO in tracing_service.h about this design decision and revisit when we need an RelayClient* object to represent the client on the host side.",
+      "parentUuid": "4bb46fea_f1287516",
+      "range": {
+        "startLine": 539,
+        "startChar": 39,
+        "endLine": 539,
+        "endChar": 55
+      },
+      "revId": "6df20475286a04ce0c48cdee2f6ba4ca6b4411e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fffcfd_07e09b52",
@@ -367,6 +391,30 @@
       "side": 1,
       "message": "If two relay clients are connected (while this should be avoided but it\u0027s possible), the 2 clients will share the same RelayEndpointImpl object. They\u0027ll both call the SyncClock() method and take more-than-necessary clock snapshots in the tracing service under the same machine ID. If one client is disconnected, it\u0027ll clear the endpoint in the tracing service, and the other one connection will recreate the endpoint it the SyncClock() method.\n\nI think we still need to identify different endpoints based on ipc::ClientID. It\u0027s updated in the latest revision that tracks relay clients using ipc::ClientID and deduplicate RemoteClockSync trace packets based on machine ID.",
       "parentUuid": "65fffcfd_07e09b52",
+      "range": {
+        "startLine": 543,
+        "startChar": 17,
+        "endLine": 543,
+        "endChar": 24
+      },
+      "revId": "6df20475286a04ce0c48cdee2f6ba4ca6b4411e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1205dac_0e39c6de",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-19T10:06:49Z",
+      "side": 1,
+      "message": "Updated with RelayClientID to allow multiple clients from the same machine.",
+      "parentUuid": "fb300f19_70b683aa",
       "range": {
         "startLine": 543,
         "startChar": 17,
