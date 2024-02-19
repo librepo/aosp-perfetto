@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69fa6fee_18b301b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-19T18:39:54Z",
+      "side": 1,
+      "message": "LG with minor comments",
+      "revId": "ecd03a0888f56574eaa45ac4f28c327325ef2f0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52e3049a_e2c81ab2",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-19T18:39:54Z",
+      "side": 1,
+      "message": "persistent_sysui_tracing_for_bugreport ?",
+      "range": {
+        "startLine": 162,
+        "startChar": 35,
+        "endLine": 162,
+        "endChar": 45
+      },
+      "revId": "ecd03a0888f56574eaa45ac4f28c327325ef2f0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26695ea0_8cc9ebc5",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-19T18:39:54Z",
+      "side": 1,
+      "message": "+ `\u0026\u0026 property:ro.debuggable\u003d1`",
+      "range": {
+        "startLine": 162,
+        "startChar": 82,
+        "endLine": 162,
+        "endChar": 83
+      },
+      "revId": "ecd03a0888f56574eaa45ac4f28c327325ef2f0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47053979_776b0ada",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-19T18:39:54Z",
+      "side": 1,
+      "message": "Add a comment saying this is to avoid that if something disabled traced.enable init  doesn\u0027t try to respawn the cmdline all the time",
+      "range": {
+        "startLine": 170,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 34
+      },
+      "revId": "ecd03a0888f56574eaa45ac4f28c327325ef2f0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a80f5a_e9086bb0",
+        "filename": "perfetto.rc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-19T18:39:54Z",
+      "side": 1,
+      "message": "not needed?\nInstead I\u0027d add it `timeout_period 86400` to restart every day?\nAlso maybe `restart 60` so if somethign goes wrong we don\u0027t spam the log too much?\ntraced should enver crash, and if it does waiting 5 vs 60 seconds doesn\u0027t seem much.",
+      "range": {
+        "startLine": 181,
+        "startChar": 4,
+        "endLine": 181,
+        "endChar": 15
+      },
+      "revId": "ecd03a0888f56574eaa45ac4f28c327325ef2f0d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
