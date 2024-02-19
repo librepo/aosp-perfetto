@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5703087_e3e8c9bd",
+        "filename": "protos/perfetto/metrics/android/android_boot_unagg.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-19T17:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "563b36ad_89ef13ee",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18ac6d96_c7cab966",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-19T13:35:20Z",
       "side": 1,
       "message": "this should just be android_app_process_starts",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 80
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7006664b_2eb1fb6b",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-19T17:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18ac6d96_c7cab966",
       "range": {
         "startLine": 282,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e6e785_e14a703d",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-19T17:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e085d9ab_e2ae2905",
+      "range": {
+        "startLine": 69,
+        "startChar": 65,
+        "endLine": 69,
+        "endChar": 92
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "638c5ed5_e83cc060",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-19T13:41:48Z",
       "side": 1,
       "message": "Same comment as in `android_app_process_start_metric.sql` file.",
+      "range": {
+        "startLine": 36,
+        "startChar": 17,
+        "endLine": 36,
+        "endChar": 44
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6c08816_0cf41ccd",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot_unagg.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-19T17:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "638c5ed5_e83cc060",
       "range": {
         "startLine": 36,
         "startChar": 17,
@@ -178,6 +274,30 @@
       "side": 1,
       "message": "Thanks. Parth, you can just expose this table as-is then.",
       "parentUuid": "6ca066b1_ef7cbfba",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea591677_91996a5d",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_app_process_starts_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-19T17:53:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f68d9f33_0b1d5a3b",
       "range": {
         "startLine": 34,
         "startChar": 9,
