@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de9e626_7158e589",
+        "filename": "tools/check_sql_modules.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-19T16:00:13Z",
+      "side": 1,
+      "message": "this should be lowercase if you\u0027re using casefold",
+      "range": {
+        "startLine": 114,
+        "startChar": 10,
+        "endLine": 114,
+        "endChar": 41
+      },
+      "revId": "98b076f7c2b2d8f4a3319a176379112ab7863c22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
