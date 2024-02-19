@@ -16,6 +16,24 @@
       "message": "Looks very cool, just had a few questions/comments:\n\n1. We use multiple types of tables in the plugin, perhaps we will want to migrate another table, to this at some point - https://screenshot.googleplex.com/8PFjpm2xortz394\n2. Some quick thoughts about the UX - https://screenshot.googleplex.com/4fe2Q5KPY7irbSn",
       "revId": "edc11f7c1c36293f0d03046dfc7cbb81d62d2641",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff457bf5_02895c90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-02-19T18:23:33Z",
+      "side": 1,
+      "message": "Re: multiple types of tables: this is a tree table, which is fairly unique in its structure, so it will probably still make sense to have two slightly different tables.\n\nRe: UX: Good points. For name, I want to keep \"EventLatency\" in the name, as we are showing this information when a substage is selected as well, so I think that having \"EventLatency\" in the name helps to highlight that this information applies to the entire EventLatency. So WDYT about \"EventLatency stage breakdown\"?\n\nFor minimising the white space: I think that the most useful thing would be to somehow hide the \"Description\" panel by default (e.g. add a some sort of \"help\" button, so the description is shown in a popup when the user clicks on it, rather than always occupying valuable screen space).",
+      "parentUuid": "3c69f9a9_e67204bf",
+      "revId": "edc11f7c1c36293f0d03046dfc7cbb81d62d2641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
