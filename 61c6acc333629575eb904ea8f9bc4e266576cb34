@@ -162,6 +162,30 @@
       },
       "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f68d9f33_0b1d5a3b",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_app_process_starts_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-02-19T13:55:13Z",
+      "side": 1,
+      "message": "Thanks. Parth, you can just expose this table as-is then.",
+      "parentUuid": "6ca066b1_ef7cbfba",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
