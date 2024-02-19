@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b427417e_ddd45169",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-02-19T18:00:28Z",
+      "side": 1,
+      "message": "Nit - formatting here and in the other files for line length.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 138
+      },
+      "revId": "a3c017c5503c7938a9bf00f374b2303b9ec4ee11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a04d421_ae2263d0",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-02-19T18:00:28Z",
+      "side": 1,
+      "message": "This WHERE clause is similar to the SQL in index.ts [here](https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/tracks/chrome_scroll_jank/index.ts;l\u003d262;bpv\u003d0). Perhaps a constant might be helpful for when keeping things consistent when it is migrated to stdlib.\n\nNot for this patch, but perhaps we may in the future want to incorporate the event latency query in index.ts into the same stdlib table as well - WDYT?",
+      "range": {
+        "startLine": 212,
+        "startChar": 4,
+        "endLine": 219,
+        "endChar": 61
+      },
+      "revId": "a3c017c5503c7938a9bf00f374b2303b9ec4ee11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c69f9a9_e67204bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-02-19T18:00:28Z",
+      "side": 1,
+      "message": "Looks very cool, just had a few questions/comments:\n\n1. We use multiple types of tables in the plugin, perhaps we will want to migrate another table, to this at some point - https://screenshot.googleplex.com/8PFjpm2xortz394\n2. Some quick thoughts about the UX - https://screenshot.googleplex.com/4fe2Q5KPY7irbSn",
+      "revId": "edc11f7c1c36293f0d03046dfc7cbb81d62d2641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
