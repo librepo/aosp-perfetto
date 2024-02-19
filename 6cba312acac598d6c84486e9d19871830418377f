@@ -34,6 +34,24 @@
       "parentUuid": "5da7b6e3_9c9b53c9",
       "revId": "6cba312acac598d6c84486e9d19871830418377f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94d3558_53d546f1",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-19T17:56:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d330eb6_b2ba18ee",
+      "revId": "6cba312acac598d6c84486e9d19871830418377f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
