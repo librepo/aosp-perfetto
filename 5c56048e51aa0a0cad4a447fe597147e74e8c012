@@ -16,6 +16,29 @@
       "message": "lgtm!",
       "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e4e5aa6_feb0f396",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-19T17:43:21Z",
+      "side": 1,
+      "message": "two things here:\n\n1. Why do you need the 3 (Which is w+x) on others?\n2. At very least this should be 0773. the 0 on a group (or user) has this very obscure and unespected \"negation\" semantic. So essentially here you are saying (if you exclude selinux, which is completely orthogonal): \"root can rwx, everybody can w+x BUT shell can not access this at all\"\n\nIn essence I think this should be either 0770 or 0773 or 0733, but seems very weird for this to be 0703",
+      "range": {
+        "startLine": 61,
+        "startChar": 47,
+        "endLine": 61,
+        "endChar": 51
+      },
+      "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
