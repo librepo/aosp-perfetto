@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563b36ad_89ef13ee",
+        "filename": "protos/perfetto/metrics/android/android_boot_unagg.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-19T13:35:20Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem formatted correctly. protos should be 2 space not 4 space.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 1
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18ac6d96_c7cab966",
+        "filename": "protos/perfetto/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-19T13:35:20Z",
+      "side": 1,
+      "message": "this should just be android_app_process_starts",
+      "range": {
+        "startLine": 282,
+        "startChar": 0,
+        "endLine": 284,
+        "endChar": 80
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
