@@ -138,6 +138,30 @@
       },
       "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ca066b1_ef7cbfba",
+        "filename": "src/trace_processor/metrics/sql/android/startup/android_app_process_starts_metric.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-19T13:53:19Z",
+      "side": 1,
+      "message": "I think the end of our discussion was that we\u0027d leave startups as is and move to using android_app_process_starts right? I\u0027m fine with that situation, we can close b/323052521 as wontfix.",
+      "parentUuid": "38541026_f02889ff",
+      "range": {
+        "startLine": 34,
+        "startChar": 9,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "61c6acc333629575eb904ea8f9bc4e266576cb34",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
