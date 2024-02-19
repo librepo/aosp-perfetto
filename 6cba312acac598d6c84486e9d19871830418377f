@@ -16,6 +16,24 @@
       "message": "@natanieljr@google.com @keanmariotti@google.com\n\nWhat other data sources should we have here?",
       "revId": "6cba312acac598d6c84486e9d19871830418377f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d330eb6_b2ba18ee",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1436778
+      },
+      "writtenOn": "2024-02-19T14:06:02Z",
+      "side": 1,
+      "message": "```\ndata_sources: {\n  config {\n    name: \"android.surfaceflinger.transactions\"\n    surfaceflinger_transactions_config: {\n      mode: MODE_ACTIVE\n    }\n  }\n}\n\ndata_sources: {\n  config {\n    name: \"com.android.wm.shell.transition\"\n  }\n}\n```",
+      "parentUuid": "5da7b6e3_9c9b53c9",
+      "revId": "6cba312acac598d6c84486e9d19871830418377f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
