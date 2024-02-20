@@ -16,16 +16,20 @@
 
 #include "src/trace_processor/importers/proto/v8_module.h"
 
+#include <cstdint>
 #include <optional>
 
 #include "protos/perfetto/trace/chrome/v8.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "src/trace_processor/importers/common/parser_types.h"
+#include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/v8_sequence_state.h"
 #include "src/trace_processor/importers/proto/v8_tracker.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/tables/v8_tables_py.h"
 
 namespace perfetto {
@@ -33,6 +37,7 @@ namespace trace_processor {
 namespace {
 
 using ::perfetto::protos::pbzero::TracePacket;
+using ::perfetto::protos::pbzero::V8CodeDefaults;
 using ::perfetto::protos::pbzero::V8CodeMove;
 using ::perfetto::protos::pbzero::V8InternalCode;
 using ::perfetto::protos::pbzero::V8JsCode;
@@ -85,6 +90,52 @@ void V8Module::ParseTracePacketData(const TracePacket::Decoder& decoder,
   }
 }
 
+template <typename CodeDecoder>
+std::optional<UniqueTid> V8Module::GetUtid(
+    PacketSequenceStateGeneration& generation,
+    tables::V8IsolateTable::Id isolate_id,
+    const CodeDecoder& code) {
+  auto* pid = isolate_to_pid_.Find(isolate_id);
+  if (!pid) {
+    tables::ProcessTable::Id upid(
+        context_->storage->v8_isolate_table().FindById(isolate_id)->upid());
+    pid = isolate_to_pid_
+              .Insert(isolate_id,
+                      context_->storage->process_table().FindById(upid)->pid())
+              .first;
+  }
+
+  std::optional<uint32_t> tid = code.has_tid() ? std::make_optional(code.tid())
+                                               : GetDefaultTid(generation);
+  if (!tid) {
+    return std::nullopt;
+  }
+
+  return context_->process_tracker->UpdateThread(*tid, *pid);
+}
+
+std::optional<uint32_t> V8Module::GetDefaultTid(
+    PacketSequenceStateGeneration& generation) const {
+  auto* tp_defaults = generation.GetTracePacketDefaults();
+  if (!tp_defaults) {
+    context_->storage->IncrementStats(stats::v8_no_defaults);
+    return std::nullopt;
+  }
+  if (!tp_defaults->has_v8_code_defaults()) {
+    context_->storage->IncrementStats(stats::v8_no_defaults);
+    return std::nullopt;
+  }
+
+  V8CodeDefaults::Decoder v8_defaults(tp_defaults->v8_code_defaults());
+
+  if (!v8_defaults.has_tid()) {
+    context_->storage->IncrementStats(stats::v8_no_defaults);
+    return std::nullopt;
+  }
+
+  return v8_defaults.tid();
+}
+
 void V8Module::ParseV8JsCode(protozero::ConstBytes bytes,
                              int64_t ts,
                              const TracePacketData& data) {
@@ -97,13 +148,19 @@ void V8Module::ParseV8JsCode(protozero::ConstBytes bytes,
     return;
   }
 
+  std::optional<UniqueTid> utid =
+      GetUtid(*data.sequence_state, *v8_isolate_id, code);
+  if (!utid) {
+    return;
+  }
+
   auto v8_function_id =
       state.GetOrInsertJsFunction(code.v8_js_function_iid(), *v8_isolate_id);
   if (!v8_function_id) {
     return;
   }
 
-  v8_tracker_->AddJsCode(ts, *v8_isolate_id, *v8_function_id, code);
+  v8_tracker_->AddJsCode(ts, *utid, *v8_isolate_id, *v8_function_id, code);
 }
 
 void V8Module::ParseV8InternalCode(protozero::ConstBytes bytes,
@@ -118,7 +175,13 @@ void V8Module::ParseV8InternalCode(protozero::ConstBytes bytes,
     return;
   }
 
-  v8_tracker_->AddInternalCode(ts, *v8_isolate_id, code);
+  std::optional<UniqueTid> utid =
+      GetUtid(*data.sequence_state, *v8_isolate_id, code);
+  if (!utid) {
+    return;
+  }
+
+  v8_tracker_->AddInternalCode(ts, *utid, *v8_isolate_id, code);
 }
 
 void V8Module::ParseV8WasmCode(protozero::ConstBytes bytes,
@@ -139,7 +202,13 @@ void V8Module::ParseV8WasmCode(protozero::ConstBytes bytes,
     return;
   }
 
-  v8_tracker_->AddWasmCode(ts, *v8_isolate_id, *v8_wasm_script_id, code);
+  std::optional<UniqueTid> utid =
+      GetUtid(*data.sequence_state, *v8_isolate_id, code);
+  if (!utid) {
+    return;
+  }
+
+  v8_tracker_->AddWasmCode(ts, *utid, *v8_isolate_id, *v8_wasm_script_id, code);
 }
 
 void V8Module::ParseV8RegExpCode(protozero::ConstBytes bytes,
@@ -154,7 +223,13 @@ void V8Module::ParseV8RegExpCode(protozero::ConstBytes bytes,
     return;
   }
 
-  v8_tracker_->AddRegExpCode(ts, *v8_isolate_id, code);
+  std::optional<UniqueTid> utid =
+      GetUtid(*data.sequence_state, *v8_isolate_id, code);
+  if (!utid) {
+    return;
+  }
+
+  v8_tracker_->AddRegExpCode(ts, *utid, *v8_isolate_id, code);
 }
 
 void V8Module::ParseV8CodeMove(protozero::ConstBytes bytes,

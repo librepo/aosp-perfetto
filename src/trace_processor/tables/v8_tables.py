@@ -20,7 +20,6 @@ for any serious business just yet""
 from python.generators.trace_processor_table.public import Alias
 from python.generators.trace_processor_table.public import Column as C
 from python.generators.trace_processor_table.public import ColumnDoc
-from python.generators.trace_processor_table.public import ColumnFlag
 from python.generators.trace_processor_table.public import CppInt32
 from python.generators.trace_processor_table.public import CppInt64
 from python.generators.trace_processor_table.public import CppOptional
@@ -30,7 +29,7 @@ from python.generators.trace_processor_table.public import CppUint32
 from python.generators.trace_processor_table.public import CppUint32 as CppBool
 from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.public import TableDoc
-from .profiler_tables import STACK_PROFILE_FRAME_TABLE
+from .jit_tables import JIT_CODE_TABLE
 
 V8_ISOLATE = Table(
     python_module=__file__,
@@ -166,10 +165,120 @@ V8_JS_FUNCTION = Table(
     ),
 )
 
+V8_JS_CODE = Table(
+    python_module=__file__,
+    class_name='V8JsCodeTable',
+    sql_name='v8_js_code',
+    columns=[
+        C('jit_code_id', CppOptional(CppTableId(JIT_CODE_TABLE))),
+        C('v8_js_function_id', CppTableId(V8_JS_FUNCTION)),
+        C('tier', CppString()),
+        C('bytecode', CppOptional(CppString())),
+        C('v8_js_code_id', Alias('id')),
+    ],
+    tabledoc=TableDoc(
+        doc="""
+          Represents a v8 code snippet for a Javascript function. A given
+          function can have multiple code snippets (e.g. for different
+          compilation tiers, or as the function moves around the heap)
+        """,
+        group='v8',
+        columns={
+            'jit_code_id':
+                ColumnDoc(
+                    doc="""
+                  Set for all tiers except IGNITION.
+                    """,
+                    joinable='jit_code.id',
+                ),
+            'bytecode':
+                """Set only for the IGNITION tier"""
+        },
+    ),
+)
+
+V8_INTERNAL_CODE = Table(
+    python_module=__file__,
+    class_name='V8InternalCodeTable',
+    sql_name='v8_internal_code',
+    columns=[
+        C('jit_code_id', CppTableId(JIT_CODE_TABLE)),
+        C('v8_isolate_id', CppTableId(V8_ISOLATE)),
+        C('name', CppString()),
+        C('code_type', CppString()),
+        C('v8_internal_code_id', Alias('id')),
+    ],
+    tabledoc=TableDoc(
+        doc="""
+          Represents a v8 code snippet for a v8 internal function.
+        """,
+        group='v8',
+        columns={},
+    ),
+)
+
+V8_WASM_CODE = Table(
+    python_module=__file__,
+    class_name='V8WasmCodeTable',
+    sql_name='v8_wasm_code',
+    columns=[
+        C('jit_code_id', CppTableId(JIT_CODE_TABLE)),
+        C('v8_isolate_id', CppTableId(V8_ISOLATE)),
+        C('v8_wasm_script_id', CppTableId(V8_WASM_SCRIPT)),
+        C('name', CppString()),
+        C('tier', CppString()),
+        C('code_offset_in_module', CppInt32()),
+        C('v8_wasm_code_id', Alias('id')),
+    ],
+    tabledoc=TableDoc(
+        doc="""
+          Represents the code associated to a WASM function
+        """,
+        group='v8',
+        columns={
+            'v8_wasm_script_id':
+                ColumnDoc(
+                    doc="""
+                  Script where the function is defined.
+                    """,
+                    joinable='v8_wasm_script.id',
+                ),
+            'code_offset_in_module':
+                """Offset into the WASM module where the function starts""",
+        },
+    ),
+)
+
+V8_REGEXP_CODE = Table(
+    python_module=__file__,
+    class_name='V8RegexpCodeTable',
+    sql_name='v8_regexp_code',
+    columns=[
+        C('jit_code_id', CppTableId(JIT_CODE_TABLE)),
+        C('v8_isolate_id', CppTableId(V8_ISOLATE)),
+        C('pattern', CppString()),
+        C('v8_regexp_code_id', Alias('id')),
+    ],
+    tabledoc=TableDoc(
+        doc="""
+          Represents the code associated to a regular expression
+        """,
+        group='v8',
+        columns={
+            'pattern':
+                """The pattern the this regular expression was compiled from""",
+        },
+    ),
+)
+
 # Keep this list sorted.
 ALL_TABLES = [
     V8_ISOLATE,
     V8_JS_SCRIPT,
     V8_WASM_SCRIPT,
     V8_JS_FUNCTION,
+    V8_JS_CODE,
+    V8_INTERNAL_CODE,
+    V8_WASM_CODE,
+    V8_REGEXP_CODE,
 ]
