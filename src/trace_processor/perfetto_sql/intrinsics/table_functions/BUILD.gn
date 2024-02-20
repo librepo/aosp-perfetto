@@ -23,6 +23,8 @@ source_set("table_functions") {
     "ancestor.h",
     "connected_flow.cc",
     "connected_flow.h",
+    "critical_path.cc",
+    "critical_path.h",
     "descendant.cc",
     "descendant.h",
     "dfs.cc",

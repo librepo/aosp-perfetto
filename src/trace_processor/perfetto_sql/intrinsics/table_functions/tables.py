@@ -170,12 +170,36 @@ DFS_TABLE = Table(
           flags=ColumnFlag.HIDDEN),
     ])
 
+CRITICAL_PATH_TABLE = Table(
+    python_module=__file__,
+    class_name="CriticalPathTable",
+    sql_name="__intrinsic_critical_path",
+    columns=[
+        C("node_id", CppUint32()),
+        C("node_ts", CppInt64()),
+        C("in_node_ids", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_parent_node_ids", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_prev_node_ids", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_is_node_kernels", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_node_tss", CppOptional(CppInt64()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_start_node_id", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_dur", CppOptional(CppInt64()),
+          flags=ColumnFlag.HIDDEN),
+    ])
+
 # Keep this list sorted.
 ALL_TABLES = [
     ANCESTOR_SLICE_BY_STACK_TABLE,
     ANCESTOR_SLICE_TABLE,
     ANCESTOR_STACK_PROFILE_CALLSITE_TABLE,
     CONNECTED_FLOW_TABLE,
+    CRITICAL_PATH_TABLE,
     DESCENDANT_SLICE_BY_STACK_TABLE,
     DESCENDANT_SLICE_TABLE,
     DFS_TABLE,
