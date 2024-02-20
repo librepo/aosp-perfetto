@@ -34,6 +34,24 @@
       "parentUuid": "3c69f9a9_e67204bf",
       "revId": "edc11f7c1c36293f0d03046dfc7cbb81d62d2641",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6baa4bdd_1b8bf54d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-02-20T08:41:37Z",
+      "side": 1,
+      "message": "Thanks for clarifying re the table types. And \"EventLatency Stage Breakdown\" sounds good to me!\n\nRe whitespace - this sounds good, I\u0027m happy to keep the new table where it is now, and hide/pop-up the description instead in a future patch.",
+      "parentUuid": "ff457bf5_02895c90",
+      "revId": "edc11f7c1c36293f0d03046dfc7cbb81d62d2641",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
