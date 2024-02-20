@@ -87,7 +87,11 @@ export class Probe implements m.ClassComponent<ProbeAttrs> {
         m('span', attrs.title)),
       attrs.compact ?
         '' :
-        m('div', m('div', attrs.descr), m('.probe-config', children)));
+        m(`div${attrs.img ? '' : '.extended-desc'}`,
+          m('div', attrs.descr),
+          m('.probe-config', children),
+        ),
+    );
   }
 }
 
