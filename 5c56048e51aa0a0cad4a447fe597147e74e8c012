@@ -87,6 +87,30 @@
       },
       "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd8499c_99dff47c",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2024-02-20T19:11:38Z",
+      "side": 1,
+      "message": "Got it, thanks for the feedback. I wasn\u0027t previously considering setting system (or a non root user) as the owner since the other subdirectories don\u0027t have that... so with that in mind I think you\u0027re right that system:shell 750 should also work. \n\nI\u0027ll tighten up in a followup just in case there\u0027s anything we\u0027re missing (to reduce churn in case anything changes).",
+      "parentUuid": "70886d67_3fd6aeda",
+      "range": {
+        "startLine": 61,
+        "startChar": 47,
+        "endLine": 61,
+        "endChar": 51
+      },
+      "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
