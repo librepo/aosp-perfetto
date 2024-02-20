@@ -63,6 +63,30 @@
       },
       "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70886d67_3fd6aeda",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T18:41:56Z",
+      "side": 1,
+      "message": "773 works. You need +x to traverse (that\u0027s the semantic of \u0027x\u0027 on directories).\nIn general these permissions matter marginally. selinux is what really matters.\n\nBut if you need system server to write, then the right permission is then\n\nsystem:shell 0750 (rwx r-x ---)\n\nbecause \"system\" is the uid of system_Server, so perfetto in that context will run as uid:system (and selinux context perfetto.te). \n\n\u003e it I did specifically ask Yisroel (who authored/tested this originally) if shell had access and he did verify that it did\n\nmaybe he was accidentally running as root?\n\n\nanyhow i\u0027m fine either with 773 or 750. system:shell 750 probably reflects a bit more how this is going to be used.",
+      "parentUuid": "eca3e7e4_d60562dd",
+      "range": {
+        "startLine": 61,
+        "startChar": 47,
+        "endLine": 61,
+        "endChar": 51
+      },
+      "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
