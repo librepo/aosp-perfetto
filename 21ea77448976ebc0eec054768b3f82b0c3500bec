@@ -39,6 +39,29 @@
       },
       "revId": "21ea77448976ebc0eec054768b3f82b0c3500bec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "541648ea_611f67b6",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T13:51:09Z",
+      "side": 1,
+      "message": "i\u0027d probably iterate in the reverse order, because FindField is O(n) anyays.\n\nI\u0027d do something along the lines of:\n\n```\nfor (auto field \u003d event_decoder.ReadField(); field.valid(); field \u003d dec.ReadField()) {\n  if (std::count(kAllowList.begin(), kAllowList.end(), field.id()) {\n    bundle-\u003eadd....\n  }\n}\n\n```\n\nthe std::count over a compact array is going to be blazing fast.\n\nIf you want to be faster, you could either:\n\n1. std::sort once the kAllowList array, and then do a O(logn) binary search via std::lower_bound\n\n2. build a base::FlatSet out of the array, and use that (it does the binary search for you)",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "21ea77448976ebc0eec054768b3f82b0c3500bec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
