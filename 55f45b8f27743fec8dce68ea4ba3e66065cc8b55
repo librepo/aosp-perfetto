@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eced608b_60384e8a",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T13:18:48Z",
+      "side": 1,
+      "message": "Just add a `bool enable_relay_endpoint` rather than an extra indirection layer with flags",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 25
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef5bcd4_cafc4e66",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T13:18:48Z",
+      "side": 1,
+      "message": "To keep this method more compact we usually call the method Maybe... (MaybeEmitRemoteClockSyns()) and move the checks on did_emit_remote_clock_sync_ into the method as an early out.",
+      "range": {
+        "startLine": 2348,
+        "startChar": 5,
+        "endLine": 2350,
+        "endChar": 56
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f9bf83b_b041ae4b",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T13:18:48Z",
+      "side": 1,
+      "message": "you don\u0027t need ::perfetto here as you are already in the right namespace",
+      "range": {
+        "startLine": 3290,
+        "startChar": 6,
+        "endLine": 3290,
+        "endChar": 18
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33d689d1_8b681b3d",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T13:18:48Z",
+      "side": 1,
+      "message": "I think these days you can do\n\n`for (const auto\u0026 [machine_id, relay_client] : relay_clients_) {`",
+      "range": {
+        "startLine": 3573,
+        "startChar": 7,
+        "endLine": 3573,
+        "endChar": 38
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
