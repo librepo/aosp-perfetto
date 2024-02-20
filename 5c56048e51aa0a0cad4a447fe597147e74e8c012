@@ -39,6 +39,30 @@
       },
       "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eca3e7e4_d60562dd",
+        "filename": "perfetto.rc",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1170070
+      },
+      "writtenOn": "2024-02-20T18:31:46Z",
+      "side": 1,
+      "message": "#2 - I definitely agree that shell should be able to access. I didn\u0027t know about the specific negation semantic (good to know, thanks!) but I did specifically ask Yisroel (who authored/tested this originally) if shell had access and he did verify that it did - he was going for minimal permissions that allow the workflow we needed.\n\n#1 - We definitely needed w on others to allow for system_server to gain access to write. I\u0027m not quite sure about why x was required, but I know it was tested.\n\nI\u0027ll update to 0773 to address your initial point and for consistency with the others, and see if we can reduce it to 0772 potentially (if you\u0027d prefer w but not x for other) once all of the filesystem access code is fully finalized. How\u0027s that sound?",
+      "parentUuid": "7e4e5aa6_feb0f396",
+      "range": {
+        "startLine": 61,
+        "startChar": 47,
+        "endLine": 61,
+        "endChar": 51
+      },
+      "revId": "5c56048e51aa0a0cad4a447fe597147e74e8c012",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
