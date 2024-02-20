@@ -16,6 +16,24 @@
       "message": "The presubmit bot can\u0027t find the test data any more. I re-uploaded it using `./tools/test_data upload` and made sure the CL had the right sha file, but the bot still doesn\u0027t find the file.\n\nDo you know what\u0027s wrong?",
       "revId": "0096ca74934bd92d70b08c92eff6e6d0637855f1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97c77179_cbc0e2a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-20T18:19:09Z",
+      "side": 1,
+      "message": "Did you install gcloud using apt? If so, that\u0027s the problem. You should be using gcloud from depot_tools (which should have been installed when you followed https://perfetto.dev/docs/contributing/getting-started#contributing)",
+      "parentUuid": "76954400_4d1452fb",
+      "revId": "0096ca74934bd92d70b08c92eff6e6d0637855f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
