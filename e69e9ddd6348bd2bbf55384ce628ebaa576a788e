@@ -33,6 +33,24 @@
       "message": "Nit: Arguably don\u0027t need the Passthrough component here anymore\n```suggestion\n      children,\n```",
       "revId": "e69e9ddd6348bd2bbf55384ce628ebaa576a788e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dacca7ec_3aee5801",
+        "filename": "ui/src/base/mithril_utils.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-20T10:29:14Z",
+      "side": 1,
+      "message": "thanks!",
+      "parentUuid": "16f3d255_f99cc850",
+      "revId": "e69e9ddd6348bd2bbf55384ce628ebaa576a788e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
