@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "378b115f_de16cf82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-20T17:19:05Z",
+      "side": 1,
+      "message": "Should we wait until `ui.perfetto.dev/\u003cunknown version\u003e` returns something useful?",
+      "revId": "fe6131ef2f9fb677de44a95ae2c5283afecd37d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
