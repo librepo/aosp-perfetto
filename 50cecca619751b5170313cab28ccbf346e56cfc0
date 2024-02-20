@@ -129,6 +129,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8b3e17d_24675aa0",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T12:50:46Z",
+      "side": 1,
+      "message": "Ah I see. ack.",
+      "parentUuid": "dc4306d6_07714007",
+      "range": {
+        "startLine": 49,
+        "startChar": 35,
+        "endLine": 49,
+        "endChar": 38
+      },
+      "revId": "50cecca619751b5170313cab28ccbf346e56cfc0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "590324cb_4e5179ca",
