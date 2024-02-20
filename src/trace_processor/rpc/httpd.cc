@@ -25,6 +25,7 @@
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 #include "perfetto/ext/base/utils.h"
+#include "perfetto/ext/base/version.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "perfetto/trace_processor/trace_processor.h"
 #include "src/trace_processor/rpc/rpc.h"
@@ -98,10 +99,12 @@ Httpd::~Httpd() = default;
 void Httpd::Run(int port) {
   PERFETTO_ILOG("[HTTP] Starting RPC server on localhost:%d", port);
   PERFETTO_LOG(
-      "[HTTP] This server can be used by reloading https://ui.perfetto.dev and "
+      "[HTTP] This server can be used by reloading https://ui.perfetto.dev/%s/ "
+      "and "
       "clicking on YES on the \"Trace Processor native acceleration\" dialog "
       "or through the Python API (see "
-      "https://perfetto.dev/docs/analysis/trace-processor#python-api).");
+      "https://perfetto.dev/docs/analysis/trace-processor#python-api).",
+      base::GetVersionShortCode());
 
   for (size_t i = 0; i < base::ArraySize(kAllowedCORSOrigins); ++i)
     http_srv_.AddAllowedOrigin(kAllowedCORSOrigins[i]);
