@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41333893_5caf1501",
+        "filename": "Android.bp.extras",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002751
+      },
+      "writtenOn": "2024-02-20T19:11:43Z",
+      "side": 1,
+      "message": "If you add `required: [\"perfetto_persistent_cfg.pbtxt\"]` to the `traced` module you won\u0027t need to modify `build/make/core/base_system.mk`.",
+      "revId": "4339b8fec8a30267c594b7db21a7cf7a49c36692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
