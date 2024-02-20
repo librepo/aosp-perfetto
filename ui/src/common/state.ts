@@ -641,7 +641,8 @@ export declare type RecordMode =
     'STOP_WHEN_FULL' | 'RING_BUFFER' | 'LONG_TRACE';
 
 // 'Q','P','O' for Android, 'L' for Linux, 'C' for Chrome.
-export declare type TargetOs = 'S' | 'R' | 'Q' | 'P' | 'O' | 'C' | 'L' | 'CrOS';
+export declare type TargetOs = 'S' | 'R' | 'Q' | 'P' | 'O' | 'C' | 'L' | 'CrOS'
+                               | 'W';
 
 export function isAndroidP(target: RecordingTarget) {
   return target.os === 'P';
@@ -661,6 +662,10 @@ export function isCrOSTarget(target: RecordingTarget) {
 
 export function isLinuxTarget(target: RecordingTarget) {
   return target.os === 'L';
+}
+
+export function isWindowsTarget(target: RecordingTarget) {
+  return target.os === 'W';
 }
 
 export function isAdbTarget(target: RecordingTarget):
@@ -692,6 +697,7 @@ export function getDefaultRecordingTargets(): RecordingTarget[] {
     {os: 'C', name: 'Chrome'},
     {os: 'CrOS', name: 'Chrome OS (system trace)'},
     {os: 'L', name: 'Linux desktop'},
+    {os: 'W', name: 'Windows desktop'},
   ];
 }
 
