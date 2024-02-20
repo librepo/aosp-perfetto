@@ -38,6 +38,7 @@ inline void PrintTo(const AddressRange& r, std::ostream* os) {
 
 namespace {
 
+using ::testing::_;
 using ::testing::A;
 using ::testing::AllOf;
 using ::testing::ElementsAre;
@@ -58,7 +59,7 @@ auto AppendRangesTo(std::vector<AddressRange>& ranges) {
 TEST(AddressRange, EmptyByDefault) {
   constexpr AddressRange kRange;
   // This is more of an implementation detail (that start and end are
-  // initialized to zero). But this "knowledge" is used for the contains tests,
+  // initialized to max). But this "knowledge" is used for the contains tests,
   // to probe for those specific values.
   EXPECT_THAT(kRange.end(), Eq(0u));
   EXPECT_THAT(kRange.start(), Eq(0u));
@@ -113,6 +114,18 @@ TEST(AddressRange, Intersect) {
               Eq(AddressRange(1, 10)));
 
   EXPECT_THAT(AddressRange(0, 10).IntersectWith(AddressRange()), IsEmpty());
+}
+
+TEST(AddressRange, Overlap) {
+  EXPECT_FALSE(AddressRange(0, 10).Overlaps(AddressRange(5, 5)));
+  EXPECT_FALSE(AddressRange(5, 5).Overlaps(AddressRange(0, 10)));
+  EXPECT_FALSE(AddressRange(0, 10).Overlaps(AddressRange(10, 20)));
+  EXPECT_FALSE(AddressRange(10, 20).Overlaps(AddressRange(0, 10)));
+
+  EXPECT_TRUE(AddressRange(0, 10).Overlaps(AddressRange(9, 10)));
+  EXPECT_TRUE(AddressRange(10, 20).Overlaps(AddressRange(0, 11)));
+  EXPECT_TRUE(AddressRange(0, 10).Overlaps(AddressRange(5, 6)));
+  EXPECT_TRUE(AddressRange(0, 10).Overlaps(AddressRange(5, 20)));
 }
 
 TEST(AddressRangeMap, Empty) {
@@ -283,6 +296,34 @@ TEST(AddressRangeMap, DeleteOverlapsAndEmplaceWithoutCallback) {
   map.DeleteOverlapsAndEmplace(AppendRangesTo(deleted), {5, 11}, 5);
   EXPECT_THAT(deleted, ElementsAre(AddressRange(0, 10), AddressRange(10, 20)));
   EXPECT_THAT(map, ElementsAre(entry(5, 11, 5), entry(25, 30, 2)));
+}
+
+TEST(AddressRangeMap, ForOverlapsEmptyRangeDoesNothing) {
+  AddressRangeMap<int> map;
+  map.Emplace(AddressRange(0, 10), 0);
+  map.Emplace(AddressRange(10, 20), 1);
+  map.Emplace(AddressRange(25, 30), 2);
+
+  MockFunction<void(AddressRangeMap<int>::value_type&)> cb;
+  EXPECT_CALL(cb, Call).Times(0);
+
+  map.ForOverlaps(AddressRange(5, 5), cb.AsStdFunction());
+}
+
+TEST(AddressRangeMap, ForOverlaps) {
+  AddressRangeMap<int> map;
+  map.Emplace(AddressRange(0, 10), 0);
+  const auto value_1 = *map.Emplace(AddressRange(10, 20), 1).first;
+  const auto value_2 = *map.Emplace(AddressRange(20, 30), 2).first;
+  const auto value_3 = *map.Emplace(AddressRange(35, 40), 3).first;
+  map.Emplace(AddressRange(40, 50), 4);
+
+  MockFunction<void(AddressRangeMap<int>::value_type&)> cb;
+  EXPECT_CALL(cb, Call(Eq(value_1)));
+  EXPECT_CALL(cb, Call(Eq(value_2)));
+  EXPECT_CALL(cb, Call(Eq(value_3)));
+
+  map.ForOverlaps(AddressRange(15, 36), cb.AsStdFunction());
 }
 
 }  // namespace

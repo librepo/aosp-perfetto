@@ -33,6 +33,10 @@ namespace trace_processor {
 // Note: This means that you can not have a range containing int64_max
 class AddressRange {
  public:
+  static constexpr AddressRange FromStartAndSize(uint64_t start,
+                                                 uint64_t size) {
+    return AddressRange(start, start + size);
+  }
   constexpr AddressRange() : AddressRange(0, 0) {}
 
   constexpr AddressRange(uint64_t start, uint64_t end)
@@ -62,7 +66,8 @@ class AddressRange {
   // there exists a point such that Contains(point) would return true for both
   // ranges.
   constexpr bool Overlaps(const AddressRange& other) const {
-    return start_ < other.end_ && other.start_ < end_;
+    return !empty() && !other.empty() && start_ < other.end_ &&
+           other.start_ < end_;
   }
 
   // Two ranges are the same is their respective limits are the same, that is A
@@ -202,12 +207,23 @@ class AddressRangeMap {
   }
 
   // Same as above but without a callback.
-  template <typename Callback, typename... Args>
+  template <typename... Args>
   void DeleteOverlapsAndEmplace(AddressRange range, Args&&... args) {
     struct NoOp {
       void operator()(std::pair<const AddressRange, Value>&) {}
     };
     DeleteOverlapsAndEmplace(NoOp(), range, std::forward<Args>(args)...);
+  }
+
+  template <typename Callback>
+  void ForOverlaps(AddressRange range, Callback cb) {
+    if (range.empty()) {
+      return;
+    }
+    for (auto it = ranges_.upper_bound(range.start());
+         it != ranges_.end() && range.end() > it->first.start(); ++it) {
+      cb(*it);
+    }
   }
 
  private:
