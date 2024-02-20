@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30b681fb_36cc43ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-20T18:30:21Z",
+      "side": 1,
+      "message": "This is another attempt to commit https://r.android.com/2966694\n\nCompared to the original:\n\n* I fixed the built failure on windows (tested on a windows VM).\n* I added a comment for the windows implementation.",
+      "revId": "7d9af17df746e2a4e47f812db9a7d8da23cf5f72",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
