@@ -87,12 +87,10 @@ export abstract class BaseCounterTrack implements Track {
 
   private cache: TimelineCache<CounterData> = new TimelineCache(5);
 
-  private sqlState: 'UNINITIALIZED'|'INITIALIZING'|'QUERY_PENDING'|
-      'QUERY_DONE' = 'UNINITIALIZED';
-
   // Cleanup hook for onInit.
   private initState?: Disposable;
 
+  private hasLimits: boolean = false;
   private maximumValueSeen = 0;
   private minimumValueSeen = 0;
   private maximumDeltaSeen = 0;
@@ -105,6 +103,7 @@ export abstract class BaseCounterTrack implements Track {
   private hoveredTsEnd: time|undefined = undefined;
 
   private scale?: CounterScaleOptions;
+  private isLogScale: boolean = false;
 
   // Extension points.
 
@@ -147,7 +146,7 @@ export abstract class BaseCounterTrack implements Track {
       {name: 'DELTA_FROM_PREVIOUS', humanName: 'Delta'},
       {name: 'RATE', humanName: 'Rate'},
     ];
-    return scales.map((scale) => {
+    const scaleItems = scales.map((scale) => {
       return m(MenuItem, {
         label: scale.humanName,
         active: currentScale === scale.name,
@@ -157,6 +156,43 @@ export abstract class BaseCounterTrack implements Track {
         },
       });
     });
+
+    return [
+      scaleItems,
+      m(MenuItem, {
+        label: 'Log scale',
+        icon: this.isLogScale ? 'check_box' : 'check_box_outline_blank',
+        onclick: () => {
+          this.isLogScale = !this.isLogScale;
+          this.invalidate();
+          raf.scheduleFullRedraw();
+        },
+      }),
+    ];
+  }
+
+  protected transformation(name: string): string {
+    return this.isLogScale ? `ifnull(ln(${name}), 0)` : name;
+  }
+
+  protected invalidate() {
+    this.hasLimits = false;
+    this.cache.invalidate();
+    this.countersKey = CacheKey.zero();
+    this.counters = {
+      timestamps: new BigInt64Array(0),
+      minValues: new Float64Array(0),
+      maxValues: new Float64Array(0),
+      lastValues: new Float64Array(0),
+      totalDeltas: new Float64Array(0),
+      rate: new Float64Array(0),
+      maximumValue: 0,
+      minimumValue: 0,
+      maximumDelta: 0,
+      minimumDelta: 0,
+      maximumRate: 0,
+      minimumRate: 0,
+    };
   }
 
   // A method to render a context menu corresponding to switching the rendering
@@ -206,7 +242,7 @@ export abstract class BaseCounterTrack implements Track {
 
     // In any case, draw whatever we have (which might be stale/incomplete).
 
-    if (this.counters === undefined || this.counters.timestamps.length === 0) {
+    if (this.counters.timestamps.length === 0) {
       return;
     }
 
@@ -504,21 +540,19 @@ export abstract class BaseCounterTrack implements Track {
           value,
           lead(ts, 1, ts) over (order by ts) - ts as dur,
           lead(value, 1, value) over (order by ts) - value as delta
-        FROM (${this.getSqlSource()})
+        FROM (
+          SELECT
+            ts,
+            ${this.transformation('value')} as value
+            FROM (${this.getSqlSource()})
+        )
       )
     `;
   }
 
   private async maybeRequestData(rawCountersKey: CacheKey) {
-    // Important: this method is async and is invoked on every frame. Care
-    // must be taken to avoid piling up queries on every frame, hence the FSM.
-    // TODO(altimin): Currently this is a copy of the logic in base_slice_track.
-    // Consider merging it.
-    if (this.sqlState === 'UNINITIALIZED') {
-      this.sqlState = 'INITIALIZING';
-
-      {
-        const queryRes = (await this.engine.query(`
+    if (!this.hasLimits) {
+      const queryRes = (await this.engine.query(`
           ${this.getSqlPreamble()}
           SELECT
             ifnull(max(value), 0) as maxValue,
@@ -530,24 +564,19 @@ export abstract class BaseCounterTrack implements Track {
             ) as maxDur
           FROM data
         `)).firstRow({
-          maxValue: NUM,
-          minValue: NUM,
-          maxDelta: NUM,
-          minDelta: NUM,
-          maxDur: LONG,
-        });
+        maxValue: NUM,
+        minValue: NUM,
+        maxDelta: NUM,
+        minDelta: NUM,
+        maxDur: LONG,
+      });
 
-        this.minimumValueSeen = queryRes.minValue;
-        this.maximumValueSeen = queryRes.maxValue;
-        this.minimumDeltaSeen = queryRes.minDelta;
-        this.maximumDeltaSeen = queryRes.maxDelta;
-        this.maxDurNs = queryRes.maxDur;
-      }
-
-      this.sqlState = 'QUERY_DONE';
-    } else if (
-      this.sqlState === 'INITIALIZING' || this.sqlState === 'QUERY_PENDING') {
-      return;
+      this.minimumValueSeen = queryRes.minValue;
+      this.maximumValueSeen = queryRes.maxValue;
+      this.minimumDeltaSeen = queryRes.minDelta;
+      this.maximumDeltaSeen = queryRes.maxDelta;
+      this.maxDurNs = queryRes.maxDur;
+      this.hasLimits = true;
     }
 
     if (rawCountersKey.isCoveredBy(this.countersKey)) {
@@ -566,7 +595,6 @@ export abstract class BaseCounterTrack implements Track {
       this.counters = maybeCachedCounters;
     }
 
-    this.sqlState = 'QUERY_PENDING';
     const bucketNs = countersKey.bucketSize;
 
     const constraint = constraintsToQuerySuffix({
@@ -643,7 +671,6 @@ export abstract class BaseCounterTrack implements Track {
     this.cache.insert(countersKey, data);
     this.counters = data;
 
-    this.sqlState = 'QUERY_DONE';
     raf.scheduleRedraw();
   }
 }
