@@ -39,6 +39,53 @@
       },
       "revId": "5987c14043a6ad063a11b9e9fff6d3fc1d8053dc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d87df39_d17e9463",
+        "filename": "src/trace_redaction/scrub_trace_packet.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T13:55:19Z",
+      "side": 1,
+      "message": "Or simply remove the \"context\" in the signature, i.e. Trasnform(const Context\u0026, std::string* packet) and there\u0027s nothing to ignore  anymore 😊",
+      "parentUuid": "395a03a4_1838449c",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "5987c14043a6ad063a11b9e9fff6d3fc1d8053dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ef3578_f931799e",
+        "filename": "src/trace_redaction/scrub_trace_packet.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-20T13:55:19Z",
+      "side": 1,
+      "message": "same comment I just had in the other CL (https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2962539/3#message-28c02ed28892a0a051771ba06c24278185f0fe59)\n\nthe loop order should be reversed for performance",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 35,
+        "endChar": 3
+      },
+      "revId": "5987c14043a6ad063a11b9e9fff6d3fc1d8053dc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
