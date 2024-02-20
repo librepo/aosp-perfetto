@@ -30,6 +30,10 @@
 namespace perfetto {
 namespace base {
 
+const char* GetVersionShortCode() {
+  return PERFETTO_VERSION_STRING();
+}
+
 const char* GetVersionString() {
   static const char* version_str = [] {
     static constexpr size_t kMaxLen = 256;
