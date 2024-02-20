@@ -111,6 +111,10 @@ class VirtualMemoryMapping {
   uint64_t load_bias() const { return load_bias_; }
   const std::optional<BuildId>& build_id() const { return build_id_; }
 
+  uint64_t ToAddress(uint64_t rel_pc) const {
+    return rel_pc + (memory_range_.start() - offset_ - load_bias_);
+  }
+
   bool is_jitted() const { return jit_delegate_ != nullptr; }
 
   uint64_t ToRelativePc(uint64_t address) const {
