@@ -26,7 +26,6 @@
 #include "src/trace_processor/importers/common/address_range.h"
 #include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
-#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/storage/stats.h"
@@ -49,15 +48,7 @@ StackProfileSequenceState::StackProfileSequenceState(
 
 StackProfileSequenceState::~StackProfileSequenceState() = default;
 
-std::optional<MappingId> StackProfileSequenceState::FindOrInsertMapping(
-    uint64_t iid) {
-  if (VirtualMemoryMapping* mapping = FindOrInsertMappingImpl(iid); mapping) {
-    return mapping->mapping_id();
-  }
-  return std::nullopt;
-}
-
-VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMappingImpl(
+VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMapping(
     uint64_t iid) {
   if (auto ptr = cached_mappings_.Find(iid); ptr) {
     return *ptr;
@@ -95,8 +86,13 @@ VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMappingImpl(
   params.load_bias = decoder->load_bias();
   params.name = ProfilePacketUtils::MakeMappingName(path_components);
 
-  VirtualMemoryMapping* mapping =
-      context_->mapping_tracker->InternMemoryMapping(std::move(params));
+  VirtualMemoryMapping* mapping;
+  if (upid_) {
+    mapping = context_->mapping_tracker->CreateUserMemoryMapping(
+        *upid_, std::move(params));
+  } else {
+    mapping = context_->mapping_tracker->InternMemoryMapping(std::move(params));
+  }
 
   cached_mappings_.Insert(iid, mapping);
   return mapping;
@@ -134,7 +130,13 @@ StackProfileSequenceState::LookupInternedMappingPath(uint64_t iid) {
 }
 
 std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
+    UniquePid upid,
     uint64_t iid) {
+  if (!upid_) {
+    upid_ = upid;
+    cached_mappings_.Clear();
+  }
+  PERFETTO_CHECK(*upid_ == upid);
   if (CallsiteId* id = cached_callstacks_.Find(iid); id) {
     return *id;
   }
@@ -181,8 +183,7 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
     return std::nullopt;
   }
 
-  VirtualMemoryMapping* mapping =
-      FindOrInsertMappingImpl(decoder->mapping_id());
+  VirtualMemoryMapping* mapping = FindOrInsertMapping(decoder->mapping_id());
   if (!mapping) {
     return std::nullopt;
   }
@@ -198,7 +199,9 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
   }
 
   FrameId frame_id = mapping->InternFrame(decoder->rel_pc(), function_name);
-  cached_frames_.Insert(iid, frame_id);
+  if (!mapping->is_jitted()) {
+    cached_frames_.Insert(iid, frame_id);
+  }
 
   return frame_id;
 }

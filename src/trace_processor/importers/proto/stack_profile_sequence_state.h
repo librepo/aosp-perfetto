@@ -21,7 +21,9 @@
 #include <optional>
 
 #include "perfetto/ext/base/flat_hash_map.h"
+#include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -41,20 +43,25 @@ class StackProfileSequenceState final
 
   virtual ~StackProfileSequenceState() override;
 
-  std::optional<MappingId> FindOrInsertMapping(uint64_t iid);
-  std::optional<CallsiteId> FindOrInsertCallstack(uint64_t iid);
+  // TODO(carlscab): This should be private only. upid should be always known.
+  VirtualMemoryMapping* FindOrInsertMapping(uint64_t iid);
+  std::optional<CallsiteId> FindOrInsertCallstack(UniquePid upid, uint64_t iid);
 
  private:
-  VirtualMemoryMapping* FindOrInsertMappingImpl(uint64_t iid);
   std::optional<base::StringView> LookupInternedBuildId(uint64_t iid);
   std::optional<base::StringView> LookupInternedMappingPath(uint64_t iid);
   std::optional<base::StringView> LookupInternedFunctionName(uint64_t iid);
   std::optional<FrameId> FindOrInsertFrame(uint64_t iid);
 
   TraceProcessorContext* const context_;
+  std::optional<UniquePid> upid_;
+  base::FlatHashMap<CreateMappingParams,
+                    VirtualMemoryMapping*,
+                    CreateMappingParams::Hasher>
+      interned_mappings_;
   base::FlatHashMap<uint64_t, VirtualMemoryMapping*> cached_mappings_;
-  base::FlatHashMap<uint64_t, CallsiteId> cached_callstacks_;
   base::FlatHashMap<uint64_t, FrameId> cached_frames_;
+  base::FlatHashMap<uint64_t, CallsiteId> cached_callstacks_;
 };
 
 }  // namespace trace_processor
