@@ -156,6 +156,30 @@
       },
       "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ffa1ce7_bab49b6e",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-21T23:10:16Z",
+      "side": 1,
+      "message": "I didn\u0027t mean having it as a member of Context, but rather have it a member of FtraceSchedEventTracker.\nFtraceSchedEventTracker used to have a member that\u0027s pending_sched_per_cpu_, now that\u0027s lifted into a separate SchedEventTracker class, but I don\u0027t see why SchedEventTracker can\u0027t be a member of FtraceSchedEventTracker.",
+      "parentUuid": "aecc05b9_49244268",
+      "range": {
+        "startLine": 45,
+        "startChar": 79,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
