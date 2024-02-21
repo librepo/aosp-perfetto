@@ -9,6 +9,18 @@ Unreleased:
     *
 
 
+v43.0 - 2024-02-21:
+  Tracing service and probes:
+    * Buffers marked as `transfer_on_clone` will be flushed independently when
+      cloning.
+  Trace Processor:
+    * Added `decompress_packets` mode to the traceconv tool.
+  UI:
+    *
+  SDK:
+    *
+
+
 v42.0 - 2024-02-02:
   Tracing service and probes:
     * Linux/Android: kernel scheduling data (sched_switch and sched_waking
