@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4810e086_3580fee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-21T11:55:12Z",
+      "side": 1,
+      "message": "LG with lalit comments addressed",
+      "revId": "ce0d411ec74ba9f224ac53ee47eabd946938ed16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a47c1636_1b842e2b",
