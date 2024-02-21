@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65199e1e_54425bd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:20:13Z",
+      "side": 1,
+      "message": "This needs CLs on the Chrome side to match aosp/2962268 and aosp/2960967 - it fails presubmit as-is.",
+      "revId": "f880b07109f48a62bc42a9d3ead5e5755bcc647b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
