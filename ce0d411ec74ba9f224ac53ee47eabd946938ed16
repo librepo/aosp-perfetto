@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a47c1636_1b842e2b",
+        "filename": "src/trace_redaction/scrub_trace_packet.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:24:02Z",
+      "side": 1,
+      "message": "If you\u0027re going to use ReadField here, you might as well use ProtoDecoder class directly [1] which will both save you some cycles and remove the need to call Reset.\n\n[1] https://source.corp.google.com/piper///depot/google3/third_party/perfetto/include/perfetto/protozero/proto_decoder.h;l\u003d43?q\u003df:perfetto%20f:decoder",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "ce0d411ec74ba9f224ac53ee47eabd946938ed16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2bfce42_201d6968",
+        "filename": "src/trace_redaction/scrub_trace_packet_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:24:02Z",
+      "side": 1,
+      "message": "nit: this needs to be src/trace_redaction/scrub_trace_packet.h otherwise this will fail in Google3.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "ce0d411ec74ba9f224ac53ee47eabd946938ed16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
