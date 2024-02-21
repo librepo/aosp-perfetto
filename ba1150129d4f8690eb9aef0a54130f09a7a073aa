@@ -16,6 +16,98 @@
       "message": "PTanL,\nThanks",
       "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83921b55_7a0ffb3c",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:18:24Z",
+      "side": 1,
+      "message": "All of these need to be inlined in the header file with PERFETTO_ALWAYS_INLINE readded. Not having this will cause a noticable hit to performance otherwise.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 1
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1821ce9c_d1c52aec",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:18:24Z",
+      "side": 1,
+      "message": "There\u0027s no reason to have this when you are initializing this in storage.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39a8852_ac230bfa",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:18:24Z",
+      "side": 1,
+      "message": "codestyle: classes should be the first thing after public/private.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98c84da2_3f3297eb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:18:24Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense. Surely there needs to be a separate field for ftrace_sched_tracker rather than using sched_tracker?",
+      "range": {
+        "startLine": 45,
+        "startChar": 79,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
