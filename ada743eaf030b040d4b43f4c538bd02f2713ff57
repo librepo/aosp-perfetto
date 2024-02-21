@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f65212_6961862a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-21T10:48:00Z",
+      "side": 1,
+      "message": "Thanks! lgtm % s/W/Win/ or similar",
+      "revId": "ada743eaf030b040d4b43f4c538bd02f2713ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17373a3e_9212c66a",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-21T10:48:00Z",
+      "side": 1,
+      "message": "Could this be \u0027Windows\u0027 (\u0027Win\u0027 is also fine)? Android W would theoretically be the next version of Android (even though we\u0027ve switched to numbers) so the \u0027W\u0027 might get confusing.",
+      "range": {
+        "startLine": 645,
+        "startChar": 34,
+        "endLine": 645,
+        "endChar": 35
+      },
+      "revId": "ada743eaf030b040d4b43f4c538bd02f2713ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3054ec_76757818",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-21T10:48:00Z",
+      "side": 1,
+      "message": "dito",
+      "range": {
+        "startLine": 668,
+        "startChar": 23,
+        "endLine": 668,
+        "endChar": 26
+      },
+      "revId": "ada743eaf030b040d4b43f4c538bd02f2713ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
