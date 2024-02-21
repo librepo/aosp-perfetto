@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db59f1f_bc65a5ae",
+        "filename": "include/perfetto/ext/tracing/core/tracing_service.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-21T07:07:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eced608b_60384e8a",
+      "range": {
+        "startLine": 289,
+        "startChar": 0,
+        "endLine": 293,
+        "endChar": 25
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ef5bcd4_cafc4e66",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-20T13:18:48Z",
       "side": 1,
       "message": "To keep this method more compact we usually call the method Maybe... (MaybeEmitRemoteClockSyns()) and move the checks on did_emit_remote_clock_sync_ into the method as an early out.",
+      "range": {
+        "startLine": 2348,
+        "startChar": 5,
+        "endLine": 2350,
+        "endChar": 56
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d9b5f5_7d8cac94",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2350,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-21T07:07:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ef5bcd4_cafc4e66",
       "range": {
         "startLine": 2348,
         "startChar": 5,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "273cc616_64821b93",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3290,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-21T07:07:47Z",
+      "side": 1,
+      "message": "I need this one for disambiguate the shared standalone function ::perfetto::SnapshotClocks() from TracingServiceImpl::SnapshotClocks().\n\nThis implies that calling a standalone function from a method of the same name is hard to read. I renamed the standalone function to be CaptureClockSnapshot to avoid this ambiguity.",
+      "parentUuid": "1f9bf83b_b041ae4b",
+      "range": {
+        "startLine": 3290,
+        "startChar": 6,
+        "endLine": 3290,
+        "endChar": 18
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33d689d1_8b681b3d",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-20T13:18:48Z",
       "side": 1,
       "message": "I think these days you can do\n\n`for (const auto\u0026 [machine_id, relay_client] : relay_clients_) {`",
+      "range": {
+        "startLine": 3573,
+        "startChar": 7,
+        "endLine": 3573,
+        "endChar": 38
+      },
+      "revId": "55f45b8f27743fec8dce68ea4ba3e66065cc8b55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40205c6e_95f7126e",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3573,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-21T07:07:47Z",
+      "side": 1,
+      "message": "This is what I did in last revision and it failed on Perfetto CI GCC builds with -Wunused-variable the key (relay_client_id, which is a combination of machine_id and IPC client ID) is unused in this function.\n\nOther alternatives:\n1. std::ignore in structured binding: this doesn\u0027t work. std::ignore can only be used in std::tie().\n2. base::ignore_result() to suppress the warning: this feels like an overkill.\n3. for ([[maybe_unused]] const auto\u0026 [relay_client_id, relay_client] : relay_clients_): this makes both variables in structured binding maybe_unused.\n\nSo I prefer not using structured binding if I don\u0027t need to use the key.",
+      "parentUuid": "33d689d1_8b681b3d",
       "range": {
         "startLine": 3573,
         "startChar": 7,
