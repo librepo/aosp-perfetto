@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75427b33_9f171d38",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-21T11:10:39Z",
+      "side": 0,
+      "message": "Wow, this was unused. Thanks for removing it.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 36
+      },
+      "revId": "de1ec22020b84fb2864e7fb59a9459c0aefb9479",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

@@ -16,6 +16,92 @@
       "message": "PTAL.",
       "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe4aa71f_1d092973",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-21T11:10:39Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a188144c_06fddcfe",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-21T11:10:39Z",
+      "side": 1,
+      "message": "It took me some time to understand why UpdateBufferPercent takes an std::optional.\n\nHow about, instead we do something like\n\n```\nbool first_config \u003d active_configs_.empty();\n\nactive_configs_.insert(id);\n\n// Pick the lowest buffer_percent across the new set of active configs.\nif (!UpdateBufferPercent()) {\n  PERFETTO_ELOG(\n      \"Invalid FtraceConfig.drain_buffer_percent or \"\n      \"/sys/kernel/tracing/buffer_percent file permissions.\");\n  // carry on, non-critical error\n}\n\n// Enable kernel event writer.\nif (first_config) {\n  if (!ftrace_-\u003eSetTracingOn(true)) {\n    PERFETTO_ELOG(\"Failed to enable ftrace.\");\n    return false;\n  }\n}\n```\n\nso that we don\u0027t have to add a special case (and an extra param) to `UpdateBufferPercent()`?",
+      "range": {
+        "startLine": 785,
+        "startChar": 7,
+        "endLine": 785,
+        "endChar": 26
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c95cedb5_2f55b1e1",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-21T11:10:39Z",
+      "side": 1,
+      "message": "Thanks for adding this check.\n\nIf I\u0027m reading this right, there was a bug where if we had two data sources:\n\nds1_drain_period: 50ms\nds2_drain_period: unset\n\nwe would set the global drain period to 100ms (instead of 50ms, which I think is more appropriate), because unset reads as 0ms and we do the clamping later.",
+      "range": {
+        "startLine": 341,
+        "startChar": 23,
+        "endLine": 341,
+        "endChar": 42
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0ae4c3_5dc9aa7f",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-21T11:10:39Z",
+      "side": 1,
+      "message": "Nit: this will make an unnecessary copy of the string\n```suggestion\n  const std::string\u0026 instance_name \u003d data_source-\u003econfig().instance_name();\n```",
+      "range": {
+        "startLine": 558,
+        "startChar": 2,
+        "endLine": 558,
+        "endChar": 20
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
