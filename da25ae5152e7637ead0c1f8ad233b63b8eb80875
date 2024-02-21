@@ -381,6 +381,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04abad34_811b956b",
+        "filename": "src/trace_redaction/framework/BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-21T17:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2182f966_69cd4c13",
+      "range": {
+        "startLine": 22,
+        "startChar": 30,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "893e6aae_0d956da0",
@@ -606,6 +630,30 @@
       "side": 1,
       "message": "This is a case where I think you\u0027ll know a better way of doing this.\n\nI have an integration test which uses a subset of primitives together (i.e. find uid and prune package list).\n\nRight now this is mostly being used to test the runner, but it is also testing primitives working together. I see these cases growing over time.\n\nI need a way to evaluate the modified trace. This stops me from writing the trace to disk and then loading the whole trace again, but that seems extreme. If that\u0027s the way we go, where do I write temporary files?\n\nDo you have a suggestion on how to do this? I don\u0027t like this listener approach - but it was a quick way to unblock myself.",
       "parentUuid": "8cb96afd_796c7e50",
+      "range": {
+        "startLine": 28,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 4
+      },
+      "revId": "da25ae5152e7637ead0c1f8ad233b63b8eb80875",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef56651a_f992b935",
+        "filename": "src/trace_redaction/trace_redaction.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-21T17:22:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "157d8f92_17c0128d",
       "range": {
         "startLine": 28,
         "startChar": 8,
