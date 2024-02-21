@@ -59,7 +59,7 @@ auto AppendRangesTo(std::vector<AddressRange>& ranges) {
 TEST(AddressRange, EmptyByDefault) {
   constexpr AddressRange kRange;
   // This is more of an implementation detail (that start and end are
-  // initialized to max). But this "knowledge" is used for the contains tests,
+  // initialized to zero). But this "knowledge" is used for the contains tests,
   // to probe for those specific values.
   EXPECT_THAT(kRange.end(), Eq(0u));
   EXPECT_THAT(kRange.start(), Eq(0u));
@@ -324,6 +324,64 @@ TEST(AddressRangeMap, ForOverlaps) {
   EXPECT_CALL(cb, Call(Eq(value_3)));
 
   map.ForOverlaps(AddressRange(15, 36), cb.AsStdFunction());
+}
+
+TEST(AddressSet, Empty) {
+  AddressSet empty;
+  EXPECT_THAT(empty, ElementsAre());
+}
+
+TEST(AddressSet, NonOverlapingNonContiguousAreNotMerged) {
+  AddressSet set;
+  set.Add({0, 10});
+  set.Add({11, 20});
+
+  EXPECT_THAT(set, ElementsAre(AddressRange(0, 10), AddressRange(11, 20)));
+}
+
+TEST(AddressSet, ContiguousAreMerged) {
+  AddressSet set;
+  set.Add({0, 10});
+  set.Add({30, 40});
+  set.Add({10, 30});
+
+  EXPECT_THAT(set, ElementsAre(AddressRange(0, 40)));
+}
+
+TEST(AddressSet, OverlapsAreMerged) {
+  AddressSet set;
+  set.Add({0, 10});
+  set.Add({30, 40});
+  set.Add({5, 35});
+
+  EXPECT_THAT(set, ElementsAre(AddressRange(0, 40)));
+}
+
+TEST(AddressSet, SpliceRemove) {
+  AddressSet set;
+  set.Add({0, 10});
+  set.Remove({2, 5});
+
+  EXPECT_THAT(set, ElementsAre(AddressRange(0, 2), AddressRange(5, 10)));
+}
+
+TEST(AddressSet, PartialRemove) {
+  AddressSet set;
+  set.Add({0, 10});
+  set.Remove({0, 2});
+  set.Remove({8, 10});
+
+  EXPECT_THAT(set, ElementsAre(AddressRange(2, 8)));
+}
+
+TEST(AddressSet, MultipleRemove) {
+  AddressSet set;
+  set.Add({0, 10});
+  set.Add({12, 15});
+  set.Add({20, 30});
+  set.Remove({5, 25});
+
+  EXPECT_THAT(set, ElementsAre(AddressRange(0, 5), AddressRange(25, 30)));
 }
 
 }  // namespace
