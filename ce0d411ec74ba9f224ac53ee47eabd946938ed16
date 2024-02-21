@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "79bdc5f2_ae2f16b7",
+        "filename": "src/trace_redaction/scrub_trace_packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T00:24:53Z",
+      "side": 1,
+      "message": "nit: src/trace_redaction/trace_redaction_framework.h (will fail in G3).",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "ce0d411ec74ba9f224ac53ee47eabd946938ed16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2bfce42_201d6968",
         "filename": "src/trace_redaction/scrub_trace_packet_unittest.cc",
         "patchSetId": 4
