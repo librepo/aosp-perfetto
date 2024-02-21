@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "361acb04_a86eb417",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T23:05:26Z",
+      "side": 1,
+      "message": "JFYI this is failing on the Perfetto CI: https://ci.perfetto.dev/#!/logs/20240220232716--cls-2909019-22--android-clang-arm-release\n\nI think we should guard the addition to the perfetto_unittests target with `if (current_toolchain \u003d\u003d host_toolchain)` as this is going to fail on Android otherwise.",
+      "revId": "071305703e6c4943d3e59e5522b4e912d51177f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
