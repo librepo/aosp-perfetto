@@ -17,6 +17,7 @@
 #include "src/trace_processor/containers/bit_vector.h"
 
 #include <limits>
+#include <set>
 
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 #include "src/trace_processor/containers/bit_vector_iterators.h"
@@ -295,6 +296,33 @@ void BitVector::UpdateSetBits(const BitVector& update) {
   // After the loop, we should have precisely the same number of bits
   // set as |update|.
   PERFETTO_DCHECK(update.CountSetBits() == CountSetBits());
+}
+
+BitVector BitVector::FromIndexVector(const std::vector<int64_t>& indices) {
+  if (indices.empty()) {
+    return BitVector();
+  }
+
+  uint32_t size = static_cast<uint32_t>(indices.back() + 1);
+  std::vector<uint64_t> words(BlockCount(size) * Block::kWords);
+
+  for (const int64_t i : indices) {
+    PERFETTO_DCHECK(i >= 0);
+    PERFETTO_DCHECK(i < std::numeric_limits<uint32_t>::max());
+    auto word_idx = static_cast<uint32_t>(i / kBitsInWord);
+    auto in_word_idx = static_cast<uint32_t>(i % kBitsInWord);
+    BitVector::BitWord(&words[word_idx]).Set(in_word_idx);
+  }
+
+  std::vector<uint32_t> counts(BlockCount(size));
+  for (uint32_t i = 1; i < counts.size(); ++i) {
+    counts[i] = counts[i - 1] +
+                ConstBlock(&words[Block::kWords * (i - 1)]).CountSetBits();
+  }
+
+  BitVector ret(words, counts, size);
+  PERFETTO_DCHECK(ret.CountSetBits() == indices.size());
+  return ret;
 }
 
 BitVector BitVector::IntersectRange(uint32_t range_start,

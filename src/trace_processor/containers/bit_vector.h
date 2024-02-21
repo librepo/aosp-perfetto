@@ -350,6 +350,8 @@ class BitVector {
     return bv;
   }
 
+  static BitVector FromIndexVector(const std::vector<int64_t>&);
+
   // Creates a BitVector of size `min(range_end, size())` with bits between
   // |start| and |end| filled with corresponding bits from |this| BitVector.
   BitVector IntersectRange(uint32_t range_start, uint32_t range_end) const;
@@ -449,6 +451,9 @@ class BitVector {
 
     // Sets the bit at the given index to true.
     void Set(uint32_t idx) {
+      if (idx >= kBits) {
+        PERFETTO_ELOG("Set(idx = %u)", idx);
+      }
       PERFETTO_DCHECK(idx < kBits);
 
       // Or the value for the true shifted up to |idx| with the word.
