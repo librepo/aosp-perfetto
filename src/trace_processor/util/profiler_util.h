@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2022 The Android Open Source Project
+ * Copyright (C) 2020 The Android Open Source Project
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,23 +14,28 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_UTIL_STACK_TRACES_UTIL_H_
-#define SRC_TRACE_PROCESSOR_UTIL_STACK_TRACES_UTIL_H_
+#ifndef SRC_TRACE_PROCESSOR_UTIL_PROFILER_UTIL_H_
+#define SRC_TRACE_PROCESSOR_UTIL_PROFILER_UTIL_H_
+
+#include <optional>
+#include <string>
 
 #include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/storage/trace_storage.h"
+
+#include "protos/perfetto/trace/profiling/deobfuscation.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
-namespace util {
 
-// Returns whether this string is of a hex chrome module or not to decide
-// whether to convert the module to/from hex.
-// TODO(b/148109467): Remove workaround once all active Chrome versions
-// write raw bytes instead of a string as build_id.
-bool IsHexModuleId(base::StringView module);
+std::string FullyQualifiedDeobfuscatedName(
+    protos::pbzero::ObfuscatedClass::Decoder& cls,
+    protos::pbzero::ObfuscatedMember::Decoder& member);
 
-}  // namespace util
+std::optional<std::string> PackageFromLocation(TraceStorage* storage,
+                                               base::StringView location);
+
 }  // namespace trace_processor
 }  // namespace perfetto
 
-#endif  // SRC_TRACE_PROCESSOR_UTIL_STACK_TRACES_UTIL_H_
+#endif  // SRC_TRACE_PROCESSOR_UTIL_PROFILER_UTIL_H_
