@@ -180,6 +180,30 @@
       },
       "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "111a9f69_04504e17",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-21T23:18:05Z",
+      "side": 1,
+      "message": "Well in general we don\u0027t like having trackers inside trackers as it makes dependencies difficult to reason about.\n\nIn this particular case, if there are multiple sources of scheduling data, then I want to have a central place which all potential parsers are talking to: not too likely a scenario but it\u0027s consistent with how we handle these things in general.",
+      "parentUuid": "2ffa1ce7_bab49b6e",
+      "range": {
+        "startLine": 45,
+        "startChar": 79,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
