@@ -60,3 +60,40 @@ class ChromeV8Parser(TestSuite):
         query=_no_duplicates_query(V8_WASM_SCRIPT),
         out=Csv(""""count"\n1\n"""),
     )
+
+  def test_no_code_overlaps(self):
+    return DiffTestBlueprint(
+        trace=DataPath('parser/v8.code.trace.pb.gz'),
+        query="""
+WITH
+  view AS (
+    SELECT
+      c.id AS id,
+      start_address AS start,
+      start_address + size AS end,
+      create_ts,
+      max_delete_ts,
+      t.upid AS upid
+    FROM
+      JIT_CODE AS c, thread AS t
+    USING (utid)
+    -- Prevent the cross join below from blowing up
+    WHERE c.id < 10000
+  )
+SELECT COUNT(*) AS num_overlaps
+FROM
+  view AS v1, view AS v2
+WHERE
+  -- Prevent comparison with self
+  v1.id <> v2.id
+  -- Code ranges in same process
+  AND v1.upid = v2.upid
+  -- Address overlap
+  AND v1.start < v2.end
+  AND v2.start < v1.end
+  -- Time overlap
+  AND (v2.max_delete_ts IS NULL OR v1.create_ts < v2.max_delete_ts)
+  AND (v1.max_delete_ts IS NULL OR v2.create_ts < v1.max_delete_ts)
+""",
+        out=Csv(""""num_overlaps"\n0\n"""),
+    )

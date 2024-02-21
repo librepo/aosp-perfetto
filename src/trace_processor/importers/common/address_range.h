@@ -18,8 +18,10 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_ADDRESS_RANGE_H_
 
 #include <algorithm>
+
 #include <cstdint>
 #include <map>
+#include <set>
 #include <tuple>
 #include <utility>
 
@@ -33,6 +35,25 @@ namespace trace_processor {
 // Note: This means that you can not have a range containing int64_max
 class AddressRange {
  public:
+  struct CompareByEnd {
+    // Allow heterogeneous lookups (https://abseil.io/tips/144)
+    using is_transparent = void;
+    // Keeps ranges sorted by end address
+    bool operator()(const AddressRange& lhs, const AddressRange& rhs) const {
+      return lhs.end() < rhs.end();
+    }
+
+    // Overload to implement PC lookup via upper_bound.
+    bool operator()(const AddressRange& lhs, uint64_t pc) const {
+      return lhs.end() < pc;
+    }
+
+    // Overload to implement PC lookup via upper_bound.
+    bool operator()(uint64_t pc, const AddressRange& rhs) const {
+      return pc < rhs.end();
+    }
+  };
+
   static constexpr AddressRange FromStartAndSize(uint64_t start,
                                                  uint64_t size) {
     return AddressRange(start, start + size);
@@ -96,32 +117,75 @@ class AddressRange {
   uint64_t end_;
 };
 
+// Contains unique collection of addresses. These addresses are kept as
+// sorted collection of non contiguous and non overlapping AddressRange
+// instances. As addresses are added or removed these AddressRange might be
+// merged or spliced as needed to keep the ranges non contiguous and non
+// overlapping.
+class AddressSet {
+ public:
+  using Impl = std::set<AddressRange, AddressRange::CompareByEnd>;
+
+  using value_type = typename Impl::value_type;
+  using const_iterator = typename Impl::const_iterator;
+  using size_type = typename Impl::size_type;
+
+  const_iterator begin() const { return ranges_.begin(); }
+  const_iterator end() const { return ranges_.end(); }
+
+  // Adds all the addresses in the given range to the set.
+  void Add(AddressRange range) {
+    uint64_t start = range.start();
+    uint64_t end = range.end();
+    // Note lower_bound here as we might need to merge with the range just
+    // before.
+    auto it = ranges_.lower_bound(start);
+
+    PERFETTO_DCHECK(it == ranges_.end() || range.start() <= it->end());
+
+    while (it != ranges_.end() && range.end() >= it->start()) {
+      start = std::min(start, it->start());
+      end = std::max(end, it->end());
+      it = ranges_.erase(it);
+    }
+    ranges_.emplace_hint(it, AddressRange(start, end));
+  }
+
+  // Removes all the addresses in the given range from the set.
+  void Remove(AddressRange range) {
+    auto it = ranges_.upper_bound(range.start());
+    PERFETTO_DCHECK(it == ranges_.end() || range.start() < it->end());
+
+    while (it != ranges_.end() && range.end() > it->start()) {
+      if (range.start() > it->start()) {
+        auto old = *it;
+        it = ranges_.erase(it);
+        ranges_.emplace_hint(it, old.start(), range.start());
+        it = ranges_.emplace_hint(it, range.start(), old.end());
+      } else if (range.end() < it->end()) {
+        auto old_end = it->end();
+        it = ranges_.erase(it);
+        ranges_.emplace_hint(it, range.end(), old_end);
+      } else {
+        it = ranges_.erase(it);
+      }
+    }
+  }
+
+  bool operator==(const AddressSet& o) const { return ranges_ == o.ranges_; }
+  bool operator!=(const AddressSet& o) const { return ranges_ != o.ranges_; }
+
+ private:
+  Impl ranges_;
+};
+
 // Maps AddressRange instances to a given value. These AddressRange instances
 // (basically the keys of the map)  will never overlap, as insertions of
 // overlapping ranges will always fail.
 template <typename Value>
 class AddressRangeMap {
  public:
-  struct CompareByEnd {
-    // Allow heterogeneous lookups (https://abseil.io/tips/144)
-    using is_transparent = void;
-    // Keeps ranges sorted by end address
-    bool operator()(const AddressRange& lhs, const AddressRange& rhs) const {
-      return lhs.end() < rhs.end();
-    }
-
-    // Overload to implement PC lookup via upper_bound.
-    bool operator()(const AddressRange& lhs, uint64_t pc) const {
-      return lhs.end() < pc;
-    }
-
-    // Overload to implement PC lookup via upper_bound.
-    bool operator()(uint64_t pc, const AddressRange& rhs) const {
-      return pc < rhs.end();
-    }
-  };
-
-  using Impl = std::map<AddressRange, Value, CompareByEnd>;
+  using Impl = std::map<AddressRange, Value, AddressRange::CompareByEnd>;
 
   using value_type = typename Impl::value_type;
   using iterator = typename Impl::iterator;
