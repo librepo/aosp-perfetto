@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d3d9a37_f17e820e",
+        "filename": "src/trace_redaction/scrub_trace_packet_unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-21T23:40:41Z",
+      "side": 1,
+      "message": "In tests, should the test target (in this case `scrub_trace_packet`) have a special place above other includes (like it is here), or should it be treated like any other include?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 51
+      },
+      "revId": "507305709c3c7232f89ce89a47b2b5eb3065816d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

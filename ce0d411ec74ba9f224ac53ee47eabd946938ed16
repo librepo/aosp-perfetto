@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4814fae_9273947a",
+        "filename": "src/trace_redaction/scrub_trace_packet.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-21T23:40:41Z",
+      "side": 1,
+      "message": "Done - Thanks. That will come in useful in the future too.",
+      "parentUuid": "a47c1636_1b842e2b",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 12
+      },
+      "revId": "ce0d411ec74ba9f224ac53ee47eabd946938ed16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79bdc5f2_ae2f16b7",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14cd3ca0_a7491e49",
+        "filename": "src/trace_redaction/scrub_trace_packet.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-21T23:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79bdc5f2_ae2f16b7",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 24,
+        "endChar": 0
+      },
+      "revId": "ce0d411ec74ba9f224ac53ee47eabd946938ed16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2bfce42_201d6968",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-21T00:24:02Z",
       "side": 1,
       "message": "nit: this needs to be src/trace_redaction/scrub_trace_packet.h otherwise this will fail in Google3.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 31
+      },
+      "revId": "ce0d411ec74ba9f224ac53ee47eabd946938ed16",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9fdb676_7539eedc",
+        "filename": "src/trace_redaction/scrub_trace_packet_unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-21T23:40:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2bfce42_201d6968",
       "range": {
         "startLine": 16,
         "startChar": 0,
