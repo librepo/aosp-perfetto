@@ -108,6 +108,30 @@
       },
       "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92cb799_6c1b98bb",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-21T22:35:11Z",
+      "side": 1,
+      "message": "I agree that same sched_tracker can\u0027t be reused for ftrace and etw, but why not just have it a member like it was done in Patchset 28?\nEssentially |sched_tracker| holds pending_sched_per_cpu_, which makes sense as a member data.",
+      "parentUuid": "98c84da2_3f3297eb",
+      "range": {
+        "startLine": 45,
+        "startChar": 79,
+        "endLine": 48,
+        "endChar": 5
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
