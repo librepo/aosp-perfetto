@@ -19,11 +19,14 @@
 
 #include <cstddef>
 #include <cstdint>
+#include <memory>
 
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/protozero/field.h"
 #include "protos/perfetto/trace/chrome/v8.pbzero.h"
+#include "src/trace_processor/importers/common/address_range.h"
+#include "src/trace_processor/importers/proto/jit_tracker.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/v8_tables_py.h"
 #include "src/trace_processor/types/destructible.h"
@@ -31,6 +34,8 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+class TraceStorage;
 
 // Keeps track of V8 related objects.
 class V8Tracker : public Destructible {
@@ -57,20 +62,24 @@ class V8Tracker : public Destructible {
       tables::V8JsScriptTable::Id script_id);
 
   void AddJsCode(int64_t timestamp,
+                 UniqueTid utid,
                  tables::V8IsolateTable::Id isolate_id,
                  tables::V8JsFunctionTable::Id function_id,
                  const protos::pbzero::V8JsCode::Decoder& code);
 
   void AddInternalCode(int64_t timestamp,
+                       UniqueTid utid,
                        tables::V8IsolateTable::Id v8_isolate_id,
                        const protos::pbzero::V8InternalCode::Decoder& code);
 
   void AddWasmCode(int64_t timestamp,
+                   UniqueTid utid,
                    tables::V8IsolateTable::Id isolate_id,
                    tables::V8WasmScriptTable::Id script_id,
                    const protos::pbzero::V8WasmCode::Decoder& code);
 
   void AddRegExpCode(int64_t timestamp,
+                     UniqueTid utid,
                      tables::V8IsolateTable::Id v8_isolate_id,
                      const protos::pbzero::V8RegExpCode::Decoder& code);
 
@@ -79,16 +88,67 @@ class V8Tracker : public Destructible {
 
   StringId InternV8String(const protos::pbzero::V8String::Decoder& v8_string);
 
-  TraceProcessorContext* const context_;
+  tables::V8IsolateTable::ConstRowReference InsertIsolate(
+      const protos::pbzero::InternedV8Isolate::Decoder& isolate);
 
-  struct IsolateIndexHash {
-    size_t operator()(const std::pair<UniquePid, int32_t>& v) const {
-      return static_cast<size_t>(base::Hasher::Combine(v.first, v.second));
+  tables::V8IsolateTable::Id CreateIsolate(
+      const protos::pbzero::InternedV8Isolate::Decoder& isolate);
+
+  JitCache* FindJitCache(tables::V8IsolateTable::Id isolate_id,
+                         AddressRange code_range) const;
+  JitCache* MaybeFindJitCache(tables::V8IsolateTable::Id isolate_id,
+                              AddressRange code_range) const;
+
+  struct IsolateCodeRanges {
+    AddressSet heap_code;
+    std::optional<AddressRange> embedded_blob;
+
+    bool operator==(const IsolateCodeRanges& o) const {
+      return heap_code == o.heap_code && embedded_blob == o.embedded_blob;
     }
   };
-  base::FlatHashMap<std::pair<UniquePid, int32_t>,
-                    tables::V8IsolateTable::Id,
-                    IsolateIndexHash>
+
+  UserMemoryMapping* FindEmbeddedBlobMapping(
+      UniquePid upid,
+      AddressRange embedded_blob_code) const;
+
+  std::pair<IsolateCodeRanges, bool> GetIsolateCodeRanges(
+      UniquePid upid,
+      const protos::pbzero::InternedV8Isolate::Decoder& isolate);
+  AddressRangeMap<JitCache*> GetOrCreateSharedJitCaches(
+      UniquePid upid,
+      const IsolateCodeRanges& code_ranges);
+  AddressRangeMap<JitCache*> CreateJitCaches(
+      UniquePid upid,
+      const IsolateCodeRanges& code_ranges);
+
+  struct SharedCodeRanges {
+    IsolateCodeRanges code_ranges;
+    AddressRangeMap<JitCache*> jit_caches;
+  };
+
+  TraceProcessorContext* const context_;
+  base::FlatHashMap<tables::V8IsolateTable::Id, AddressRangeMap<JitCache*>>
+      isolates_;
+  base::FlatHashMap<UniquePid, SharedCodeRanges> shared_code_ranges_;
+
+  struct IsolateKey {
+    struct Hasher {
+      size_t operator()(const IsolateKey& v) const {
+        return base::Hasher::Combine(v.upid, v.isolate_id);
+      }
+    };
+
+    bool operator==(const IsolateKey& other) const {
+      return upid == other.upid && isolate_id == other.isolate_id;
+    }
+
+    bool operator!=(const IsolateKey& other) const { return !(*this == other); }
+    UniquePid upid;
+    int32_t isolate_id;
+  };
+
+  base::FlatHashMap<IsolateKey, tables::V8IsolateTable::Id, IsolateKey::Hasher>
       isolate_index_;
 
   struct ScriptIndexHash {
