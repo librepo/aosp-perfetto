@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "387b1ff5_b616a19f",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T13:49:09Z",
+      "side": 1,
+      "message": "Anna: can you add the stuff about deprecating common/experimental etc?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "9b5d5d23feb467093ff42a79ae91210f163ee3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
