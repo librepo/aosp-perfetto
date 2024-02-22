@@ -37,6 +37,10 @@ using Range = Range;
 RangeOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> inner,
                                    const Range* range)
     : inner_(std::move(inner)), range_(range) {
+  PERFETTO_ELOG("Will run size");
+  PERFETTO_ELOG("range values (%u, %u)", range_->start, range_->end);
+  range_->size();
+  PERFETTO_ELOG("Size run");
   PERFETTO_CHECK(range->end <= inner_->size());
 }
 

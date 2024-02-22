@@ -297,6 +297,32 @@ void BitVector::UpdateSetBits(const BitVector& update) {
   PERFETTO_DCHECK(update.CountSetBits() == CountSetBits());
 }
 
+BitVector BitVector::FromIndexVector(const std::vector<int64_t>& indices) {
+  if (indices.empty()) {
+    return BitVector();
+  }
+
+  PERFETTO_DCHECK(std::is_sorted(indices.begin(), indices.end()));
+  PERFETTO_CHECK(indices.front() >= 0);
+  PERFETTO_CHECK(indices.back() < std::numeric_limits<uint32_t>::max());
+
+  uint32_t size = static_cast<uint32_t>(indices.back() + 1);
+  std::vector<uint64_t> words(BlockCount(size) * Block::kWords);
+  for (const int64_t i : indices) {
+    auto word_idx = static_cast<uint32_t>(i / kBitsInWord);
+    auto in_word_idx = static_cast<uint32_t>(i % kBitsInWord);
+    BitVector::BitWord(&words[word_idx]).Set(in_word_idx);
+  }
+
+  std::vector<uint32_t> counts(BlockCount(size));
+  for (uint32_t i = 1; i < counts.size(); ++i) {
+    counts[i] = counts[i - 1] +
+                ConstBlock(&words[Block::kWords * (i - 1)]).CountSetBits();
+  }
+
+  return BitVector(words, counts, size);
+}
+
 BitVector BitVector::IntersectRange(uint32_t range_start,
                                     uint32_t range_end) const {
   // We should skip all bits until the index of first set bit bigger than
