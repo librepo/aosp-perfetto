@@ -16,6 +16,24 @@
       "message": "Split the sched_event_tracker into two classes: sched_event_tracker \u0026 sched_event_state to use composition and to keep the state of the pending sched event inside the tracker that instantiates it.\n\nPTAnL,\nThanks",
       "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9206591b_4aa21957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T23:21:53Z",
+      "side": 1,
+      "message": "Now I\u0027m very confused. If we extracted the state from the tracker, what\u0027s the reason to have the sched tracker split anymore? Surely that\u0027s now redundant?",
+      "parentUuid": "c7ad6aac_2b6781ad",
+      "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
