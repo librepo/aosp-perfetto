@@ -648,6 +648,25 @@ TEST(BitVectorUnittest, BuilderStressTest) {
   ASSERT_TRUE(bv.IsSet(8 * 1024));
 }
 
+TEST(BitVectorUnittest, FromIndexVectorEmpty) {
+  std::vector<int64_t> indices{};
+  BitVector bv = BitVector::FromIndexVector(indices);
+
+  ASSERT_EQ(bv.size(), 0u);
+}
+
+TEST(BitVectorUnittest, FromIndexVector) {
+  std::vector<int64_t> indices{0, 100, 200, 2000};
+  BitVector bv = BitVector::FromIndexVector(indices);
+
+  ASSERT_EQ(bv.size(), 2001u);
+  ASSERT_EQ(bv.CountSetBits(), 4u);
+  ASSERT_TRUE(bv.IsSet(0));
+  ASSERT_TRUE(bv.IsSet(100));
+  ASSERT_TRUE(bv.IsSet(200));
+  ASSERT_TRUE(bv.IsSet(2000));
+}
+
 TEST(BitVectorUnittest, Not) {
   BitVector bv(10);
   bv.Set(2);
