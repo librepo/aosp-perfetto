@@ -22,6 +22,30 @@
       },
       "revId": "89e46974fa22eee49b9c76396f048d40ba983ce5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f9b45b4_28d90152",
+        "filename": "gn/perfetto_integrationtests.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-22T23:43:50Z",
+      "side": 1,
+      "message": "You were right. Thank you for catching that.",
+      "parentUuid": "3c0341b2_eb8530b6",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 0
+      },
+      "revId": "89e46974fa22eee49b9c76396f048d40ba983ce5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
