@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c29578a_550076cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-22T22:43:11Z",
+      "side": 1,
+      "message": "This is a fixed patch of the breaking CL. The only problem was the Android build needed to be regenerated. There were no other changes made.",
+      "revId": "3903cb30c94426ca9e82ae28bb4f38455a04004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
