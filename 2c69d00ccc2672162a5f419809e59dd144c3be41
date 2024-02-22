@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4790dc65_f8faa8ec",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "Comments here would help a lot 😊",
+      "range": {
+        "startLine": 300,
+        "startChar": 75,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "686abe08_90f34802",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "I would prefer if this change was split from the table changes. It is self contained enough to justify it.",
+      "range": {
+        "startLine": 351,
+        "startChar": 3,
+        "endLine": 356,
+        "endChar": 64
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a387310_95a848ab",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "Please also add a benchmark for this.",
+      "range": {
+        "startLine": 658,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 42
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a727dfa_010888c9",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "Can you also add a stress test for this? This is subtle stuff and requires proper testing.",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 0
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf65c8e_281f434e",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "Please add a comment on this.",
+      "range": {
+        "startLine": 191,
+        "startChar": 52,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a04318d_b5b15730",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "Neat trick 😊\n\nHowever it needs a comment as it\u0027s not intuitive to someone who has not through about the problem quite a bit..",
+      "range": {
+        "startLine": 218,
+        "startChar": 67,
+        "endLine": 218,
+        "endChar": 75
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3b3890_6f67d31c",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "Why is this check important?",
+      "range": {
+        "startLine": 221,
+        "startChar": 12,
+        "endLine": 221,
+        "endChar": 32
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053a37ef_070302c5",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "this can be simplified to:\n```\nbool is_id \u003d strictly_monotonic_until \u003d\u003d data_vec.end() \u0026\u0026 data_vec.front() \u003c 1 \u003c\u003c 20 \u0026\u0026 data_vec.front() \u003e\u003d 0 \u0026\u0026\n                  data_vec.back() \u003c\u003d std::numeric_limits\u003cuint32_t\u003e::max() \u0026\u0026;\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 39,
+        "endLine": 227,
+        "endChar": 74
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "306991d9_dc6ab808",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 236,
+        "startChar": 64,
+        "endLine": 237,
+        "endChar": 29
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe80e6d_ffb953d0",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure if this can ever be begin actually. If not, you can just do `strictly_monotonic_until - 1` below.",
+      "range": {
+        "startLine": 245,
+        "startChar": 45,
+        "endLine": 248,
+        "endChar": 11
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb88e508_d8463058",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T18:11:32Z",
+      "side": 1,
+      "message": "This is complex and nested enough to break into a separate function.",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 67
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
