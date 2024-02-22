@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b00e436_e56ab536",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-22T02:50:58Z",
+      "side": 1,
+      "message": "UI and Android ASAN test failures don\u0027t look relevant to this CL so proceed to submit.",
+      "revId": "76788d2edd641c4de9648a0c8121e5cad17495af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
