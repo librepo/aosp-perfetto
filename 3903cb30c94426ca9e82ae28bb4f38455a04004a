@@ -33,6 +33,24 @@
       "message": "This is still failing on the CI (https://ci.perfetto.dev/#!/logs/20240222172840--cls-2973912-1--android-clang-arm-release)\n\nAs I said, I think we need to not run the redaction tests on the Android CI bots as the test data files are not available on Android.",
       "revId": "3903cb30c94426ca9e82ae28bb4f38455a04004a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5405868_49344ffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-22T23:01:18Z",
+      "side": 1,
+      "message": "Two questions:\n\nWhat would keep the test data files from being available on Android? I\u0027m pretty sure I followed the instructions correctly and they were simple enough I don\u0027t see where I could have gone wrong.\n\nIn the event that the files are not available on Android, and there is a good reason why they\u0027re not, how do test get labeled as \"skip\"?",
+      "parentUuid": "e96e4e94_1cc4dc3c",
+      "revId": "3903cb30c94426ca9e82ae28bb4f38455a04004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
