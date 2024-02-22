@@ -16,6 +16,23 @@
       "message": "This is a fixed patch of the breaking CL. The only problem was the Android build needed to be regenerated. There were no other changes made.",
       "revId": "3903cb30c94426ca9e82ae28bb4f38455a04004a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96e4e94_1cc4dc3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T22:58:01Z",
+      "side": 1,
+      "message": "This is still failing on the CI (https://ci.perfetto.dev/#!/logs/20240222172840--cls-2973912-1--android-clang-arm-release)\n\nAs I said, I think we need to not run the redaction tests on the Android CI bots as the test data files are not available on Android.",
+      "revId": "3903cb30c94426ca9e82ae28bb4f38455a04004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
