@@ -36,9 +36,7 @@ using Range = Range;
 
 RangeOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> inner,
                                    const Range* range)
-    : inner_(std::move(inner)), range_(range) {
-  PERFETTO_CHECK(range->end <= inner_->size());
-}
+    : inner_(std::move(inner)), range_(range) {}
 
 SingleSearchResult RangeOverlay::ChainImpl::SingleSearch(FilterOp op,
                                                          SqlValue sql_val,

@@ -200,6 +200,10 @@ class BitVector {
   // Returns the index of the |n|th set bit. Should only be called with |n| <
   // CountSetBits().
   uint32_t IndexOfNthSet(uint32_t n) const {
+    if (n >= CountSetBits()) {
+      PERFETTO_FATAL("IndexOfNthSet(%u), CountSetBits() = %u", n,
+                     CountSetBits());
+    }
     PERFETTO_DCHECK(n < CountSetBits());
 
     // First search for the block which, up until the start of it, has more than
@@ -349,6 +353,8 @@ class BitVector {
 
     return bv;
   }
+
+  static BitVector FromIndexVector(const std::vector<int64_t>&);
 
   // Creates a BitVector of size `min(range_end, size())` with bits between
   // |start| and |end| filled with corresponding bits from |this| BitVector.
