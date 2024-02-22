@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7ad6aac_2b6781ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-22T21:50:30Z",
+      "side": 1,
+      "message": "Split the sched_event_tracker into two classes: sched_event_tracker \u0026 sched_event_state to use composition and to keep the state of the pending sched event inside the tracker that instantiates it.\n\nPTAnL,\nThanks",
+      "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

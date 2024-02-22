@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9be2f8d_3ea1551e",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-22T21:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83921b55_7a0ffb3c",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 1
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1821ce9c_d1c52aec",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f0f7ca2_002f1673",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-22T21:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1821ce9c_d1c52aec",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 3
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c39a8852_ac230bfa",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-02-21T00:18:24Z",
       "side": 1,
       "message": "codestyle: classes should be the first thing after public/private.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "ba1150129d4f8690eb9aef0a54130f09a7a073aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "879d6fd9_d300f94c",
+        "filename": "src/trace_processor/importers/common/sched_event_tracker.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-02-22T21:50:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c39a8852_ac230bfa",
       "range": {
         "startLine": 59,
         "startChar": 0,
