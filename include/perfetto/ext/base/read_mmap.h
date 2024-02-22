@@ -14,26 +14,34 @@
  * limitations under the License.
  */
 
-#ifndef SRC_PROFILING_SYMBOLIZER_SCOPED_READ_MMAP_H_
-#define SRC_PROFILING_SYMBOLIZER_SCOPED_READ_MMAP_H_
+#ifndef INCLUDE_PERFETTO_EXT_BASE_READ_MMAP_H_
+#define INCLUDE_PERFETTO_EXT_BASE_READ_MMAP_H_
 
 #include "perfetto/ext/base/scoped_file.h"
 
-namespace perfetto {
-namespace profiling {
+namespace perfetto::base {
 
 class ScopedReadMmap {
  public:
+  // Tries to open `fname` and maps its first `length` bytes in memory.
   ScopedReadMmap(const char* fname, size_t length);
-  virtual ~ScopedReadMmap();
+  ~ScopedReadMmap();
 
-  void* operator*() { return ptr_; }
+  // Returns a pointer to the mapped memory area. Only valid if `IsValid()` is
+  // true.
+  void* data() const { return ptr_; }
 
-  bool IsValid();
+  // Returns true if this object contains a successfully mapped area.
+  bool IsValid() const { return ptr_ != nullptr; }
 
  private:
-  size_t length_;
-  void* ptr_;
+  ScopedReadMmap(const ScopedReadMmap&) = delete;
+  ScopedReadMmap& operator=(const ScopedReadMmap&) = delete;
+  ScopedReadMmap(ScopedReadMmap&&) = delete;
+  ScopedReadMmap& operator=(ScopedReadMmap&&) = delete;
+
+  size_t length_ = 0;
+  void* ptr_ = nullptr;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   void* file_ = nullptr;
   void* map_ = nullptr;
@@ -42,7 +50,6 @@ class ScopedReadMmap {
 #endif
 };
 
-}  // namespace profiling
-}  // namespace perfetto
+}  // namespace perfetto::base
 
-#endif  // SRC_PROFILING_SYMBOLIZER_SCOPED_READ_MMAP_H_
+#endif  // INCLUDE_PERFETTO_EXT_BASE_READ_MMAP_H_

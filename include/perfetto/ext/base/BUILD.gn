@@ -36,6 +36,7 @@ source_set("base") {
     "periodic_task.h",
     "pipe.h",
     "platform.h",
+    "read_mmap.h",
     "scoped_file.h",
     "small_set.h",
     "small_vector.h",
