@@ -87,14 +87,13 @@ relevant_states AS (
   SELECT * FROM first_state_starting_before
 )
 SELECT
-  full_name.sched_state_full_name as state,
+  sched_state_io_to_human_readable_string(state, io_wait) as state,
   state as raw_state,
   cpu_guess_core_type(cpu) as cpu_type,
   cpu,
   blocked_function,
   sum(spans_overlapping_dur($ts, $dur, ts, dur)) as dur
 FROM thread_state
-JOIN sched_state_full_name!(thread_state, state, io_wait) full_name USING (id)
 JOIN relevant_states USING (id)
 GROUP BY state, raw_state, cpu_type, cpu, blocked_function
 ORDER BY dur desc;
