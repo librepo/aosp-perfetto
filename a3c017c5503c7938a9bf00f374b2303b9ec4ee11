@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96ad858c_7a03ba9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-22T14:35:43Z",
+      "side": 1,
+      "message": "Looks great! Nice table 😊",
+      "revId": "a3c017c5503c7938a9bf00f374b2303b9ec4ee11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b427417e_ddd45169",
