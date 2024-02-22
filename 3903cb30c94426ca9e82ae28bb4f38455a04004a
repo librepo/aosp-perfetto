@@ -51,6 +51,24 @@
       "parentUuid": "e96e4e94_1cc4dc3c",
       "revId": "3903cb30c94426ca9e82ae28bb4f38455a04004a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3299f4dc_f594d978",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T23:20:39Z",
+      "side": 1,
+      "message": "\u003e What would keep the test data files from being available on Android? I\u0027m pretty sure I followed the instructions correctly and they were simple enough I don\u0027t see where I could have gone wrong.\n\nTest data files are not available on Android so we explicitly exclude the tests there. You\u0027ve not doing anything wrong, every other test depending on test/data is also not included on Android\n\n\u003e In the event that the files are not available on Android, and there is a good reason why they\u0027re not, how do test get labeled as \"skip\"?\n\nThe best way would be wrap the inclusion in the unittests target [1] with `if (perfetto_build_standalone \u0026\u0026 !is_android)` similar to what I did at [2]\n\n[1] https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/gn/perfetto_unittests.gni;l\u003d89\n[2] https://source.corp.google.com/h/android/platform/superproject/main/+/main:external/perfetto/gn/perfetto_integrationtests.gni;l\u003d47",
+      "parentUuid": "d5405868_49344ffe",
+      "revId": "3903cb30c94426ca9e82ae28bb4f38455a04004a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
