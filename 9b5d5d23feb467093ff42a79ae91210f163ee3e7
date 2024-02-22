@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f244582e_4611f99a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-22T14:23:52Z",
+      "side": 1,
+      "message": "For the UI (assuming we just want changes from v42 (2024-02-02) to ui-canary (2024-02-15)\n\n```\n    * Added a \"defaultPlugins\" list to allow control over which plugins are\n      enabled by default.\n    * Added a feature to allow enabling/disabling plugins permanently from the\n      plugins page.\n    * Added plugin load times to the plugin page.\n    * Added scrolling to the pinned track area.\n    * Added commands for expanding and closing all tracks.\n    * Added {expand,collapse}GroupsByPredicate to plugin API.\n    * Added SimpleSliceTrack \u0026 SimpleCounterTrack which have the same\n      functionality of debug tracks but may be added on trace load from within\n      plugins.\n    * Added naive track crash containment, which means tracks that crash should\n      not crash the entire UI.\n    * Don\u0027t render \"idle\" kernel thread slices in thread state tracks.\n    * Fixed crash when using autofill in text inputs in chrome.\n    * Fixed bug where \"incomplete\" slices were sometimes not rendered.\n    * Fixed crash when calls to CacheStorage fail via promise rejection.\n    * Fixed bug causing slices to occasionally disappear in tracks v2.\n    * Fixes crash in tracksV2 when visible window is negative.\n    * Fix bug when toggling the sidebar without a trace loaded would either\n      crash the UI or simply not work.\n    * Various TabsV2 QoL improvements.\n    * Various AndroidLongBatteryTracing plugin improvements.\n ```",
+      "revId": "9b5d5d23feb467093ff42a79ae91210f163ee3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "387b1ff5_b616a19f",
