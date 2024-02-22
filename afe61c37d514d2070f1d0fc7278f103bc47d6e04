@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "26b62397_7d87d109",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-22T14:02:32Z",
+      "side": 1,
+      "message": "I\u0027d also comment that this is not guaranteed if there are multiple tracing sessions.",
+      "range": {
+        "startLine": 34,
+        "startChar": 39,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a188144c_06fddcfe",
         "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
         "patchSetId": 4
