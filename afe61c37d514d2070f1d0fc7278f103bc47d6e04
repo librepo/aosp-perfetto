@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cbe87ec_e2f8712a",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-22T16:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26b62397_7d87d109",
+      "range": {
+        "startLine": 34,
+        "startChar": 39,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a188144c_06fddcfe",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-02-21T11:10:39Z",
       "side": 1,
       "message": "It took me some time to understand why UpdateBufferPercent takes an std::optional.\n\nHow about, instead we do something like\n\n```\nbool first_config \u003d active_configs_.empty();\n\nactive_configs_.insert(id);\n\n// Pick the lowest buffer_percent across the new set of active configs.\nif (!UpdateBufferPercent()) {\n  PERFETTO_ELOG(\n      \"Invalid FtraceConfig.drain_buffer_percent or \"\n      \"/sys/kernel/tracing/buffer_percent file permissions.\");\n  // carry on, non-critical error\n}\n\n// Enable kernel event writer.\nif (first_config) {\n  if (!ftrace_-\u003eSetTracingOn(true)) {\n    PERFETTO_ELOG(\"Failed to enable ftrace.\");\n    return false;\n  }\n}\n```\n\nso that we don\u0027t have to add a special case (and an extra param) to `UpdateBufferPercent()`?",
+      "range": {
+        "startLine": 785,
+        "startChar": 7,
+        "endLine": 785,
+        "endChar": 26
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55da0ef1_5f58ef05",
+        "filename": "src/traced/probes/ftrace/ftrace_config_muxer.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-22T16:31:52Z",
+      "side": 1,
+      "message": "Done. That was my v1 but I ended up not liking that active_configs_ needed manual adjustment in any early-return exits (e.g. the tracing_on write failure in your code fragment).\n\nLooking at it again, it\u0027s cleaner without the optionals. And also not so complicated as to need RAII helpers.",
+      "parentUuid": "a188144c_06fddcfe",
       "range": {
         "startLine": 785,
         "startChar": 7,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7db4bef6_1ba20af7",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-22T16:31:52Z",
+      "side": 1,
+      "message": "Right. I didn\u0027t purposefully fix this particular case, but the rewrite addresses it.",
+      "parentUuid": "c95cedb5_2f55b1e1",
+      "range": {
+        "startLine": 341,
+        "startChar": 23,
+        "endLine": 341,
+        "endChar": 42
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b0ae4c3_5dc9aa7f",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-02-21T11:10:39Z",
       "side": 1,
       "message": "Nit: this will make an unnecessary copy of the string\n```suggestion\n  const std::string\u0026 instance_name \u003d data_source-\u003econfig().instance_name();\n```",
+      "range": {
+        "startLine": 558,
+        "startChar": 2,
+        "endLine": 558,
+        "endChar": 20
+      },
+      "revId": "afe61c37d514d2070f1d0fc7278f103bc47d6e04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9463fe91_8287079d",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-22T16:31:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0ae4c3_5dc9aa7f",
       "range": {
         "startLine": 558,
         "startChar": 2,
