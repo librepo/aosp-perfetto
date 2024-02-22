@@ -1,0 +1,86 @@
+/*
+ * Copyright (C) 2024 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#ifndef SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_SCHED_EVENT_STATE_H_
+#define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_SCHED_EVENT_STATE_H_
+
+#include <math.h>
+
+#include "src/trace_processor/importers/common/system_info_tracker.h"
+#include "src/trace_processor/types/task_state.h"
+#include "src/trace_processor/types/trace_processor_context.h"
+#include "src/trace_processor/types/version_number.h"
+
+namespace perfetto {
+namespace trace_processor {
+
+// Responsible for keeping the state of pending sched events.
+class SchedEventState {
+ public:
+  // Information retained from the preceding sched_switch seen on a given cpu.
+  struct PendingSchedInfo {
+    // The pending scheduling slice that the next event will complete.
+    uint32_t pending_slice_storage_idx = std::numeric_limits<uint32_t>::max();
+
+    // pid/utid/prio corresponding to the last sched_switch seen on this cpu
+    // (its "next_*" fields). There is some duplication with respect to the
+    // slices storage, but we don't always have a slice when decoding events in
+    // the compact format.
+    uint32_t last_pid = std::numeric_limits<uint32_t>::max();
+    UniqueTid last_utid = std::numeric_limits<UniqueTid>::max();
+    int32_t last_prio = std::numeric_limits<int32_t>::max();
+  };
+
+  SchedEventState(TraceProcessorContext* context) : context_(context) {
+    // Pre-allocate space for 128 CPUs, which should be enough for most hosts.
+    // It's OK if this number is too small, the vector will be grown on-demand.
+    pending_sched_per_cpu_.reserve(128);
+  }
+  SchedEventState(const SchedEventState&) = delete;
+  ~SchedEventState() = default;
+
+  PERFETTO_ALWAYS_INLINE
+  StringId TaskStateToStringId(int64_t task_state_int) {
+    using ftrace_utils::TaskState;
+
+    std::optional<VersionNumber> kernel_version =
+        SystemInfoTracker::GetOrCreate(context_)->GetKernelVersion();
+    TaskState task_state = TaskState::FromRawPrevState(
+        static_cast<uint16_t>(task_state_int), kernel_version);
+    return task_state.is_valid()
+               ? context_->storage->InternString(task_state.ToString().data())
+               : kNullStringId;
+  }
+
+  // Get the sched info for the given CPU, resizing the vector if necessary.
+  PendingSchedInfo* GetPendingSchedInfoForCpu(uint32_t cpu) {
+    if (PERFETTO_UNLIKELY(cpu >= pending_sched_per_cpu_.size())) {
+      pending_sched_per_cpu_.resize(cpu + 1);
+    }
+    return &pending_sched_per_cpu_[cpu];
+  }
+
+ private:
+  TraceProcessorContext* const context_;
+
+  // Information retained from the preceding sched_switch seen on a given cpu.
+  std::vector<PendingSchedInfo> pending_sched_per_cpu_;
+};
+
+}  // namespace trace_processor
+}  // namespace perfetto
+
+#endif  // SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_SCHED_EVENT_STATE_H_
