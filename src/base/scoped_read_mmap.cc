@@ -1,4 +1,3 @@
-
 /*
  * Copyright (C) 2020 The Android Open Source Project
  *
@@ -15,15 +14,42 @@
  * limitations under the License.
  */
 
-#include "src/profiling/symbolizer/scoped_read_mmap.h"
+#include "src/base/scoped_read_mmap.h"
 
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#include "perfetto/base/logging.h"
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+#include <sys/mman.h>
+#include "perfetto/ext/base/file_utils.h"
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <Windows.h>
+#endif
 
-namespace perfetto {
-namespace profiling {
+namespace perfetto::base {
 
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length)
+    : length_(length), fd_(base::OpenFile(fname, O_RDONLY)) {
+  if (!fd_) {
+    PERFETTO_PLOG("Failed to open %s", fname);
+    return;
+  }
+  void* ptr = mmap(nullptr, length, PROT_READ, MAP_PRIVATE, *fd_, 0);
+  if (ptr != MAP_FAILED) {
+    ptr_ = ptr;
+  }
+}
+
+ScopedReadMmap::~ScopedReadMmap() {
+  if (ptr_) {
+    munmap(ptr_, length_);
+  }
+}
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 ScopedReadMmap::ScopedReadMmap(const char* fName, size_t length)
     : length_(length), ptr_(nullptr) {
   file_ = CreateFileA(fName, GENERIC_READ, FILE_SHARE_READ, nullptr,
@@ -54,12 +80,9 @@ ScopedReadMmap::~ScopedReadMmap() {
     CloseHandle(file_);
   }
 }
+#else
+ScopedReadMmap::ScopedReadMmap(const char*, size_t) {}
+ScopedReadMmap::~ScopedReadMmap() {}
+#endif
 
-bool ScopedReadMmap::IsValid() {
-  return ptr_ != nullptr;
-}
-
-}  // namespace profiling
-}  // namespace perfetto
-
-#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+}  // namespace perfetto::base

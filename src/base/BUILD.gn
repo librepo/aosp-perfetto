@@ -46,6 +46,8 @@ perfetto_component("base") {
     "paged_memory.cc",
     "periodic_task.cc",
     "pipe.cc",
+    "scoped_read_mmap.h",
+    "scoped_read_mmap.cc",
     "status.cc",
     "string_splitter.cc",
     "string_utils.cc",
