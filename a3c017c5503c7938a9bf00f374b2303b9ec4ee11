@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf87665_90678faf",
+        "filename": "ui/src/tracks/chrome_scroll_jank/event_latency_details_panel.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-22T15:42:10Z",
+      "side": 1,
+      "message": "It turns out that while eslint is great at spotting formatting issues, it isn\u0027t great at fixing them. It seems the general consensus is to use eslint for linting and prettier for formatting.\n\nI\u0027m looking into prettier now.",
+      "parentUuid": "3844006f_a13cd0ba",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 138
+      },
+      "revId": "a3c017c5503c7938a9bf00f374b2303b9ec4ee11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a04d421_ae2263d0",
