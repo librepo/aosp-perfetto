@@ -222,7 +222,7 @@ std::optional<BuildIdAndLoadBias> GetBuildIdAndLoadBias(const char* fname,
   static_assert(EI_CLASS > EI_MAG3, "mem[EI_MAG?] accesses are in range.");
   if (size <= EI_CLASS)
     return std::nullopt;
-  base::ScopedReadMmap map(fname, size);
+  base::ScopedReadMmap map = base::ReadMmapFilePart(fname, size);
   if (!map.IsValid()) {
     PERFETTO_PLOG("Failed to mmap %s", fname);
     return std::nullopt;
