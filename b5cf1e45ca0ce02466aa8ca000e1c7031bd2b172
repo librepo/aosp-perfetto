@@ -34,6 +34,47 @@
       "parentUuid": "c7ad6aac_2b6781ad",
       "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c56a0b4_e6889464",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-23T14:09:53Z",
+      "side": 1,
+      "message": "Both SchedEventTracker and SchedEventState can be reused in EtwSchedEventTracker. SchedEventState doesn\u0027t really fit in SchedEventTracker though, spliting it allows us to use composition for SchedEventState, and a single SchedEventTracker shared for Etw and Ftrace.\n\nIMO SchedEventTracker could be a base class of [Ftrace/Etw]SchedEventTracker but you seemed opposed to that.",
+      "parentUuid": "9206591b_4aa21957",
+      "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82445e4_17804683",
+        "filename": "src/trace_processor/importers/common/sched_event_state.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-02-23T14:09:53Z",
+      "side": 1,
+      "message": "This probably goes in SchedEventTracker.\nThen SchedEventState doesn\u0027t need to depend on context_.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
