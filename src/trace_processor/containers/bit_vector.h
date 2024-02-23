@@ -350,6 +350,11 @@ class BitVector {
     return bv;
   }
 
+  // Creates BitVector from a vector of indices. Set bits in the resulting
+  // BitVector are values from the index vector. Note for callers - the passed
+  // index vector has to have all of the values in the uint32_t range.
+  static BitVector FromIndexVector(const std::vector<int64_t>&);
+
   // Creates a BitVector of size `min(range_end, size())` with bits between
   // |start| and |end| filled with corresponding bits from |this| BitVector.
   BitVector IntersectRange(uint32_t range_start, uint32_t range_end) const;
