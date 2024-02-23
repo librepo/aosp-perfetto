@@ -33,22 +33,23 @@ class ReadMmapTest : public ::testing::Test {
   }
 };
 
-TEST_F(ReadMmapTest, NonExistingFile) {
+TEST_F(ReadMmapTest, WholeNonExistingFile) {
   base::TmpDirTree tmp;
 
-  ScopedReadMmap mapped(tmp.path().c_str(), 1);
+  ScopedReadMmap mapped = ReadMmapWholeFile(tmp.path().c_str());
 
   EXPECT_FALSE(mapped.IsValid());
 }
 
-TEST_F(ReadMmapTest, OneByteFile) {
+TEST_F(ReadMmapTest, WholeOneByteFile) {
   base::TmpDirTree tmp;
   tmp.AddFile("f1.txt", "c");
 
-  ScopedReadMmap mapped(tmp.AbsolutePath("f1.txt").c_str(), 1);
+  ScopedReadMmap mapped = ReadMmapWholeFile(tmp.AbsolutePath("f1.txt").c_str());
 
   ASSERT_TRUE(mapped.IsValid());
   ASSERT_NE(mapped.data(), nullptr);
+  ASSERT_EQ(mapped.length(), 1u);
   EXPECT_EQ(*static_cast<char*>(mapped.data()), 'c');
 }
 
