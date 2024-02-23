@@ -54,6 +54,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6ffc0c2_512d7d31",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:52:35Z",
+      "side": 1,
+      "message": "LGTM % single point.",
+      "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f82445e4_17804683",
@@ -67,6 +84,30 @@
       "writtenOn": "2024-02-23T14:09:53Z",
       "side": 1,
       "message": "This probably goes in SchedEventTracker.\nThen SchedEventState doesn\u0027t need to depend on context_.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 3
+      },
+      "revId": "b5cf1e45ca0ce02466aa8ca000e1c7031bd2b172",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa874b25_dff7d3d1",
+        "filename": "src/trace_processor/importers/common/sched_event_state.h",
+        "patchSetId": 34
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:52:35Z",
+      "side": 1,
+      "message": "+1 fully agree.",
+      "parentUuid": "f82445e4_17804683",
       "range": {
         "startLine": 55,
         "startChar": 2,
