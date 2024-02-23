@@ -25,6 +25,8 @@ class ScopedReadMmap {
  public:
   // Tries to open `fname` and maps its first `length` bytes in memory.
   ScopedReadMmap(const char* fname, size_t length);
+  // Tries to open `fname` and maps the whole file into memory.
+  explicit ScopedReadMmap(const char* fname);
   ~ScopedReadMmap();
 
   // Returns a pointer to the mapped memory area. Only valid if `IsValid()` is
@@ -34,11 +36,20 @@ class ScopedReadMmap {
   // Returns true if this object contains a successfully mapped area.
   bool IsValid() const { return ptr_ != nullptr; }
 
+  // Returns the length of the mapped area.
+  size_t length() const { return length_; }
+
  private:
   ScopedReadMmap(const ScopedReadMmap&) = delete;
   ScopedReadMmap& operator=(const ScopedReadMmap&) = delete;
   ScopedReadMmap(ScopedReadMmap&&) = delete;
   ScopedReadMmap& operator=(ScopedReadMmap&&) = delete;
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  void Init(void*, size_t length);
+#else
+  void Init(base::ScopedFile, size_t length);
+#endif
 
   size_t length_ = 0;
   void* ptr_ = nullptr;

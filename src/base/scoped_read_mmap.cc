@@ -16,12 +16,11 @@
 
 #include "src/base/scoped_read_mmap.h"
 
-#include "perfetto/base/logging.h"
-
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <sys/mman.h>
+#include <unistd.h>
 #include "perfetto/ext/base/file_utils.h"
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <Windows.h>
@@ -32,12 +31,36 @@ namespace perfetto::base {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length)
-    : length_(length), fd_(base::OpenFile(fname, O_RDONLY)) {
-  if (!fd_) {
-    PERFETTO_PLOG("Failed to open %s", fname);
+ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length) {
+  Init(base::OpenFile(fname, O_RDONLY), length);
+}
+
+ScopedReadMmap::ScopedReadMmap(const char* fname) {
+  ScopedFile fd = base::OpenFile(fname, O_RDONLY);
+  if (!fd) {
     return;
   }
+  auto file_size_offset = lseek(*fd, 0, SEEK_END);
+
+  if (file_size_offset <= 0) {
+    return;
+  }
+
+  size_t file_size = static_cast<size_t>(file_size_offset);
+  if (static_cast<decltype(file_size_offset)>(file_size) != file_size_offset) {
+    return;
+  }
+
+  lseek(*fd, 0, SEEK_SET);
+  Init(std::move(fd), file_size);
+}
+
+void ScopedReadMmap::Init(base::ScopedFile fd, size_t length) {
+  if (!fd) {
+    return;
+  }
+  fd_ = std::move(fd);
+  length_ = length;
   void* ptr = mmap(nullptr, length, PROT_READ, MAP_PRIVATE, *fd_, 0);
   if (ptr != MAP_FAILED) {
     ptr_ = ptr;
@@ -50,22 +73,45 @@ ScopedReadMmap::~ScopedReadMmap() {
   }
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-ScopedReadMmap::ScopedReadMmap(const char* fName, size_t length)
-    : length_(length), ptr_(nullptr) {
+ScopedReadMmap::ScopedReadMmap(const char* fName, size_t length) {
+  HANDLE file_ = CreateFileA(fName, GENERIC_READ, FILE_SHARE_READ, nullptr,
+                             OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (file == INVALID_HANDLE_VALUE) {
+    return;
+  }
+  Init(file, length);
+}
+
+ScopedReadMmap::ScopedReadMmap(const char* fName) {
   file_ = CreateFileA(fName, GENERIC_READ, FILE_SHARE_READ, nullptr,
                       OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
   if (file_ == INVALID_HANDLE_VALUE) {
-    PERFETTO_DLOG("Failed to open file: %s", fName);
     return;
   }
+  LARGE_INTEGER fs;
+  fs.QuadPart = 0;
+  if (!GetFileSizeEx(file, &fs)) {
+    return;
+  }
+
+  size_t file_size = static_cast<size_t>(fs.QuadPart);
+  if (static_cast<decltype(file_size_offset)>(file_size) != file_size_offset) {
+    return;
+  }
+  Init(file, file_size);
+}
+
+void ScopedReadMmap::Init(void* file, size_t length) {
+  if (file == INVALID_HANDLE_VALUE) {
+    return;
+  }
+  file_ = file;
   map_ = CreateFileMapping(file_, nullptr, PAGE_READONLY, 0, 0, nullptr);
   if (map_ == INVALID_HANDLE_VALUE) {
-    PERFETTO_DLOG("Failed to mmap file");
     return;
   }
   ptr_ = MapViewOfFile(map_, FILE_MAP_READ, 0, 0, length_);
   if (ptr_ == nullptr) {
-    PERFETTO_DLOG("Failed to map view of file");
   }
 }
 
