@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a7e265c4_cdd2094c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-23T12:11:58Z",
+      "side": 1,
+      "message": "Nothing\u0027s changed in the UI AFAICT. We would always have crashed if this value were NULL.\n\nHow long has it been going on for? Maybe something\u0027s changed in the way TP parses traces.",
+      "parentUuid": "e8264422_55b01128",
+      "range": {
+        "startLine": 9,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "7e7ae55f3e836df8d65330bf47ed6fb6bbddef70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccdcf492_2edbfb26",
         "filename": "ui/src/controller/cpu_profile_controller.ts",
         "patchSetId": 1
