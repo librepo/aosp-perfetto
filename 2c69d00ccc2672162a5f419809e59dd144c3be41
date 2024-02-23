@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0380aaa1_ae63fe5a",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4790dc65_f8faa8ec",
+      "range": {
+        "startLine": 300,
+        "startChar": 75,
+        "endLine": 319,
+        "endChar": 0
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "686abe08_90f34802",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-22T18:11:32Z",
       "side": 1,
       "message": "I would prefer if this change was split from the table changes. It is self contained enough to justify it.",
+      "range": {
+        "startLine": 351,
+        "startChar": 3,
+        "endLine": 356,
+        "endChar": 64
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbdd4e94_d1756588",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "686abe08_90f34802",
       "range": {
         "startLine": 351,
         "startChar": 3,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c230c13_f38473eb",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 658,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a387310_95a848ab",
+      "range": {
+        "startLine": 658,
+        "startChar": 0,
+        "endLine": 658,
+        "endChar": 42
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a727dfa_010888c9",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-22T18:11:32Z",
       "side": 1,
       "message": "Can you also add a stress test for this? This is subtle stuff and requires proper testing.",
+      "range": {
+        "startLine": 657,
+        "startChar": 0,
+        "endLine": 670,
+        "endChar": 0
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e80d96_f80eeb90",
+        "filename": "src/trace_processor/containers/bit_vector_unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "I added a stress test with big numbers.",
+      "parentUuid": "4a727dfa_010888c9",
       "range": {
         "startLine": 657,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4aa6d4_104d3c6c",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eaf65c8e_281f434e",
+      "range": {
+        "startLine": 191,
+        "startChar": 52,
+        "endLine": 192,
+        "endChar": 49
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9a04318d_b5b15730",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47011529_4516f6f6",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a04318d_b5b15730",
+      "range": {
+        "startLine": 218,
+        "startChar": 67,
+        "endLine": 218,
+        "endChar": 75
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa3b3890_6f67d31c",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-02-22T18:11:32Z",
       "side": 1,
       "message": "Why is this check important?",
+      "range": {
+        "startLine": 221,
+        "startChar": 12,
+        "endLine": 221,
+        "endChar": 32
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c88f10a_3db38c1d",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa3b3890_6f67d31c",
       "range": {
         "startLine": 221,
         "startChar": 12,
@@ -187,6 +355,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4aad551_75e15361",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand how this is making anything easier - I need to check for the size in a different place, as some compilers might not care about the order of checks.",
+      "parentUuid": "053a37ef_070302c5",
+      "range": {
+        "startLine": 225,
+        "startChar": 39,
+        "endLine": 227,
+        "endChar": 74
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "306991d9_dc6ab808",
         "filename": "src/trace_processor/db/runtime_table.cc",
         "patchSetId": 5
@@ -198,6 +390,30 @@
       "writtenOn": "2024-02-22T18:11:32Z",
       "side": 1,
       "message": "nit: remove",
+      "range": {
+        "startLine": 236,
+        "startChar": 64,
+        "endLine": 237,
+        "endChar": 29
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c77d914_5d5d782a",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306991d9_dc6ab808",
       "range": {
         "startLine": 236,
         "startChar": 64,
@@ -231,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "285854e3_298d97c9",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "It can be, for example with no elements",
+      "parentUuid": "bbe80e6d_ffb953d0",
+      "range": {
+        "startLine": 245,
+        "startChar": 45,
+        "endLine": 248,
+        "endChar": 11
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb88e508_d8463058",
@@ -244,6 +484,30 @@
       "writtenOn": "2024-02-22T18:11:32Z",
       "side": 1,
       "message": "This is complex and nested enough to break into a separate function.",
+      "range": {
+        "startLine": 214,
+        "startChar": 0,
+        "endLine": 268,
+        "endChar": 67
+      },
+      "revId": "2c69d00ccc2672162a5f419809e59dd144c3be41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a8be26c_c46293da",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-23T15:30:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb88e508_d8463058",
       "range": {
         "startLine": 214,
         "startChar": 0,
