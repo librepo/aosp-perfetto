@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "808da5e2_a05d2959",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-02-23T11:14:29Z",
+      "side": 1,
+      "message": "Do we know when this occurs? If not should we file a bug for it?",
+      "range": {
+        "startLine": 9,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "7e7ae55f3e836df8d65330bf47ed6fb6bbddef70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccdcf492_2edbfb26",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-02-23T11:14:29Z",
+      "side": 1,
+      "message": "Should this instead be something like \"NULL\" or \"UNKNOWN\"\n\n?\n\nBut thanks for this was very strange.",
+      "range": {
+        "startLine": 119,
+        "startChar": 52,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "7e7ae55f3e836df8d65330bf47ed6fb6bbddef70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
