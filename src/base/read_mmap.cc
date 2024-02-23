@@ -16,11 +16,13 @@
 
 #include "src/base/read_mmap.h"
 
+#include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/file_utils.h"
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <sys/mman.h>
-#include "perfetto/ext/base/file_utils.h"
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <Windows.h>
 #endif
@@ -30,15 +32,16 @@ namespace perfetto::base {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length)
-    : length_(length), fd_(base::OpenFile(fname, O_RDONLY)) {
-  if (!fd_) {
+ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length) {
+  auto fd = base::OpenFile(fname, O_RDONLY);
+  if (!fd) {
     return;
   }
-  void* ptr = mmap(nullptr, length, PROT_READ, MAP_PRIVATE, *fd_, 0);
+  void* ptr = mmap(nullptr, length, PROT_READ, MAP_PRIVATE, *fd, 0);
   if (ptr != MAP_FAILED) {
     ptr_ = ptr;
   }
+  length_ = length;
 }
 
 ScopedReadMmap::~ScopedReadMmap() {
@@ -47,31 +50,28 @@ ScopedReadMmap::~ScopedReadMmap() {
   }
 }
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-ScopedReadMmap::ScopedReadMmap(const char* fName, size_t length)
-    : length_(length), ptr_(nullptr) {
-  file_ = CreateFileA(fName, GENERIC_READ, FILE_SHARE_READ, nullptr,
-                      OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-  if (file_ == INVALID_HANDLE_VALUE) {
+ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length) {
+  // This does not use base::OpenFile to avoid getting an exclusive lock.
+  ScopedPlatformHandle file =
+      CreateFileA(fname, GENERIC_READ, FILE_SHARE_READ, nullptr, OPEN_EXISTING,
+                  FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (!file) {
     return;
   }
-  map_ = CreateFileMapping(file_, nullptr, PAGE_READONLY, 0, 0, nullptr);
-  if (map_ == INVALID_HANDLE_VALUE) {
+  ScopedPlatformHandle map =
+      CreateFileMapping(file, nullptr, PAGE_READONLY, 0, 0, nullptr);
+  if (!map) {
     return;
   }
-  ptr_ = MapViewOfFile(map_, FILE_MAP_READ, 0, 0, length_);
+  ptr_ = MapViewOfFile(map, FILE_MAP_READ, 0, 0, length);
   if (ptr_ == nullptr) {
   }
+  length_ = length;
 }
 
 ScopedReadMmap::~ScopedReadMmap() {
   if (ptr_ != nullptr) {
     UnmapViewOfFile(ptr_);
-  }
-  if (map_ != nullptr && map_ != INVALID_HANDLE_VALUE) {
-    CloseHandle(map_);
-  }
-  if (file_ != nullptr && file_ != INVALID_HANDLE_VALUE) {
-    CloseHandle(file_);
   }
 }
 #else
