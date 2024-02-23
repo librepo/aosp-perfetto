@@ -16,6 +16,92 @@
       "message": "+ Anna for perf changes.",
       "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684d396b_ddb04864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:58:40Z",
+      "side": 1,
+      "message": "LGTM % nits.\n\nAnna: I didn\u0027t look too deep in to the perf_data_tracker* files: can you PTAL at those?",
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea5cf057_9aa56278",
+        "filename": "src/trace_processor/importers/common/mapping_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:58:40Z",
+      "side": 1,
+      "message": "A comment for this would be appreciated.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2250f1d_d17ec935",
+        "filename": "src/trace_processor/importers/common/mapping_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:58:40Z",
+      "side": 1,
+      "message": "Honestly would be better if all the above were moved to a separate file. It\u0027s strange to have the titular class appear \u003e200 lines into a header file.",
+      "range": {
+        "startLine": 210,
+        "startChar": 36,
+        "endLine": 211,
+        "endChar": 22
+      },
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02cb536c_f6c80979",
+        "filename": "src/trace_processor/importers/common/mapping_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:58:40Z",
+      "side": 1,
+      "message": "If all of these can return null, that should be specified explicitly. If not, I\u0027d suggest changing to references instead of pointers.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 71
+      },
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
