@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2513a25f_bc461cbd",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:54:33Z",
+      "side": 1,
+      "message": "base::FlatSet might be better if you\u0027re already going to be doing binary searches and the number of elements is not that large.",
+      "range": {
+        "startLine": 127,
+        "startChar": 15,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "1e3b81866c55f2f08f7a5183f864bf108de67a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
