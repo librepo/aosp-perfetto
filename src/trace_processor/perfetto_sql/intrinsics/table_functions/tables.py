@@ -170,6 +170,19 @@ DFS_TABLE = Table(
           flags=ColumnFlag.HIDDEN),
     ])
 
+ROOTS_TABLE = Table(
+    python_module=__file__,
+    class_name="RootsTable",
+    sql_name="__intrinsic_roots",
+    columns=[
+        C("node_id", CppUint32()),
+        C("root_node_id", CppOptional(CppUint32())),
+        C("in_source_node_ids",
+          CppOptional(CppString()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_dest_node_ids", CppOptional(CppString()),
+          flags=ColumnFlag.HIDDEN),
+    ])
 # Keep this list sorted.
 ALL_TABLES = [
     ANCESTOR_SLICE_BY_STACK_TABLE,
@@ -184,5 +197,6 @@ ALL_TABLES = [
     EXPERIMENTAL_COUNTER_DUR_TABLE,
     EXPERIMENTAL_SCHED_UPID_TABLE,
     EXPERIMENTAL_SLICE_LAYOUT_TABLE,
+    ROOTS_TABLE,
     TABLE_INFO_TABLE,
 ]
