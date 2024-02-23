@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1776b98_17d4976c",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:48:04Z",
+      "side": 1,
+      "message": "int64_t",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 22
+      },
+      "revId": "b05f108d2b4abe0f480ef1d2a465b032ddee9dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa95557_3717b0f6",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:48:04Z",
+      "side": 1,
+      "message": "All of these can be mutable references, will make your life easier.",
+      "range": {
+        "startLine": 76,
+        "startChar": 38,
+        "endLine": 80,
+        "endChar": 55
+      },
+      "revId": "b05f108d2b4abe0f480ef1d2a465b032ddee9dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79f133dd_ad4e8e0b",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:48:04Z",
+      "side": 1,
+      "message": "The specific thing to call out is why \u003c\u003d corresponds to strict monotonicity. Readers of this code don\u0027t need explanation of why is_sorted_until is useful but is_sorted_until generally requires `\u003c` as a comparator not `\u003c\u003d`. The reason for the comment is to note that the use of `\u003c\u003d` is an intentional choice.",
+      "range": {
+        "startLine": 81,
+        "startChar": 62,
+        "endLine": 85,
+        "endChar": 11
+      },
+      "revId": "b05f108d2b4abe0f480ef1d2a465b032ddee9dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04eae84_30e40ca9",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:48:04Z",
+      "side": 1,
+      "message": "My comment on previous patch still applies.",
+      "range": {
+        "startLine": 90,
+        "startChar": 21,
+        "endLine": 101,
+        "endChar": 3
+      },
+      "revId": "b05f108d2b4abe0f480ef1d2a465b032ddee9dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a02d820_3775ca19",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:48:04Z",
+      "side": 1,
+      "message": "(*storage_layers)[col_idx]. at() is not equivalent.",
+      "range": {
+        "startLine": 105,
+        "startChar": 4,
+        "endLine": 105,
+        "endChar": 31
+      },
+      "revId": "b05f108d2b4abe0f480ef1d2a465b032ddee9dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbdf7b9a_91a3c3d1",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:48:04Z",
+      "side": 1,
+      "message": "Comment on previous patch applies.",
+      "range": {
+        "startLine": 117,
+        "startChar": 37,
+        "endLine": 120,
+        "endChar": 3
+      },
+      "revId": "b05f108d2b4abe0f480ef1d2a465b032ddee9dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cc0e109_84ad710a",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-23T15:48:04Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 128,
+        "startChar": 2,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "b05f108d2b4abe0f480ef1d2a465b032ddee9dcf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
