@@ -28,10 +28,10 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/ref_counted.h"
 
-// TODO(primiano): implement file mmap on Windows.
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #define TRACE_PROCESSOR_HAS_MMAP() 1
 #else
 #define TRACE_PROCESSOR_HAS_MMAP() 0
