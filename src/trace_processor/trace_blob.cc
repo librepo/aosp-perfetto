@@ -25,6 +25,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
+#include "src/base/read_mmap.h"
 
 #if TRACE_PROCESSOR_HAS_MMAP()
 #include <sys/mman.h>
@@ -60,6 +61,9 @@ TraceBlob TraceBlob::FromMmap(void* data, size_t size) {
 #if TRACE_PROCESSOR_HAS_MMAP()
   PERFETTO_CHECK(data && data != MAP_FAILED);
   return TraceBlob(Ownership::kMmaped, static_cast<uint8_t*>(data), size);
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+  PERFETTO_CHECK(data);
+  return TraceBlob(Ownership::kMmaped, static_cast<uint8_t*>(data), size);
 #else
   base::ignore_result(data);
   base::ignore_result(size);
@@ -76,6 +80,8 @@ TraceBlob::~TraceBlob() {
     case Ownership::kMmaped:
 #if TRACE_PROCESSOR_HAS_MMAP()
       PERFETTO_CHECK(munmap(data_, size_) == 0);
+#elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+      base::ScopedReadMmap(data_, size_);
 #else
       PERFETTO_FATAL("mmap not supported");
 #endif
