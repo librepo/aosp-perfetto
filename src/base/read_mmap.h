@@ -18,14 +18,25 @@
 #define SRC_BASE_SCOPED_READ_MMAP_H_
 
 #include <cstddef>
+#include <utility>
 
 namespace perfetto::base {
 
 class ScopedReadMmap {
  public:
-  // Tries to open `fname` and maps its first `length` bytes in memory.
-  ScopedReadMmap(const char* fname, size_t length);
+  // RAII wrapper that takes ownership of the mmap()d area pointed by `ptr`.
+  // Calls unmap() on destruction.
+  explicit ScopedReadMmap(void* ptr = nullptr, size_t length = 0) : length_(length), ptr_(ptr) {}
   ~ScopedReadMmap();
+  ScopedReadMmap(ScopedReadMmap&& other) {
+    *this = std::move(other);
+  }
+
+  ScopedReadMmap& operator=(ScopedReadMmap&& other) {
+    std::swap(ptr_, other.ptr_);
+    std::swap(length_, other.length_);
+    return *this;
+  }
 
   // Returns a pointer to the mapped memory area. Only valid if `IsValid()` is
   // true.
@@ -34,15 +45,28 @@ class ScopedReadMmap {
   // Returns true if this object contains a successfully mapped area.
   bool IsValid() const { return ptr_ != nullptr; }
 
+  // Returns the length of the mapped area.
+  size_t length() const { return length_; }
+
+  // This object will not own the mapped area anymore.
+  void Release() {
+    ptr_ = nullptr;
+    length_ = 0;
+  }
+
  private:
   ScopedReadMmap(const ScopedReadMmap&) = delete;
   ScopedReadMmap& operator=(const ScopedReadMmap&) = delete;
-  ScopedReadMmap(ScopedReadMmap&&) = delete;
-  ScopedReadMmap& operator=(ScopedReadMmap&&) = delete;
 
   size_t length_ = 0;
   void* ptr_ = nullptr;
 };
+
+// Tries to open `fname` and maps its first `length` bytes in memory.
+ScopedReadMmap ReadMmapFilePart(const char* fname, size_t length);
+
+// Tries to open `fname` and maps the whole file into memory.
+ScopedReadMmap ReadMmapWholeFile(const char* fname);
 
 }  // namespace perfetto::base
 
