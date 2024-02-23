@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8264422_55b01128",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2024-02-23T11:28:07Z",
+      "side": 1,
+      "message": "@stevegolton@google.com would you know anything about it like if anything changed from UI side? Did we tighten the type checking on UI side so that it crashes now with NULL values?",
+      "parentUuid": "808da5e2_a05d2959",
+      "range": {
+        "startLine": 9,
+        "startChar": 60,
+        "endLine": 10,
+        "endChar": 4
+      },
+      "revId": "7e7ae55f3e836df8d65330bf47ed6fb6bbddef70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ccdcf492_2edbfb26",
         "filename": "ui/src/controller/cpu_profile_controller.ts",
         "patchSetId": 1
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-23T11:14:29Z",
       "side": 1,
       "message": "Should this instead be something like \"NULL\" or \"UNKNOWN\"\n\n?\n\nBut thanks for this was very strange.",
+      "range": {
+        "startLine": 119,
+        "startChar": 52,
+        "endLine": 119,
+        "endChar": 54
+      },
+      "revId": "7e7ae55f3e836df8d65330bf47ed6fb6bbddef70",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74b2a9fb_76da023e",
+        "filename": "ui/src/controller/cpu_profile_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1955655
+      },
+      "writtenOn": "2024-02-23T11:28:07Z",
+      "side": 1,
+      "message": "I feel like have generally seen empty names instead of \"NULL\" and \"UNKNOWN\" strings for unsymbolized frames, so I would probably incline towards empty, but I am fine with either.",
+      "parentUuid": "ccdcf492_2edbfb26",
       "range": {
         "startLine": 119,
         "startChar": 52,
