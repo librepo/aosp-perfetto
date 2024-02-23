@@ -17,7 +17,7 @@
 #ifndef SRC_BASE_SCOPED_READ_MMAP_H_
 #define SRC_BASE_SCOPED_READ_MMAP_H_
 
-#include "perfetto/ext/base/scoped_file.h"
+#include <cstddef>
 
 namespace perfetto::base {
 
@@ -42,12 +42,6 @@ class ScopedReadMmap {
 
   size_t length_ = 0;
   void* ptr_ = nullptr;
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-  void* file_ = nullptr;
-  void* map_ = nullptr;
-#else
-  base::ScopedFile fd_;
-#endif
 };
 
 }  // namespace perfetto::base
