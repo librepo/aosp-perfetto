@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c79dc6_53f06a3f",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-25T07:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eef247c8_f6373688",
+      "range": {
+        "startLine": 318,
+        "startChar": 31,
+        "endLine": 318,
+        "endChar": 47
+      },
+      "revId": "82d22f225fdbcda339fad8475fed91fa9b0d7131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "450f7a70_53ec5313",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-23T15:43:39Z",
       "side": 1,
       "message": "nit: FromSortedIndexVector.",
+      "range": {
+        "startLine": 359,
+        "startChar": 19,
+        "endLine": 359,
+        "endChar": 34
+      },
+      "revId": "82d22f225fdbcda339fad8475fed91fa9b0d7131",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16d7623b_905b8517",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-25T07:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "450f7a70_53ec5313",
       "range": {
         "startLine": 359,
         "startChar": 19,
