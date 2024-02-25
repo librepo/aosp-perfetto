@@ -102,6 +102,29 @@
       },
       "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c15d238f_8bf6e141",
+        "filename": "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-02-25T07:31:07Z",
+      "side": 1,
+      "message": "Can you add a comment with source of those values?",
+      "range": {
+        "startLine": 41,
+        "startChar": 35,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
