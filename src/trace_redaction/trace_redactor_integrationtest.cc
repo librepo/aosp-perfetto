@@ -16,6 +16,7 @@
 
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/temp_file.h"
+#include "src/base/test/tmp_dir_tree.h"
 #include "src/base/test/utils.h"
 #include "src/trace_redaction/find_package_uid.h"
 #include "src/trace_redaction/prune_package_list.h"
@@ -51,16 +52,13 @@ class TraceRedactorIntegrationTest : public testing::Test {
  protected:
   void SetUp() override {
     src_trace_ = base::GetTestDataPath(std::string(kTracePath));
-    dest_trace_ = std::make_unique<base::TempFile>(base::TempFile::Create());
   }
 
   const std::string& src_trace() const { return src_trace_; }
 
-  const std::string& dest_trace() const { return dest_trace_->path(); }
-
- private:
+ protected:
   std::string src_trace_;
-  std::unique_ptr<base::TempFile> dest_trace_;
+  base::TmpDirTree tmp_dir_;
 };
 
 TEST_F(TraceRedactorIntegrationTest,
@@ -72,12 +70,15 @@ TEST_F(TraceRedactorIntegrationTest,
   Context context;
   context.package_name = kPackageName;
 
-  auto result = redaction.Redact(src_trace(), dest_trace(), &context);
+  auto result = redaction.Redact(
+      src_trace(), tmp_dir_.AbsolutePath("dst.pftrace"), &context);
+  tmp_dir_.TrackFile("dst.pftrace");
 
   ASSERT_TRUE(result.ok()) << result.message();
 
   std::string redacted_buffer;
-  ASSERT_TRUE(base::ReadFile(dest_trace(), &redacted_buffer));
+  ASSERT_TRUE(
+      base::ReadFile(tmp_dir_.AbsolutePath("dst.pftrace"), &redacted_buffer));
 
   // Collect package info from the trace.
   std::vector<protozero::ConstBytes> infos;
