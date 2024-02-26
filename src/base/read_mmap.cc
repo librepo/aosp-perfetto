@@ -16,6 +16,8 @@
 
 #include "perfetto/ext/base/read_mmap.h"
 
+#include <utility>
+
 #include "perfetto/base/build_config.h"
 #include "perfetto/ext/base/file_utils.h"
 
@@ -23,6 +25,7 @@
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <sys/mman.h>
+#include <unistd.h>
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <Windows.h>
 #endif
@@ -32,54 +35,110 @@ namespace perfetto::base {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length) {
-  auto fd = base::OpenFile(fname, O_RDONLY);
+
+// static
+ScopedReadMmap ReadMmapHelper::FromFd(base::ScopedFile fd, size_t length) {
+  ScopedReadMmap ret;
   if (!fd) {
-    return;
+    return ret;
   }
   void* ptr = mmap(nullptr, length, PROT_READ, MAP_PRIVATE, *fd, 0);
   if (ptr != MAP_FAILED) {
-    ptr_ = ptr;
+    ret.ptr_ = ptr;
+    ret.length_ = length;
   }
-  length_ = length;
+  return ret;
 }
 
-ScopedReadMmap::~ScopedReadMmap() {
-  if (ptr_) {
-    munmap(ptr_, length_);
+ScopedReadMmap ReadMmapFilePart(const char* fname, size_t length) {
+  auto fd = base::OpenFile(fname, O_RDONLY);
+  if (!fd) {
+    return ScopedReadMmap();
   }
+  return ReadMmapHelper::FromFd(std::move(fd), length);
 }
+
+ScopedReadMmap ReadMmapWholeFile(const char* fname) {
+  ScopedFile fd = base::OpenFile(fname, O_RDONLY);
+  if (!fd) {
+    return ScopedReadMmap();
+  }
+  auto file_size_offset = lseek(*fd, 0, SEEK_END);
+
+  if (file_size_offset <= 0) {
+    return ScopedReadMmap();
+  }
+
+  size_t file_size = static_cast<size_t>(file_size_offset);
+  if (static_cast<decltype(file_size_offset)>(file_size) != file_size_offset) {
+    return ScopedReadMmap();
+  }
+
+  lseek(*fd, 0, SEEK_SET);
+  return ReadMmapHelper::FromFd(std::move(fd), file_size);
+}
+
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-ScopedReadMmap::ScopedReadMmap(const char* fName, size_t length)
-    : length_(length), ptr_(nullptr) {
-  file_ = CreateFileA(fName, GENERIC_READ, FILE_SHARE_READ, nullptr,
-                      OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
-  if (file_ == INVALID_HANDLE_VALUE) {
-    return;
+// static
+ScopedReadMmap ReadMmapHelper::FromHandle(ScopedPlatformHandle file,
+                                          size_t length) {
+  ScopedReadMmap ret;
+  ret.file_ = std::move(file);
+  if (!ret.file_) {
+    return ScopedReadMmap();
   }
-  map_ = CreateFileMapping(file_, nullptr, PAGE_READONLY, 0, 0, nullptr);
-  if (map_ == INVALID_HANDLE_VALUE) {
-    return;
+  ret.map_ = ScopedPlatformHandle(
+      CreateFileMapping(*ret.file_, nullptr, PAGE_READONLY, 0, 0, nullptr));
+  if (!ret.map_) {
+    return ScopedReadMmap();
   }
-  ptr_ = MapViewOfFile(map_, FILE_MAP_READ, 0, 0, length_);
-  if (ptr_ == nullptr) {
+  ret.ptr_ = MapViewOfFile(*ret.map_, FILE_MAP_READ, 0, 0, length);
+  if (ret.ptr_ == nullptr) {
+    return ScopedReadMmap();
   }
+  return ret;
 }
 
-ScopedReadMmap::~ScopedReadMmap() {
-  if (ptr_ != nullptr) {
-    UnmapViewOfFile(ptr_);
+ScopedReadMmap ReadMmapHelper::ReadMmapFilePart(const char* fname,
+                                                size_t length) {
+  // This does not use base::OpenFile to avoid getting an exclusive lock.
+  ScopedPlatformHandle file(CreateFileA(fname, GENERIC_READ, FILE_SHARE_READ,
+                                        nullptr, OPEN_EXISTING,
+                                        FILE_ATTRIBUTE_NORMAL, nullptr));
+  return FromHandle(std::move(file), length);
+}
+
+ScopedReadMmap ReadMmapHelper::ReadMmapWholeFile(const char* fname) {
+  // This does not use base::OpenFile to avoid getting an exclusive lock.
+  ScopedPlatformHandle file(CreateFileA(fname, GENERIC_READ, FILE_SHARE_READ,
+                                        nullptr, OPEN_EXISTING,
+                                        FILE_ATTRIBUTE_NORMAL, nullptr));
+  if (!file) {
+    return ScopedReadMmap();
   }
-  if (map_ != nullptr && map_ != INVALID_HANDLE_VALUE) {
-    CloseHandle(map_);
+  LARGE_INTEGER fs;
+  fs.QuadPart = 0;
+  if (!GetFileSizeEx(*file, &fs)) {
+    return ScopedReadMmap();
   }
-  if (file_ != nullptr && file_ != INVALID_HANDLE_VALUE) {
-    CloseHandle(file_);
+
+  size_t file_size = static_cast<size_t>(fs.QuadPart);
+  if (static_cast<decltype(fs.QuadPart)>(file_size) != fs.QuadPart) {
+    return ScopedReadMmap();
   }
+  return FromHandle(std::move(file), file_size);
 }
 #else
-ScopedReadMmap::ScopedReadMmap(const char*, size_t) {}
-ScopedReadMmap::~ScopedReadMmap() {}
+// static
+ScopedReadMmap ReadMmapHelper::FromFd(base::ScopedFile fd, size_t length) {
+  return ScopedReadMmap();
+}
+ScopedReadMmap MmapFilePart(const char* fname, size_t length) {
+  return ScopedReadMmap();
+}
+ScopedReadMmap MmapWholeFile(const char* fname) {
+  return ScopedReadMmap();
+}
 #endif
 
 }  // namespace perfetto::base
