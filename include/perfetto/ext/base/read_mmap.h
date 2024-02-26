@@ -17,7 +17,9 @@
 #ifndef INCLUDE_PERFETTO_EXT_BASE_READ_MMAP_H_
 #define INCLUDE_PERFETTO_EXT_BASE_READ_MMAP_H_
 
-#include "perfetto/ext/base/scoped_file.h"
+#include <cstddef>
+
+#include "perfetto/base/build_config.h"
 
 namespace perfetto::base {
 
@@ -45,8 +47,6 @@ class ScopedReadMmap {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
   void* file_ = nullptr;
   void* map_ = nullptr;
-#else
-  base::ScopedFile fd_;
 #endif
 };
 

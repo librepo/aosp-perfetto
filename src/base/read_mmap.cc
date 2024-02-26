@@ -16,11 +16,13 @@
 
 #include "perfetto/ext/base/read_mmap.h"
 
+#include "perfetto/base/build_config.h"
+#include "perfetto/ext/base/file_utils.h"
+
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
 #include <sys/mman.h>
-#include "perfetto/ext/base/file_utils.h"
 #elif PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 #include <Windows.h>
 #endif
@@ -30,15 +32,16 @@ namespace perfetto::base {
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
     PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
     PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
-ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length)
-    : length_(length), fd_(base::OpenFile(fname, O_RDONLY)) {
-  if (!fd_) {
+ScopedReadMmap::ScopedReadMmap(const char* fname, size_t length) {
+  auto fd = base::OpenFile(fname, O_RDONLY);
+  if (!fd) {
     return;
   }
-  void* ptr = mmap(nullptr, length, PROT_READ, MAP_PRIVATE, *fd_, 0);
+  void* ptr = mmap(nullptr, length, PROT_READ, MAP_PRIVATE, *fd, 0);
   if (ptr != MAP_FAILED) {
     ptr_ = ptr;
   }
+  length_ = length;
 }
 
 ScopedReadMmap::~ScopedReadMmap() {
