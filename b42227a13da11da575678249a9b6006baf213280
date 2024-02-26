@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8614acf9_07678745",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-26T13:39:06Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "b42227a13da11da575678249a9b6006baf213280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c3137d8_3d90d838",
+        "filename": "src/trace_processor/db/runtime_table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-26T13:39:06Z",
+      "side": 1,
+      "message": "This can just be strictly_monotonic_until - 1",
+      "range": {
+        "startLine": 113,
+        "startChar": 3,
+        "endLine": 118,
+        "endChar": 74
+      },
+      "revId": "b42227a13da11da575678249a9b6006baf213280",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
