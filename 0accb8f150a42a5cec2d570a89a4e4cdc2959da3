@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e66725a9_69a19c89",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerfTraceCounters/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-02-26T09:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be76fcdf_a0cff346",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "0accb8f150a42a5cec2d570a89a4e4cdc2959da3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc2232ae_b8910704",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-02-26T09:18:52Z",
       "side": 1,
       "message": "Nit: Prefer `\u003d\u003d\u003d`",
+      "revId": "0accb8f150a42a5cec2d570a89a4e4cdc2959da3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "375ecd1e_9976e8cc",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerfTraceCounters/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-02-26T09:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc2232ae_b8910704",
       "revId": "0accb8f150a42a5cec2d570a89a4e4cdc2959da3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
