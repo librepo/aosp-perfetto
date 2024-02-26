@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be76fcdf_a0cff346",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerfTraceCounters/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-26T09:18:52Z",
+      "side": 1,
+      "message": "Nit: seeing as you\u0027re inside an async function, you don\u0027t have to use .then(). Just await runQuery like this:\n\n```\nconst res \u003d await runQuery(PERF_TRACE_COUNTERS_PRECONDITION, ctx.engine);\nif (resp.totalRowCount \u003d\u003d\u003d 0) return;\n...\n```",
+      "range": {
+        "startLine": 37,
+        "startChar": 4,
+        "endLine": 38,
+        "endChar": 36
+      },
+      "revId": "0accb8f150a42a5cec2d570a89a4e4cdc2959da3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2232ae_b8910704",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerfTraceCounters/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-26T09:18:52Z",
+      "side": 1,
+      "message": "Nit: Prefer `\u003d\u003d\u003d`",
+      "revId": "0accb8f150a42a5cec2d570a89a4e4cdc2959da3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
