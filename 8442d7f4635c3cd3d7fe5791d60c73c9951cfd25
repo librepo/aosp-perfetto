@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97b6628e_46550db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-26T18:31:32Z",
+      "side": 1,
+      "message": "I think I prefer this approach compare to annotating with options. Thanks!",
+      "revId": "8442d7f4635c3cd3d7fe5791d60c73c9951cfd25",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
