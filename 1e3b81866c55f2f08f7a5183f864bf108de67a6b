@@ -22,6 +22,30 @@
       },
       "revId": "1e3b81866c55f2f08f7a5183f864bf108de67a6b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ec53431_52d469d8",
+        "filename": "src/trace_processor/importers/common/address_range.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-26T12:47:32Z",
+      "side": 1,
+      "message": "For now there will be very few elements here and no lookups. Not a lot of operations in total either: just a couple of additions and a remove. \n\nIn the very future I will make more heavy use of it (keep track of addresses we can not resolve to machine_code).\n\nI\u0027ll leave a TODO. I\u0027d rather optimize this when (and if) it is ever heavily used.",
+      "parentUuid": "2513a25f_bc461cbd",
+      "range": {
+        "startLine": 127,
+        "startChar": 15,
+        "endLine": 127,
+        "endChar": 23
+      },
+      "revId": "1e3b81866c55f2f08f7a5183f864bf108de67a6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
