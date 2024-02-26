@@ -26,16 +26,8 @@
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/base/scoped_read_mmap.h"
 #include "perfetto/trace_processor/ref_counted.h"
-
-// TODO(primiano): implement file mmap on Windows.
-#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE) || \
-    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
-#define TRACE_PROCESSOR_HAS_MMAP() 1
-#else
-#define TRACE_PROCESSOR_HAS_MMAP() 0
-#endif
 
 namespace perfetto {
 namespace trace_processor {
@@ -58,7 +50,9 @@ class PERFETTO_EXPORT_COMPONENT TraceBlob : public RefCounted {
   static TraceBlob Allocate(size_t size);
   static TraceBlob CopyFrom(const void*, size_t size);
   static TraceBlob TakeOwnership(std::unique_ptr<uint8_t[]>, size_t size);
+  static TraceBlob FromMmap(base::ScopedReadMmap);
 
+  // DEPRECATED: does not work on Windows.
   // Takes ownership of the mmap region. Will call munmap() on destruction.
   static TraceBlob FromMmap(void* data, size_t size);
 
@@ -76,7 +70,7 @@ class PERFETTO_EXPORT_COMPONENT TraceBlob : public RefCounted {
   size_t size() const { return size_; }
 
  private:
-  enum class Ownership { kNull = 0, kHeapBuf, kMmaped };
+  enum class Ownership { kNull = 0, kHeapBuf, kMmapedDeprecated };
 
   TraceBlob(Ownership ownership, uint8_t* data, size_t size)
       : ownership_(ownership), data_(data), size_(size) {}
@@ -84,6 +78,8 @@ class PERFETTO_EXPORT_COMPONENT TraceBlob : public RefCounted {
   Ownership ownership_ = Ownership::kNull;
   uint8_t* data_ = nullptr;
   size_t size_ = 0;
+  // if .IsValid(), owns an mmap()d area.
+  base::ScopedReadMmap mapping_;
 };
 
 }  // namespace trace_processor
