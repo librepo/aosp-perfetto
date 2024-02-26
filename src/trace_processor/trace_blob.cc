@@ -18,17 +18,21 @@
 
 #include <stdlib.h>
 #include <string.h>
+#include "perfetto/base/scoped_read_mmap.h"
+
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+#include <sys/mman.h>
+#endif
 
 #include <algorithm>
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/base/scoped_read_mmap.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/trace_processor/basic_types.h"
-
-#if TRACE_PROCESSOR_HAS_MMAP()
-#include <sys/mman.h>
-#endif
 
 namespace perfetto {
 namespace trace_processor {
@@ -56,10 +60,22 @@ TraceBlob TraceBlob::TakeOwnership(std::unique_ptr<uint8_t[]> buf,
 }
 
 // static
+TraceBlob TraceBlob::FromMmap(base::ScopedReadMmap mapped) {
+  PERFETTO_CHECK(mapped.IsValid());
+  TraceBlob blob(Ownership::kNull, static_cast<uint8_t*>(mapped.data()),
+                 mapped.length());
+  blob.mapping_ = std::move(mapped);
+  return blob;
+}
+
+// static
 TraceBlob TraceBlob::FromMmap(void* data, size_t size) {
-#if TRACE_PROCESSOR_HAS_MMAP()
-  PERFETTO_CHECK(data && data != MAP_FAILED);
-  return TraceBlob(Ownership::kMmaped, static_cast<uint8_t*>(data), size);
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
+  PERFETTO_CHECK(data);
+  return TraceBlob(Ownership::kMmapedDeprecated, static_cast<uint8_t*>(data),
+                   size);
 #else
   base::ignore_result(data);
   base::ignore_result(size);
@@ -73,8 +89,10 @@ TraceBlob::~TraceBlob() {
       delete[] data_;
       break;
 
-    case Ownership::kMmaped:
-#if TRACE_PROCESSOR_HAS_MMAP()
+    case Ownership::kMmapedDeprecated:
+#if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) ||   \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID) || \
+    PERFETTO_BUILDFLAG(PERFETTO_OS_APPLE)
       PERFETTO_CHECK(munmap(data_, size_) == 0);
 #else
       PERFETTO_FATAL("mmap not supported");
@@ -92,16 +110,19 @@ TraceBlob::~TraceBlob() {
 TraceBlob& TraceBlob::operator=(TraceBlob&& other) noexcept {
   if (this == &other)
     return *this;
-  static_assert(sizeof(*this) == base::AlignUp<sizeof(void*)>(
-                                     sizeof(data_) + sizeof(size_) +
-                                     sizeof(ownership_) + sizeof(RefCounted)),
-                "TraceBlob move operator needs updating");
+  static_assert(
+      sizeof(*this) == base::AlignUp<sizeof(void*)>(
+                           sizeof(data_) + sizeof(size_) + sizeof(ownership_) +
+                           sizeof(mapping_) + sizeof(RefCounted)),
+      "TraceBlob move operator needs updating");
   data_ = other.data_;
   size_ = other.size_;
   ownership_ = other.ownership_;
+  mapping_ = std::move(other.mapping_);
   other.data_ = nullptr;
   other.size_ = 0;
   other.ownership_ = Ownership::kNull;
+  other.mapping_ = base::ScopedReadMmap();
   RefCounted::operator=(std::move(other));
   return *this;
 }
