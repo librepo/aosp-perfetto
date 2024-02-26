@@ -20,35 +20,27 @@
 #include <cstddef>
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/base/scoped_read_mmap.h"
+#include "perfetto/ext/base/scoped_file.h"
 
 namespace perfetto::base {
 
-class ScopedReadMmap {
+class ReadMmapHelper {
  public:
-  // Tries to open `fname` and maps its first `length` bytes in memory.
-  ScopedReadMmap(const char* fname, size_t length);
-  ~ScopedReadMmap();
-
-  // Returns a pointer to the mapped memory area. Only valid if `IsValid()` is
-  // true.
-  void* data() const { return ptr_; }
-
-  // Returns true if this object contains a successfully mapped area.
-  bool IsValid() const { return ptr_ != nullptr; }
-
- private:
-  ScopedReadMmap(const ScopedReadMmap&) = delete;
-  ScopedReadMmap& operator=(const ScopedReadMmap&) = delete;
-  ScopedReadMmap(ScopedReadMmap&&) = delete;
-  ScopedReadMmap& operator=(ScopedReadMmap&&) = delete;
-
-  size_t length_ = 0;
-  void* ptr_ = nullptr;
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
-  void* file_ = nullptr;
-  void* map_ = nullptr;
+  // Mmaps the first `length` bytes of `file` (a HANDLE returned by CreateFile).
+  static ScopedReadMmap FromHandle(ScopedPlatformHandle file, size_t length);
+#else
+  // Mmaps the first `length` bytes of `fd`.
+  static ScopedReadMmap FromFd(base::ScopedFile fd, size_t length);
 #endif
 };
+
+// Tries to open `fname` and maps its first `length` bytes in memory.
+ScopedReadMmap ReadMmapFilePart(const char* fname, size_t length);
+
+// Tries to open `fname` and maps the whole file into memory.
+ScopedReadMmap ReadMmapWholeFile(const char* fname);
 
 }  // namespace perfetto::base
 

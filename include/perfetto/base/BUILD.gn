@@ -23,6 +23,7 @@ source_set("base") {
     "logging.h",
     "platform_handle.h",
     "proc_utils.h",
+    "scoped_read_mmap.h",
     "status.h",
     "task_runner.h",
     "template_util.h",
