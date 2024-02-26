@@ -385,6 +385,48 @@ otherwise.''',
                 '''the index of this snapshot (only useful for debugging)'''
         }))
 
+# TODO:
+# * name - makes sense per packet?
+#
+# * arg_set_id?
+#
+# * clock_id - will help figure out which tracks are in native ts format, and
+#              can theoretically change within one sequence?
+#
+# Some logic to name sequences (in metadata table?) for UI's sake, maybe just 
+# hardcode some known things, can also check what proto content analyzer does.
+#
+# Mapping seq_ids onto trace buffers and regrouping in UI?
+# 
+# Reflecting packet size? Would need some combo with content analyzer. Maybe the 
+# latter could attach to args table.
+#
+# Look into vegalite plugin metrics for timestamps in packet order and such?
+#
+# (flag-gate the new table writing)
+TRACE_DEBUG_TABLE = Table(
+    python_module=__file__,
+    class_name='TraceDebugTable',
+    sql_name='trace_debug',
+    columns=[
+        C('ts', CppInt64()),
+        C('raw_ts', CppInt64()),
+        C('seq_id', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='''
+          Internal table for debugging trace quality issues.
+        ''',
+        group='Events',
+        columns={
+            'ts':
+                'timestamp after clock domain conversion',
+            'raw_ts':
+                'timestamp as recorded in the proto',
+            'seq_id':
+                'trusted_packet_sequence_id',
+        }))
+
 # Keep this list sorted.
 ALL_TABLES = [
     ARG_TABLE,
@@ -393,9 +435,10 @@ ALL_TABLES = [
     CPU_TABLE,
     EXP_MISSING_CHROME_PROC_TABLE,
     FILEDESCRIPTOR_TABLE,
+    FTRACE_EVENT_TABLE,
     METADATA_TABLE,
     PROCESS_TABLE,
     RAW_TABLE,
     THREAD_TABLE,
-    FTRACE_EVENT_TABLE,
+    TRACE_DEBUG_TABLE
 ]

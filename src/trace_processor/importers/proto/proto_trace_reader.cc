@@ -16,36 +16,38 @@
 
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 
+#include <cinttypes>
+#include <cstdint>
 #include <optional>
-#include <string>
+#include <utility>
+#include <vector>
 
-#include "perfetto/base/build_config.h"
+#include "perfetto/base/status.h"
+#include "perfetto/protozero/field.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
-#include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/proto_decoder.h"
-#include "perfetto/protozero/proto_utils.h"
 #include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
-#include "src/trace_processor/importers/common/track_tracker.h"
-#include "src/trace_processor/importers/ftrace/ftrace_module.h"
 #include "src/trace_processor/importers/proto/packet_analyzer.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
+#include "src/trace_processor/storage/metadata.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/variadic.h"
 #include "src/trace_processor/util/descriptors.h"
-#include "src/trace_processor/util/gzip_utils.h"
 
 #include "protos/perfetto/common/builtin_clock.pbzero.h"
 #include "protos/perfetto/config/trace_config.pbzero.h"
 #include "protos/perfetto/trace/clock_snapshot.pbzero.h"
 #include "protos/perfetto/trace/extension_descriptor.pbzero.h"
 #include "protos/perfetto/trace/perfetto/tracing_service_event.pbzero.h"
-#include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -115,6 +117,53 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
     ParseInternedData(decoder, packet.slice(field.data, field.size));
   }
 
+  // TODO: uncopypaste
+  if (!decoder.has_timestamp()) {
+    // could even keep ftrace packets? since it's tied to bundles
+  } else {
+    // ignoring sequence-scoped clocks?
+    protos::pbzero::TracePacketDefaults::Decoder* defaults =
+        state->current_generation()->GetTracePacketDefaults();
+
+    int64_t raw_timestamp = static_cast<int64_t>(decoder.timestamp());
+    int64_t timestamp = raw_timestamp;
+
+    uint32_t timestamp_clock_id =
+        decoder.has_timestamp_clock_id()
+            ? decoder.timestamp_clock_id()
+            : (defaults ? defaults->timestamp_clock_id() : 0);
+
+    if ((decoder.has_chrome_events() || decoder.has_chrome_metadata()) &&
+        (!timestamp_clock_id ||
+         timestamp_clock_id == protos::pbzero::BUILTIN_CLOCK_MONOTONIC)) {
+      auto trace_ts = context_->clock_tracker->ToTraceTime(
+          protos::pbzero::BUILTIN_CLOCK_MONOTONIC, timestamp);
+      if (trace_ts.ok())
+        timestamp = trace_ts.value();
+
+    } else if (timestamp_clock_id) { // common case
+      ClockTracker::ClockId converted_clock_id = timestamp_clock_id;
+      if (ClockTracker::IsSequenceClock(converted_clock_id)) {
+        converted_clock_id =
+            ClockTracker::SeqenceToGlobalClock(seq_id, timestamp_clock_id);
+      }
+      // common case
+      auto trace_ts =
+          context_->clock_tracker->ToTraceTime(converted_clock_id, timestamp);
+      // PERFETTO_CHECK(trace_ts.ok()); // failed on nico's trace
+      if (!trace_ts.ok()) {
+        PERFETTO_LOG("seq_id=%u clock sync failure", seq_id);
+        timestamp = 0;
+      } else {
+        timestamp = trace_ts.value();
+      }
+    }
+    
+    // inserter
+    context_->storage->mutable_trace_debug_table()->Insert(
+        {timestamp, raw_timestamp, seq_id});
+  }
+
   if (decoder.has_clock_snapshot()) {
     return ParseClockSnapshot(decoder.clock_snapshot(),
                               decoder.trusted_packet_sequence_id());
@@ -144,8 +193,7 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
         // Account for the skipped packet for trace proto content analysis,
         // with a special annotation.
         PacketAnalyzer::SampleAnnotation annotation;
-        annotation.push_back(
-            {skipped_packet_key_id_, invalid_incremental_state_key_id_});
+        annotation.emplace_back(skipped_packet_key_id_, invalid_incremental_state_key_id_);
         PacketAnalyzer::Get(context_)->ProcessPacket(packet, annotation);
       }
       context_->storage->IncrementStats(stats::tokenizer_skipped_packets);

@@ -533,6 +533,13 @@ class TraceStorage {
     return &ftrace_event_table_;
   }
 
+  const tables::TraceDebugTable& trace_debug_table() const {
+    return trace_debug_table_;
+  }
+  tables::TraceDebugTable* mutable_trace_debug_table() {
+    return &trace_debug_table_;
+  }
+
   const tables::CpuTable& cpu_table() const { return cpu_table_; }
   tables::CpuTable* mutable_cpu_table() { return &cpu_table_; }
 
@@ -1003,6 +1010,7 @@ class TraceStorage {
 
   tables::RawTable raw_table_{&string_pool_};
   tables::FtraceEventTable ftrace_event_table_{&string_pool_, &raw_table_};
+  tables::TraceDebugTable trace_debug_table_{&string_pool_};
 
   tables::CpuTable cpu_table_{&string_pool_};
 
