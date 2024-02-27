@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ad3ada1_61277aaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-27T16:17:26Z",
+      "side": 1,
+      "message": "Presubmit failed but it appeared to be independent of the change. I\u0027ve rebased the change and started the presubmit again. At this point I think its safe to start reviewing.",
+      "revId": "c6c385deb57c2dfcd73671769d952d1550a909a2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
