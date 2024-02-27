@@ -36,6 +36,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79a1bf84_ba7bcd76",
+        "filename": "Android.bp.extras",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T11:28:56Z",
+      "side": 1,
+      "message": "Good point, done, thanks!",
+      "parentUuid": "f41fe1e0_34c9b760",
+      "revId": "4339b8fec8a30267c594b7db21a7cf7a49c36692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb1c5041_16aceed1",
@@ -49,6 +67,30 @@
       "writtenOn": "2024-02-20T20:10:01Z",
       "side": 1,
       "message": "what does this thing do? it\u0027s an \"on\" statement\" without any actions. Is it a leftover?",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 111
+      },
+      "revId": "4339b8fec8a30267c594b7db21a7cf7a49c36692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c75d166_fc7c9ce0",
+        "filename": "perfetto.rc",
+        "patchSetId": 7
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb1c5041_16aceed1",
       "range": {
         "startLine": 168,
         "startChar": 0,
@@ -82,6 +124,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf4b1528_8c49bf8b",
+        "filename": "perfetto.rc",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "75376ee2_0279489f",
+      "range": {
+        "startLine": 184,
+        "startChar": 9,
+        "endLine": 184,
+        "endChar": 14
+      },
+      "revId": "4339b8fec8a30267c594b7db21a7cf7a49c36692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7269d12_4800ed50",
@@ -99,6 +165,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abbab444_e0cd408f",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 7
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7269d12_4800ed50",
+      "revId": "4339b8fec8a30267c594b7db21a7cf7a49c36692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "41dfdde0_8aa9cc1a",
@@ -112,6 +196,30 @@
       "writtenOn": "2024-02-20T20:10:01Z",
       "side": 1,
       "message": "let\u0027s make this sysui.pftrace given this is a new thing and I don\u0027t think anything depends on this name (yet)?",
+      "range": {
+        "startLine": 5,
+        "startChar": 21,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "4339b8fec8a30267c594b7db21a7cf7a49c36692",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "934d308a_166302d1",
+        "filename": "persistent_cfg.pbtxt",
+        "patchSetId": 7
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T11:28:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41dfdde0_8aa9cc1a",
       "range": {
         "startLine": 5,
         "startChar": 21,
