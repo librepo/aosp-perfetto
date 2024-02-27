@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6bc789f_ab3507bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T23:32:54Z",
+      "side": 1,
+      "message": "LG with minor comments",
+      "revId": "dd5b93a731e4234c0f928f81a9b3c6404cb4af51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ac997a3_d97169bd",
+        "filename": "include/perfetto/ext/protozero/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T23:32:54Z",
+      "side": 1,
+      "message": "just call the target \"protozero\"\n\n1. even if we add more headers here, it\u0027s unlikely we want to have one source_set per header\n\n2. Makes the dependency shorter as you don\u0027t need to say ../../ext/protozero:protozero but can say just ../../ext/protozero in GN\n\n3. Generally in GN the default target should be called like the folder",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "dd5b93a731e4234c0f928f81a9b3c6404cb4af51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7145b7bd_d5112241",
+        "filename": "include/perfetto/ext/protozero/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T23:32:54Z",
+      "side": 1,
+      "message": "you need deps +\u003d gn/default_deps\nalso technically this requires a public_deps on ../ (include/perfetto/ext/base) because the paged_memory header includes ext/base header",
+      "revId": "dd5b93a731e4234c0f928f81a9b3c6404cb4af51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
