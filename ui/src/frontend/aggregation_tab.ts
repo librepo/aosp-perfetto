@@ -21,14 +21,15 @@ import {DetailsShell} from '../widgets/details_shell';
 import {Button, ButtonBar} from '../widgets/button';
 import {raf} from '../core/raf_scheduler';
 import {EmptyState} from '../widgets/empty_state';
+import {FlowEventsAreaSelectedPanel} from './flow_events_panel';
+import {PivotTable} from './pivot_table';
 
 class AreaDetailsPanel implements m.ClassComponent {
   private currentTab: string|undefined = undefined;
 
   private getCurrentAggType(): string|undefined {
-    const types = Array.from(globals.aggregateDataStore.entries())
-      .filter(([_, value]) => !isEmptyData(value))
-      .map(([type, _]) => type);
+    const types = this.loadAreaViews()
+      .map(({key}) => key);
 
     if (types.length === 0) {
       return undefined;
@@ -45,19 +46,57 @@ class AreaDetailsPanel implements m.ClassComponent {
     return this.currentTab;
   }
 
+  private loadAreaViews(): {key: string, name: string, content: m.Children}[] {
+    const views = [];
+
+    for (const [key, value] of globals.aggregateDataStore.entries()) {
+      if (!isEmptyData(value)) {
+        views.push({
+          key: value.tabName,
+          name: value.tabName,
+          content: m(AggregationPanel, {kind: key, key, data: value}),
+        });
+      }
+    }
+
+    // Add this after all aggregation panels, to make it appear after 'Slices'
+    if (globals.selectedFlows.length > 0) {
+      views.push({
+        key: 'selected_flows',
+        name: 'Flow Events',
+        content: m(FlowEventsAreaSelectedPanel),
+      });
+    }
+
+    if (globals.state.nonSerializableState.pivotTable.selectionArea !==
+      undefined) {
+      views.push({
+        key: 'pivot_table',
+        name: 'Pivot Table',
+        content: m(PivotTable, {
+          selectionArea:
+              globals.state.nonSerializableState.pivotTable.selectionArea,
+        }),
+      });
+    }
+
+    return views;
+  }
+
   view(_: m.Vnode): m.Children {
-    const aggregationButtons = Array.from(globals.aggregateDataStore.entries())
-      .filter(([_, value]) => !isEmptyData(value))
-      .map(([type, value]) => {
+    const views = this.loadAreaViews();
+
+    const aggregationButtons = views
+      .map(({key, name}) => {
         return m(Button,
           {
             onclick: () => {
-              this.currentTab = type;
+              this.currentTab = key;
               raf.scheduleFullRedraw();
             },
-            key: type,
-            label: value.tabName,
-            active: this.getCurrentAggType() === type,
+            key,
+            label: name,
+            active: this.getCurrentAggType() === key,
             minimal: true,
           },
         );
@@ -71,7 +110,7 @@ class AreaDetailsPanel implements m.ClassComponent {
 
     return m(DetailsShell,
       {
-        title: 'Aggregate',
+        title: 'Area',
         description: m(ButtonBar, aggregationButtons),
       },
       content,
@@ -79,11 +118,10 @@ class AreaDetailsPanel implements m.ClassComponent {
   }
 
   private renderAggregationContent(): m.Children {
+    const views = this.loadAreaViews();
     const currentTab = this.getCurrentAggType();
     if (currentTab === undefined) return undefined;
-
-    const data = globals.aggregateDataStore.get(currentTab);
-    return m(AggregationPanel, {kind: currentTab, data});
+    return views.find(({key}) => key === currentTab)?.content;
   }
 
   private renderEmptyState(): m.Children {
