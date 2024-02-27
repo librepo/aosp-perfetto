@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "443a988e_16f83861",
+        "filename": "src/trace_redaction/scrub_trace_packet.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-27T21:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e24c2571_9f824db0",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "f5576ec410d9220cc47533c2ea6cdd2c0b13b41c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f6e9dbb_a0374bd6",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-27T21:29:09Z",
       "side": 1,
       "message": "nit: please add some commentary here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 50
+      },
+      "revId": "f5576ec410d9220cc47533c2ea6cdd2c0b13b41c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63650a0c_c43a4cd4",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-02-27T21:49:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f6e9dbb_a0374bd6",
       "range": {
         "startLine": 96,
         "startChar": 0,
