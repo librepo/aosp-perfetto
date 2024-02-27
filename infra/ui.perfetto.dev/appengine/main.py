@@ -19,9 +19,8 @@ BUCKET_NAME = 'ui.perfetto.dev'
 
 REQ_HEADERS = [
     'Accept',
-    # TODO(primiano): re-enable once the gzip handling outage fixed.
-    # 'Accept-Encoding',
-    # 'Cache-Control',
+    'Accept-Encoding',
+    'Cache-Control',
 ]
 
 RESP_HEADERS = [
