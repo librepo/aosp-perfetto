@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "474479a0_78fe1427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-27T14:21:46Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "5f32fed638ba0db0b9987cfe34b1ab8ee467e00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "109a0e55_d1bd7f4e",
+        "filename": "tools/symbolize-ui-crash",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-27T14:21:46Z",
+      "side": 1,
+      "message": "TIL you can omit the number to match n or more",
+      "range": {
+        "startLine": 74,
+        "startChar": 65,
+        "endLine": 74,
+        "endChar": 66
+      },
+      "revId": "5f32fed638ba0db0b9987cfe34b1ab8ee467e00b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
