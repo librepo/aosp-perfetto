@@ -18,7 +18,7 @@ syntax = "proto2";
 
 package perfetto.protos;
 
-// Next id: 27.
+// Next id: 28
 message FtraceConfig {
   repeated string ftrace_events = 1;
   repeated string atrace_categories = 2;
@@ -209,4 +209,14 @@ message FtraceConfig {
   //  * ftrace_events
   //  * buffer_size_kb
   optional string instance_name = 25;
+
+  // Niche feature: if true, perfetto v43+ will ignore |buffer_size_kb| set in
+  // this config. This is useful when writing a config that wants to default
+  // buffer_size_kb on newer builds, but still set an explicit value for older
+  // builds. The default value for the buffer size is:
+  // * pre v43: 2 MB
+  // * v43+: 8 MB on devices with 8+ GB of memory, 2 MB otherwise.
+  // However the default might change again, as the eventual goal is to make it
+  // sufficient for typical configs.
+  optional bool ignore_buffer_size_kb = 27;
 }

@@ -235,22 +235,36 @@ class FtraceConfigMuxerTest : public ::testing::Test {
 };
 
 TEST_F(FtraceConfigMuxerTest, ComputeCpuBufferSizeInPages) {
-  auto Pages = [](uint32_t kb) { return kb * 1024 / base::GetSysPageSize(); };
-  const size_t kMaxBufSizeInPages = Pages(64 * 1024);
+  auto KbToPages = [](uint64_t kb) {
+    return kb * 1024 / base::GetSysPageSize();
+  };
+  auto kMaxBufSizeInPages = KbToPages(64 * 1024);
 
   // No buffer size given: good default (2mb).
-  EXPECT_EQ(ComputeCpuBufferSizeInPages(0), Pages(2048));
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(0, 0), KbToPages(2048));
 
   // Buffer size given way too big: good default.
-  EXPECT_EQ(ComputeCpuBufferSizeInPages(10 * 1024 * 1024), kMaxBufSizeInPages);
-  EXPECT_EQ(ComputeCpuBufferSizeInPages(512 * 1024), kMaxBufSizeInPages);
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(10 * (1ULL << 20), 0),
+            kMaxBufSizeInPages);
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(512 * 1024, 0), kMaxBufSizeInPages);
 
   // Your size ends up with less than 1 page per cpu -> 1 page.
-  EXPECT_EQ(ComputeCpuBufferSizeInPages(3), 1u);
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(3, 0), 1u);
 
   // You picked a good size -> your size rounded to nearest page.
-  EXPECT_EQ(ComputeCpuBufferSizeInPages(42),
-            42 * 1024 / base::GetSysPageSize());
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(42, 0), KbToPages(42));
+
+  // Default depends on device ram size.
+  int64_t kLowRamPages =
+      static_cast<int64_t>(KbToPages(3 * (1ULL << 20) + 512 * (1ULL << 10)));
+  int64_t kHighRamPages =
+      static_cast<int64_t>(KbToPages(7 * (1ULL << 20) + 512 * (1ULL << 10)));
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(0, kLowRamPages), KbToPages(2048));
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(0, kHighRamPages), KbToPages(8192));
+
+  // Sysconf returning an error is ok.
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(0, -1), KbToPages(2048));
+  EXPECT_EQ(ComputeCpuBufferSizeInPages(4096, -1), KbToPages(4096));
 }
 
 TEST_F(FtraceConfigMuxerTest, GenericSyscallFiltering) {
