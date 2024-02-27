@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e400ea8_097af591",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2447196c_6de3426f",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca078f86_341949b5",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-27T11:42:44Z",
       "side": 1,
       "message": "for future-proofness I\u0027d remove the Read from the name, like ScopedMmap or MemoryMappedFile (chromium calls it that way).\nIf we need writing one day, we can just tweak the ctor without changing name.",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5841d2f0_09673c9b",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca078f86_341949b5",
       "range": {
         "startLine": 24,
         "startChar": 6,
@@ -112,6 +160,54 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3e427695_47e6b45a",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "I built two functions for this, which I expect are the the only interfaces used to build this. They use the FromHandle static function. Nobody calls the FromHandle static function, so I don\u0027t think we should build this, until is required.",
+      "parentUuid": "80df989b_0e20c0d8",
+      "range": {
+        "startLine": 27,
+        "startChar": 43,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098269ee_0ce22ba1",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "I disagree on this one :-). Our base::OpenFile takes a `const char*`. It\u0027s always possible to convert a string (even a temporary one) into a `const char*`",
+      "parentUuid": "e6909266_29bd53dd",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "90c40b43_283a1717",
         "filename": "include/perfetto/ext/base/read_mmap.h",
         "patchSetId": 3
@@ -123,6 +219,30 @@
       "writtenOn": "2024-02-27T11:42:44Z",
       "side": 1,
       "message": "I think the right thing to do here is to declare file_  as a base::ScopedPlatformHandle.\nScopedPlatformHandle is a ScopedFile on posix, and is a void*/CloseHandle on Windows, which is what you want here as file_",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aed78b1c_ed538d61",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90c40b43_283a1717",
       "range": {
         "startLine": 46,
         "startChar": 8,
@@ -156,6 +276,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6370a923_33a57752",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbb2583b_7a95afb1",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ed2072a9_2afbf739",
@@ -179,6 +323,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e46108_463f2cb7",
+        "filename": "src/base/read_mmap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2072a9_2afbf739",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0a2df1e_c1c9ebad",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-02-27T11:42:44Z",
       "side": 1,
       "message": "chromium also does SEC_IMAGE_NO_EXECUTE. I think speeds up symbolization when you map a DLL, with no intenion to execute it, as it disable integrity checks.\nTHey seem to do to all files regardless of whether it\u0027s an executable, so must be fine.",
+      "range": {
+        "startLine": 57,
+        "startChar": 43,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5de3b8_b8454f09",
+        "filename": "src/base/read_mmap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-27T17:32:54Z",
+      "side": 1,
+      "message": "I\u0027m afraid this does not work: I get ERROR_BAD_EXE_FORMAT if I load a random file",
+      "parentUuid": "b0a2df1e_c1c9ebad",
       "range": {
         "startLine": 57,
         "startChar": 43,
