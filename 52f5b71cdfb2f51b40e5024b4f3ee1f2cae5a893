@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9dc7bc_471d26f4",
+        "filename": "src/trace_processor/importers/common/mapping_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-27T11:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea5cf057_9aa56278",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 28
+      },
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2250f1d_d17ec935",
@@ -81,6 +105,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f2572b_9a6f0c33",
+        "filename": "src/trace_processor/importers/common/mapping_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-27T11:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2250f1d_d17ec935",
+      "range": {
+        "startLine": 210,
+        "startChar": 36,
+        "endLine": 211,
+        "endChar": 22
+      },
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02cb536c_f6c80979",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-02-23T15:58:40Z",
       "side": 1,
       "message": "If all of these can return null, that should be specified explicitly. If not, I\u0027d suggest changing to references instead of pointers.",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 231,
+        "endChar": 71
+      },
+      "revId": "52f5b71cdfb2f51b40e5024b4f3ee1f2cae5a893",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c01955b2_37184738",
+        "filename": "src/trace_processor/importers/common/mapping_tracker.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-02-27T11:09:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02cb536c_f6c80979",
       "range": {
         "startLine": 215,
         "startChar": 0,
