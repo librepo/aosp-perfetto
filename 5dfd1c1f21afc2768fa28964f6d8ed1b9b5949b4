@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2447196c_6de3426f",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "nit: 2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca078f86_341949b5",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "for future-proofness I\u0027d remove the Read from the name, like ScopedMmap or MemoryMappedFile (chromium calls it that way).\nIf we need writing one day, we can just tweak the ctor without changing name.",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80df989b_0e20c0d8",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "would be nice if length was optional, so that 0 means \"the whole file\"",
+      "range": {
+        "startLine": 27,
+        "startChar": 43,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6909266_29bd53dd",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "`const std::string\u0026` is a bit more flexible when building paths by concatenating strings. i\u0027m generally with you about avoiding excessive use of std::string, but mmap is not a fastpath (and if it is, we have bigger problems than a std::string copy/conversion)",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90c40b43_283a1717",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "I think the right thing to do here is to declare file_  as a base::ScopedPlatformHandle.\nScopedPlatformHandle is a ScopedFile on posix, and is a void*/CloseHandle on Windows, which is what you want here as file_",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 13
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb2583b_7a95afb1",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "This should also be a ScopedPlatformHandle",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 47,
+        "endChar": 12
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed2072a9_2afbf739",
+        "filename": "src/base/read_mmap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "imho a bit more future-proof if the platform #if is within the function body, rather than duplicating it. I can see somebody making some tweak to the posix variant and leaving windows out of sync, causing later LUCI build failures",
+      "range": {
+        "startLine": 30,
+        "startChar": 3,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a2df1e_c1c9ebad",
+        "filename": "src/base/read_mmap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:42:44Z",
+      "side": 1,
+      "message": "chromium also does SEC_IMAGE_NO_EXECUTE. I think speeds up symbolization when you map a DLL, with no intenion to execute it, as it disable integrity checks.\nTHey seem to do to all files regardless of whether it\u0027s an executable, so must be fine.",
+      "range": {
+        "startLine": 57,
+        "startChar": 43,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
