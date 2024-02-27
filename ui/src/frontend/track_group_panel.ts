@@ -17,9 +17,7 @@ import m from 'mithril';
 
 import {Icons} from '../base/semantic_icons';
 import {Actions} from '../common/actions';
-import {
-  getContainingTrackId,
-} from '../common/state';
+import {getContainingTrackId} from '../common/state';
 import {TrackCacheEntry} from '../common/track_cache';
 import {TrackTags} from '../public';
 
@@ -33,9 +31,7 @@ import {drawGridLines} from './gridline_helper';
 import {PanelSize} from './panel';
 import {Panel} from './panel_container';
 import {CrashButton, renderChips, TrackContent} from './track_panel';
-import {
-  drawVerticalLineAtTime,
-} from './vertical_line_helper';
+import {drawVerticalLineAtTime} from './vertical_line_helper';
 
 interface Attrs {
   trackGroupId: string;
@@ -59,14 +55,7 @@ export class TrackGroupPanel implements Panel {
   }
 
   get mithril(): m.Children {
-    const {
-      trackGroupId,
-      title,
-      labels,
-      tags,
-      collapsed,
-      trackFSM,
-    } = this.attrs;
+    const {trackGroupId, title, labels, tags, collapsed, trackFSM} = this.attrs;
 
     let name = title;
     if (name[0] === '/') {
@@ -91,12 +80,15 @@ export class TrackGroupPanel implements Panel {
     let checkBox = Icons.BlankCheckbox;
     if (selection !== null && selection.kind === 'AREA') {
       const selectedArea = globals.state.areas[selection.areaId];
-      if (selectedArea.tracks.includes(trackGroupId) &&
-          trackGroup.tracks.every((id) => selectedArea.tracks.includes(id))) {
+      if (
+        selectedArea.tracks.includes(trackGroupId) &&
+        trackGroup.tracks.every((id) => selectedArea.tracks.includes(id))
+      ) {
         checkBox = Icons.Checkbox;
       } else if (
         selectedArea.tracks.includes(trackGroupId) ||
-          trackGroup.tracks.some((id) => selectedArea.tracks.includes(id))) {
+        trackGroup.tracks.some((id) => selectedArea.tracks.includes(id))
+      ) {
         checkBox = Icons.IndeterminateCheckbox;
       }
     }
@@ -115,48 +107,59 @@ export class TrackGroupPanel implements Panel {
         oncreate: () => this.onupdate(),
         onupdate: () => this.onupdate(),
       },
-      m(`.shell`,
+      m(
+        `.shell`,
         {
           onclick: (e: MouseEvent) => {
             if (e.defaultPrevented) return;
-            globals.dispatch(Actions.toggleTrackGroupCollapsed({
-              trackGroupId,
-            })),
-            e.stopPropagation();
+            globals.dispatch(
+              Actions.toggleTrackGroupCollapsed({
+                trackGroupId,
+              }),
+            ),
+              e.stopPropagation();
           },
           class: `${highlightClass}`,
         },
-        m('.fold-button',
-          m('i.material-icons',
-            collapsed ? Icons.ExpandDown : Icons.ExpandUp)),
-        m('.title-wrapper',
-          m(
-            'h1.track-title',
-            {title: name},
-            name,
-            renderChips(tags),
-          ),
-          (collapsed && child !== null) ? m('h2.track-subtitle', child) :
-            null),
+        m(
+          '.fold-button',
+          m('i.material-icons', collapsed ? Icons.ExpandDown : Icons.ExpandUp),
+        ),
+        m(
+          '.title-wrapper',
+          m('h1.track-title', {title: name}, name, renderChips(tags)),
+          collapsed && child !== null ? m('h2.track-subtitle', child) : null,
+        ),
         error && m(CrashButton, {error}),
-        selection && selection.kind === 'AREA' ?
-          m('i.material-icons.track-button',
-            {
-              onclick: (e: MouseEvent) => {
-                globals.dispatch(Actions.toggleTrackSelection(
-                  {id: trackGroupId, isTrackGroup: true}));
-                e.stopPropagation();
+        selection && selection.kind === 'AREA'
+          ? m(
+              'i.material-icons.track-button',
+              {
+                onclick: (e: MouseEvent) => {
+                  globals.dispatch(
+                    Actions.toggleTrackSelection({
+                      id: trackGroupId,
+                      isTrackGroup: true,
+                    }),
+                  );
+                  e.stopPropagation();
+                },
               },
+              checkBox,
+            )
+          : '',
+      ),
+      trackFSM
+        ? m(
+            TrackContent,
+            {
+              track: trackFSM.track,
+              hasError: Boolean(trackFSM.getError()),
             },
-            checkBox) :
-          ''),
-      trackFSM ? m(TrackContent,
-        {
-          track: trackFSM.track,
-          hasError: Boolean(trackFSM.getError()),
-        },
-        (!collapsed && child !== null) ? m('span', child) : null) :
-        null);
+            !collapsed && child !== null ? m('span', child) : null,
+          )
+        : null,
+    );
   }
 
   private onupdate() {
@@ -177,15 +180,13 @@ export class TrackGroupPanel implements Panel {
         visibleTimeScale.timeToPx(selectedArea.start) + TRACK_SHELL_WIDTH,
         0,
         visibleTimeScale.durationToPx(selectedAreaDuration),
-        size.height);
+        size.height,
+      );
     }
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    const {
-      collapsed,
-      trackFSM: track,
-    } = this.attrs;
+    const {collapsed, trackFSM: track} = this.attrs;
 
     ctx.fillStyle = collapsed ? COLLAPSED_BACKGROUND : EXPANDED_BACKGROUND;
     ctx.fillRect(0, 0, size.width, size.height);
@@ -194,10 +195,7 @@ export class TrackGroupPanel implements Panel {
 
     this.highlightIfTrackSelected(ctx, size);
 
-    drawGridLines(
-      ctx,
-      size.width,
-      size.height);
+    drawGridLines(ctx, size.width, size.height);
 
     ctx.save();
     ctx.translate(TRACK_SHELL_WIDTH, 0);
@@ -220,7 +218,8 @@ export class TrackGroupPanel implements Panel {
         visibleTimeScale,
         globals.state.hoveredNoteTimestamp,
         size.height,
-        `#aaa`);
+        `#aaa`,
+      );
     }
     if (globals.state.hoverCursorTimestamp !== -1n) {
       drawVerticalLineAtTime(
@@ -228,18 +227,22 @@ export class TrackGroupPanel implements Panel {
         visibleTimeScale,
         globals.state.hoverCursorTimestamp,
         size.height,
-        `#344596`);
+        `#344596`,
+      );
     }
 
     if (globals.state.currentSelection !== null) {
-      if (globals.state.currentSelection.kind === 'SLICE' &&
-          globals.sliceDetails.wakeupTs !== undefined) {
+      if (
+        globals.state.currentSelection.kind === 'SLICE' &&
+        globals.sliceDetails.wakeupTs !== undefined
+      ) {
         drawVerticalLineAtTime(
           ctx,
           visibleTimeScale,
           globals.sliceDetails.wakeupTs,
           size.height,
-          `black`);
+          `black`,
+        );
       }
     }
     // All marked areas should have semi-transparent vertical lines
@@ -247,24 +250,31 @@ export class TrackGroupPanel implements Panel {
     for (const note of Object.values(globals.state.notes)) {
       if (note.noteType === 'AREA') {
         const transparentNoteColor =
-            'rgba(' + hex.rgb(note.color.substr(1)).toString() + ', 0.65)';
+          'rgba(' + hex.rgb(note.color.substr(1)).toString() + ', 0.65)';
         drawVerticalLineAtTime(
           ctx,
           visibleTimeScale,
           globals.state.areas[note.areaId].start,
           size.height,
           transparentNoteColor,
-          1);
+          1,
+        );
         drawVerticalLineAtTime(
           ctx,
           visibleTimeScale,
           globals.state.areas[note.areaId].end,
           size.height,
           transparentNoteColor,
-          1);
+          1,
+        );
       } else if (note.noteType === 'DEFAULT') {
         drawVerticalLineAtTime(
-          ctx, visibleTimeScale, note.timestamp, size.height, note.color);
+          ctx,
+          visibleTimeScale,
+          note.timestamp,
+          size.height,
+          note.color,
+        );
       }
     }
   }

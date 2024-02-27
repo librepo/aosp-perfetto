@@ -34,30 +34,28 @@ interface AreaDetailsPanelAttrs {
 
 class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
   view(vnode: m.Vnode<AreaDetailsPanelAttrs>): m.Children {
-    const {
-      selection,
-    } = vnode.attrs;
+    const {selection} = vnode.attrs;
 
     const areaId = selection.areaId;
     const area = globals.state.areas[areaId];
 
-    return m(DetailsShell,
+    return m(
+      DetailsShell,
       {
         title: 'Area Selection',
       },
-      m(GridLayout,
-        this.renderDetailsSection(area),
-        this.renderLinksSection(),
-      ),
+      m(GridLayout, this.renderDetailsSection(area), this.renderLinksSection()),
     );
   }
 
   private renderDetailsSection(area: Area) {
-    return m(Section,
+    return m(
+      Section,
       {
         title: 'Details',
       },
-      m(Tree,
+      m(
+        Tree,
         m(TreeNode, {left: 'Start', right: m(Timestamp, {ts: area.start})}),
         m(TreeNode, {left: 'End', right: m(Timestamp, {ts: area.end})}),
         m(TreeNode, {left: 'Track Count', right: area.tracks.length}),
@@ -70,7 +68,8 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
 
     globals.aggregateDataStore.forEach((value, type) => {
       if (!isEmptyData(value)) {
-        const anchor = m(Anchor,
+        const anchor = m(
+          Anchor,
           {
             icon: Icons.ChangeTab,
             onclick: () => {
@@ -84,37 +83,46 @@ class AreaDetailsPanel implements m.ClassComponent<AreaDetailsPanelAttrs> {
       }
     });
 
-    linkNodes.push(m(TreeNode, {
-      left: m(
-        Anchor,
-        {
-          icon: Icons.ChangeTab,
-          onclick: () => {
-            globals.dispatch(
-              Actions.showTab({uri: 'perfetto.Flows#FlowEvents'}));
-          },
-        },
-        'Flow Events'),
-    }));
-
-    if (PIVOT_TABLE_REDUX_FLAG.get()) {
-      linkNodes.push(m(TreeNode, {
+    linkNodes.push(
+      m(TreeNode, {
         left: m(
           Anchor,
           {
             icon: Icons.ChangeTab,
             onclick: () => {
               globals.dispatch(
-                Actions.showTab({uri: 'perfetto.PivotTable#PivotTable'}));
+                Actions.showTab({uri: 'perfetto.Flows#FlowEvents'}),
+              );
             },
           },
-          'Pivot Table'),
-      }));
+          'Flow Events',
+        ),
+      }),
+    );
+
+    if (PIVOT_TABLE_REDUX_FLAG.get()) {
+      linkNodes.push(
+        m(TreeNode, {
+          left: m(
+            Anchor,
+            {
+              icon: Icons.ChangeTab,
+              onclick: () => {
+                globals.dispatch(
+                  Actions.showTab({uri: 'perfetto.PivotTable#PivotTable'}),
+                );
+              },
+            },
+            'Pivot Table',
+          ),
+        }),
+      );
     }
 
     if (linkNodes.length === 0) return undefined;
 
-    return m(Section,
+    return m(
+      Section,
       {
         title: 'Relevant Aggregations',
       },

@@ -25,10 +25,11 @@ import {globals} from './globals';
 import {publishHttpRpcState} from './publish';
 
 const CURRENT_API_VERSION =
-    TraceProcessorApiVersion.TRACE_PROCESSOR_CURRENT_API_VERSION;
+  TraceProcessorApiVersion.TRACE_PROCESSOR_CURRENT_API_VERSION;
 
-const PROMPT = () => `Trace Processor Native Accelerator detected on ` +
-`${HttpRpcEngine.hostAndPort} with:
+const PROMPT = () =>
+  `Trace Processor Native Accelerator detected on ` +
+  `${HttpRpcEngine.hostAndPort} with:
 $loadedTraceName
 
 YES, use loaded trace:
@@ -50,9 +51,9 @@ Using the native accelerator has some minor caveats:
 too old. Get the latest version from get.perfetto.dev/trace_processor.
 `;
 
-
-const MSG_TOO_OLD = () => `The Trace Processor instance on ` +
-`${HttpRpcEngine.hostAndPort} is too old.
+const MSG_TOO_OLD = () =>
+  `The Trace Processor instance on ` +
+  `${HttpRpcEngine.hostAndPort} is too old.
 
 This UI requires TraceProcessor features that are not present in the
 Trace Processor native accelerator you are currently running.
@@ -102,17 +103,20 @@ export async function CheckHttpRpcConnection(): Promise<void> {
 async function showDialogTraceProcessorTooOld(tpStatus: StatusResult) {
   return showModal({
     title: 'Your Trace Processor binary is outdated',
-    content:
-        m('.modal-pre',
-          MSG_TOO_OLD().replace('$tpVersion', tpStatus.humanReadableVersion)
-            .replace('$tpApi', `${tpStatus.apiVersion}`)),
+    content: m(
+      '.modal-pre',
+      MSG_TOO_OLD()
+        .replace('$tpVersion', tpStatus.humanReadableVersion)
+        .replace('$tpApi', `${tpStatus.apiVersion}`),
+    ),
     buttons: [
       {
         text: 'Use builtin Wasm',
         primary: true,
         action: () => {
           globals.dispatch(
-            Actions.setNewEngineMode({mode: 'FORCE_BUILTIN_WASM'}));
+            Actions.setNewEngineMode({mode: 'FORCE_BUILTIN_WASM'}),
+          );
         },
       },
       {
@@ -129,9 +133,10 @@ async function showDialogTraceProcessorTooOld(tpStatus: StatusResult) {
 async function showDialogToUsePreloadedTrace(tpStatus: StatusResult) {
   return showModal({
     title: 'Use Trace Processor Native Acceleration?',
-    content:
-        m('.modal-pre',
-          PROMPT().replace('$loadedTraceName', tpStatus.loadedTraceName)),
+    content: m(
+      '.modal-pre',
+      PROMPT().replace('$loadedTraceName', tpStatus.loadedTraceName),
+    ),
     buttons: [
       {
         text: 'YES, use loaded trace',
@@ -147,7 +152,8 @@ async function showDialogToUsePreloadedTrace(tpStatus: StatusResult) {
         text: 'NO, Use builtin Wasm',
         action: () => {
           globals.dispatch(
-            Actions.setNewEngineMode({mode: 'FORCE_BUILTIN_WASM'}));
+            Actions.setNewEngineMode({mode: 'FORCE_BUILTIN_WASM'}),
+          );
         },
       },
     ],
