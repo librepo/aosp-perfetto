@@ -68,6 +68,11 @@ class VirtualMemoryMapping {
     return address - memory_range_.start() + offset_ + load_bias_;
   }
 
+  // Converts a relative address to an absolute one.
+  uint64_t ToAddress(uint64_t rel_pc) const {
+    return rel_pc + (memory_range_.start() - offset_ - load_bias_);
+  }
+
   // Creates a frame for the given `rel_pc`. Note that if the mapping
   // `is_jitted()` same `rel_pc` values can return different mappings (as jitted
   // functions can be created and deleted over time.) So for such mappings the

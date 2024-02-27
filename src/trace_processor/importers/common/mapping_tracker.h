@@ -58,7 +58,7 @@ class JitDelegate {
   // file backed executable mappings). So have a way to generate a mapping on
   // the fly for FindMapping requests in a jitted region with no associated
   // mapping.
-  virtual UserMemoryMapping* CreateMapping() = 0;
+  virtual UserMemoryMapping& CreateMapping() = 0;
 };
 
 // Keeps track of all aspects relative to memory mappings.
