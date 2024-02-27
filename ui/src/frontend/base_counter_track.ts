@@ -55,11 +55,11 @@ const MARGIN_TOP = 3.5;
 export interface RenderOptions {
   // Whether Y scale should cover all of the possible values (and therefore, be
   // static) or whether it should be dynamic and cover only the visible values.
-  yRange: 'all'|'viewport';
+  yRange: 'all' | 'viewport';
   // Whether the range boundaries should be strict and use the precise min/max
   // values or whether they should be rounded to the nearest human readable
   // value.
-  yBoundaries: 'strict'|'human_readable';
+  yBoundaries: 'strict' | 'human_readable';
 }
 
 export abstract class BaseCounterTrack implements Track {
@@ -87,8 +87,11 @@ export abstract class BaseCounterTrack implements Track {
 
   private cache: TimelineCache<CounterData> = new TimelineCache(5);
 
-  private sqlState: 'UNINITIALIZED'|'INITIALIZING'|'QUERY_PENDING'|
-      'QUERY_DONE' = 'UNINITIALIZED';
+  private sqlState:
+    | 'UNINITIALIZED'
+    | 'INITIALIZING'
+    | 'QUERY_PENDING'
+    | 'QUERY_DONE' = 'UNINITIALIZED';
 
   // Cleanup hook for onInit.
   private initState?: Disposable;
@@ -100,9 +103,9 @@ export abstract class BaseCounterTrack implements Track {
   private maxDurNs: duration = 0n;
 
   private mousePos = {x: 0, y: 0};
-  private hoveredValue: number|undefined = undefined;
-  private hoveredTs: time|undefined = undefined;
-  private hoveredTsEnd: time|undefined = undefined;
+  private hoveredValue: number | undefined = undefined;
+  private hoveredTs: time | undefined = undefined;
+  private hoveredTsEnd: time | undefined = undefined;
 
   private scale?: CounterScaleOptions;
 
@@ -141,7 +144,7 @@ export abstract class BaseCounterTrack implements Track {
   // Useful if a subclass wants to encorporate it as a submenu.
   protected getCounterContextMenuItems(): m.Children {
     const currentScale = this.scale;
-    const scales: {name: CounterScaleOptions, humanName: string}[] = [
+    const scales: {name: CounterScaleOptions; humanName: string}[] = [
       {name: 'ZERO_BASED', humanName: 'Zero based'},
       {name: 'MIN_MAX', humanName: 'Min/Max'},
       {name: 'DELTA_FROM_PREVIOUS', humanName: 'Delta'},
@@ -173,9 +176,7 @@ export abstract class BaseCounterTrack implements Track {
   }
 
   getTrackShellButtons(): m.Children {
-    return [
-      this.getCounterContextMenu(),
-    ];
+    return [this.getCounterContextMenu()];
   }
 
   async onCreate(): Promise<void> {
@@ -183,10 +184,8 @@ export abstract class BaseCounterTrack implements Track {
   }
 
   async onUpdate(): Promise<void> {
-    const {
-      visibleTimeScale: timeScale,
-      visibleWindowTime: vizTime,
-    } = globals.timeline;
+    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
+      globals.timeline;
 
     const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
     const rawStartNs = vizTime.start.toTime();
@@ -199,10 +198,8 @@ export abstract class BaseCounterTrack implements Track {
   }
 
   render(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    const {
-      visibleTimeScale: timeScale,
-      visibleWindowTime: vizTime,
-    } = globals.timeline;
+    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
+      globals.timeline;
 
     // In any case, draw whatever we have (which might be stale/incomplete).
 
@@ -241,7 +238,11 @@ export abstract class BaseCounterTrack implements Track {
 
     if (this.getRenderOptions().yRange === 'viewport') {
       const visValuesRange = this.getVisibleValuesRange(
-        data.timestamps, minValues, maxValues, vizTime);
+        data.timestamps,
+        minValues,
+        maxValues,
+        vizTime,
+      );
       minimumValue = visValuesRange.minValue;
       maximumValue = visValuesRange.maxValue;
     }
@@ -251,8 +252,10 @@ export abstract class BaseCounterTrack implements Track {
     const zeroY = MARGIN_TOP + effectiveHeight / (minimumValue < 0 ? 2 : 1);
 
     // Quantize the Y axis to quarters of powers of tens (7.5K, 10K, 12.5K).
-    const {yMin, yMax, yLabel} =
-        this.computeYRange(minimumValue, Math.max(maximumValue, 0));
+    const {yMin, yMax, yLabel} = this.computeYRange(
+      minimumValue,
+      Math.max(maximumValue, 0),
+    );
     const yRange = yMax - yMin;
 
     // There are 360deg of hue. We want a scale that starts at green with
@@ -274,8 +277,11 @@ export abstract class BaseCounterTrack implements Track {
       return Math.floor(timeScale.timeToPx(ts));
     };
     const calculateY = (value: number) => {
-      return MARGIN_TOP + effectiveHeight -
-          Math.round(((value - yMin) / yRange) * effectiveHeight);
+      return (
+        MARGIN_TOP +
+        effectiveHeight -
+        Math.round(((value - yMin) / yRange) * effectiveHeight)
+      );
     };
 
     ctx.beginPath();
@@ -335,11 +341,14 @@ export abstract class BaseCounterTrack implements Track {
       ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
       const xStart = Math.floor(timeScale.timeToPx(this.hoveredTs));
-      const xEnd = this.hoveredTsEnd === undefined ?
-        endPx :
-        Math.floor(timeScale.timeToPx(this.hoveredTsEnd));
-      const y = MARGIN_TOP + effectiveHeight -
-          Math.round(((this.hoveredValue - yMin) / yRange) * effectiveHeight);
+      const xEnd =
+        this.hoveredTsEnd === undefined
+          ? endPx
+          : Math.floor(timeScale.timeToPx(this.hoveredTsEnd));
+      const y =
+        MARGIN_TOP +
+        effectiveHeight -
+        Math.round(((this.hoveredValue - yMin) / yRange) * effectiveHeight);
 
       // Highlight line.
       ctx.beginPath();
@@ -352,7 +361,12 @@ export abstract class BaseCounterTrack implements Track {
       // Draw change marker.
       ctx.beginPath();
       ctx.arc(
-        xStart, y, 3 /* r*/, 0 /* start angle*/, 2 * Math.PI /* end angle*/);
+        xStart,
+        y,
+        3 /* r*/,
+        0 /* start angle*/,
+        2 * Math.PI /* end angle*/,
+      );
       ctx.fill();
       ctx.stroke();
 
@@ -386,10 +400,11 @@ export abstract class BaseCounterTrack implements Track {
       0,
       size.width,
       timeScale.timeToPx(this.countersKey.start),
-      timeScale.timeToPx(this.countersKey.end));
+      timeScale.timeToPx(this.countersKey.end),
+    );
   }
 
-  onMouseMove(pos: {x: number, y: number}) {
+  onMouseMove(pos: {x: number; y: number}) {
     const data = this.counters;
     if (data === undefined) return;
     this.mousePos = pos;
@@ -406,9 +421,9 @@ export abstract class BaseCounterTrack implements Track {
 
     const [left, right] = searchSegment(data.timestamps, time.toTime());
     this.hoveredTs =
-        left === -1 ? undefined : Time.fromRaw(data.timestamps[left]);
+      left === -1 ? undefined : Time.fromRaw(data.timestamps[left]);
     this.hoveredTsEnd =
-        right === -1 ? undefined : Time.fromRaw(data.timestamps[right]);
+      right === -1 ? undefined : Time.fromRaw(data.timestamps[right]);
     this.hoveredValue = left === -1 ? undefined : values[left];
   }
 
@@ -421,17 +436,24 @@ export abstract class BaseCounterTrack implements Track {
   // entire range of possible values or the values visible on the screen. This
   // method computes the latter.
   private getVisibleValuesRange(
-    timestamps: BigInt64Array, minValues: Float64Array,
-    maxValues: Float64Array, visibleWindowTime: Span<HighPrecisionTime>):
-      {minValue: number, maxValue: number} {
+    timestamps: BigInt64Array,
+    minValues: Float64Array,
+    maxValues: Float64Array,
+    visibleWindowTime: Span<HighPrecisionTime>,
+  ): {minValue: number; maxValue: number} {
     let minValue = undefined;
     let maxValue = undefined;
     for (let i = 0; i < timestamps.length; ++i) {
-      const next = i + 1 < timestamps.length ?
-        HighPrecisionTime.fromNanos(timestamps[i + 1]) :
-        HighPrecisionTime.fromTime(globals.state.traceTime.end);
-      if (visibleWindowTime.intersects(
-        HighPrecisionTime.fromNanos(timestamps[i]), next)) {
+      const next =
+        i + 1 < timestamps.length
+          ? HighPrecisionTime.fromNanos(timestamps[i + 1])
+          : HighPrecisionTime.fromTime(globals.state.traceTime.end);
+      if (
+        visibleWindowTime.intersects(
+          HighPrecisionTime.fromNanos(timestamps[i]),
+          next,
+        )
+      ) {
         if (minValue === undefined) {
           minValue = minValues[i];
         } else {
@@ -460,10 +482,13 @@ export abstract class BaseCounterTrack implements Track {
 
   // Compute the range of values to display, converting to human-readable scale
   // if needed.
-  private computeYRange(minimumValue: number, maximumValue: number): {
-    yMin: number,
-    yMax: number,
-    yLabel: string,
+  private computeYRange(
+    minimumValue: number,
+    maximumValue: number,
+  ): {
+    yMin: number;
+    yMax: number;
+    yLabel: string;
   } {
     let yMax = Math.max(Math.abs(minimumValue), maximumValue);
     const kUnits = ['', 'K', 'M', 'G', 'T', 'E'];
@@ -518,7 +543,8 @@ export abstract class BaseCounterTrack implements Track {
       this.sqlState = 'INITIALIZING';
 
       {
-        const queryRes = (await this.engine.query(`
+        const queryRes = (
+          await this.engine.query(`
           ${this.getSqlPreamble()}
           SELECT
             ifnull(max(value), 0) as maxValue,
@@ -529,7 +555,8 @@ export abstract class BaseCounterTrack implements Track {
               iif(dur != -1, dur, (select end_ts from trace_bounds) - ts)
             ) as maxDur
           FROM data
-        `)).firstRow({
+        `)
+        ).firstRow({
           maxValue: NUM,
           minValue: NUM,
           maxDelta: NUM,
@@ -546,18 +573,21 @@ export abstract class BaseCounterTrack implements Track {
 
       this.sqlState = 'QUERY_DONE';
     } else if (
-      this.sqlState === 'INITIALIZING' || this.sqlState === 'QUERY_PENDING') {
+      this.sqlState === 'INITIALIZING' ||
+      this.sqlState === 'QUERY_PENDING'
+    ) {
       return;
     }
 
     if (rawCountersKey.isCoveredBy(this.countersKey)) {
-      return;  // We have the data already, no need to re-query.
+      return; // We have the data already, no need to re-query.
     }
 
     const countersKey = rawCountersKey.normalize();
     if (!rawCountersKey.isCoveredBy(countersKey)) {
-      throw new Error(`Normalization error ${countersKey.toString()} ${
-        rawCountersKey.toString()}`);
+      throw new Error(
+        `Normalization error ${countersKey.toString()} ${rawCountersKey.toString()}`,
+      );
     }
 
     const maybeCachedCounters = this.cache.lookup(countersKey);
@@ -574,12 +604,8 @@ export abstract class BaseCounterTrack implements Track {
         `ts >= ${countersKey.start} - ${this.maxDurNs}`,
         `ts <= ${countersKey.end}`,
       ],
-      groupBy: [
-        'tsq',
-      ],
-      orderBy: [
-        'tsq',
-      ],
+      groupBy: ['tsq'],
+      orderBy: ['tsq'],
     });
 
     const queryRes = await this.engine.query(`
@@ -623,7 +649,7 @@ export abstract class BaseCounterTrack implements Track {
     for (let row = 0; it.valid(); it.next(), row++) {
       const ts = Time.fromRaw(it.tsq);
       const value = it.lastValue;
-      const rate = (value - lastValue) / (Time.toSeconds(Time.sub(ts, lastTs)));
+      const rate = (value - lastValue) / Time.toSeconds(Time.sub(ts, lastTs));
       lastTs = ts;
       lastValue = value;
 
