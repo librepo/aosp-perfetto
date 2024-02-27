@@ -131,14 +131,29 @@ def main():
   # TODO(primiano): re-enable caching once the gzip-related outage is restored.
   # cache_hdr = 'Cache-Control:public, max-age=3600'
   cache_hdr = 'Cache-Control:no-cache'
-  cp_cmd = ['gsutil', '-m', '-h', cache_hdr, 'cp', '-j', 'html,js,css,wasm,map']
+  gzip_args = ['-z', 'html,js,css,wasm,map']
+  cp_cmd = ['gsutil', '-m', '-h', cache_hdr, 'cp']
   for name in os.listdir(merged_dist_dir):
     path = pjoin(merged_dist_dir, name)
     if os.path.isdir(path):
       if version_exists(name):
         print('Skipping upload of %s because it already exists on GCS' % name)
         continue
-      check_call_and_log(cp_cmd + ['-r', path, 'gs://%s/' % BUCKET_NAME])
+      check_call_and_log(cp_cmd + gzip_args +
+                         ['-r', path, 'gs://%s/' % BUCKET_NAME])
+      # Re-set the cache header to remove the cache-control: no-transform hdr.
+      # gsutil has the bad habit of forcing it when using -z/-Z, which in turn
+      # breaks decompressive transcoding.
+      # As per https://cloud.google.com/storage/docs/transcoding:
+      # To automatically gzip and set the Content-Encoding metadata of files you
+      # upload, you can include the --gzip-local flag when using gcloud storage
+      # cp. This method sets Cache-Control:no-transform on the uploaded objects'
+      # metadata, so if you want the objects to be eligible for decompressive
+      # transcoding, you must edit the object metadata to remove no-transform.
+      check_call_and_log([
+          'gsutil', '-m', 'setmeta', '-r', '-h', cache_hdr,
+          'gs://%s/%s' % (BUCKET_NAME, name)
+      ])
     else:
       # /index.html or /service_worker.js{,.map}
       check_call_and_log(cp_cmd + [path, 'gs://%s/%s' % (BUCKET_NAME, name)])
