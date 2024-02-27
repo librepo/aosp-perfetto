@@ -96,7 +96,7 @@ export class LogPanel implements m.ClassComponent {
     const vis = globals.timeline.visibleWindowTime;
 
     const visibleLogSpan =
-        new HighPrecisionTimeSpan(firstVisibleLogTs, lastVisibleLogTs);
+        HighPrecisionTimeSpan.fromTime(firstVisibleLogTs, lastVisibleLogTs);
     const isStale = !vis.contains(visibleLogSpan);
     const offset = Math.min(this.visibleRowOffset, totalVisibleLogs);
     const visCount = Math.min(totalVisibleLogs - offset, this.visibleRowCount);

@@ -260,18 +260,6 @@ describe('HighPrecisionTimeSpan', () => {
     expect(span.end).toEqual(mkTime('20'));
   });
 
-  it('can be constructed from integer time', () => {
-    const span = new HPTimeInterval(Time.fromRaw(10n), Time.fromRaw(20n));
-    expect(span.start).toEqual(mkTime('10'));
-    expect(span.end).toEqual(mkTime('20'));
-  });
-
-  it('throws when start is later than end', () => {
-    expect(() => new HPTimeInterval(mkTime('0.1'), mkTime('0'))).toThrow();
-    expect(() => new HPTimeInterval(mkTime('1124.0001'), mkTime('1124')))
-      .toThrow();
-  });
-
   it('can calc duration', () => {
     let dur = mkSpan('10', '20').duration;
     expect(dur.base).toBe(10n);
@@ -318,12 +306,12 @@ describe('HighPrecisionTimeSpan', () => {
   it('checks if span intersects another span', () => {
     const x = mkSpan('10', '20');
 
-    expect(x.intersectsInterval(mkSpan('0', '10'))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan('5', '15'))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan('12', '18'))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan('15', '25'))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan('20', '30'))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan('5', '25'))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan('0', '10'))).toBeFalsy();
+    expect(x.intersectsSpan(mkSpan('5', '15'))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan('12', '18'))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan('15', '25'))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan('20', '30'))).toBeFalsy();
+    expect(x.intersectsSpan(mkSpan('5', '25'))).toBeTruthy();
   });
 
   it('checks intersection', () => {
@@ -335,5 +323,15 @@ describe('HighPrecisionTimeSpan', () => {
     expect(x.intersects(mkTime('15'), mkTime('25'))).toBeTruthy();
     expect(x.intersects(mkTime('20'), mkTime('30'))).toBeFalsy();
     expect(x.intersects(mkTime('5'), mkTime('25'))).toBeTruthy();
+  });
+
+  it('can have 0 duration', () => {
+    mkSpan('8', '8');
+  });
+
+  it('can have negative duration', () => {
+    mkSpan('8', '5');
+    // Note: Avoid testing spans with negative duration.
+    // They can exist, but we don't want to define how they should work.
   });
 });
