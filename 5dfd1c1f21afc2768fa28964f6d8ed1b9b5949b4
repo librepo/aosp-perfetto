@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00e129e2_228bdd6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-27T11:50:20Z",
+      "side": 1,
+      "message": "As discussed offline I\u0027d move this into base/ext and use a unique_ptr in TraceProcessor to avoid leaking the impl",
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2447196c_6de3426f",
