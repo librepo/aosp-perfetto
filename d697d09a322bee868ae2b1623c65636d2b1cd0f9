@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b821f8f5_1b9ac378",
+        "filename": "src/trace_processor/importers/proto/jit_tracker.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-27T13:59:44Z",
+      "side": 1,
+      "message": "The purpose of this comment is not clear (both why this is complicated and why it\u0027s not needed).",
+      "range": {
+        "startLine": 219,
+        "startChar": 38,
+        "endLine": 220,
+        "endChar": 72
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f7dc18a_e3246f4e",
+        "filename": "src/trace_processor/importers/proto/jit_tracker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-27T13:59:44Z",
+      "side": 1,
+      "message": "Sorry not clear to me why this is a virtual interface. Are we planning on adding more implementations? If so, please add a TODO explaining this.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c7d2bb4_4fdf2ba7",
+        "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1542,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-27T13:59:44Z",
+      "side": 1,
+      "message": "nit: ws",
+      "range": {
+        "startLine": 1542,
+        "startChar": 0,
+        "endLine": 1542,
+        "endChar": 10
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85e1c181_9f58fe1d",
+        "filename": "src/trace_processor/tables/jit_tables.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-27T13:59:44Z",
+      "side": 1,
+      "message": "I\u0027d call this `estimated_delete_ts` or similar. We might be able to be more accurate in the future with this.",
+      "range": {
+        "startLine": 52,
+        "startChar": 13,
+        "endLine": 52,
+        "endChar": 26
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed58c42f_60992d2d",
+        "filename": "src/trace_processor/tables/jit_tables.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-27T13:59:44Z",
+      "side": 1,
+      "message": "Please add descriptions.",
+      "range": {
+        "startLine": 80,
+        "startChar": 17,
+        "endLine": 82,
+        "endChar": 27
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
