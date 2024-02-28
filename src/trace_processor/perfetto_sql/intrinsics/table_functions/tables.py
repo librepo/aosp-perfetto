@@ -185,6 +185,25 @@ INTERVAL_INTERSECT_TABLE = Table(
         C("in_right_ids", CppOptional(CppString()), flags=ColumnFlag.HIDDEN),
         C("in_right_tses", CppOptional(CppString()), flags=ColumnFlag.HIDDEN),
         C("in_right_durs", CppOptional(CppString()), flags=ColumnFlag.HIDDEN),
+        ])
+
+DFS_BOUNDED_TABLE = Table(
+    python_module=__file__,
+    class_name="DfsBoundedTable",
+    sql_name="__intrinsic_dfs_bounded",
+    columns=[
+        C("root_node_id", CppUint32()),
+        C("node_id", CppUint32()),
+        C("parent_node_id", CppOptional(CppUint32())),
+        C("in_source_node_ids",
+          CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_dest_node_ids", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_root_start_node_ids", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
+        C("in_root_end_node_ids", CppOptional(CppUint32()),
+          flags=ColumnFlag.HIDDEN),
     ])
 
 # Keep this list sorted.
@@ -196,6 +215,7 @@ ALL_TABLES = [
     DESCENDANT_SLICE_BY_STACK_TABLE,
     DESCENDANT_SLICE_TABLE,
     DFS_TABLE,
+    DFS_BOUNDED_TABLE,
     DOMINATOR_TREE_TABLE,
     EXPERIMENTAL_ANNOTATED_CALLSTACK_TABLE,
     EXPERIMENTAL_COUNTER_DUR_TABLE,
