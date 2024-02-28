@@ -88,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "749bda7d_22fe49c8",
+        "filename": "src/base/scoped_mmap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T16:14:52Z",
+      "side": 1,
+      "message": "Good idea, will do.",
+      "parentUuid": "cf74aa5a_02ba0211",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 47
+      },
+      "revId": "35a9e9992f27ad3aaf5e062caa39970a22a914f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919b402f_086a1e3e",
@@ -172,6 +196,30 @@
       "side": 1,
       "message": "Ah, you\u0027re right. I took inspiration from TraceBlob, but it turns out that it has this bug as well.\n\nI added a reset() method, which is probably useful and got the move operator\u003d to call reset().",
       "parentUuid": "dac9a8aa_3ed4697b",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "35a9e9992f27ad3aaf5e062caa39970a22a914f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e2cf58d_af6801c8",
+        "filename": "src/base/scoped_mmap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T16:14:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eed08306_3a463f38",
       "range": {
         "startLine": 95,
         "startChar": 2,

@@ -206,6 +206,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d9c340_b5c77477",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T16:14:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3e427695_47e6b45a",
+      "range": {
+        "startLine": 27,
+        "startChar": 43,
+        "endLine": 27,
+        "endChar": 49
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5a6ea02_c9cb0d6e",
+        "filename": "include/perfetto/ext/base/read_mmap.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T16:14:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "098269ee_0ce22ba1",
+      "range": {
+        "startLine": 27,
+        "startChar": 17,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90c40b43_283a1717",
@@ -384,6 +432,30 @@
       "side": 1,
       "message": "I\u0027m afraid this does not work: I get ERROR_BAD_EXE_FORMAT if I load a random file",
       "parentUuid": "b0a2df1e_c1c9ebad",
+      "range": {
+        "startLine": 57,
+        "startChar": 43,
+        "endLine": 57,
+        "endChar": 56
+      },
+      "revId": "5dfd1c1f21afc2768fa28964f6d8ed1b9b5949b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eacd6e2_5fd7e870",
+        "filename": "src/base/read_mmap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T16:14:52Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d5de3b8_b8454f09",
       "range": {
         "startLine": 57,
         "startChar": 43,
