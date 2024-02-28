@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20969876_48925493",
+        "filename": "include/perfetto/ext/base/scoped_mmap.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T13:47:43Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "ced58ed4_2dfbcb51",
+      "range": {
+        "startLine": 36,
+        "startChar": 32,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "35a9e9992f27ad3aaf5e062caa39970a22a914f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf74aa5a_02ba0211",
@@ -87,6 +111,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "275c6af9_ee6a8738",
+        "filename": "src/base/scoped_mmap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T13:47:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919b402f_086a1e3e",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 44
+      },
+      "revId": "35a9e9992f27ad3aaf5e062caa39970a22a914f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dac9a8aa_3ed4697b",
@@ -100,6 +148,30 @@
       "writtenOn": "2024-02-27T23:59:36Z",
       "side": 1,
       "message": "I think this is incorrect because you\u0027ll never call munmap()/UnmapView on this.ptr.\nThis impl happens to work only when you std::move into an empty object\n\nI think this case will leak:\n\nauto foo \u003d ScopedMmap(\"file1\");\nfoo \u003d ScopedMmap(\"file2\");\n\nnobody will call munmap() of the file1 range\n\nThis is the reason why I took the habit of always implementing move operators as follows:\n\n1. actually implement the move ctor (i.e. move this logic here)\n2. implement the assignment operator as a self-destructor + placement new.\n\nIn my experience this is usually a more robust solution.\n\nYou can see examples of this all over the place e.g. circular_queue.h, ref_counted.h subprocess.cc etc",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 6
+      },
+      "revId": "35a9e9992f27ad3aaf5e062caa39970a22a914f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed08306_3a463f38",
+        "filename": "src/base/scoped_mmap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-28T13:47:43Z",
+      "side": 1,
+      "message": "Ah, you\u0027re right. I took inspiration from TraceBlob, but it turns out that it has this bug as well.\n\nI added a reset() method, which is probably useful and got the move operator\u003d to call reset().",
+      "parentUuid": "dac9a8aa_3ed4697b",
       "range": {
         "startLine": 95,
         "startChar": 2,
