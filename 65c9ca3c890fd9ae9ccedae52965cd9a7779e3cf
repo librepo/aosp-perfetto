@@ -16,6 +16,23 @@
       "message": "PTAL thanks!",
       "revId": "65c9ca3c890fd9ae9ccedae52965cd9a7779e3cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806a3d8c_972a1236",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-02-28T18:03:39Z",
+      "side": 1,
+      "message": "Oh! my mistake. I wonder why perfetto CI didn\u0027t run on my previous CL aosp/2980111",
+      "revId": "65c9ca3c890fd9ae9ccedae52965cd9a7779e3cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
