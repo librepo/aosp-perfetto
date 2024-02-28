@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e8ec8d8_c4d2466a",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T17:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bbb3261_2e046818",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 5
+      },
+      "revId": "e03eeaffd44776861a21ad038daa2f71b35dc7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ea6411a6_996467a9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-02-28T17:45:29Z",
       "side": 1,
       "message": "Maybe we can also mention table name if we have access to it here? Same below",
+      "range": {
+        "startLine": 163,
+        "startChar": 59,
+        "endLine": 163,
+        "endChar": 65
+      },
+      "revId": "e03eeaffd44776861a21ad038daa2f71b35dc7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5b25ac7_03aa2979",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T17:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6411a6_996467a9",
       "range": {
         "startLine": 163,
         "startChar": 59,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a153af40_8730b1e5",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T17:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "690c4d39_623ffc74",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 164,
+        "endChar": 5
+      },
+      "revId": "e03eeaffd44776861a21ad038daa2f71b35dc7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5f39ab5_1a594f62",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-02-28T17:45:29Z",
       "side": 1,
       "message": "Maybe inline it? I don\u0027t think we gain much from separating it",
+      "range": {
+        "startLine": 177,
+        "startChar": 9,
+        "endLine": 177,
+        "endChar": 42
+      },
+      "revId": "e03eeaffd44776861a21ad038daa2f71b35dc7dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "278ecce5_243ac507",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T17:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f39ab5_1a594f62",
       "range": {
         "startLine": 177,
         "startChar": 9,
