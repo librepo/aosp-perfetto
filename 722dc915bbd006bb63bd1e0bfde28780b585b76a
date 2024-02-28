@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43d18a97_1e1e2f44",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/casts.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T15:08:39Z",
+      "side": 1,
+      "message": "cast_int. int is far far too generic. Same below.",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "722dc915bbd006bb63bd1e0bfde28780b585b76a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
