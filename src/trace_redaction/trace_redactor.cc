@@ -186,9 +186,8 @@ base::Status TraceRedactor::Transform(
   for (auto packet_it = trace_decoder.packet(); packet_it; ++packet_it) {
     auto packet = packet_it->as_std_string();
 
-    for (const auto& transformer : transformers_) {
-      if (auto status = transformer->Transform(context, &packet);
-          !status.ok()) {
+    for (const auto& transform : transforms_) {
+      if (auto status = transform->Transform(context, &packet); !status.ok()) {
         return status;
       }
     }
