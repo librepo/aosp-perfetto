@@ -16,6 +16,24 @@
       "message": "The failing test reports \"Failed to boot completely. Device failed to boot. Error from device leasing attempt: Device did not finish on boot within\". Is this a global issue and it\u0027s just a matter of waiting and trying again later. It failed 2/2 times yesterday.",
       "revId": "fcc92091e1ef069bce86b634840d2e2433677f17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19aa835a_2a778625",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T16:45:14Z",
+      "side": 1,
+      "message": "Welcome to the wonderful world of flaky tests on Treehugger. Basically ~all of the time, you can ignore trace processor for trace redaction as Treehugger does not even test redaction code.",
+      "parentUuid": "6561bd86_3a9ef950",
+      "revId": "fcc92091e1ef069bce86b634840d2e2433677f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
