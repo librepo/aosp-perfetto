@@ -25,7 +25,6 @@
 #include "perfetto/base/task_runner.h"
 #include "perfetto/base/time.h"
 #include "perfetto/ext/base/file_utils.h"
-#include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/metatrace.h"
 #include "perfetto/ext/base/scoped_file.h"
 #include "perfetto/ext/base/string_splitter.h"
@@ -141,6 +140,7 @@ ProcessStatsDataSource::ProcessStatsDataSource(
   dump_all_procs_on_start_ = cfg.scan_all_processes_on_start();
   resolve_process_fds_ = cfg.resolve_process_fds();
   scan_smaps_rollup_ = cfg.scan_smaps_rollup();
+  record_process_age_ = cfg.record_process_age();
 
   enable_on_demand_dumps_ = true;
   for (auto quirk = cfg.quirks(); quirk; ++quirk) {
@@ -193,7 +193,9 @@ void ProcessStatsDataSource::WriteAllProcesses() {
   base::FlatSet<int32_t> pids;
   while (int32_t pid = ReadNextNumericDir(*proc_dir)) {
     std::string pid_status = ReadProcPidFile(pid, "status");
-    bool namespaced_process = WriteProcess(pid, pid_status);
+    bool namespaced_process =
+        WriteProcess(pid, pid_status,
+                     record_process_age_ ? ReadProcPidFile(pid, "stat") : "");
 
     base::StackString<128> task_path("/proc/%d/task", pid);
     base::ScopedDir task_dir(opendir(task_path.c_str()));
@@ -305,7 +307,8 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
     // We need to read the status file if |pid| is non-main thread.
     const std::string& proc_status_tgid =
         (tgid == tid ? proc_status : ReadProcPidFile(tgid, "status"));
-    WriteProcess(tgid, proc_status_tgid);
+    WriteProcess(tgid, proc_status_tgid,
+                 record_process_age_ ? ReadProcPidFile(pid, "stat") : "");
   }
   if (pid != tgid) {
     PERFETTO_DCHECK(!seen_pids_.count(pid));
@@ -315,7 +318,8 @@ void ProcessStatsDataSource::WriteProcessOrThread(int32_t pid) {
 
 // Returns true if the process is within a PID namespace.
 bool ProcessStatsDataSource::WriteProcess(int32_t pid,
-                                          const std::string& proc_status) {
+                                          const std::string& proc_status,
+                                          const std::string& proc_stat) {
   PERFETTO_DCHECK(ToInt32(ProcStatusEntry(proc_status, "Pid:")) == pid);
 
   // pid might've been reused for a non-main thread before our procfs read
@@ -336,15 +340,32 @@ bool ProcessStatsDataSource::WriteProcess(int32_t pid,
       // Some kernels can miss the NUL terminator due to a bug. b/147438623.
       cmdline.push_back('\0');
     }
-    for (base::StringSplitter ss(&cmdline[0], cmdline.size(), '\0');
+    for (base::StringSplitter ss(cmdline.data(), cmdline.size(), '\0');
          ss.Next();) {
       proc->add_cmdline(ss.cur_token());
     }
   } else {
     // Nothing in cmdline so use the thread name instead (which is == "comm").
-    proc->add_cmdline(ProcStatusEntry(proc_status, "Name:").c_str());
+    proc->add_cmdline(ProcStatusEntry(proc_status, "Name:"));
   }
   seen_pids_.insert({pid, pid});
+
+  // TODO: extract into fn
+  if (!proc_stat.empty() && record_process_age_) {
+    uint64_t starttime = 0;
+    if (sscanf(
+            proc_stat.c_str(),
+            "%*d %*s %*c %*d %*d %*d %*d %*d %*u %*lu "           // last=(10)
+            "%*lu %*lu %*lu %*lu %*lu %*ld %*ld %*ld %*ld %*ld "  // last=(20)
+            "%*ld %" SCNu64 "",
+            &starttime) == 1) {
+      int64_t tickrate = sysconf(_SC_CLK_TCK);  // TODO: err check
+      uint64_t boot_ns =
+          starttime * (1'000'000'000ULL / static_cast<uint64_t>(tickrate));
+      PERFETTO_LOG("starttime: %lu, tickrate: %ld, boot_ns: %lu", starttime,
+                   tickrate, boot_ns);
+    }
+  }
   return namespaced;
 }
 
@@ -371,7 +392,7 @@ void ProcessStatsDataSource::WriteDetailedThread(
 
   if (record_thread_names_) {
     std::string thread_name = ProcStatusEntry(proc_status, "Name:");
-    thread->set_name(thread_name.c_str());
+    thread->set_name(thread_name);
   }
   seen_pids_.insert({tid, tgid});
 }

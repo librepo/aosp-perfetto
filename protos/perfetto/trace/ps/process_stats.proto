@@ -30,13 +30,11 @@ message ProcessStats {
   message Thread {
     optional int32 tid = 1;
 
-    // DEPRECATED cpu_freq_indices
+    // cpu_freq_indices
     reserved 2;
-
-    // DEPRECATED cpu_freq_ticks
+    // cpu_freq_ticks
     reserved 3;
-
-    // DEPRECATED cpu_freq_full
+    // cpu_freq_full
     reserved 4;
   }
 
@@ -47,6 +45,8 @@ message ProcessStats {
 
   message Process {
     optional int32 pid = 1;
+
+    repeated Thread threads = 11;
 
     // See /proc/[pid]/status in `man 5 proc` for a description of these fields.
     optional uint64 vm_size_kb = 2;
@@ -61,8 +61,6 @@ message ProcessStats {
     // the trace processor.
 
     optional int64 oom_score_adj = 10;
-
-    repeated Thread threads = 11;
 
     // The peak resident set size is resettable in newer Posix kernels.
     // This field specifies if reset is supported and if the writer had reset
@@ -83,6 +81,8 @@ message ProcessStats {
     optional uint64 smr_pss_anon_kb = 18;
     optional uint64 smr_pss_file_kb = 19;
     optional uint64 smr_pss_shmem_kb = 20;
+
+    // TODO: process age
   }
   repeated Process processes = 1;
 
