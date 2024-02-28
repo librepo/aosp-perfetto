@@ -140,6 +140,13 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
     row.irq_context = CommonFlagsToIrqContext(*common_flags);
   }
 
+  if (waker_utid.has_value() && HasPreviousRowNumbersForUtid(*waker_utid)) {
+    row.waker_id =
+        RowNumToRef(prev_row_numbers_for_thread_[*waker_utid]->last_row)
+            .id()
+            .value;
+  }
+
   auto row_num = storage_->mutable_thread_state_table()->Insert(row).row_number;
 
   if (utid >= prev_row_numbers_for_thread_.size()) {
