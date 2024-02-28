@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "93041147_fbc06e11",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-28T15:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce07005_b514f092",
+      "range": {
+        "startLine": 60,
+        "startChar": 8,
+        "endLine": 60,
+        "endChar": 29
+      },
+      "revId": "12c57f3362754edfb95f2be989566bb255b18d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e99d485_960efb26",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddf8a6a4_734c17aa",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 699,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-28T15:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e99d485_960efb26",
+      "range": {
+        "startLine": 683,
+        "startChar": 0,
+        "endLine": 699,
+        "endChar": 0
+      },
+      "revId": "12c57f3362754edfb95f2be989566bb255b18d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81a8f462_88eb8484",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-28T14:17:11Z",
       "side": 1,
       "message": "`AndroidGkiVersion`",
+      "range": {
+        "startLine": 710,
+        "startChar": 4,
+        "endLine": 710,
+        "endChar": 8
+      },
+      "revId": "12c57f3362754edfb95f2be989566bb255b18d54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8165bb_61b759f2",
+        "filename": "src/traced/probes/ftrace/ftrace_controller.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-28T15:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a8f462_88eb8484",
       "range": {
         "startLine": 710,
         "startChar": 4,
