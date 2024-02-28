@@ -186,7 +186,7 @@ base::Status TraceRedactor::Transform(
   for (auto packet_it = trace_decoder.packet(); packet_it; ++packet_it) {
     auto packet = packet_it->as_std_string();
 
-    for (const auto& transformer : transformers_) {
+    for (const auto& transform : transforms_) {
       // If the packet has been cleared, it means a tranformation has removed it
       // from the trace. Stop processing it. This saves transforms from having
       // to check and handle empty packets.
@@ -194,8 +194,7 @@ base::Status TraceRedactor::Transform(
         break;
       }
 
-      if (auto status = transformer->Transform(context, &packet);
-          !status.ok()) {
+      if (auto status = transform->Transform(context, &packet); !status.ok()) {
         return status;
       }
     }

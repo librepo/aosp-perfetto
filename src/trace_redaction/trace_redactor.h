@@ -49,8 +49,8 @@ class TraceRedactor {
     return &builders_;
   }
 
-  std::vector<std::unique_ptr<TransformPrimitive>>* transformers() {
-    return &transformers_;
+  std::vector<std::unique_ptr<TransformPrimitive>>* transforms() {
+    return &transforms_;
   }
 
  private:
@@ -88,7 +88,7 @@ class TraceRedactor {
 
   std::vector<std::unique_ptr<CollectPrimitive>> collectors_;
   std::vector<std::unique_ptr<BuildPrimitive>> builders_;
-  std::vector<std::unique_ptr<TransformPrimitive>> transformers_;
+  std::vector<std::unique_ptr<TransformPrimitive>> transforms_;
 };
 
 }  // namespace perfetto::trace_redaction
