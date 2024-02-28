@@ -34,6 +34,23 @@
       "parentUuid": "6561bd86_3a9ef950",
       "revId": "fcc92091e1ef069bce86b634840d2e2433677f17",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33182f7e_dcb5f85f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T16:51:03Z",
+      "side": 1,
+      "message": "Note that the CI is failing on this CL as well separately: https://ci.perfetto.dev/#!/logs/20240227234231--cls-2973912-5--linux-gcc7-x86_64-release",
+      "revId": "fcc92091e1ef069bce86b634840d2e2433677f17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
