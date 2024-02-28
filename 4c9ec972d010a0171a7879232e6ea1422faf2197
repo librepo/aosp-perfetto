@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26740b18_f49da343",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-28T00:09:09Z",
+      "side": 1,
+      "message": "I think here you can just take a base::ScopedMmap, without the wrapping unique_ptr, as this signature doesn\u0027t require knowing the type. Maybe a bit more flexible to use, as you don\u0027t force the caller to put itself in a unique_ptr, and the unique_ptr remains an internal implementation detail\n```suggestion\n  static TraceBlob FromMmap(base::ScopedMmap);\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e554b73a_08d807a6",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-28T00:09:09Z",
+      "side": 1,
+      "message": "add a comment that kMmapedDeprecated refers to an older implementation that predates the base::ScopedMmaped. When using mapping_, ownership is kNull\n\notherwise this code becomes very hard to read without knowing the  evolution of the history of this file",
+      "range": {
+        "startLine": 75,
+        "startChar": 46,
+        "endLine": 75,
+        "endChar": 63
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4e435c7_c5522fb5",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-28T00:09:09Z",
+      "side": 1,
+      "message": "can the ctor stay inline? constructing an empty unique_ptr of fwd-declared size shouln\u0027t require the full header of ScopedMmap because is just initializing with a null pointer.",
+      "range": {
+        "startLine": 77,
+        "startChar": 60,
+        "endLine": 77,
+        "endChar": 61
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c8d09af_cdf3018c",
+        "filename": "src/trace_processor/read_trace_internal.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-28T00:09:09Z",
+      "side": 1,
+      "message": "rather than having to keep in sync the defines, can we define #PERFETTO_HAS_MMAP() in base/scoped_mmap.h and use that here?",
+      "range": {
+        "startLine": 79,
+        "startChar": 4,
+        "endLine": 82,
+        "endChar": 39
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5f6fcc_66cfd354",
+        "filename": "src/trace_processor/trace_blob.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-28T00:09:09Z",
+      "side": 1,
+      "message": "rather than keeping this logic around, could we add a ScopedMmap::InheritMappedRange which keeps a null file_/map_, but still takes care of the unmap logic? We could avoid maintaining this deprecated implementation in here and the overall code would be cleaner imho",
+      "range": {
+        "startLine": 77,
+        "startChar": 30,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
