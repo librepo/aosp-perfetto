@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e2bb864_9b561f31",
+        "filename": "include/perfetto/ext/protozero/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T11:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ac997a3_d97169bd",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 29
+      },
+      "revId": "dd5b93a731e4234c0f928f81a9b3c6404cb4af51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7145b7bd_d5112241",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-02-27T23:32:54Z",
       "side": 1,
       "message": "you need deps +\u003d gn/default_deps\nalso technically this requires a public_deps on ../ (include/perfetto/ext/base) because the paged_memory header includes ext/base header",
+      "revId": "dd5b93a731e4234c0f928f81a9b3c6404cb4af51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dc7f0b0_e9009557",
+        "filename": "include/perfetto/ext/protozero/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-28T11:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7145b7bd_d5112241",
       "revId": "dd5b93a731e4234c0f928f81a9b3c6404cb4af51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
