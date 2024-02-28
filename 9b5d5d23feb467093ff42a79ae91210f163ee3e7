@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "0320c81d_6d5fffa3",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-02-28T15:24:13Z",
+      "side": 1,
+      "message": "```\n    * ftrace: added drain_buffer_percent option to read kernel ring buffer\n      based on occupancy in addition to existing periodic reads. Requires Linux\n      kernel v6.1+.\n    * ftrace: changed default kernel per-cpu ring buffer sizes if a config\n      doesn\u0027t request an explicit size via buffer_size_kb. Added\n      buffer_size_lower_bound option that lets the service choose a bigger ring\n      buffer size than requested.\n```",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "9b5d5d23feb467093ff42a79ae91210f163ee3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "387b1ff5_b616a19f",
         "filename": "CHANGELOG",
         "patchSetId": 1
