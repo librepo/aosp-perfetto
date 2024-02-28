@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2543275_50f52aee",
+        "filename": "protos/perfetto/config/ftrace/ftrace_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-02-28T00:15:29Z",
+      "side": 1,
+      "message": "smart! I like this",
+      "range": {
+        "startLine": 227,
+        "startChar": 0,
+        "endLine": 227,
+        "endChar": 44
+      },
+      "revId": "e541a33842b54c8729344ac4efb1f82d88d05117",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
