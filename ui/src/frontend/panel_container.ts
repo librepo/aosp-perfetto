@@ -18,7 +18,6 @@ import {Trash} from '../base/disposable';
 import {findRef, getScrollbarWidth} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
 import {SimpleResizeObserver} from '../base/resize_observer';
-import {time} from '../base/time';
 import {
   debugNow,
   perfDebug,
@@ -28,7 +27,6 @@ import {
   runningStatStr,
 } from '../core/perf';
 import {raf} from '../core/raf_scheduler';
-import {SliceRect} from '../public';
 
 import {
   SELECTION_STROKE_COLOR,
@@ -41,38 +39,11 @@ import {
 } from './flow_events_renderer';
 import {globals} from './globals';
 import {PanelSize} from './panel';
+import {Panel, PanelContainerAttrs, PanelOrGroup} from './panel_container_common';
 
 // If the panel container scrolls, the backing canvas height is
 // SCROLLING_CANVAS_OVERDRAW_FACTOR * parent container height.
 const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
-
-export interface Panel {
-  kind: 'panel';
-  mithril: m.Children;
-  selectable: boolean;
-  key: string;
-  trackKey?: string;
-  trackGroupId?: string;
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void;
-  getSliceRect?(tStart: time, tDur: time, depth: number): SliceRect|undefined;
-}
-
-export interface PanelGroup {
-  kind: 'group';
-  collapsed: boolean;
-  header: Panel;
-  childTracks: Panel[];
-  trackGroupId: string;
-}
-
-export type PanelOrGroup = Panel|PanelGroup;
-
-export interface Attrs {
-  panels: PanelOrGroup[];
-  doesScroll: boolean;
-  kind: 'TRACKS'|'OVERVIEW';
-  className?: string;
-}
 
 interface PanelInfo {
   id: string;  // Can be == '' for singleton panels.
@@ -83,7 +54,7 @@ interface PanelInfo {
   y: number;
 }
 
-export class PanelContainer implements m.ClassComponent<Attrs>,
+export class PanelContainer implements m.ClassComponent<PanelContainerAttrs>,
                                        PerfStatsSource {
   // These values are updated with proper values in oncreate.
   private parentWidth = 0;
@@ -108,7 +79,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
   // Attrs received in the most recent mithril redraw. We receive a new vnode
   // with new attrs on every redraw, and we cache it here so that resize
   // listeners and canvas redraw callbacks can access it.
-  private attrs: Attrs;
+  private attrs: PanelContainerAttrs;
 
   private ctx?: CanvasRenderingContext2D;
 
@@ -189,7 +160,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     globals.timeline.selectArea(area.start, area.end, tracks);
   }
 
-  constructor(vnode: m.CVnode<Attrs>) {
+  constructor(vnode: m.CVnode<PanelContainerAttrs>) {
     this.attrs = vnode.attrs;
     this.flowEventsRenderer = new FlowEventsRenderer();
     this.trash = new Trash();
@@ -206,7 +177,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     });
   }
 
-  oncreate({dom}: m.CVnodeDOM<Attrs>) {
+  oncreate({dom}: m.CVnodeDOM<PanelContainerAttrs>) {
     // Save the canvas context in the state.
     const canvas = findRef(dom, this.OVERLAY_CANVAS_REF) as HTMLCanvasElement;
     const ctx = canvas.getContext('2d');
@@ -277,7 +248,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     return this.renderPanel(node, assertExists(node.key));
   }
 
-  view({attrs}: m.CVnode<Attrs>) {
+  view({attrs}: m.CVnode<PanelContainerAttrs>) {
     this.attrs = attrs;
     this.panelByKey.clear();
     const children = attrs.panels.map(
@@ -293,7 +264,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
     );
   }
 
-  onupdate({dom}: m.CVnodeDOM<Attrs>) {
+  onupdate({dom}: m.CVnodeDOM<PanelContainerAttrs>) {
     const totalPanelHeightChanged = this.readPanelHeightsFromDom(dom);
     const parentSizeChanged = this.readParentSizeFromDom(dom);
     const canvasSizeShouldChange =

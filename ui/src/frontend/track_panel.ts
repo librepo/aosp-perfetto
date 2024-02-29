@@ -28,7 +28,6 @@ import {SELECTION_FILL_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
 import {PanelSize} from './panel';
-import {Panel} from './panel_container';
 import {verticalScrollToTrack} from './scroll_helper';
 import {
   drawVerticalLineAtTime,
@@ -36,6 +35,7 @@ import {
 import {classNames} from '../base/classnames';
 import {Button} from '../widgets/button';
 import {Popup} from '../widgets/popup';
+import {Panel} from './panel_container_common';
 
 function getTitleSize(title: string): string|undefined {
   const length = title.length;
@@ -412,6 +412,9 @@ interface TrackPanelAttrs {
 export class TrackPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = true;
+  get height() {
+    return this.attrs.trackFSM?.track.getHeight() ?? 40;
+  }
 
   constructor(private readonly attrs: TrackPanelAttrs) {}
 
@@ -483,6 +486,9 @@ export class TrackPanel implements Panel {
     const track = this.attrs.trackFSM;
 
     ctx.translate(TRACK_SHELL_WIDTH, 0);
+    ctx.beginPath();
+    ctx.rect(0, 0, size.width - TRACK_SHELL_WIDTH, size.height);
+    ctx.clip();
     if (track !== undefined) {
       const trackSize = {...size, width: size.width - TRACK_SHELL_WIDTH};
       if (!track.getError()) {

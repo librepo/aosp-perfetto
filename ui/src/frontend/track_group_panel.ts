@@ -24,18 +24,16 @@ import {TrackCacheEntry} from '../common/track_cache';
 import {TrackTags} from '../public';
 
 import {
-  COLLAPSED_BACKGROUND,
-  EXPANDED_BACKGROUND,
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
 import {PanelSize} from './panel';
-import {Panel} from './panel_container';
 import {CrashButton, renderChips, TrackContent} from './track_panel';
 import {
   drawVerticalLineAtTime,
 } from './vertical_line_helper';
+import {Panel} from './panel_container_common';
 
 interface Attrs {
   trackGroupId: string;
@@ -52,6 +50,10 @@ export class TrackGroupPanel implements Panel {
   readonly selectable = true;
   readonly key: string;
   readonly trackGroupId: string;
+
+  get height() {
+    return Math.max(this.attrs.trackFSM?.track.getHeight() ?? 0, 40);
+  }
 
   constructor(private attrs: Attrs) {
     this.trackGroupId = attrs.trackGroupId;
@@ -187,8 +189,8 @@ export class TrackGroupPanel implements Panel {
       trackFSM: track,
     } = this.attrs;
 
-    ctx.fillStyle = collapsed ? COLLAPSED_BACKGROUND : EXPANDED_BACKGROUND;
-    ctx.fillRect(0, 0, size.width, size.height);
+    // ctx.fillStyle = collapsed ? COLLAPSED_BACKGROUND : EXPANDED_BACKGROUND;
+    // ctx.fillRect(0, 0, size.width, size.height);
 
     if (!collapsed) return;
 
@@ -201,6 +203,9 @@ export class TrackGroupPanel implements Panel {
 
     ctx.save();
     ctx.translate(TRACK_SHELL_WIDTH, 0);
+    ctx.beginPath();
+    ctx.rect(0, 0, size.width - TRACK_SHELL_WIDTH, size.height);
+    ctx.clip();
     if (track) {
       const trackSize = {...size, width: size.width - TRACK_SHELL_WIDTH};
       if (!track.getError()) {

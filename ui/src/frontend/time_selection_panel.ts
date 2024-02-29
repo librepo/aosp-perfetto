@@ -36,8 +36,8 @@ import {
   timeScaleForVisibleWindow,
 } from './gridline_helper';
 import {PanelSize} from './panel';
-import {Panel} from './panel_container';
 import {renderDuration} from './widgets/duration';
+import {Panel} from './panel_container_common';
 
 export interface BBox {
   x: number;
@@ -135,6 +135,7 @@ export class TimeSelectionPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly height = 10;
 
   constructor(readonly key: string) {}
 
