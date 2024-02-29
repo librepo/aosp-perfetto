@@ -96,6 +96,30 @@
       },
       "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c91979ce_a6131f57",
+        "filename": "src/trace_processor/types/machine_tracker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-02-29T10:11:24Z",
+      "side": 1,
+      "message": "This is called in ProtoTraceReader, which is in the minimal target, while additional modules is in the full target. This leads to a circular dependency in build time.\n\nMaybe we can use factory to solve problem:\n1. RegisterDefaultModuleFactories() and RegisterAdditionalModuleFactories() both register factories to the global registry.\n   Or even a more crazy idea, use __attribute__((constructor)) for the modules to self-register to the registry (but we won\u0027t be able to control the relative orders).\n2. There is no distinction between RegsiterDefaultModules() and RegisterAdditionalModules(), only RegisterModules().\n3. We will need to take care of track_module and ftrace_module separately. This is TBD.",
+      "parentUuid": "82b6c7b1_f04a611a",
+      "range": {
+        "startLine": 112,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
