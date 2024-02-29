@@ -95,6 +95,14 @@ namespace {
 using protozero::ConstBytes;
 using protozero::ProtoDecoder;
 
+enum rpm_status {
+  RPM_INVALID = -1,
+  RPM_ACTIVE = 0,
+  RPM_RESUMING,
+  RPM_SUSPENDED,
+  RPM_SUSPENDING,
+};
+
 struct FtraceEventAndFieldId {
   uint32_t event_id;
   uint32_t field_id;
@@ -326,7 +334,11 @@ FtraceParser::FtraceParser(TraceProcessorContext* context)
       bytes_read_id_end_(context_->storage->InternString("bytes_read_end")),
       android_fs_category_id_(context_->storage->InternString("android_fs")),
       android_fs_data_read_id_(
-          context_->storage->InternString("android_fs_data_read")) {
+          context_->storage->InternString("android_fs_data_read")),
+      runtime_status_invalid(context->storage->InternString("Invalid State")),
+      runtime_status_active(context->storage->InternString("Active")),
+      runtime_status_suspending(context->storage->InternString("Suspending")),
+      runtime_status_resuming(context->storage->InternString("Resuming")) {
   // Build the lookup table for the strings inside ftrace events (e.g. the
   // name of ftrace event fields and the names of their args).
   for (size_t i = 0; i < GetDescriptorsSize(); i++) {
@@ -1097,6 +1109,10 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kGpuWorkPeriodFieldNumber: {
         gpu_work_period_tracker_.ParseGpuWorkPeriodEvent(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kRpmStatusFieldNumber: {
+        ParseRpmStatus(ts, fld_bytes);
         break;
       }
       default:
@@ -3198,6 +3214,35 @@ void FtraceParser::ParseAndroidFsDatareadEnd(int64_t ts, ConstBytes data) {
                                args_inserter);
   // Erase the entry from the map.
   inode_offset_thread_map_.Erase(key);
+}
+
+void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
+  static std::unordered_map<int, StringId> rpm_status_label = {
+          {RPM_INVALID, runtime_status_invalid},
+          {RPM_SUSPENDING, runtime_status_suspending},
+          {RPM_RESUMING, runtime_status_resuming},
+          {RPM_ACTIVE, runtime_status_active}
+  };
+        
+  protos::pbzero::RpmStatusFtraceEvent::Decoder rpm_event(blob.data, blob.size);
+  std::string linux_device_name = rpm_event.name().ToStdString();
+  int rpm_status_update = rpm_event.status();
+  base::StackString<32> linux_device_track_label("%s", device_name.c_str());
+  StringId linux_device_track_stringid =
+    context_->storage->InternString(device_track_label.string_view());
+  TrackId track_id = context_->track_tracker->InternLinuxDeviceTrack(linux_device_track_stringid);
+ 
+  if (rpm_slice_in_progress.find(linux_device_name) != rpm_slice_in_progress.end()) {
+    context_->slice_tracker->End(ts, track_id);
+  }
+
+  if (rpm_status == RPM_SUSPENDED) {
+    rpm_slice_in_progress.erase(device_name);
+    return;
+  }
+  
+  context_->slice_tracker->Begin(ts, track_id, kNullStringId, rpm_status_label[rpm_status]);
+  rpm_slice_in_progress.insert(device_name); 
 }
 
 StringId FtraceParser::InternedKernelSymbolOrFallback(

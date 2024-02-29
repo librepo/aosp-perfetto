@@ -293,6 +293,7 @@ class FtraceParser {
   void ParseAndroidFsDatareadStart(int64_t ts,
                                    uint32_t pid,
                                    protozero::ConstBytes);
+  void ParseRpmStatus(int64_t ts, protozero::ConstBytes blob);
 
   TraceProcessorContext* context_;
   RssStatTracker rss_stat_tracker_;
@@ -382,6 +383,10 @@ class FtraceParser {
   const StringId bytes_read_id_end_;
   const StringId android_fs_category_id_;
   const StringId android_fs_data_read_id_;
+  const StringId runtime_status_invalid;
+  const StringId runtime_status_active;
+  const StringId runtime_status_suspending;
+  const StringId runtime_status_resuming;
   std::vector<StringId> syscall_arg_name_ids_;
 
   struct FtraceMessageStrings {
@@ -444,6 +449,10 @@ class FtraceParser {
   // putting them in the metadata multiple times (the ftrace data sources
   // re-emits begin stats on every flush).
   std::unordered_set<uint32_t> seen_errors_for_sequence_id_;
+
+  // Keeps track of Linux devices which have a runtime power status slice
+  // in progress.
+  std::unordered_set<std::string> rpm_slice_in_progress;
 
   struct PairHash {
     std::size_t operator()(const std::pair<uint64_t, int64_t>& p) const {

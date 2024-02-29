@@ -329,6 +329,29 @@ ENERGY_COUNTER_TRACK_TABLE = Table(
             'ordinal': 'ordinal of energy consumer'
         }))
 
+LINUX_DEVICE_TRACK_TABLE = Table(
+    python_module=__file__,
+    class_name='LinuxDeviceTrackTable',
+    sql_name='linux_device_track',
+    columns=[
+        C('linux_device_name', CppString()),
+    ],
+    parent=TRACK_TABLE,
+    tabledoc=TableDoc(
+        doc='''
+          Tracks containing slice data corresponding to runtime power state
+          transitions associated with Linux devices (where a Linux device is
+          anything managed by a Linux driver)
+        ''',
+        group='Tracks',
+        columns={
+            'linux_device_name':
+               '''
+                 Linux device name as recognized by the linux kernel running on the
+                 system
+               '''
+        }))
+
 UID_COUNTER_TRACK_TABLE = Table(
     python_module=__file__,
     class_name='UidCounterTrackTable',
@@ -365,6 +388,7 @@ ALL_TABLES = [
     GPU_COUNTER_TRACK_TABLE,
     GPU_TRACK_TABLE,
     GPU_WORK_PERIOD_TRACK_TABLE,
+    LINUX_DEVICE_TRACK_TABLE,
     IRQ_COUNTER_TRACK_TABLE,
     PERF_COUNTER_TRACK_TABLE,
     PROCESS_COUNTER_TRACK_TABLE,
