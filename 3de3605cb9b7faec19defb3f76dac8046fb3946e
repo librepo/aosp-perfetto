@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fde35081_5651fd05",
+        "filename": "src/trace_processor/tables/sched_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T12:50:51Z",
+      "side": 1,
+      "message": "CppOptional(CppSelfId())",
+      "range": {
+        "startLine": 123,
+        "startChar": 22,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "3de3605cb9b7faec19defb3f76dac8046fb3946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
