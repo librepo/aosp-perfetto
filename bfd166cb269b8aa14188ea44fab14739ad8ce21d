@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f1d149c_ed51bfa8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T15:48:13Z",
+      "side": 1,
+      "message": "LGTM % nits",
+      "revId": "bfd166cb269b8aa14188ea44fab14739ad8ce21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e89228a1_13f5d3db",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/utilization/process.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T15:48:13Z",
+      "side": 1,
+      "message": "Paying for the cost of creating the system tables when you don\u0027t need them seems wrong. Please split this out the macros into a separate module.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 49
+      },
+      "revId": "bfd166cb269b8aa14188ea44fab14739ad8ce21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8a97382_a1d8b54a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/utilization/system.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T15:48:13Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be cast as the caller has already assured you that the two parameters are ints. YOu should do any casting on the caller side.",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "bfd166cb269b8aa14188ea44fab14739ad8ce21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0e4d841_d0d8824f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/utilization/system.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T15:48:13Z",
+      "side": 1,
+      "message": "Some commentary about this function would be helpful.",
+      "range": {
+        "startLine": 23,
+        "startChar": 36,
+        "endLine": 28,
+        "endChar": 62
+      },
+      "revId": "bfd166cb269b8aa14188ea44fab14739ad8ce21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "425b6163_ef60b304",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/utilization/system.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T15:48:13Z",
+      "side": 1,
+      "message": "Why not call it _interval_intersect at this point?",
+      "range": {
+        "startLine": 43,
+        "startChar": 22,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "bfd166cb269b8aa14188ea44fab14739ad8ce21d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
