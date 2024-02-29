@@ -14,6 +14,16 @@
 
 import("../../gn/test.gni")
 
+executable("trace_redaction_shell") {
+  sources = [ "shell.cc" ]
+  deps = [
+    ":trace_redaction",
+    "../../gn:default_deps",
+    "../../include/perfetto/base",
+    "../../include/perfetto/ext/base",
+  ]
+}
+
 source_set("trace_redaction") {
   sources = [
     "find_package_uid.cc",
