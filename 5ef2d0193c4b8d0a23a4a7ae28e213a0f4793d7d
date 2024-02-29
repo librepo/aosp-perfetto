@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44131844_7dfec4aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3278133
+      },
+      "writtenOn": "2024-02-29T11:07:44Z",
+      "side": 1,
+      "message": "Because this change has been merged, votes may not be decreased.",
+      "revId": "5ef2d0193c4b8d0a23a4a7ae28e213a0f4793d7d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
