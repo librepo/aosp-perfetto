@@ -46,7 +46,8 @@ class MaliGpuEventTracker {
   void ParseMaliKcpuFenceWaitStart(int64_t timestamp, TrackId track_id);
   void ParseMaliKcpuFenceWaitEnd(int64_t timestamp, TrackId track_id);
   void ParseMaliKcpuCqsSet(int64_t timestamp, TrackId track_id);
-  void ParseMaliKcpuCqsWaitStart(int64_t timestamp, TrackId track_id);
+  PERFETTO_NORETURN void ParseMaliKcpuCqsWaitStart(int64_t timestamp,
+                                                   TrackId track_id);
   void ParseMaliKcpuCqsWaitEnd(int64_t timestamp, TrackId track_id);
   void ParseMaliCSFInterruptStart(int64_t timestamp,
                                   TrackId track_id,
