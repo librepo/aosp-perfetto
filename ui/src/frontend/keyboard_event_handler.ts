@@ -16,12 +16,9 @@ import {Actions} from '../common/actions';
 import {Area} from '../common/state';
 
 import {Flow, globals} from './globals';
-import {
-  focusHorizontalRange,
-  verticalScrollToTrack,
-} from './scroll_helper';
+import {focusHorizontalRange, verticalScrollToTrack} from './scroll_helper';
 
-type Direction = 'Forward'|'Backward';
+type Direction = 'Forward' | 'Backward';
 
 // Handles all key events than are not handled by the
 // pan and zoom handler. Returns true if the event was handled.
@@ -52,8 +49,8 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
     if (selection !== null && selection.kind === 'AREA') {
       const area = globals.state.areas[selection.areaId];
       const coversEntireTimeRange =
-          globals.state.traceTime.start === area.start &&
-          globals.state.traceTime.end === area.end;
+        globals.state.traceTime.start === area.start &&
+        globals.state.traceTime.end === area.end;
       if (!coversEntireTimeRange) {
         // If the current selection is an area which does not cover the entire
         // time range, preserve the list of selected tracks and expand the time
@@ -69,13 +66,15 @@ export function handleKey(e: KeyboardEvent, down: boolean): boolean {
       tracksToSelect = Object.keys(globals.state.tracks);
     }
     const {start, end} = globals.state.traceTime;
-    globals.dispatch(Actions.selectArea({
-      area: {
-        start,
-        end,
-        tracks: tracksToSelect,
-      },
-    }));
+    globals.dispatch(
+      Actions.selectArea({
+        area: {
+          start,
+          end,
+          tracks: tracksToSelect,
+        },
+      }),
+    );
     e.preventDefault();
     return true;
   }
@@ -128,8 +127,10 @@ function findAnotherFlowExcept(boundFlows: Flow[], flowId: number): number {
 
 // Change focus to the next flow event (matching the direction)
 function focusOtherFlow(direction: Direction) {
-  if (!globals.state.currentSelection ||
-      globals.state.currentSelection.kind !== 'CHROME_SLICE') {
+  if (
+    !globals.state.currentSelection ||
+    globals.state.currentSelection.kind !== 'CHROME_SLICE'
+  ) {
     return;
   }
   const sliceId = globals.state.currentSelection.id;
@@ -138,31 +139,40 @@ function focusOtherFlow(direction: Direction) {
   }
 
   const boundFlows = globals.connectedFlows.filter(
-    (flow) => flow.begin.sliceId === sliceId && direction === 'Forward' ||
-          flow.end.sliceId === sliceId && direction === 'Backward');
+    (flow) =>
+      (flow.begin.sliceId === sliceId && direction === 'Forward') ||
+      (flow.end.sliceId === sliceId && direction === 'Backward'),
+  );
 
   if (direction === 'Backward') {
-    const nextFlowId =
-        findAnotherFlowExcept(boundFlows, globals.state.focusedFlowIdLeft);
+    const nextFlowId = findAnotherFlowExcept(
+      boundFlows,
+      globals.state.focusedFlowIdLeft,
+    );
     globals.dispatch(Actions.setHighlightedFlowLeftId({flowId: nextFlowId}));
   } else {
-    const nextFlowId =
-        findAnotherFlowExcept(boundFlows, globals.state.focusedFlowIdRight);
+    const nextFlowId = findAnotherFlowExcept(
+      boundFlows,
+      globals.state.focusedFlowIdRight,
+    );
     globals.dispatch(Actions.setHighlightedFlowRightId({flowId: nextFlowId}));
   }
 }
 
 // Select the slice connected to the flow in focus
 function moveByFocusedFlow(direction: Direction): void {
-  if (!globals.state.currentSelection ||
-      globals.state.currentSelection.kind !== 'CHROME_SLICE') {
+  if (
+    !globals.state.currentSelection ||
+    globals.state.currentSelection.kind !== 'CHROME_SLICE'
+  ) {
     return;
   }
 
   const sliceId = globals.state.currentSelection.id;
   const flowId =
-      (direction === 'Backward' ? globals.state.focusedFlowIdLeft :
-        globals.state.focusedFlowIdRight);
+    direction === 'Backward'
+      ? globals.state.focusedFlowIdLeft
+      : globals.state.focusedFlowIdRight;
 
   if (sliceId === -1 || flowId === -1) {
     return;
@@ -171,16 +181,18 @@ function moveByFocusedFlow(direction: Direction): void {
   // Find flow that is in focus and select corresponding slice
   for (const flow of globals.connectedFlows) {
     if (flow.id === flowId) {
-      const flowPoint = (direction === 'Backward' ? flow.begin : flow.end);
+      const flowPoint = direction === 'Backward' ? flow.begin : flow.end;
       const trackKeyByTrackId = globals.trackManager.trackKeyByTrackId;
       const trackKey = trackKeyByTrackId.get(flowPoint.trackId);
       if (trackKey) {
-        globals.makeSelection(Actions.selectChromeSlice({
-          id: flowPoint.sliceId,
-          trackKey,
-          table: 'slice',
-          scroll: true,
-        }));
+        globals.makeSelection(
+          Actions.selectChromeSlice({
+            id: flowPoint.sliceId,
+            trackKey,
+            table: 'slice',
+            scroll: true,
+          }),
+        );
       }
     }
   }
@@ -188,11 +200,14 @@ function moveByFocusedFlow(direction: Direction): void {
 
 function lockSliceSpan(persistent = false) {
   const range = globals.findTimeRangeOfSelection();
-  if (range.start !== -1n && range.end !== -1n &&
-      globals.state.currentSelection !== null) {
-    const tracks = globals.state.currentSelection.trackKey ?
-      [globals.state.currentSelection.trackKey] :
-      [];
+  if (
+    range.start !== -1n &&
+    range.end !== -1n &&
+    globals.state.currentSelection !== null
+  ) {
+    const tracks = globals.state.currentSelection.trackKey
+      ? [globals.state.currentSelection.trackKey]
+      : [];
     const area: Area = {start: range.start, end: range.end, tracks};
     globals.dispatch(Actions.markArea({area, persistent}));
   }
