@@ -1,6 +1,8 @@
 Unreleased:
   Tracing service and probes:
-    *
+    * "linux.process_stats" data source: added record_process_runtime option to
+      record: process age, time spent running in userspace, and time spent
+      running in kernel mode (using /proc/pid/stat).
   Trace Processor:
     *
   UI:
