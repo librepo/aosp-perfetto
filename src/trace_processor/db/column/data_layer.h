@@ -131,8 +131,8 @@ class DataLayerChain {
   //
   // Notes for implementors:
   //  * Implementations should ensure that the return value *only* includes
-  //    positions in |range| as callers will expect this to be true and can
-  //    optimize based on this.
+  //    positions in |range| or is empty as callers will expect this to be true
+  //    and can optimize based on this.
   //  * Implementations should ensure that, if they return a BitVector, it is
   //    precisely of size |range.end|.
   PERFETTO_ALWAYS_INLINE RangeOrBitVector Search(FilterOp op,
