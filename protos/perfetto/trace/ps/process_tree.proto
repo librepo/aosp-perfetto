@@ -54,17 +54,31 @@ message ProcessTree {
     // and it will contain /proc/pid/comm.
     repeated string cmdline = 3;
 
-    // No longer used as of Apr 2018, when the dedicated |threads| field was
-    // introduced in ProcessTree.
-    repeated Thread threads_deprecated = 4 [deprecated = true];
-
     // The uid for the process, as per /proc/pid/status.
     optional int32 uid = 5;
 
     // The non-root-level process IDs if the process runs in a PID namespace.
-    // Read from the NSpid entry of /proc/<pid>/status, with the first element (
-    // root-level process ID) omitted.
+    // Read from the NSpid entry of /proc/<pid>/status, with the first element
+    // (root-level process ID) omitted.
     repeated int32 nspid = 6;
+
+    // Following fields require the |record_process_runtime| config option.
+
+    // Time spent scheduled in user mode (utime) in nanoseconds.
+    // Resolution of "clock ticks", usually 10ms.
+    optional uint64 runtime_user_mode = 7;
+
+    // Time spent scheduled in kernel mode (stime) in nanoseconds.
+    // Resolution of "clock ticks", usually 10ms.
+    optional uint64 runtime_kernel_mode = 8;
+
+    // Timestamp of when the process was created (starttime), in nanoseconds
+    // from boot (i.e. boottime clock).
+    // Resolution of "clock ticks", usually 10ms.
+    optional uint64 process_start_from_boot = 9;
+
+    // threads_deprecated
+    reserved 4;
   }
 
   // List of processes and threads in the client. These lists are incremental

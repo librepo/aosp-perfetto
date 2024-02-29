@@ -18,6 +18,8 @@
 
 #include <dirent.h>
 
+#include <memory>
+
 #include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/temp_file.h"
@@ -66,12 +68,10 @@ class ProcessStatsDataSourceTest : public ::testing::Test {
 
   std::unique_ptr<TestProcessStatsDataSource> GetProcessStatsDataSource(
       const DataSourceConfig& cfg) {
-    auto writer =
-        std::unique_ptr<TraceWriterForTesting>(new TraceWriterForTesting());
+    auto writer = std::make_unique<TraceWriterForTesting>();
     writer_raw_ = writer.get();
-    return std::unique_ptr<TestProcessStatsDataSource>(
-        new TestProcessStatsDataSource(&task_runner_, 0, std::move(writer),
-                                       cfg));
+    return std::make_unique<TestProcessStatsDataSource>(&task_runner_, 0,
+                                                        std::move(writer), cfg);
   }
 
   base::TestTaskRunner task_runner_;
@@ -619,6 +619,49 @@ TEST_F(ProcessStatsDataSourceTest, ScanSmapsRollupIsOn) {
   for (auto path = dirs_to_delete.rbegin(); path != dirs_to_delete.rend();
        path++)
     base::Rmdir(*path);
+}
+
+TEST_F(ProcessStatsDataSourceTest, WriteProcessRuntime) {
+  DataSourceConfig ds_config;
+  ProcessStatsConfig cfg;
+  cfg.set_record_process_runtime(true);
+  ds_config.set_process_stats_config_raw(cfg.SerializeAsString());
+  auto data_source = GetProcessStatsDataSource(ds_config);
+
+  const char* status =
+      "Name: foo\nTgid:\t42\nPid:   42\nPPid:  17\nUid:  43 44 45 56\n";
+  const char* stat =
+      "9346 (comm) S 9245 9245 9245 0 -1 4194304 1006608 10781 8130 5 4981 "
+      "1384 115 25 20 0 15 0 15842 1206684979200 7065 18446744073709551615 "
+      "94632071671808 94632198091600 140725574671488 0 0 0 0 2 4608 0 0 0 17 3 "
+      "0 0 0 0 0 94632203476992 94632203968624 94632219561984 140725574677889 "
+      "140725574678594 140725574678594 140725574680553 0";
+
+  EXPECT_CALL(*data_source, ReadProcPidFile(42, "status"))
+      .WillOnce(Return(status));
+  EXPECT_CALL(*data_source, ReadProcPidFile(42, "stat")).WillOnce(Return(stat));
+  EXPECT_CALL(*data_source, ReadProcPidFile(42, "cmdline"))
+      .WillOnce(Return(std::string("foo\0bar\0baz\0", 12)));
+
+  data_source->OnPids({42});
+
+  auto trace = writer_raw_->GetAllTracePackets();
+  ASSERT_EQ(trace.size(), 1u);
+  auto ps_tree = trace[0].process_tree();
+  ASSERT_EQ(ps_tree.processes_size(), 1);
+  auto first_process = ps_tree.processes()[0];
+  ASSERT_EQ(first_process.pid(), 42);
+
+  int64_t tickrate = sysconf(_SC_CLK_TCK);
+  ASSERT_GT(tickrate, 0);
+  uint64_t ns_per_tick = 1'000'000'000ULL / static_cast<uint64_t>(tickrate);
+  uint64_t utime = 4981 * ns_per_tick;
+  uint64_t stime = 1384 * ns_per_tick;
+  uint64_t starttime = 15842 * ns_per_tick;
+
+  EXPECT_EQ(first_process.runtime_user_mode(), utime);
+  EXPECT_EQ(first_process.runtime_kernel_mode(), stime);
+  EXPECT_EQ(first_process.process_start_from_boot(), starttime);
 }
 
 }  // namespace
