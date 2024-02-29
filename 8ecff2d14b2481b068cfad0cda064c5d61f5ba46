@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f86ffdf4_55a1a895",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-02-29T17:25:11Z",
+      "side": 1,
+      "message": "but HTLMElement\u0027s are my favourite kind of element! (lgtm)",
+      "revId": "8ecff2d14b2481b068cfad0cda064c5d61f5ba46",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
