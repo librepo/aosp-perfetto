@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cf7d3b_cbd1c410",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "You absoultely *cannot* use the raw table ever in the stdlib. It is not guaranteed to exist in several configurations of trace processor (e.g. python API, bigtrace). Please use sched instead.",
+      "range": {
+        "startLine": 32,
+        "startChar": 62,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f85915be_4df80dc9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "nit: here and throughout: whitespaces",
+      "range": {
+        "startLine": 36,
+        "startChar": 37,
+        "endLine": 36,
+        "endChar": 38
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8da40864_d4bd6782",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "Please make this a function.",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 25
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7eada76b_84a6c080",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "Please factor out a private (i.e. underscored prefix) form of interval intersect which you\u0027re using here.",
+      "range": {
+        "startLine": 53,
+        "startChar": 15,
+        "endLine": 63,
+        "endChar": 1
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3486fb0d_7af084a3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "Here and below: indivudual columns return types should also be commented. Not sure why presubmit is not failing here.",
+      "range": {
+        "startLine": 88,
+        "startChar": 17,
+        "endLine": 88,
+        "endChar": 76
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67353016_214fc442",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "Can we move to a different file called process_utilization?",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 77
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a474309e_c1611142",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "Can we move this to a different file called \"thread_utilization\"",
+      "range": {
+        "startLine": 99,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 73
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "192838e6_b927b67e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/system_utilization.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T11:04:38Z",
+      "side": 1,
+      "message": "We don\u0027t need to separate tables from everything else.",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 0
+      },
+      "revId": "cb2553c3d7aafdb064b4a35db60b391fba16ede6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
