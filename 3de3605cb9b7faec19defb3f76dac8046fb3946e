@@ -22,6 +22,30 @@
       },
       "revId": "3de3605cb9b7faec19defb3f76dac8046fb3946e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60ea11df_e7c6603c",
+        "filename": "src/trace_processor/tables/sched_tables.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-02-29T13:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fde35081_5651fd05",
+      "range": {
+        "startLine": 123,
+        "startChar": 22,
+        "endLine": 123,
+        "endChar": 31
+      },
+      "revId": "3de3605cb9b7faec19defb3f76dac8046fb3946e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
