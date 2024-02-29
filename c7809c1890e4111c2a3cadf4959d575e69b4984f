@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d8f064_e99906d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T23:32:16Z",
+      "side": 1,
+      "message": "Will leave this to Primiano to sign off on: not sure if we should have a separate shell for this or integrate this into trace processor shell (which we might need for separate reasons anyway).",
+      "revId": "c7809c1890e4111c2a3cadf4959d575e69b4984f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f360434a_33f9f9ec",
+        "filename": "src/trace_redaction/shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T23:32:16Z",
+      "side": 1,
+      "message": "Please don\u0027t use std::cerr or similar. Prefer PERFETTO_ELOG for logging error messages.",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 75
+      },
+      "revId": "c7809c1890e4111c2a3cadf4959d575e69b4984f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
