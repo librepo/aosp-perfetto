@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1db2378_26be9746",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-29T11:22:35Z",
+      "side": 1,
+      "message": "Good idea, done thanks!",
+      "parentUuid": "26740b18_f49da343",
+      "range": {
+        "startLine": 55,
+        "startChar": 28,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e554b73a_08d807a6",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee3f0fc_c362c3aa",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-29T11:22:35Z",
+      "side": 1,
+      "message": "As suggested below, I removed this special case.",
+      "parentUuid": "e554b73a_08d807a6",
+      "range": {
+        "startLine": 75,
+        "startChar": 46,
+        "endLine": 75,
+        "endChar": 63
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4e435c7_c5522fb5",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-02-28T00:09:09Z",
       "side": 1,
       "message": "can the ctor stay inline? constructing an empty unique_ptr of fwd-declared size shouln\u0027t require the full header of ScopedMmap because is just initializing with a null pointer.",
+      "range": {
+        "startLine": 77,
+        "startChar": 60,
+        "endLine": 77,
+        "endChar": 61
+      },
+      "revId": "4c9ec972d010a0171a7879232e6ea1422faf2197",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b928581f_b65d2e16",
+        "filename": "include/perfetto/trace_processor/trace_blob.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-02-29T11:22:35Z",
+      "side": 1,
+      "message": "No, constructing an empty unique_ptr requires the full definition unfortunately.",
+      "parentUuid": "f4e435c7_c5522fb5",
       "range": {
         "startLine": 77,
         "startChar": 60,
