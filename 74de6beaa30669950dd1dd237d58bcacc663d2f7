@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65077d1a_76ece256",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/utilization/general.sql",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-02-29T18:38:10Z",
+      "side": 1,
+      "message": "I think this should be a internal macro: no one really should be using this.",
+      "range": {
+        "startLine": 61,
+        "startChar": 22,
+        "endLine": 61,
+        "endChar": 54
+      },
+      "revId": "74de6beaa30669950dd1dd237d58bcacc663d2f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
