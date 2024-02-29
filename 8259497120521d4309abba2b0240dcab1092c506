@@ -104,6 +104,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbfc75b_2d36a85d",
+        "filename": "ui/.eslintrc.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-29T14:45:20Z",
+      "side": 1,
+      "message": "I guess I should have used prettier to format this file XD.",
+      "parentUuid": "e9c9d38c_100711a5",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 4
+      },
+      "revId": "8259497120521d4309abba2b0240dcab1092c506",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a2abfe2_86fc9538",
@@ -117,6 +141,30 @@
       "writtenOn": "2024-02-29T13:53:44Z",
       "side": 1,
       "message": "Bit confused by this comment (also the file isn\u0027t named either of those XD)",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 33
+      },
+      "revId": "8259497120521d4309abba2b0240dcab1092c506",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e1f1f6_eb9273ed",
+        "filename": "ui/.prettierrc.yml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-29T14:45:20Z",
+      "side": 1,
+      "message": "Oops, must have been left over from a copy-paste from the example.",
+      "parentUuid": "3a2abfe2_86fc9538",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -150,6 +198,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "159fd9f4_154fc616",
+        "filename": "ui/prettier",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-29T14:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7e94b4f_d675a539",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "8259497120521d4309abba2b0240dcab1092c506",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0519836_3e0337b0",
@@ -163,6 +235,30 @@
       "writtenOn": "2024-02-29T13:53:44Z",
       "side": 1,
       "message": "nit:",
+      "range": {
+        "startLine": 2,
+        "startChar": 16,
+        "endLine": 2,
+        "endChar": 20
+      },
+      "revId": "8259497120521d4309abba2b0240dcab1092c506",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96301772_d181eb95",
+        "filename": "ui/prettier-all",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-02-29T14:45:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0519836_3e0337b0",
       "range": {
         "startLine": 2,
         "startChar": 16,
