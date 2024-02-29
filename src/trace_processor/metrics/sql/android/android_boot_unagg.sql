@@ -15,6 +15,7 @@
 --
 
 INCLUDE PERFETTO MODULE android.app_process_starts;
+INCLUDE PERFETTO MODULE android.garbage_collection;
 
 DROP VIEW IF EXISTS android_boot_unagg_output;
 CREATE PERFETTO VIEW android_boot_unagg_output AS
@@ -71,6 +72,30 @@ SELECT AndroidBootUnagg(
             ASC LIMIT 1 )
             AND reason = "service"
         )
-    )
-  )
+    )),
+    'android_post_boot_gc_metric', (SELECT AndroidGarbageCollectionMetric(
+        'gc_instances', (
+            SELECT RepeatedField(
+                AndroidGarbageCollectionMetric_GarbageCollectionInstance(
+                    'thread_name', thread_name,
+                    'process_name', process_name,
+                    'gc_type', gc_type,
+                    'is_mark_compact', is_mark_compact,
+                    'reclaimed_mb', reclaimed_mb,
+                    'min_heap_mb', min_heap_mb,
+                    'max_heap_mb', max_heap_mb,
+                    'mb_per_ms_of_gc', reclaimed_mb/(gc_running_dur/1e6),
+                    'gc_dur', gc_dur,
+                    'gc_running_dur', gc_running_dur,
+                    'gc_runnable_dur', gc_runnable_dur,
+                    'gc_unint_io_dur', gc_unint_io_dur,
+                    'gc_unint_non_io_dur', gc_unint_non_io_dur,
+                    'gc_int_dur', gc_int_dur
+                )
+            ) FROM android_garbage_collection_events WHERE gc_ts > (SELECT COALESCE(MIN(ts), 0)
+                FROM thread_slice WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1
+            )
+        )
+    ))
 );
