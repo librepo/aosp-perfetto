@@ -31,10 +31,11 @@ class PivotTablePlugin implements Plugin {
         isEphemeral: false,
         uri: 'perfetto.PivotTable#PivotTable',
         content: {
-          render: () => m(PivotTable, {
-            selectionArea:
+          render: () =>
+            m(PivotTable, {
+              selectionArea:
                 globals.state.nonSerializableState.pivotTable.selectionArea,
-          }),
+            }),
           getTitle: () => 'Pivot Table',
         },
       });

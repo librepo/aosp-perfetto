@@ -23,9 +23,9 @@ import {raf} from '../core/raf_scheduler';
 import {EmptyState} from '../widgets/empty_state';
 
 class AreaDetailsPanel implements m.ClassComponent {
-  private currentTab: string|undefined = undefined;
+  private currentTab: string | undefined = undefined;
 
-  private getCurrentAggType(): string|undefined {
+  private getCurrentAggType(): string | undefined {
     const types = Array.from(globals.aggregateDataStore.entries())
       .filter(([_, value]) => !isEmptyData(value))
       .map(([type, _]) => type);
@@ -49,18 +49,16 @@ class AreaDetailsPanel implements m.ClassComponent {
     const aggregationButtons = Array.from(globals.aggregateDataStore.entries())
       .filter(([_, value]) => !isEmptyData(value))
       .map(([type, value]) => {
-        return m(Button,
-          {
-            onclick: () => {
-              this.currentTab = type;
-              raf.scheduleFullRedraw();
-            },
-            key: type,
-            label: value.tabName,
-            active: this.getCurrentAggType() === type,
-            minimal: true,
+        return m(Button, {
+          onclick: () => {
+            this.currentTab = type;
+            raf.scheduleFullRedraw();
           },
-        );
+          key: type,
+          label: value.tabName,
+          active: this.getCurrentAggType() === type,
+          minimal: true,
+        });
       });
 
     const content = this.renderAggregationContent();
@@ -69,7 +67,8 @@ class AreaDetailsPanel implements m.ClassComponent {
       return this.renderEmptyState();
     }
 
-    return m(DetailsShell,
+    return m(
+      DetailsShell,
       {
         title: 'Aggregate',
         description: m(ButtonBar, aggregationButtons),
@@ -87,11 +86,14 @@ class AreaDetailsPanel implements m.ClassComponent {
   }
 
   private renderEmptyState(): m.Children {
-    return m(EmptyState, {
-      className: 'pf-noselection',
-      title: 'Unsupported area selection',
-    },
-    'No details available for this area selection');
+    return m(
+      EmptyState,
+      {
+        className: 'pf-noselection',
+        title: 'Unsupported area selection',
+      },
+      'No details available for this area selection',
+    );
   }
 }
 
