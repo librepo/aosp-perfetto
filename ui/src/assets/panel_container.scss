@@ -13,8 +13,6 @@
 // limitations under the License.
 
 .pf-panel-container {
-  position: relative;
-
   // In the scrolling case, since the canvas is overdrawn and continuously
   // repositioned, we need the canvas to be in a div with overflow hidden and
   // height equalling the total height of the content to prevent scrolling
@@ -22,12 +20,16 @@
   .pf-scroll-limiter {
     position: absolute;
     top: 0;
+    bottom: 0;
     left: 0;
+    right: 0;
+    pointer-events: none;
     overflow: hidden;
-    height: 100%;
 
     .pf-overlay-canvas {
-      z-index: -1;
+      display: block;
+      width: 100%;
+      height: 100%;
     }
   }
 
@@ -36,13 +38,9 @@
     user-select: none;
 
     .pf-panel {
-      position: relative; // Otherwise canvas covers panel dom.
-
       &.pf-sticky {
         position: sticky;
-        z-index: 3;
         top: 0;
-        background-color: hsl(215, 22%, 19%);
       }
 
       .pf-debug-panel-border {
