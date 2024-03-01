@@ -122,28 +122,6 @@ class BaseIterator {
   BitVector::Block block_{bv_->words_.data()};
 };
 
-// Iterator over all the bits in a bitvector.
-class AllBitsIterator : public BaseIterator {
- public:
-  AllBitsIterator(const BitVector*);
-
-  // Increments the iterator to point to the next bit.
-  void Next() { SetIndex(index() + 1); }
-
-  // Increments the iterator to skip the next |n| bits and point to the
-  // following one.
-  // Precondition: n >= 1 & index() + n <= size().
-  void Skip(uint32_t n) {
-    PERFETTO_DCHECK(n >= 1);
-    PERFETTO_DCHECK(index() + n <= size());
-
-    SetIndex(index() + n);
-  }
-
-  // Returns whether the iterator is valid.
-  operator bool() const { return index() < size(); }
-};
-
 // Iterator over all the set bits in a bitvector.
 //
 // This iterator works by first finding a batch of indices of set bits.

@@ -57,9 +57,6 @@ void BaseIterator::OnBlockChange(uint32_t old_block_idx,
   block_ = bv_->BlockFromIndex(new_block_idx);
 }
 
-AllBitsIterator::AllBitsIterator(const BitVector* bv)
-    : BaseIterator(const_cast<BitVector*>(bv)) {}
-
 SetBitsIterator::SetBitsIterator(const BitVector* bv)
     : BaseIterator(const_cast<BitVector*>(bv)) {
   set_bit_count_ = bv->CountSetBits();
