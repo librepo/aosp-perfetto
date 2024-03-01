@@ -25,13 +25,14 @@ import {
   timeScaleForVisibleWindow,
 } from './gridline_helper';
 import {PanelSize} from './panel';
-import {Panel} from './panel_container';
+import {Panel} from './panel_container_common';
 
 // This is used to display the summary of search results.
 export class TickmarkPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly height = 5;
 
   constructor(readonly key: string) {}
 

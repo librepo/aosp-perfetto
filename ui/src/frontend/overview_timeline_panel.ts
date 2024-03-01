@@ -40,7 +40,7 @@ import {
   TickType,
 } from './gridline_helper';
 import {PanelSize} from './panel';
-import {Panel} from './panel_container';
+import {Panel} from './panel_container_common';
 import {PxSpan, TimeScale} from './time_scale';
 
 export class OverviewTimelinePanel implements Panel {
@@ -48,6 +48,7 @@ export class OverviewTimelinePanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly height = 70;
 
   private width = 0;
   private gesture?: DragGestureHandler;

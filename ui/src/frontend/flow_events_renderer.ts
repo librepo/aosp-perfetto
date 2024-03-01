@@ -20,7 +20,7 @@ import {SliceRect} from '../public';
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
 import {Flow, FlowPoint, globals} from './globals';
-import {Panel} from './panel_container';
+import {Panel} from './panel_container_common';
 
 const TRACK_GROUP_CONNECTION_OFFSET = 5;
 const TRIANGLE_SIZE = 5;
