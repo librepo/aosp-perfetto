@@ -70,7 +70,183 @@
     height: 20px;
   }
 
+  .notes-panel-buttons {
+    display: flex;
+    gap: 3px;
+    width: var(--track-shell-width);
+    padding-inline: 3px;
+  
+    > .pf-text-input {
+      flex: auto;
+    }
+  }
+
   .time-selection-panel {
     height: 10px;
   }
 }
+
+
+// .track-content.pf-track-content-error {
+//   // Necessary trig because we have a 45deg stripes
+//   $pattern-density: 1px * math.sqrt(2);
+//   $pattern-col: #ddd;
+
+//   // box-shadow: inset 0 0 0 5px red;
+//   background: repeating-linear-gradient(
+//     -45deg,
+//     $pattern-col,
+//     $pattern-col $pattern-density,
+//     white $pattern-density,
+//     white $pattern-density * 2
+//   );
+// }
+
+// .track {
+//   display: grid;
+//   grid-template-columns: auto 1fr;
+//   grid-template-rows: 1fr 0;
+
+//   &::after {
+//     display: block;
+//     content: "";
+//     grid-column: 1 / span 2;
+//     border-top: 1px solid var(--track-border-color);
+//     margin-top: -1px;
+//     z-index: 2;
+//   }
+
+//   .track-shell {
+//     @include transition();
+//     padding-left: 10px;
+//     display: grid;
+//     cursor: grab;
+//     grid-template-areas: "title buttons";
+//     grid-template-columns: 1fr auto;
+//     align-items: center;
+//     width: var(--track-shell-width);
+//     background: #fff;
+//     border-right: 1px solid #c7d0db;
+//     overflow: hidden;
+
+//     &.drag {
+//       background-color: #eee;
+//       box-shadow: 0 4px 12px -4px #999 inset;
+//     }
+//     &.drop-before {
+//       box-shadow: 0 4px 2px -1px hsl(213, 40%, 50%) inset;
+//     }
+//     &.drop-after {
+//       box-shadow: 0 -4px 2px -1px hsl(213, 40%, 50%) inset;
+//     }
+
+//     &.selected {
+//       background-color: #ebeef9;
+//     }
+
+//     &.alternating-thread-track {
+//       background: hsl(214, 22%, 95%);
+//     }
+
+//     .chip {
+//       background-color: #bed6ff;
+//       border-radius: $pf-border-radius;
+//       font-size: smaller;
+//       padding: 0 0.1rem;
+//       margin-left: 1ch;
+//     }
+
+//     h1 {
+//       grid-area: title;
+//       color: hsl(213, 22%, 30%);
+//       @include track_shell_title();
+//     }
+//     .track-buttons {
+//       grid-area: buttons;
+//       display: flex;
+//       height: 100%;
+//       align-items: center;
+//     }
+//     .track-button {
+//       @include transition();
+//       color: rgb(60, 86, 136);
+//       cursor: pointer;
+//       width: 22px;
+//       font-size: 18px;
+//       opacity: 0;
+//     }
+
+//     .track-button.show {
+//       opacity: 1;
+//     }
+//     .track-button.full-height {
+//       display: flex;
+//       height: 100%;
+//       align-items: center;
+//       justify-content: center;
+
+//       &:hover {
+//         background-color: #ebeef9;
+//       }
+//     }
+
+//     &:hover .track-button {
+//       opacity: 1;
+//     }
+//     &.flash {
+//       background-color: #ffe263;
+//     }
+//   }
+// }
+
+// .pinned-panel-container {
+//   max-height: 50%;
+//   box-shadow: 1px 3px 15px rgba(23, 32, 44, 0.3);
+//   z-index: 1;
+//   flex-grow: 0;
+//   flex-shrink: 0;
+//   overflow: hidden;
+//   overflow-y: auto;
+// }
+
+// .scrolling-panel-container {
+//   overflow-x: hidden;
+//   overflow-y: auto;
+//   flex: 1 1 auto;
+//   will-change: transform; // Force layer creation.
+// }
+
+// .details-panel-container {
+//   box-shadow: #0000003b 0px 0px 3px 1px;
+//   overflow: auto;
+// }
+
+// .header-panel-container {
+//   overflow: visible;
+//   box-shadow: 1px 3px 15px rgba(23, 32, 44, 0.3);
+//   z-index: 2;
+// }
+
+// .pan-and-zoom-content {
+//   flex: 1;
+//   position: relative;
+//   display: flex;
+//   flex-flow: column nowrap;
+// }
+
+// .overview-timeline {
+//   height: 70px;
+// }
+
+// .time-axis-panel {
+//   height: 22px;
+// }
+
+// .tickbar {
+//   height: 5px;
+// }
+
+// .notes-panel {
+//   height: 24px;
+// }
+
