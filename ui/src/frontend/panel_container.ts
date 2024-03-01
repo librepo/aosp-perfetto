@@ -302,7 +302,7 @@ export class PanelContainer implements m.ClassComponent<Attrs>,
       this.updateCanvasDimensions();
       this.repositionCanvas();
       if (this.attrs.kind === 'TRACKS') {
-        globals.timeline.updateLocalLimits(
+        globals.timeline.updateWindowSize(
           0, this.parentWidth - TRACK_SHELL_WIDTH);
       }
       this.redrawCanvas();

@@ -141,7 +141,7 @@ export class SearchController extends Controller<'main'> {
     const quantum = resolution * 10n;
     start = Time.quantFloor(start, quantum);
 
-    const windowDur = Duration.max(Time.diff(end, start), 1n);
+    const windowDur = Duration.max(Time.diff(start, end), 1n);
     await this.query(`update search_summary_window set
       window_start=${start},
       window_dur=${windowDur},

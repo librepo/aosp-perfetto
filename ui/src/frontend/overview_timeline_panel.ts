@@ -63,10 +63,9 @@ export class OverviewTimelinePanel implements Panel {
   onupdate({dom}: m.CVnodeDOM) {
     this.width = dom.getBoundingClientRect().width;
     this.traceTime = globals.stateTraceTimeTP();
-    const traceTime = globals.stateTraceTime();
     if (this.width > TRACK_SHELL_WIDTH) {
       const pxSpan = new PxSpan(TRACK_SHELL_WIDTH, this.width);
-      this.timeScale = TimeScale.fromHPTimeSpan(traceTime, pxSpan);
+      this.timeScale = TimeScale.fromTimeSpan(this.traceTime, pxSpan);
       if (this.gesture === undefined) {
         this.gesture = new DragGestureHandler(
             dom as HTMLElement,
@@ -236,10 +235,10 @@ export class OverviewTimelinePanel implements Panel {
   }
 
   private static extractBounds(timeScale: TimeScale): [number, number] {
-    const vizTime = globals.timeline.visibleWindowTime;
+    const viewport = globals.timeline.viewport;
     return [
-      Math.floor(timeScale.hpTimeToPx(vizTime.start)),
-      Math.ceil(timeScale.hpTimeToPx(vizTime.end)),
+      Math.floor(timeScale.hpTimeToPx(viewport.start)),
+      Math.ceil(timeScale.hpTimeToPx(viewport.end)),
     ];
   }
 

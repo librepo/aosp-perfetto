@@ -15,8 +15,7 @@
 import {Time, time} from '../base/time';
 
 import {
-  HighPrecisionTime as HPTime,
-  HighPrecisionTimeSpan as HPTimeInterval,
+  HighPrecisionTime as HPTime, HighPrecisionTime, TimeWindow,
 } from './high_precision_time';
 
 // Quick 'n' dirty function to convert a string to a HPtime
@@ -42,8 +41,8 @@ function mkTime(time: string): HPTime {
   }
 }
 
-function mkSpan(t1: string, t2: string): HPTimeInterval {
-  return new HPTimeInterval(mkTime(t1), mkTime(t2));
+function t(n: bigint) {
+  return Time.fromRaw(n);
 }
 
 describe('Time', () => {
@@ -103,20 +102,6 @@ describe('Time', () => {
     expect(result.offset).toBeCloseTo(0.8);
   });
 
-  it('should add nanoseconds', () => {
-    const time = mkTime('1.3');
-    const result = time.addNanos(0.8);
-    expect(result.base).toEqual(2n);
-    expect(result.offset).toBeCloseTo(0.1);
-  });
-
-  it('should add seconds', () => {
-    const time = mkTime('1.3');
-    const result = time.addSeconds(0.008);
-    expect(result.base).toEqual(8000001n);
-    expect(result.offset).toBeCloseTo(0.3);
-  });
-
   it('should perform gte comparisions', () => {
     const time = mkTime('1.2');
     expect(time.gte(mkTime('0.5'))).toBeTruthy();
@@ -171,16 +156,6 @@ describe('Time', () => {
     expect(time1.clamp(lower, upper)).toEqual(lower);
     expect(time2.clamp(lower, upper)).toEqual(upper);
     expect(time3.clamp(lower, upper)).toEqual(time3);
-  });
-
-  it('should convert to seconds', () => {
-    expect(new HPTime(1n, .2).seconds).toBeCloseTo(0.0000000012);
-    expect(new HPTime(1000000000n, .0).seconds).toBeCloseTo(1);
-  });
-
-  it('should convert to nanos', () => {
-    expect(new HPTime(1n, .2).nanos).toBeCloseTo(1.2);
-    expect(new HPTime(1000000000n, .0).nanos).toBeCloseTo(1e9);
   });
 
   it('should convert to timestamps', () => {
@@ -253,87 +228,109 @@ describe('Time', () => {
   });
 });
 
-describe('HighPrecisionTimeSpan', () => {
-  it('can be constructed from HP time', () => {
-    const span = new HPTimeInterval(mkTime('10'), mkTime('20'));
-    expect(span.start).toEqual(mkTime('10'));
-    expect(span.end).toEqual(mkTime('20'));
+describe('TimeWindow', () => {
+  test('creates a TimeWindow correctly', () => {
+    const start = new HighPrecisionTime(0n, 0.5);
+    const end = new HighPrecisionTime(10n, 0.5);
+    const window = TimeWindow.fromHPTime(start, end);
+
+    expect(window.start).toEqual(start);
+    expect(window.end).toEqual(end);
+    expect(window.duration).toBeCloseTo(10);
   });
 
-  it('can be constructed from integer time', () => {
-    const span = new HPTimeInterval(Time.fromRaw(10n), Time.fromRaw(20n));
-    expect(span.start).toEqual(mkTime('10'));
-    expect(span.end).toEqual(mkTime('20'));
+  test('intersects with another time window', () => {
+    const window1 = new TimeWindow(new HighPrecisionTime(0n), 10);
+
+    expect(window1.intersects(t(5n), t(15n))).toBe(true);
+    expect(window1.intersects(t(0n), t(5n))).toBe(true);
+    expect(window1.intersects(t(20n), t(30n))).toBe(false);
   });
 
-  it('throws when start is later than end', () => {
-    expect(() => new HPTimeInterval(mkTime('0.1'), mkTime('0'))).toThrow();
-    expect(() => new HPTimeInterval(mkTime('1124.0001'), mkTime('1124')))
-      .toThrow();
+  test('clamps duration correctly', () => {
+    const window = new TimeWindow(new HighPrecisionTime(0n), 5);
+    const clamped = window.clampDuration(10);
+
+    expect(clamped.duration).toBe(10);
   });
 
-  it('can calc duration', () => {
-    let dur = mkSpan('10', '20').duration;
-    expect(dur.base).toBe(10n);
-    expect(dur.offset).toBeCloseTo(0);
+  test('pads duration symmetrically', () => {
+    const window = new TimeWindow(new HighPrecisionTime(0n), 10);
+    const padded = window.pad(5);
 
-    dur = mkSpan('10.123', '20.456').duration;
-    expect(dur.base).toBe(10n);
-    expect(dur.offset).toBeCloseTo(0.333);
+    expect(padded.duration).toBe(20);
+    expect(padded.start.number).toBeLessThan(window.start.number);
+    expect(padded.end.number).toBeGreaterThan(window.end.number);
   });
 
-  it('can calc midpoint', () => {
-    let mid = mkSpan('10', '20').midpoint;
-    expect(mid.base).toBe(15n);
-    expect(mid.offset).toBeCloseTo(0);
+  test('pans window correctly', () => {
+    const window = new TimeWindow(new HighPrecisionTime(0n), 10);
+    const panAmount = new HighPrecisionTime(5n);
+    const panned = window.pan(panAmount);
 
-    mid = mkSpan('10.25', '16.75').midpoint;
-    expect(mid.base).toBe(13n);
-    expect(mid.offset).toBeCloseTo(0.5);
+    expect(panned.start.eq(new HighPrecisionTime(5n))).toBe(true);
+    expect(panned.end.eq(new HighPrecisionTime(15n))).toBe(true);
   });
 
-  it('can be compared', () => {
-    expect(mkSpan('0.1', '34.2').equals(mkSpan('0.1', '34.2'))).toBeTruthy();
-    expect(mkSpan('0.1', '34.5').equals(mkSpan('0.1', '34.2'))).toBeFalsy();
-    expect(mkSpan('0.9', '34.2').equals(mkSpan('0.1', '34.2'))).toBeFalsy();
+  test('zooms window around center', () => {
+    const start = new HighPrecisionTime(0n);
+    const end = new HighPrecisionTime(20n);
+    const window = TimeWindow.fromHPTime(start, end);
+    const center = new HighPrecisionTime(10n);
+    const zoomed = window.zoom(0.5, center, 1);
+
+    expect(zoomed.duration).toBeCloseTo(10);
+    expect(zoomed.start.lt(start)).toBe(false);
+    expect(zoomed.end.gt(end)).toBe(false);
   });
 
-  it('checks if span contains another span', () => {
-    const x = mkSpan('10', '20');
+  test('checks if time window contains a specific time', () => {
+    const window = new TimeWindow(new HighPrecisionTime(0n), 10);
 
-    expect(x.contains(mkTime('9'))).toBeFalsy();
-    expect(x.contains(mkTime('10'))).toBeTruthy();
-    expect(x.contains(mkTime('15'))).toBeTruthy();
-    expect(x.contains(mkTime('20'))).toBeFalsy();
-    expect(x.contains(mkTime('21'))).toBeFalsy();
-
-    expect(x.contains(mkSpan('12', '18'))).toBeTruthy();
-    expect(x.contains(mkSpan('5', '25'))).toBeFalsy();
-    expect(x.contains(mkSpan('5', '15'))).toBeFalsy();
-    expect(x.contains(mkSpan('15', '25'))).toBeFalsy();
-    expect(x.contains(mkSpan('0', '10'))).toBeFalsy();
-    expect(x.contains(mkSpan('20', '30'))).toBeFalsy();
+    expect(window.contains(t(5n))).toBe(true);
+    expect(window.contains(t(15n))).toBe(false);
   });
 
-  it('checks if span intersects another span', () => {
-    const x = mkSpan('10', '20');
+  test('checks if two time windows are equal', () => {
+    const window1 = new TimeWindow(new HighPrecisionTime(0n), 10);
+    const window2 = new TimeWindow(new HighPrecisionTime(0n), 10);
+    const window3 = new TimeWindow(new HighPrecisionTime(5n), 15);
 
-    expect(x.intersectsInterval(mkSpan('0', '10'))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan('5', '15'))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan('12', '18'))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan('15', '25'))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan('20', '30'))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan('5', '25'))).toBeTruthy();
+    expect(window1.equal(window2)).toBe(true);
+    expect(window1.equal(window3)).toBe(false);
   });
 
-  it('checks intersection', () => {
-    const x = mkSpan('10', '20');
+  test('centers time window on a given time span', () => {
+    const window = new TimeWindow(new HighPrecisionTime(0n), 10);
+    const centeredWindow = window.centerOnSpan(t(10n), t(30n));
 
-    expect(x.intersects(mkTime('0'), mkTime('10'))).toBeFalsy();
-    expect(x.intersects(mkTime('5'), mkTime('15'))).toBeTruthy();
-    expect(x.intersects(mkTime('12'), mkTime('18'))).toBeTruthy();
-    expect(x.intersects(mkTime('15'), mkTime('25'))).toBeTruthy();
-    expect(x.intersects(mkTime('20'), mkTime('30'))).toBeFalsy();
-    expect(x.intersects(mkTime('5'), mkTime('25'))).toBeTruthy();
+    // Should be centered on 20 with 5 either side
+    expect(centeredWindow.start.base).toBe(15n);
+    expect(centeredWindow.start.offset).toBe(0);
+
+    // Duration should be the same
+    expect(centeredWindow.duration).toBe(10);
+  });
+
+  test('adjusts time window to fit within a larger window', () => {
+    const window = new TimeWindow(new HighPrecisionTime(0n), 10);
+    const adjustedWindow = window.fitWithin(t(10n), t(30n));
+
+    // Should be centered on 20 with 5 either side
+    expect(adjustedWindow.start.base).toBe(10n);
+    expect(adjustedWindow.start.offset).toBe(0);
+
+    // Duration should be the same
+    expect(adjustedWindow.duration).toBe(10);
+  });
+
+  test('adjusts time window to fit within a smaller span', () => {
+    const window = new TimeWindow(new HighPrecisionTime(0n), 10);
+    const adjustedWindow = window.fitWithin(t(10n), t(11n));
+
+    // Should be centered on 20 with 5 either side
+    expect(adjustedWindow.start.base).toBe(10n);
+    expect(adjustedWindow.start.offset).toBe(0);
+    expect(adjustedWindow.duration).toBe(1);
   });
 });

@@ -17,7 +17,7 @@ import {duration, Span, time, Time} from '../base/time';
 
 import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
-import {TimeScale} from './time_scale';
+import {PxSpan, TimeScale} from './time_scale';
 
 const micros = 1000n;
 const millis = 1000n * micros;
@@ -178,7 +178,7 @@ export class TickGenerator implements Iterable<Tick> {
 // Gets the timescale associated with the current visible window.
 export function timeScaleForVisibleWindow(
   startPx: number, endPx: number): TimeScale {
-  return globals.timeline.getTimeScale(startPx, endPx);
+  return new TimeScale(globals.timeline.viewport, new PxSpan(startPx, endPx));
 }
 
 export function drawGridLines(

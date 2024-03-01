@@ -20,7 +20,6 @@ import {exists} from '../../base/utils';
 import {Actions} from '../../common/actions';
 import {globals} from '../../frontend/globals';
 import {
-  focusHorizontalRange,
   verticalScrollToTrack,
 } from '../../frontend/scroll_helper';
 import {SliceSqlId} from '../../frontend/sql_types';
@@ -200,7 +199,7 @@ export function getCauseLink(
         onclick: () => {
           verticalScrollToTrack(trackKeys[0], true);
           if (exists(ts) && exists(dur)) {
-            focusHorizontalRange(ts, Time.fromRaw(ts + dur), 0.3);
+            globals.timeline.fitViewportToSpan(ts, Time.fromRaw(ts + dur), 0.3);
             globals.timeline.selectArea(
               ts, Time.fromRaw(ts + dur), trackKeys);
 
