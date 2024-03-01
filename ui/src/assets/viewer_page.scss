@@ -70,6 +70,17 @@
     height: 20px;
   }
 
+  .notes-panel-buttons {
+    display: flex;
+    gap: 3px;
+    width: var(--track-shell-width);
+    padding-inline: 3px;
+
+    > .pf-text-input {
+      flex: auto;
+    }
+  }
+
   .time-selection-panel {
     height: 10px;
   }
