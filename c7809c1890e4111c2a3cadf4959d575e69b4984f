@@ -39,6 +39,30 @@
       },
       "revId": "c7809c1890e4111c2a3cadf4959d575e69b4984f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32bbf199_a1f677a9",
+        "filename": "src/trace_redaction/shell.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-01T00:38:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f360434a_33f9f9ec",
+      "range": {
+        "startLine": 54,
+        "startChar": 18,
+        "endLine": 56,
+        "endChar": 75
+      },
+      "revId": "c7809c1890e4111c2a3cadf4959d575e69b4984f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
