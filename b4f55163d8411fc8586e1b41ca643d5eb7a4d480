@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9950e01_a1b90462",
+        "filename": "src/trace_processor/containers/row_map.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-01T07:25:11Z",
+      "side": 1,
+      "message": "Maybe those should be const now that we added the DCHECK?\n```suggestion\n    const OutputIndex start \u003d 0;  // This is an inclusive index.\n    const OutputIndex end \u003d 0;    // This is an exclusive index.\n```",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 58
+      },
+      "revId": "b4f55163d8411fc8586e1b41ca643d5eb7a4d480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1565a122_0a683121",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-01T07:25:11Z",
+      "side": 1,
+      "message": "\"is either empty or *only* includes positions ...\"",
+      "range": {
+        "startLine": 133,
+        "startChar": 60,
+        "endLine": 134,
+        "endChar": 41
+      },
+      "revId": "b4f55163d8411fc8586e1b41ca643d5eb7a4d480",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
