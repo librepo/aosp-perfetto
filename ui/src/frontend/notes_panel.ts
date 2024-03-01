@@ -22,6 +22,7 @@ import {randomColor} from '../common/colorizer';
 import {AreaNote, Note} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {Button} from '../widgets/button';
+import {TextInput} from '../widgets/text_input';
 
 import {
   BottomTab,
@@ -93,34 +94,60 @@ export class NotesPanel implements Panel {
             Actions.setHoveredNoteTimestamp({ts: Time.INVALID}));
         },
       },
-      isTraceLoaded() ?
-        [
-          m('button',
-            {
-              onclick: (e: Event) => {
-                e.preventDefault();
-                if (allCollapsed) {
-                  globals.commandManager.runCommand('dev.perfetto.CoreCommands#ExpandAllGroups');
-                } else {
-                  globals.commandManager.runCommand('dev.perfetto.CoreCommands#CollapseAllGroups');
-                }
-              },
-            },
-            m('i.material-icons',
-              {title: allCollapsed ? 'Expand all' : 'Collapse all'},
-              allCollapsed ? 'unfold_more' : 'unfold_less')),
-          m('button',
-            {
-              onclick: (e: Event) => {
-                e.preventDefault();
-                globals.dispatch(Actions.clearAllPinnedTracks({}));
-              },
-            },
-            m('i.material-icons',
-              {title: 'Clear all pinned tracks'},
-              'clear_all')),
-        ] :
-        '');
+      isTraceLoaded() && this.renderButtons(allCollapsed),
+    );
+  }
+
+  private renderButtons(allCollapsed: boolean): m.Children {
+    return m(
+      '.notes-panel-buttons',
+      m(
+        Button,
+        {
+          onclick: (e: Event) => {
+            e.preventDefault();
+            if (allCollapsed) {
+              globals.commandManager.runCommand('dev.perfetto.CoreCommands#ExpandAllGroups');
+            } else {
+              globals.commandManager.runCommand('dev.perfetto.CoreCommands#CollapseAllGroups');
+            }
+          },
+          icon: allCollapsed ? 'unfold_more' : 'unfold_less',
+          title: allCollapsed ? 'Expand all' : 'Collapse all',
+          minimal: true,
+        },
+      ),
+      m(
+        Button,
+        {
+          onclick: (e: Event) => {
+            e.preventDefault();
+            globals.dispatch(Actions.clearAllPinnedTracks({}));
+          },
+          title: 'Clear all pinned tracks',
+          icon: 'clear_all',
+          minimal: true,
+        },
+      ),
+      m(TextInput, {
+        placeholder: 'Filter tracks',
+        value: globals.state.trackFilterTerm,
+        oninput: (e: Event) => {
+          const filterTerm = (e.target as HTMLInputElement).value;
+          globals.dispatch(Actions.setTrackFilterTerm({filterTerm}));
+        },
+
+      }),
+      m(Button, {
+        type: 'reset',
+        icon: 'backspace',
+        minimal: true,
+        onclick: () => {
+          globals.dispatch(Actions.clearTrackFilterTerm({}));
+        },
+        title: 'Clear track filter',
+      }),
+    );
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
