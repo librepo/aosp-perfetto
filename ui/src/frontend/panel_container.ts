@@ -18,7 +18,6 @@ import {Trash} from '../base/disposable';
 import {findRef, getScrollbarWidth} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
 import {SimpleResizeObserver} from '../base/resize_observer';
-import {time} from '../base/time';
 import {
   debugNow,
   perfDebug,
@@ -28,7 +27,6 @@ import {
   runningStatStr,
 } from '../core/perf';
 import {raf} from '../core/raf_scheduler';
-import {SliceRect} from '../public';
 
 import {
   SELECTION_STROKE_COLOR,
@@ -41,39 +39,12 @@ import {
 } from './flow_events_renderer';
 import {globals} from './globals';
 import {PanelSize} from './panel';
+import {Panel, PanelContainerAttrs, PanelOrGroup} from './panel_container_common';
 import {canvasClip} from '../common/canvas_utils';
 
 // If the panel container scrolls, the backing canvas height is
 // SCROLLING_CANVAS_OVERDRAW_FACTOR * parent container height.
 const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
-
-export interface Panel {
-  kind: 'panel';
-  render(): m.Children;
-  selectable: boolean;
-  key: string;
-  trackKey?: string;
-  trackGroupId?: string;
-  renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void;
-  getSliceRect?(tStart: time, tDur: time, depth: number): SliceRect|undefined;
-}
-
-export interface PanelGroup {
-  kind: 'group';
-  collapsed: boolean;
-  header: Panel;
-  childTracks: Panel[];
-  trackGroupId: string;
-}
-
-export type PanelOrGroup = Panel|PanelGroup;
-
-export interface PanelContainerAttrs {
-  panels: PanelOrGroup[];
-  doesScroll: boolean;
-  kind: 'TRACKS'|'OVERVIEW';
-  className?: string;
-}
 
 interface PanelInfo {
   id: string;  // Can be == '' for singleton panels.

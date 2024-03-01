@@ -37,9 +37,9 @@ import {
   timeScaleForVisibleWindow,
 } from './gridline_helper';
 import {PanelSize} from './panel';
-import {Panel} from './panel_container';
 import {isTraceLoaded} from './sidebar';
 import {Timestamp} from './widgets/timestamp';
+import {Panel} from './panel_container_common';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -62,6 +62,7 @@ export class NotesPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly height = 20;
 
   hoveredX: null|number = null;
 

@@ -28,8 +28,8 @@ import {
 import {globals} from './globals';
 import {drawGridLines} from './gridline_helper';
 import {PanelSize} from './panel';
-import {Panel} from './panel_container';
 import {CrashButton, renderChips, renderHoveredCursorVertical, renderHoveredNoteVertical, renderNoteVerticals, renderWakeupVertical, TrackContent} from './track_panel';
+import {Panel} from './panel_container_common';
 import {canvasClip} from '../common/canvas_utils';
 
 interface Attrs {
@@ -47,6 +47,10 @@ export class TrackGroupPanel implements Panel {
   readonly selectable = true;
   readonly key: string;
   readonly trackGroupId: string;
+
+  get height() {
+    return Math.max(this.attrs.trackFSM?.track.getHeight() ?? 0, 40);
+  }
 
   constructor(private attrs: Attrs) {
     this.trackGroupId = attrs.trackGroupId;

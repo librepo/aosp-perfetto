@@ -30,7 +30,7 @@ import {NotesPanel} from './notes_panel';
 import {OverviewTimelinePanel} from './overview_timeline_panel';
 import {createPage} from './pages';
 import {PanAndZoomHandler} from './pan_and_zoom_handler';
-import {Panel, PanelContainer, PanelOrGroup} from './panel_container';
+import {PanelContainer} from './panel_container';
 import {publishShowPanningHint} from './publish';
 import {TabPanel} from './tab_panel';
 import {TickmarkPanel} from './tickmark_panel';
@@ -40,12 +40,21 @@ import {DISMISSED_PANNING_HINT_KEY} from './topbar';
 import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel} from './track_panel';
 import {assertExists} from '../base/logging';
+import {Panel, PanelOrGroup} from './panel_container_common';
+import {PanelContainerVirtual} from './panel_container_virtual';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
   name: 'Overview Panel',
   description: 'Show the panel providing an overview of the trace',
   defaultValue: true,
+});
+
+const VIRTUAL_SCROLLING_FLAG = featureFlags.register({
+  id: 'timelineVirtualScrolling',
+  name: 'Use experimental virtual scrolling in timeline',
+  description: 'Improves performance for traces with large numbers of tracks.',
+  defaultValue: false,
 });
 
 // Checks if the mousePos is within 3px of the start or end of the
@@ -322,12 +331,19 @@ class TraceViewer implements m.ClassComponent {
           }),
           kind: 'TRACKS',
         }),
-        m(PanelContainer, {
-          className: 'scrolling-panel-container',
-          doesScroll: true,
-          panels: scrollingPanels,
-          kind: 'TRACKS',
-        }),
+        VIRTUAL_SCROLLING_FLAG.get() ?
+          m(PanelContainerVirtual, {
+            className: 'scrolling-panel-container',
+            doesScroll: true,
+            panels: scrollingPanels,
+            kind: 'TRACKS',
+          }) :
+          m(PanelContainer, {
+            className: 'scrolling-panel-container',
+            doesScroll: true,
+            panels: scrollingPanels,
+            kind: 'TRACKS',
+          }),
       ),
       this.renderTabPanel());
 
