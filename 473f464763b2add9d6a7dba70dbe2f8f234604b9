@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910c9438_a2764f89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-02T15:03:38Z",
+      "side": 1,
+      "message": "Zim/Ioannis, does the shape/naming of the config option and resulting fields make sense to you?",
+      "revId": "473f464763b2add9d6a7dba70dbe2f8f234604b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
