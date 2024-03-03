@@ -122,31 +122,22 @@ RangeOrBitVector ArrangementOverlay::ChainImpl::SearchValidated(
   return RangeOrBitVector(std::move(builder).Build());
 }
 
-RangeOrBitVector ArrangementOverlay::ChainImpl::IndexSearchValidated(
+void ArrangementOverlay::ChainImpl::IndexSearchValidated(
     FilterOp op,
     SqlValue sql_val,
-    Indices indices) const {
+    IndicesNew& indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB,
                     "ArrangementOverlay::ChainImpl::IndexSearch");
 
-  std::vector<uint32_t> storage_iv(indices.size);
-  // Should be SIMD optimized.
-  for (uint32_t i = 0; i < indices.size; ++i) {
-    storage_iv[i] = (*arrangement_)[indices.data[i]];
+  for (auto& i : indices.token) {
+    i.index = (*arrangement_)[i.index];
   }
-
   // If both the arrangment passed indices are monotonic, we know that this
   // state was not lost.
-  if (indices.state == Indices::State::kMonotonic) {
-    return inner_->IndexSearchValidated(
-        op, sql_val,
-        Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
-                arrangement_state_});
-  }
-  return inner_->IndexSearchValidated(
-      op, sql_val,
-      Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
-              Indices::State::kNonmonotonic});
+  indices.state = indices.state == Indices::State::kMonotonic
+                      ? arrangement_state_
+                      : Indices::State::kNonmonotonic;
+  return inner_->IndexSearchValidated(op, sql_val, indices);
 }
 
 void ArrangementOverlay::ChainImpl::StableSort(SortToken* start,

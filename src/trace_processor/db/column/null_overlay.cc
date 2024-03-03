@@ -162,70 +162,42 @@ RangeOrBitVector NullOverlay::ChainImpl::SearchValidated(FilterOp op,
   return RangeOrBitVector(std::move(res));
 }
 
-RangeOrBitVector NullOverlay::ChainImpl::IndexSearchValidated(
-    FilterOp op,
-    SqlValue sql_val,
-    Indices indices) const {
+void NullOverlay::ChainImpl::IndexSearchValidated(FilterOp op,
+                                                  SqlValue sql_val,
+                                                  IndicesNew& indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB,
                     "NullOverlay::ChainImpl::IndexSearch");
 
   if (op == FilterOp::kIsNull) {
+    PERFETTO_FATAL("TODO");
+  }
+
+  auto keep_only_non_null = [this, &indices]() {
+    indices.token.erase(
+        std::remove_if(indices.token.begin(), indices.token.end(),
+                       [this](const IndicesNew::IndexToken& idx) {
+                         return !non_null_->IsSet(idx.index);
+                       }),
+        indices.token.end());
+    return;
+  };
+  if (op == FilterOp::kIsNotNull) {
     switch (inner_->ValidateSearchConstraints(op, sql_val)) {
-      case SearchValidationResult::kNoData: {
-        BitVector::Builder null_indices(indices.size);
-        for (const uint32_t* it = indices.data;
-             it != indices.data + indices.size; it++) {
-          null_indices.Append(!non_null_->IsSet(*it));
-        }
-        // There is no need to search in underlying storage. We should just
-        // check if the index is set in |non_null_|.
-        return RangeOrBitVector(std::move(null_indices).Build());
-      }
+      case SearchValidationResult::kNoData:
+        indices.token.clear();
+        return;
       case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices.size));
-      case SearchValidationResult::kOk:
-        break;
-    }
-  } else if (op == FilterOp::kIsNotNull) {
-    switch (inner_->ValidateSearchConstraints(op, sql_val)) {
-      case SearchValidationResult::kNoData: {
-        BitVector::Builder non_null_indices(indices.size);
-        for (const uint32_t* it = indices.data;
-             it != indices.data + indices.size; it++) {
-          non_null_indices.Append(non_null_->IsSet(*it));
-        }
-        // There is no need to search in underlying storage. We should just
-        // check if the index is set in |non_null_|.
-        return RangeOrBitVector(std::move(non_null_indices).Build());
-      }
-      case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices.size));
+        keep_only_non_null();
+        return;
       case SearchValidationResult::kOk:
         break;
     }
   }
-
-  BitVector::Builder storage_non_null(indices.size);
-  std::vector<uint32_t> storage_iv;
-  storage_iv.reserve(indices.size);
-  for (const uint32_t* it = indices.data; it != indices.data + indices.size;
-       it++) {
-    bool is_non_null = non_null_->IsSet(*it);
-    if (is_non_null) {
-      storage_iv.push_back(non_null_->CountSetBits(*it));
-    }
-    storage_non_null.Append(is_non_null);
+  keep_only_non_null();
+  for (auto& token : indices.token) {
+    token.index = non_null_->CountSetBits(token.index);
   }
-  RangeOrBitVector range_or_bv = inner_->IndexSearchValidated(
-      op, sql_val,
-      Indices{storage_iv.data(), static_cast<uint32_t>(storage_iv.size()),
-              indices.state});
-  BitVector res =
-      ReconcileStorageResult(op, std::move(storage_non_null).Build(),
-                             std::move(range_or_bv), Range(0, indices.size));
-
-  PERFETTO_DCHECK(res.size() == indices.size);
-  return RangeOrBitVector(std::move(res));
+  inner_->IndexSearchValidated(op, sql_val, indices);
 }
 
 Range NullOverlay::ChainImpl::OrderedIndexSearchValidated(

@@ -55,9 +55,7 @@ class StringStorage final : public DataLayer {
 
     RangeOrBitVector SearchValidated(FilterOp, SqlValue, Range) const override;
 
-    RangeOrBitVector IndexSearchValidated(FilterOp,
-                                          SqlValue,
-                                          Indices) const override;
+    void IndexSearchValidated(FilterOp, SqlValue, IndicesNew&) const override;
 
     Range OrderedIndexSearchValidated(FilterOp,
                                       SqlValue,

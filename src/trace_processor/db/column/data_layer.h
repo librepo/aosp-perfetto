@@ -138,6 +138,7 @@ class DataLayerChain {
   PERFETTO_ALWAYS_INLINE RangeOrBitVector Search(FilterOp op,
                                                  SqlValue value,
                                                  Range range) const {
+    PERFETTO_DCHECK(range.end < size());
     switch (ValidateSearchConstraints(op, value)) {
       case SearchValidationResult::kAllData:
         return RangeOrBitVector(range);
@@ -163,16 +164,18 @@ class DataLayerChain {
   // Notes for implementors:
   //  * Implementations should ensure that, if they return a BitVector, it is
   //    precisely of size |indices_count|.
-  PERFETTO_ALWAYS_INLINE RangeOrBitVector IndexSearch(FilterOp op,
-                                                      SqlValue value,
-                                                      Indices indices) const {
+  PERFETTO_ALWAYS_INLINE void IndexSearch(FilterOp op,
+                                          SqlValue value,
+                                          IndicesNew& indices) const {
     switch (ValidateSearchConstraints(op, value)) {
       case SearchValidationResult::kAllData:
-        return RangeOrBitVector(Range(0, indices.size));
+        return;
       case SearchValidationResult::kNoData:
-        return RangeOrBitVector(Range());
+        indices.token.clear();
+        return;
       case SearchValidationResult::kOk:
-        return IndexSearchValidated(op, value, indices);
+        IndexSearchValidated(op, value, indices);
+        return;
     }
     PERFETTO_FATAL("For GCC");
   }
@@ -254,9 +257,7 @@ class DataLayerChain {
 
   // Post-validated implementation of |IndexSearch|. See |IndexSearch|'s
   // documentation.
-  virtual RangeOrBitVector IndexSearchValidated(FilterOp,
-                                                SqlValue,
-                                                Indices) const = 0;
+  virtual void IndexSearchValidated(FilterOp, SqlValue, IndicesNew&) const = 0;
 
   // Post-validated implementation of |OrderedIndexSearch|. See
   // |OrderedIndexSearch|'s documentation.

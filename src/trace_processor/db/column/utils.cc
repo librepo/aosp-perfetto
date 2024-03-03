@@ -113,4 +113,17 @@ std::optional<Range> CanReturnEarly(SearchValidationResult res,
   PERFETTO_FATAL("For GCC");
 }
 
+bool CanReturnEarly(SearchValidationResult res, IndicesNew& indices) {
+  switch (res) {
+    case SearchValidationResult::kOk:
+      return false;
+    case SearchValidationResult::kAllData:
+      return true;
+    case SearchValidationResult::kNoData:
+      indices.token.clear();
+      return true;
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
 }  // namespace perfetto::trace_processor::column::utils

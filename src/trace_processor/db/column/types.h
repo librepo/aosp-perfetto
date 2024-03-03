@@ -19,6 +19,7 @@
 #include <cstdint>
 #include <utility>
 #include <variant>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -126,6 +127,17 @@ struct Indices {
   const uint32_t* data = nullptr;
   uint32_t size = 0;
   State state = Indices::State::kNonmonotonic;
+};
+
+// Index vector related data required to Filter using IndexSearch.
+struct IndicesNew {
+  struct IndexToken {
+    uint32_t index;
+    uint32_t payload;
+  };
+
+  std::vector<IndexToken> token;
+  Indices::State state = Indices::State::kNonmonotonic;
 };
 
 }  // namespace perfetto::trace_processor
