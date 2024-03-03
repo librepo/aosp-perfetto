@@ -73,6 +73,26 @@ uint64_t Pdep(uint64_t word, uint64_t mask) {
 #endif
 }
 
+// This function implements the PEXT instruction in x64 as a loop.
+// See https://www.felixcloutier.com/x86/pext for details on what PEXT does.
+//
+// Unfortunately, as we're emulating this in software, it scales with the number
+// of set bits in |mask| rather than being a constant time instruction:
+// therefore, this should be avoided where real instructions are available.
+uint64_t PextSlow(uint64_t, uint64_t) {
+  PERFETTO_FATAL("TODO");
+}
+
+// See |PextSlow| for information on PDEP.
+uint64_t Pext(uint64_t word, uint64_t mask) {
+#if PERFETTO_BUILDFLAG(PERFETTO_X64_CPU_OPT)
+  base::ignore_result(PextSlow);
+  return _pext_u64(word, mask);
+#else
+  return PextSlow(word, mask);
+#endif
+}
+
 }  // namespace
 
 BitVector::BitVector() = default;
@@ -305,12 +325,35 @@ void BitVector::UpdateSetBits(const BitVector& update) {
 }
 
 void BitVector::SelectBits(const BitVector& mask_bv) {
-  BitVector::Builder res(mask_bv.CountSetBits(size_));
-  for (auto it = mask_bv.IterateSetBits(); it && it.index() < size();
-       it.Next()) {
-    res.Append(IsSet(it.index()));
+  PERFETTO_DCHECK(size() <= mask_bv.size());
+
+  uint32_t set_bits_in_mask = mask_bv.CountSetBits(size());
+
+  const uint64_t* data = words_.data();
+  const uint64_t* data_end = words_.data() + WordCount(size());
+  const uint64_t* mask = mask_bv.words_.data();
+
+  uint32_t bits_count = 0;
+  uint64_t* out_word = words_.data();
+  for (; data != data_end; ++data, ++mask) {
+    uint64_t ext = Pext(*data, *mask);
+    *out_word = bits_count == 0 ? ext : *out_word | (ext << bits_count);
+
+    auto popcount = static_cast<uint32_t>(PERFETTO_POPCOUNT(*mask));
+    bits_count += popcount;
+
+    bool next_word_data = bits_count > 64;
+    out_word += bits_count >= 64;
+    bits_count %= 64;
+    *out_word = next_word_data ? ext >> (popcount - bits_count) : *out_word;
   }
-  *this = std::move(res).Build();
+
+  // TODO(lalitm): describe this check.
+  PERFETTO_DCHECK(out_word - words_.data() <= WordCount(set_bits_in_mask));
+  Resize(set_bits_in_mask);
+  for (uint32_t i = 1; i < counts_.size(); ++i) {
+    counts_[i] = counts_[i - 1] + ConstBlockFromIndex(i - 1).CountSetBits();
+  }
 }
 
 BitVector BitVector::FromSortedIndexVector(
