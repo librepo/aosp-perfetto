@@ -50,9 +50,7 @@ class RangeOverlay final : public DataLayer {
 
     RangeOrBitVector SearchValidated(FilterOp, SqlValue, Range) const override;
 
-    RangeOrBitVector IndexSearchValidated(FilterOp p,
-                                          SqlValue,
-                                          Indices) const override;
+    void IndexSearchValidated(FilterOp p, SqlValue, IndicesNew&) const override;
 
     Range OrderedIndexSearchValidated(FilterOp,
                                       SqlValue,

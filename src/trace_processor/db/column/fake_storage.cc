@@ -82,25 +82,26 @@ RangeOrBitVector FakeStorageChain::SearchValidated(FilterOp,
   PERFETTO_FATAL("For GCC");
 }
 
-RangeOrBitVector FakeStorageChain::IndexSearchValidated(FilterOp,
-                                                        SqlValue,
-                                                        Indices indices) const {
+void FakeStorageChain::IndexSearchValidated(FilterOp,
+                                            SqlValue,
+                                            IndicesNew& indices) const {
   switch (strategy_) {
     case kAll:
-      return RangeOrBitVector(Range(0, indices.size));
+      return;
     case kNone:
-      return RangeOrBitVector(Range());
+      indices.token.clear();
+      return;
     case kRange:
-    case kBitVector: {
-      BitVector::Builder builder(indices.size);
-      for (const uint32_t* it = indices.data; it != indices.data + indices.size;
-           ++it) {
-        bool in_range = strategy_ == kRange && range_.Contains(*it);
-        bool in_bv = strategy_ == kBitVector && bit_vector_.IsSet(*it);
-        builder.Append(in_range || in_bv);
-      }
-      return RangeOrBitVector(std::move(builder).Build());
-    }
+    case kBitVector:
+      indices.token.erase(
+          std::remove_if(
+              indices.token.begin(), indices.token.end(),
+              [this](uint32_t idx) {
+                bool in_range = strategy_ == kRange && range_.Contains(idx);
+                bool in_bv = strategy_ == kBitVector && bit_vector_.IsSet(idx);
+                return !in_range && !in_bv;
+              }),
+          indices.token.end());
   }
   PERFETTO_FATAL("For GCC");
 }

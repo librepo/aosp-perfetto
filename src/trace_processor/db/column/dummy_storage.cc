@@ -43,9 +43,9 @@ RangeOrBitVector DummyStorage::ChainImpl::SearchValidated(FilterOp,
   PERFETTO_FATAL("Shouldn't be called");
 }
 
-RangeOrBitVector DummyStorage::ChainImpl::IndexSearchValidated(FilterOp,
-                                                               SqlValue,
-                                                               Indices) const {
+void DummyStorage::ChainImpl::IndexSearchValidated(FilterOp,
+                                                   SqlValue,
+                                                   IndicesNew&) const {
   PERFETTO_FATAL("Shouldn't be called");
 }
 

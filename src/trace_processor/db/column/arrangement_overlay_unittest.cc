@@ -98,7 +98,7 @@ TEST(ArrangementOverlay, IndexSearch) {
   auto chain = storage.MakeChain(std::move(fake));
 
   std::vector<uint32_t> table_idx{7u, 1u, 3u};
-  RangeOrBitVector res = chain->IndexSearch(
+  chain->IndexSearch(
       FilterOp::kGe, SqlValue::Long(0u),
       Indices{table_idx.data(), static_cast<uint32_t>(table_idx.size()),
               Indices::State::kNonmonotonic});

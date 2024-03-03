@@ -458,43 +458,45 @@ RangeOrBitVector NumericStorageBase::ChainImpl::SearchValidated(
   return RangeOrBitVector(LinearSearchInternal(op, val, search_range));
 }
 
-RangeOrBitVector NumericStorageBase::ChainImpl::IndexSearchValidated(
+void NumericStorageBase::ChainImpl::IndexSearchValidated(
     FilterOp op,
     SqlValue sql_val,
-    Indices indices) const {
-  PERFETTO_DCHECK(*std::max_element(indices.data, indices.data + indices.size) <
-                  size());
-
+    IndicesNew& indices) const {
   PERFETTO_TP_TRACE(
       metatrace::Category::DB, "NumericStorage::ChainImpl::IndexSearch",
-      [indices, op](metatrace::Record* r) {
-        r->AddArg("Count", std::to_string(indices.size));
+      [&indices, op](metatrace::Record* r) {
+        r->AddArg("Count", std::to_string(indices.token.size()));
         r->AddArg("Op", std::to_string(static_cast<uint32_t>(op)));
       });
 
   // Mismatched types - value is double and column is int.
   if (sql_val.type == SqlValue::kDouble &&
       storage_type_ != ColumnType::kDouble) {
-    auto ret_opt =
-        utils::CanReturnEarly(IntColumnWithDouble(op, &sql_val), indices.size);
-    if (ret_opt) {
-      return RangeOrBitVector(*ret_opt);
+    if (utils::CanReturnEarly(IntColumnWithDouble(op, &sql_val), indices)) {
+      return;
     }
   }
 
   // Mismatched types - column is double and value is int.
   if (sql_val.type != SqlValue::kDouble &&
       storage_type_ == ColumnType::kDouble) {
-    auto ret_opt =
-        utils::CanReturnEarly(DoubleColumnWithInt(op, &sql_val), indices.size);
-    if (ret_opt) {
-      return RangeOrBitVector(*ret_opt);
+    if (utils::CanReturnEarly(DoubleColumnWithInt(op, &sql_val), indices)) {
+      return;
     }
   }
 
   NumericValue val = GetNumericTypeVariant(storage_type_, sql_val);
-  return RangeOrBitVector(
-      IndexSearchInternal(op, val, indices.data, indices.size));
+  std::visit(
+      [this, &indices, op](auto val) {
+        using T = decltype(val);
+        auto* start = static_cast<const std::vector<T>*>(vector_ptr_)->data();
+        std::visit(
+            [start, &indices, val](auto comparator) {
+              utils::IndexSearchWithComparator(val, start, indices, comparator);
+            },
+            GetFilterOpVariant<T>(op));
+      },
+      val);
 }
 
 Range NumericStorageBase::ChainImpl::OrderedIndexSearchValidated(
@@ -601,27 +603,6 @@ BitVector NumericStorageBase::ChainImpl::LinearSearchInternal(
   } else {
     PERFETTO_DFATAL("Invalid");
   }
-  return std::move(builder).Build();
-}
-
-BitVector NumericStorageBase::ChainImpl::IndexSearchInternal(
-    FilterOp op,
-    NumericValue val,
-    const uint32_t* indices,
-    uint32_t indices_count) const {
-  BitVector::Builder builder(indices_count);
-  std::visit(
-      [this, indices, op, &builder](auto val) {
-        using T = decltype(val);
-        auto* start = static_cast<const std::vector<T>*>(vector_ptr_)->data();
-        std::visit(
-            [start, indices, val, &builder](auto comparator) {
-              utils::IndexSearchWithComparator(val, start, indices, comparator,
-                                               builder);
-            },
-            GetFilterOpVariant<T>(op));
-      },
-      val);
   return std::move(builder).Build();
 }
 
