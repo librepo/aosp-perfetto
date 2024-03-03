@@ -64,6 +64,7 @@ class ColumnStorage final : public ColumnStorageBase {
   void Append(T val) { vector_.emplace_back(val); }
   void Set(uint32_t idx, T val) { vector_[idx] = val; }
   PERFETTO_NO_INLINE void ShrinkToFit() { vector_.shrink_to_fit(); }
+  std::vector<T>& vector() { return vector_; }
   const std::vector<T>& vector() const { return vector_; }
 
   const void* data() const final { return vector_.data(); }

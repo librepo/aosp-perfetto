@@ -42,7 +42,6 @@
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
-#include "src/trace_processor/util/sql_argument.h"
 #include "src/trace_processor/util/sql_modules.h"
 
 namespace perfetto::trace_processor {
@@ -164,7 +163,7 @@ class PerfettoSqlEngine {
     auto stmt = ExecuteUntilLastStatement(
         SqlSource::FromTraceProcessorImplementation(kAllTablesQuery));
     PERFETTO_CHECK(stmt.ok());
-    uint32_t query_count =
+    auto query_count =
         static_cast<uint32_t>(sqlite3_column_int(stmt->stmt.sqlite_stmt(), 0));
     PERFETTO_CHECK(!stmt->stmt.Step());
     PERFETTO_CHECK(stmt->stmt.status().ok());
@@ -207,13 +206,6 @@ class PerfettoSqlEngine {
   static base::StatusOr<std::vector<std::string>>
   GetColumnNamesFromSelectStatement(const SqliteEngine::PreparedStatement& stmt,
                                     const char* tag);
-
-  // Validates that the column names in |column_names| match the |schema|.
-  // |operator_name| is used in the error message if the statement is invalid.
-  static base::Status ValidateColumnNames(
-      const std::vector<std::string>& column_names,
-      const std::vector<sql_argument::ArgumentDefinition>& schema,
-      const char* operator_name);
 
   // Given a module and a key, include the correct file(s) from the module.
   // The key can contain a wildcard to include all files in the module with the

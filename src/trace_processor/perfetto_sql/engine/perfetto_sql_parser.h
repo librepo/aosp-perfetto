@@ -24,10 +24,12 @@
 #include <vector>
 
 #include "function_util.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_tokenizer.h"
+#include "src/trace_processor/util/sql_argument.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -63,7 +65,7 @@ class PerfettoSqlParser {
     std::string name;
     // SQL source for the select statement.
     SqlSource sql;
-    std::vector<sql_argument::ArgumentDefinition> schema;
+    std::vector<sql_argument::TableColumnDefinition> schema;
   };
   // Indicates that the specified SQL was a CREATE PERFETTO VIEW statement
   // with the following parameters.
@@ -137,40 +139,63 @@ class PerfettoSqlParser {
   PerfettoSqlParser(PerfettoSqlParser&&) = delete;
   PerfettoSqlParser& operator=(PerfettoSqlParser&&) = delete;
 
-  // Most of the code needs sql_argument::ArgumentDefinition, but we explcitly
-  // track raw arguments separately, as macro implementations need access to
-  // the underlying tokens.
-  struct RawArgument {
+  // Most of the code needs sql_argument::ArgumentDefinition or
+  // sql_argument::TableColumnDefinition, but we explcitly track raw arguments
+  // separately, as macro implementations need access to the underlying tokens.
+  struct RawArgumentOrTableColumn {
     SqliteTokenizer::Token name;
     SqliteTokenizer::Token type;
+    std::optional<SqliteTokenizer::Token> indexed;
   };
 
   bool ParseCreatePerfettoFunction(
       bool replace,
       SqliteTokenizer::Token first_non_space_token);
 
-  enum class TableOrView {
-    kTable,
-    kView,
-  };
-  bool ParseCreatePerfettoTableOrView(
-      bool replace,
-      SqliteTokenizer::Token first_non_space_token,
-      TableOrView table_or_view);
+  bool ParseCreatePerfettoView(bool replace,
+                               SqliteTokenizer::Token first_non_space_token);
+
+  bool ParseCreatePerfettoTable(bool replace,
+                                SqliteTokenizer::Token first_non_space_token);
 
   bool ParseIncludePerfettoModule(SqliteTokenizer::Token first_non_space_token);
 
   bool ParseCreatePerfettoMacro(bool replace);
 
+  // Parse the arguments or table columns in their raw token form.
+  // Guarantees to call false if std::nullopt is returned.
+  bool ParseRawArgumentOrTableColumns(std::vector<RawArgumentOrTableColumn>&);
+
+  // Same as above, but also convert the raw tokens into argument definitions.
+  template <typename T, typename Resolver>
+  bool ParseAndResolveDefinitions(std::vector<T>& defs, Resolver resolver) {
+    std::vector<RawArgumentOrTableColumn> raw_args;
+    if (!ParseRawArgumentOrTableColumns(raw_args)) {
+      return false;
+    }
+    for (const auto& raw_arg : raw_args) {
+      std::optional<T> def = resolver(raw_arg);
+      if (!def) {
+        return false;
+      }
+      defs.emplace_back(*std::move(def));
+    }
+    return true;
+  }
+
   // Convert a "raw" argument (i.e. one that points to specific tokens) to the
   // argument definition consumed by the rest of the SQL code.
   // Guarantees to call ErrorAtToken if std::nullopt is returned.
-  std::optional<sql_argument::ArgumentDefinition> ResolveRawArgument(
-      RawArgument arg);
-  // Parse the arguments in their raw token form.
-  bool ParseRawArguments(std::vector<RawArgument>&);
-  // Same as above, but also convert the raw tokens into argument definitions.
-  bool ParseArguments(std::vector<sql_argument::ArgumentDefinition>&);
+  bool ParseArguments(std::vector<sql_argument::ArgumentDefinition>& defs);
+
+  // Convert a "raw" column (i.e. one that points to specific tokens) to the
+  // column definition consumed by the rest of the SQL code.
+  // Guarantees to call ErrorAtToken if std::nullopt is returned.
+  bool ParseTableColumns(
+      std::vector<sql_argument::TableColumnDefinition>& defs);
+
+  std::optional<sql_argument::ArgumentDefinition> ResolveArgumentDefinition(
+      const RawArgumentOrTableColumn&);
 
   bool ErrorAtToken(const SqliteTokenizer::Token&, const char* error, ...);
 

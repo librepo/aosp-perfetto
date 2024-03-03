@@ -35,6 +35,7 @@
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/runtime_table.h"
 #include "src/trace_processor/db/table.h"
@@ -164,6 +165,86 @@ std::string GetTokenNamesAllowedInMacro() {
     result.emplace_back(token);
   }
   return base::Join(result, ", ");
+}
+
+// Validates that the column names in |column_names| match the |schema|.
+// |operator_name| is used in the error message if the statement is invalid.
+base::Status ValidateColumnNames(const std::vector<std::string>& column_names,
+                                 const sql_argument::ArgumentDefinition* begin,
+                                 const sql_argument::ArgumentDefinition* end,
+                                 const char* tag) {
+  // If the user has not provided a schema, we have nothing to validate.
+  if (begin == end) {
+    return base::OkStatus();
+  }
+
+  std::vector<std::string> columns_missing_from_query;
+  std::vector<std::string> columns_missing_from_schema;
+
+  for (const std::string& name : column_names) {
+    bool present = std::find_if(begin, end, [&name](const auto& arg) {
+                     return arg.name() == base::StringView(name);
+                   }) != end;
+    if (!present) {
+      columns_missing_from_schema.push_back(name);
+    }
+  }
+
+  for (const auto* it = begin; it != end; ++it) {
+    bool present = std::find_if(column_names.begin(), column_names.end(),
+                                [it](const std::string& name) {
+                                  return it->name() == base::StringView(name);
+                                }) != column_names.end();
+    if (!present) {
+      columns_missing_from_query.push_back(it->name().ToStdString());
+    }
+  }
+
+  if (columns_missing_from_query.empty() &&
+      columns_missing_from_schema.empty()) {
+    return base::OkStatus();
+  }
+
+  if (columns_missing_from_query.empty()) {
+    return base::ErrStatus(
+        "%s: the following columns are missing from the schema: %s", tag,
+        base::Join(columns_missing_from_schema, ", ").c_str());
+  }
+
+  if (columns_missing_from_schema.empty()) {
+    return base::ErrStatus(
+        "%s: the following columns are declared in the schema, but do not "
+        "exist: %s",
+        tag, base::Join(columns_missing_from_query, ", ").c_str());
+  }
+
+  return base::ErrStatus(
+      "%s: the following columns are declared in the schema, but do not exist: "
+      "%s; and the folowing columns exist, but are not declared: %s",
+      tag, base::Join(columns_missing_from_query, ", ").c_str(),
+      base::Join(columns_missing_from_schema, ", ").c_str());
+}
+
+std::vector<RuntimeTable::ColumnSchema> CreateColumnSchema(
+    std::vector<std::string> column_names,
+    const std::vector<sql_argument::TableColumnDefinition>& cols) {
+  std::vector<RuntimeTable::ColumnSchema> schema;
+  schema.reserve(column_names.size());
+  if (cols.empty()) {
+    for (auto& name : column_names) {
+      schema.push_back(
+          RuntimeTable::ColumnSchema{std::move(name), std::nullopt, false});
+    }
+    return schema;
+  }
+
+  PERFETTO_CHECK(column_names.size() == cols.size());
+  for (uint32_t i = 0; i < column_names.size(); ++i) {
+    SqlValue::Type type = sql_argument::TypeToSqlValueType(cols[i].type());
+    schema.push_back(RuntimeTable::ColumnSchema{std::move(column_names[i]),
+                                                type, cols[i].is_indexed()});
+  }
+  return schema;
 }
 
 }  // namespace
@@ -430,13 +511,16 @@ base::Status PerfettoSqlEngine::ExecuteCreateTable(
   base::StatusOr<std::vector<std::string>> maybe_column_names =
       GetColumnNamesFromSelectStatement(stmt, "CREATE PERFETTO TABLE");
   RETURN_IF_ERROR(maybe_column_names.status());
-  std::vector<std::string> column_names = *maybe_column_names;
 
-  RETURN_IF_ERROR(ValidateColumnNames(column_names, create_table.schema,
-                                      "CREATE PERFETTO TABLE"));
+  std::vector<std::string> column_names = std::move(*maybe_column_names);
+  RETURN_IF_ERROR(ValidateColumnNames(
+      column_names, &*create_table.schema.begin(), &*create_table.schema.end(),
+      "CREATE PERFETTO TABLE"));
 
   size_t column_count = column_names.size();
-  RuntimeTable::Builder builder(pool_, std::move(column_names));
+  std::vector<RuntimeTable::ColumnSchema> col_schema =
+      CreateColumnSchema(std::move(column_names), create_table.schema);
+  RuntimeTable::Builder builder(pool_, std::move(col_schema));
   uint32_t rows = 0;
   int res;
   for (res = sqlite3_step(stmt.sqlite_stmt()); res == SQLITE_ROW;
@@ -462,6 +546,7 @@ base::Status PerfettoSqlEngine::ExecuteCreateTable(
           break;
         }
         case SQLITE_BLOB:
+        default:
           return base::ErrStatus(
               "CREATE PERFETTO TABLE on column '%s' in table '%s': bytes "
               "columns are not supported",
@@ -531,8 +616,9 @@ base::Status PerfettoSqlEngine::ExecuteCreateView(
     RETURN_IF_ERROR(maybe_column_names.status());
     std::vector<std::string> column_names = *maybe_column_names;
 
-    RETURN_IF_ERROR(ValidateColumnNames(column_names, create_view.schema,
-                                        "CREATE PERFETTO VIEW"));
+    RETURN_IF_ERROR(ValidateColumnNames(
+        column_names, &*create_view.schema.begin(), &*create_view.schema.end(),
+        "CREATE PERFETTO VIEW"));
   }
 
   RETURN_IF_ERROR(Execute(create_view.create_view_sql).status());
@@ -833,63 +919,6 @@ PerfettoSqlEngine::GetColumnNamesFromSelectStatement(
     column_names.push_back(col_name);
   }
   return column_names;
-}
-
-base::Status PerfettoSqlEngine::ValidateColumnNames(
-    const std::vector<std::string>& column_names,
-    const std::vector<sql_argument::ArgumentDefinition>& schema,
-    const char* tag) {
-  // If the user has not provided a schema, we have nothing to validate.
-  if (schema.empty()) {
-    return base::OkStatus();
-  }
-
-  std::vector<std::string> columns_missing_from_query;
-  std::vector<std::string> columns_missing_from_schema;
-
-  for (const std::string& name : column_names) {
-    bool present =
-        std::find_if(schema.begin(), schema.end(), [&name](const auto& arg) {
-          return arg.name() == base::StringView(name);
-        }) != schema.end();
-    if (!present) {
-      columns_missing_from_schema.push_back(name);
-    }
-  }
-
-  for (const auto& arg : schema) {
-    bool present = std::find_if(column_names.begin(), column_names.end(),
-                                [&arg](const std::string& name) {
-                                  return arg.name() == base::StringView(name);
-                                }) != column_names.end();
-    if (!present) {
-      columns_missing_from_query.push_back(arg.name().ToStdString());
-    }
-  }
-
-  if (columns_missing_from_query.empty() &&
-      columns_missing_from_schema.empty()) {
-    return base::OkStatus();
-  }
-
-  if (columns_missing_from_query.empty()) {
-    return base::ErrStatus(
-        "%s: the following columns are missing from the schema: %s", tag,
-        base::Join(columns_missing_from_schema, ", ").c_str());
-  }
-
-  if (columns_missing_from_schema.empty()) {
-    return base::ErrStatus(
-        "%s: the following columns are declared in the schema, but do not "
-        "exist: %s",
-        tag, base::Join(columns_missing_from_query, ", ").c_str());
-  }
-
-  return base::ErrStatus(
-      "%s: the following columns are declared in the schema, but do not exist: "
-      "%s; and the folowing columns exist, but are not declared: %s",
-      tag, base::Join(columns_missing_from_query, ", ").c_str(),
-      base::Join(columns_missing_from_schema, ", ").c_str());
 }
 
 const RuntimeTable* PerfettoSqlEngine::GetRuntimeTableOrNull(

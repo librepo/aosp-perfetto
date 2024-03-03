@@ -26,6 +26,7 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
+#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
@@ -51,9 +52,14 @@ class RuntimeTable : public Table {
                                       StringStorage,
                                       DoubleStorage,
                                       NullDoubleStorage>;
+  struct ColumnSchema {
+    std::string name;
+    std::optional<SqlValue::Type> type;
+    bool indexed = false;
+  };
   class Builder {
    public:
-    Builder(StringPool* pool, std::vector<std::string> col_names);
+    Builder(StringPool* pool, std::vector<ColumnSchema>);
 
     base::Status AddNull(uint32_t idx);
     base::Status AddInteger(uint32_t idx, int64_t res);
@@ -64,7 +70,7 @@ class RuntimeTable : public Table {
 
    private:
     StringPool* string_pool_ = nullptr;
-    std::vector<std::string> col_names_;
+    std::vector<ColumnSchema> schema_;
     std::vector<std::unique_ptr<VariantStorage>> storage_;
   };
 
@@ -83,7 +89,7 @@ class RuntimeTable : public Table {
   const Table::Schema& schema() const { return schema_; }
 
  private:
-  std::vector<std::string> col_names_;
+  std::vector<ColumnSchema> col_schema;
   std::vector<std::unique_ptr<VariantStorage>> storage_;
   Table::Schema schema_;
 };

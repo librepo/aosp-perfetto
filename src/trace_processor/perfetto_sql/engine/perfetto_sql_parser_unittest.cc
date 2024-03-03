@@ -16,18 +16,20 @@
 
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_parser.h"
 
-#include <cstdint>
-#include <variant>
+#include <string>
+#include <utility>
 #include <vector>
 
-#include "perfetto/base/logging.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/status_or.h"
+#include "src/trace_processor/perfetto_sql/engine/function_util.h"
+#include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_test_utils.h"
 #include "src/trace_processor/sqlite/sql_source.h"
+#include "src/trace_processor/util/sql_argument.h"
 #include "test/gtest_and_gmock.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 using Result = PerfettoSqlParser::Statement;
 using Statement = PerfettoSqlParser::Statement;
@@ -44,7 +46,7 @@ class PerfettoSqlParserTest : public ::testing::Test {
  protected:
   base::StatusOr<std::vector<PerfettoSqlParser::Statement>> Parse(
       SqlSource sql) {
-    PerfettoSqlParser parser(sql, macros_);
+    PerfettoSqlParser parser(std::move(sql), macros_);
     std::vector<PerfettoSqlParser::Statement> results;
     while (parser.Next()) {
       results.push_back(std::move(parser.statement()));
@@ -273,7 +275,7 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoTableWithSchema) {
                                     false,
                                     "foo",
                                     FindSubstr(res, "SELECT 42 AS bar"),
-                                    {{"$bar", sql_argument::Type::kInt}},
+                                    {{"$bar", sql_argument::Type::kInt, false}},
                                 }));
   ASSERT_FALSE(parser.Next());
 }
@@ -363,5 +365,4 @@ TEST_F(PerfettoSqlParserTest, CreatePerfettoViewWithSchema) {
 }
 
 }  // namespace
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
