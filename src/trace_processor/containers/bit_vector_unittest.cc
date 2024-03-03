@@ -17,6 +17,7 @@
 #include "src/trace_processor/containers/bit_vector.h"
 
 #include <bitset>
+#include <cstdint>
 #include <limits>
 #include <random>
 
@@ -270,6 +271,16 @@ TEST(BitVectorUnittest, UpdateSetBitsWordBoundary) {
   ASSERT_FALSE(bv.IsSet(64));
 }
 
+TEST(BitVectorUnittest, UpdateSetBitsContractAppendFalse) {
+  BitVector bv(70u, true);
+  bv.UpdateSetBits(BitVector(60u));
+  for (uint32_t i = 0; i < 10; ++i) {
+    bv.AppendFalse();
+  }
+  ASSERT_FALSE(bv.IsSet(60));
+  ASSERT_FALSE(bv.IsSet(69));
+}
+
 TEST(BitVectorUnittest, UpdateSetBitsStress) {
   static constexpr uint32_t kCount = 21903;
   std::minstd_rand0 rand;
@@ -401,6 +412,18 @@ TEST(BitVectorUnittest, IntersectRangeStressTest) {
 
   ASSERT_EQ(intersected.IndexOfNthSet(0), 66u);
   ASSERT_EQ(intersected.CountSetBits(), 217u);
+}
+
+TEST(BitVectorUnittest, IntersectRangeAppendFalse) {
+  BitVector bv(70u, true);
+  BitVector out = bv.IntersectRange(10, 12u);
+  out.Resize(70u);
+
+  ASSERT_TRUE(out.IsSet(10u));
+  ASSERT_TRUE(out.IsSet(11u));
+  ASSERT_FALSE(out.IsSet(12u));
+  ASSERT_FALSE(out.IsSet(60u));
+  ASSERT_FALSE(out.IsSet(69u));
 }
 
 TEST(BitVectorUnittest, Range) {
@@ -584,6 +607,14 @@ TEST(BitVectorUnittest, NotBig) {
   bv.Not();
 
   EXPECT_EQ(bv.CountSetBits(), 820u);
+}
+
+TEST(BitVectorUnittest, NotAppendAfter) {
+  BitVector bv(30);
+  bv.Not();
+  bv.AppendFalse();
+
+  ASSERT_FALSE(bv.IsSet(30));
 }
 
 TEST(BitVectorUnittest, Or) {
