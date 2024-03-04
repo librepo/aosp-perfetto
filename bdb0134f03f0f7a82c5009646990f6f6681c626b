@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce16687b_8f8c270d",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "cur_word or sth",
+      "revId": "bdb0134f03f0f7a82c5009646990f6f6681c626b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d75d299_910d1967",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "word_mask?",
+      "revId": "bdb0134f03f0f7a82c5009646990f6f6681c626b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4101001_b5ad0d07",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "Maybe we should extract this, as it\u0027s (I think) the third usage of it so far",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 3
+      },
+      "revId": "bdb0134f03f0f7a82c5009646990f6f6681c626b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

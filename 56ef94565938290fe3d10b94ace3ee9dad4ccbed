@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9312fcc8_a716bf08",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "I think you should write one sentence on what pext is doing and add a link here. There is no reason to make it more difficult for developers that it already is. The comment + link would help a lot for quick debugging",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d92edc1_1017befd",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 372,
+        "startChar": 35,
+        "endLine": 372,
+        "endChar": 45
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6b2fe50_3a1156db",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "If there are no set bits in |out_word|",
+      "range": {
+        "startLine": 375,
+        "startChar": 7,
+        "endLine": 375,
+        "endChar": 54
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00eb4731_35c4739d",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "Not adding anything",
+      "range": {
+        "startLine": 375,
+        "startChar": 55,
+        "endLine": 375,
+        "endChar": 61
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bf4aaa_db39df85",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 385,
+        "startChar": 17,
+        "endLine": 385,
+        "endChar": 45
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37338246_f03d93a9",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T11:59:30Z",
+      "side": 1,
+      "message": "doesnt add anything",
+      "range": {
+        "startLine": 402,
+        "startChar": 26,
+        "endLine": 402,
+        "endChar": 47
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
