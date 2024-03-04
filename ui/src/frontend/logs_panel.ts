@@ -14,9 +14,8 @@
 
 import m from 'mithril';
 
-import {time, Time} from '../base/time';
+import {time, Time, TimeSpan} from '../base/time';
 import {Actions} from '../common/actions';
-import {HighPrecisionTimeSpan} from '../common/high_precision_time';
 import {
   LogBounds,
   LogBoundsKey,
@@ -93,10 +92,9 @@ export class LogPanel implements m.ClassComponent {
       firstVisibleLogTs,
       lastVisibleLogTs,
     } = this.bounds;
-    const vis = globals.timeline.visibleWindowTime;
+    const vis = globals.timeline.visibleTimeSpan;
 
-    const visibleLogSpan =
-        new HighPrecisionTimeSpan(firstVisibleLogTs, lastVisibleLogTs);
+    const visibleLogSpan = new TimeSpan(firstVisibleLogTs, lastVisibleLogTs);
     const isStale = !vis.contains(visibleLogSpan);
     const offset = Math.min(this.visibleRowOffset, totalVisibleLogs);
     const visCount = Math.min(totalVisibleLogs - offset, this.visibleRowCount);

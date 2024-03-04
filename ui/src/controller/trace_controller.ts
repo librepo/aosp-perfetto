@@ -28,10 +28,6 @@ import {
 } from '../common/actions';
 import {cacheTrace} from '../common/cache_manager';
 import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
-import {
   getEnabledMetatracingCategories,
   isMetatracingEnabled,
 } from '../common/metatracing';
@@ -496,10 +492,10 @@ export class TraceController extends Controller<States> {
       traceTime.start, traceTime.end, isJsonTrace, this.engine);
     // We don't know the resolution at this point. However this will be
     // replaced in 50ms so a guess is fine.
-    const resolution = visibleTimeSpan.duration.divide(1000).toTime();
+    const resolution = visibleTimeSpan.duration / 1000n;
     actions.push(Actions.setVisibleTraceTime({
-      start: visibleTimeSpan.start.toTime(),
-      end: visibleTimeSpan.end.toTime(),
+      start: visibleTimeSpan.start,
+      end: visibleTimeSpan.end,
       lastUpdate: Date.now() / 1000,
       resolution: BigintMath.max(resolution, 1n),
     }));
@@ -1127,7 +1123,7 @@ async function computeTraceReliableRangeStart(engine: Engine): Promise<time> {
 
 async function computeVisibleTime(
   traceStart: time, traceEnd: time, isJsonTrace: boolean, engine: Engine):
-    Promise<Span<HighPrecisionTime>> {
+    Promise<Span<time, duration>> {
   // if we have non-default visible state, update the visible time to it
   const previousVisibleState = globals.stateVisibleTime();
   const defaultTraceSpan =
@@ -1136,8 +1132,7 @@ async function computeVisibleTime(
         previousVisibleState.end === defaultTraceSpan.end) &&
       (previousVisibleState.start >= traceStart &&
        previousVisibleState.end <= traceEnd)) {
-    return HighPrecisionTimeSpan.fromTime(
-      previousVisibleState.start, previousVisibleState.end);
+    return new TimeSpan(previousVisibleState.start, previousVisibleState.end);
   }
 
   // initialise visible time to the trace time bounds
@@ -1163,5 +1158,5 @@ async function computeVisibleTime(
   if (ftraceBounds !== null) {
     visibleStart = ftraceBounds.start;
   }
-  return HighPrecisionTimeSpan.fromTime(visibleStart, visibleEnd);
+  return new TimeSpan(visibleStart, visibleEnd);
 }

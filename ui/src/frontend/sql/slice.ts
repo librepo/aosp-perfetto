@@ -23,7 +23,7 @@ import {EngineProxy} from '../../trace_processor/engine';
 import {LONG, LONG_NULL, NUM, NUM_NULL, STR, STR_NULL} from '../../trace_processor/query_result';
 import {Anchor} from '../../widgets/anchor';
 import {globals} from '../globals';
-import {focusHorizontalRange, verticalScrollToTrack} from '../scroll_helper';
+import {verticalScrollToTrack} from '../scroll_helper';
 import {
   asArgSetId,
   asSliceSqlId,
@@ -207,7 +207,7 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
           verticalScrollToTrack(trackKey, true);
           // Clamp duration to 1 - i.e. for instant events
           const dur = BigintMath.max(1n, vnode.attrs.dur);
-          focusHorizontalRange(
+          globals.timeline.focusViewportOnSpan(
             vnode.attrs.ts, Time.fromRaw(vnode.attrs.ts + dur));
           globals.makeSelection(
             Actions.selectChromeSlice(
