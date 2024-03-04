@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4371926_4144134e",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T17:53:45Z",
+      "side": 1,
+      "message": "Sorry but it\u0027s just not that big a deal. You have to scroll up ~10 lines to get to the implementation of PextSlow and by doing so you both get a) a real implementation you can look at b) proper commentary about the function.\n\nBy having two copies you are begging for the copies to get out of sync: this is a problem we already face in quite a few places in column/db of trace processor for example.",
+      "parentUuid": "9312fcc8_a716bf08",
+      "range": {
+        "startLine": 99,
+        "startChar": 3,
+        "endLine": 99,
+        "endChar": 17
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d92edc1_1017befd",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-04T11:59:30Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 372,
+        "startChar": 35,
+        "endLine": 372,
+        "endChar": 45
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c4bbd04_9e6f4f24",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T17:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d92edc1_1017befd",
       "range": {
         "startLine": 372,
         "startChar": 35,
@@ -93,6 +141,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "014a9822_3217093c",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T17:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00eb4731_35c4739d",
+      "range": {
+        "startLine": 375,
+        "startChar": 55,
+        "endLine": 375,
+        "endChar": 61
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c31efa38_5570b4af",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T17:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6b2fe50_3a1156db",
+      "range": {
+        "startLine": 375,
+        "startChar": 7,
+        "endLine": 375,
+        "endChar": 54
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32bf4aaa_db39df85",
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2800c295_4d590d39",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T17:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32bf4aaa_db39df85",
+      "range": {
+        "startLine": 385,
+        "startChar": 17,
+        "endLine": 385,
+        "endChar": 45
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37338246_f03d93a9",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-03-04T11:59:30Z",
       "side": 1,
       "message": "doesnt add anything",
+      "range": {
+        "startLine": 402,
+        "startChar": 26,
+        "endLine": 402,
+        "endChar": 47
+      },
+      "revId": "56ef94565938290fe3d10b94ace3ee9dad4ccbed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8589d348_30009a6e",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T17:53:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37338246_f03d93a9",
       "range": {
         "startLine": 402,
         "startChar": 26,
