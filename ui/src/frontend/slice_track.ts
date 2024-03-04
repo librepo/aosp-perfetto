@@ -304,9 +304,9 @@ export abstract class SliceTrackLEGACY implements Track {
   }
 
   getEndTimeIfInComplete(start: time): time {
-    const {visibleTimeScale, visibleWindowTime} = globals.timeline;
+    const {visibleTimeScale, viewport} = globals.timeline;
 
-    let end = visibleWindowTime.end.toTime('ceil');
+    let end = viewport.end.toTime('ceil');
     if (CROP_INCOMPLETE_SLICE_FLAG.get()) {
       const widthTime =
           visibleTimeScale.pxDeltaToDuration(INCOMPLETE_SLICE_WIDTH_PX)

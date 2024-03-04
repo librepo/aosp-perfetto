@@ -12,11 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Span, Time} from '../base/time';
-import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
+import {Time, TimeSpan} from '../base/time';
 import {FtraceFilterState, Pagination} from '../common/state';
 import {FtraceEvent, globals} from '../frontend/globals';
 import {publishFtracePanelData} from '../frontend/publish';
@@ -38,7 +34,7 @@ interface RetVal {
 
 export class FtraceController extends Controller<'main'> {
   private engine: Engine;
-  private oldSpan: Span<HighPrecisionTime> = HighPrecisionTimeSpan.ZERO;
+  private oldSpan = TimeSpan.ZERO;
   private oldFtraceFilter?: FtraceFilterState;
   private oldPagination?: Pagination;
 
@@ -49,7 +45,7 @@ export class FtraceController extends Controller<'main'> {
 
   run() {
     if (this.shouldUpdate()) {
-      this.oldSpan = globals.timeline.visibleWindowTime;
+      this.oldSpan = globals.timeline.visibleTimeSpan;
       this.oldFtraceFilter = globals.state.ftraceFilter;
       this.oldPagination = globals.state.ftracePagination;
       if (globals.state.ftracePagination.count > 0) {
@@ -69,7 +65,7 @@ export class FtraceController extends Controller<'main'> {
 
   private shouldUpdate(): boolean {
     // Has the visible window moved?
-    const visibleWindow = globals.timeline.visibleWindowTime;
+    const visibleWindow = globals.timeline.visibleTimeSpan;
     if (!this.oldSpan.equals(visibleWindow)) {
       return true;
     }

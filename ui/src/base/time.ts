@@ -14,7 +14,6 @@
 
 import {BigintMath} from './bigint_math';
 import {Brand} from './brand';
-import {assertTrue} from './logging';
 
 // The |time| type represents trace time in the same units and domain as trace
 // processor (i.e. typically boot time in nanoseconds, but most of the UI should
@@ -126,7 +125,7 @@ export class Time {
   }
 
   static diff(a: time, b: time): duration {
-    return a - b;
+    return b - a;
   }
 
   static min(a: time, b: time): time {
@@ -181,6 +180,10 @@ export class Duration {
   static fromRaw(v?: bigint): duration|undefined;
   static fromRaw(v?: bigint): duration|undefined {
     return v as (duration | undefined);
+  }
+
+  static toNumber(d: duration): number {
+    return Number(d);
   }
 
   static min(a: duration, b: duration): duration {
@@ -320,7 +323,7 @@ export interface Span<TimeT, DurationT = TimeT> {
   get duration(): DurationT;
   get midpoint(): TimeT;
   contains(span: TimeT|Span<TimeT, DurationT>): boolean;
-  intersectsInterval(span: Span<TimeT, DurationT>): boolean;
+  intersectsSpan(span: Span<TimeT, DurationT>): boolean;
   intersects(a: TimeT, b: TimeT): boolean;
   equals(span: Span<TimeT, DurationT>): boolean;
   add(offset: DurationT): Span<TimeT, DurationT>;
@@ -333,9 +336,6 @@ export class TimeSpan implements Span<time, duration> {
   readonly end: time;
 
   constructor(start: time, end: time) {
-    assertTrue(
-      start <= end,
-      `Span start [${start}] cannot be greater than end [${end}]`);
     this.start = start;
     this.end = end;
   }
@@ -360,7 +360,7 @@ export class TimeSpan implements Span<time, duration> {
     }
   }
 
-  intersectsInterval(span: Span<time, duration>): boolean {
+  intersectsSpan(span: Span<time, duration>): boolean {
     return !(span.end <= this.start || span.start >= this.end);
   }
 

@@ -312,7 +312,7 @@ class CpuFreqTrack implements Track {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
     const {
       visibleTimeScale,
-      visibleWindowTime,
+      viewport,
     } = globals.timeline;
     const data = this.fetcher.data;
 
@@ -357,8 +357,8 @@ class CpuFreqTrack implements Track {
       return zeroY - Math.round((value / yMax) * RECT_HEIGHT);
     };
 
-    const start = visibleWindowTime.start;
-    const end = visibleWindowTime.end;
+    const start = viewport.start;
+    const end = viewport.end;
     const [rawStartIdx] = searchSegment(data.timestamps, start.toTime());
     const startIdx = rawStartIdx === -1 ? 0 : rawStartIdx;
 

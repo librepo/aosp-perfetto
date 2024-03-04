@@ -304,7 +304,7 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
 
     panToTimestamp(ts: time):
         void {
-      globals.panToTimestamp(ts);
+      globals.timeline.horizontalScrollToTs(ts);
     },
   };
 

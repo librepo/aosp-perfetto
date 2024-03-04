@@ -12,65 +12,59 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {assertTrue} from '../base/logging';
-import {duration, Span, time} from '../base/time';
+import {Duration, duration, Span, time} from '../base/time';
 import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
+  HighPrecisionTime, TimeWindow,
 } from '../common/high_precision_time';
 
 export class TimeScale {
   private _start: HighPrecisionTime;
-  private _durationNanos: number;
   readonly pxSpan: PxSpan;
-  private _nanosPerPx = 0;
+  private _timeUnitsPerPx: number;
 
-  static fromHPTimeSpan(span: Span<HighPrecisionTime>, pxSpan: PxSpan) {
-    return new TimeScale(span.start, span.duration.nanos, pxSpan);
+  static fromTimeSpan(span: Span<time, duration>, pxSpan: PxSpan) {
+    const start = new HighPrecisionTime(span.start);
+    const duration = Duration.toNumber(span.duration);
+    const window = new TimeWindow(start, duration);
+    return new TimeScale(window, pxSpan);
   }
 
-  constructor(start: HighPrecisionTime, durationNanos: number, pxSpan: PxSpan) {
+  constructor(window: TimeWindow, pxSpan: PxSpan) {
     this.pxSpan = pxSpan;
-    this._start = start;
-    this._durationNanos = durationNanos;
-    if (durationNanos <= 0 || pxSpan.delta <= 0) {
-      this._nanosPerPx = 1;
+    this._start = window.start;
+    if (window.duration <= 0 || pxSpan.delta <= 0) {
+      this._timeUnitsPerPx = 1;
     } else {
-      this._nanosPerPx = durationNanos / (pxSpan.delta);
+      this._timeUnitsPerPx = window.duration / (pxSpan.delta);
     }
-  }
-
-  get timeSpan(): Span<HighPrecisionTime> {
-    const end = this._start.addNanos(this._durationNanos);
-    return new HighPrecisionTimeSpan(this._start, end);
   }
 
   timeToPx(ts: time): number {
     // WARNING: Number(bigint) can be surprisingly slow. Avoid in hotpath.
-    const timeOffsetNanos = Number(ts - this._start.base) - this._start.offset;
-    return this.pxSpan.start + timeOffsetNanos / this._nanosPerPx;
+    const timeOffset = Number(ts - this._start.base) - this._start.offset;
+    return this.pxSpan.start + timeOffset / this._timeUnitsPerPx;
   }
 
   hpTimeToPx(time: HighPrecisionTime): number {
-    const timeOffsetNanos = time.sub(this._start).nanos;
-    return this.pxSpan.start + timeOffsetNanos / this._nanosPerPx;
+    const timeOffset = time.sub(this._start).number;
+    return this.pxSpan.start + timeOffset / this._timeUnitsPerPx;
   }
 
   // Convert pixels to a high precision time object, which can be futher
   // converted to other time formats.
   pxToHpTime(px: number): HighPrecisionTime {
-    const offsetNanos = (px - this.pxSpan.start) * this._nanosPerPx;
-    return this._start.addNanos(offsetNanos);
+    const timeOffset = (px - this.pxSpan.start) * this._timeUnitsPerPx;
+    return this._start.addNumber(timeOffset);
   }
 
   durationToPx(dur: duration): number {
     // WARNING: Number(bigint) can be surprisingly slow. Avoid in hotpath.
-    return Number(dur) / this._nanosPerPx;
+    return Number(dur) / this._timeUnitsPerPx;
   }
 
   pxDeltaToDuration(pxDelta: number): HighPrecisionTime {
-    const time = pxDelta * this._nanosPerPx;
-    return HighPrecisionTime.fromNanos(time);
+    const time = pxDelta * this._timeUnitsPerPx;
+    return HighPrecisionTime.fromNumber(time);
   }
 }
 
@@ -78,7 +72,6 @@ export class PxSpan {
   static readonly ZERO = new PxSpan(0, 0);
 
   constructor(private _start: number, private _end: number) {
-    assertTrue(_start <= _end, 'PxSpan start > end');
   }
 
   get start(): number {

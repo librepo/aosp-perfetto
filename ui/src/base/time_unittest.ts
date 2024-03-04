@@ -89,10 +89,6 @@ function mkSpan(start: bigint, end: bigint) {
 }
 
 describe('TimeSpan', () => {
-  it('throws when start is later than end', () => {
-    expect(() => mkSpan(1n, 0n)).toThrow();
-  });
-
   it('can calc duration', () => {
     expect(mkSpan(10n, 20n).duration).toBe(10n);
   });
@@ -130,12 +126,12 @@ describe('TimeSpan', () => {
   it('checks intersection with span', () => {
     const x = mkSpan(10n, 20n);
 
-    expect(x.intersectsInterval(mkSpan(0n, 10n))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan(5n, 15n))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan(12n, 18n))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan(15n, 25n))).toBeTruthy();
-    expect(x.intersectsInterval(mkSpan(20n, 30n))).toBeFalsy();
-    expect(x.intersectsInterval(mkSpan(5n, 25n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(0n, 10n))).toBeFalsy();
+    expect(x.intersectsSpan(mkSpan(5n, 15n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(12n, 18n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(15n, 25n))).toBeTruthy();
+    expect(x.intersectsSpan(mkSpan(20n, 30n))).toBeFalsy();
+    expect(x.intersectsSpan(mkSpan(5n, 25n))).toBeTruthy();
   });
 
   it('checks intersection', () => {
@@ -157,5 +153,25 @@ describe('TimeSpan', () => {
   it('can pad', () => {
     const x = mkSpan(10n, 20n);
     expect(x.pad(5n)).toEqual(mkSpan(5n, 25n));
+  });
+
+  it('can have 0 duration', () => {
+    const x = mkSpan(8n, 8n);
+
+    // No scalar value can be contained within this interval
+    expect(x.contains(Time.fromRaw(7n))).toBeFalsy();
+    expect(x.contains(Time.fromRaw(8n))).toBeFalsy();
+    expect(x.contains(Time.fromRaw(9n))).toBeFalsy();
+
+    // The only span that can be contained within a 0 length interval is itself
+    expect(x.contains(x)).toBeTruthy();
+  });
+
+  it('can have negative duration', () => {
+    mkSpan(8n, 5n);
+
+    // Note(stevegolton): Avoid testing spans with negative duration.
+    // We don't want to prohibit them from existing, but we don't want to
+    // stipulate how they should work.
   });
 });

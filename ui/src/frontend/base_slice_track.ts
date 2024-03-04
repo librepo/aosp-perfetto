@@ -316,12 +316,12 @@ export abstract class BaseSliceTrack<
   async onUpdate(): Promise<void> {
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime: vizTime,
+      viewport,
     } = globals.timeline;
 
     const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
-    const rawStartNs = vizTime.start.toTime();
-    const rawEndNs = vizTime.end.toTime();
+    const rawStartNs = viewport.start.toTime();
+    const rawEndNs = viewport.end.toTime();
     const rawSlicesKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
 
     // If the visible time range is outside the cached area, requests
@@ -334,7 +334,7 @@ export abstract class BaseSliceTrack<
     // here.
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime: vizTime,
+      viewport,
     } = globals.timeline;
 
     // In any case, draw whatever we have (which might be stale/incomplete).
@@ -349,7 +349,7 @@ export abstract class BaseSliceTrack<
     // needed because maybeRequestData() over-fetches to handle small pan/zooms.
     // We don't want to waste time drawing slices that are off screen.
     const vizSlices = this.getVisibleSlicesInternal(
-      vizTime.start.toTime('floor'), vizTime.end.toTime('ceil'));
+      viewport.start.toTime('floor'), viewport.end.toTime('ceil'));
 
     let selection = globals.state.currentSelection;
     if (!selection || !this.isSelectionHandled(selection)) {
@@ -374,7 +374,7 @@ export abstract class BaseSliceTrack<
     // pxEnd is the last visible pixel in the visible viewport. Drawing
     // anything < 0 or > pxEnd doesn't produce any visible effect as it goes
     // beyond the visible portion of the canvas.
-    const pxEnd = Math.floor(timeScale.hpTimeToPx(vizTime.end));
+    const pxEnd = Math.floor(timeScale.hpTimeToPx(viewport.end));
 
     for (const slice of vizSlices) {
       // Compute the basic geometry for any visible slice, even if only

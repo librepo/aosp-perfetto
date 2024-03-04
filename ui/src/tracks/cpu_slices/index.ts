@@ -259,12 +259,12 @@ class CpuSliceTrack implements Track {
     const {
       visibleTimeScale,
       visibleTimeSpan,
-      visibleWindowTime,
+      viewport,
     } = globals.timeline;
     assertTrue(data.starts.length === data.ends.length);
     assertTrue(data.starts.length === data.utids.length);
 
-    const visWindowEndPx = visibleTimeScale.hpTimeToPx(visibleWindowTime.end);
+    const visWindowEndPx = visibleTimeScale.hpTimeToPx(viewport.end);
 
     ctx.textAlign = 'center';
     ctx.font = '12px Roboto Condensed';

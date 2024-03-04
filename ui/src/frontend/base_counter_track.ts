@@ -17,10 +17,10 @@ import m from 'mithril';
 import {searchSegment} from '../base/binary_search';
 import {Disposable, NullDisposable} from '../base/disposable';
 import {assertTrue} from '../base/logging';
-import {duration, Span, Time, time} from '../base/time';
+import {duration, Time, time} from '../base/time';
 import {uuidv4} from '../base/uuid';
 import {drawTrackHoverTooltip} from '../common/canvas_utils';
-import {HighPrecisionTime} from '../common/high_precision_time';
+import {TimeWindow} from '../common/high_precision_time';
 import {raf} from '../core/raf_scheduler';
 import {EngineProxy, LONG, NUM, Track} from '../public';
 import {CounterScaleOptions} from '../tracks/counter';
@@ -185,13 +185,13 @@ export abstract class BaseCounterTrack implements Track {
   async onUpdate(): Promise<void> {
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime: vizTime,
+      viewport,
     } = globals.timeline;
 
     const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
-    const rawStartNs = vizTime.start.toTime();
-    const rawEndNs = vizTime.end.toTime();
-    const rawCountersKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
+    const rawStart = viewport.start.toTime('floor');
+    const rawEnd = viewport.end.toTime('ceil');
+    const rawCountersKey = CacheKey.create(rawStart, rawEnd, windowSizePx);
 
     // If the visible time range is outside the cached area, requests
     // asynchronously new data from the SQL engine.
@@ -201,7 +201,7 @@ export abstract class BaseCounterTrack implements Track {
   render(ctx: CanvasRenderingContext2D, size: PanelSize) {
     const {
       visibleTimeScale: timeScale,
-      visibleWindowTime: vizTime,
+      viewport,
     } = globals.timeline;
 
     // In any case, draw whatever we have (which might be stale/incomplete).
@@ -241,7 +241,7 @@ export abstract class BaseCounterTrack implements Track {
 
     if (this.getRenderOptions().yRange === 'viewport') {
       const visValuesRange = this.getVisibleValuesRange(
-        data.timestamps, minValues, maxValues, vizTime);
+        data.timestamps, minValues, maxValues, viewport);
       minimumValue = visValuesRange.minValue;
       maximumValue = visValuesRange.maxValue;
     }
@@ -422,16 +422,15 @@ export abstract class BaseCounterTrack implements Track {
   // method computes the latter.
   private getVisibleValuesRange(
     timestamps: BigInt64Array, minValues: Float64Array,
-    maxValues: Float64Array, visibleWindowTime: Span<HighPrecisionTime>):
+    maxValues: Float64Array, viewport: TimeWindow):
       {minValue: number, maxValue: number} {
     let minValue = undefined;
     let maxValue = undefined;
     for (let i = 0; i < timestamps.length; ++i) {
       const next = i + 1 < timestamps.length ?
-        HighPrecisionTime.fromNanos(timestamps[i + 1]) :
-        HighPrecisionTime.fromTime(globals.state.traceTime.end);
-      if (visibleWindowTime.intersects(
-        HighPrecisionTime.fromNanos(timestamps[i]), next)) {
+        Time.fromRaw(timestamps[i + 1]) :
+        globals.state.traceTime.end;
+      if (viewport.intersects(Time.fromRaw(timestamps[i]), next)) {
         if (minValue === undefined) {
           minValue = minValues[i];
         } else {

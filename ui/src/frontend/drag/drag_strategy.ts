@@ -13,7 +13,7 @@
 // limitations under the License.
 import {
   HighPrecisionTime,
-  HighPrecisionTimeSpan,
+  TimeWindow,
 } from '../../common/high_precision_time';
 import {raf} from '../../core/raf_scheduler';
 import {globals} from '../globals';
@@ -27,8 +27,8 @@ export abstract class DragStrategy {
   abstract onDragStart(x: number): void;
 
   protected updateGlobals(tStart: HighPrecisionTime, tEnd: HighPrecisionTime) {
-    const vizTime = new HighPrecisionTimeSpan(tStart, tEnd);
-    globals.timeline.updateVisibleTime(vizTime);
+    const viewport = TimeWindow.fromHPTime(tStart, tEnd);
+    globals.timeline.setViewport(viewport);
     raf.scheduleRedraw();
   }
 }

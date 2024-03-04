@@ -30,10 +30,6 @@ import {
   ConversionJobStatus,
 } from '../common/conversion_jobs';
 import {createEmptyState} from '../common/empty_state';
-import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {onSelectionChanged} from '../common/selection_observer';
@@ -57,12 +53,11 @@ import {Analytics, initAnalytics} from './analytics';
 import {BottomTabList} from './bottom_tab';
 import {Timeline} from './frontend_local_state';
 import {Router} from './router';
-import {horizontalScrollToTs} from './scroll_helper';
 import {ServiceWorkerController} from './service_worker_controller';
 import {SliceSqlId} from './sql_types';
 import {createStore, Store} from './store';
-import {PxSpan, TimeScale} from './time_scale';
 
+// TODO(stevegolton): Make this zero to center events properly in the viewport?
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
 
@@ -717,19 +712,6 @@ class Globals {
     raf.shutdown();
   }
 
-  // Get a timescale that covers the entire trace
-  getTraceTimeScale(pxSpan: PxSpan): TimeScale {
-    const {start, end} = this.state.traceTime;
-    const traceTime = HighPrecisionTimeSpan.fromTime(start, end);
-    return TimeScale.fromHPTimeSpan(traceTime, pxSpan);
-  }
-
-  // Get the trace time bounds
-  stateTraceTime(): Span<HighPrecisionTime> {
-    const {start, end} = this.state.traceTime;
-    return HighPrecisionTimeSpan.fromTime(start, end);
-  }
-
   stateTraceTimeTP(): Span<time, duration> {
     const {start, end} = this.state.traceTime;
     return new TimeSpan(start, end);
@@ -874,10 +856,6 @@ class Globals {
     }
 
     return {start, end};
-  }
-
-  panToTimestamp(ts: time): void {
-    horizontalScrollToTs(ts);
   }
 }
 

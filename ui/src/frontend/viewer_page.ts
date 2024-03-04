@@ -92,7 +92,7 @@ class TraceViewer implements m.ClassComponent {
     const timeline = globals.timeline;
     const updateDimensions = () => {
       const rect = vnode.dom.getBoundingClientRect();
-      timeline.updateLocalLimits(
+      timeline.updateWindowSize(
         0, rect.width - TRACK_SHELL_WIDTH - getScrollbarWidth());
     };
 
@@ -119,19 +119,24 @@ class TraceViewer implements m.ClassComponent {
 
         this.keepCurrentSelection = true;
         const tDelta = visibleTimeScale.pxDeltaToDuration(pannedPx);
-        timeline.panVisibleWindow(tDelta);
+        timeline.panViewport(tDelta);
 
         // If the user has panned they no longer need the hint.
         localStorage.setItem(DISMISSED_PANNING_HINT_KEY, 'true');
         raf.scheduleRedraw();
       },
       onZoomed: (zoomedPositionPx: number, zoomRatio: number) => {
+        const {
+          visibleTimeScale,
+        } = globals.timeline;
+
         // TODO(hjd): Avoid hardcoding TRACK_SHELL_WIDTH.
         // TODO(hjd): Improve support for zooming in overview timeline.
         const zoomPx = zoomedPositionPx - TRACK_SHELL_WIDTH;
-        const rect = vnode.dom.getBoundingClientRect();
-        const centerPoint = zoomPx / (rect.width - TRACK_SHELL_WIDTH);
-        timeline.zoomVisibleWindow(1 - zoomRatio, centerPoint);
+        const zoomCenterTime = visibleTimeScale.pxToHpTime(zoomPx);
+        // const rect = vnode.dom.getBoundingClientRect();
+        // const centerPoint = zoomPx / (rect.width - TRACK_SHELL_WIDTH);
+        timeline.zoomViewport(1 - zoomRatio, zoomCenterTime);
         raf.scheduleRedraw();
       },
       editSelection: (currentPx: number) => {
@@ -145,7 +150,7 @@ class TraceViewer implements m.ClassComponent {
         currentY: number,
         editing: boolean) => {
         const traceTime = globals.state.traceTime;
-        const {visibleTimeScale} = timeline;
+        const {visibleTimeScale, visibleTimeSpan} = timeline;
         this.keepCurrentSelection = true;
         if (editing) {
           const selection = globals.state.currentSelection;
@@ -162,11 +167,9 @@ class TraceViewer implements m.ClassComponent {
             const keepTime = curBoundary === 'START' ? area.end : area.start;
             // Don't drag selection outside of current screen.
             if (newTime < keepTime) {
-              newTime =
-                  Time.max(newTime, visibleTimeScale.timeSpan.start.toTime());
+              newTime = Time.max(newTime, visibleTimeSpan.start);
             } else {
-              newTime =
-                  Time.min(newTime, visibleTimeScale.timeSpan.end.toTime());
+              newTime = Time.min(newTime, visibleTimeSpan.end);
             }
             // When editing the time range we always use the saved tracks,
             // since these will not change.
