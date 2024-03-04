@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dc5e61a_8a317377",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-04T11:54:34Z",
+      "side": 1,
+      "message": "Hmm I think we might want to decouple these pollers. Rationale:\n\n- Some configs are already heavyweight and include sched (AOT configs).\n- But they include some memory polling as well\n--\u003e We would be recording utime / stime (and paying the output size price) even though it is redundant - we can already calculate it from sched.\n\nWDYT?",
+      "range": {
+        "startLine": 1140,
+        "startChar": 0,
+        "endLine": 1140,
+        "endChar": 58
+      },
+      "revId": "f8d0d595cff8c751f10ae575e8c76e0c55f29716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
