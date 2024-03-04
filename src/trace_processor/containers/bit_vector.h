@@ -354,7 +354,8 @@ class BitVector {
 
   // Creates a BitVector of size `min(range_end, size())` with bits between
   // |start| and |end| filled with corresponding bits from |this| BitVector.
-  BitVector IntersectRange(uint32_t range_start, uint32_t range_end) const;
+  PERFETTO_WARN_UNUSED_RESULT BitVector
+  IntersectRange(uint32_t range_start, uint32_t range_end) const;
 
   // Requests the removal of unused capacity.
   // Matches the semantics of std::vector::shrink_to_fit.
