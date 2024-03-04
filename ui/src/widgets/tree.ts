@@ -83,29 +83,27 @@ export class TreeNode implements m.ClassComponent<TreeNodeAttrs> {
   view(vnode: m.CVnode<TreeNodeAttrs>): m.Children {
     const {children, attrs, attrs: {left, onCollapseChanged = () => {}}} =
         vnode;
-    return m(
-      '.pf-tree-node',
-      {
-        class: classNames(this.getClassNameForNode(vnode)),
-      },
-      m('span.pf-tree-gutter', {
-        onclick: () => {
-          this.collapsed = !this.isCollapsed(vnode);
-          onCollapseChanged(this.collapsed, attrs);
-          scheduleFullRedraw();
-        },
-      }),
+    return [
       m(
-        '.pf-tree-content',
-        m('.pf-tree-left', left),
+        '.pf-tree-node',
+        {
+          class: classNames(this.getClassNameForNode(vnode)),
+        },
+        m(
+          '.pf-tree-left',
+          m('span.pf-tree-gutter', {
+            onclick: () => {
+              this.collapsed = !this.isCollapsed(vnode);
+              onCollapseChanged(this.collapsed, attrs);
+              scheduleFullRedraw();
+            },
+          }),
+          left,
+        ),
         this.renderRight(vnode),
       ),
-      hasChildren(vnode) &&
-            [
-              m('span.pf-tree-indent-gutter'),
-              m('.pf-tree-children', children),
-            ],
-    );
+      hasChildren(vnode) && m('.pf-tree-children', children),
+    ];
   }
 
   private getClassNameForNode(vnode: m.CVnode<TreeNodeAttrs>) {
