@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd439b61_637f1c88",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T17:48:58Z",
+      "side": 1,
+      "message": "I don\u0027t think we need to add \u0027table/tracks containing\u0027 type of message to the table description. Just do `Slice data corresponding...`",
+      "range": {
+        "startLine": 340,
+        "startChar": 10,
+        "endLine": 340,
+        "endChar": 29
+      },
+      "revId": "4bc3ffe48fd5cb278385893947b7d1468105e37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f690b02_7dc7c9dd",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T17:48:58Z",
+      "side": 1,
+      "message": "Can you add a comment (preferably with an umbrella bug for all of those changes) with why columns is empty here?",
+      "range": {
+        "startLine": 347,
+        "startChar": 0,
+        "endLine": 347,
+        "endChar": 20
+      },
+      "revId": "4bc3ffe48fd5cb278385893947b7d1468105e37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "757ba428_59922986",
+        "filename": "src/trace_processor/tables/track_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T17:48:58Z",
+      "side": 1,
+      "message": "Please keep it sorted.",
+      "range": {
+        "startLine": 385,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "revId": "4bc3ffe48fd5cb278385893947b7d1468105e37d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
