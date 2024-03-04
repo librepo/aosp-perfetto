@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "debbc300_1707c9fa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/utilization.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T06:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "560280a1_b317d9f9",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 49
+      },
+      "revId": "620727191d2585150ddabb9e4f59d4884dab3baa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "144168f3_71ead4c8",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-01T14:23:15Z",
       "side": 1,
       "message": "A bit nicer of a description would be appreciated here. Also I\u0027d note here that this requires scheduling to be avialble in the trace (i.e. corresponding to the sched_switch ftrace event).",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 35
+      },
+      "revId": "620727191d2585150ddabb9e4f59d4884dab3baa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85af1557_3a4bf7c0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/slices/utilization.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T06:42:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "144168f3_71ead4c8",
       "range": {
         "startLine": 51,
         "startChar": 0,
