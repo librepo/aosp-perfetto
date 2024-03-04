@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb2de2b_2d497a2a",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T12:04:15Z",
+      "side": 1,
+      "message": "Are we not slightly worried about materialising this?",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 21
+      },
+      "revId": "d7d725561cbd8538e68f4ba5ba388d35c81ef347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc84c05b_56f7f58d",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T12:04:15Z",
+      "side": 1,
+      "message": "Why is it more important here then in other places?",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 29
+      },
+      "revId": "d7d725561cbd8538e68f4ba5ba388d35c81ef347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
