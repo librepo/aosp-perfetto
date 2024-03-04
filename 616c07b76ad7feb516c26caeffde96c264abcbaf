@@ -16,6 +16,23 @@
       "message": "Delegating all these reviews to Anna.",
       "revId": "616c07b76ad7feb516c26caeffde96c264abcbaf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a9afd91_7b9f8c48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T17:53:34Z",
+      "side": 1,
+      "message": "Delegating all these reviews to Anna.",
+      "revId": "616c07b76ad7feb516c26caeffde96c264abcbaf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
