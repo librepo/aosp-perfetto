@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c77fc5f9_2645b4a9",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T11:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64074026_b300ea27",
+      "range": {
+        "startLine": 383,
+        "startChar": 5,
+        "endLine": 383,
+        "endChar": 17
+      },
+      "revId": "c9151e0456d7ea2ed6845c258d3a0809f76fffdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73491966_369bda6f",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6fbb7f9_ca6bcfb3",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T11:32:10Z",
+      "side": 1,
+      "message": "I think it\u0027s fine. These are not functions I expect people to normally call, if you are here, you know what you are doing.",
+      "parentUuid": "73491966_369bda6f",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 17
+      },
+      "revId": "c9151e0456d7ea2ed6845c258d3a0809f76fffdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31d08b35_4d4cbf95",
@@ -60,6 +108,24 @@
       "writtenOn": "2024-03-04T07:50:16Z",
       "side": 1,
       "message": "a",
+      "revId": "c9151e0456d7ea2ed6845c258d3a0809f76fffdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a37e494_8906e589",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-04T11:32:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31d08b35_4d4cbf95",
       "revId": "c9151e0456d7ea2ed6845c258d3a0809f76fffdd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
