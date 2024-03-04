@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e51b2d14_8a8dc8ce",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-04T17:39:08Z",
+      "side": 1,
+      "message": "should this be called just trace_redaction?\nTP was called TPShell to diffeerntiate the library from the intractive shell that wraps it.\nis it the same thing here? if not maybe just call it trace_redaction (or trace_redactor)",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "b1df89143816d0dfdc2a7211741264360506206c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
