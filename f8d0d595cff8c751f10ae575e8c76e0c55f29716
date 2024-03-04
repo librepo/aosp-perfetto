@@ -22,6 +22,30 @@
       },
       "revId": "f8d0d595cff8c751f10ae575e8c76e0c55f29716",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9189265_37162610",
+        "filename": "protos/perfetto/config/perfetto_config.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-04T13:56:17Z",
+      "side": 1,
+      "message": "Makes sense, I\u0027ve split the option so we don\u0027t need to speculate on whether tying them together will be a burden for certain configs.\n\nAside: we can\u0027t recover kernel runtime (e.g. due to syscalls) from scheduling. So there are cases where you might want both, sched for precise overall runtime, and utime/stime for ratio of userspace\u003c-\u003ekernelspace work.",
+      "parentUuid": "9dc5e61a_8a317377",
+      "range": {
+        "startLine": 1140,
+        "startChar": 0,
+        "endLine": 1140,
+        "endChar": 58
+      },
+      "revId": "f8d0d595cff8c751f10ae575e8c76e0c55f29716",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
