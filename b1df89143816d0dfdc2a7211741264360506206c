@@ -22,6 +22,30 @@
       },
       "revId": "b1df89143816d0dfdc2a7211741264360506206c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f22930_cad5d330",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-04T17:58:52Z",
+      "side": 1,
+      "message": "Renamed \"trace_redaction_shell\" to \"trace_redactor\". This cause a minor conflict because the file \"trace_redactor.cc\" is in \"trace_redaction\". This conflict comes from needing a lib target for the tests and main entry to depend on. It is a minor conflict, so I think it is safe to ignore. Let me know if you think differently.",
+      "parentUuid": "e51b2d14_8a8dc8ce",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 33
+      },
+      "revId": "b1df89143816d0dfdc2a7211741264360506206c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
