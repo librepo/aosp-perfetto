@@ -17,6 +17,7 @@
 #ifndef SRC_TRACE_PROCESSOR_UTIL_SQL_ARGUMENT_H_
 #define SRC_TRACE_PROCESSOR_UTIL_SQL_ARGUMENT_H_
 #include <optional>
+#include <utility>
 
 #include "perfetto/base/status.h"
 #include "perfetto/trace_processor/basic_types.h"
@@ -72,6 +73,19 @@ class ArgumentDefinition {
   Type type_;
 };
 
+// Represents the defintiion of a column in SQL.
+class TableColumnDefinition : public ArgumentDefinition {
+ public:
+  TableColumnDefinition(std::string dollar_name, Type type, bool is_indexed)
+      : ArgumentDefinition(std::move(dollar_name), type),
+        is_indexed_(is_indexed) {}
+
+  bool is_indexed() const { return is_indexed_; }
+
+ private:
+  bool is_indexed_;
+};
+
 // Returns whether the given |name| is considered valid.
 //
 // Names are valid if they only contain alpha-numeric characters or underscores.
@@ -100,6 +114,20 @@ SqlValue::Type TypeToSqlValueType(sql_argument::Type type);
 // For example: foo BYTES, bar PROTO, baz INT, foobar STRING
 base::Status ParseArgumentDefinitions(const std::string& args,
                                       std::vector<ArgumentDefinition>& out);
+
+// Parses a string containing column definitions from SQL and converts it into
+// a typed list of TableColumnDefinition structs
+//
+// An column defintion is a name followed by a type with an optional modifiers
+// (e.g. whether or not the column is indexed). Variable names only contain
+// alpha-numeric characters or underscores. Types must be one of the types
+// corresponding to the Type enum.
+//
+// The expected form of |args| is comma-separated list of argument definitions.
+// For example: foo BYTES, bar PROTO, baz INT, foobar STRING INDEXED
+base::Status ParseTableColumnDefinitions(
+    const std::string& args,
+    std::vector<TableColumnDefinition>& out);
 
 // Serialises the given argument list into a string.
 std::string SerializeArguments(const std::vector<ArgumentDefinition>& args);

@@ -21,6 +21,7 @@
 #include <functional>
 #include <optional>
 #include <string>
+#include <string_view>
 #include <utility>
 #include <vector>
 
@@ -28,9 +29,12 @@
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_utils.h"
+#include "perfetto/ext/base/string_view.h"
+#include "src/trace_processor/perfetto_sql/engine/function_util.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_preprocessor.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/sqlite/sqlite_tokenizer.h"
+#include "src/trace_processor/util/sql_argument.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -68,12 +72,9 @@ bool TokenIsCustomKeyword(std::string_view keyword, SqliteTokenizer::Token t) {
 }
 
 bool IsValidModuleWord(const std::string& word) {
-  for (const char& c : word) {
-    if (!std::isalnum(c) && (c != '_') && !std::islower(c)) {
-      return false;
-    }
-  }
-  return true;
+  return std::all_of(word.begin(), word.end(), [](char c) {
+    return (std::isalpha(c) && std::islower(c)) || std::isdigit(c) || c == '_';
+  });
 }
 
 bool ValidateModuleName(const std::string& name) {
@@ -203,12 +204,10 @@ bool PerfettoSqlParser::Next() {
           return ParseCreatePerfettoFunction(replace, *first_non_space_token);
         }
         if (TokenIsSqliteKeyword("table", token)) {
-          return ParseCreatePerfettoTableOrView(replace, *first_non_space_token,
-                                                TableOrView::kTable);
+          return ParseCreatePerfettoTable(replace, *first_non_space_token);
         }
         if (TokenIsSqliteKeyword("view", token)) {
-          return ParseCreatePerfettoTableOrView(replace, *first_non_space_token,
-                                                TableOrView::kView);
+          return ParseCreatePerfettoView(replace, *first_non_space_token);
         }
         if (TokenIsCustomKeyword("macro", token)) {
           return ParseCreatePerfettoMacro(replace);
@@ -241,10 +240,8 @@ bool PerfettoSqlParser::ParseIncludePerfettoModule(
   return true;
 }
 
-bool PerfettoSqlParser::ParseCreatePerfettoTableOrView(
-    bool replace,
-    Token first_non_space_token,
-    TableOrView table_or_view) {
+bool PerfettoSqlParser::ParseCreatePerfettoTable(bool replace,
+                                                 Token first_non_space_token) {
   Token table_name = tokenizer_.NextNonWhitespace();
   if (table_name.token_type != SqliteTokenType::TK_ID) {
     base::StackString<1024> err("Invalid table name %.*s",
@@ -253,12 +250,48 @@ bool PerfettoSqlParser::ParseCreatePerfettoTableOrView(
     return ErrorAtToken(table_name, err.c_str());
   }
   std::string name(table_name.str);
+  std::vector<sql_argument::TableColumnDefinition> schema;
+
+  // If the next token is a left parenthesis, then the view has aschema.
+  auto token = tokenizer_.NextNonWhitespace();
+  if (token.token_type == SqliteTokenType::TK_LP) {
+    if (!ParseTableColumns(schema)) {
+      return false;
+    }
+    token = tokenizer_.NextNonWhitespace();
+  }
+
+  if (!TokenIsSqliteKeyword("as", token)) {
+    base::StackString<1024> err(
+        "Expected 'AS' after table name, received "
+        "%*s.",
+        static_cast<int>(token.str.size()), token.str.data());
+    return ErrorAtToken(token, err.c_str());
+  }
+
+  Token first = tokenizer_.NextNonWhitespace();
+  Token terminal = tokenizer_.NextTerminal();
+  statement_ =
+      CreateTable{replace, std::move(name), tokenizer_.Substr(first, terminal),
+                  std::move(schema)};
+  statement_sql_ = tokenizer_.Substr(first_non_space_token, terminal);
+  return true;
+}
+
+bool PerfettoSqlParser::ParseCreatePerfettoView(bool replace,
+                                                Token first_non_space_token) {
+  Token table_name = tokenizer_.NextNonWhitespace();
+  if (table_name.token_type != SqliteTokenType::TK_ID) {
+    base::StackString<1024> err("Invalid voew name %.*s",
+                                static_cast<int>(table_name.str.size()),
+                                table_name.str.data());
+    return ErrorAtToken(table_name, err.c_str());
+  }
+  std::string name(table_name.str);
   std::vector<sql_argument::ArgumentDefinition> schema;
 
+  // If the next token is a left parenthesis, then the view has aschema.
   auto token = tokenizer_.NextNonWhitespace();
-
-  // If the next token is a left parenthesis, then the table or view have a
-  // schema.
   if (token.token_type == SqliteTokenType::TK_LP) {
     if (!ParseArguments(schema)) {
       return false;
@@ -268,7 +301,7 @@ bool PerfettoSqlParser::ParseCreatePerfettoTableOrView(
 
   if (!TokenIsSqliteKeyword("as", token)) {
     base::StackString<1024> err(
-        "Expected 'AS' after table_name, received "
+        "Expected 'AS' after view name, received "
         "%*s.",
         static_cast<int>(token.str.size()), token.str.data());
     return ErrorAtToken(token, err.c_str());
@@ -276,24 +309,17 @@ bool PerfettoSqlParser::ParseCreatePerfettoTableOrView(
 
   Token first = tokenizer_.NextNonWhitespace();
   Token terminal = tokenizer_.NextTerminal();
-  switch (table_or_view) {
-    case TableOrView::kTable:
-      statement_ = CreateTable{replace, std::move(name),
-                               tokenizer_.Substr(first, terminal), schema};
-      break;
-    case TableOrView::kView:
-      SqlSource original_statement =
-          tokenizer_.Substr(first_non_space_token, terminal);
-      SqlSource header = SqlSource::FromTraceProcessorImplementation(
-          "CREATE VIEW " + name + " AS ");
-      SqlSource::Rewriter rewriter(original_statement);
-      tokenizer_.Rewrite(rewriter, first_non_space_token, first, header,
-                         SqliteTokenizer::EndToken::kExclusive);
-      statement_ = CreateView{replace, std::move(name),
-                              tokenizer_.Substr(first, terminal),
-                              std::move(rewriter).Build(), schema};
-      break;
-  }
+
+  SqlSource original_statement =
+      tokenizer_.Substr(first_non_space_token, terminal);
+  SqlSource header = SqlSource::FromTraceProcessorImplementation(
+      "CREATE VIEW " + name + " AS ");
+  SqlSource::Rewriter rewriter(original_statement);
+  tokenizer_.Rewrite(rewriter, first_non_space_token, first, header,
+                     SqliteTokenizer::EndToken::kExclusive);
+  statement_ =
+      CreateView{replace, std::move(name), tokenizer_.Substr(first, terminal),
+                 std::move(rewriter).Build(), std::move(schema)};
   statement_sql_ = tokenizer_.Substr(first_non_space_token, terminal);
   return true;
 }
@@ -384,11 +410,13 @@ bool PerfettoSqlParser::ParseCreatePerfettoMacro(bool replace) {
     return ErrorAtToken(lp, "Malformed macro prototype: '(' expected");
   }
 
-  std::vector<RawArgument> raw_args;
-  std::vector<std::pair<SqlSource, SqlSource>> args;
-  if (!ParseRawArguments(raw_args)) {
+  std::vector<RawArgumentOrTableColumn> raw_args;
+  if (!ParseRawArgumentOrTableColumns(raw_args)) {
     return false;
   }
+
+  std::vector<std::pair<SqlSource, SqlSource>> args;
+  args.reserve(raw_args.size());
   for (const auto& arg : raw_args) {
     args.emplace_back(tokenizer_.SubstrToken(arg.name),
                       tokenizer_.SubstrToken(arg.type));
@@ -420,20 +448,9 @@ bool PerfettoSqlParser::ParseCreatePerfettoMacro(bool replace) {
   return true;
 }
 
-bool PerfettoSqlParser::ParseRawArguments(std::vector<RawArgument>& args) {
-  enum TokenType {
-    kIdOrRp,
-    kId,
-    kType,
-    kCommaOrRp,
-  };
-
-  std::optional<Token> id = std::nullopt;
-  TokenType expected = kIdOrRp;
-  for (Token tok = tokenizer_.NextNonWhitespace();;
-       tok = tokenizer_.NextNonWhitespace()) {
-    // Keywords can be used as names accidentally so have an explicit error
-    // message for those.
+bool PerfettoSqlParser::ParseRawArgumentOrTableColumns(
+    std::vector<RawArgumentOrTableColumn>& args) {
+  auto fail_on_generic_keyword = [this](Token tok) -> bool {
     if (tok.token_type == SqliteTokenType::TK_GENERIC_KEYWORD) {
       base::StackString<1024> err(
           "Malformed function/macro prototype: %.*s is a SQL keyword so "
@@ -441,69 +458,90 @@ bool PerfettoSqlParser::ParseRawArguments(std::vector<RawArgument>& args) {
           static_cast<int>(tok.str.size()), tok.str.data());
       return ErrorAtToken(tok, err.c_str());
     }
-    if (expected == kCommaOrRp) {
-      PERFETTO_CHECK(expected == kCommaOrRp);
-      if (tok.token_type == SqliteTokenType::TK_RP) {
+    return true;
+  };
+
+  for (bool can_rp_at_start = true;; can_rp_at_start = false) {
+    Token id_or_rp = tokenizer_.NextNonWhitespace();
+    if (id_or_rp.token_type != SqliteTokenType::TK_ID) {
+      if (can_rp_at_start && id_or_rp.token_type == SqliteTokenType::TK_RP) {
         return true;
       }
-      if (tok.token_type == SqliteTokenType::TK_COMMA) {
-        expected = kId;
-        continue;
+      if (!fail_on_generic_keyword(id_or_rp)) {
+        return false;
       }
-      return ErrorAtToken(tok, "')' or ',' expected");
-    }
-    if (expected == kType) {
-      if (tok.token_type != SqliteTokenType::TK_ID) {
-        // TODO(lalitm): add a link to documentation.
-        base::StackString<1024> err("%.*s is not a valid argument type",
-                                    static_cast<int>(tok.str.size()),
-                                    tok.str.data());
-        return ErrorAtToken(tok, err.c_str());
-      }
-      PERFETTO_CHECK(id);
-      args.push_back({*id, tok});
-      id = std::nullopt;
-      expected = kCommaOrRp;
-      continue;
-    }
-
-    // kIdOrRp only happens on the very first token.
-    if (tok.token_type == SqliteTokenType::TK_RP && expected == kIdOrRp) {
-      return true;
-    }
-
-    if (tok.token_type != SqliteTokenType::TK_ID) {
       // TODO(lalitm): add a link to documentation.
       base::StackString<1024> err("%.*s is not a valid argument name",
-                                  static_cast<int>(tok.str.size()),
-                                  tok.str.data());
-      return ErrorAtToken(tok, err.c_str());
+                                  static_cast<int>(id_or_rp.str.size()),
+                                  id_or_rp.str.data());
+      return ErrorAtToken(id_or_rp, err.c_str());
     }
-    id = tok;
-    expected = kType;
-    continue;
+
+    Token type = tokenizer_.NextNonWhitespace();
+    if (type.token_type != SqliteTokenType::TK_ID) {
+      if (!fail_on_generic_keyword(type)) {
+        return false;
+      }
+      // TODO(lalitm): add a link to documentation.
+      base::StackString<1024> err("%.*s is not a valid argument type",
+                                  static_cast<int>(type.str.size()),
+                                  type.str.data());
+      return ErrorAtToken(type, err.c_str());
+    }
+
+    Token modifier_or_end = tokenizer_.NextNonWhitespace();
+    std::optional<Token> indexed;
+    if (TokenIsSqliteKeyword("indexed", modifier_or_end)) {
+      indexed = modifier_or_end;
+      modifier_or_end = tokenizer_.NextNonWhitespace();
+    }
+    args.push_back({id_or_rp, type, indexed});
+
+    if (modifier_or_end.token_type == SqliteTokenType::TK_RP) {
+      return true;
+    }
+    if (modifier_or_end.token_type == SqliteTokenType::TK_COMMA) {
+      continue;
+    }
+    return ErrorAtToken(modifier_or_end,
+                        "')' or ',' or modifier ('INDEXED') expected");
   }
 }
 
 bool PerfettoSqlParser::ParseArguments(
-    std::vector<sql_argument::ArgumentDefinition>& args) {
-  std::vector<RawArgument> raw_args;
-  if (!ParseRawArguments(raw_args)) {
-    return false;
-  }
-  for (const auto& raw_arg : raw_args) {
-    std::optional<sql_argument::ArgumentDefinition> arg =
-        ResolveRawArgument(raw_arg);
-    if (!arg) {
-      return false;
-    }
-    args.emplace_back(std::move(*arg));
-  }
-  return true;
+    std::vector<sql_argument::ArgumentDefinition>& defs) {
+  return ParseAndResolveDefinitions(
+      defs,
+      [this](const RawArgumentOrTableColumn& arg)
+          -> std::optional<sql_argument::ArgumentDefinition> {
+        if (arg.indexed) {
+          base::StackString<1024> err("Invalid use of INDEXED");
+          ErrorAtToken(*arg.indexed, err.c_str());
+          return std::nullopt;
+        }
+        return ResolveArgumentDefinition(arg);
+      });
+}
+
+bool PerfettoSqlParser::ParseTableColumns(
+    std::vector<sql_argument::TableColumnDefinition>& defs) {
+  return ParseAndResolveDefinitions(
+      defs,
+      [this](const RawArgumentOrTableColumn& arg)
+          -> std::optional<sql_argument::TableColumnDefinition> {
+        auto arg_defn = ResolveArgumentDefinition(arg);
+        if (!arg_defn) {
+          return std::nullopt;
+        }
+        return sql_argument::TableColumnDefinition(
+            arg_defn->dollar_name().ToStdString(), arg_defn->type(),
+            arg.indexed.has_value());
+      });
 }
 
 std::optional<sql_argument::ArgumentDefinition>
-PerfettoSqlParser::ResolveRawArgument(RawArgument arg) {
+PerfettoSqlParser::ResolveArgumentDefinition(
+    const RawArgumentOrTableColumn& arg) {
   std::string arg_name = tokenizer_.SubstrToken(arg.name).sql();
   std::string arg_type = tokenizer_.SubstrToken(arg.type).sql();
   if (!sql_argument::IsValidName(base::StringView(arg_name))) {

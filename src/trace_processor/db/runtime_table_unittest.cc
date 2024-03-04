@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/db/runtime_table.h"
 
+#include <optional>
 #include <string>
 #include <utility>
 #include <vector>
@@ -32,8 +33,9 @@ using testing::Not;
 class RuntimeTableTest : public ::testing::Test {
  protected:
   StringPool pool_;
-  std::vector<std::string> names_{{"foo"}};
-  RuntimeTable::Builder builder_{&pool_, names_};
+  RuntimeTable::Builder builder_{
+      &pool_,
+      {{RuntimeTable::ColumnSchema{"foo", std::nullopt, false}}}};
 };
 
 TEST_F(RuntimeTableTest, DoubleThenIntValid) {

@@ -32,13 +32,16 @@
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/containers/string_pool.h"
 #include "src/trace_processor/db/column.h"
+#include "src/trace_processor/db/column/arrangement_overlay.h"
 #include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/id_storage.h"
 #include "src/trace_processor/db/column/null_overlay.h"
 #include "src/trace_processor/db/column/numeric_storage.h"
 #include "src/trace_processor/db/column/string_storage.h"
 #include "src/trace_processor/db/column/types.h"
+#include "src/trace_processor/db/column_storage.h"
 #include "src/trace_processor/db/column_storage_overlay.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto::trace_processor {
 namespace {
@@ -62,6 +65,70 @@ bool IsStorageNotIntNorDouble(const RuntimeTable::VariantStorage& col) {
          std::get_if<RuntimeTable::DoubleStorage>(&col) == nullptr;
 }
 
+base::Status ErrorIfIndexed(bool indexed, const std::string& column_name) {
+  if (indexed) {
+    return base::ErrStatus(
+        "Indexing column %s not supported: indexes can only be created on "
+        "non-null integer columns",
+        column_name.c_str());
+  }
+  return base::OkStatus();
+}
+
+void CreateNonNullableIntsColumn(
+    uint32_t col_idx,
+    const char* col_name,
+    bool is_indexed,
+    ColumnStorage<int64_t>* non_null_ints,
+    RefPtr<column::DataLayer>& storage_layer,
+    std::vector<RefPtr<column::DataLayer>>& overlay_layers,
+    std::vector<ColumnLegacy>& legacy_columns,
+    std::vector<ColumnStorageOverlay>& legacy_overlays) {
+  bool is_sorted = std::is_sorted(non_null_ints->vector().begin(),
+                                  non_null_ints->vector().end());
+  uint32_t flags =
+      is_sorted ? ColumnLegacy::Flag::kNonNull | ColumnLegacy::Flag::kSorted
+                : ColumnLegacy::Flag::kNonNull;
+  if (is_sorted || !is_indexed) {
+    storage_layer.reset(new column::NumericStorage<int64_t>(
+        &non_null_ints->vector(), ColumnType::kInt64, is_sorted));
+    legacy_columns.emplace_back(col_name, non_null_ints, flags, col_idx, 0);
+    return;
+  }
+
+  std::vector<int64_t>& non_null = non_null_ints->vector();
+  struct ValAndIdx {
+    int64_t val;
+    uint32_t idx;
+  };
+
+  std::vector<ValAndIdx> val_and_idx(non_null.size());
+  for (uint32_t i = 0; i < non_null.size(); ++i) {
+    val_and_idx[i].val = non_null[i];
+    val_and_idx[i].idx = i;
+  }
+
+  std::sort(
+      val_and_idx.begin(), val_and_idx.end(),
+      [](const ValAndIdx& a, const ValAndIdx& b) { return a.val < b.val; });
+
+  std::vector<uint32_t> indices(non_null.size());
+  for (uint32_t i = 0; i < non_null.size(); ++i) {
+    non_null[i] = val_and_idx[i].val;
+    indices[val_and_idx[i].idx] = i;
+  }
+
+  storage_layer.reset(new column::NumericStorage<int64_t>(
+      &non_null_ints->vector(), ColumnType::kInt64, true));
+  legacy_overlays.emplace_back(std::move(indices));
+  overlay_layers.emplace_back().reset(new column::ArrangementOverlay(
+      legacy_overlays.back().row_map().GetIfIndexVector(),
+      Indices::State::kNonmonotonic));
+  legacy_columns.emplace_back(
+      col_name, non_null_ints, flags, col_idx,
+      static_cast<uint32_t>(legacy_overlays.size() - 1));
+}
+
 }  // namespace
 
 RuntimeTable::RuntimeTable(
@@ -80,9 +147,9 @@ RuntimeTable::RuntimeTable(
 RuntimeTable::~RuntimeTable() = default;
 
 RuntimeTable::Builder::Builder(StringPool* pool,
-                               std::vector<std::string> col_names)
-    : string_pool_(pool), col_names_(std::move(col_names)) {
-  for (uint32_t i = 0; i < col_names_.size(); i++) {
+                               std::vector<ColumnSchema> schema)
+    : string_pool_(pool), schema_(std::move(schema)) {
+  for (uint32_t i = 0; i < schema_.size(); i++) {
     storage_.emplace_back(std::make_unique<VariantStorage>());
   }
 }
@@ -114,7 +181,7 @@ base::Status RuntimeTable::Builder::AddInteger(uint32_t idx, int64_t res) {
     if (!IsPerfectlyRepresentableAsDouble(res)) {
       return base::ErrStatus("Column %s contains %" PRId64
                              " which cannot be represented as a double",
-                             col_names_[idx].c_str(), res);
+                             schema_[idx].name.c_str(), res);
     }
     doubles->Append(static_cast<double>(res));
     return base::OkStatus();
@@ -122,7 +189,7 @@ base::Status RuntimeTable::Builder::AddInteger(uint32_t idx, int64_t res) {
   auto* ints = std::get_if<NullIntStorage>(col);
   if (!ints) {
     return base::ErrStatus("Column %s does not have consistent types",
-                           col_names_[idx].c_str());
+                           schema_[idx].name.c_str());
   }
   ints->Append(res);
   return base::OkStatus();
@@ -145,7 +212,7 @@ base::Status RuntimeTable::Builder::AddFloat(uint32_t idx, double res) {
       if (int_val && !IsPerfectlyRepresentableAsDouble(*int_val)) {
         return base::ErrStatus("Column %s contains %" PRId64
                                " which cannot be represented as a double",
-                               col_names_[idx].c_str(), *int_val);
+                               schema_[idx].name.c_str(), *int_val);
       }
       storage.Append(static_cast<double>(*int_val));
     }
@@ -154,7 +221,7 @@ base::Status RuntimeTable::Builder::AddFloat(uint32_t idx, double res) {
   auto* doubles = std::get_if<NullDoubleStorage>(col);
   if (!doubles) {
     return base::ErrStatus("Column %s does not have consistent types",
-                           col_names_[idx].c_str());
+                           schema_[idx].name.c_str());
   }
   doubles->Append(res);
   return base::OkStatus();
@@ -169,7 +236,7 @@ base::Status RuntimeTable::Builder::AddText(uint32_t idx, const char* ptr) {
   auto* strings = std::get_if<StringStorage>(col);
   if (!strings) {
     return base::ErrStatus("Column %s does not have consistent types",
-                           col_names_[idx].c_str());
+                           schema_[idx].name.c_str());
   }
   strings->Append(string_pool_->InternString(ptr));
   return base::OkStatus();
@@ -177,46 +244,64 @@ base::Status RuntimeTable::Builder::AddText(uint32_t idx, const char* ptr) {
 
 base::StatusOr<std::unique_ptr<RuntimeTable>> RuntimeTable::Builder::Build(
     uint32_t rows) && {
-  std::vector<RefPtr<column::DataLayer>> storage_layers(col_names_.size() + 1);
-  std::vector<RefPtr<column::DataLayer>> null_layers(col_names_.size() + 1);
-  std::vector<ColumnLegacy> columns;
-  for (uint32_t i = 0; i < col_names_.size(); ++i) {
+  std::vector<RefPtr<column::DataLayer>> storage_layers(schema_.size() + 1);
+  std::vector<RefPtr<column::DataLayer>> null_layers(schema_.size() + 1);
+
+  std::vector<ColumnLegacy> legacy_columns;
+  std::vector<ColumnStorageOverlay> legacy_overlays;
+
+  // |overlay_layers| might use the RowMaps used by |legacy_overlays| and access
+  // them by fetching the pointer to the RowMap inside overlay. We need to make
+  // sure that those pointers will not change, hence we need to make sure that
+  // the vector will not resize. In the current implementation there is at most
+  // one overlay per column.
+  legacy_overlays.reserve(schema_.size() + 1);
+  legacy_overlays.emplace_back(rows);
+
+  std::vector<RefPtr<column::DataLayer>> overlay_layers(1);
+  for (uint32_t i = 0; i < schema_.size(); ++i) {
     auto* col = storage_[i].get();
     std::unique_ptr<column::DataLayerChain> chain;
     PERFETTO_DCHECK(IsStorageNotIntNorDouble(*col));
     if (auto* leading_nulls = std::get_if<uint32_t>(col)) {
+      RETURN_IF_ERROR(ErrorIfIndexed(schema_[i].indexed, schema_[i].name));
       PERFETTO_CHECK(*leading_nulls == rows);
       *col = Fill<NullIntStorage>(*leading_nulls, std::nullopt);
-    }
-    if (auto* ints = std::get_if<NullIntStorage>(col)) {
+
+      auto* ints = std::get_if<NullIntStorage>(col);
+      legacy_columns.emplace_back(schema_[i].name.c_str(), ints,
+                                  ColumnLegacy::Flag::kNoFlag, i, 0);
+      storage_layers[i].reset(new column::NumericStorage<int64_t>(
+          &ints->non_null_vector(), ColumnType::kInt64, false));
+      null_layers[i].reset(
+          new column::NullOverlay(&ints->non_null_bit_vector()));
+    } else if (auto* ints = std::get_if<NullIntStorage>(col)) {
       PERFETTO_CHECK(ints->size() == rows);
       // Check if the column is nullable.
       if (ints->non_null_size() == ints->size()) {
         *col = IntStorage::CreateFromAssertNonNull(std::move(*ints));
-        auto* non_null_ints = std::get_if<IntStorage>(col);
-        bool is_sorted = std::is_sorted(non_null_ints->vector().begin(),
-                                        non_null_ints->vector().end());
-        uint32_t flags = is_sorted ? ColumnLegacy::Flag::kNonNull |
-                                         ColumnLegacy::Flag::kSorted
-                                   : ColumnLegacy::Flag::kNonNull;
-        columns.emplace_back(col_names_[i].c_str(), non_null_ints, flags, i, 0);
-        storage_layers[i].reset(new column::NumericStorage<int64_t>(
-            &non_null_ints->vector(), ColumnType::kInt64, is_sorted));
+        CreateNonNullableIntsColumn(
+            i, schema_[i].name.c_str(), schema_[i].indexed,
+            std::get_if<IntStorage>(col), storage_layers[i], overlay_layers,
+            legacy_columns, legacy_overlays);
       } else {
-        columns.emplace_back(col_names_[i].c_str(), ints,
-                             ColumnLegacy::Flag::kNoFlag, i, 0);
+        RETURN_IF_ERROR(ErrorIfIndexed(schema_[i].indexed, schema_[i].name));
+        legacy_columns.emplace_back(schema_[i].name.c_str(), ints,
+                                    ColumnLegacy::Flag::kNoFlag, i, 0);
         storage_layers[i].reset(new column::NumericStorage<int64_t>(
             &ints->non_null_vector(), ColumnType::kInt64, false));
         null_layers[i].reset(
             new column::NullOverlay(&ints->non_null_bit_vector()));
       }
     } else if (auto* strings = std::get_if<StringStorage>(col)) {
+      RETURN_IF_ERROR(ErrorIfIndexed(schema_[i].indexed, schema_[i].name));
       PERFETTO_CHECK(strings->size() == rows);
-      columns.emplace_back(col_names_[i].c_str(), strings,
-                           ColumnLegacy::Flag::kNonNull, i, 0);
+      legacy_columns.emplace_back(schema_[i].name.c_str(), strings,
+                                  ColumnLegacy::Flag::kNonNull, i, 0);
       storage_layers[i].reset(
           new column::StringStorage(string_pool_, &strings->vector()));
     } else if (auto* doubles = std::get_if<NullDoubleStorage>(col)) {
+      RETURN_IF_ERROR(ErrorIfIndexed(schema_[i].indexed, schema_[i].name));
       PERFETTO_CHECK(doubles->size() == rows);
       // Check if the column is nullable.
       if (doubles->non_null_size() == doubles->size()) {
@@ -228,13 +313,13 @@ base::StatusOr<std::unique_ptr<RuntimeTable>> RuntimeTable::Builder::Build(
         uint32_t flags = is_sorted ? ColumnLegacy::Flag::kNonNull |
                                          ColumnLegacy::Flag::kSorted
                                    : ColumnLegacy::Flag::kNonNull;
-        columns.emplace_back(col_names_[i].c_str(), non_null_doubles, flags, i,
-                             0);
+        legacy_columns.emplace_back(schema_[i].name.c_str(), non_null_doubles,
+                                    flags, i, 0);
         storage_layers[i].reset(new column::NumericStorage<double>(
             &non_null_doubles->vector(), ColumnType::kDouble, is_sorted));
       } else {
-        columns.emplace_back(col_names_[i].c_str(), doubles,
-                             ColumnLegacy::Flag::kNoFlag, i, 0);
+        legacy_columns.emplace_back(schema_[i].name.c_str(), doubles,
+                                    ColumnLegacy::Flag::kNoFlag, i, 0);
         storage_layers[i].reset(new column::NumericStorage<double>(
             &doubles->non_null_vector(), ColumnType::kDouble, false));
         null_layers[i].reset(
@@ -244,22 +329,17 @@ base::StatusOr<std::unique_ptr<RuntimeTable>> RuntimeTable::Builder::Build(
       PERFETTO_FATAL("Unexpected column type");
     }
   }
-  columns.push_back(ColumnLegacy::IdColumn(
-      static_cast<uint32_t>(columns.size()), 0, "_auto_id",
+  legacy_columns.push_back(ColumnLegacy::IdColumn(
+      static_cast<uint32_t>(legacy_columns.size()), 0, "_auto_id",
       ColumnLegacy::kIdFlags | ColumnLegacy::Flag::kHidden));
   storage_layers.back().reset(new column::IdStorage());
 
-  std::vector<ColumnStorageOverlay> overlays;
-  overlays.emplace_back(rows);
-
-  std::vector<RefPtr<column::DataLayer>> overlay_layers(1);
-
   auto table = std::make_unique<RuntimeTable>(
-      string_pool_, rows, std::move(columns), std::move(overlays),
+      string_pool_, rows, std::move(legacy_columns), std::move(legacy_overlays),
       std::move(storage_layers), std::move(null_layers),
       std::move(overlay_layers));
   table->storage_ = std::move(storage_);
-  table->col_names_ = std::move(col_names_);
+  table->col_schema = std::move(schema_);
 
   table->schema_.columns.reserve(table->columns().size());
   for (const auto& col : table->columns()) {
