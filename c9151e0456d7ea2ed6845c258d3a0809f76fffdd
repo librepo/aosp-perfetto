@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64074026_b300ea27",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T07:50:16Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 383,
+        "startChar": 5,
+        "endLine": 383,
+        "endChar": 17
+      },
+      "revId": "c9151e0456d7ea2ed6845c258d3a0809f76fffdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73491966_369bda6f",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T07:50:16Z",
+      "side": 1,
+      "message": "Are we sure that the naming works? I would not, by name, expect this function to completely change |this|.",
+      "range": {
+        "startLine": 390,
+        "startChar": 7,
+        "endLine": 390,
+        "endChar": 17
+      },
+      "revId": "c9151e0456d7ea2ed6845c258d3a0809f76fffdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31d08b35_4d4cbf95",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-04T07:50:16Z",
+      "side": 1,
+      "message": "a",
+      "revId": "c9151e0456d7ea2ed6845c258d3a0809f76fffdd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
