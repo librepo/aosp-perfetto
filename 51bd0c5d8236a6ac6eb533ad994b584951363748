@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4c74d2a_110a1063",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-05T19:01:13Z",
+      "side": 1,
+      "message": "The GN flags for extra cflags make sense to me, but the NORETURN in trace processor makes no sense to me (probably is an accidental leftover from another CL?)",
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "62faec5a_40c8a2e8",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-05T19:01:13Z",
+      "side": 1,
+      "message": "Wait this seems wrong, that function is NOT notreturn. Where does this come from?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
