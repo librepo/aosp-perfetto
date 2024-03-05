@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2f9da2d_9ad85e7d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-05T15:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2583d333_cda5129d",
+      "revId": "9b5d5d23feb467093ff42a79ae91210f163ee3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0320c81d_6d5fffa3",
@@ -58,6 +76,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e28f694_d224cfb2",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-05T15:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0320c81d_6d5fffa3",
+      "range": {
+        "startLine": 13,
+        "startChar": 28,
+        "endLine": 13,
+        "endChar": 29
+      },
+      "revId": "9b5d5d23feb467093ff42a79ae91210f163ee3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "387b1ff5_b616a19f",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-02-22T13:49:09Z",
       "side": 1,
       "message": "Anna: can you add the stuff about deprecating common/experimental etc?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 0
+      },
+      "revId": "9b5d5d23feb467093ff42a79ae91210f163ee3e7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a38a840_fbc58c15",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-05T15:13:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "387b1ff5_b616a19f",
       "range": {
         "startLine": 11,
         "startChar": 0,
