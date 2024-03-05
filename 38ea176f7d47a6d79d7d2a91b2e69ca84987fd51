@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96b422cf_dfc7e504",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-05T12:03:58Z",
+      "side": 1,
+      "message": "Please use camel case for enum/class names",
+      "range": {
+        "startLine": 225,
+        "startChar": 5,
+        "endLine": 225,
+        "endChar": 15
+      },
+      "revId": "38ea176f7d47a6d79d7d2a91b2e69ca84987fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8339d9a8_46481f14",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3223,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-05T12:03:58Z",
+      "side": 1,
+      "message": "Just return this value in the switch",
+      "range": {
+        "startLine": 3223,
+        "startChar": 11,
+        "endLine": 3223,
+        "endChar": 31
+      },
+      "revId": "38ea176f7d47a6d79d7d2a91b2e69ca84987fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3759b77_79ad3845",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3254,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-05T12:03:58Z",
+      "side": 1,
+      "message": "Please don\u0027t use ints",
+      "range": {
+        "startLine": 3254,
+        "startChar": 2,
+        "endLine": 3254,
+        "endChar": 5
+      },
+      "revId": "38ea176f7d47a6d79d7d2a91b2e69ca84987fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55940fb4_24910bb4",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3257,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-05T12:03:58Z",
+      "side": 1,
+      "message": "Can\u0027t those two be merged?",
+      "range": {
+        "startLine": 3255,
+        "startChar": 0,
+        "endLine": 3257,
+        "endChar": 72
+      },
+      "revId": "38ea176f7d47a6d79d7d2a91b2e69ca84987fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f7b8bc6_adcc824b",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3276,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-05T12:03:58Z",
+      "side": 1,
+      "message": "those two inline comments are not needed",
+      "range": {
+        "startLine": 3276,
+        "startChar": 33,
+        "endLine": 3276,
+        "endChar": 64
+      },
+      "revId": "38ea176f7d47a6d79d7d2a91b2e69ca84987fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7bb8015_dc1b6337",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-05T12:03:58Z",
+      "side": 1,
+      "message": "We don\u0027t use ints in perfetto. Please use the smallest type that would be useful for this purpose.",
+      "range": {
+        "startLine": 296,
+        "startChar": 32,
+        "endLine": 296,
+        "endChar": 35
+      },
+      "revId": "38ea176f7d47a6d79d7d2a91b2e69ca84987fd51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
