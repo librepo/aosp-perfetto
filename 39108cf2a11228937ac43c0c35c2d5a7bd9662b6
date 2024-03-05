@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "362427bb_055594c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-05T13:31:55Z",
+      "side": 1,
+      "message": "I think there\u0027s value in having the process_tree.proto be sufficient for most needs (given the right recording options), such as process age in this case. Reinventing the same thing in-process for various types of profilers feels slightly redundant.",
+      "parentUuid": "73dfe266_0336608a",
+      "revId": "39108cf2a11228937ac43c0c35c2d5a7bd9662b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6e9b3b3_7ecf59c9",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-05T12:15:30Z",
       "side": 1,
       "message": "Can we cache this?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "39108cf2a11228937ac43c0c35c2d5a7bd9662b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cee07f6_d8389bed",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-05T13:31:55Z",
+      "side": 1,
+      "message": "It\u0027s not a syscall (kernel passes this via ELF auxv), so I thought that recomputing is cheaper than spending a static storage slot on this.\n\nHowever, let me do this in a follow-up: I think we can add a cached accessor somewhere in //base.",
+      "parentUuid": "f6e9b3b3_7ecf59c9",
       "range": {
         "startLine": 132,
         "startChar": 0,
