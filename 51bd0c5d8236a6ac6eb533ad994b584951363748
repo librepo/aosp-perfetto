@@ -39,6 +39,30 @@
       },
       "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27057a8c_2c917b66",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2055943
+      },
+      "writtenOn": "2024-03-05T19:27:43Z",
+      "side": 1,
+      "message": "this is to fix a building error: \n```\nFAILED: obj/src/trace_processor/importers/ftrace/full.mali_gpu_event_tracker.obj\nC:\\Program Files\\Microsoft Visual Studio\\2022\\Professional\\VC\\Tools\\MSVC\\14.38.33130\\bin\\Hostx64\\x64\\cl.exe /nologo /showIncludes /FC -D_CRT_NONSTDC_NO_WARNINGS -D_CRT_SECURE_NO_DEPRECATE -D_CRT_SECURE_NO_WARNINGS -D_SCL_SECURE_NO_DEPRECATE -DNOMINMAX -D_HAS_EXCEPTIONS\u003d0 -DWIN32_LEAN_AND_MEAN -DPERFETTO_IMPLEMENTATION \"-IC:/Program Files/Microsoft Visual Studio/2022/Professional/VC/Tools/MSVC/14.38.33130/include\" \"-IC:/Program Files (x86)/Windows Kits/10/Include/10.0.22621.0/ucrt\" \"-IC:/Program Files (x86)/Windows Kits/10/Include/10.0.22621.0/um\" \"-IC:/Program Files (x86)/Windows Kits/10/Include/10.0.22621.0/shared\" -I../../../third_party/perfetto -I../../../third_party/perfetto/src/profiling/memory/include -I../../../third_party/perfetto/include -Igen/build_config -Igen /bigobj /Gy /FS /utf-8 /Zc:__cplusplus /WX /Zi /W2 /wd4244 /wd4267 /Od /GR- /std:c++17 /wd4146 /wd4369 /MDd  /c ../../../third_party/perfetto/src/trace_processor/importers/ftrace/mali_gpu_event_tracker.cc /Foobj/src/trace_processor/importers/ftrace/full.mali_gpu_event_tracker.obj /Fd\"obj/src/trace_processor/importers/ftrace/full_c.pdb\" /guard:cf /ZH:SHA_256\nD:\\GitHub\\dive\\third_party\\perfetto\\src\\trace_processor\\importers\\ftrace\\mali_gpu_event_tracker.cc(129): error C2381: \u0027perfetto::trace_processor::MaliGpuEventTracker::ParseMaliKcpuCqsWaitStart\u0027: redefinition; \u0027noreturn\u0027 differs\nD:\\GitHub\\dive\\third_party\\perfetto\\src\\trace_processor\\importers\\ftrace\\mali_gpu_event_tracker.h(49): note: see declaration of \u0027perfetto::trace_processor::MaliGpuEventTracker::ParseMaliKcpuCqsWaitStart\u0027\n```\n\nThe original fix was to remove `PERFETTO_NORETURN` in mali_gpu_event_tracker.cc, but as suggested by Lalit, the change is now in the header. Do you prefer removing `PERFETTO_NORETURN` in `mali_gpu_event_tracker.cc`?",
+      "parentUuid": "62faec5a_40c8a2e8",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
