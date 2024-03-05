@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9376fd0f_3ee32cab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-05T18:28:30Z",
+      "side": 1,
+      "message": "thanks, nice!",
+      "revId": "be8e9c57ac9f28d7e5a8b944ebd1dba0c441f40c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a14da05_81bad4a4",
+        "filename": "test/trace_processor/diff_tests/stdlib/memory/heap_graph_for_dominator_tree.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-05T18:28:30Z",
+      "side": 1,
+      "message": "probably not needed?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 1
+      },
+      "revId": "be8e9c57ac9f28d7e5a8b944ebd1dba0c441f40c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdac3f0a_038226f8",
+        "filename": "test/trace_processor/diff_tests/stdlib/memory/heap_graph_for_dominator_tree.textproto",
+        "patchSetId": 2
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-05T18:28:30Z",
+      "side": 1,
+      "message": "not needed?",
+      "range": {
+        "startLine": 351,
+        "startChar": 0,
+        "endLine": 351,
+        "endChar": 25
+      },
+      "revId": "be8e9c57ac9f28d7e5a8b944ebd1dba0c441f40c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
