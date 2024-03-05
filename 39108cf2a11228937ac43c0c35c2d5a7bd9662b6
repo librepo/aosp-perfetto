@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73dfe266_0336608a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-05T12:15:30Z",
+      "side": 1,
+      "message": "Nice thanks!\n\nIf you care about this mostly just for heap dumps, you could also consider reading `/proc/self/stat` from https://cs.android.com/android/platform/superproject/main/+/main:art/perfetto_hprof/perfetto_hprof.cc (before forking)",
+      "revId": "39108cf2a11228937ac43c0c35c2d5a7bd9662b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6e9b3b3_7ecf59c9",
+        "filename": "src/traced/probes/ps/process_stats_data_source.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-05T12:15:30Z",
+      "side": 1,
+      "message": "Can we cache this?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "39108cf2a11228937ac43c0c35c2d5a7bd9662b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
