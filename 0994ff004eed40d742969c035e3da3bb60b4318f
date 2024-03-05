@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b21fea9d_4fbecf2b",
+        "filename": "src/trace_processor/db/column/fake_storage.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-05T16:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475ae958_a641fd15",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 32
+      },
+      "revId": "0994ff004eed40d742969c035e3da3bb60b4318f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a1666c42_b868e514",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac26ac0c_a6a2b324",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-05T16:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1666c42_b868e514",
+      "range": {
+        "startLine": 153,
+        "startChar": 34,
+        "endLine": 153,
+        "endChar": 48
+      },
+      "revId": "0994ff004eed40d742969c035e3da3bb60b4318f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b7ff880_b4616181",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-05T12:29:18Z",
       "side": 1,
       "message": "Comments, same as with DenseNullStorage",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 32
+      },
+      "revId": "0994ff004eed40d742969c035e3da3bb60b4318f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d9680c6_feb85a6d",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-05T16:22:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b7ff880_b4616181",
       "range": {
         "startLine": 171,
         "startChar": 2,
