@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "811b181a_2e57e2ae",
+        "filename": "src/trace_processor/containers/bit_vector.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-05T12:14:09Z",
+      "side": 1,
+      "message": "Let\u0027s discuss offline.",
+      "parentUuid": "8cb2de2b_2d497a2a",
+      "range": {
+        "startLine": 488,
+        "startChar": 0,
+        "endLine": 488,
+        "endChar": 21
+      },
+      "revId": "d7d725561cbd8538e68f4ba5ba388d35c81ef347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc84c05b_56f7f58d",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-04T12:04:15Z",
       "side": 1,
       "message": "Why is it more important here then in other places?",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 29
+      },
+      "revId": "d7d725561cbd8538e68f4ba5ba388d35c81ef347",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2d105b_b94284aa",
+        "filename": "src/trace_processor/containers/bit_vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-05T12:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc84c05b_56f7f58d",
       "range": {
         "startLine": 357,
         "startChar": 2,
