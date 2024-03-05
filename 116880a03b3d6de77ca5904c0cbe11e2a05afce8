@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4da52621_42a2f13b",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-05T20:45:21Z",
+      "side": 1,
+      "message": "@primiano@google.com @lalitm@google.com\n\nI\u0027ve tried to document some weird behaviour here. I know it works. My tests cover it and I\u0027ve stringified the traces and read through them. But I can\u0027t understand why it works. As described in the comment, if I do it the way I think it should work, it fails. Do you have any ideas why I\u0027m getting this behaviour?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 43
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
