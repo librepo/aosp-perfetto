@@ -16,6 +16,23 @@
       "message": "ptal, thanks!",
       "revId": "495c56a34a32de92d8412e12ff6ea433ab1ef833",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aecb1cee_5abe0bb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-05T16:49:18Z",
+      "side": 1,
+      "message": "Ooooh, otherwise `RELEASE\u003d$(git...)` causes the shell to exit if git returns an error\n\nWow, thanks.",
+      "revId": "495c56a34a32de92d8412e12ff6ea433ab1ef833",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
