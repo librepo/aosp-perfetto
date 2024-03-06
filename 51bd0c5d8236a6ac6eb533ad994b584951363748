@@ -63,6 +63,30 @@
       },
       "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300d4cf1_794566f5",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-06T15:02:19Z",
+      "side": 1,
+      "message": "Of course. NORETURN should only be used to annotate code that is effectively noreturn (which always exits() or spins in a for(;;) loop).\nI don\u0027t see why this code should be ever marked as noreturn.\nmaybe before was always throwing an expection due to some error it was causing. but doesn\u0027t seem the case anymore",
+      "parentUuid": "27057a8c_2c917b66",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
