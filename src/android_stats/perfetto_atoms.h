@@ -32,9 +32,6 @@ enum class PerfettoStatsdAtom {
   // Guardrails inside perfetto_cmd before tracing is finished.
   kOnTimeout = 16,
   kCmdUserBuildTracingNotAllowed = 43,
-  kCmdFailedToInitGuardrailState = 44,
-  kCmdInvalidGuardrailState = 45,
-  kCmdHitUploadLimit = 46,
 
   // Checkpoints inside traced.
   kTracedEnableTracing = 37,
