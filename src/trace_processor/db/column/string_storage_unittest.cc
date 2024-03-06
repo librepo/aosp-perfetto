@@ -330,7 +330,7 @@ TEST(StringStorage, IndexSearchSorted) {
 TEST(StringStorage, OrderedIndexSearch) {
   std::vector<std::string> strings{"cheese",  "pasta", "pizza",
                                    "pierogi", "onion", "fries"};
-  std::vector<StringPool::Id> ids;
+  std::vector<StringPool::Id> ids(1, StringPool::Id::Null());
   StringPool pool;
   for (const auto& string : strings) {
     ids.push_back(pool.InternString(base::StringView(string)));
@@ -338,8 +338,7 @@ TEST(StringStorage, OrderedIndexSearch) {
   StringStorage storage(&pool, &ids);
   auto chain = storage.MakeChain();
   SqlValue val = SqlValue::String("pierogi");
-  // cheese, fries, onion, pasta, pierogi, pizza
-  std::vector<uint32_t> indices_vec{0, 5, 4, 1, 3, 2};
+  std::vector<uint32_t> indices_vec{0, 6, 5, 2, 4, 3};
   Indices indices{indices_vec.data(), 6, Indices::State::kNonmonotonic};
 
   FilterOp op = FilterOp::kEq;
@@ -366,6 +365,31 @@ TEST(StringStorage, OrderedIndexSearch) {
   res = chain->OrderedIndexSearch(op, val, indices);
   ASSERT_EQ(res.start, 4u);
   ASSERT_EQ(res.end, 6u);
+
+  op = FilterOp::kIsNull;
+  res = chain->OrderedIndexSearch(op, val, indices);
+  ASSERT_EQ(res.start, 0u);
+  ASSERT_EQ(res.end, 1u);
+}
+
+TEST(StringStorage, OrderedIndexSearchLowerBoundWithNulls) {
+  std::vector<std::string> strings{"cheese",  "pasta", "pizza",
+                                   "pierogi", "onion", "fries"};
+  std::vector<StringPool::Id> ids(3, StringPool::Id::Null());
+  StringPool pool;
+  for (const auto& string : strings) {
+    ids.push_back(pool.InternString(base::StringView(string)));
+  }
+  StringStorage storage(&pool, &ids);
+  auto chain = storage.MakeChain();
+
+  // NULL, NULL, cheese, pizza
+  std::vector<uint32_t> indices_vec{0, 2, 3, 7};
+  Indices indices{indices_vec.data(), 4, Indices::State::kNonmonotonic};
+  auto res = chain->OrderedIndexSearch(FilterOp::kEq,
+                                       SqlValue::String("cheese"), indices);
+  ASSERT_EQ(res.start, 2u);
+  ASSERT_EQ(res.end, 3u);
 }
 
 TEST(StringStorage, OrderedIndexSearchIsNull) {

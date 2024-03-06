@@ -172,11 +172,12 @@ uint32_t LowerBoundExtrinsic(StringPool* pool,
                              NullTermStringView val,
                              const uint32_t* indices,
                              uint32_t indices_count) {
-  Less comp{pool};
   const auto* lower =
       std::lower_bound(indices, indices + indices_count, val,
-                       [comp, data](uint32_t index, NullTermStringView val) {
-                         return comp(data[index], val);
+                       [pool, data](uint32_t index, NullTermStringView val) {
+                         // TODO(b/328408877): Remove this hack after the
+                         // migration.
+                         return pool->Get(data[index]) < val;
                        });
   return static_cast<uint32_t>(std::distance(indices, lower));
 }
@@ -186,11 +187,12 @@ uint32_t UpperBoundExtrinsic(StringPool* pool,
                              NullTermStringView val,
                              const uint32_t* indices,
                              uint32_t indices_count) {
-  Greater comp{pool};
   const auto* upper =
       std::upper_bound(indices, indices + indices_count, val,
-                       [comp, data](NullTermStringView val, uint32_t index) {
-                         return comp(data[index], val);
+                       [pool, data](NullTermStringView val, uint32_t index) {
+                         // TODO(b/328408877): Remove this hack after the
+                         // migration.
+                         return val < pool->Get(data[index]);
                        });
   return static_cast<uint32_t>(std::distance(indices, upper));
 }
