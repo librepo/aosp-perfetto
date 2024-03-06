@@ -53,6 +53,7 @@ export interface Data extends TrackData {
   ends: BigInt64Array;
   utids: Uint32Array;
   isIncomplete: Uint8Array;
+  isRealtime: Uint8Array;
   lastRowId: number;
 }
 
@@ -96,7 +97,8 @@ class CpuSliceTrack implements Track {
         dur,
         utid,
         id,
-        dur = -1 as isIncomplete
+        dur = -1 as isIncomplete,
+        (case when priority < 100 then 1 else 0 end) as isRealtime
       from sched
       where cpu = ${this.cpu} and utid != 0
     `);
@@ -127,7 +129,8 @@ class CpuSliceTrack implements Track {
         max(dur) as dur,
         utid,
         id,
-        isIncomplete
+        isIncomplete,
+        isRealtime
       from ${this.tableName('sched')}
       group by cached_tsq, isIncomplete
       order by cached_tsq
@@ -158,7 +161,8 @@ class CpuSliceTrack implements Track {
         max(dur) as dur,
         utid,
         id,
-        isIncomplete
+        isIncomplete,
+        isRealtime
       from ${queryTable}
       where
         ${constraintColumn} >= ${start - this.maxDur} and
@@ -179,6 +183,7 @@ class CpuSliceTrack implements Track {
       ends: new BigInt64Array(numRows),
       utids: new Uint32Array(numRows),
       isIncomplete: new Uint8Array(numRows),
+      isRealtime: new Uint8Array(numRows),
     };
 
     const it = queryRes.iter({
@@ -188,6 +193,7 @@ class CpuSliceTrack implements Track {
       utid: NUM,
       id: NUM,
       isIncomplete: NUM,
+      isRealtime: NUM,
     });
     for (let row = 0; it.valid(); it.next(), row++) {
       const startQ = it.tsq;
@@ -206,6 +212,7 @@ class CpuSliceTrack implements Track {
       slices.utids[row] = it.utid;
       slices.ids[row] = it.id;
       slices.isIncomplete[row] = it.isIncomplete;
+      slices.isRealtime[row] = it.isRealtime;
     }
 
     // If the slice is incomplete and it is the last slice in the track, the end
@@ -317,6 +324,7 @@ class CpuSliceTrack implements Track {
         textColor = colorScheme.textBase;
       }
       ctx.fillStyle = color.cssString;
+
       if (data.isIncomplete[i]) {
         drawIncompleteSlice(ctx, rectStart, MARGIN_TOP, rectWidth, RECT_HEIGHT);
       } else {
@@ -343,6 +351,11 @@ class CpuSliceTrack implements Track {
         } else {
           title = `${threadInfo.threadName} [${threadInfo.tid}]`;
         }
+      }
+
+      if (data.isRealtime[i]) {
+        title = '* ' + title;
+        subTitle = subTitle + ' (RT)';
       }
       const right = Math.min(visWindowEndPx, rectEnd);
       const left = Math.max(rectStart, 0);
