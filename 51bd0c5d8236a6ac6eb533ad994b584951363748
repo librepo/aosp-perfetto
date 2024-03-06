@@ -159,6 +159,30 @@
       },
       "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ad34c5a_5ebe3d14",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2055943
+      },
+      "writtenOn": "2024-03-06T20:46:21Z",
+      "side": 1,
+      "message": "adding back NORETURN to the header",
+      "parentUuid": "3222a068_30cc0c5f",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
