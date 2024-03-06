@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc31e2e6_46ed56a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-06T18:20:49Z",
+      "side": 1,
+      "message": "(oops, forgot to click the right button in gerrit earlier, sorry).",
+      "revId": "8c9639e9acaa35f7072e69de263e7610656e59cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
