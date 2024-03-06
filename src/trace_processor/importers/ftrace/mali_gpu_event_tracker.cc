@@ -126,7 +126,7 @@ void MaliGpuEventTracker::ParseMaliKcpuCqsSet(int64_t timestamp,
                                   mali_KCPU_CQS_SET_id_, 0);
 }
 
-PERFETTO_NORETURN void MaliGpuEventTracker::ParseMaliKcpuCqsWaitStart(
+void MaliGpuEventTracker::ParseMaliKcpuCqsWaitStart(
     int64_t timestamp,
     TrackId track_id) {
   // TODO(b/294866695): Remove
