@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2b0f25_a743489d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-06T07:43:51Z",
+      "side": 1,
+      "message": "Thanks!",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "cf42d7b251fec5c24b22a5b41c590a265d7fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361ded28_11996121",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-06T07:43:51Z",
+      "side": 1,
+      "message": "Here and above - whitespace",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 4
+      },
+      "revId": "cf42d7b251fec5c24b22a5b41c590a265d7fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49d7b3f5_824dbacc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-06T07:43:51Z",
+      "side": 1,
+      "message": "Can you please expand the comment here? This will be very public, as we intend high level modules like memory/sched/linux to be the most exposed. 2-3 sentences, example of usage and a link should be enough.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 75
+      },
+      "revId": "cf42d7b251fec5c24b22a5b41c590a265d7fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13317bba_57b38a11",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-06T07:43:51Z",
+      "side": 1,
+      "message": "Here and below - typo",
+      "range": {
+        "startLine": 101,
+        "startChar": 57,
+        "endLine": 101,
+        "endChar": 66
+      },
+      "revId": "cf42d7b251fec5c24b22a5b41c590a265d7fe6b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
