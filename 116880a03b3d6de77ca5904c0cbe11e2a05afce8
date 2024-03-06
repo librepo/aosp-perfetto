@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9b19f6ab_20759ca7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-06T22:10:10Z",
+      "side": 1,
+      "message": "I did something similar to your example. I actually forgot to look at the sample until because I was look through the other comments. The good news is it\u0027s kind-of halfway between what you wrote and what I originally wrote.\n\nI\u0027ve been trying to avoid using proto-internal concepts (like the types) but I can see how using the types can make this easier.\n\nTell me what you think of the latest patch and we will adjust course from there.",
+      "parentUuid": "3d55268c_69beeb35",
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22bcdc6d_6f71d353",
         "filename": "src/trace_redaction/populate_allow_lists.cc",
         "patchSetId": 4
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-06T12:43:35Z",
       "side": 1,
       "message": "I\u0027d keep the list. There are some metrics and stdlib queries which depend on package list being present.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bc0e3a0_bd9698fb",
+        "filename": "src/trace_redaction/populate_allow_lists.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-06T22:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22bcdc6d_6f71d353",
       "range": {
         "startLine": 48,
         "startChar": 4,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c63bdc42_c5f189c5",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-06T22:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46206afa_0d7fbbe2",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0cd0bd42_36a5a460",
@@ -87,6 +153,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d5dfa2c_4cefc237",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-06T22:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cd0bd42_36a5a460",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5304a2df_d57e9fb5",
@@ -100,6 +190,30 @@
       "writtenOn": "2024-03-06T12:43:35Z",
       "side": 1,
       "message": "I\u0027d move this just below the loop.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 19
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "920d3172_fd53d655",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-06T22:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5304a2df_d57e9fb5",
       "range": {
         "startLine": 127,
         "startChar": 0,
@@ -159,6 +273,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bdb94411_9d6ce0c6",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-06T22:10:10Z",
+      "side": 1,
+      "message": "Thanks. Addressing your comment about MessageSerializer changed how I approached this. As a side effect of that, it made it easier to understand how the modification is affecting the underlying proto.",
+      "parentUuid": "f5e65e7e_bf71adc1",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 43
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be84723b_2fb45695",
         "filename": "src/trace_redaction/scrub_ftrace_events.cc",
         "patchSetId": 4
@@ -170,6 +308,30 @@
       "writtenOn": "2024-03-06T12:43:35Z",
       "side": 1,
       "message": "BTW I\u0027d add a TODO here for handling compact sched_switch/sched_waking in a future CL. That\u0027s a big missing piece in the ftrace redaction as it stands today.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 49
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13a0ad50_ea7d7d4e",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-06T22:10:10Z",
+      "side": 1,
+      "message": "I\u0027ll add the TODO. As a note, sched_switch and sched_waking will have their own primitive(s) because they need the timeline structure we previously talked about and will be complicated enough that including it here would expand the scope of this primitive so much that it would event hard to understand.",
+      "parentUuid": "be84723b_2fb45695",
       "range": {
         "startLine": 165,
         "startChar": 0,
