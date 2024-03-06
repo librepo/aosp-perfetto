@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "9de7cee1a1c5f64d9832b7d786754d1331ac75ef",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8986d6b8_2f892e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T14:57:49Z",
+      "side": 1,
+      "message": "Primiano: since this has now become more subtle than original PS, can you PTAL as well just to double check this is sensible?",
+      "revId": "9de7cee1a1c5f64d9832b7d786754d1331ac75ef",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
