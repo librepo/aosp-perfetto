@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "6274fd6396fcbcb4fb06bbbc3ac46e3af9b3cf14",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5b2356e_feaa90b2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-06T17:13:56Z",
+      "side": 1,
+      "message": "Exclude objects of type \u0027sun.misc.Cleaner\u0027 and \u0027java.lang.ref.FinalizerReference\u0027.",
+      "revId": "6274fd6396fcbcb4fb06bbbc3ac46e3af9b3cf14",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
