@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5caeca_73542e1c",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1058,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-06T14:47:03Z",
+      "side": 0,
+      "message": "I think we might still want to do:\n\n```\nreturn update_guardrail_state_ ? 0 : 1;\n```\n\nAlthough `update_guardrail_state_` would need to be renamed to `tracing_succeeded_` or something.",
+      "range": {
+        "startLine": 1056,
+        "startChar": 0,
+        "endLine": 1058,
+        "endChar": 17
+      },
+      "revId": "ce6819ab7b68f89ae8f279d7d2067eb0827d26ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
