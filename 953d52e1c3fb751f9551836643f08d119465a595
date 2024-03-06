@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e311f7d_edfece52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-06T18:33:23Z",
+      "side": 1,
+      "message": "I\u0027d probably do this (see patchset 2): https://screenshot.googleplex.com/6RHvJcNjfgy2XCE",
+      "revId": "953d52e1c3fb751f9551836643f08d119465a595",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
