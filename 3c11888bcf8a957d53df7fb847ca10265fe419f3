@@ -79,6 +79,54 @@
       },
       "revId": "3c11888bcf8a957d53df7fb847ca10265fe419f3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3487d3ab_161bf318",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T14:54:24Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "260de082_8b099da8",
+      "range": {
+        "startLine": 1212,
+        "startChar": 0,
+        "endLine": 1218,
+        "endChar": 35
+      },
+      "revId": "3c11888bcf8a957d53df7fb847ca10265fe419f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe03bf9e_330fb893",
+        "filename": "src/perfetto_cmd/perfetto_cmd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T14:54:24Z",
+      "side": 1,
+      "message": "Do we actually want that semantic or do we want to preserve the 0 exit code? Good with either option, I\u0027ve kept the option now which preserves the current behaviour 1:1.",
+      "parentUuid": "7662b336_72911820",
+      "range": {
+        "startLine": 1218,
+        "startChar": 4,
+        "endLine": 1218,
+        "endChar": 35
+      },
+      "revId": "3c11888bcf8a957d53df7fb847ca10265fe419f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
