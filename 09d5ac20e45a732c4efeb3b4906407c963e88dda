@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23ed038e_fce091a4",
+        "filename": "src/profiling/symbolizer/local_symbolizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-06T15:26:05Z",
+      "side": 1,
+      "message": "If we care about avoiding warnings: might need a static_cast\u003csize_t\u003e for platforms with 32 bit size_t? Otherwise it\u0027ll be flagged as a narrowing conversion type-wise.",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 364,
+        "endChar": 24
+      },
+      "revId": "09d5ac20e45a732c4efeb3b4906407c963e88dda",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
