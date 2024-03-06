@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61fa2668_2f440f16",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-03-06T17:21:16Z",
+      "side": 1,
+      "message": "Since prev_comm and next_comm are empty strings, let\u0027s remove them?",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 85,
+        "endChar": 69
+      },
+      "revId": "2dc132a3dec8bc331aff015b0d7a392115e98396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24135668_787285a1",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-03-06T17:21:16Z",
+      "side": 1,
+      "message": "We shouldn\u0027t update thread name if we don\u0027t have any information.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 55
+      },
+      "revId": "2dc132a3dec8bc331aff015b0d7a392115e98396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c3de1f4_64b88714",
+        "filename": "src/trace_processor/importers/etw/etw_parser.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-03-06T17:21:16Z",
+      "side": 1,
+      "message": "I don\u0027t think any of this is used.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "2dc132a3dec8bc331aff015b0d7a392115e98396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b7d6ac8_229c6e53",
+        "filename": "src/trace_processor/importers/fuchsia/fuchsia_parser_unittest.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-03-06T17:21:16Z",
+      "side": 1,
+      "message": "Is this needed?",
+      "range": {
+        "startLine": 31,
+        "startChar": 47,
+        "endLine": 31,
+        "endChar": 66
+      },
+      "revId": "2dc132a3dec8bc331aff015b0d7a392115e98396",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
