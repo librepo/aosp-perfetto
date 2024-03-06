@@ -3,6 +3,115 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3d55268c_69beeb35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T12:43:35Z",
+      "side": 1,
+      "message": "The redaction logic here feels a bit more complicated than it needs to be due to the nuances of protozero (I know it\u0027s a very complicated API to use).\n\nI\u0027ve uploaded a rough patch of how this can be simplified: https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2989413/1/src/trace_redaction/scrub_ftrace_events.cc\n\nIncorporating that approach should make this code cleaner 😊",
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22bcdc6d_6f71d353",
+        "filename": "src/trace_redaction/populate_allow_lists.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T12:43:35Z",
+      "side": 1,
+      "message": "I\u0027d keep the list. There are some metrics and stdlib queries which depend on package list being present.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 61
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46206afa_0d7fbbe2",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T12:43:35Z",
+      "side": 1,
+      "message": "This is an internal helper, you should probably not be relying on this.",
+      "range": {
+        "startLine": 105,
+        "startChar": 34,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cd0bd42_36a5a460",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T12:43:35Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem necessary, this already happens above.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5304a2df_d57e9fb5",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T12:43:35Z",
+      "side": 1,
+      "message": "I\u0027d move this just below the loop.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 19
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4da52621_42a2f13b",
         "filename": "src/trace_redaction/scrub_ftrace_events.cc",
         "patchSetId": 4
@@ -19,6 +128,53 @@
         "startChar": 0,
         "endLine": 153,
         "endChar": 43
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5e65e7e_bf71adc1",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T12:43:35Z",
+      "side": 1,
+      "message": "This comes down to how nested messages are represented in the protobuf wire encoding and how |SerializeAndAppendTo| works.\n\nA nested field in protobuf is simply a varint containing the length-delimited type + tag followed by another varint containing the length of the submessage. This is then followed by the contents of the submessage (for more info, see [1]).\n\nWhat SerializeAndAppendTo is writing the all three of these pieces. By doing this, it makes it directly appendable to the parent message without a layer of indirection.\n\n[1] https://protobuf.dev/programming-guides/encoding/#length-types",
+      "parentUuid": "4da52621_42a2f13b",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 43
+      },
+      "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be84723b_2fb45695",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T12:43:35Z",
+      "side": 1,
+      "message": "BTW I\u0027d add a TODO here for handling compact sched_switch/sched_waking in a future CL. That\u0027s a big missing piece in the ftrace redaction as it stands today.",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 49
       },
       "revId": "116880a03b3d6de77ca5904c0cbe11e2a05afce8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
