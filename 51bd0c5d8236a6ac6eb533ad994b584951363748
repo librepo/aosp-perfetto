@@ -111,6 +111,30 @@
       },
       "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a22b5e2_1a3124ca",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T15:35:08Z",
+      "side": 1,
+      "message": "The problem with this is that unfortunately that function is indeed NORETURN: the CI fails as a consequence: https://ci.perfetto.dev/#!/logs/20240306151251--cls-2982353-4--linux-clang-x86_64-tsan",
+      "parentUuid": "3632f7e1_66ec48bd",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
