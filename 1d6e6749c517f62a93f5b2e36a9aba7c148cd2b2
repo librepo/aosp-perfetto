@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e51cab_c574150a",
+        "filename": "src/trace_processor/db/column/string_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T14:41:14Z",
+      "side": 1,
+      "message": "Q: why is this not affected by your logic change below?",
+      "range": {
+        "startLine": 146,
+        "startChar": 52,
+        "endLine": 167,
+        "endChar": 59
+      },
+      "revId": "1d6e6749c517f62a93f5b2e36a9aba7c148cd2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "708d2454_6af0a09b",
+        "filename": "src/trace_processor/db/column/string_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-06T14:41:14Z",
+      "side": 1,
+      "message": "So I took a look at the NullTermStringView operator\u003c and it seems like \"\" would compare equal to \"\" there (as would NULL to another NULL). Is that something we should look into?",
+      "range": {
+        "startLine": 179,
+        "startChar": 38,
+        "endLine": 180,
+        "endChar": 61
+      },
+      "revId": "1d6e6749c517f62a93f5b2e36a9aba7c148cd2b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
