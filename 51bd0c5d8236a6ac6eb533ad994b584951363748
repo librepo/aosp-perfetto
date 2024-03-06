@@ -87,6 +87,30 @@
       },
       "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3632f7e1_66ec48bd",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 2055943
+      },
+      "writtenOn": "2024-03-06T15:13:57Z",
+      "side": 1,
+      "message": "Removed NORETURN as suggested.",
+      "parentUuid": "300d4cf1_794566f5",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
