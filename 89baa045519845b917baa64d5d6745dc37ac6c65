@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "597a9d70_16ba441f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-07T09:38:21Z",
+      "side": 1,
+      "message": "To avoid the memory cost, only materialize the type_ids and then do the join when computing the dominator compatible graph",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "89baa045519845b917baa64d5d6745dc37ac6c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "643b382a_cb040ba1",
         "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
         "patchSetId": 6
@@ -19,6 +42,29 @@
         "startChar": 9,
         "endLine": 23,
         "endChar": 11
+      },
+      "revId": "89baa045519845b917baa64d5d6745dc37ac6c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ea6f05b_c6c4e235",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-07T09:38:21Z",
+      "side": 1,
+      "message": "What we need here is a recursive query that will get \u0027java.lang.ref.PhantomReference\u0027, \u0027java.lang.ref.FinalizerReference\u0027 and all the types that extend them (e.g. sun.misc.Cleaner inherits PhantomReference)",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 72
       },
       "revId": "89baa045519845b917baa64d5d6745dc37ac6c65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
