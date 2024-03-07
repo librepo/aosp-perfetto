@@ -38,6 +38,29 @@ winscope_protos = [
   "surfaceflinger_common.proto",
   "surfaceflinger_layers.proto",
   "surfaceflinger_transactions.proto",
+  "inputmethodeditor.proto",
+  "graphics/pixelformat.proto",
+  "graphics/point.proto",
+  "graphics/rect.proto",
+  "inputmethodservice/inputmethodservice.proto",
+  "inputmethodservice/softinputwindow.proto",
+  "server/inputmethod/inputmethodmanagerservice.proto",
+  "view/inputmethod/editorinfo.proto",
+  "view/inputmethod/inputconnection.proto",
+  "view/inputmethod/inputmethodmanager.proto",
+  "view/display.proto",
+  "view/displaycutout.proto",
+  "view/imefocuscontroller.proto",
+  "view/imeinsetssourceconsumer.proto",
+  "view/insetsanimationcontrolimpl.proto",
+  "view/insetscontroller.proto",
+  "view/insetssource.proto",
+  "view/insetssourceconsumer.proto",
+  "view/insetssourcecontrol.proto",
+  "view/insetsstate.proto",
+  "view/surfacecontrol.proto",
+  "view/viewrootimpl.proto",
+  "view/windowlayoutparams.proto",
 ]
 
 perfetto_proto_library("winscope_trace_packet:@TYPE@") {
@@ -52,6 +75,7 @@ perfetto_proto_library("winscope_trace_packet:@TYPE@") {
   sources = winscope_protos + [
     "winscope_trace_packet.proto",
   ]
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }
 
 perfetto_proto_library("winscope_descriptor_deps") {
@@ -66,4 +90,5 @@ perfetto_proto_library("winscope_descriptor") {
   generate_descriptor = "winscope.descriptor"
   deps = [ ":winscope_descriptor_deps" ]
   sources = [ "winscope_trace_packet.proto" ]
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }
