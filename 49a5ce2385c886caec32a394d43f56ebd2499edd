@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76a5688c_5049be99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T10:06:29Z",
+      "side": 1,
+      "message": "Maybe in a different CL but we also need to port something similar to [1] to sched as well. Also update the UI to use the ported function.\n\n[1] https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/deprecated/v42/common/thread_states.sql;l\u003d37?q\u003ddeprecated%2Fv42%2Fcommon%2Fthread_states.sql",
+      "revId": "49a5ce2385c886caec32a394d43f56ebd2499edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "825c1cc3_08850b59",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/states.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T10:06:29Z",
+      "side": 1,
+      "message": "sched_thread_time_in_state would be a better name IMO.",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 48
+      },
+      "revId": "49a5ce2385c886caec32a394d43f56ebd2499edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7fae7d8_4a72f18a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/states.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T10:06:29Z",
+      "side": 1,
+      "message": "sched_thread_time_in_state_percentages",
+      "range": {
+        "startLine": 116,
+        "startChar": 22,
+        "endLine": 116,
+        "endChar": 48
+      },
+      "revId": "49a5ce2385c886caec32a394d43f56ebd2499edd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
