@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643b382a_cb040ba1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-07T08:23:43Z",
+      "side": 1,
+      "message": "Just making sure - those are distinct here? I don\u0027t think `IN` is smart enough to do distinct, so any repetition would be costly",
+      "range": {
+        "startLine": 23,
+        "startChar": 9,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "89baa045519845b917baa64d5d6745dc37ac6c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
