@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36a2868e_ac1c59b4",
+        "filename": "src/android_stats/perfetto_atoms.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-07T14:47:49Z",
+      "side": 0,
+      "message": "shoudl we mark these as deprecated? we\u0027ll keep receiving them for a while and we shouldn\u0027t accidentally reuse them",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 32
+      },
+      "revId": "ce6819ab7b68f89ae8f279d7d2067eb0827d26ad",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab5caeca_73542e1c",
         "filename": "src/perfetto_cmd/perfetto_cmd.cc",
         "patchSetId": 1
