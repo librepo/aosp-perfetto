@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "4c9416a2a9cd8e3da510146e22443844e8c8a244",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e249bef_d233e5fb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/statsd.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-07T15:11:35Z",
+      "side": 1,
+      "message": "Can you reword?",
+      "range": {
+        "startLine": 76,
+        "startChar": 54,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "4c9416a2a9cd8e3da510146e22443844e8c8a244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d97feafa_850f7ee0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/statsd.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-07T15:11:35Z",
+      "side": 1,
+      "message": "Can you reword",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "4c9416a2a9cd8e3da510146e22443844e8c8a244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
