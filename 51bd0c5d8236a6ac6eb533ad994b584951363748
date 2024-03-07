@@ -183,6 +183,30 @@
       },
       "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c30ecf16_3d00ea35",
+        "filename": "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-07T13:29:36Z",
+      "side": 1,
+      "message": "Aaaah because of the fatal. Okay for this CL but imho we sholdn\u0027t have FATALs in parsing code. why dont\u0027 we jus tignore the event for now?",
+      "parentUuid": "0ad34c5a_5ebe3d14",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 19
+      },
+      "revId": "51bd0c5d8236a6ac6eb533ad994b584951363748",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
