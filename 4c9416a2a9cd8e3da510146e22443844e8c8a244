@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "315524b3_1a71bda1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/statsd.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-07T15:17:07Z",
+      "side": 1,
+      "message": "Thanks, the first draft was not grammatically correct. Not it parses nicely :)",
+      "parentUuid": "72820189_244fa948",
+      "range": {
+        "startLine": 76,
+        "startChar": 54,
+        "endLine": 77,
+        "endChar": 9
+      },
+      "revId": "4c9416a2a9cd8e3da510146e22443844e8c8a244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d97feafa_850f7ee0",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "As above.",
       "parentUuid": "d97feafa_850f7ee0",
+      "range": {
+        "startLine": 79,
+        "startChar": 17,
+        "endLine": 79,
+        "endChar": 62
+      },
+      "revId": "4c9416a2a9cd8e3da510146e22443844e8c8a244",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2759612_1a2963de",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/statsd.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-07T15:17:07Z",
+      "side": 1,
+      "message": "Same :)",
+      "parentUuid": "74eff65f_396cbb5b",
       "range": {
         "startLine": 79,
         "startChar": 17,
