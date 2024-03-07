@@ -22,6 +22,30 @@
       },
       "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4055ddc8_33436ee6",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-07T18:32:15Z",
+      "side": 1,
+      "message": "My only argument in favour here is that we have a precedent in https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/test/cts/reporter/reporter_test_cts.cc;l\u003d93;drc\u003df3935233188da29f7f772f7685cbc4d1e014f06b :-)",
+      "parentUuid": "02b53898_20161be7",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
