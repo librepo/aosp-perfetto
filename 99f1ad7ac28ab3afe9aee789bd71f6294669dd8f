@@ -46,6 +46,53 @@
       },
       "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "838cc0c0_024c6eaa",
+        "filename": "test/cts/heapprofd_test_cts.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-07T19:29:09Z",
+      "side": 1,
+      "message": "Sounds good, I\u0027m sold.",
+      "parentUuid": "4055ddc8_33436ee6",
+      "range": {
+        "startLine": 86,
+        "startChar": 34,
+        "endLine": 86,
+        "endChar": 55
+      },
+      "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a45a575_90a2ada1",
+        "filename": "test/cts/test_apps/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-07T19:29:09Z",
+      "side": 1,
+      "message": "Am I missing a reason that this has to read the existing cycle count from the file? Are we not the explicit owner of the writing side, so this can be a `CreateFileWithNumber(size_t x)` with a loop counter being passed in?\n\nI presume the native-alloc activity and java-alloc activity shouldn\u0027t coexist in any of the tests? And if they do, they should probably use separate report files.\n\nAlso the manual signed value wrapping can be avoided if we use an unsigned value.\n\n(same argument for the java incrementer below)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
