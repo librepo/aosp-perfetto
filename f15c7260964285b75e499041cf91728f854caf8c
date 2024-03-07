@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "391b7631_78e7dd73",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-07T19:26:07Z",
+      "side": 1,
+      "message": "I added a comment about that were I put the FATAL. For some reason, when I use a switch-statement I get the error your referencing. However when I check the enum, I have all the values.\n\nI know in the other code, it casts it to a uint8_t, but that would have a wider domain than the enum. Is there weird known gotcha that I am missing?\n\nRegardless. I\u0027ll try it again.",
+      "parentUuid": "21503341_328a905f",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7e10b8a6_e86fe12f",
         "filename": "src/trace_redaction/scrub_ftrace_events.cc",
         "patchSetId": 7
@@ -83,6 +107,30 @@
       "writtenOn": "2024-03-07T18:59:39Z",
       "side": 1,
       "message": "just checking, should this be Trace or TracePacket? In other words, does the caller expect that in `packet` you put the proto preamble with the size of the packet itself? (I suspect so, but worth checking. Also if you get this wrong things will break in a very visible way :D)",
+      "range": {
+        "startLine": 147,
+        "startChar": 42,
+        "endLine": 147,
+        "endChar": 47
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47257c8c_a9cf8a93",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-07T19:26:07Z",
+      "side": 1,
+      "message": "`packet` contains a trace packet. It is possible to pass `packet` to a `TracePacket::Decoder` and read it. So I assume (and I\u0027m still learning), that means the preamble is not included because I normally pass `field.as_bytes()` to decoders.\n\n`TraceRedactor` creates a nested messages, appends raw proto bytes, finalize for each packet. So `packet` inside of `Transform()` should not have preamble.\n\nBut integration tests are working, so... something is off. I\u0027ll look into this some more.",
+      "parentUuid": "6f15ca51_e09fdc41",
       "range": {
         "startLine": 147,
         "startChar": 42,
