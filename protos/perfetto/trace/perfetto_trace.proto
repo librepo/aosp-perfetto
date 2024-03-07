@@ -13914,7 +13914,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 108.
+// Next id: 111.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -14055,7 +14055,7 @@ message TracePacket {
   }
 
   // Winscope traces (defined in winscope_trace_packet.proto)
-  extensions 93, 94, 96, 97, 104, 105;
+  extensions 93, 94, 96, 97, 104, 105, 108, 109, 110;
 
   // Trusted user id of the producer which generated this packet. Keep in sync
   // with TrustedPacket.trusted_uid.
