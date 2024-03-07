@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e20f8243_82952c78",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-07T10:05:34Z",
+      "side": 1,
+      "message": "That\u0027s O(unreachable objects) as this is right now - so I think it is non-negligible. And in any case it\u0027s more readable to clearly distinguish the objects I don\u0027t want because they\u0027re unreachable vs the ones that are reachable via non-canonical refs",
+      "parentUuid": "29ec5786_c7b04a2c",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "89baa045519845b917baa64d5d6745dc37ac6c65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "643b382a_cb040ba1",
         "filename": "src/trace_processor/perfetto_sql/stdlib/memory/heap_dominator_tree.sql",
         "patchSetId": 6
