@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a38d1cc_202d59de",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/states.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T11:42:26Z",
+      "side": 1,
+      "message": "sched_percentage_of_time_in_state would I think be better. Distribution is too nebulous a concept IMO and does not describe well enough what is going on.",
+      "range": {
+        "startLine": 116,
+        "startChar": 22,
+        "endLine": 116,
+        "endChar": 58
+      },
+      "revId": "b9b747ef7226b6b23fe586b45867b65cdf5cb7f3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
