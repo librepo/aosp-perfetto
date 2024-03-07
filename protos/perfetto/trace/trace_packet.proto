@@ -104,7 +104,7 @@ package perfetto.protos;
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 112.
+// Next id: 115.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -255,6 +255,9 @@ message TracePacket {
     //   the field id is large enough.
     TestEvent for_testing = 900;
   }
+
+  // Winscope IME traces (defined in winscope_trace_packet.proto)
+  extensions 112 to 114;
 
   // Trusted user id of the producer which generated this packet. Keep in sync
   // with TrustedPacket.trusted_uid.
