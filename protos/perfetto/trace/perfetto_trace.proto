@@ -4891,6 +4891,612 @@ message InitialDisplayState {
 
 // End of protos/perfetto/trace/android/initial_display_state.proto
 
+// Begin of protos/perfetto/trace/android/graphics/rect.proto
+
+message RectProto {
+    optional int32 left = 1;
+    optional int32 top = 2;
+    optional int32 right = 3;
+    optional int32 bottom = 4;
+}
+
+
+// End of protos/perfetto/trace/android/graphics/rect.proto
+
+// Begin of protos/perfetto/trace/android/inputmethodservice/softinputwindow.proto
+
+message SoftInputWindowProto {
+    // name
+    reserved 1;
+    // window_type
+    reserved 2;
+    // gravity
+    reserved 3;
+    // takes_focus
+    reserved 4;
+    // bounds
+    reserved 5;
+    optional int32 window_state = 6;
+}
+// End of protos/perfetto/trace/android/inputmethodservice/softinputwindow.proto
+
+// Begin of protos/perfetto/trace/android/view/inputmethod/editorinfo.proto
+
+/**
+ * Represents a {@link android.view.inputmethod.EditorInfo} object.
+ */
+message EditorInfoProto {
+    optional int32 input_type = 1;
+    optional int32 ime_options = 2;
+    optional string private_ime_options = 3;
+    optional string package_name = 4;
+    optional int32 field_id = 5;
+    optional int32 target_input_method_user_id = 6;
+}
+// End of protos/perfetto/trace/android/view/inputmethod/editorinfo.proto
+
+// Begin of protos/perfetto/trace/android/view/inputmethod/inputconnection.proto
+
+/**
+ * Represents a {@link android.view.inputmethod.InputConnection} object.
+ */
+message InputConnectionProto {
+  reserved 1; // string editable_text
+  reserved 2; // string selected_text
+  optional int32 selected_text_start = 3;
+  optional int32 selected_text_end = 4;
+  optional int32 cursor_caps_mode = 5;
+}
+
+/**
+ * Shows information about parameters and result for method calls to
+ * {@link android.view.inputmethod.InputConnection}.
+ */
+message InputConnectionCallProto {
+  oneof method_call {
+    GetTextBeforeCursor get_text_before_cursor = 1;
+    GetTextAfterCursor get_text_after_cursor = 2;
+    GetSelectedText get_selected_text = 3;
+    GetSurroundingText get_surrounding_text = 4;
+    GetCursorCapsMode get_cursor_caps_mode = 5;
+    GetExtractedText get_extracted_text = 6;
+  }
+
+  message GetTextBeforeCursor {
+    optional int32 length = 1;
+    optional int32 flags = 2;
+    reserved 3; // string result
+  }
+
+  message GetTextAfterCursor {
+    optional int32 length = 1;
+    optional int32 flags = 2;
+    reserved 3; // string result
+  }
+
+  message GetSelectedText {
+    optional int32 flags = 1;
+    reserved 2; // string result
+  }
+
+  message GetSurroundingText {
+    optional int32 before_length = 1;
+    optional int32 after_length = 2;
+    optional int32 flags = 3;
+    optional SurroundingText result = 4;
+
+    message SurroundingText {
+      reserved 1; // string text
+      optional int32 selection_start = 2;
+      optional int32 selection_end = 3;
+      optional int32 offset = 4;
+    }
+  }
+
+  message GetCursorCapsMode {
+    optional int32 req_modes = 1;
+    optional int32 result = 2;
+  }
+
+  message GetExtractedText {
+    optional ExtractedTextRequest request = 1;
+    optional int32 flags = 2;
+    reserved 3; // string result
+
+    message ExtractedTextRequest {
+      optional int32 token = 1;
+      optional int32 flags = 2;
+      optional int32 hint_max_lines = 3;
+      optional int32 hint_max_chars = 4;
+    }
+  }
+}
+// End of protos/perfetto/trace/android/view/inputmethod/inputconnection.proto
+
+// Begin of protos/perfetto/trace/android/inputmethodservice/inputmethodservice.proto
+
+message InputMethodServiceProto {
+    optional SoftInputWindowProto soft_input_window = 1;
+    optional bool views_created= 2;
+    optional bool decor_view_visible = 3;
+    optional bool decor_view_was_visible = 4;
+    optional bool window_visible = 5;
+    optional bool in_show_window = 6;
+    optional string configuration = 7;
+    optional string token = 8;
+    optional string input_binding = 9;
+    optional bool input_started = 10;
+    optional bool input_view_started = 11;
+    optional bool candidates_view_started = 12;
+    optional EditorInfoProto input_editor_info = 13;
+    optional bool show_input_requested = 14;
+    optional bool last_show_input_requested = 15;
+    // can_pre_render
+    reserved 16;
+    // is_pre_rendered
+    reserved 17;
+    optional int32 show_input_flags = 18;
+    optional int32 candidates_visibility = 19;
+    optional bool fullscreen_applied = 20;
+    optional bool is_fullscreen = 21;
+    optional bool extract_view_hidden = 22;
+    optional int32 extracted_token = 23;
+    optional bool is_input_view_shown = 24;
+    optional int32 status_icon = 25;
+    optional InsetsProto last_computed_insets = 26;
+    optional string settings_observer = 27;
+    optional InputConnectionCallProto input_connection_call = 28;
+
+    message InsetsProto {
+        optional int32 content_top_insets = 1;
+        optional int32 visible_top_insets = 2;
+        optional int32 touchable_insets = 3;
+        optional string touchable_region = 4;
+    }
+}
+// End of protos/perfetto/trace/android/inputmethodservice/inputmethodservice.proto
+
+// Begin of protos/perfetto/trace/android/server/inputmethod/inputmethodmanagerservice.proto
+
+message InputMethodManagerServiceProto {
+    optional string cur_method_id = 1;
+    optional int32 cur_seq = 2;
+    optional string cur_client = 3;
+    optional string cur_focused_window_name = 4;
+    optional string last_ime_target_window_name = 5;
+    optional string cur_focused_window_soft_input_mode = 6;
+    optional EditorInfoProto cur_attribute = 7;
+    optional string cur_id = 8;
+    // deprecated show_requested
+    reserved 9;
+    optional bool show_explicitly_requested = 10;
+    optional bool show_forced = 11;
+    optional bool input_shown = 12;
+    optional bool in_fullscreen_mode = 13;
+    optional string cur_token = 14;
+    optional int32 cur_token_display_id = 15;
+    optional bool system_ready = 16;
+    optional int32 last_switch_user_id = 17;
+    optional bool have_connection = 18;
+    optional bool bound_to_method = 19;
+    optional bool is_interactive = 20;
+    optional int32 back_disposition = 21;
+    optional int32 ime_window_visibility = 22;
+    optional bool show_ime_with_hard_keyboard = 23;
+    optional bool accessibility_requesting_no_soft_keyboard = 24;
+}
+// End of protos/perfetto/trace/android/server/inputmethod/inputmethodmanagerservice.proto
+
+// Begin of protos/perfetto/trace/android/view/imefocuscontroller.proto
+
+/**
+ * Represents a {@link android.view.ImeFocusController} object.
+ */
+message ImeFocusControllerProto {
+    optional bool has_ime_focus = 1;
+    optional string served_view = 2 [deprecated = true];
+    optional string next_served_view = 3 [deprecated = true];
+}
+// End of protos/perfetto/trace/android/view/imefocuscontroller.proto
+
+// Begin of protos/perfetto/trace/android/graphics/point.proto
+
+message PointProto {
+    optional int32 x = 1;
+    optional int32 y = 2;
+}
+
+
+// End of protos/perfetto/trace/android/graphics/point.proto
+
+// Begin of protos/perfetto/trace/android/view/surfacecontrol.proto
+
+/**
+ * Represents a {@link android.view.SurfaceControl} object.
+ */
+message SurfaceControlProto {
+    optional int32 hash_code = 1;
+    optional string name = 2;
+    optional int32 layerId = 3;
+}
+
+// End of protos/perfetto/trace/android/view/surfacecontrol.proto
+
+// Begin of protos/perfetto/trace/android/view/insetssourcecontrol.proto
+
+/**
+ * Represents a {@link android.view.InsetsSourceControl} object.
+ */
+message InsetsSourceControlProto {
+    optional string type = 1 [deprecated=true];
+    optional PointProto position = 2;
+    optional SurfaceControlProto leash = 3;
+    optional int32 type_number = 4;
+}
+// End of protos/perfetto/trace/android/view/insetssourcecontrol.proto
+
+// Begin of protos/perfetto/trace/android/view/insetssourceconsumer.proto
+
+/**
+ * Represents a {@link android.view.InsetsSourceConsumer} object.
+ */
+message InsetsSourceConsumerProto {
+    optional string internal_insets_type = 1 [deprecated=true];
+    optional bool has_window_focus = 2;
+    optional bool is_requested_visible = 3;
+    optional InsetsSourceControlProto source_control = 4;
+    optional RectProto pending_frame = 5;
+    optional RectProto pending_visible_frame = 6;
+    optional int32 animation_state = 7;
+    optional int32 type_number = 8;
+}
+// End of protos/perfetto/trace/android/view/insetssourceconsumer.proto
+
+// Begin of protos/perfetto/trace/android/view/imeinsetssourceconsumer.proto
+
+/**
+ * Represents a {@link android.view.ImeInsetsSourceConsumer} object.
+ */
+message ImeInsetsSourceConsumerProto {
+    optional InsetsSourceConsumerProto insets_source_consumer = 1;
+    // focused_editor = 2
+    reserved 2;
+    optional bool is_requested_visible_awaiting_control = 3;
+    optional bool is_hide_animation_running = 4 [deprecated=true];
+    optional bool is_show_requested_during_hide_animation = 5 [deprecated=true];
+    optional bool has_pending_request = 6;
+}
+// End of protos/perfetto/trace/android/view/imeinsetssourceconsumer.proto
+
+// Begin of protos/perfetto/trace/android/view/inputmethod/inputmethodmanager.proto
+
+/**
+ * Represents a {@link android.view.inputmethod.InputMethodManager} object.
+ */
+message InputMethodManagerProto {
+    optional string cur_id = 1;
+    optional bool fullscreen_mode = 2;
+    optional int32 display_id = 3;
+    optional bool active = 4;
+    optional bool served_connecting = 5;
+    optional string served_view = 6;
+    optional string next_served_view = 7;
+}
+// End of protos/perfetto/trace/android/view/inputmethod/inputmethodmanager.proto
+
+// Begin of protos/perfetto/trace/android/view/insetsanimationcontrolimpl.proto
+
+/**
+ * Represents a {@link android.view.InsetsAnimationControlImpl} object.
+ */
+message InsetsAnimationControlImplProto {
+    optional bool is_cancelled = 1;
+    optional bool is_finished = 2;
+    optional string tmp_matrix = 3;
+    optional string pending_insets = 4;
+    optional float pending_fraction = 5;
+    optional bool shown_on_finish = 6;
+    optional float current_alpha = 7;
+    optional float pending_alpha = 8;
+}
+// End of protos/perfetto/trace/android/view/insetsanimationcontrolimpl.proto
+
+// Begin of protos/perfetto/trace/android/view/displaycutout.proto
+
+message DisplayCutoutProto {
+    optional RectProto insets = 1;
+    // RectProto bounds
+    reserved 2;
+    optional RectProto bound_left = 3;
+    optional RectProto bound_top = 4;
+    optional RectProto bound_right = 5;
+    optional RectProto bound_bottom = 6;
+    optional RectProto waterfall_insets = 7;
+    repeated int32 side_overrides = 8;
+}
+
+// End of protos/perfetto/trace/android/view/displaycutout.proto
+
+// Begin of protos/perfetto/trace/android/view/insetssource.proto
+
+/**
+ * Represents a {@link android.view.InsetsSource} object.
+ */
+message InsetsSourceProto {
+    optional string type = 1 [deprecated=true];
+    optional RectProto frame = 2;
+    optional RectProto visible_frame = 3;
+    optional bool visible = 4;
+    optional int32 type_number = 5;
+}
+// End of protos/perfetto/trace/android/view/insetssource.proto
+
+// Begin of protos/perfetto/trace/android/view/insetsstate.proto
+
+/**
+ * Represents a {@link android.view.InsetsState} object.
+ */
+message InsetsStateProto {
+    repeated InsetsSourceProto sources = 1;
+    optional RectProto display_frame = 2;
+    optional DisplayCutoutProto display_cutout = 3;
+}
+
+// End of protos/perfetto/trace/android/view/insetsstate.proto
+
+// Begin of protos/perfetto/trace/android/view/insetscontroller.proto
+
+/**
+ * Represents a {@link android.view.InsetsController} object.
+ */
+message InsetsControllerProto {
+    optional InsetsStateProto state = 1;
+    repeated InsetsAnimationControlImplProto control = 2;
+}
+// End of protos/perfetto/trace/android/view/insetscontroller.proto
+
+// Begin of protos/perfetto/trace/android/graphics/pixelformat.proto
+
+message PixelFormatProto {
+    enum Format {
+        UNKNOWN      = 0;
+        TRANSLUCENT  = -3;
+        TRANSPARENT  = -2;
+        OPAQUE       = -1;
+        RGBA_8888    = 1;
+        RGBX_8888    = 2;
+        RGB_888      = 3;
+        RGB_565      = 4;
+        RGBA_F16     = 0x16;
+        RGBA_1010102 = 0x2B;
+    }
+}
+
+// End of protos/perfetto/trace/android/graphics/pixelformat.proto
+
+// Begin of protos/perfetto/trace/android/view/display.proto
+
+//TODO: move under perfetto.proto.android.view.DisplayProto (?)
+//TODO: rename to DisplayColorMode (?)
+message ViewDisplayProto {
+    enum ColorMode {
+        COLOR_MODE_INVALID = -1;
+        // The default or native gamut of the display.
+        COLOR_MODE_DEFAULT = 0;
+        COLOR_MODE_BT601_625 = 1;
+        COLOR_MODE_BT601_625_UNADJUSTED = 2;
+        COLOR_MODE_BT601_525 = 3;
+        COLOR_MODE_BT601_525_UNADJUSTED = 4;
+        COLOR_MODE_BT709 = 5;
+        COLOR_MODE_DCI_P3 = 6;
+        COLOR_MODE_SRGB = 7;
+        COLOR_MODE_ADOBE_RGB = 8;
+        COLOR_MODE_DISPLAY_P3 = 9;
+    }
+}
+
+// End of protos/perfetto/trace/android/view/display.proto
+
+// Begin of protos/perfetto/trace/android/view/windowlayoutparams.proto
+
+/* represents WindowManager.LayoutParams */
+message WindowLayoutParamsProto {
+    optional int32 type = 1 ; //[(.android.typedef) = "android.view.WindowManager.LayoutParams.WindowType"];
+    optional int32 x = 2;
+    optional int32 y = 3;
+    optional int32 width = 4;
+    optional int32 height = 5;
+    optional float horizontal_margin = 6;
+    optional float vertical_margin = 7;
+    optional int32 gravity = 8 ; //[(.android.typedef) = "android.view.Gravity.GravityFlags"];
+    optional int32 soft_input_mode = 9 ; //[(.android.typedef) = "android.view.WindowManager.LayoutParams.SoftInputModeFlags"];
+    optional PixelFormatProto.Format format = 10;
+    optional int32 window_animations = 11;
+    optional float alpha = 12;
+    optional float screen_brightness = 13;
+    optional float button_brightness = 14;
+
+    enum RotationAnimation {
+        ROTATION_ANIMATION_UNSPECIFIED = -1;
+        ROTATION_ANIMATION_CROSSFADE = 1;
+        ROTATION_ANIMATION_JUMPCUT = 2;
+        ROTATION_ANIMATION_SEAMLESS = 3;
+    }
+    optional RotationAnimation rotation_animation = 15;
+
+    optional float preferred_refresh_rate = 16;
+    optional int32 preferred_display_mode_id = 17;
+    optional bool has_system_ui_listeners = 18;
+    optional uint32 input_feature_flags = 19 ; //[(.android.typedef) = "android.view.WindowManager.LayoutParams.InputFeatureFlags"];
+    optional int64 user_activity_timeout = 20;
+
+    optional ViewDisplayProto.ColorMode color_mode = 23;
+    optional uint32 flags = 24 ; //[(.android.typedef) = "android.view.WindowManager.LayoutParams.Flags"];
+    optional uint32 private_flags = 26 ; //[(.android.typedef) = "android.view.WindowManager.LayoutParams.PrivateFlags"];
+    optional uint32 system_ui_visibility_flags = 27 ; //[(.android.typedef) = "android.view.WindowManager.LayoutParams.SystemUiVisibilityFlags"];
+    optional uint32 subtree_system_ui_visibility_flags = 28 ; //[(.android.typedef) = "android.view.WindowManager.LayoutParams.SystemUiVisibilityFlags"];
+    optional uint32 appearance = 29 ; //[(.android.typedef) = "android.view.WindowInsetsController.Appearance"];
+    optional uint32 behavior = 30 ; //[(.android.typedef) = "android.view.WindowInsetsController.Behavior"];
+    optional uint32 fit_insets_types = 31 ; //[(.android.typedef) = "android.view.WindowInsets.Type.InsetsType"];
+    optional uint32 fit_insets_sides = 32 ; //[(.android.typedef) = "android.view.WindowInsets.Side.InsetsSide"];
+    optional bool fit_ignore_visibility = 33;
+}
+
+// End of protos/perfetto/trace/android/view/windowlayoutparams.proto
+
+// Begin of protos/perfetto/trace/android/view/viewrootimpl.proto
+
+/**
+ * Represents a {@link android.view.ViewRootImpl} object.
+ */
+message ViewRootImplProto {
+    optional string view = 1;
+    optional int32 display_id = 2;
+    optional bool app_visible = 3;
+    optional int32 width = 4;
+    optional int32 height = 5;
+    optional bool is_animating = 6;
+    optional RectProto visible_rect = 7;
+    optional bool is_drawing = 8;
+    optional bool added = 9;
+    optional RectProto win_frame = 10;
+    optional DisplayCutoutProto pending_display_cutout = 11 [deprecated=true];
+    optional string last_window_insets = 12;
+    optional string soft_input_mode = 13;
+    optional int32 scroll_y = 14;
+    optional int32 cur_scroll_y = 15;
+    optional bool removed = 16;
+    optional WindowLayoutParamsProto window_attributes = 17;
+}
+// End of protos/perfetto/trace/android/view/viewrootimpl.proto
+
+// Begin of protos/perfetto/trace/android/inputmethodeditor.proto
+
+/**
+ * Represents a file full of trace entries for clients that use InputMethod.
+ * Encoded, it should start with 0x9 0x49 0x4d 0x43 0x54 0x52 0x41 0x43 0x45 (.IMCTRACE), such
+ * that they can be easily identified.
+ */
+message InputMethodClientsTraceFileProto {
+
+    /* constant; MAGIC_NUMBER = (long) MAGIC_NUMBER_H << 32 | MagicNumber.MAGIC_NUMBER_L
+       (this is needed because enums have to be 32 bits and there's no nice way to put 64bit
+        constants into .proto files.) */
+    enum MagicNumber {
+        INVALID = 0;
+        MAGIC_NUMBER_L = 0x54434d49;  /* IMCT (little-endian ASCII) */
+        MAGIC_NUMBER_H = 0x45434152;  /* RACE (little-endian ASCII) */
+    }
+
+    /* Must be the first field to allow winscope to auto-detect the dump type. Set to value
+        in MagicNumber */
+    optional fixed64 magic_number = 1;
+    repeated InputMethodClientsTraceProto entry = 2;
+
+    /* offset between real-time clock and elapsed time clock in nanoseconds.
+       Calculated as: 1000000 * System.currentTimeMillis() - SystemClock.elapsedRealtimeNanos() */
+    optional fixed64 real_to_elapsed_time_offset_nanos = 3;
+}
+
+/* One dump entry for clients that use InputMethod. */
+message InputMethodClientsTraceProto {
+    /* required: elapsed realtime in nanos since boot of when this entry was logged */
+    optional fixed64 elapsed_realtime_nanos = 1;
+
+    /* where the trace originated */
+    optional string where = 2;
+
+    optional ClientSideProto client = 3;
+
+    /* groups together the dump from ime related client side classes */
+    message ClientSideProto {
+        optional int32 display_id = 1;
+        optional InputMethodManagerProto input_method_manager = 2;
+        optional ViewRootImplProto view_root_impl = 3;
+        optional InsetsControllerProto insets_controller = 4;
+        optional ImeInsetsSourceConsumerProto ime_insets_source_consumer = 5;
+        optional EditorInfoProto editor_info = 6;
+        optional ImeFocusControllerProto ime_focus_controller = 7;
+        optional InputConnectionProto input_connection = 8;
+        optional InputConnectionCallProto input_connection_call = 9;
+    }
+}
+
+/**
+ * Represents a file full of InputMethodService trace entries.
+ * Encoded, it should start with 0x9 0x49 0x4d 0x53 0x54 0x52 0x41 0x43 0x45 (.IMSTRACE), such
+ * that they can be easily identified.
+ */
+message InputMethodServiceTraceFileProto {
+
+    /* constant; MAGIC_NUMBER = (long) MAGIC_NUMBER_H << 32 | MagicNumber.MAGIC_NUMBER_L
+       (this is needed because enums have to be 32 bits and there's no nice way to put 64bit
+        constants into .proto files.) */
+    enum MagicNumber {
+        INVALID = 0;
+        MAGIC_NUMBER_L = 0x54534d49;  /* IMST (little-endian ASCII) */
+        MAGIC_NUMBER_H = 0x45434152;  /* RACE (little-endian ASCII) */
+    }
+
+    /* Must be the first field to allow winscope to auto-detect the dump type. Set to value
+        in MagicNumber */
+    optional fixed64 magic_number = 1;
+    repeated InputMethodServiceTraceProto entry = 2;
+
+    /* offset between real-time clock and elapsed time clock in nanoseconds.
+       Calculated as: 1000000 * System.currentTimeMillis() - SystemClock.elapsedRealtimeNanos() */
+    optional fixed64 real_to_elapsed_time_offset_nanos = 3;
+}
+
+/* One dump entry for InputMethodService. */
+message InputMethodServiceTraceProto {
+    /* required: elapsed realtime in nanos since boot of when this entry was logged */
+    optional fixed64 elapsed_realtime_nanos = 1;
+
+    /* where the trace originated */
+    optional string where = 2;
+
+    optional InputMethodServiceProto input_method_service = 3;
+}
+
+/**
+ * Represents a file full of InputMethodManagerService trace entries.
+ * Encoded, it should start with 0x9 0x49 0x4d 0x4d 0x54 0x52 0x41 0x43 0x45 (.IMMTRACE), such
+ * that they can be easily identified.
+ */
+message InputMethodManagerServiceTraceFileProto {
+
+    /* constant; MAGIC_NUMBER = (long) MAGIC_NUMBER_H << 32 | MagicNumber.MAGIC_NUMBER_L
+       (this is needed because enums have to be 32 bits and there's no nice way to put 64bit
+        constants into .proto files.) */
+    enum MagicNumber {
+        INVALID = 0;
+        MAGIC_NUMBER_L = 0x544d4d49;  /* IMMT (little-endian ASCII) */
+        MAGIC_NUMBER_H = 0x45434152;  /* RACE (little-endian ASCII) */
+    }
+
+    /* Must be the first field to allow winscope to auto-detect the dump type. Set to value
+        in MagicNumber */
+    optional fixed64 magic_number = 1;
+    repeated InputMethodManagerServiceTraceProto entry = 2;
+
+    /* offset between real-time clock and elapsed time clock in nanoseconds.
+       Calculated as: 1000000 * System.currentTimeMillis() - SystemClock.elapsedRealtimeNanos() */
+    optional fixed64 real_to_elapsed_time_offset_nanos = 3;
+}
+
+/* One dump entry for InputMethodManagerService. */
+message InputMethodManagerServiceTraceProto {
+    /* required: elapsed realtime in nanos since boot of when this entry was logged */
+    optional fixed64 elapsed_realtime_nanos = 1;
+
+    /* where the trace originated */
+    optional string where = 2;
+
+    optional InputMethodManagerServiceProto input_method_manager_service = 3;
+}
+// End of protos/perfetto/trace/android/inputmethodeditor.proto
+
 // Begin of protos/perfetto/trace/android/network_trace.proto
 
 enum TrafficDirection {
@@ -5144,13 +5750,6 @@ message RegionProto {
   // Previously: uint64 id
   reserved 1;
   repeated RectProto rect = 2;
-}
-
-message RectProto {
-  optional int32 left = 1;
-  optional int32 top = 2;
-  optional int32 right = 3;
-  optional int32 bottom = 4;
 }
 
 message SizeProto {
@@ -14702,6 +15301,9 @@ message TracePacket {
     ShellHandlerMappings shell_handler_mappings = 97;
     ProtoLogMessage protolog_message = 104;
     ProtoLogViewerConfig protolog_viewer_config = 105;
+    InputMethodClientsTraceProto inputmethod_clients = 108;
+    InputMethodManagerServiceTraceProto inputmethod_manager_service = 109;
+    InputMethodServiceTraceProto inputmethod_service = 110;
 
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;
