@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6863e3_c38d530a",
+        "filename": "src/trace_processor/db/column/string_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T14:50:19Z",
+      "side": 1,
+      "message": "Why not pass Less directly?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 24
+      },
+      "revId": "3b9a23f5f194406001a2033e87f4ec4635c3f206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8746724b_9ea7d3bf",
+        "filename": "src/trace_processor/db/column/string_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T14:50:19Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 179,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 26
+      },
+      "revId": "3b9a23f5f194406001a2033e87f4ec4635c3f206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c93653e_336560c2",
+        "filename": "src/trace_processor/db/column/string_storage.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T14:50:19Z",
+      "side": 1,
+      "message": "nit: ```(*data_)[i]```",
+      "range": {
+        "startLine": 539,
+        "startChar": 35,
+        "endLine": 539,
+        "endChar": 53
+      },
+      "revId": "3b9a23f5f194406001a2033e87f4ec4635c3f206",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
