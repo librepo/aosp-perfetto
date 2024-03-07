@@ -620,20 +620,24 @@ void StringStorage::ChainImpl::StableSort(SortToken* start,
                                           SortToken* end,
                                           SortDirection direction) const {
   switch (direction) {
-    case SortDirection::kAscending:
+    case SortDirection::kAscending: {
       std::stable_sort(start, end,
                        [this](const SortToken& a, const SortToken& b) {
-                         return string_pool_->Get((*data_)[a.index]) <
-                                string_pool_->Get((*data_)[b.index]);
+                         return (*data_)[b.index] != StringPool::Id::Null() &&
+                                string_pool_->Get((*data_)[a.index]) <
+                                    string_pool_->Get((*data_)[b.index]);
                        });
       return;
-    case SortDirection::kDescending:
+    }
+    case SortDirection::kDescending: {
       std::stable_sort(start, end,
                        [this](const SortToken& a, const SortToken& b) {
-                         return string_pool_->Get((*data_)[a.index]) >
-                                string_pool_->Get((*data_)[b.index]);
+                         return (*data_)[a.index] != StringPool::Id::Null() &&
+                                string_pool_->Get((*data_)[a.index]) >
+                                    string_pool_->Get((*data_)[b.index]);
                        });
       return;
+    }
   }
   PERFETTO_FATAL("For GCC");
 }
