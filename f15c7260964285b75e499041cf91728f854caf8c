@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d140103c_a7d13ce3",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-07T23:13:23Z",
+      "side": 1,
+      "message": "It\u0027s working now. The issue appeared to be with the \"default\" clause. Removing that and having the FATAL after the switch worked.",
+      "parentUuid": "391b7631_78e7dd73",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 10
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e10b8a6_e86fe12f",
@@ -73,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1ea51b70_5113f0e6",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-07T23:13:23Z",
+      "side": 1,
+      "message": "I\u0027ve added some basic tests for serialization:\n\n1. Create a message with one of each type of field.\n2. Find field f\n3. f.SerializeAndAppendTo(str)\n4. ScrubFtraceEvents::AppendField(f, msg)\n5. Compared serialized results",
+      "parentUuid": "7e10b8a6_e86fe12f",
+      "range": {
+        "startLine": 89,
+        "startChar": 36,
+        "endLine": 89,
+        "endChar": 44
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7163d1d_84b47770",
         "filename": "src/trace_redaction/scrub_ftrace_events.cc",
         "patchSetId": 7
@@ -84,6 +132,30 @@
       "writtenOn": "2024-03-07T18:59:39Z",
       "side": 1,
       "message": "you can just do .data() and .size(), skipping the as_bytes() (under the hoods does the same)",
+      "range": {
+        "startLine": 104,
+        "startChar": 35,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f964bff8_b135de7b",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-07T23:13:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7163d1d_84b47770",
       "range": {
         "startLine": 104,
         "startChar": 35,
@@ -131,6 +203,30 @@
       "side": 1,
       "message": "`packet` contains a trace packet. It is possible to pass `packet` to a `TracePacket::Decoder` and read it. So I assume (and I\u0027m still learning), that means the preamble is not included because I normally pass `field.as_bytes()` to decoders.\n\n`TraceRedactor` creates a nested messages, appends raw proto bytes, finalize for each packet. So `packet` inside of `Transform()` should not have preamble.\n\nBut integration tests are working, so... something is off. I\u0027ll look into this some more.",
       "parentUuid": "6f15ca51_e09fdc41",
+      "range": {
+        "startLine": 147,
+        "startChar": 42,
+        "endLine": 147,
+        "endChar": 47
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b4fd81_61047f7c",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-07T23:13:23Z",
+      "side": 1,
+      "message": "So this appears to be the functionally correct. If I change anything on either end, things break in a very visible way... but I think I figured it out.\n\nSince this was the first primitive that modified parts of the packet, the problem wasn\u0027t found before now. Changes were needed on both ends in order to make it work. The problem was around nesting. The trace packet was double nested and the ftrace events (bundle) were not being nested.\n\nEverything should be good now.",
+      "parentUuid": "47257c8c_a9cf8a93",
       "range": {
         "startLine": 147,
         "startChar": 42,
