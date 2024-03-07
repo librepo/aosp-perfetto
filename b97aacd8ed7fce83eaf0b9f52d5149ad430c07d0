@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec79ed9a_4439236b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-07T10:02:41Z",
+      "side": 1,
+      "message": "I think the code now looks reasonable but I\u0027d also get Primiano\u0027s eyes on the proto reader code: this is probably the most perf senstive piece of trace redaction so it makes sense to do it right.",
+      "revId": "b97aacd8ed7fce83eaf0b9f52d5149ad430c07d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
