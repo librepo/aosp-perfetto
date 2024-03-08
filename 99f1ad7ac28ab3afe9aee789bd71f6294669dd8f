@@ -141,6 +141,30 @@
       },
       "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbfff3bf_1a0ee78d",
+        "filename": "test/cts/test_apps/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-08T15:13:22Z",
+      "side": 1,
+      "message": "\u003e Understood. I\u0027d add a short comment explaining that the file isn\u0027t deleted across runs.\n\nDone, thanks!",
+      "parentUuid": "6073eedd_c7d89aa3",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
