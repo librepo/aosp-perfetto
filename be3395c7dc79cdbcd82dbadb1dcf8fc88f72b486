@@ -22,6 +22,30 @@
       },
       "revId": "be3395c7dc79cdbcd82dbadb1dcf8fc88f72b486",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecf1f79_205bc29c",
+        "filename": "src/tools/proto_filter/proto_filter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-08T14:40:22Z",
+      "side": 1,
+      "message": "Acknowledged, aosp/2995577.",
+      "parentUuid": "8b5bcf36_8d92f3c6",
+      "range": {
+        "startLine": 80,
+        "startChar": 19,
+        "endLine": 80,
+        "endChar": 91
+      },
+      "revId": "be3395c7dc79cdbcd82dbadb1dcf8fc88f72b486",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
