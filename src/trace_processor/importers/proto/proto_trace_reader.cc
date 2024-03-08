@@ -16,11 +16,14 @@
 
 #include "src/trace_processor/importers/proto/proto_trace_reader.h"
 
+#include <limits>
 #include <optional>
 #include <string>
+#include <vector>
 
 #include "perfetto/base/build_config.h"
 #include "perfetto/base/logging.h"
+#include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/ext/base/utils.h"
 #include "perfetto/protozero/proto_decoder.h"
@@ -48,6 +51,7 @@
 #include "protos/perfetto/trace/extension_descriptor.pbzero.h"
 #include "protos/perfetto/trace/perfetto/tracing_service_event.pbzero.h"
 #include "protos/perfetto/trace/profiling/profile_common.pbzero.h"
+#include "protos/perfetto/trace/remote_clock_sync.pbzero.h"
 #include "protos/perfetto/trace/trace.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -135,6 +139,11 @@ util::Status ProtoTraceReader::ParsePacket(TraceBlobView packet) {
   if (decoder.has_clock_snapshot()) {
     return ParseClockSnapshot(decoder.clock_snapshot(),
                               decoder.trusted_packet_sequence_id());
+  }
+
+  if (decoder.has_remote_clock_sync()) {
+    PERFETTO_DCHECK(context_->machine_id());
+    return ParseRemoteClockSync(decoder.remote_clock_sync());
   }
 
   if (decoder.has_service_event()) {
@@ -428,6 +437,84 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
 
     context_->storage->mutable_clock_snapshot_table()->Insert(row);
   }
+  return util::OkStatus();
+}
+
+util::Status ProtoTraceReader::ParseRemoteClockSync(ConstBytes blob) {
+  protos::pbzero::RemoteClockSync::Decoder evt(blob.data, blob.size);
+
+  using SyncedClocks = base::FlatHashMap<
+      ClockTracker::ClockId,
+      std::pair</*host ts*/ uint64_t, /*client ts*/ uint64_t>>;
+  std::vector<SyncedClocks> sync_clocks_vec;
+
+  // Decode the RemoteClockSync message into a struct for calculating offsets.
+  for (auto it = evt.synced_clocks(); it; ++it) {
+    sync_clocks_vec.emplace_back();
+    auto& sync_clocks = sync_clocks_vec.back();
+
+    protos::pbzero::RemoteClockSync::SyncedClocks::Decoder synced_clocks(*it);
+    protos::pbzero::ClockSnapshot::ClockSnapshot::Decoder host_clocks(
+        synced_clocks.host_clocks());
+    for (auto clock_it = host_clocks.clocks(); clock_it; clock_it++) {
+      protos::pbzero::ClockSnapshot::ClockSnapshot::Clock::Decoder clock(
+          *clock_it);
+      sync_clocks[clock.clock_id()].first = clock.timestamp();
+    }
+
+    std::vector<ClockTracker::ClockTimestamp> clock_timestamps;
+
+    protos::pbzero::ClockSnapshot::ClockSnapshot::Decoder client_clocks(
+        synced_clocks.client_clocks());
+    for (auto clock_it = client_clocks.clocks(); clock_it; clock_it++) {
+      protos::pbzero::ClockSnapshot::ClockSnapshot::Clock::Decoder clock(
+          *clock_it);
+      sync_clocks[clock.clock_id()].second = clock.timestamp();
+
+      clock_timestamps.emplace_back(clock.clock_id(), clock.timestamp(), 1,
+                                    false);
+    }
+
+    // Also need to add a clock snapshot to clock tracker to make local trace
+    // time (e.g. Chrome) that also emits clock snapshot packets to be able to
+    // resolve to trace clock time.
+    context_->clock_tracker->AddSnapshot(clock_timestamps);
+  }
+
+  // Report clock offsets to the ClockTracker.
+  uint64_t min_rtt = std::numeric_limits<uint64_t>::max();
+  for (size_t i = 1; i < sync_clocks_vec.size(); i++) {
+    // Synced clocks are taken by client snapshot -> host snapshot.
+    auto& ping_clocks = sync_clocks_vec[i - 1];
+    auto& update_clocks = sync_clocks_vec[i];
+
+    auto& [ping_host, ping_client] =
+        ping_clocks[protos::pbzero::BuiltinClock::BUILTIN_CLOCK_BOOTTIME];
+    auto& [update_host, update_client] =
+        update_clocks[protos::pbzero::BuiltinClock::BUILTIN_CLOCK_BOOTTIME];
+
+    // CLOCK_BOOTTIME should be availble.
+    if (!ping_host || !ping_client || !update_host || !update_client)
+      continue;
+    // Not better than the existing offsets.
+    if (min_rtt < update_client - ping_client)
+      continue;
+
+    for (auto it = ping_clocks.GetIterator(); it; ++it) {
+      const auto clock_id = it.key();
+      const auto [t1h, t1c] = it.value();
+      const auto [t2h, t2c] = update_clocks[clock_id];
+
+      if (!t1h || !t1c || !t2h || !t2c)
+        continue;
+
+      int64_t offset =
+          static_cast<int64_t>(t1c) / 4 + static_cast<int64_t>(t2c) * 3 / 4 -
+          static_cast<int64_t>(t1h) * 3 / 4 - static_cast<int64_t>(t2h) / 4;
+      context_->clock_tracker->AddOffset(clock_id, offset);
+    }
+  }
+
   return util::OkStatus();
 }
 
