@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbf0cad1_9bba5fff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-08T22:36:08Z",
+      "side": 1,
+      "message": "I have updated the DD to include the rule-based trace config: https://docs.google.com/document/d/1K47yhp_U2YdyEZ5lo7-Y_694jdvVeuYyBOgEVCDYa-I/edit?resourcekey\u003d0-YSh6cR1oL_7_Vi0-s6RHVg\u0026tab\u003dt.0#heading\u003dh.ffg0lpnzmfg8\n\nPTAL, thanks!",
+      "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
