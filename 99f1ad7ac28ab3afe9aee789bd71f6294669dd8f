@@ -117,6 +117,30 @@
       },
       "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6073eedd_c7d89aa3",
+        "filename": "test/cts/test_apps/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-08T12:09:04Z",
+      "side": 1,
+      "message": "Understood. I\u0027d add a short comment explaining that the file isn\u0027t deleted across runs. Fine with the current impl as is.\n\nre: java unsigned: oh, I already forgot, haven\u0027t touched the language in a hot minute :--).",
+      "parentUuid": "5e4a77e8_1d60d042",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
