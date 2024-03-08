@@ -159,7 +159,17 @@ class ClockTracker {
   // Returns the internal snapshot id of this set of clocks.
   base::StatusOr<uint32_t> AddSnapshot(const std::vector<ClockTimestamp>&);
 
+  // Adds a set of clock offsets for the given clock domains to convert to the
+  // host trace time. This is typically called by the code that reads the
+  // ClockSync packet.
+  void AddOffset(ClockId clock_id, int64_t offset) {
+    clock_offsets_[clock_id] = offset;
+  }
+
   base::StatusOr<int64_t> ToTraceTime(ClockId clock_id, int64_t timestamp) {
+    if (PERFETTO_UNLIKELY(context_->machine_id)) {
+      timestamp -= clock_offsets_[clock_id];
+    }
     if (PERFETTO_UNLIKELY(!trace_time_clock_id_used_for_conversion_)) {
       context_->metadata_tracker->SetMetadata(
           metadata::trace_time_clock_id,
@@ -339,6 +349,7 @@ class ClockTracker {
   std::minstd_rand rnd_;  // For cache eviction.
   uint32_t cur_snapshot_id_ = 0;
   bool trace_time_clock_id_used_for_conversion_ = false;
+  std::map<ClockId, int64_t> clock_offsets_;
 };
 
 }  // namespace trace_processor
