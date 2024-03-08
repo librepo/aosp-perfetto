@@ -29,6 +29,7 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/status_or.h"
+#include "src/trace_processor/importers/common/machine_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
@@ -159,7 +160,15 @@ class ClockTracker {
   // Returns the internal snapshot id of this set of clocks.
   base::StatusOr<uint32_t> AddSnapshot(const std::vector<ClockTimestamp>&);
 
+  // Adds a set of clock offsets for the given clock domains to convert to the
+  // host trace time. This is typically called by the code that reads the
+  // ClockSync packet.
+  void AddOffset(ClockId clock_id, int64_t offset) {
+    clock_offsets_[clock_id] = offset;
+  }
+
   base::StatusOr<int64_t> ToTraceTime(ClockId clock_id, int64_t timestamp) {
+    int64_t clock_offset = 0;
     if (PERFETTO_UNLIKELY(!trace_time_clock_id_used_for_conversion_)) {
       context_->metadata_tracker->SetMetadata(
           metadata::trace_time_clock_id,
@@ -167,9 +176,19 @@ class ClockTracker {
       trace_time_clock_id_used_for_conversion_ = true;
     }
     trace_time_clock_id_used_for_conversion_ = true;
+
+    // Remote machine needs adjustment using clock_offset.
+    if (PERFETTO_UNLIKELY(context_->machine_id())) {
+      if (clock_offsets_.find(trace_time_clock_id_) != clock_offsets_.end()) {
+        clock_offset = clock_offsets_[trace_time_clock_id_];
+      }
+    }
     if (clock_id == trace_time_clock_id_)
-      return timestamp;
-    return Convert(clock_id, timestamp, trace_time_clock_id_);
+      return timestamp - clock_offset;
+    auto converted_clock = Convert(clock_id, timestamp, trace_time_clock_id_);
+    if (!converted_clock.ok())
+      return converted_clock;
+    return converted_clock.value() - clock_offset;
   }
 
   // If trace clock and source clock are available in the snapshot will return
@@ -339,6 +358,7 @@ class ClockTracker {
   std::minstd_rand rnd_;  // For cache eviction.
   uint32_t cur_snapshot_id_ = 0;
   bool trace_time_clock_id_used_for_conversion_ = false;
+  std::map<ClockId, int64_t> clock_offsets_;
 };
 
 }  // namespace trace_processor
