@@ -769,7 +769,7 @@ def serialize_header(ifdef_guard: str, tables: List[ParsedTable],
 #include "src/trace_processor/db/typed_column_internal.h"
 #include "src/trace_processor/tables/macros_internal.h"
 
-{include_paths_str}
+{include_paths_str.replace("\\", "//")}
 
 namespace perfetto::trace_processor::tables {{
 
