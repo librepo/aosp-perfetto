@@ -86,7 +86,8 @@ def main():
     header_relout_deps: Set[str] = set()
     for table in header.tables:
       header_relout_deps = header_relout_deps.union([
-          get_header_path(os.path.relpath(c.python_module, ROOT_DIR))
+          get_header_path(os.path.relpath(c.python_module,
+                                          ROOT_DIR)).replace('\\', '//')
           for c in find_table_deps(table.table)
       ])
     header_relout_deps.discard(relout_path)
