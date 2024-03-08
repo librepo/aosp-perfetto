@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd737253_1dd3a92a",
+        "filename": "ui/src/plugins/linuxDeviceTracks/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-08T15:12:45Z",
+      "side": 1,
+      "message": "more like slices_tracks",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "aa03f8b6cc60830f4a99682414e5eaf44b54cff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd975a8a_898542c6",
+        "filename": "ui/src/plugins/linuxDeviceTracks/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-08T15:12:45Z",
+      "side": 1,
+      "message": "you don\u0027t have to do `as name` here",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "aa03f8b6cc60830f4a99682414e5eaf44b54cff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1361cbd5_4f4f6536",
+        "filename": "ui/src/plugins/linuxDeviceTracks/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-08T15:12:45Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "aa03f8b6cc60830f4a99682414e5eaf44b54cff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
