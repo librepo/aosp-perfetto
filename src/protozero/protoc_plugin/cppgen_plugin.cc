@@ -372,10 +372,10 @@ std::string CppObjGenerator::GetCppType(const FieldDescriptor* field,
       return constref ? "const std::string&" : "std::string";
     case FieldDescriptor::TYPE_MESSAGE:
       assert(!field->options().lazy());
-      return constref ? "const " + GetFullName(field->message_type()) + "&"
-                      : GetFullName(field->message_type());
+      return constref ? "const " + GetFullName(field->message_type(), true) + "&"
+                      : GetFullName(field->message_type(), true);
     case FieldDescriptor::TYPE_ENUM:
-      return GetFullName(field->enum_type());
+      return GetFullName(field->enum_type(), true);
     case FieldDescriptor::TYPE_GROUP:
       abort();
   }
