@@ -93,6 +93,30 @@
       },
       "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e4a77e8_1d60d042",
+        "filename": "test/cts/test_apps/jni/target.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-08T11:16:51Z",
+      "side": 1,
+      "message": "\u003e I presume the native-alloc activity and java-alloc activity shouldn\u0027t coexist in any of the tests? And if they do, they should probably use separate report files.\n\nCorrect, they should not coexist.\n\n\u003e Am I missing a reason that this has to read the existing cycle count from the file? Are we not the explicit owner of the writing side, so this can be a CreateFileWithNumber(size_t x) with a loop counter being passed in?\n\nThe reason is that nobody deletes that file between two tests in the same run. I found it easier to handle it on the app side. The app just increments whatever value was there to report liveness.\n\n\u003e Also the manual signed value wrapping can be avoided if we use an unsigned value.\n\nI found it easier to use signed integers because java does not have support for unsigned integers.\n\nI could be convinced to change all of this, let me know.",
+      "parentUuid": "7a45a575_90a2ada1",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "99f1ad7ac28ab3afe9aee789bd71f6294669dd8f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
