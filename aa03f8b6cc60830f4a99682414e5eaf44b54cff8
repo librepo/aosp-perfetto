@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5e579a0_2a1b8991",
+        "filename": "ui/src/plugins/linuxDeviceTracks/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-03-09T01:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd737253_1dd3a92a",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 26
+      },
+      "revId": "aa03f8b6cc60830f4a99682414e5eaf44b54cff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd975a8a_898542c6",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bd7a7ef_5c2449f3",
+        "filename": "ui/src/plugins/linuxDeviceTracks/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-03-09T01:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd975a8a_898542c6",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 43
+      },
+      "revId": "aa03f8b6cc60830f4a99682414e5eaf44b54cff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1361cbd5_4f4f6536",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-08T15:12:45Z",
       "side": 1,
       "message": "not needed",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "aa03f8b6cc60830f4a99682414e5eaf44b54cff8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99159cc1_83488ab2",
+        "filename": "ui/src/plugins/linuxDeviceTracks/index.ts",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-03-09T01:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1361cbd5_4f4f6536",
       "range": {
         "startLine": 48,
         "startChar": 15,
