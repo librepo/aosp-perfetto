@@ -620,20 +620,27 @@ void StringStorage::ChainImpl::StableSort(SortToken* start,
                                           SortToken* end,
                                           SortDirection direction) const {
   switch (direction) {
-    case SortDirection::kAscending:
-      std::stable_sort(start, end,
-                       [this](const SortToken& a, const SortToken& b) {
-                         return string_pool_->Get((*data_)[a.index]) <
-                                string_pool_->Get((*data_)[b.index]);
-                       });
+    case SortDirection::kAscending: {
+      std::stable_sort(
+          start, end, [this](const SortToken& lhs, const SortToken& rhs) {
+            // NULL is less then any other value, so the
+            return (*data_)[rhs.index] != StringPool::Id::Null() &&
+                   ((*data_)[lhs.index] == StringPool::Id::Null() ||
+                    string_pool_->Get((*data_)[lhs.index]) <
+                        string_pool_->Get((*data_)[rhs.index]));
+          });
       return;
-    case SortDirection::kDescending:
-      std::stable_sort(start, end,
-                       [this](const SortToken& a, const SortToken& b) {
-                         return string_pool_->Get((*data_)[a.index]) >
-                                string_pool_->Get((*data_)[b.index]);
-                       });
+    }
+    case SortDirection::kDescending: {
+      std::stable_sort(
+          start, end, [this](const SortToken& lhs, const SortToken& rhs) {
+            return (*data_)[lhs.index] != StringPool::Id::Null() &&
+                   ((*data_)[rhs.index] == StringPool::Id::Null() ||
+                    string_pool_->Get((*data_)[lhs.index]) >
+                        string_pool_->Get((*data_)[rhs.index]));
+          });
       return;
+    }
   }
   PERFETTO_FATAL("For GCC");
 }
