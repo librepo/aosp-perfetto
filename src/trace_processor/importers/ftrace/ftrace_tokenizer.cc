@@ -98,7 +98,7 @@ uint64_t TryFastParseFtraceEventId(const uint8_t* start, const uint8_t* end) {
 }  // namespace
 
 PERFETTO_ALWAYS_INLINE
-base::Status FtraceTokenizer::TokenizeFtraceBundle(
+base::StatusOr<FtraceTokenizerResult> FtraceTokenizer::TokenizeFtraceBundle(
     TraceBlobView bundle,
     PacketSequenceState* state,
     uint32_t packet_sequence_id) {
@@ -160,7 +160,32 @@ base::Status FtraceTokenizer::TokenizeFtraceBundle(
     TokenizeFtraceEvent(cpu, clock_id, bundle.slice(it->data(), it->size()),
                         state);
   }
-  return base::OkStatus();
+
+  // First bundle on each cpu is special since ftrace is recorded in per-cpu
+  // buffers. In traces written by perfetto v44+ we know the timestamp from
+  // which this cpu's data stream is valid. This is important for parsing ring
+  // buffer traces, as not all per-cpu data streams will be valid from the same
+  // timestamp.
+  FtraceTokenizerResult ret;
+  if (cpu >= per_cpu_seen_first_bundle_.size()) {
+    per_cpu_seen_first_bundle_.resize(cpu + 1);
+  }
+  if (!per_cpu_seen_first_bundle_[cpu]) {
+    per_cpu_seen_first_bundle_[cpu] = true;
+
+    if (decoder.has_last_read_event_timestamp()) {
+      base::StatusOr<int64_t> timestamp = ResolveTraceTime(
+          context_, clock_id,
+          static_cast<int64_t>(decoder.last_read_event_timestamp()));
+      if (!timestamp.ok()) {
+        DlogWithLimit(timestamp.status());
+        return timestamp.status();
+      }
+
+      ret.ftrace_data_start = {cpu, timestamp.value()};
+    }
+  }
+  return ret;
 }
 
 PERFETTO_ALWAYS_INLINE
