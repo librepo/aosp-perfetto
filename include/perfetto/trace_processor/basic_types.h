@@ -20,14 +20,13 @@
 #include <assert.h>
 #include <math.h>
 #include <stdarg.h>
-#include <stdint.h>
-#include <functional>
+#include <cstdint>
+
 #include <string>
 #include <unordered_map>
 #include <utility>
 #include <vector>
 
-#include "perfetto/base/build_config.h"
 #include "perfetto/base/export.h"
 #include "perfetto/base/logging.h"
 
@@ -95,6 +94,11 @@ enum class DropFtraceDataBefore {
   // This option can be used in cases where R- traces are being considered and
   // |kTracingStart| cannot be used because the event was not present.
   kAllDataSourcesStarted = 2,
+
+  // TODO: describe
+  // TODO: long-term this should be the default, with the necessary backwards
+  // compat to behave like kTracingStarted.
+  kAllPerCpuStreamsValid = 3
 };
 
 // Enum which encodes which timestamp source (if any) should be used to drop
@@ -128,7 +132,8 @@ struct PERFETTO_EXPORT_COMPONENT Config {
   // Indicates the event which should be used as a marker to drop ftrace data in
   // the trace before that event. See the ennu documenetation for more details.
   DropFtraceDataBefore drop_ftrace_data_before =
-      DropFtraceDataBefore::kTracingStarted;
+      DropFtraceDataBefore::kAllPerCpuStreamsValid;  // TODO: for RFC
+  // DropFtraceDataBefore::kTracingStarted;
 
   // Indicates the source of timestamp before which track events should be
   // dropped. See the enum documentation for more details.
