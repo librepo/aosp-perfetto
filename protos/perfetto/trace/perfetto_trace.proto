@@ -13810,6 +13810,10 @@ message SystemInfo {
   // The timezone offset from UTC, as per strftime("%z"), in minutes.
   // Introduced in v38 / Android V.
   optional int32 timezone_off_mins = 7;
+
+  // Number of cpus - sysconf(_SC_NPROCESSORS_CONF).
+  // Might be different to number of online cpus.
+  optional uint32 num_cpus = 8;
 }
 
 // End of protos/perfetto/trace/system_info.proto
