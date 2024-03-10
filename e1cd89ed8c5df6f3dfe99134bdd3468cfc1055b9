@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1a215e_e3ad4e11",
+        "filename": "src/trace_processor/db/column/string_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-10T14:57:56Z",
+      "side": 1,
+      "message": "It would be cleaner if this was separated into multiple if/else statements tbh (similar to the behaviour in compare.h). As it stands now, it\u0027s very difficult to tell if this implementation is correct.",
+      "range": {
+        "startLine": 625,
+        "startChar": 74,
+        "endLine": 630,
+        "endChar": 64
+      },
+      "revId": "e1cd89ed8c5df6f3dfe99134bdd3468cfc1055b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
