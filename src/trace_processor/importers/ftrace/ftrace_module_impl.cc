@@ -15,10 +15,11 @@
  */
 
 #include "src/trace_processor/importers/ftrace/ftrace_module_impl.h"
-#include "perfetto/base/build_config.h"
+
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
 #include "src/trace_processor/importers/ftrace/ftrace_tokenizer.h"
+#include "src/trace_processor/importers/proto/proto_importer_module.h"
 
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 
@@ -42,14 +43,29 @@ ModuleResult FtraceModuleImpl::TokenizePacket(
   switch (field_id) {
     case TracePacket::kFtraceEventsFieldNumber: {
       auto ftrace_field = decoder.ftrace_events();
-      return tokenizer_.TokenizeFtraceBundle(
-          packet->slice(ftrace_field.data, ftrace_field.size), seq_state,
-          decoder.trusted_packet_sequence_id());
+      base::StatusOr<FtraceTokenizerResult> tokenizer_result =
+          tokenizer_.TokenizeFtraceBundle(
+              packet->slice(ftrace_field.data, ftrace_field.size), seq_state,
+              decoder.trusted_packet_sequence_id());
+
+      if (!tokenizer_result.ok())
+        return tokenizer_result.status();
+
+      const auto& data_start = tokenizer_result->ftrace_data_start;
+      if (data_start.has_value()) {  // set only by first bundle per cpu
+        parser_.SetFtraceDataStartTimestamp(data_start->cpu,
+                                            data_start->timestamp);
+      }
+      return ModuleResult::Handled();
     }
+
     case TracePacket::kFtraceStatsFieldNumber: {
       return parser_.ParseFtraceStats(decoder.ftrace_stats(),
                                       decoder.trusted_packet_sequence_id());
     }
+
+    default:
+      break;
   }
   return ModuleResult::Ignored();
 }

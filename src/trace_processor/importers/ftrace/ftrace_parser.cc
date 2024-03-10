@@ -18,7 +18,6 @@
 
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_utils.h"
-#include "perfetto/ext/base/string_writer.h"
 #include "perfetto/protozero/proto_decoder.h"
 
 #include "src/trace_processor/importers/common/args_tracker.h"
@@ -29,6 +28,7 @@
 #include "src/trace_processor/importers/common/thread_state_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
 #include "src/trace_processor/importers/ftrace/binder_tracker.h"
+#include "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h"
 #include "src/trace_processor/importers/ftrace/v4l2_tracker.h"
 #include "src/trace_processor/importers/ftrace/virtio_video_tracker.h"
 #include "src/trace_processor/importers/i2c/i2c_tracker.h"
@@ -59,7 +59,6 @@
 #include "protos/perfetto/trace/ftrace/ion.pbzero.h"
 #include "protos/perfetto/trace/ftrace/irq.pbzero.h"
 #include "protos/perfetto/trace/ftrace/kmem.pbzero.h"
-#include "protos/perfetto/trace/ftrace/lowmemorykiller.pbzero.h"
 #include "protos/perfetto/trace/ftrace/lwis.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mali.pbzero.h"
 #include "protos/perfetto/trace/ftrace/mdss.pbzero.h"
@@ -1166,6 +1165,13 @@ base::Status FtraceParser::ParseInlineSchedWaking(
   return util::OkStatus();
 }
 
+void FtraceParser::SetFtraceDataStartTimestamp(uint32_t cpu, int64_t ts) {
+  if (cpu >= per_cpu_ftrace_data_start_ts_.size()) {
+    per_cpu_ftrace_data_start_ts_.resize(cpu + 1);
+  }
+  per_cpu_ftrace_data_start_ts_[cpu] = ts;
+}
+
 void FtraceParser::MaybeOnFirstFtraceEvent() {
   if (PERFETTO_LIKELY(has_seen_first_ftrace_packet_)) {
     return;
@@ -1191,6 +1197,39 @@ void FtraceParser::MaybeOnFirstFtraceEvent() {
       if (opt_row) {
         drop_ftrace_data_before_ts_ = *metadata.int_value()[*opt_row];
       }
+      break;
+    }
+    case DropFtraceDataBefore::kAllPerCpuStreamsValid: {
+      // For RFC reviewers:
+      //
+      // TODO: currently exclusive with the kTracingStarted windowing.
+      // Considering adding two different "drop before" timestamps, one which
+      // completely drops the event like the kTracingStarted case, and another
+      // that "soft-drops" the events excluded by this logic, where they're
+      // still added to the |raw| table, but not parsed into
+      // slices/counters/etc.
+      //
+      // By the time we start extracting ftrace events from the sorter, we
+      // should've seen at least one bundle from each cpu that had events during
+      // the trace. If using write_into_file and windowed sorting, a later
+      // bundle cannot raise the |latest_start_ts| beyond what was already seen
+      // for a well-formed trace (an idle that starts emitting events later will
+      // still supply a sufficiently-ow |start_ts| as that's when it last
+      // consumed events from the per-cpu buffer).
+      //
+      // Note: works for both DISCARD and RING_BUFFER traces automatically. Also
+      // works for pre-v44 traces transparently because the logic will simply
+      // conclude that the latest_start_ts is zero (retaining all events as
+      // before).
+      //
+      // (Aside: ended up not using the sysconf(NUM_CPUS) from the earlier
+      // patch, but it's probably still worth having for other means.)
+      int64_t latest_start_ts = 0;
+      for (const std::optional<int64_t>& start_ts :
+           per_cpu_ftrace_data_start_ts_) {
+        latest_start_ts = std::max(latest_start_ts, start_ts.value_or(0));
+      }
+      drop_ftrace_data_before_ts_ = latest_start_ts;
       break;
     }
   }

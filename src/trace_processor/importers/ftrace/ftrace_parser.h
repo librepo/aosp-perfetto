@@ -17,16 +17,20 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_PARSER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_FTRACE_FTRACE_PARSER_H_
 
+#include <cstdint>
+
+#include <optional>
+#include <string>
+#include <unordered_set>
+#include <vector>
+
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
-#include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/parser_types.h"
-#include "src/trace_processor/importers/common/system_info_tracker.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/ftrace/drm_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
-#include "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h"
 #include "src/trace_processor/importers/ftrace/gpu_work_period_tracker.h"
 #include "src/trace_processor/importers/ftrace/iostat_tracker.h"
 #include "src/trace_processor/importers/ftrace/mali_gpu_event_tracker.h"
@@ -34,8 +38,6 @@
 #include "src/trace_processor/importers/ftrace/rss_stat_tracker.h"
 #include "src/trace_processor/importers/ftrace/virtio_gpu_tracker.h"
 #include "src/trace_processor/types/trace_processor_context.h"
-
-#include <unordered_set>
 
 namespace perfetto {
 namespace trace_processor {
@@ -56,6 +58,8 @@ class FtraceParser {
   base::Status ParseInlineSchedWaking(uint32_t cpu,
                                       int64_t ts,
                                       const InlineSchedWaking& data);
+
+  void SetFtraceDataStartTimestamp(uint32_t cpu, int64_t ts);
 
  private:
   void ParseGenericFtrace(int64_t timestamp,
@@ -437,6 +441,9 @@ class FtraceParser {
   // Record whether a suspend resume action is ongoing.
   std::unordered_map<std::string, bool> ongoing_suspend_resume_actions;
 
+  std::vector<std::optional<int64_t>> per_cpu_ftrace_data_start_ts_;
+
+  // TODO: describe
   bool has_seen_first_ftrace_packet_ = false;
 
   // Stores information about the timestamp from the metadata table which is
