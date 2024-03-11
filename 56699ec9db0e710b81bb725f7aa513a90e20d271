@@ -16,6 +16,52 @@
       "message": "Still LGTM",
       "revId": "56699ec9db0e710b81bb725f7aa513a90e20d271",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "216f9f00_183a1969",
+        "filename": "src/trace_redaction/scrub_ftrace_events_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-11T15:28:26Z",
+      "side": 1,
+      "message": "can we try with some bigger values, like 0x80010203 that cover the whole 32/64 space?",
+      "range": {
+        "startLine": 70,
+        "startChar": 50,
+        "endLine": 70,
+        "endChar": 51
+      },
+      "revId": "56699ec9db0e710b81bb725f7aa513a90e20d271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60b8a51d_95754896",
+        "filename": "src/trace_redaction/scrub_ftrace_events_unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-11T15:28:26Z",
+      "side": 1,
+      "message": "IMHO would be nice if you had a test that did the following:\n\n1. Populate various edge cases of sint32, sint64, fixed32 etc via protozero in the packet.for_testing field\n2. You can allowlist the for_testing in the production code as it\u0027s only used for tests\n3. Scrub the trace, decode it with pbzero or pbgen (Whatever more convenient) and check that the various fields still match the original values\n\n\nIMHO such a test would be more valuable, readable and mainteinable than the various AppendFixedUint64... you have here",
+      "range": {
+        "startLine": 86,
+        "startChar": 43,
+        "endLine": 86,
+        "endChar": 60
+      },
+      "revId": "56699ec9db0e710b81bb725f7aa513a90e20d271",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
