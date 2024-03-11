@@ -150,6 +150,8 @@ JOIN _bind_receive receive
   ON dispatch.bind_seq = receive.bind_seq
 LEFT JOIN android_binder_txns server_binder
   ON server_binder.binder_txn_id = dispatch.id
-LEFT JOIN ancestor_slice(dispatch.id) anc ON anc.depth = 0
+LEFT JOIN ancestor_slice(dispatch.id) anc ON anc.name = 'binder reply'
 LEFT JOIN android_binder_txns client_binder
-  ON client_binder.server_ts = anc.ts AND dispatch.utid = client_binder.server_utid;
+  ON client_binder.server_ts = anc.ts AND dispatch.utid = client_binder.server_utid
+GROUP BY token
+HAVING anc.depth = MAX(anc.depth);
