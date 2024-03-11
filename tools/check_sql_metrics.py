@@ -41,6 +41,10 @@ CREATE_TABLE_ALLOWLIST = {
         'android_cujs', 'relevant_binder_calls_with_names',
         'android_blocking_calls_cuj_calls'
     ],
+    '/android_blocking_calls_unagg.sql'): [
+        'android_cujs', 'relevant_binder_calls_with_names',
+        'android_blocking_calls_cuj_calls'
+    ],
     '/android/jank/cujs.sql': ['android_jank_cuj'],
     '/chrome/gesture_flow_event.sql': [
         '{{prefix}}_latency_info_flow_step_filtered'
