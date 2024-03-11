@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8be16c2a_08ce2238",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-11T17:15:02Z",
+      "side": 1,
+      "message": "Just for my own education because I am new to this codebase. The presubmits didn\u0027t catch this. Did I forget to run something? Was there a warning I should have seen somewhere else?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "5bea4af36d76591f45aefded6179d3cff591504c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
