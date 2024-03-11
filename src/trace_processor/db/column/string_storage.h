@@ -71,6 +71,10 @@ class StringStorage final : public DataLayer {
       return static_cast<uint32_t>(data_->size());
     }
 
+    bool is_nullable() const override { return true; }
+
+    ColumnType col_type() const override { return ColumnType::kString; }
+
     std::string DebugString() const override { return "StringStorage"; }
 
    private:

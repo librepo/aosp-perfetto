@@ -47,15 +47,17 @@ using TableInfoTable = tables::PerfettoTableInfoTable;
 
 std::vector<TableInfoTable::Row> GetColInfoRows(
     const std::vector<ColumnLegacy>& cols,
+    const Table::Chains& chains,
     StringPool* pool) {
   std::vector<TableInfoTable::Row> rows;
-  for (const ColumnLegacy& col : cols) {
-    if (col.IsHidden()) {
+  PERFETTO_CHECK(chains.size() == cols.size());
+  for (uint32_t i = 0; i < chains.size(); i++) {
+    if (cols[i].IsHidden()) {
       continue;
     }
     TableInfoTable::Row row;
-    row.name = pool->InternString(col.name());
-    switch (col.col_type()) {
+    row.name = pool->InternString(cols[i].name());
+    switch (chains[i]->col_type()) {
       case ColumnType::kString:
         row.col_type = pool->InternString("string");
         break;
@@ -74,15 +76,15 @@ std::vector<TableInfoTable::Row> GetColInfoRows(
       case ColumnType::kId:
         row.col_type = pool->InternString("id");
         break;
+      case ColumnType::kSetId:
+        row.col_type = pool->InternString("set_id");
+        break;
       case ColumnType::kDummy:
         row.col_type = pool->InternString("dummy");
         break;
     }
-    if (col.IsSetId()) {
-      row.col_type = pool->InternString("set id");
-    }
-    row.nullable = col.IsNullable();
-    row.sorted = col.IsSorted();
+    row.nullable = chains[i]->is_nullable();
+    row.sorted = cols[i].IsSorted();
     rows.push_back(row);
   }
   return rows;
@@ -107,7 +109,9 @@ base::StatusOr<std::unique_ptr<Table>> TableInfo::ComputeTable(
   // Find static table
   const Table* static_table = engine_->GetStaticTableOrNull(table_name);
   if (static_table) {
-    for (auto& row : GetColInfoRows(static_table->columns(), string_pool_)) {
+    PERFETTO_ELOG("Static");
+    for (auto& row : GetColInfoRows(static_table->columns(),
+                                    static_table->chains(), string_pool_)) {
       row.table_name = table_name_id;
       table->Insert(row);
     }
@@ -118,7 +122,9 @@ base::StatusOr<std::unique_ptr<Table>> TableInfo::ComputeTable(
   const RuntimeTable* runtime_table =
       engine_->GetRuntimeTableOrNull(table_name);
   if (runtime_table) {
-    for (auto& row : GetColInfoRows(runtime_table->columns(), string_pool_)) {
+    PERFETTO_ELOG("Runtime");
+    for (auto& row : GetColInfoRows(runtime_table->columns(),
+                                    runtime_table->chains(), string_pool_)) {
       row.table_name = table_name_id;
       table->Insert(row);
     }

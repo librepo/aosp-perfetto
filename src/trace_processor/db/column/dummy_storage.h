@@ -57,6 +57,10 @@ class DummyStorage final : public DataLayer {
 
     uint32_t size() const override;
 
+    bool is_nullable() const override { return false; }
+
+    ColumnType col_type() const override { return ColumnType::kDummy; }
+
     std::string DebugString() const override { return "DummyStorage"; }
   };
   std::unique_ptr<DataLayerChain> MakeChain();

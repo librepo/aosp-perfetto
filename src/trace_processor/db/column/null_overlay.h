@@ -67,6 +67,10 @@ class NullOverlay final : public DataLayer {
 
     uint32_t size() const override { return non_null_->size(); }
 
+    bool is_nullable() const override { return true; }
+
+    ColumnType col_type() const override { return inner_->col_type(); }
+
     std::string DebugString() const override { return "NullOverlay"; }
 
    private:

@@ -78,6 +78,10 @@ class ArrangementOverlay final : public DataLayer {
       return static_cast<uint32_t>(arrangement_->size());
     }
 
+    bool is_nullable() const override { return inner_->is_nullable(); }
+
+    ColumnType col_type() const override { return inner_->col_type(); }
+
     std::string DebugString() const override { return "ArrangementOverlay"; }
 
    private:

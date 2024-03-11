@@ -106,6 +106,7 @@ enum class ColumnType {
   kInt64,
   kDouble,
   kString,
+  kSetId,
 
   // Types generated on the fly.
   kId,

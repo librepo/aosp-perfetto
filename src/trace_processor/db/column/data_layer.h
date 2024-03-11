@@ -296,6 +296,10 @@ class DataLayerChain {
   // Number of elements in stored data.
   virtual uint32_t size() const = 0;
 
+  virtual bool is_nullable() const = 0;
+
+  virtual ColumnType col_type() const = 0;
+
   // End of public API.
   // The below methods might be public but are only intended for implementations
   // of DataLayerChain.

@@ -45,7 +45,7 @@ Table::Table(StringPool* pool,
     : string_pool_(pool),
       row_count_(row_count),
       overlays_(std::move(overlays)),
-      columns_(std::move(columns)) {
+      legacy_columns_(std::move(columns)) {
   PERFETTO_DCHECK(string_pool_);
 }
 
@@ -56,14 +56,14 @@ Table& Table::operator=(Table&& other) noexcept {
   string_pool_ = other.string_pool_;
 
   overlays_ = std::move(other.overlays_);
-  columns_ = std::move(other.columns_);
+  legacy_columns_ = std::move(other.legacy_columns_);
 
   storage_layers_ = std::move(other.storage_layers_);
   null_layers_ = std::move(other.null_layers_);
   overlay_layers_ = std::move(other.overlay_layers_);
   chains_ = std::move(other.chains_);
 
-  for (ColumnLegacy& col : columns_) {
+  for (ColumnLegacy& col : legacy_columns_) {
     col.table_ = this;
   }
   return *this;
@@ -80,8 +80,8 @@ Table Table::Copy() const {
 
 Table Table::CopyExceptOverlays() const {
   std::vector<ColumnLegacy> cols;
-  cols.reserve(columns_.size());
-  for (const ColumnLegacy& col : columns_) {
+  cols.reserve(legacy_columns_.size());
+  for (const ColumnLegacy& col : legacy_columns_) {
     cols.emplace_back(col, col.index_in_table(), col.overlay_index());
   }
   return {string_pool_, row_count_, std::move(cols), {}};
@@ -97,7 +97,7 @@ RowMap Table::QueryToRowMap(const std::vector<Constraint>& cs,
   //
   // From rough benchmarking, this has a negligible impact on peformance as this
   // branch is almost never taken.
-  if (PERFETTO_UNLIKELY(chains_.size() != columns_.size())) {
+  if (PERFETTO_UNLIKELY(chains_.size() != legacy_columns_.size())) {
     CreateChains();
   }
 
@@ -107,7 +107,7 @@ RowMap Table::QueryToRowMap(const std::vector<Constraint>& cs,
 
   // Return the RowMap directly if there is a single constraint to sort the
   // table by a column which is already sorted.
-  const auto& first_col = columns_[ob.front().col_idx];
+  const auto& first_col = legacy_columns_[ob.front().col_idx];
   if (ob.size() == 1 && first_col.IsSorted() && !ob.front().desc)
     return rm;
 
@@ -141,7 +141,7 @@ Table Table::Sort(const std::vector<Order>& ob) const {
   }
 
   // Remove the sorted and row set flags from all the columns.
-  for (auto& col : table.columns_) {
+  for (auto& col : table.legacy_columns_) {
     col.flags_ &= ~ColumnLegacy::Flag::kSorted;
     col.flags_ &= ~ColumnLegacy::Flag::kSetId;
   }
@@ -149,7 +149,8 @@ Table Table::Sort(const std::vector<Order>& ob) const {
   // For the first order by, make the column flag itself as sorted but
   // only if the sort was in ascending order.
   if (!ob.front().desc) {
-    table.columns_[ob.front().col_idx].flags_ |= ColumnLegacy::Flag::kSorted;
+    table.legacy_columns_[ob.front().col_idx].flags_ |=
+        ColumnLegacy::Flag::kSorted;
   }
 
   std::vector<RefPtr<column::DataLayer>> overlay_layers(table.overlays_.size());
@@ -175,11 +176,11 @@ void Table::OnConstructionCompleted(
     std::vector<RefPtr<column::DataLayer>> storage_layers,
     std::vector<RefPtr<column::DataLayer>> null_layers,
     std::vector<RefPtr<column::DataLayer>> overlay_layers) {
-  for (ColumnLegacy& col : columns_) {
+  for (ColumnLegacy& col : legacy_columns_) {
     col.BindToTable(this, string_pool_);
   }
-  PERFETTO_CHECK(storage_layers.size() == columns_.size());
-  PERFETTO_CHECK(null_layers.size() == columns_.size());
+  PERFETTO_CHECK(storage_layers.size() == legacy_columns_.size());
+  PERFETTO_CHECK(null_layers.size() == legacy_columns_.size());
   PERFETTO_CHECK(overlay_layers.size() == overlays_.size());
   storage_layers_ = std::move(storage_layers);
   null_layers_ = std::move(null_layers);
@@ -187,17 +188,17 @@ void Table::OnConstructionCompleted(
 }
 
 void Table::CreateChains() const {
-  chains_.resize(columns_.size());
-  for (uint32_t i = 0; i < columns_.size(); ++i) {
+  chains_.resize(legacy_columns_.size());
+  for (uint32_t i = 0; i < legacy_columns_.size(); ++i) {
     chains_[i] = storage_layers_[i]->MakeChain();
     if (const auto& null_overlay = null_layers_[i]; null_overlay.get()) {
       chains_[i] = null_overlay->MakeChain(std::move(chains_[i]));
     }
-    const auto& oly_idx = columns_[i].overlay_index();
+    const auto& oly_idx = legacy_columns_[i].overlay_index();
     if (const auto& overlay = overlay_layers_[oly_idx]; overlay.get()) {
       chains_[i] = overlay->MakeChain(
           std::move(chains_[i]),
-          column::DataLayer::ChainCreationArgs{columns_[i].IsSorted()});
+          column::DataLayer::ChainCreationArgs{legacy_columns_[i].IsSorted()});
     }
   }
 }

@@ -74,6 +74,7 @@ inline NumericValue GetNumericTypeVariant(ColumnType type, SqlValue val) {
     case ColumnType::kString:
     case ColumnType::kDummy:
     case ColumnType::kId:
+    case ColumnType::kSetId:
       PERFETTO_FATAL("Invalid type");
   }
   PERFETTO_FATAL("For GCC");
@@ -391,6 +392,7 @@ SearchValidationResult NumericStorageBase::ChainImpl::ValidateSearchConstraints(
     case ColumnType::kString:
     case ColumnType::kDummy:
     case ColumnType::kId:
+    case ColumnType::kSetId:
       break;
   }
 
@@ -555,6 +557,7 @@ Range NumericStorageBase::ChainImpl::OrderedIndexSearchValidated(
     case ColumnType::kString:
     case ColumnType::kDummy:
     case ColumnType::kId:
+    case ColumnType::kSetId:
       PERFETTO_FATAL("Invalid type");
   }
 
@@ -677,6 +680,7 @@ void NumericStorageBase::ChainImpl::Serialize(StorageProto* msg) const {
     }
     case ColumnType::kDummy:
     case ColumnType::kId:
+    case ColumnType::kSetId:
     case ColumnType::kString:
       PERFETTO_FATAL("Invalid column type for NumericStorage");
   }

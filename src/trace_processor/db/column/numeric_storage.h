@@ -50,6 +50,8 @@ class NumericStorageBase : public DataLayer {
 
     void Serialize(StorageProto*) const override;
 
+    ColumnType col_type() const override { return storage_type_; }
+
     std::string DebugString() const override { return "NumericStorage"; }
 
    protected:
@@ -140,6 +142,8 @@ class NumericStorage final : public NumericStorageBase {
     uint32_t size() const override {
       return static_cast<uint32_t>(vector_->size());
     }
+
+    bool is_nullable() const override { return false; }
 
    private:
     const std::vector<T>* vector_;

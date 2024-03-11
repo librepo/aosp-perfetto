@@ -96,6 +96,12 @@ class FakeStorageChain : public DataLayerChain {
 
   uint32_t size() const override { return size_; }
 
+  bool is_nullable() const override { PERFETTO_FATAL("Shouldn't be called"); }
+
+  ColumnType col_type() const override {
+    PERFETTO_FATAL("Shouldn't be called");
+  }
+
   std::string DebugString() const override { return "FakeStorage"; }
 
  private:

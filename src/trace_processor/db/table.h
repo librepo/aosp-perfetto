@@ -38,6 +38,7 @@ namespace perfetto::trace_processor {
 // Represents a table of data with named, strongly typed columns.
 class Table {
  public:
+  using Chains = std::vector<std::unique_ptr<column::DataLayerChain>>;
   // Iterator over the rows of the table.
   class Iterator {
    public:
@@ -79,13 +80,13 @@ class Table {
 
     // Returns the value at the current row for column |col_idx|.
     SqlValue Get(uint32_t col_idx) const {
-      const auto& col = table_->columns_[col_idx];
+      const auto& col = table_->legacy_columns_[col_idx];
       return col.GetAtIdx(its_[col.overlay_index()].index());
     }
 
     // Returns the storage index for the current row for column |col_idx|.
     uint32_t StorageIndexForColumn(uint32_t col_idx) const {
-      const auto& col = table_->columns_[col_idx];
+      const auto& col = table_->legacy_columns_[col_idx];
       return its_[col.overlay_index()].index();
     }
 
@@ -150,7 +151,8 @@ class Table {
 
   uint32_t row_count() const { return row_count_; }
   StringPool* string_pool() const { return string_pool_; }
-  const std::vector<ColumnLegacy>& columns() const { return columns_; }
+  const std::vector<ColumnLegacy>& columns() const { return legacy_columns_; }
+  const Chains& chains() const { return chains_; }
   const std::vector<RefPtr<column::DataLayer>>& storage_layers() const {
     return storage_layers_;
   }
@@ -186,7 +188,7 @@ class Table {
       std::vector<RefPtr<column::DataLayer>> null_layers,
       std::vector<RefPtr<column::DataLayer>> overlay_layers);
 
-  ColumnLegacy* GetColumn(uint32_t index) { return &columns_[index]; }
+  ColumnLegacy* GetColumn(uint32_t index) { return &legacy_columns_[index]; }
 
   const std::vector<ColumnStorageOverlay>& overlays() const {
     return overlays_;
@@ -202,12 +204,12 @@ class Table {
   StringPool* string_pool_ = nullptr;
   uint32_t row_count_ = 0;
   std::vector<ColumnStorageOverlay> overlays_;
-  std::vector<ColumnLegacy> columns_;
+  std::vector<ColumnLegacy> legacy_columns_;
 
   std::vector<RefPtr<column::DataLayer>> storage_layers_;
   std::vector<RefPtr<column::DataLayer>> null_layers_;
   std::vector<RefPtr<column::DataLayer>> overlay_layers_;
-  mutable std::vector<std::unique_ptr<column::DataLayerChain>> chains_;
+  mutable Chains chains_;
 };
 
 }  // namespace perfetto::trace_processor

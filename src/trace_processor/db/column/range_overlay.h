@@ -64,6 +64,10 @@ class RangeOverlay final : public DataLayer {
 
     uint32_t size() const override { return range_->size(); }
 
+    bool is_nullable() const override { return inner_->is_nullable(); }
+
+    ColumnType col_type() const override { return inner_->col_type(); }
+
     std::string DebugString() const override { return "RangeOverlay"; }
 
    private:

@@ -238,6 +238,8 @@ class ColumnLegacy {
       }
       case ColumnType::kDummy:
         PERFETTO_FATAL("IndexOf not allowed on dummy column");
+      case ColumnType::kSetId:
+        PERFETTO_FATAL("Column type SetId is not supported on legacy columns");
     }
     PERFETTO_FATAL("For GCC");
   }
@@ -443,6 +445,8 @@ class ColumnLegacy {
         return SqlValue::Long(idx);
       case ColumnType::kDummy:
         PERFETTO_FATAL("GetAtIdx not allowed on dummy column");
+      case ColumnType::kSetId:
+        PERFETTO_FATAL("Column type SetId is not supported on legacy columns");
     }
     PERFETTO_FATAL("For GCC");
   }
@@ -500,6 +504,8 @@ class ColumnLegacy {
         return SqlValue::Type::kString;
       case ColumnType::kDummy:
         PERFETTO_FATAL("ToSqlValueType not allowed on dummy column");
+      case ColumnType::kSetId:
+        PERFETTO_FATAL("Column type SetId is not supported on legacy columns");
     }
     PERFETTO_FATAL("For GCC");
   }
@@ -538,6 +544,9 @@ class ColumnLegacy {
           PERFETTO_FATAL("Id column should not be nullable");
         case ColumnType::kDummy:
           PERFETTO_FATAL("Dummy column excluded above");
+        case ColumnType::kSetId:
+          PERFETTO_FATAL(
+              "Column type SetId is not supported on legacy columns");
       }
       PERFETTO_DCHECK(is_storage_dense == IsDense());
     }

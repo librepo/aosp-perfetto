@@ -68,6 +68,10 @@ class SetIdStorage final : public DataLayer {
       return static_cast<uint32_t>(values_->size());
     }
 
+    bool is_nullable() const override { return false; }
+
+    ColumnType col_type() const override { return ColumnType::kSetId; }
+
     std::string DebugString() const override { return "SetIdStorage"; }
 
    private:

@@ -69,6 +69,10 @@ class IdStorage final : public DataLayer {
       return std::numeric_limits<uint32_t>::max();
     }
 
+    bool is_nullable() const override { return false; }
+
+    ColumnType col_type() const override { return ColumnType::kId; }
+
     std::string DebugString() const override { return "IdStorage"; }
 
    private:
