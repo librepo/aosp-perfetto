@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fb93399_cf4e4627",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_module_impl.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-11T14:04:51Z",
+      "side": 1,
+      "message": "nit: ASSIGN_OR_RETURN",
+      "range": {
+        "startLine": 45,
+        "startChar": 50,
+        "endLine": 52,
+        "endChar": 41
+      },
+      "revId": "d96a5eadac3e733f81602dadcd9de882aa93136a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
