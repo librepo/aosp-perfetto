@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c95789_a7ba701d",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-11T19:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7fd8913_2bbe00b8",
+      "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5251898f_4d25bb65",
@@ -52,6 +70,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04cea047_ac80fd31",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-11T19:58:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5251898f_4d25bb65",
+      "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6260116a_a5e6dc91",
@@ -65,6 +101,30 @@
       "writtenOn": "2024-03-11T11:28:31Z",
       "side": 1,
       "message": "How does this interact with the tracing rules? It seems like the matchers in `TraceRule` depend on information worked out by the dispatching stage (specifically which apps an event is sent to), so if this boolean is enabled, are the pre-dispatch traces still affected by the rules?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f88ea81_353c8f6d",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-11T19:58:06Z",
+      "side": 1,
+      "message": "Good point, Harry. The trace rules still apply. I added to the comment to clarify.",
+      "parentUuid": "6260116a_a5e6dc91",
       "range": {
         "startLine": 84,
         "startChar": 0,
