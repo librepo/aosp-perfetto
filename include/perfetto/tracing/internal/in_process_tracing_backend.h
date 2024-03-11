@@ -19,6 +19,8 @@
 
 #include "perfetto/base/export.h"
 #include "perfetto/tracing/tracing_backend.h"
+#include "perfetto/ext/tracing/core/tracing_service.h"
+
 
 namespace perfetto {
 
@@ -27,7 +29,6 @@ class TaskRunner;
 }
 
 class Producer;
-class TracingService;
 
 namespace internal {
 
