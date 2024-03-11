@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c57523_6527ba72",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-11T16:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ea51b70_5113f0e6",
+      "range": {
+        "startLine": 89,
+        "startChar": 36,
+        "endLine": 89,
+        "endChar": 44
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7163d1d_84b47770",
@@ -227,6 +251,30 @@
       "side": 1,
       "message": "So this appears to be the functionally correct. If I change anything on either end, things break in a very visible way... but I think I figured it out.\n\nSince this was the first primitive that modified parts of the packet, the problem wasn\u0027t found before now. Changes were needed on both ends in order to make it work. The problem was around nesting. The trace packet was double nested and the ftrace events (bundle) were not being nested.\n\nEverything should be good now.",
       "parentUuid": "47257c8c_a9cf8a93",
+      "range": {
+        "startLine": 147,
+        "startChar": 42,
+        "endLine": 147,
+        "endChar": 47
+      },
+      "revId": "f15c7260964285b75e499041cf91728f854caf8c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0762c750_fb21952d",
+        "filename": "src/trace_redaction/scrub_ftrace_events.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-11T16:56:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b4fd81_61047f7c",
       "range": {
         "startLine": 147,
         "startChar": 42,
