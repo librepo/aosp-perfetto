@@ -22,6 +22,30 @@
       },
       "revId": "5bea4af36d76591f45aefded6179d3cff591504c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b385cfc_bdabde7f",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-11T17:52:55Z",
+      "side": 1,
+      "message": "No worries, this is mostly an issue on our side.\n\n(1) ci.perfetto.dev should\u0027ve caught this: https://screenshot.googleplex.com/3usFWGTS8Qsn7wD.png. I\u0027m surprised the bot didn\u0027t vote on your change though (you can see it on mine), maybe it coincided with downtime of some of our infra. Weird, I haven\u0027t seen the bot miss a change in multiple years.\n\n(2) `git cl presubmit` not catching this is KI that we\u0027ve never gotten around to fixing it, since usually the bot reminds us.",
+      "parentUuid": "8be16c2a_08ce2238",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "5bea4af36d76591f45aefded6179d3cff591504c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
