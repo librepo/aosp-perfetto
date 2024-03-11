@@ -16,6 +16,63 @@
       "message": "I have updated the DD to include the rule-based trace config: https://docs.google.com/document/d/1K47yhp_U2YdyEZ5lo7-Y_694jdvVeuYyBOgEVCDYa-I/edit?resourcekey\u003d0-YSh6cR1oL_7_Vi0-s6RHVg\u0026tab\u003dt.0#heading\u003dh.ffg0lpnzmfg8\n\nPTAL, thanks!",
       "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7fd8913_2bbe00b8",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1951823
+      },
+      "writtenOn": "2024-03-11T11:28:31Z",
+      "side": 1,
+      "message": "Nit: should probably have a \"Next ID\" comment for this message as well",
+      "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5251898f_4d25bb65",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1951823
+      },
+      "writtenOn": "2024-03-11T11:28:31Z",
+      "side": 1,
+      "message": "Is there a default for this if it\u0027s unspecified?",
+      "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6260116a_a5e6dc91",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1951823
+      },
+      "writtenOn": "2024-03-11T11:28:31Z",
+      "side": 1,
+      "message": "How does this interact with the tracing rules? It seems like the matchers in `TraceRule` depend on information worked out by the dispatching stage (specifically which apps an event is sent to), so if this boolean is enabled, are the pre-dispatch traces still affected by the rules?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 30
+      },
+      "revId": "a86c85e78bc2ae6356e7a163a8e0e885b4595248",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
