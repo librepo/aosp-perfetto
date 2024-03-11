@@ -46,6 +46,30 @@
       },
       "revId": "5bea4af36d76591f45aefded6179d3cff591504c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7693d7f6_85f8cff4",
+        "filename": "src/trace_redaction/BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-11T18:02:00Z",
+      "side": 1,
+      "message": "So the problem is that you did you set Presubmit-Ready+1 on your CL. The Perfetto CI does not post on the change unless some Googler does this. It\u0027s good to get into the habit of pressing that as you send out the CL.",
+      "parentUuid": "1b385cfc_bdabde7f",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 46
+      },
+      "revId": "5bea4af36d76591f45aefded6179d3cff591504c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
