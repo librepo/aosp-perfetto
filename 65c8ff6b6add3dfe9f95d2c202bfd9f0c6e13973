@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7a2c00c_36a80981",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-12T17:08:19Z",
+      "side": 1,
+      "message": "LGTM % updated ui pixel tests",
+      "revId": "65c8ff6b6add3dfe9f95d2c202bfd9f0c6e13973",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
