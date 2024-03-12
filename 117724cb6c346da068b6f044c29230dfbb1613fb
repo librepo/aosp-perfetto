@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66d18899_4bba5ca2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-12T15:58:55Z",
+      "side": 1,
+      "message": "New attempt: slight border + process prefix (fast-forward utf8 symbol instead of asterisk). https://screenshot.googleplex.com/5KH2RhF7M6FWLEW.png",
+      "revId": "117724cb6c346da068b6f044c29230dfbb1613fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
