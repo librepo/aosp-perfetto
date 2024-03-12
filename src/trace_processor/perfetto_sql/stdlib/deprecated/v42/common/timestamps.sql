@@ -21,8 +21,7 @@ CREATE PERFETTO FUNCTION is_spans_overlapping(
   ts2 LONG,
   ts_end2 LONG)
 RETURNS BOOL AS
-SELECT (IIF($ts1 < $ts2, $ts2, $ts1)
-      < IIF($ts_end1 < $ts_end2, $ts_end1, $ts_end2));
+SELECT (MAX($ts2, $ts1) < MIN($ts_end1, $ts_end2));
 
 CREATE PERFETTO FUNCTION spans_overlapping_dur(
   ts1 LONG,

@@ -51,8 +51,7 @@ CREATE OR REPLACE PERFETTO FUNCTION _is_spans_overlapping(
   ts2 LONG,
   ts_end2 LONG)
 RETURNS BOOL AS
-SELECT (IIF($ts1 < $ts2, $ts2, $ts1)
-      < IIF($ts_end1 < $ts_end2, $ts_end1, $ts_end2));
+SELECT (MAX_VAL($ts1, $ts2) < MIN_VAL($ts_end1, $ts_end2));
 
 -- Returns the slices for forked processes. Never present in hot starts.
 -- Prefer this over process start_ts, since the process might have
