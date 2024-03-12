@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aca39a2_46c7032d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "nit: DecodeArgument.",
+      "range": {
+        "startLine": 55,
+        "startChar": 29,
+        "endLine": 55,
+        "endChar": 44
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "511c799f_173ad22d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "This check may not necessarily hold, I would not check to this level, just that the count must match.",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cdb838_0f0a27f4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "You are mentioning \"left_\" here but that might not always be the case?",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640abd59_00d85669",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 35
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fcdd18e_32f9b89f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "Reserve would be good here.",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 26
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60ba222b_4f21c8b1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 179,
+        "startChar": 31,
+        "endLine": 180,
+        "endChar": 69
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c90c13c_3df57e59",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "I\u0027d invert this instead for less nesting.",
+      "range": {
+        "startLine": 183,
+        "startChar": 43,
+        "endLine": 184,
+        "endChar": 29
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2128e408_1b8da944",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "You can just create a copy before instead of instantiating this from scratch twice.",
+      "range": {
+        "startLine": 197,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 0
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e809e3_5af2458f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "All the newly introduced StaticTableFUnctions in this vein have a very nice comment structure explaining their input/output schemas. Something similar here would be good.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 54
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e4ea7a_f8caa716",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/tables.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "nit: here and below: `in_`",
+      "range": {
+        "startLine": 182,
+        "startChar": 11,
+        "endLine": 182,
+        "endChar": 22
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ede00eed_4ca89a80",
+        "filename": "test/trace_processor/diff_tests/stdlib/intervals/intersect_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:02:04Z",
+      "side": 1,
+      "message": "AFAIK span join does not keep zero duration overlaps and I don\u0027t think we should either.",
+      "range": {
+        "startLine": 191,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 13
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
