@@ -53,3 +53,23 @@ SELECT
     WHEN 'json' THEN string_value
   ELSE NULL END AS display_value
 FROM internal_args;
+
+CREATE VIEW jit_code AS
+SELECT
+  *,
+  base64_decode(native_code_base64) AS native_code
+FROM internal_jit_code;
+
+CREATE VIEW jit_frame AS
+SELECT
+  ijf.*,
+  spf.rel_pc - (jc.start_address - spm.start) AS offset
+FROM internal_jit_frame AS ijf
+LEFT JOIN jit_code AS jc
+  ON ijf.jit_code_id = jc.id
+LEFT JOIN
+  stack_profile_frame AS spf
+  ON ijf.frame_id = spf.id
+LEFT JOIN
+  stack_profile_mapping AS spm
+  ON spf.mapping = spm.id;
