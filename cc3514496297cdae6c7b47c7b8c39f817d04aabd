@@ -26,6 +26,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd43ddf8_96cd953e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/jit/jit.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T23:22:59Z",
+      "side": 1,
+      "message": "I\u0027d like to think a bit more on the shape of these tables and the module name to see where this should go. Can we make this an _ prefixed table for now until we come up with the final shape for this?",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9055cf44_ad147b42",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/jit/jit.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T23:22:59Z",
+      "side": 1,
+      "message": "as above.",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2416516b_1bfaeada",
         "filename": "src/trace_processor/tables/jit_tables.py",
         "patchSetId": 13
