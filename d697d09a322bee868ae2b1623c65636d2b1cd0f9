@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "25059136_39f0fc61",
+        "filename": "src/trace_processor/importers/proto/jit_tracker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T16:54:02Z",
+      "side": 1,
+      "message": "I really don\u0027t like virtual functions unless it\u0027s clear that they are needed. Here, that\u0027s very much not clear to me. I also don\u0027t understand \"noting in importers/common depended on importers/proto\": why would this be necessary given the implementation of this interface lives in the .cc file?",
+      "parentUuid": "32abe517_b2283a9d",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7d2bb4_4fdf2ba7",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 10
