@@ -16,6 +16,23 @@
       "message": "How does the code you are try to compile look like?\nThis seems a missing IWYU (include what you use) in your call-site (i.e. you should include some SDK header in your .cc file)\n\n\nThere is no need why tracing_service.h should be included here, as it\u0027s not used an can be just forward delcared. Can I see what you are trying to do?\n\nAlso doing this violates our including layering, where a a non-ext/ include folder includes an ext/ one.",
       "revId": "6201467dcdb8911abb343c02cc51945b6529d4d0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb593b29_2a982cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-12T11:48:40Z",
+      "side": 1,
+      "message": "It looks like the `InProcessTracingBackend` destructor requires the full definition of TracingService (makes sense).\n\nSo far, in our build configurations, the destructor was probably never instantiated (I\u0027m not sure why). With full LTO or new LLVM, it looks like the destructor is required, possibly because the vtable needs to be fully visible somewhere else (this is just speculation).\n\nAs pointed out by Primiano, we cannot expose the full TracingService from here.\n\nCan you instead **declare** the destructor here and **define* it (as an empty function) in `src/tracing/internal/in_process_tracing_backend.cc`?\n\nThat should solve the problem.",
+      "revId": "6201467dcdb8911abb343c02cc51945b6529d4d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
