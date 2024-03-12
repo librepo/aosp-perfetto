@@ -55,6 +55,31 @@ source_set("service") {
   }
 }
 
+
+executable("service_rewrite") {
+  deps = [
+    "..:common",
+    "../../../include/perfetto/ext/base",
+    "../../../include/perfetto/ext/tracing/core",
+    "../../../gn:default_deps",
+    "../../../include/perfetto/tracing",
+    "../../../protos/perfetto/common:zero",
+    "../../../protos/perfetto/config:zero",
+    "../../../protos/perfetto/trace:zero",
+    "../../../protos/perfetto/trace/perfetto:zero",  # For MetatraceWriter.
+    "../../android_stats",
+    "../../base",
+    "../../base:version",
+    "../../protozero/filtering:message_filter",
+    "../../protozero/filtering:string_filter",
+    "../core",
+  ]
+  sources = [
+    "tracing_service_impl_rewrite.cc",
+  ]
+}
+
+
 if (enable_perfetto_zlib) {
   source_set("zlib_compressor") {
     deps = [
