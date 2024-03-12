@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3d6d343_ba6f1c0e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/deprecated/v42/common/timestamps.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:33:13Z",
+      "side": 1,
+      "message": "MAX_VAL?",
+      "range": {
+        "startLine": 24,
+        "startChar": 8,
+        "endLine": 24,
+        "endChar": 11
+      },
+      "revId": "1834bb07c266a032015d0c5edaba444428890a23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "258fe72c_cc8004e0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/prelude/math.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:33:13Z",
+      "side": 1,
+      "message": "SQLite\u0027s MAX/MIN support multiple arguments so I don\u0027t think this is necessary.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 28
+      },
+      "revId": "1834bb07c266a032015d0c5edaba444428890a23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "659ceecc_b691071b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/utilization/general.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T17:33:13Z",
+      "side": 1,
+      "message": "_VAL?",
+      "range": {
+        "startLine": 52,
+        "startChar": 2,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "1834bb07c266a032015d0c5edaba444428890a23",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
