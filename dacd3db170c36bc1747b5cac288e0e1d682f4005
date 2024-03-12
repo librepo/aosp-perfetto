@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1235f4b0_3a8d2d41",
+        "filename": "src/trace_processor/perfetto_sql/prelude/views.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-12T21:08:27Z",
+      "side": 1,
+      "message": "Really? These are all joins with an id column, that should be blazing fast.\n\nAnyway, none of those should be ever null (I believe I added the left join to make sure that was the case in my local tests).",
+      "parentUuid": "74387e6a_5c945f12",
+      "range": {
+        "startLine": 67,
+        "startChar": 30,
+        "endLine": 73,
+        "endChar": 9
+      },
+      "revId": "dacd3db170c36bc1747b5cac288e0e1d682f4005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac0529e_731613c9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-12T16:54:02Z",
       "side": 1,
       "message": "The most modern way that builtin tables should be exposed is to expose them through proper modules of the standard library. We\u0027re moving away from exposing all tables directly in the prelude moving forward.\n\nI\u0027d suggest moving this to a new standard library module called jit or similar.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 26
+      },
+      "revId": "dacd3db170c36bc1747b5cac288e0e1d682f4005",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "081ea4ae_3df455b3",
+        "filename": "src/trace_processor/perfetto_sql/prelude/views.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-12T21:08:27Z",
+      "side": 1,
+      "message": "Done.\n\nBut the internal_* tables are still exposed right? Or do I need to do something about those too?",
+      "parentUuid": "6ac0529e_731613c9",
       "range": {
         "startLine": 56,
         "startChar": 0,

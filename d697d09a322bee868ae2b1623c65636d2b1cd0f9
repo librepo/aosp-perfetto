@@ -121,6 +121,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e793cf15_13160a2e",
+        "filename": "src/trace_processor/importers/proto/jit_tracker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-12T21:08:27Z",
+      "side": 1,
+      "message": "Forget the last bit. That was for the JitDelegate.\n\nHere I did not want to expose the fact that this class also implements the JitDelegate interface (and all related dependencies). Alternatively I could use a inner class that implements it, friend it with the outer class.\n\nSo I am using an interface to hide the implementation details, this class is not meant to be subclassed or instances of it constructed by anyone but JitTracker.",
+      "parentUuid": "25059136_39f0fc61",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7d2bb4_4fdf2ba7",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 10
