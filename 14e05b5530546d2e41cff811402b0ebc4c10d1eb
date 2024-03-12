@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0bf6ef0_b2b98b6b",
+        "filename": "src/tracing/internal/in_process_tracing_backend.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T16:54:42Z",
+      "side": 1,
+      "message": "nit: `\u003d default` for both of these.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 54
+      },
+      "revId": "14e05b5530546d2e41cff811402b0ebc4c10d1eb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
