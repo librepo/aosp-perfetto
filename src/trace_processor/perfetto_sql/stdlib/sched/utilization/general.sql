@@ -48,8 +48,8 @@ CREATE PERFETTO MACRO _interval_partitions(
 ) RETURNS TableOrSubquery AS (
 SELECT
   p.ts AS partition_ts,
-  IIF(i.ts_end < p.ts_end, i.ts_end, p.ts_end) AS ts_end,
-  IIF(i.ts < p.ts, p.ts, i.ts) AS ts
+  MIN(i.ts_end, p.ts_end) AS ts_end,
+  MAX(p.ts, i.ts) AS ts
 FROM $intervals i
 JOIN $partitions p
 ON (p.ts <= i.ts AND i.ts < p.ts_end));

@@ -59,7 +59,7 @@ RETURNS TABLE(
   arg_set_id INT
 ) AS
 SELECT
-  IIF(ts < $start_ts, $start_ts, ts) AS ts,
+  MAX_VAL(ts, $start_ts) AS ts,
   IIF(
     ts < $start_ts,
     dur - ($start_ts - ts),
