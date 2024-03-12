@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfc94940_88f3df2d",
+        "filename": "src/trace_processor/importers/proto/jit_tracker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-12T23:21:23Z",
+      "side": 1,
+      "message": "Personally I don\u0027t think it\u0027s a big deal to expose that it implements JitDelegate, it\u0027s not a big enough deal that we need to make a virtual class with all the inefficiencies that come with it.",
+      "parentUuid": "e793cf15_13160a2e",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7d2bb4_4fdf2ba7",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 10
