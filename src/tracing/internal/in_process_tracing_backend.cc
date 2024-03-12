@@ -44,6 +44,7 @@ TracingBackend* InProcessTracingBackend::GetInstance() {
 }
 
 InProcessTracingBackend::InProcessTracingBackend() {}
+InProcessTracingBackend::~InProcessTracingBackend() {}
 
 std::unique_ptr<ProducerEndpoint> InProcessTracingBackend::ConnectProducer(
     const ConnectProducerArgs& args) {
