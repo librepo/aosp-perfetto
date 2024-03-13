@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0b5bf2f_7dfc8914",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T15:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdda30c6_10107072",
+      "range": {
+        "startLine": 142,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 27
+      },
+      "revId": "7c67992a51f59f2b377ed581904ab35d183a77b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7f2ea21_1d99f6e0",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-03-13T12:04:14Z",
       "side": 1,
       "message": "nit: remove line",
+      "revId": "7c67992a51f59f2b377ed581904ab35d183a77b7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "221863a7_66a01fde",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T15:12:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7f2ea21_1d99f6e0",
       "revId": "7c67992a51f59f2b377ed581904ab35d183a77b7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
