@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f09c9af_07ec1b75",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T10:24:58Z",
+      "side": 1,
+      "message": "I believe the fields will be varint encoded which makes them not at all equal in size as the number of bytes will vary depending on the size of the integers.",
+      "parentUuid": "6dc0fda2_ef200002",
+      "range": {
+        "startLine": 98,
+        "startChar": 33,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "72e370838f055091419493360da628fb311bd2df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e2cdb838_0f0a27f4",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
         "patchSetId": 3
