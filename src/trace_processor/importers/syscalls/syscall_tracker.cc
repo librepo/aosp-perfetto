@@ -48,8 +48,11 @@ void SyscallTracker::SetArchitecture(Architecture arch) {
     const char* name = syscalls.GetById(i);
     if (name && *name) {
       id = context_->storage->InternString(name);
-      if (!strcmp(name, "sys_write"))
+      if (!strcmp(name, "sys_write")) {
         sys_write_string_id_ = id;
+      } else if (!strcmp(name, "sys_rt_sigreturn")) {
+        sys_rt_sigreturn_string_id_ = id;
+      }
     } else {
       base::StackString<64> unknown_str("sys_%zu", i);
       id = context_->storage->InternString(unknown_str.string_view());
