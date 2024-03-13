@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a442538_e2cc7471",
+        "filename": "src/trace_processor/tables/jit_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T13:35:06Z",
+      "side": 1,
+      "message": "\u003e Should I do the same for the v8 tables? \n\nIf you could, that would be great.\n\n\u003e Is there a doc that explains this convention?\n\nUnfortunately not, a lot of this stuff I\u0027m still actively figuring out as I see more examples of tables/functions etc being added over time",
+      "parentUuid": "81b387ac_55fe9245",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95529328_8ac085f7",
         "filename": "src/trace_processor/tables/jit_tables.py",
         "patchSetId": 13
