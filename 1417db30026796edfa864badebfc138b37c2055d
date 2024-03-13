@@ -22,6 +22,30 @@
       },
       "revId": "1417db30026796edfa864badebfc138b37c2055d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3268935d_d7477827",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/time_in_state.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T16:52:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this function is really about time in state. It\u0027s grouped by more things than state. It\u0027s really more like state summary. Summary of each state.",
+      "parentUuid": "7fafac61_ece53004",
+      "range": {
+        "startLine": 96,
+        "startChar": 25,
+        "endLine": 96,
+        "endChar": 64
+      },
+      "revId": "1417db30026796edfa864badebfc138b37c2055d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
