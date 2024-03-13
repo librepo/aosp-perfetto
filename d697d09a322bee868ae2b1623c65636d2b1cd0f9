@@ -193,6 +193,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "70b2b8d0_fa016168",
+        "filename": "src/trace_processor/importers/proto/jit_tracker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T20:22:12Z",
+      "side": 1,
+      "message": "\u003e Actually JitDelegate::InternFrame gets called way more often and that is virtual too (we could get rid of it by moving jit_cache to importer/common).\n\nIf moving JitCache to common would be enough to solve the problem, IMO that\u0027s clearly the right thing to do.\n\n\u003e Is a virtual method call really that big of an issue?\n\nWhile the perf cost is not ideal, for a few thousand calls it\u0027s not a big deal either. My problem comes from having to constantly think about the indirection. I\u0027m just not a fan of inheritence where it\u0027s not *absolutely* necessary (i.e. there are 10s of different implementations doing very different things) and I just don\u0027t see that here.",
+      "parentUuid": "8671bdbb_78e296d6",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7d2bb4_4fdf2ba7",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 10
