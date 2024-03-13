@@ -1768,6 +1768,15 @@ void FtraceParser::ParseSysEnterEvent(int64_t timestamp,
       ++count;
     }
   };
+
+  // As sys_rt_sigreturn (with syscall_num of 139) does not return it should be
+  // an instant event.
+  if (syscall_num == 139) {
+    syscall_tracker->AddInstantEvent(timestamp, utid, syscall_num,
+                                     args_callback);
+    return;
+  }
+
   syscall_tracker->Enter(timestamp, utid, syscall_num, args_callback);
 }
 

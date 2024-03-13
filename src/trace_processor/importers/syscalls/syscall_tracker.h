@@ -93,6 +93,28 @@ class SyscallTracker : public Destructible {
                                  args_callback);
   }
 
+  void AddInstantEvent(int64_t ts,
+                       UniqueTid utid,
+                       uint32_t syscall_num,
+                       EventTracker::SetArgsCallback args_callback =
+                           EventTracker::SetArgsCallback()) {
+    StringId name = SyscallNumberToStringId(syscall_num);
+    if (name.is_null())
+      return;
+
+    TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
+
+    if (name == sys_write_string_id_) {
+      if (utid >= in_sys_write_.size())
+        in_sys_write_.Resize(utid + 1);
+
+      in_sys_write_.Set(utid);
+    }
+
+    context_->slice_tracker->Scoped(ts, track_id, kNullStringId, name, 0,
+                                    args_callback);
+  }
+
   // Resolves slice nesting issues when the sys_write is for an atrace slice on
   // android. See callsite for details.
   void MaybeTruncateOngoingWriteSlice(int64_t ts, UniqueTid utid) {
