@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8671bdbb_78e296d6",
+        "filename": "src/trace_processor/importers/proto/jit_tracker.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T20:15:09Z",
+      "side": 1,
+      "message": "Is a virtual method call really that big of an issue? There are 1000s of code loads in a trace, so it feels that this is not really the place to optimize.\n\nActually JitDelegate::InternFrame gets called way more often and that is virtual too (we could get rid of it by moving jit_cache to importer/common).\n\nIt feels like if virtual is an issue here I should remove the virtual call in InternFrame too (actually a nice side effect of moving this to common is that I might be able to put the sql for the stdlib into the common module)\n\nWDYT should I get rid of JitDelegate?",
+      "parentUuid": "dfc94940_88f3df2d",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 14
+      },
+      "revId": "d697d09a322bee868ae2b1623c65636d2b1cd0f9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2c7d2bb4_4fdf2ba7",
         "filename": "src/trace_processor/importers/proto/track_event_parser.cc",
         "patchSetId": 10

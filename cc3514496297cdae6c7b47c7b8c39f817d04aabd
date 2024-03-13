@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73398941_db5f8626",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/jit/jit.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T20:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd060ec1_b0cf33e6",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 35
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bd43ddf8_96cd953e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22d20f5e_39011ff3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/jit/jit.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T20:15:09Z",
+      "side": 1,
+      "message": "Yeah,\n\nINCLUDE PERFETTO MODULE jit.jit\n\ndoesn\u0027t look great.",
+      "parentUuid": "bd43ddf8_96cd953e",
+      "range": {
+        "startLine": 2,
+        "startChar": 21,
+        "endLine": 2,
+        "endChar": 29
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9055cf44_ad147b42",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-12T23:22:59Z",
       "side": 1,
       "message": "as above.",
+      "range": {
+        "startLine": 34,
+        "startChar": 21,
+        "endLine": 34,
+        "endChar": 30
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a95ec3c5_2369e7be",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/jit/jit.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T20:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9055cf44_ad147b42",
       "range": {
         "startLine": 34,
         "startChar": 21,
@@ -189,6 +261,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09f61628_9dd45856",
+        "filename": "src/trace_processor/tables/jit_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T20:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52b574fd_fac594e0",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "95529328_8ac085f7",
@@ -202,6 +298,30 @@
       "writtenOn": "2024-03-12T23:21:23Z",
       "side": 1,
       "message": "as above.",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8bf7f63_5e8312d4",
+        "filename": "src/trace_processor/tables/jit_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T20:15:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95529328_8ac085f7",
       "range": {
         "startLine": 70,
         "startChar": 14,
