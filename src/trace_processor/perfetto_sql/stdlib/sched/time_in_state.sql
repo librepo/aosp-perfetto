@@ -13,6 +13,8 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE intervals.intersect;
+
 -- The time a thread spent in each scheduling state during it's lifetime.
 CREATE PERFETTO TABLE sched_thread_time_in_state(
   -- Utid of the thread.
@@ -89,3 +91,40 @@ SELECT
   ) * 100/total_runtime AS other
 FROM sched_thread_time_in_state
 GROUP BY utid;
+
+-- Detailed view of each thread state for thread in a given interval. 
+CREATE PERFETTO FUNCTION sched_thread_state_summary_for_interval(
+  -- The start of the interval.
+  ts INT,
+  -- The duration of the interval.
+  dur INT,
+  -- The utid of the thread.
+  utid INT)
+RETURNS TABLE(
+  -- Thread state (from the `thread_state` table).
+  -- Use `sched_state_to_human_readable_string` function to get full name.
+  state INT, 
+  -- Id of the CPU. 
+  -- Use `cpu_guess_core_type` to get the CPU size (little/mid/big).
+  cpu INT, 
+  -- Some states can specify the blocked function. Usually NULL.
+  blocked_function INT, 
+  -- Total time spent with this state, cpu and blocked function.
+  dur INT) AS
+SELECT
+  state,
+  cpu,
+  blocked_function,
+  sum(ii.dur) as dur
+FROM thread_state
+JOIN 
+  (SELECT * FROM _interval_intersect_single!(
+    $ts, $dur,
+    (SELECT id, ts, dur
+    FROM thread_state
+    WHERE utid = $utid))) ii USING (id)
+GROUP BY 1, 2, 3
+ORDER BY 4 DESC;
+
+
+
