@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23ffb927_aa043790",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1779,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:13:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d3526637_518eafcc",
+      "range": {
+        "startLine": 1771,
+        "startChar": 0,
+        "endLine": 1779,
+        "endChar": 0
+      },
+      "revId": "a316a33bcf9d15d92f5d95e25350abf112fcf0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7abcfe68_d07f0f58",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-13T17:29:09Z",
       "side": 1,
       "message": "This seems all totally unnecessary. All you need is to add:\n```\nif (name \u003d\u003d sys_sigreturn_string_id_) {\n  context_-\u003eslice_tracker-\u003eScoped(ts, track_id, kNullStringId, name, 0,\n                                  args_callback);\n} else {\n  context_-\u003eslice_tracker-\u003eEnd(ts, track_id, kNullStringId /* cat */, name,\n                               args_callback);\n}\n```\nto Exit above.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 116,
+        "endChar": 3
+      },
+      "revId": "a316a33bcf9d15d92f5d95e25350abf112fcf0a6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff28778_1576ff32",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:13:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7abcfe68_d07f0f58",
       "range": {
         "startLine": 95,
         "startChar": 0,
