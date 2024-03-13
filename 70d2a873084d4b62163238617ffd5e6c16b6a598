@@ -16,6 +16,190 @@
       "message": "Passing to Anna as the authority on the stdlib.",
       "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d49930c_e3d91baf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "Can you please expand a little more on it? You can also mention what are the prerequisites for this view to not be empty (config?). Here and below.",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 37
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0656f798_86a9bf44",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "at least v8 isolate id. You can mention what is this joinable with, and any additional information on it.",
+      "range": {
+        "startLine": 19,
+        "startChar": 5,
+        "endLine": 19,
+        "endChar": 7
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559faf2c_4a339bc5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "Please add periods at the end of the sentences.",
+      "range": {
+        "startLine": 21,
+        "startChar": 37,
+        "endLine": 21,
+        "endChar": 39
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235b6220_b4061b3d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "Base address of the code range if the isolate defines a code range.",
+      "range": {
+        "startLine": 29,
+        "startChar": 5,
+        "endLine": 29,
+        "endChar": 72
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "652c710c_b145cca1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "741a70e2_cc7dbd34",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "Can you add a little more details?",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 35
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9762e3f2_d3322fa5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "v8 isolate id",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 15
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c7c9401_558b822a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T18:46:49Z",
+      "side": 1,
+      "message": "remove whitespaces. Here and below.",
+      "range": {
+        "startLine": 61,
+        "startChar": 26,
+        "endLine": 61,
+        "endChar": 27
+      },
+      "revId": "70d2a873084d4b62163238617ffd5e6c16b6a598",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
