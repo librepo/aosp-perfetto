@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f86ff82_ff20e128",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T19:13:45Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "6303a71dd172677021cbaf3f679c80c322150d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "986aee9d_7fb3e728",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T19:13:45Z",
+      "side": 1,
+      "message": "nit: please point to the bug where this was discussed so future readers have all the context.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "6303a71dd172677021cbaf3f679c80c322150d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
