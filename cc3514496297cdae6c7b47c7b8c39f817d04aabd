@@ -95,6 +95,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81b387ac_55fe9245",
+        "filename": "src/trace_processor/tables/jit_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T13:18:19Z",
+      "side": 1,
+      "message": "Should I do the same for the v8 tables? Is there a doc that explains this convention?",
+      "parentUuid": "2416516b_1bfaeada",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95529328_8ac085f7",
         "filename": "src/trace_processor/tables/jit_tables.py",
         "patchSetId": 13
