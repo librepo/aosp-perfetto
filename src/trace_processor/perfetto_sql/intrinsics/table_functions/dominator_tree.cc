@@ -335,6 +335,7 @@ base::StatusOr<std::unique_ptr<Table>> DominatorTree::ComputeTable(
   const SqlValue& raw_source_ids = arguments[0];
   const SqlValue& raw_dest_ids = arguments[1];
   const SqlValue& raw_start_node = arguments[2];
+
   if (raw_source_ids.is_null() && raw_dest_ids.is_null() &&
       raw_start_node.is_null()) {
     return std::unique_ptr<Table>(
