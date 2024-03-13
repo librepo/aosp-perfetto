@@ -46,6 +46,30 @@
       },
       "revId": "1417db30026796edfa864badebfc138b37c2055d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b57898a4_16ec0913",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/time_in_state.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T16:54:16Z",
+      "side": 1,
+      "message": "It is time in state fundamentally because for the union of {state, io_wait, cpu, blocked_function} it outputs a duration.\n\nAlso I\u0027m not convinced that cpu should be in this breakdown for now: that should probably be a separate function tbh.",
+      "parentUuid": "3268935d_d7477827",
+      "range": {
+        "startLine": 96,
+        "startChar": 25,
+        "endLine": 96,
+        "endChar": 64
+      },
+      "revId": "1417db30026796edfa864badebfc138b37c2055d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
