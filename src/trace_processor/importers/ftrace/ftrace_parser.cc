@@ -1768,6 +1768,7 @@ void FtraceParser::ParseSysEnterEvent(int64_t timestamp,
       ++count;
     }
   };
+
   syscall_tracker->Enter(timestamp, utid, syscall_num, args_callback);
 }
 

@@ -57,8 +57,16 @@ class SyscallTracker : public Destructible {
       return;
 
     TrackId track_id = context_->track_tracker->InternThreadTrack(utid);
-    context_->slice_tracker->Begin(ts, track_id, kNullStringId /* cat */, name,
-                                   args_callback);
+
+    // sys_rt_sigreturn (with syscall_num of 139) does not return so should be
+    // inserted as an instant event.
+    if (syscall_num == 139) {
+      context_->slice_tracker->Scoped(ts, track_id, kNullStringId, name, 0,
+                                      args_callback);
+    } else {
+      context_->slice_tracker->Begin(ts, track_id, kNullStringId /* cat */,
+                                     name, args_callback);
+    }
 
     if (name == sys_write_string_id_) {
       if (utid >= in_sys_write_.size())
