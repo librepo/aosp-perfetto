@@ -16,6 +16,75 @@
       "message": "PTAL,\nThanks",
       "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3344de15_a46c132f",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T13:43:55Z",
+      "side": 1,
+      "message": "nit: please remove.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb747f23_980007df",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T13:43:55Z",
+      "side": 1,
+      "message": "Why are we not just using a typed decoder for `EtwTraceEvent` instead to directly parse these fields?",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 0
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc7934e1_b7fa02f0",
+        "filename": "src/trace_processor/importers/etw/etw_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T13:43:55Z",
+      "side": 1,
+      "message": "nit: ParseCswitch",
+      "range": {
+        "startLine": 43,
+        "startChar": 7,
+        "endLine": 43,
+        "endChar": 19
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
