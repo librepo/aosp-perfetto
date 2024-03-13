@@ -143,6 +143,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5b43dbc_370eacd2",
+        "filename": "src/trace_processor/tables/jit_tables.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-13T13:54:50Z",
+      "side": 1,
+      "message": "Ok, to summarize, the way to go about tables is:\n - C++ tables should be names __intrinsic_whatever\n - use CREATE PERFETTO VIEW in the SQL lib to expose the table\n \n Is that it? I also have some questions,\n \n - the tables.py has a Alias() column type, but that does not seem to make any difference, should I remove that and use the PERFETTO view to generate the id column?\n - Should I use CREATE PERFETTO VIEW or PERFETTO TABLE? I am guessing table materializes the table? But what is the difference between a regular view/table and a PERFETTO one?",
+      "parentUuid": "5a442538_e2cc7471",
+      "range": {
+        "startLine": 34,
+        "startChar": 14,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "cc3514496297cdae6c7b47c7b8c39f817d04aabd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "95529328_8ac085f7",
         "filename": "src/trace_processor/tables/jit_tables.py",
         "patchSetId": 13
