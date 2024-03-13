@@ -21,6 +21,7 @@
 #include <memory>
 #include <utility>
 
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/importers/common/address_range.h"
 #include "src/trace_processor/storage/trace_storage.h"
@@ -31,8 +32,9 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-bool IsKernelModule(base::StringView name) {
-  return !name.StartsWith("[kernel.kallsyms]");
+bool IsKernelModule(const CreateMappingParams& params) {
+  return !base::StartsWith(params.name, "[kernel.kallsyms]") &&
+         !params.memory_range.empty();
 }
 
 }  // namespace
@@ -57,7 +59,7 @@ KernelMemoryMapping& MappingTracker::CreateKernelMemoryMapping(
   // TODO(carlscab): Guess build_id if not provided. Some tools like simpleperf
   // add a mapping file_name ->build_id that we could use here
 
-  const bool is_module = IsKernelModule(base::StringView(params.name));
+  const bool is_module = IsKernelModule(params);
 
   if (!is_module && kernel_ != nullptr) {
     PERFETTO_CHECK(params.memory_range == kernel_->memory_range());
@@ -68,10 +70,8 @@ KernelMemoryMapping& MappingTracker::CreateKernelMemoryMapping(
       new KernelMemoryMapping(context_, std::move(params)));
 
   if (is_module) {
-    // TODO(carlscab): Overlaps not supported (for now?). Should be fine for
-    // kernel.
-    PERFETTO_CHECK(
-        kernel_modules_.Emplace(mapping->memory_range(), mapping.get()));
+    kernel_modules_.DeleteOverlapsAndEmplace(mapping->memory_range(),
+                                             mapping.get());
   } else {
     kernel_ = mapping.get();
   }
@@ -88,8 +88,8 @@ UserMemoryMapping& MappingTracker::CreateUserMemoryMapping(
   const AddressRange mapping_range = params.memory_range;
   std::unique_ptr<UserMemoryMapping> mapping(
       new UserMemoryMapping(context_, upid, std::move(params)));
-  // TODO(carlscab): Overlaps not supported (for now?).
-  PERFETTO_CHECK(user_memory_[upid].Emplace(mapping_range, mapping.get()));
+
+  user_memory_[upid].DeleteOverlapsAndEmplace(mapping_range, mapping.get());
 
   jit_delegates_[upid].ForOverlaps(
       mapping_range, [&](std::pair<const AddressRange, JitDelegate*>& entry) {
@@ -124,7 +124,7 @@ UserMemoryMapping* MappingTracker::FindUserMappingForAddress(
 
   if (auto* delegates = jit_delegates_.Find(upid); delegates) {
     if (auto it = delegates->Find(address); it != delegates->end()) {
-      return it->second->CreateMapping();
+      return &it->second->CreateMapping();
     }
   }
 
