@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97cd531_007f89a0",
+        "filename": "src/trace_redaction/proto_util.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-13T17:37:31Z",
+      "side": 1,
+      "message": "Never mind, I was thinking proto_utils but you\u0027re absolutely tight that Field and Message are not defined there and I don\u0027t think it makes sense to add this there either looking at other methods. Fine to keep this.",
+      "parentUuid": "79167b39_113cb926",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "1df607308479577f75c7a947d97cc8c97284a55a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2aa57d1_ba29ebd5",
