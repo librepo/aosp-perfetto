@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb57eefd_68f6fd73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T12:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37e1d597_6dde0513",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 0
+      },
+      "revId": "520e9a6fbf713f92039ccfe0205666f9e232ea57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "882d38e2_da7c83ff",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-13T10:24:58Z",
       "side": 1,
       "message": "This is unsafe. The iterator holds onto the parse_error pointer and makes changes to it while iterating. Also parse errors can happen while iterating through so all of this stuff cannot be in a separate function.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 0
+      },
+      "revId": "520e9a6fbf713f92039ccfe0205666f9e232ea57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8205b0d_48e2942e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T12:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "882d38e2_da7c83ff",
       "range": {
         "startLine": 69,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7efcc3_633326f1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T12:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "435c41d3_621550f4",
+      "range": {
+        "startLine": 136,
+        "startChar": 48,
+        "endLine": 137,
+        "endChar": 14
+      },
+      "revId": "520e9a6fbf713f92039ccfe0205666f9e232ea57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7311591_ccf9bd5b",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-13T10:24:58Z",
       "side": 1,
       "message": "nit: double counting",
+      "range": {
+        "startLine": 195,
+        "startChar": 17,
+        "endLine": 195,
+        "endChar": 33
+      },
+      "revId": "520e9a6fbf713f92039ccfe0205666f9e232ea57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cb901a7_63dfe28e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/interval_intersect.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-13T12:02:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7311591_ccf9bd5b",
       "range": {
         "startLine": 195,
         "startChar": 17,
