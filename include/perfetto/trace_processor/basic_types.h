@@ -93,8 +93,14 @@ enum class DropFtraceDataBefore {
   // trace, no data is dropped.
   // This option can be used in cases where R- traces are being considered and
   // |kTracingStart| cannot be used because the event was not present.
-  kAllDataSourcesStarted = 2,
+  kAllDataSourcesStarted = 2
 };
+
+// TODO: description
+// DropFtraceDataBefore
+// Make note that this might not do the right thing with multiple ftrace
+// instances in one trace. But nobody /really/ does that.
+enum class SoftDropFtraceDataBefore { kAllPerCpuStreamsValid = 0, kNoDrop = 1 };
 
 // Enum which encodes which timestamp source (if any) should be used to drop
 // track event data before this timestamp.
@@ -128,6 +134,10 @@ struct PERFETTO_EXPORT_COMPONENT Config {
   // the trace before that event. See the enum documentation for more details.
   DropFtraceDataBefore drop_ftrace_data_before =
       DropFtraceDataBefore::kTracingStarted;
+
+  // TODO
+  SoftDropFtraceDataBefore soft_drop_ftrace_data_before =
+      SoftDropFtraceDataBefore::kAllPerCpuStreamsValid;
 
   // Indicates the source of timestamp before which track events should be
   // dropped. See the enum documentation for more details.

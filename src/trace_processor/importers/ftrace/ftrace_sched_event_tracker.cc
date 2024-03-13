@@ -16,19 +16,16 @@
 
 #include "src/trace_processor/importers/ftrace/ftrace_sched_event_tracker.h"
 
-#include <math.h>
+#include <limits>
 
-#include "perfetto/ext/base/utils.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/event_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
-#include "src/trace_processor/importers/common/sched_event_tracker.h"
 #include "src/trace_processor/importers/common/sched_event_state.h"
-#include "src/trace_processor/importers/common/system_info_tracker.h"
+#include "src/trace_processor/importers/common/sched_event_tracker.h"
 #include "src/trace_processor/importers/common/thread_state_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
 #include "src/trace_processor/storage/stats.h"
-#include "src/trace_processor/types/task_state.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/types/variadic.h"
 
@@ -132,22 +129,29 @@ void FtraceSchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
                                                      int64_t prev_state,
                                                      uint32_t next_pid,
                                                      int32_t next_prio,
-                                                     StringId next_comm_id) {
+                                                     StringId next_comm_id,
+                                                     bool parse_only_into_raw) {
   if (!context_->sched_event_tracker->UpdateEventTrackerTimestamp(ts, 
       "sched_switch", stats::sched_switch_out_of_order)) {
     return;
   }
 
+  // TODO: side-effect (don't care for thread names?)
   UniqueTid next_utid = context_->process_tracker->UpdateThreadName(
       next_pid, next_comm_id, ThreadNamePriority::kFtrace);
 
   auto* pending_sched = sched_event_state_.GetPendingSchedInfoForCpu(cpu);
 
+  // TODO: this side-effect is desirable (building up the scheduling state out
+  // of compact_sched_switch parts), though trying to do it during soft-drop
+  // region is a bit subtle. Not convinced the below is correct yet.
+
   // If we're processing the first compact event for this cpu, don't start a
   // slice since we're missing the "prev_*" fields. The successive events will
   // create slices as normal, but the first per-cpu switch is effectively
   // discarded.
-  if (pending_sched->last_utid == std::numeric_limits<UniqueTid>::max()) {
+  if (parse_only_into_raw ||
+      pending_sched->last_utid == std::numeric_limits<UniqueTid>::max()) {
     context_->storage->IncrementStats(stats::compact_sched_switch_skipped);
 
     pending_sched->last_pid = next_pid;
@@ -166,7 +170,8 @@ void FtraceSchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
   if (prev_state_string_id == kNullStringId) {
     context_->storage->IncrementStats(stats::task_state_invalid);
   }
-  if (pending_slice_idx < std::numeric_limits<uint32_t>::max())
+  if (!parse_only_into_raw &&
+      pending_slice_idx < std::numeric_limits<uint32_t>::max())
     context_->sched_event_tracker->ClosePendingSlice(pending_slice_idx, ts,
         prev_state_string_id);
 
@@ -185,6 +190,12 @@ void FtraceSchedEventTracker::PushSchedSwitchCompact(uint32_t cpu,
 
   AddRawSchedSwitchEvent(cpu, ts, prev_utid, prev_pid, prev_comm_id, prev_prio,
       prev_state, next_pid, next_comm_id, next_prio);
+
+  // TODO: describe
+  if (PERFETTO_UNLIKELY(parse_only_into_raw)) {
+    return;
+  }
+
   auto new_slice_idx = context_->sched_event_tracker
                            ->AddStartSlice(cpu, ts, next_utid, next_prio);
 
@@ -207,7 +218,8 @@ void FtraceSchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
                                                      uint16_t target_cpu,
                                                      uint16_t prio,
                                                      StringId comm_id,
-                                                     uint16_t common_flags) {
+                                                     uint16_t common_flags,
+                                                     bool parse_only_into_raw) {
   if (!context_->sched_event_tracker->UpdateEventTrackerTimestamp(ts,
       "sched_waking", stats::sched_waking_out_of_order)) {
     return;
@@ -246,6 +258,11 @@ void FtraceSchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
     add_raw_arg(SW::kPidFieldNumber, Variadic::Integer(wakee_pid));
     add_raw_arg(SW::kPrioFieldNumber, Variadic::Integer(prio));
     add_raw_arg(SW::kTargetCpuFieldNumber, Variadic::Integer(target_cpu));
+  }
+
+  // TODO: describe
+  if (PERFETTO_UNLIKELY(parse_only_into_raw)) {
+    return;
   }
 
   // Add a waking entry to the ThreadState table.
