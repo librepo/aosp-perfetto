@@ -211,3 +211,20 @@ class StdlibSched(TestSuite):
         9,0,"[NULL]","[NULL]",99,"[NULL]","[NULL]"
         10,0,"[NULL]",0,99,"[NULL]","[NULL]"
         """))
+
+  def test_sched_thread_state_summary_for_interval(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        INCLUDE PERFETTO MODULE sched.time_in_state;
+
+        SELECT *
+        FROM sched_thread_state_summary_for_interval(71039311397, 10000000000, 44);
+        """,
+        out=Csv("""
+        "state","io_wait","cpu","blocked_function","dur"
+        "S","[NULL]","[NULL]","[NULL]",1404466083
+        "Running","[NULL]",2,"[NULL]",4655524
+        "D","[NULL]","[NULL]","[NULL]",563645
+        "R+","[NULL]","[NULL]","[NULL]",380156
+        """))
