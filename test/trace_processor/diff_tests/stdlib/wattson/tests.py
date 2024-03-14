@@ -19,15 +19,24 @@ from python.generators.diff_tests.testing import TestSuite
 
 
 class WattsonStdlib(TestSuite):
+  all_system_states_query = (
+      """
+      INCLUDE PERFETTO MODULE wattson.system_state;
+      SELECT * FROM wattson_system_states;
+       """
+  )
+
   def test_wattson_dsu_pmu(self):
     return DiffTestBlueprint(
         trace = DataPath('wattson_dsu_pmu.pb'),
-        query = (
-            """
-            INCLUDE PERFETTO MODULE wattson.system_state;
-            SELECT * FROM wattson_system_states;
-             """
-        ),
+        query = self.all_system_states_query,
         out = Path('wattson_dsu_pmu.out')
+    )
+
+  def test_wattson_suspend(self):
+    return DiffTestBlueprint(
+        trace = DataPath('wattson_eos_suspend.pb'),
+        query = self.all_system_states_query,
+        out = Path('wattson_eos_suspend.out')
     )
 
