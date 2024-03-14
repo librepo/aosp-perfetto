@@ -31,3 +31,15 @@ class WattsonStdlib(TestSuite):
         out = Path('wattson_dsu_pmu.out')
     )
 
+  def test_wattson_suspend(self):
+    return DiffTestBlueprint(
+        trace = DataPath('wattson_eos_suspend.pb'),
+        query = (
+            """
+            INCLUDE PERFETTO MODULE wattson.system_state;
+            SELECT * FROM wattson_system_states;
+             """
+        ),
+        out = Path('wattson_eos_suspend.out')
+    )
+
