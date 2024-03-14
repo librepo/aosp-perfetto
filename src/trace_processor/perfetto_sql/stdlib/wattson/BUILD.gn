@@ -15,5 +15,10 @@
 import("../../../../../gn/perfetto_sql.gni")
 
 perfetto_sql_source_set("wattson") {
-  sources = [ "system_state.sql" ]
+  sources = [
+    "cpu_cache.sql",
+    "cpu_freq.sql",
+    "cpu_idle.sql",
+    "system_state.sql",
+  ]
 }
