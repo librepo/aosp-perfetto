@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c93f53f_fb69b44d",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-14T16:50:49Z",
+      "side": 1,
+      "message": "done, also added a top-level comment saying input tracing is only for debuggable builds.",
+      "parentUuid": "1d0ce5a1_11c6b26e",
+      "range": {
+        "startLine": 28,
+        "startChar": 57,
+        "endLine": 28,
+        "endChar": 58
+      },
+      "revId": "a5617a8e7ffc25dec7b1f82d38e7d296bb657e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5c39edc2_9116fa47",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90194ee5_b197c6b8",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-14T16:50:49Z",
+      "side": 1,
+      "message": "unfortunately not. the reason this became so challenging is that an event can be (and usually is) sent to several apps at once. we will have to treat the system apps (e.g. launcher, sysUI) like any other app to avoid tracing more events than we intend to.\n\nI updated the documentation, so LMK if it\u0027s more clear now!",
+      "parentUuid": "5c39edc2_9116fa47",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "a5617a8e7ffc25dec7b1f82d38e7d296bb657e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bf48e3d2_f6a4f716",
         "filename": "protos/perfetto/config/android/android_input_event_config.proto",
         "patchSetId": 2
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-13T20:44:28Z",
       "side": 1,
       "message": "Uh okay I think I\u0027m not getting the difference between the two. can you give me an example? in my mind theere is only one package list to match against",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 100
+      },
+      "revId": "a5617a8e7ffc25dec7b1f82d38e7d296bb657e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96545a5e_1a3e3bbf",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-14T16:50:49Z",
+      "side": 1,
+      "message": "updated the docs",
+      "parentUuid": "bf48e3d2_f6a4f716",
       "range": {
         "startLine": 69,
         "startChar": 0,
