@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06caaf06_708aeec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-14T08:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa029d6_4aef8a8e",
+      "revId": "6303a71dd172677021cbaf3f679c80c322150d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "986aee9d_7fb3e728",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-03-13T19:13:45Z",
       "side": 1,
       "message": "nit: please point to the bug where this was discussed so future readers have all the context.",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 13
+      },
+      "revId": "6303a71dd172677021cbaf3f679c80c322150d04",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a692cb74_7651c82a",
+        "filename": "src/trace_processor/importers/syscalls/syscall_tracker.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-14T08:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986aee9d_7fb3e728",
       "range": {
         "startLine": 59,
         "startChar": 0,
