@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f59c1132_1f058b56",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-14T02:24:08Z",
+      "side": 1,
+      "message": "Camillo please have a look at the new v8 tables (stdlib/v8/jit.sql)\nAnna please have a look at the new stdlib additions\nLalit please take a look at the rest",
+      "revId": "d75e48e8bcf790ff1649e3131311d030d3449a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46863c5f_80d5efdb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-14T02:24:08Z",
+      "side": 1,
+      "message": "WS",
+      "range": {
+        "startLine": 204,
+        "startChar": 0,
+        "endLine": 204,
+        "endChar": 1
+      },
+      "revId": "d75e48e8bcf790ff1649e3131311d030d3449a1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
