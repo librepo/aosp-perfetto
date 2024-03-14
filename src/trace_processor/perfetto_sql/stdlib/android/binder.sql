@@ -151,7 +151,7 @@ SELECT
   server_ts,
   server_dur
 FROM binder_reply
-WHERE client_dur != -1 AND server_dur != -1 AND client_dur >= server_dur
+WHERE (client_dur >= server_dur OR client_dur = -1)
 GROUP BY
   process_name,
   thread_name,
