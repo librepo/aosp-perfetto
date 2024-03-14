@@ -96,18 +96,9 @@ WHERE cpu_counter_track.name = 'cpuidle';
 
 -- Adjust duration of active portion to be slightly longer to account for
 -- overhead cost of transitioning out of deep idle. This is done because the
--- device is active and consuming power for longer then the logs actually
--- report.
--- Adjust deep idle offset for CPU0.
-CREATE PERFETTO VIEW wattson_idle_0(
-  -- Idle state of CPU0.
-  idle_0 INT,
-  -- Timestamp of when the current idle state transitioned.
-  ts LONG,
-  -- Duration of the current idle state.
-  dur LONG
-)
-AS
+-- device is active and consumes power for longer than the logs actually report.
+CREATE PERFETTO FUNCTION _adjust_deep_idle(cpu_match INT, offset_ns INT)
+RETURNS TABLE(idle INT, ts LONG, dur LONG) AS
 WITH
   -- Attempt to modify idle duration if applicable.
   idle_mod AS (
@@ -118,8 +109,8 @@ WITH
         WHEN idle_prev = -1 AND idle = 1
           THEN
             CASE
-              WHEN ts_next - ts > CPU0_deep_idle_offset_ns
-                THEN ts + CPU0_deep_idle_offset_ns
+              WHEN ts_next - ts > $offset_ns
+                THEN ts + $offset_ns
               ELSE ts_next
               END
         ELSE ts
@@ -127,15 +118,35 @@ WITH
       ts_next,
       idle
     FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 0
+    WHERE cpu = $cpu_match
   )
 SELECT
-  idle AS idle_0,
+  -- Idle state of CPU.
+  idle,
+  -- Timestamp of when the current idle state transitioned.
   ts,
   lead(ts) OVER (ORDER by ts) - ts as dur
 FROM idle_mod
 WHERE ts != ts_next;
+
+-- adjust deep idle offset for CPU0
+CREATE PERFETTO VIEW wattson_idle_0(
+  -- Idle state of CPU0.
+  idle_0 INT,
+  -- Timestamp of when the current idle state transitioned.
+  ts LONG,
+  -- Duration of the current idle state.
+  dur LONG
+)
+AS
+SELECT
+  -- Idle state of CPU0.
+  idle as idle_0,
+  -- Timestamp of when the CPU0 idle state transitioned.
+  ts,
+  -- Duration of CPU0 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(0, CPU0_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU1
 CREATE PERFETTO VIEW wattson_idle_1(
@@ -147,34 +158,14 @@ CREATE PERFETTO VIEW wattson_idle_1(
   dur LONG
 )
 AS
-WITH
-  -- Attempt to modify idle duration if applicable.
-  idle_mod AS (
-    SELECT
-      -- Adjusted ts if applicable, which makes the current deep idle state
-      -- slightly shorter.
-      CASE
-        WHEN idle_prev = -1 AND idle = 1
-          THEN
-            CASE
-              WHEN ts_next - ts > CPU1_deep_idle_offset_ns
-                THEN ts + CPU1_deep_idle_offset_ns
-              ELSE ts_next
-              END
-        ELSE ts
-        END ts,
-      ts_next,
-      idle
-    FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 1
-  )
 SELECT
-  idle AS idle_1,
+  -- Idle state of CPU1.
+  idle as idle_1,
+  -- Timestamp of when the CPU1 idle state transitioned.
   ts,
-  lead(ts) OVER (ORDER by ts) - ts as dur
-FROM idle_mod
-WHERE ts != ts_next;
+  -- Duration of CPU1 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(1, CPU1_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU2
 CREATE PERFETTO VIEW wattson_idle_2(
@@ -186,34 +177,14 @@ CREATE PERFETTO VIEW wattson_idle_2(
   dur LONG
 )
 AS
-WITH
-  -- Attempt to modify idle duration if applicable.
-  idle_mod AS (
-    SELECT
-      -- Adjusted ts if applicable, which makes the current deep idle state
-      -- slightly shorter.
-      CASE
-        WHEN idle_prev = -1 AND idle = 1
-          THEN
-            CASE
-              WHEN ts_next - ts > CPU2_deep_idle_offset_ns
-                THEN ts + CPU2_deep_idle_offset_ns
-              ELSE ts_next
-              END
-        ELSE ts
-        END ts,
-      ts_next,
-      idle
-    FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 2
-  )
 SELECT
-  idle AS idle_2,
+  -- Idle state of CPU2.
+  idle as idle_2,
+  -- Timestamp of when the CPU2 idle state transitioned.
   ts,
-  lead(ts) OVER (ORDER by ts) - ts as dur
-FROM idle_mod
-WHERE ts != ts_next;
+  -- Duration of CPU2 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(2, CPU2_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU3
 CREATE PERFETTO VIEW wattson_idle_3(
@@ -225,34 +196,14 @@ CREATE PERFETTO VIEW wattson_idle_3(
   dur LONG
 )
 AS
-WITH
-  -- Attempt to modify idle duration if applicable.
-  idle_mod AS (
-    SELECT
-      -- Adjusted ts if applicable, which makes the current deep idle state
-      -- slightly shorter.
-      CASE
-        WHEN idle_prev = -1 AND idle = 1
-          THEN
-            CASE
-              WHEN ts_next - ts > CPU3_deep_idle_offset_ns
-                THEN ts + CPU3_deep_idle_offset_ns
-              ELSE ts_next
-              END
-        ELSE ts
-        END ts,
-      ts_next,
-      idle
-    FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 3
-  )
 SELECT
-  idle AS idle_3,
+  -- Idle state of CPU3.
+  idle as idle_3,
+  -- Timestamp of when the CPU3 idle state transitioned.
   ts,
-  lead(ts) OVER (ORDER by ts) - ts as dur
-FROM idle_mod
-WHERE ts != ts_next;
+  -- Duration of CPU3 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(3, CPU3_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU4
 CREATE PERFETTO VIEW wattson_idle_4(
@@ -264,34 +215,14 @@ CREATE PERFETTO VIEW wattson_idle_4(
   dur LONG
 )
 AS
-WITH
-  -- Attempt to modify idle duration if applicable.
-  idle_mod AS (
-    SELECT
-      -- Adjusted ts if applicable, which makes the current deep idle state
-      -- slightly shorter.
-      CASE
-        WHEN idle_prev = -1 AND idle = 1
-          THEN
-            CASE
-              WHEN ts_next - ts > CPU4_deep_idle_offset_ns
-                THEN ts + CPU4_deep_idle_offset_ns
-              ELSE ts_next
-              END
-        ELSE ts
-        END ts,
-      ts_next,
-      idle
-    FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 4
-  )
 SELECT
-  idle AS idle_4,
+  -- Idle state of CPU4.
+  idle as idle_4,
+  -- Timestamp of when the CPU4 idle state transitioned.
   ts,
-  lead(ts) OVER (ORDER by ts) - ts as dur
-FROM idle_mod
-WHERE ts != ts_next;
+  -- Duration of CPU4 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(4, CPU4_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU5
 CREATE PERFETTO VIEW wattson_idle_5(
@@ -303,34 +234,14 @@ CREATE PERFETTO VIEW wattson_idle_5(
   dur LONG
 )
 AS
-WITH
-  -- Attempt to modify idle duration if applicable.
-  idle_mod AS (
-    SELECT
-      -- Adjusted ts if applicable, which makes the current deep idle state
-      -- slightly shorter.
-      CASE
-        WHEN idle_prev = -1 AND idle = 1
-          THEN
-            CASE
-              WHEN ts_next - ts > CPU5_deep_idle_offset_ns
-                THEN ts + CPU5_deep_idle_offset_ns
-              ELSE ts_next
-              END
-        ELSE ts
-        END ts,
-      ts_next,
-      idle
-    FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 5
-  )
 SELECT
-  idle AS idle_5,
+  -- Idle state of CPU5.
+  idle as idle_5,
+  -- Timestamp of when the CPU5 idle state transitioned.
   ts,
-  lead(ts) OVER (ORDER by ts) - ts as dur
-FROM idle_mod
-WHERE ts != ts_next;
+  -- Duration of CPU5 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(5, CPU5_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU6
 CREATE PERFETTO VIEW wattson_idle_6(
@@ -342,34 +253,14 @@ CREATE PERFETTO VIEW wattson_idle_6(
   dur LONG
 )
 AS
-WITH
-  -- Attempt to modify idle duration if applicable.
-  idle_mod AS (
-    SELECT
-      -- Adjusted ts if applicable, which makes the current deep idle state
-      -- slightly shorter.
-      CASE
-        WHEN idle_prev = -1 AND idle = 1
-          THEN
-            CASE
-              WHEN ts_next - ts > CPU6_deep_idle_offset_ns
-                THEN ts + CPU6_deep_idle_offset_ns
-              ELSE ts_next
-              END
-        ELSE ts
-        END ts,
-      ts_next,
-      idle
-    FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 6
-  )
 SELECT
-  idle AS idle_6,
+  -- Idle state of CPU6.
+  idle as idle_6,
+  -- Timestamp of when the CPU6 idle state transitioned.
   ts,
-  lead(ts) OVER (ORDER by ts) - ts as dur
-FROM idle_mod
-WHERE ts != ts_next;
+  -- Duration of CPU6 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(6, CPU6_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU7
 CREATE PERFETTO VIEW wattson_idle_7(
@@ -381,34 +272,14 @@ CREATE PERFETTO VIEW wattson_idle_7(
   dur LONG
 )
 AS
-WITH
-  -- Attempt to modify idle duration if applicable.
-  idle_mod AS (
-    SELECT
-      -- Adjusted ts if applicable, which makes the current deep idle state
-      -- slightly shorter.
-      CASE
-        WHEN idle_prev = -1 AND idle = 1
-          THEN
-            CASE
-              WHEN ts_next - ts > CPU7_deep_idle_offset_ns
-                THEN ts + CPU7_deep_idle_offset_ns
-              ELSE ts_next
-              END
-        ELSE ts
-        END ts,
-      ts_next,
-      idle
-    FROM wattson_idle_states
-    CROSS JOIN wattson_device_specific_values
-    WHERE cpu = 7
-  )
 SELECT
-  idle AS idle_7,
+  -- Idle state of CPU7.
+  idle as idle_7,
+  -- Timestamp of when the CPU7 idle state transitioned.
   ts,
-  lead(ts) OVER (ORDER by ts) - ts as dur
-FROM idle_mod
-WHERE ts != ts_next;
+  -- Duration of CPU7 current idle state.
+  dur
+FROM wattson_device_specific_values, _adjust_deep_idle(7, CPU7_deep_idle_offset_ns);
 
 -- Frequency and frequency transition information of CPU0
 CREATE PERFETTO VIEW wattson_freq_0(
@@ -783,3 +654,4 @@ GROUP BY
   freq_0, idle_0, freq_1, idle_1, freq_2, idle_2, freq_3, idle_3, freq_4,
   idle_4, freq_5, idle_5, freq_6, idle_6, freq_7, idle_7, suspended
 ORDER BY duration DESC;
+
