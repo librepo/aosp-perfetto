@@ -22,6 +22,30 @@
       },
       "revId": "b2876c750b514c7fdc721b99af3019a3b614da4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed1cebd3_4659ae08",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/common/BUILD.gn",
+        "patchSetId": 16
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-14T17:06:50Z",
+      "side": 1,
+      "message": "Are you planning to have one for stack trace related tables? That one would be a good fit for this.",
+      "parentUuid": "5114e24a_4a0d31db",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 35
+      },
+      "revId": "b2876c750b514c7fdc721b99af3019a3b614da4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
