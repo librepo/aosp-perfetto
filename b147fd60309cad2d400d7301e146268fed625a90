@@ -16,6 +16,52 @@
       "message": "Blanket -2 so I get a chance to review this before it goes in.",
       "revId": "b147fd60309cad2d400d7301e146268fed625a90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37d7e486_8d94975a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-03-15T05:14:29Z",
+      "side": 1,
+      "message": "Wrap lines at 80 cols please.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 91
+      },
+      "revId": "b147fd60309cad2d400d7301e146268fed625a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68ad0e04_e90a20fc",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-03-15T05:14:29Z",
+      "side": 1,
+      "message": "There should be a way to convert this into a macro or template so we don\u0027t have to do very similar stuff for each CPU.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "b147fd60309cad2d400d7301e146268fed625a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
