@@ -16,6 +16,52 @@
       "message": "OK, I think this is the final RFC version. Just need to modify patch descriptions and add a difftest. Going to let the perfetto-ci bake a UI build to show off.",
       "revId": "fed0c38316afebd34139f12394533b19d39d3524",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6bb5b27_9a79287a",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-15T17:31:31Z",
+      "side": 1,
+      "message": "nit: please add a comment.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 13
+      },
+      "revId": "fed0c38316afebd34139f12394533b19d39d3524",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf11987_9abbd2a5",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-15T17:31:31Z",
+      "side": 1,
+      "message": "nit: a comment here would be good.",
+      "range": {
+        "startLine": 659,
+        "startChar": 0,
+        "endLine": 662,
+        "endChar": 5
+      },
+      "revId": "fed0c38316afebd34139f12394533b19d39d3524",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
