@@ -64,6 +64,7 @@ export interface TraceProcessorConfig {
   cropTrackEvents: boolean;
   ingestFtraceInRawTable: boolean;
   analyzeTraceProtoContent: boolean;
+  ftraceDropUntilAllCpusValid : boolean;
 }
 
 // Abstract interface of a trace proccessor.
@@ -262,7 +263,8 @@ export abstract class Engine {
   // TraceProcessor instance, so it should be called before passing any trace
   // data.
   resetTraceProcessor(
-    {cropTrackEvents, ingestFtraceInRawTable, analyzeTraceProtoContent}:
+    {cropTrackEvents, ingestFtraceInRawTable,
+      analyzeTraceProtoContent, ftraceDropUntilAllCpusValid}:
           TraceProcessorConfig): Promise<void> {
     const asyncRes = defer<void>();
     this.pendingResetTraceProcessors.push(asyncRes);
@@ -275,6 +277,7 @@ export abstract class Engine {
       ResetTraceProcessorArgs.DropTrackEventDataBefore.NO_DROP;
     args.ingestFtraceInRawTable = ingestFtraceInRawTable;
     args.analyzeTraceProtoContent = analyzeTraceProtoContent;
+    args.ftraceDropUntilAllCpusValid = ftraceDropUntilAllCpusValid;
     this.rpcSendRequest(rpc);
     return asyncRes;
   }
