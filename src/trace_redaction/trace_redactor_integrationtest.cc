@@ -24,10 +24,13 @@
 #include "src/base/test/status_matchers.h"
 #include "src/base/test/tmp_dir_tree.h"
 #include "src/base/test/utils.h"
+#include "src/trace_redaction/build_timeline.h"
 #include "src/trace_redaction/find_package_uid.h"
+#include "src/trace_redaction/optimize_timeline.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
+#include "src/trace_redaction/scrub_process_trees.h"
 #include "src/trace_redaction/scrub_trace_packet.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redactor.h"
@@ -65,11 +68,20 @@ class TraceRedactorIntegrationTest : public testing::Test {
     // Add every primitive to the redactor. This should mirror the production
     // configuration. This configuration may differ to help with verifying the
     // results.
+
+    // Add all collectors.
     redactor_.collectors()->emplace_back(new FindPackageUid());
+    redactor_.collectors()->emplace_back(new BuildTimeline());
+
+    // Add all builders.
     redactor_.builders()->emplace_back(new PopulateAllowlists());
+    redactor_.builders()->emplace_back(new OptimizeTimeline());
+
+    // Add all transforms.
     redactor_.transformers()->emplace_back(new PrunePackageList());
     redactor_.transformers()->emplace_back(new ScrubTracePacket());
     redactor_.transformers()->emplace_back(new ScrubFtraceEvents());
+    redactor_.transformers()->emplace_back(new ScrubProcessTrees());
 
     // Set the package name to "just some package name". If a specific package
     // name is needed, it should overwrite this value.
