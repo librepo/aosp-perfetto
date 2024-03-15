@@ -1,4 +1,4 @@
-# Ctopyright (C) 2019 The Android Open Source Project
+# Copyright (C) 2019 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -2573,7 +2573,7 @@ perfetto_filegroup(
         "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
         "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
         "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
-        "src/trace_processor/perfetto_sql/stdlib/wattson/default_attributes.sql",
+        "src/trace_processor/perfetto_sql/stdlib/wattson/device_name.sql",
         "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
     ],
 )
@@ -2907,17 +2907,6 @@ perfetto_filegroup(
         "src/trace_processor/util/streaming_line_reader.h",
         "src/trace_processor/util/zip_reader.cc",
         "src/trace_processor/util/zip_reader.h",
-    ],
-)
-
-# GN target: //src/trace_processor/perfetto_sql/stdlib/wattson:wattson
-perfetto_filegroup(
-    name = "src_trace_processor_perfetto_sql_stdlib_wattson_wattson",
-    srcs = [
-        "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_cache.sql",
-        "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
-        "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
-        "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
     ],
 )
 
