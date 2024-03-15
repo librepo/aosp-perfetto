@@ -19,7 +19,6 @@
 
 #include "protos/perfetto/trace/chrome/v8.pbzero.h"
 #include "protos/perfetto/trace/interned_data/interned_data.pbzero.h"
-#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/string_encoding_utils.h"
 #include "src/trace_processor/importers/proto/v8_tracker.h"
@@ -157,10 +156,10 @@ std::optional<StringId> V8SequenceState::GetOrInsertJsFunctionName(
         base::StringView(ConvertLatin1ToUtf8(function_name.latin1())));
   } else if (function_name.has_utf16_le()) {
     id = storage.InternString(
-        base::StringView(ConvertUtf16LeToUtf8(function_name.latin1())));
+        base::StringView(ConvertUtf16LeToUtf8(function_name.utf16_le())));
   } else if (function_name.has_utf16_be()) {
     id = storage.InternString(
-        base::StringView(ConvertUtf16BeToUtf8(function_name.latin1())));
+        base::StringView(ConvertUtf16BeToUtf8(function_name.utf16_be())));
   } else {
     id = storage.InternString("");
   }
