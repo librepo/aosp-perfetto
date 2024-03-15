@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c03eaf6b_3213a5a0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-15T15:36:31Z",
+      "side": 1,
+      "message": "I have everything at 100chars as per Google SQL style guidelines.\n\nhttps://g3doc.corp.google.com/company/teams/sql-readability/style_guide.md?cl\u003dhead#line-length",
+      "parentUuid": "37d7e486_8d94975a",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 91
+      },
+      "revId": "b147fd60309cad2d400d7301e146268fed625a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad0e04_e90a20fc",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
         "patchSetId": 1
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-15T05:14:29Z",
       "side": 1,
       "message": "There should be a way to convert this into a macro or template so we don\u0027t have to do very similar stuff for each CPU.",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "b147fd60309cad2d400d7301e146268fed625a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c146aef_c152ff6f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-15T15:36:31Z",
+      "side": 1,
+      "message": "This deep idle offset calculation is moved to a function in a subsequent patch (aosp/3003548).",
+      "parentUuid": "68ad0e04_e90a20fc",
       "range": {
         "startLine": 111,
         "startChar": 0,
