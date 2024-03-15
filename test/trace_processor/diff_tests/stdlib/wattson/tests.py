@@ -203,3 +203,16 @@ class WattsonStdlib(TestSuite):
             370072295386,8081706,930000,930000,930000,930000,400000,400000,500000,500000
             370072293433,1953,930000,930000,930000,1098000,400000,400000,500000,500000
             """))
+
+  # Test that the device name can be extracted from the trace's metadata.
+  def test_wattson_device_name(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_eos_suspend.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.device_name;
+            select device from wattson_device
+            """),
+        out=Csv("""
+            "device"
+            "eos"
+            """))
