@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01113226_b69bd7ea",
+        "filename": "protos/perfetto/config/android/android_input_event_config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1407716
+      },
+      "writtenOn": "2024-03-15T15:37:02Z",
+      "side": 1,
+      "message": "Resolving comment for submission, but happy to make additional changes to docs!",
+      "parentUuid": "90194ee5_b197c6b8",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 66,
+        "endChar": 47
+      },
+      "revId": "a5617a8e7ffc25dec7b1f82d38e7d296bb657e7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf48e3d2_f6a4f716",
