@@ -14,7 +14,10 @@
 -- limitations under the License.
 
 -- Extract device name based on metadata from trace
-CREATE PERFETTO VIEW wattson_device
+CREATE PERFETTO VIEW wattson_device(
+  -- Device name extracted from metadata of trace.
+  device STRING
+)
 AS
 WITH
   -- Gets substring after first slash;

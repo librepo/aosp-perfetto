@@ -38,18 +38,24 @@ class WattsonStdlib(TestSuite):
 
   def test_wattson_device_name(self):
     return DiffTestBlueprint(
-        trace = DataPath('wattson_eos_suspend.pb'),
-        query = (
-            """
+        trace=DataPath('wattson_eos_suspend.pb'),
+        query=("""
             INCLUDE PERFETTO MODULE wattson.device_name;
             select device from wattson_device
-            """
-        ),
-        out = Csv(
-            """
+            """),
+        out=Csv("""
             "device"
             "eos"
-            """
-        )
-    )
+            """))
 
+  def test_wattson_device_name(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_eos_suspend.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.device_name;
+            select device from wattson_device
+            """),
+        out=Csv("""
+            "device"
+            "eos"
+            """))
