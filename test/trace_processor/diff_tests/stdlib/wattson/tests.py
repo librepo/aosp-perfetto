@@ -13,7 +13,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from python.generators.diff_tests.testing import Path, DataPath
+from python.generators.diff_tests.testing import Csv, Path, DataPath
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 
@@ -40,3 +40,19 @@ class WattsonStdlib(TestSuite):
         out = Path('wattson_eos_suspend.out')
     )
 
+  def test_wattson_device_name(self):
+    return DiffTestBlueprint(
+        trace = DataPath('wattson_eos_suspend.pb'),
+        query = (
+            """
+            INCLUDE PERFETTO MODULE wattson.device_name;
+            select device from wattson_device
+            """
+        ),
+        out = Csv(
+            """
+            "device"
+            "eos"
+            """
+        )
+    )

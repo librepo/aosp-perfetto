@@ -19,6 +19,7 @@ perfetto_sql_source_set("wattson") {
     "cpu_cache.sql",
     "cpu_freq.sql",
     "cpu_idle.sql",
+    "device_name.sql",
     "system_state.sql"
   ]
 }
