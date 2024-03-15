@@ -52,7 +52,7 @@ class JitTracker : public Destructible {
                            AddressRange range);
 
  private:
-  explicit JitTracker(TraceProcessorContext* context) : context_(context) {}
+  explicit JitTracker(TraceProcessorContext* context);
 
   FrameId InternUnknownFrame(MappingId mapping_id, uint64_t rel_pc);
 
