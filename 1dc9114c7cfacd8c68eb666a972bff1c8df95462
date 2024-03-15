@@ -66,6 +66,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e98730f1_78aa0f63",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-15T01:49:24Z",
+      "side": 1,
+      "message": "This is idle state of the cpu, whereas you\u0027re probably after `OldThreadState` as an analog of `sched_switch.prev_state`, which states whether the switching-out thread is going to sleep / blocked / interrupted but still wanting to run / etc.",
+      "range": {
+        "startLine": 83,
+        "startChar": 51,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "093d893f_6363748c",
+        "filename": "src/trace_processor/importers/etw/etw_parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-15T01:49:24Z",
+      "side": 1,
+      "message": "nit: you\u0027ll have an easier time cleaning up headers if you install `clangd` (works well in vscode). You can generate the compile db for it via (using out/lcrc as an example gn output dir):\n`ninja -C out/lcrc -t compdb cxx cc \u003e compile_commands.json`",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 62
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cc7934e1_b7fa02f0",
         "filename": "src/trace_processor/importers/etw/etw_parser.h",
         "patchSetId": 9
@@ -82,6 +128,75 @@
         "startChar": 7,
         "endLine": 43,
         "endChar": 19
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e695056_9d2ed234",
+        "filename": "src/trace_processor/importers/etw/etw_sched_event_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-15T01:49:24Z",
+      "side": 1,
+      "message": "Without trying to sound mean: this entire class seems copypasted without a purpose.\n\nWhat I\u0027d expect the etw parser to do is to decode the cswitch/readythread events, and then fill:\n* per-cpu scheduling state via `SchedEventTracker`\n* per-thread state via `ThreadStateTracker`\n\nThere is no need to copypaste a PushSchedSwitch implementation in between, just replicate the necessary bits directly in `EtwParser` and delete this class imo.",
+      "range": {
+        "startLine": 44,
+        "startChar": 5,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e72aa9dc_96d21813",
+        "filename": "src/trace_processor/importers/etw/etw_sched_event_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-15T01:49:24Z",
+      "side": 1,
+      "message": "See GetOrCreateThread() in process_tracker instead.",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 62
+      },
+      "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85eec9bb_3e5909d8",
+        "filename": "src/trace_processor/importers/etw/etw_sched_event_tracker.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-15T01:49:24Z",
+      "side": 1,
+      "message": "This doesn\u0027t make sense in the context of Etw, you\u0027re trying to interpret the passed-in value a Linux-specific flag. You\u0027ll need a separate mapping of etw switch-out states to switch-out state strings.",
+      "range": {
+        "startLine": 65,
+        "startChar": 37,
+        "endLine": 65,
+        "endChar": 56
       },
       "revId": "1dc9114c7cfacd8c68eb666a972bff1c8df95462",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
