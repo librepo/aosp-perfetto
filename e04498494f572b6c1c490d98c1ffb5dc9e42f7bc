@@ -22,6 +22,30 @@
       },
       "revId": "e04498494f572b6c1c490d98c1ffb5dc9e42f7bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0772e6db_5d268c30",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-16T16:02:19Z",
+      "side": 1,
+      "message": "This is on purpose. The first bundle from each buffer for a freshly-reset ftrace instance contains \"all data\". In other words, trace_processor will interpret this as \"everything in the bundle is valid going back to ts\u003d0\" for the purposes of finding per-cpu buffer imbalance. Think of tracebox + a single DISCARD trace, none of the events need to be \"soft dropped\".\n\nWe could try to choose a different initial timestamp (e.g. something from the first ring buffer page, or when the ftrace was toggled on), but I can\u0027t think of how it\u0027d be more useful than ts\u003d0.\n\nP.S. I\u0027m neither worried or trying to solve the inatomicity of enabling per-cpu buffers when \"$tracefs/tracing_on\" is toggled here.",
+      "parentUuid": "643e644f_8683440e",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 62
+      },
+      "revId": "e04498494f572b6c1c490d98c1ffb5dc9e42f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
