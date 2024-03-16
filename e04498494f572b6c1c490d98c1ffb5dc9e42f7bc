@@ -46,6 +46,30 @@
       },
       "revId": "e04498494f572b6c1c490d98c1ffb5dc9e42f7bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39057a15_8a1ffbe6",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-16T16:51:40Z",
+      "side": 1,
+      "message": "In that case, can we maybe add a comment here saying that having zero as a timestamp can intentionally happen and is normal. I can see us being confused by this in the future.",
+      "parentUuid": "0772e6db_5d268c30",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 62
+      },
+      "revId": "e04498494f572b6c1c490d98c1ffb5dc9e42f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
