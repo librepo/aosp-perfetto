@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21a97150_fd2bc324",
+        "filename": "src/trace_processor/importers/proto/v8_module.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "I believe standard if branching would be nicer here. So sth like\n```\nif (code.has_tid()){\n  return context_-\u003eprocess_tracker-\u003eUpdateThread(tid, *pid);\n}\n\nif (auto tid \u003d GetDefaultTid(generation); tid){\n  return context_-\u003eprocess_tracker-\u003eUpdateThread(tid, *pid);\n}\n\nreturn std::nullopt.\n```",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 3
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7051f998_19f2d368",
+        "filename": "src/trace_processor/importers/proto/v8_sequence_state.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "I don\u0027t know nothing about it, but won\u0027t it crash if there is no utf16_le?",
+      "range": {
+        "startLine": 154,
+        "startChar": 20,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9511407b_a3dc50bd",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "Should this branch be ever encoundered? If not please PERFETTO_FATAL. Here and below",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ec72ceb_b7d5711e",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "Can\u0027t you access the proto as V8JsCode::Tier::MIN? If you can please change to this, here and below",
+      "range": {
+        "startLine": 112,
+        "startChar": 29,
+        "endLine": 112,
+        "endChar": 46
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "070b2ab3_2356e2dd",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "Maybe you want to use `using` declaration for this",
+      "range": {
+        "startLine": 95,
+        "startChar": 2,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e878335_2284535e",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "Plase define structs just after `private`. Here and below",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 4
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94744e3b_96b322a4",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "Id of a parent Jit code? Maybe the name of the column should be changed to cover that it\u0027s the parent?",
+      "range": {
+        "startLine": 215,
+        "startChar": 18,
+        "endLine": 215,
+        "endChar": 34
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd49cc02_e80fd314",
+        "filename": "src/trace_processor/tables/v8_tables.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "Examples?",
+      "range": {
+        "startLine": 228,
+        "startChar": 34,
+        "endLine": 228,
+        "endChar": 42
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa6ce8e5_6eba535a",
+        "filename": "test/trace_processor/diff_tests/parser/chrome/tests_v8.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "This will fail now",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65fdad0c_9d1d3a2a",
+        "filename": "test/trace_processor/diff_tests/parser/chrome/tests_v8.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-16T12:18:40Z",
+      "side": 1,
+      "message": "You can format it nicely here\n```suggestion\n        out\u003dCsv(\"\"\"\n\"num_overlaps\"\n0\n\"\"\"),\n```",
+      "range": {
+        "startLine": 99,
+        "startChar": 16,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
