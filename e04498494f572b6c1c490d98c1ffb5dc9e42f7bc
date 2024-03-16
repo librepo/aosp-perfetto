@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643e644f_8683440e",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-16T14:35:37Z",
+      "side": 1,
+      "message": "nit: should we maybe not set this field if it\u0027s zero? Just to avoid confusing TP with zero timestamps.",
+      "range": {
+        "startLine": 320,
+        "startChar": 0,
+        "endLine": 321,
+        "endChar": 62
+      },
+      "revId": "e04498494f572b6c1c490d98c1ffb5dc9e42f7bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
