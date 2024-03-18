@@ -1,2 +1,8 @@
 # Replace block comments with line comments to appease eslint
 e56b1a91dcc4638262843eaead4347d7bf5a73b0
+
+# Format all files using eslint
+4d8b358e3f04637582567d5d44d3de997b99695b
+
+# Format all files using prettier
+7e63f42d755ca255162f1f327126f90e34465581
