@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "febb05b38b9d25e6f6ce5bd7bbfce0cdad0ba0b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5016bfc2_0377b445",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-18T14:52:12Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "febb05b38b9d25e6f6ce5bd7bbfce0cdad0ba0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "665da90b_2462ff6e",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-18T14:52:12Z",
+      "side": 1,
+      "message": "I find `namespace` are a bit of a confusing Typescript feature:\n- they further complicate the module/import/export/default export/bundling story\n- it\u0027s not clear what js they compile into\n- the Multi-file namespaces cause a bunch of additional headaches\n\nI think we could get more or less the same effect by:\n- just having top level functions\n- updating importers to do:\n\n```\nimport * as BigintMath from \u0027./bigint_math\u0027;\n```\n\nrather than:\n\n```\nimport BigintMath from \u0027./bigint_math\u0027;\n```\n\nAlthough I appreciate that would be more churn across the codebase.\nEither way I leave it up to you.",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "febb05b38b9d25e6f6ce5bd7bbfce0cdad0ba0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
