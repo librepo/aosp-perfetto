@@ -12,9 +12,9 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
+INCLUDE PERFETTO MODULE wattson.arm_dsu;
 INCLUDE PERFETTO MODULE wattson.cpu_freq;
 INCLUDE PERFETTO MODULE wattson.cpu_idle;
-INCLUDE PERFETTO MODULE wattson.cpu_cache;
 
 -- Combines idle and freq tables with all CPUs in the system to create unique system states in time.
 CREATE VIRTUAL TABLE wattson_idle_and_freq
@@ -66,9 +66,9 @@ WITH
       -- Retain all previous columns.
       *,
       -- Number of DDR counts in this system state.
-      round(dur * ddr_rate_ghz, 0) AS ddr_count,
+      round(dur * ddr_count_per_ns, 0) AS ddr_count,
       -- Number of L3 counts in this system state.
-      round(dur * l3_rate_ghz, 0) AS l3_count
+      round(dur * l3_count_per_ns, 0) AS l3_count
     FROM wattson_idle_freq_ddr_l3
     WHERE has_idle_freq IS NOT NULL
   )
