@@ -13,6 +13,21 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+CREATE PERFETTO FUNCTION _get_rate(event STRING)
+RETURNS TABLE(ts LONG, dur LONG, count_per_ns INT)
+AS
+SELECT
+  -- Timestamp of an event section.
+  ts,
+  -- Duration of an event section.
+  lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts AS dur,
+  -- Rate of event accesses in a section (i.e. count / dur).
+  value / (lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts) AS count_per_ns
+FROM counter AS c
+INNER JOIN counter_track AS t
+  ON c.track_id = t.id
+WHERE t.name = $event;
+
 -- Convert the DDR count to rate so span_join won't overestimate.
 CREATE PERFETTO VIEW wattson_ddr_rate(
   -- Timestamp of a DDR section.
@@ -20,17 +35,16 @@ CREATE PERFETTO VIEW wattson_ddr_rate(
   -- Duration of a DDR section.
   dur LONG,
   -- Rate of DDR accesses in a section (i.e. count / dur).
-  ddr_rate_ghz INT
+  ddr_count_per_ns INT
 )
 AS
 SELECT
   ts,
-  lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts AS dur,
-  value / (lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts) AS ddr_rate_ghz
-FROM counter AS c
-INNER JOIN counter_track AS t
-  ON c.track_id = t.id
-WHERE t.name = "arm_dsu_0/bus_access/_cpu0";
+  -- Duration of a DDR section.
+  dur,
+  -- Rate of DDR accesses in a section (i.e. count / dur).
+  count_per_ns AS ddr_count_per_ns
+FROM _get_rate("arm_dsu_0/bus_access/_cpu0");
 
 -- Convert the L3 count to rate so span_join won't overestimate.
 CREATE PERFETTO VIEW wattson_l3_rate(
@@ -39,15 +53,14 @@ CREATE PERFETTO VIEW wattson_l3_rate(
   -- Duration of a L3 section.
   dur LONG,
   -- Rate of L3 accesses in a section (i.e. count / dur).
-  l3_rate_ghz INT
+  l3_count_per_ns INT
 )
 AS
 SELECT
   ts,
-  lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts AS dur,
-  value / (lead(ts) OVER (PARTITION BY track_id ORDER BY ts) - ts) AS l3_rate_ghz
-FROM counter AS c
-INNER JOIN counter_track AS t
-  ON c.track_id = t.id
-WHERE t.name = "arm_dsu_0/l3d_cache/_cpu0";
+  -- Duration of a L3 section.
+  dur,
+  -- Rate of L3 accesses in a section (i.e. count / dur).
+  count_per_ns AS l3_count_per_ns
+FROM _get_rate("arm_dsu_0/l3d_cache/_cpu0");
 
