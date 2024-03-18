@@ -167,3 +167,31 @@ CREATE VIRTUAL TABLE wattson_freq_01234567
 USING
   SPAN_OUTER_JOIN(wattson_freq_0123456, wattson_freq_7);
 
+-- Simple copy of table with all CPU frequencies so there is less replacement as new CPUs are added
+CREATE PERFETTO TABLE wattson_freq_all(
+  -- Timestamp of the current CPUs' state.
+  ts LONG,
+  -- Duration in nanoseconds of the current CPUs' state.
+  dur INT,
+  -- Frequency of CPU0.
+  freq_0 INT,
+  -- Frequency of CPU1.
+  freq_1 INT,
+  -- Frequency of CPU2.
+  freq_2 INT,
+  -- Frequency of CPU3.
+  freq_3 INT,
+  -- Frequency of CPU4.
+  freq_4 INT,
+  -- Frequency of CPU5.
+  freq_5 INT,
+  -- Frequency of CPU6.
+  freq_6 INT,
+  -- Frequency of CPU7.
+  freq_7 INT
+)
+AS
+SELECT
+  *
+FROM wattson_freq_01234567;
+
