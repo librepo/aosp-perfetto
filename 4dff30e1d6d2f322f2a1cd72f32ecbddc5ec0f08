@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc15c26a_c8082884",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-18T06:10:19Z",
+      "side": 1,
+      "message": "Lalit, would you please take a look? Thanks.",
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

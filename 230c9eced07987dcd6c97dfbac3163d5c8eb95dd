@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7705492c_f88212cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-18T06:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2058f900_41aeaaf3",
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f7e05dc_5088b0fa",
@@ -184,6 +202,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "887a0ae8_c9d5ca41",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-18T06:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4079e891_0a9b6f4d",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 52
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02b71e23_fdf0970b",
@@ -296,6 +338,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e081670_a433aa06",
+        "filename": "src/trace_processor/trace_processor_context.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-18T06:10:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "962ea093_4927f25f",
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6ac90c6a_7abbf512",
@@ -381,6 +441,30 @@
       "side": 1,
       "message": "Yup this is a lot closer to what I was thinking about thanks!",
       "parentUuid": "c9910309_282352fb",
+      "range": {
+        "startLine": 176,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 65
+      },
+      "revId": "230c9eced07987dcd6c97dfbac3163d5c8eb95dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e98340_fec4a550",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-18T06:10:19Z",
+      "side": 1,
+      "message": "This is moved to MultiMachineTraceManager (hope this is a better name for this purpose).",
+      "parentUuid": "43e9892b_5a50e7ca",
       "range": {
         "startLine": 176,
         "startChar": 0,

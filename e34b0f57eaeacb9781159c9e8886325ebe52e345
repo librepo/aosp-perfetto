@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65a6a4e2_6e7d2542",
+        "filename": "src/trace_processor/trace_processor_storage_impl.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-18T06:10:19Z",
+      "side": 1,
+      "message": "Contexts for remote machines are freed (unlike some data members are reserved like in the default instance). We can revisit this later if we need it for remote machines (e.g. serialize the data tables).",
+      "parentUuid": "047881eb_67c1aa79",
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10525459_b4466e91",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-02-07T14:24:12Z",
       "side": 1,
       "message": "We should share this logic with the existing code which fills in the context.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "e34b0f57eaeacb9781159c9e8886325ebe52e345",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51e1ecc9_d6c2fb2f",
+        "filename": "src/trace_processor/types/machine_tracker.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-18T06:10:19Z",
+      "side": 1,
+      "message": "context initialization is moved to TraceProcessorContext::Init() that can be used to init the default one and the remote machine ones.",
+      "parentUuid": "10525459_b4466e91",
       "range": {
         "startLine": 66,
         "startChar": 0,
