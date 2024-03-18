@@ -30,7 +30,8 @@ export class SimpleCounterTrack extends BaseCounterTrack {
   constructor(
     engine: EngineProxy,
     ctx: TrackContext,
-    config: SimpleCounterTrackConfig) {
+    config: SimpleCounterTrackConfig,
+  ) {
     super({
       engine,
       trackKey: ctx.trackKey,
@@ -47,9 +48,7 @@ export class SimpleCounterTrack extends BaseCounterTrack {
   }
 
   getTrackShellButtons(): m.Children {
-    return [
-      this.getCounterContextMenu(),
-    ];
+    return [this.getCounterContextMenu()];
   }
 
   getSqlSource(): string {

@@ -22,11 +22,7 @@ import {duration, time, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
 import {TrackData} from '../../common/track_data';
-import {
-  NUM_NULL,
-  STR_NULL,
-  TimelineFetcher,
-} from '../../common/track_helper';
+import {NUM_NULL, STR_NULL, TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
 import {CounterDetailsPanel} from '../../frontend/counter_panel';
 import {globals} from '../../frontend/globals';
@@ -54,7 +50,10 @@ export const COUNTER_TRACK_KIND = 'CounterTrack';
 
 // TODO(hjd): Convert to enum.
 export type CounterScaleOptions =
-    'ZERO_BASED'|'MIN_MAX'|'DELTA_FROM_PREVIOUS'|'RATE';
+  | 'ZERO_BASED'
+  | 'MIN_MAX'
+  | 'DELTA_FROM_PREVIOUS'
+  | 'RATE';
 
 export interface Data extends TrackData {
   maximumValue: number;
@@ -93,16 +92,16 @@ const COUNTER_REGEX: [RegExp, CounterScaleOptions][] = [
   // Power counters make more sense in rate mode since you're typically
   // interested in the slope of the graph rather than the absolute
   // value.
-  [new RegExp('^power\..*$'), 'RATE'],
+  [new RegExp('^power..*$'), 'RATE'],
   // Same for cumulative PSI stall time counters, e.g., psi.cpu.some.
-  [new RegExp('^psi\..*$'), 'RATE'],
+  [new RegExp('^psi..*$'), 'RATE'],
   // Same for network counters.
   [NETWORK_TRACK_REGEX, 'RATE'],
   // Entity residency
   [ENTITY_RESIDENCY_REGEX, 'RATE'],
 ];
 
-function getCounterScale(name: string): CounterScaleOptions|undefined {
+function getCounterScale(name: string): CounterScaleOptions | undefined {
   for (const [re, scale] of COUNTER_REGEX) {
     if (name.match(re)) {
       return scale;
@@ -143,7 +142,10 @@ export class CounterTrack implements Track {
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
 
   constructor(
-    ctx: TrackContext, private config: Config, private engine: EngineProxy) {
+    ctx: TrackContext,
+    private config: Config,
+    private engine: EngineProxy,
+  ) {
     this.trackKey = ctx.trackKey;
     this.store = ctx.mountStore<CounterTrackState>((init: unknown) => {
       if (isCounterState(init)) {
@@ -218,16 +220,23 @@ export class CounterTrack implements Track {
         ifnull(max(delta), 0) as maxDelta,
         ifnull(min(delta), 0) as minDelta
       from ${this.tableName('counter_view')}`);
-    const row = queryRes.firstRow(
-      {maxValue: NUM, minValue: NUM, maxDelta: NUM, minDelta: NUM});
+    const row = queryRes.firstRow({
+      maxValue: NUM,
+      minValue: NUM,
+      maxDelta: NUM,
+      minDelta: NUM,
+    });
     this.maximumValueSeen = row.maxValue;
     this.minimumValueSeen = row.minValue;
     this.maximumDeltaSeen = row.maxDelta;
     this.minimumDeltaSeen = row.minDelta;
   }
 
-  async onBoundsChange(start: time, end: time, resolution: duration):
-      Promise<Data> {
+  async onBoundsChange(
+    start: time,
+    end: time,
+    resolution: duration,
+  ): Promise<Data> {
     const queryRes = await this.engine.query(`
       select
         (ts + ${resolution / 2n}) / ${resolution} * ${resolution} as tsq,
@@ -265,19 +274,19 @@ export class CounterTrack implements Track {
     };
 
     const it = queryRes.iter({
-      'tsq': LONG,
-      'lastId': NUM,
-      'minValue': NUM,
-      'maxValue': NUM,
-      'lastValue': NUM,
-      'totalDelta': NUM,
+      tsq: LONG,
+      lastId: NUM,
+      minValue: NUM,
+      maxValue: NUM,
+      lastValue: NUM,
+      totalDelta: NUM,
     });
     let lastValue = 0;
     let lastTs = 0n;
     for (let row = 0; it.valid(); it.next(), row++) {
       const ts = Time.fromRaw(it.tsq);
       const value = it.lastValue;
-      const rate = (value - lastValue) / (Time.toSeconds(Time.sub(ts, lastTs)));
+      const rate = (value - lastValue) / Time.toSeconds(Time.sub(ts, lastTs));
       lastTs = ts;
       lastValue = value;
 
@@ -314,9 +323,9 @@ export class CounterTrack implements Track {
   }
 
   private mousePos = {x: 0, y: 0};
-  private hoveredValue: number|undefined = undefined;
-  private hoveredTs: time|undefined = undefined;
-  private hoveredTsEnd: time|undefined = undefined;
+  private hoveredValue: number | undefined = undefined;
+  private hoveredTs: time | undefined = undefined;
+  private hoveredTsEnd: time | undefined = undefined;
 
   getHeight() {
     return MARGIN_TOP + RECT_HEIGHT;
@@ -324,7 +333,7 @@ export class CounterTrack implements Track {
 
   getTrackShellButtons(): m.Children {
     const currentScale = this.store.state.scale;
-    const scales: {name: CounterScaleOptions, humanName: string}[] = [
+    const scales: {name: CounterScaleOptions; humanName: string}[] = [
       {name: 'ZERO_BASED', humanName: 'Zero based'},
       {name: 'MIN_MAX', humanName: 'Min/Max'},
       {name: 'DELTA_FROM_PREVIOUS', humanName: 'Delta'},
@@ -353,9 +362,7 @@ export class CounterTrack implements Track {
 
   render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
-    const {
-      visibleTimeScale: timeScale,
-    } = globals.timeline;
+    const {visibleTimeScale: timeScale} = globals.timeline;
     const data = this.fetcher.data;
 
     // Can't possibly draw anything.
@@ -439,8 +446,11 @@ export class CounterTrack implements Track {
       return Math.floor(timeScale.timeToPx(ts));
     };
     const calculateY = (value: number) => {
-      return MARGIN_TOP + RECT_HEIGHT -
-          Math.round(((value - yMin) / yRange) * RECT_HEIGHT);
+      return (
+        MARGIN_TOP +
+        RECT_HEIGHT -
+        Math.round(((value - yMin) / yRange) * RECT_HEIGHT)
+      );
     };
 
     ctx.beginPath();
@@ -500,11 +510,14 @@ export class CounterTrack implements Track {
       ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
       const xStart = Math.floor(timeScale.timeToPx(this.hoveredTs));
-      const xEnd = this.hoveredTsEnd === undefined ?
-        endPx :
-        Math.floor(timeScale.timeToPx(this.hoveredTsEnd));
-      const y = MARGIN_TOP + RECT_HEIGHT -
-          Math.round(((this.hoveredValue - yMin) / yRange) * RECT_HEIGHT);
+      const xEnd =
+        this.hoveredTsEnd === undefined
+          ? endPx
+          : Math.floor(timeScale.timeToPx(this.hoveredTsEnd));
+      const y =
+        MARGIN_TOP +
+        RECT_HEIGHT -
+        Math.round(((this.hoveredValue - yMin) / yRange) * RECT_HEIGHT);
 
       // Highlight line.
       ctx.beginPath();
@@ -517,7 +530,12 @@ export class CounterTrack implements Track {
       // Draw change marker.
       ctx.beginPath();
       ctx.arc(
-        xStart, y, 3 /* r*/, 0 /* start angle*/, 2 * Math.PI /* end angle*/);
+        xStart,
+        y,
+        3 /* r*/,
+        0 /* start angle*/,
+        2 * Math.PI /* end angle*/,
+      );
       ctx.fill();
       ctx.stroke();
 
@@ -555,10 +573,11 @@ export class CounterTrack implements Track {
       0,
       size.width,
       timeScale.timeToPx(data.start),
-      timeScale.timeToPx(data.end));
+      timeScale.timeToPx(data.end),
+    );
   }
 
-  onMouseMove(pos: {x: number, y: number}) {
+  onMouseMove(pos: {x: number; y: number}) {
     const data = this.fetcher.data;
     if (data === undefined) return;
     this.mousePos = pos;
@@ -575,9 +594,9 @@ export class CounterTrack implements Track {
 
     const [left, right] = searchSegment(data.timestamps, time.toTime());
     this.hoveredTs =
-        left === -1 ? undefined : Time.fromRaw(data.timestamps[left]);
+      left === -1 ? undefined : Time.fromRaw(data.timestamps[left]);
     this.hoveredTsEnd =
-        right === -1 ? undefined : Time.fromRaw(data.timestamps[right]);
+      right === -1 ? undefined : Time.fromRaw(data.timestamps[right]);
     this.hoveredValue = left === -1 ? undefined : values[left];
   }
 
@@ -597,12 +616,14 @@ export class CounterTrack implements Track {
     } else {
       const counterId = data.lastIds[left];
       if (counterId === -1) return true;
-      globals.makeSelection(Actions.selectCounter({
-        leftTs: Time.fromRaw(data.timestamps[left]),
-        rightTs: Time.fromRaw(right !== -1 ? data.timestamps[right] : -1n),
-        id: counterId,
-        trackKey: this.trackKey,
-      }));
+      globals.makeSelection(
+        Actions.selectCounter({
+          leftTs: Time.fromRaw(data.timestamps[left]),
+          rightTs: Time.fromRaw(right !== -1 ? data.timestamps[right] : -1n),
+          id: counterId,
+          trackKey: this.trackKey,
+        }),
+      );
       return true;
     }
   }
@@ -610,7 +631,8 @@ export class CounterTrack implements Track {
   async onDestroy(): Promise<void> {
     if (this.engine.isAlive) {
       await this.engine.query(
-        `DROP VIEW IF EXISTS ${this.tableName('counter_view')}`);
+        `DROP VIEW IF EXISTS ${this.tableName('counter_view')}`,
+      );
     }
     this.store.dispose();
   }
@@ -646,8 +668,11 @@ class CounterPlugin implements Plugin {
   private async addCounterTracks(ctx: PluginContextTrace) {
     const counters = await this.getCounterNames(ctx.engine);
     for (const {trackId, name} of counters) {
-      const config:
-          Config = {name, trackId, defaultScale: getCounterScale(name)};
+      const config: Config = {
+        name,
+        trackId,
+        defaultScale: getCounterScale(name),
+      };
       ctx.registerStaticTrack({
         uri: `perfetto.Counter#${trackId}`,
         displayName: name,
@@ -701,8 +726,9 @@ class CounterPlugin implements Plugin {
       inner join gpu_counter_track t on c.track_id = t.id
       where name = 'gpufreq';
     `);
-    const maximumValue =
-        maxGpuFreqResult.firstRow({maximumValue: NUM}).maximumValue;
+    const maximumValue = maxGpuFreqResult.firstRow({
+      maximumValue: NUM,
+    }).maximumValue;
 
     for (let gpu = 0; gpu < numGpus; gpu++) {
       // Only add a gpu freq track if we have
@@ -762,8 +788,10 @@ class CounterPlugin implements Plugin {
     this.addCpuCounterTracks(ctx, addCpuPerfCounterTracksSql);
   }
 
-  async addCpuCounterTracks(ctx: PluginContextTrace, sql: string):
-      Promise<void> {
+  async addCpuCounterTracks(
+    ctx: PluginContextTrace,
+    sql: string,
+  ): Promise<void> {
     const result = await ctx.engine.query(sql);
 
     const it = result.iter({

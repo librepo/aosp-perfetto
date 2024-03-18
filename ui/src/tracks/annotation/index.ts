@@ -18,11 +18,7 @@ import {
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
-import {
-  NUM,
-  NUM_NULL,
-  STR,
-} from '../../trace_processor/query_result';
+import {NUM, NUM_NULL, STR} from '../../trace_processor/query_result';
 import {ChromeSliceTrack, SLICE_TRACK_KIND} from '../chrome_slices/';
 import {
   Config as CounterTrackConfig,
@@ -63,15 +59,9 @@ class AnnotationPlugin implements Plugin {
         tags: {
           metric: true,
         },
-        trackFactory: (({trackKey}) => {
-          return new ChromeSliceTrack(
-            engine,
-            0,
-            trackKey,
-            id,
-            'annotation',
-          );
-        }),
+        trackFactory: ({trackKey}) => {
+          return new ChromeSliceTrack(engine, 0, trackKey, id, 'annotation');
+        },
       });
     }
   }
@@ -97,9 +87,9 @@ class AnnotationPlugin implements Plugin {
       const id = counterIt.id;
       const name = counterIt.name;
       const minimumValue =
-          counterIt.minValue === null ? undefined : counterIt.minValue;
+        counterIt.minValue === null ? undefined : counterIt.minValue;
       const maximumValue =
-          counterIt.maxValue === null ? undefined : counterIt.maxValue;
+        counterIt.maxValue === null ? undefined : counterIt.maxValue;
 
       const config: CounterTrackConfig = {
         name,
