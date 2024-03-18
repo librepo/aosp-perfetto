@@ -19,7 +19,7 @@ INCLUDE PERFETTO MODULE wattson.cpu_idle;
 -- Combines idle and freq tables with all CPUs in the system to create unique system states in time.
 CREATE VIRTUAL TABLE wattson_idle_and_freq
 USING
-  SPAN_JOIN(wattson_freq_01234567, wattson_idle_01234567);
+  SPAN_JOIN(wattson_freq_all, wattson_idle_all);
 
 -- get suspend resume state as logged by ftrace.
 CREATE PERFETTO VIEW wattson_ftrace_suspend

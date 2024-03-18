@@ -210,3 +210,10 @@ CREATE VIRTUAL TABLE wattson_idle_01234567
 USING
   SPAN_OUTER_JOIN(wattson_idle_0123456, wattson_idle_7);
 
+-- Simple copy of table with all CPU idle states so there is less replacement as new CPUs are added
+CREATE PERFETTO TABLE wattson_idle_all
+AS
+SELECT
+  *
+FROM wattson_idle_01234567;
+
