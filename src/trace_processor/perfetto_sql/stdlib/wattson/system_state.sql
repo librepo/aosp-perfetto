@@ -48,7 +48,8 @@ DROP VIEW IF EXISTS wattson_idle_freq;
 CREATE PERFETTO VIEW wattson_idle_freq
 AS
 SELECT *, TRUE AS has_idle_freq
-FROM wattson_idle_freq_suspend;
+FROM wattson_idle_freq_suspend
+WHERE freq_0 GLOB '*[0-9]*';
 
 -- Combine system state so that it has idle, freq, and DDR info.
 DROP TABLE IF EXISTS wattson_idle_freq_ddr;
@@ -83,9 +84,9 @@ SELECT
   -- Duration spent in this system state.
   sum(dur) AS duration,
   -- Number of l3 accesses in this system state.
-  CAST(SUM(l3_count) as integer) AS l3_count,
+  IFNULL(CAST(SUM(l3_count) as integer), 0) AS l3_count,
   -- Number of DDR accesses in this system state.
-  CAST(SUM(ddr_count) as integer) AS ddr_count,
+  IFNULL(CAST(SUM(ddr_count) as integer), 0) AS ddr_count,
   -- Frequency of CPU0 in this system state.
   freq_0,
   -- Idle state of CPU0 in this system state.
@@ -121,6 +122,8 @@ SELECT
   -- Flag indicating if system state is suspended or resumed.
   IFNULL(suspended, 0) as suspended
 FROM precise_counts
+-- Needs to be at least 1us to reduce inconsequential rows.
+WHERE dur > 1000
 GROUP BY
   freq_0, idle_0, freq_1, idle_1, freq_2, idle_2, freq_3, idle_3, freq_4, idle_4, freq_5, idle_5,
   freq_6, idle_6, freq_7, idle_7, suspended
