@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f62a34c_ecd7c807",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-18T21:44:53Z",
+      "side": 1,
+      "message": "This is going to be a big code review (1700+ lines) and will likely have a lot of back-and-forth. Not only is there a lot of \"core code\" there a lot of tests. This CL contains the timeline. This needs to be fast and it needs to be without error because every form of redaction will use this to ask \"should I redact this\".\n\nLalit saw a earlier version of this, so hopefully the idea is not too new. But, if it is easier, I would suggest setting some time for us three - and other interested parties - to do an initial round of feedback via GVC. Let me know.",
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
