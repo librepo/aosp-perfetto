@@ -161,8 +161,11 @@ WITH
   )
 SELECT
   sum(dur) AS duration,
-  CAST(SUM(l3_count) as integer) AS l3_count,
-  CAST(SUM(ddr_count) as integer) AS ddr_count,
+  -- Number of l3 accesses in this system state.
+  IFNULL(CAST(SUM(l3_count) as integer), 0) AS l3_count,
+  -- Number of DDR accesses in this system state.
+  IFNULL(CAST(SUM(ddr_count) as integer), 0) AS ddr_count,
+  -- Frequency of CPU0 in this system state.
   freq_0,
   idle_0,
   freq_1,
@@ -181,6 +184,8 @@ SELECT
   idle_7,
   IFNULL(suspended, 0) as suspended
 FROM precise_counts
+-- Needs to be at least 1us to reduce inconsequential rows.
+WHERE dur > 1000
 GROUP BY
   freq_0, idle_0, freq_1, idle_1, freq_2, idle_2, freq_3, idle_3, freq_4,
   idle_4, freq_5, idle_5, freq_6, idle_6, freq_7, idle_7, suspended
