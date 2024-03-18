@@ -271,3 +271,32 @@ CREATE VIRTUAL TABLE wattson_idle_01234567
 USING
   SPAN_OUTER_JOIN(wattson_idle_0123456, wattson_idle_7);
 
+-- Simple copy of table with all CPU idle states so there is less replacement as new CPUs are added
+CREATE PERFETTO TABLE wattson_idle_all(
+  -- Timestamp of the current CPUs' state.
+  ts LONG,
+  -- Duration in nanoseconds of the current CPUs' state.
+  dur INT,
+  -- Idle state of CPU0.
+  idle_0 INT,
+  -- Idle state of CPU1.
+  idle_1 INT,
+  -- Idle state of CPU2.
+  idle_2 INT,
+  -- Idle state of CPU3.
+  idle_3 INT,
+  -- Idle state of CPU4.
+  idle_4 INT,
+  -- Idle state of CPU5.
+  idle_5 INT,
+  -- Idle state of CPU6.
+  idle_6 INT,
+  -- Idle state of CPU7.
+  idle_7 INT
+)
+AS
+SELECT
+  *
+FROM wattson_idle_01234567
+WHERE dur > 0;
+

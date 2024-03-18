@@ -141,7 +141,7 @@ class WattsonStdlib(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE wattson.cpu_idle;
         SELECT *
-        FROM wattson_idle_01234567
+        FROM wattson_idle_all
         ORDER BY ts DESC
         LIMIT 20;
         """,
@@ -176,7 +176,7 @@ class WattsonStdlib(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE wattson.cpu_freq;
         SELECT *
-        FROM wattson_freq_01234567
+        FROM wattson_freq_all
         ORDER BY ts DESC
         LIMIT 20;
         """,
