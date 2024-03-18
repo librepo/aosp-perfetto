@@ -25,6 +25,8 @@ source_set("functions") {
     "create_function.h",
     "create_view_function.cc",
     "create_view_function.h",
+    "firefox_profile.cc",
+    "firefox_profile.h",
     "import.cc",
     "import.h",
     "layout_functions.cc",
