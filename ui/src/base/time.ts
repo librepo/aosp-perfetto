@@ -29,18 +29,7 @@ export type duration = bigint;
 const TIME_UNITS_PER_SEC = 1e9;
 const TIME_UNITS_PER_MILLISEC = 1e6;
 
-export class Time {
-  // Negative time is never found in a trace - so -1 is commonly used as a flag
-  // to represent a value is undefined or unset, without having to use a
-  // nullable or union type.
-  static readonly INVALID = Time.fromRaw(-1n);
-
-  // The min and max possible values, considering times cannot be negative.
-  static readonly MIN = Time.fromRaw(0n);
-  static readonly MAX = Time.fromRaw(BigintMath.INT64_MAX);
-
-  static readonly ZERO = Time.fromRaw(0n);
-
+export namespace Time {
   // Cast a bigint to a |time|. Supports potentially |undefined| values.
   // I.e. it performs the following conversions:
   // - `bigint` -> `time`
@@ -53,15 +42,15 @@ export class Time {
   // If you're reaching for this function after doing some maths on a |time|
   // value and it's decayed to a |bigint| consider using the static math methods
   // in |Time| instead, as they will do the appropriate casting for you.
-  static fromRaw(v: bigint): time;
-  static fromRaw(v?: bigint): time | undefined;
-  static fromRaw(v?: bigint): time | undefined {
+  export function fromRaw(v: bigint): time;
+  export function fromRaw(v?: bigint): time | undefined;
+  export function fromRaw(v?: bigint): time | undefined {
     return v as time | undefined;
   }
 
   // Convert seconds (number) to a time value.
   // Note: number -> BigInt conversion is relatively slow.
-  static fromSeconds(seconds: number): time {
+  export function fromSeconds(seconds: number): time {
     return Time.fromRaw(BigInt(Math.floor(seconds * TIME_UNITS_PER_SEC)));
   }
 
@@ -69,13 +58,13 @@ export class Time {
   // Warning: This function is lossy, i.e. precision is lost when converting
   // BigInt -> number.
   // Note: BigInt -> number conversion is relatively slow.
-  static toSeconds(t: time): number {
+  export function toSeconds(t: time): number {
     return Number(t) / TIME_UNITS_PER_SEC;
   }
 
   // Convert milliseconds (number) to a time value.
   // Note: number -> BigInt conversion is relatively slow.
-  static fromMillis(millis: number): time {
+  export function fromMillis(millis: number): time {
     return Time.fromRaw(BigInt(Math.floor(millis * TIME_UNITS_PER_MILLISEC)));
   }
 
@@ -83,13 +72,13 @@ export class Time {
   // Warning: This function is lossy, i.e. precision is lost when converting
   // BigInt -> number.
   // Note: BigInt -> number conversion is relatively slow.
-  static toMillis(t: time): number {
+  export function toMillis(t: time): number {
     return Number(t) / TIME_UNITS_PER_MILLISEC;
   }
 
   // Convert a Date object to a time value, given an offset from the unix epoch.
   // Note: number -> BigInt conversion is relatively slow.
-  static fromDate(d: Date, offset: duration): time {
+  export function fromDate(d: Date, offset: duration): time {
     const millis = d.getTime();
     const t = Time.fromMillis(millis);
     return Time.add(t, offset);
@@ -99,14 +88,14 @@ export class Time {
   // Warning: This function is lossy, i.e. precision is lost when converting
   // BigInt -> number.
   // Note: BigInt -> number conversion is relatively slow.
-  static toDate(t: time, offset: duration): Date {
+  export function toDate(t: time, offset: duration): Date {
     const timeSinceEpoch = Time.sub(t, offset);
     const millis = Time.toMillis(timeSinceEpoch);
     return new Date(millis);
   }
 
   // Find the closest previous midnight for a given time value.
-  static getLatestMidnight(time: time, offset: duration): time {
+  export function getLatestMidnight(time: time, offset: duration): time {
     const date = Time.toDate(time, offset);
     const floorDay = new Date(
       Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
@@ -115,54 +104,60 @@ export class Time {
     return Time.fromDate(floorDay, offset);
   }
 
-  static add(t: time, d: duration): time {
+  export function add(t: time, d: duration): time {
     return Time.fromRaw(t + d);
   }
 
-  static sub(t: time, d: duration): time {
+  export function sub(t: time, d: duration): time {
     return Time.fromRaw(t - d);
   }
 
-  static diff(a: time, b: time): duration {
+  export function diff(a: time, b: time): duration {
     return a - b;
   }
 
-  static min(a: time, b: time): time {
+  export function min(a: time, b: time): time {
     return Time.fromRaw(BigintMath.min(a, b));
   }
 
-  static max(a: time, b: time): time {
+  export function max(a: time, b: time): time {
     return Time.fromRaw(BigintMath.max(a, b));
   }
 
-  static quantFloor(a: time, b: duration): time {
+  export function quantFloor(a: time, b: duration): time {
     return Time.fromRaw(BigintMath.quantFloor(a, b));
   }
 
-  static quantCeil(a: time, b: duration): time {
+  export function quantCeil(a: time, b: duration): time {
     return Time.fromRaw(BigintMath.quantCeil(a, b));
   }
 
-  static quant(a: time, b: duration): time {
+  export function quant(a: time, b: duration): time {
     return Time.fromRaw(BigintMath.quant(a, b));
   }
 
   // Format time as seconds.
-  static formatSeconds(time: time): string {
+  export function formatSeconds(time: time): string {
     return Time.toSeconds(time).toString() + ' s';
   }
 
-  static toTimecode(time: time): Timecode {
+  export function toTimecode(time: time): Timecode {
     return new Timecode(time);
   }
+
+  // Negative time is never found in a trace - so -1 is commonly used as a flag
+  // to represent a value is undefined or unset, without having to use a
+  // nullable or union type.
+  export const INVALID = Time.fromRaw(-1n);
+
+  // The min and max possible values, considering times cannot be negative.
+  export const MIN = Time.fromRaw(0n);
+  export const MAX = Time.fromRaw(BigintMath.INT64_MAX);
+
+  export const ZERO = Time.fromRaw(0n);
 }
 
-export class Duration {
-  // The min and max possible duration values - durations can be negative.
-  static MIN = BigintMath.INT64_MIN;
-  static MAX = BigintMath.INT64_MAX;
-  static ZERO = 0n;
-
+export namespace Duration {
   // Cast a bigint to a |duration|. Supports potentially |undefined| values.
   // I.e. it performs the following conversions:
   // - `bigint` -> `duration`
@@ -175,27 +170,27 @@ export class Duration {
   // If you're reaching for this function after doing some maths on a |duration|
   // value and it's decayed to a |bigint| consider using the static math methods
   // in |duration| instead, as they will do the appropriate casting for you.
-  static fromRaw(v: bigint): duration;
-  static fromRaw(v?: bigint): duration | undefined;
-  static fromRaw(v?: bigint): duration | undefined {
+  export function fromRaw(v: bigint): duration;
+  export function fromRaw(v?: bigint): duration | undefined;
+  export function fromRaw(v?: bigint): duration | undefined {
     return v as duration | undefined;
   }
 
-  static min(a: duration, b: duration): duration {
+  export function min(a: duration, b: duration): duration {
     return BigintMath.min(a, b);
   }
 
-  static max(a: duration, b: duration): duration {
+  export function max(a: duration, b: duration): duration {
     return BigintMath.max(a, b);
   }
 
-  static fromMillis(millis: number) {
+  export function fromMillis(millis: number) {
     return BigInt(Math.floor((millis / 1e3) * TIME_UNITS_PER_SEC));
   }
 
   // Convert time to seconds as a number.
   // Use this function with caution. It loses precision and is slow.
-  static toSeconds(d: duration) {
+  export function toSeconds(d: duration) {
     return Number(d) / TIME_UNITS_PER_SEC;
   }
 
@@ -207,7 +202,7 @@ export class Duration {
   //           123,123,123,123,123 -> 34h 12m
   //           1,000,000,023 -> 1 s
   //           1,230,000,023 -> 1.2 s
-  static humanise(dur: duration): string {
+  export function humanise(dur: duration): string {
     const sec = Duration.toSeconds(dur);
     const units = ['s', 'ms', 'us', 'ns'];
     const sign = Math.sign(sec);
@@ -221,7 +216,7 @@ export class Duration {
   }
 
   // Print duration with absolute precision.
-  static format(duration: duration): string {
+  export function format(duration: duration): string {
     let result = '';
     if (duration < 1) return '0s';
     const unitAndValue: [string, bigint][] = [
@@ -242,9 +237,14 @@ export class Duration {
     return result.slice(0, -1);
   }
 
-  static formatSeconds(dur: duration): string {
+  export function formatSeconds(dur: duration): string {
     return Duration.toSeconds(dur).toString() + ' s';
   }
+
+  // The min and max possible duration values - durations can be negative.
+  export const MIN = BigintMath.INT64_MIN;
+  export const MAX = BigintMath.INT64_MAX;
+  export const ZERO = 0n;
 }
 
 // This class takes a time and converts it to a set of strings representing a
