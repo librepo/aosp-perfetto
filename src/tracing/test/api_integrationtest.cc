@@ -1845,6 +1845,9 @@ TEST_P(PerfettoApiTest, TrackEventProcessAndThreadDescriptors) {
   cfg.add_buffers()->set_size_kb(1024);
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("track_event");
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_enabled_categories("*");
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
 
   // Create a new trace session.
   auto* tracing_session = NewTrace(cfg);
@@ -3478,6 +3481,9 @@ TEST_P(PerfettoApiTest, TrackEventComputedName) {
   cfg.add_buffers()->set_size_kb(1024);
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("track_event");
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_enabled_categories("*");
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
 
   // Create a new trace session.
   auto* tracing_session = NewTrace(cfg);
@@ -3618,7 +3624,8 @@ TEST_P(PerfettoApiTest, TrackEventArgumentsNotEvaluatedWhenDisabled) {
 }
 
 TEST_P(PerfettoApiTest, TrackEventConfig) {
-  auto check_config = [&](perfetto::protos::gen::TrackEventConfig te_cfg) {
+  auto check_config = [&](perfetto::protos::gen::TrackEventConfig te_cfg,
+                          bool expect_any_data = true) {
     perfetto::TraceConfig cfg;
     cfg.set_duration_ms(500);
     cfg.add_buffers()->set_size_kb(1024);
@@ -3643,22 +3650,18 @@ TEST_P(PerfettoApiTest, TrackEventConfig) {
     perfetto::DynamicCategory dyn{"dynamic,bar"};
     TRACE_EVENT_BEGIN(dyn, "DynamicGroupBarEvent");
 
-    auto slices = StopSessionAndReadSlicesFromTrace(tracing_session);
+    auto slices = ReadSlicesFromTrace(
+        StopSessionAndReturnBytes(tracing_session),
+        /*expect_incremental_state_cleared=*/expect_any_data);
     tracing_session->session.reset();
     return slices;
   };
 
-  // Empty config should enable all categories except slow ones.
+  // Empty config should not enable any category.
   {
     perfetto::protos::gen::TrackEventConfig te_cfg;
-    auto slices = check_config(te_cfg);
-    EXPECT_THAT(
-        slices,
-        ElementsAre("B:foo.FooEvent", "B:bar.BarEvent", "B:foo,bar.MultiFooBar",
-                    "B:baz,bar,quux.MultiBar", "B:red,green,blue,foo.MultiFoo",
-                    "B:red,green,blue,yellow.MultiNone", "B:test.TagEvent",
-                    "B:$dynamic,$foo.DynamicGroupFooEvent",
-                    "B:$dynamic,$bar.DynamicGroupBarEvent"));
+    auto slices = check_config(te_cfg, /*expect_any_data=*/false);
+    EXPECT_THAT(slices, ElementsAre());
   }
 
   // Enable exactly one category.
@@ -5275,6 +5278,9 @@ TEST_P(PerfettoApiTest, TracePacketInterception) {
   cfg.add_buffers()->set_size_kb(1024);
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("track_event");
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_enabled_categories("*");
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
   ds_cfg->mutable_interceptor_config()->set_name("test_interceptor");
 
   auto* tracing_session = NewTrace(cfg);
@@ -5352,6 +5358,9 @@ TEST_P(PerfettoApiTest, ConsoleInterceptorPrint) {
   cfg.add_buffers()->set_size_kb(1024);
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("track_event");
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_enabled_categories("*");
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
   ds_cfg->mutable_interceptor_config()->set_name("console");
 
   auto* tracing_session = NewTrace(cfg);
@@ -5370,6 +5379,9 @@ TEST_P(PerfettoApiTest, ConsoleInterceptorVerify) {
   cfg.add_buffers()->set_size_kb(1024);
   auto* ds_cfg = cfg.add_data_sources()->mutable_config();
   ds_cfg->set_name("track_event");
+  perfetto::protos::gen::TrackEventConfig te_cfg;
+  te_cfg.add_enabled_categories("*");
+  ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
   ds_cfg->mutable_interceptor_config()->set_name("console");
 
   auto* tracing_session = NewTrace(cfg);
@@ -6758,6 +6770,9 @@ class ConcurrentSessionTest : public ::testing::Test {
     cfg.add_buffers()->set_size_kb(1024);
     auto* ds_cfg = cfg.add_data_sources()->mutable_config();
     ds_cfg->set_name("track_event");
+    perfetto::protos::gen::TrackEventConfig te_cfg;
+    te_cfg.add_enabled_categories("*");
+    ds_cfg->set_track_event_config_raw(te_cfg.SerializeAsString());
     auto tracing_session = perfetto::Tracing::NewTrace(backend_type);
     tracing_session->Setup(cfg);
     tracing_session->StartBlocking();

@@ -263,8 +263,8 @@ following order:
 8. Pattern matches in disabled tags.
 
 If none of the steps produced a match, the category:
-* is enabled by default in the C++ API
-* is disabled by default in the C API.
+* is disabled by default in newer versions of the SDK (after v44).
+* is enabled by default in older versions of the SDK (before v44).
 
 Specifying an `enabled_categories: "*"` or `disabled_categories: "*"` helps
 achieving a consistent behavior explicitly.
