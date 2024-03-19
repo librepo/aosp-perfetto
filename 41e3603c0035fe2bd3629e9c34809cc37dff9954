@@ -16,6 +16,299 @@
       "message": "This is going to be a big code review (1700+ lines) and will likely have a lot of back-and-forth. Not only is there a lot of \"core code\" there a lot of tests. This CL contains the timeline. This needs to be fast and it needs to be without error because every form of redaction will use this to ask \"should I redact this\".\n\nLalit saw a earlier version of this, so hopefully the idea is not too new. But, if it is easier, I would suggest setting some time for us three - and other interested parties - to do an initial round of feedback via GVC. Let me know.",
       "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "596339dd_b8d33c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "Overall looks great! Some comments on a first pass.",
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f691b39e_07dd9bc3",
+        "filename": "src/trace_redaction/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "Would be cool if instead of a readme this could be a doc we could visualize in docs.perfetto.dev. Maybe under the Design Docs section?",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aff51efe_582e1996",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "nit: ProcessTree::Process?",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dcfa0d5_dfbd40b6",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52b9b118_04f29e73",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "This is not really true. process trees can appear at any point in the trace although they are frequently encountered at the start. They can also very much appear during the trace for processes which are created during the trace.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a96be34_510cc27b",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "I would very much suggest distinguishing between unknown (std::nullopt/null) and true zero (processes like init have a timestamp ~of zero) in the data structures. Sure for the algorithms you can treat them the same but at the data level having differences would help a lot in reasoning and debugging.",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25e1c5b0_ddd4e27f",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "These are mutually exclusive so you can slightly optimize by adding returns in the branches.",
+      "range": {
+        "startLine": 108,
+        "startChar": 38,
+        "endLine": 119,
+        "endChar": 7
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f2651ab_20dd83bd",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "nit !context-\u003etimeline is general codestyle.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 37
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1377a595_a103c07b",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "nit: `context-\u003etimeline \u003d std::make_unique\u003cTimeline\u003e()` is preferred",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 44
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b167a0a3_27e798b8",
+        "filename": "src/trace_redaction/optimize_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "nit: as above.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba19ff1a_c4c4f77c",
+        "filename": "src/trace_redaction/scrub_process_trees.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we be removing the thread entirely if it does not belong to a process corresponding to the package?",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c9ade57_04d426f2",
+        "filename": "src/trace_redaction/timeline.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "Can we make this slightly more specific? Maybe ProcessThreadTimeline?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9fb2d4c_eb81a06a",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:44:09Z",
+      "side": 1,
+      "message": "nit: please add a comment.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 37
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
