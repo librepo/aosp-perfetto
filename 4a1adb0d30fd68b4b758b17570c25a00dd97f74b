@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c7544fc_3685637b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:06:04Z",
+      "side": 1,
+      "message": "+Zim FYI.",
+      "revId": "4a1adb0d30fd68b4b758b17570c25a00dd97f74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc17ebe_49328e36",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:06:04Z",
+      "side": 1,
+      "message": "slices is too generic for a module name. Please rename to something else.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "4a1adb0d30fd68b4b758b17570c25a00dd97f74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dae65f5_a05ac5fa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:06:04Z",
+      "side": 1,
+      "message": "sched_previous_runnable_on_thread",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 61
+      },
+      "revId": "4a1adb0d30fd68b4b758b17570c25a00dd97f74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
