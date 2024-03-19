@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dbf3e7a0_83aeed79",
+        "filename": "src/trace_redaction/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T20:42:35Z",
+      "side": 1,
+      "message": "Yeah if we can separate out into a different so we can introduce this as a design doc on docs.perfetto.dev directly, that would definitely be preferred 😊",
+      "parentUuid": "d4a25418_afda8b3b",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aff51efe_582e1996",
         "filename": "src/trace_redaction/build_timeline.cc",
         "patchSetId": 10
@@ -495,6 +519,30 @@
       "side": 1,
       "message": "In order to merge threads (super-redaction / super-anonymization) thread information needs to persist until a transform can re-map thread T running on cpu C into proxy thread P.\n\nI don\u0027t think we can capture all that information during a collect phase, we\u0027d be effectively saving a large subset of the trace in memory, breaking our minimize memory objective.\n\nMy plan (right now) is to remove thread names, and allow a later transformation to remove them.",
       "parentUuid": "ba19ff1a_c4c4f77c",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee35294f_82f9a23f",
+        "filename": "src/trace_redaction/scrub_process_trees.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T20:42:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5cfd240b_b9a2fa37",
       "range": {
         "startLine": 78,
         "startChar": 0,
