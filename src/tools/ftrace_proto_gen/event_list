@@ -484,3 +484,5 @@ binder/binder_return
 perf_trace_counters/sched_switch_with_ctrs
 power/gpu_work_period
 rpm/rpm_status
+power/device_pm_callback_start
+power/device_pm_callback_end

@@ -606,5 +606,7 @@ message FtraceEvent {
     SchedSwitchWithCtrsFtraceEvent sched_switch_with_ctrs = 487;
     GpuWorkPeriodFtraceEvent gpu_work_period = 488;
     RpmStatusFtraceEvent rpm_status = 489;
+    DevicePmCallbackStartFtraceEvent device_pm_callback_start = 490;
+    DevicePmCallbackEndFtraceEvent device_pm_callback_end = 491;
   }
 }
