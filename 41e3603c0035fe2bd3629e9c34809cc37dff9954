@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d4a25418_afda8b3b",
+        "filename": "src/trace_redaction/README.md",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Can I follow that up in a separate CL? I think it would be better to do in its own CL when I can include other parts of the system. I think approaching this, along with some other components, will ensure we are looking at how to document trace redaction as a whole and not just one part.\n\nIf preferred, I can remove this file from this CL.",
+      "parentUuid": "f691b39e_07dd9bc3",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 10
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aff51efe_582e1996",
         "filename": "src/trace_redaction/build_timeline.cc",
         "patchSetId": 10
@@ -71,6 +95,30 @@
       "writtenOn": "2024-03-19T15:44:09Z",
       "side": 1,
       "message": "nit: ProcessTree::Process?",
+      "range": {
+        "startLine": 35,
+        "startChar": 44,
+        "endLine": 35,
+        "endChar": 63
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1389329_58e6d5ae",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aff51efe_582e1996",
       "range": {
         "startLine": 35,
         "startChar": 44,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "152f856c_c61466f8",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dcfa0d5_dfbd40b6",
+      "range": {
+        "startLine": 36,
+        "startChar": 43,
+        "endLine": 36,
+        "endChar": 61
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52b9b118_04f29e73",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-03-19T15:44:09Z",
       "side": 1,
       "message": "This is not really true. process trees can appear at any point in the trace although they are frequently encountered at the start. They can also very much appear during the trace for processes which are created during the trace.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 56
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07a4125_6c878248",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "52b9b118_04f29e73",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92c352a3_c586cdae",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Acknowledged - I am going to use the packet ts for now. Worst case, a pid will be late to start which will cause the odd behaviour of a child appearing to start before its parent. However, once the parent starts, everything should work after that point.\n\nEven if Flatten() is called, it will work. The later calls would crawl the tree, so it would be less efficient, but we are talking about an edge case here.",
+      "parentUuid": "6a96be34_510cc27b",
+      "range": {
+        "startLine": 46,
+        "startChar": 30,
+        "endLine": 48,
+        "endChar": 43
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25e1c5b0_ddd4e27f",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-03-19T15:44:09Z",
       "side": 1,
       "message": "These are mutually exclusive so you can slightly optimize by adding returns in the branches.",
+      "range": {
+        "startLine": 108,
+        "startChar": 38,
+        "endLine": 119,
+        "endChar": 7
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51d6623e_6c14f409",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25e1c5b0_ddd4e27f",
       "range": {
         "startLine": 108,
         "startChar": 38,
@@ -196,6 +340,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3411cd10_dc17beb5",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2651ab_20dd83bd",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 37
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1377a595_a103c07b",
@@ -219,6 +387,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26483a0b_31538864",
+        "filename": "src/trace_redaction/build_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1377a595_a103c07b",
+      "range": {
+        "startLine": 131,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 44
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b167a0a3_27e798b8",
@@ -232,6 +424,30 @@
       "writtenOn": "2024-03-19T15:44:09Z",
       "side": 1,
       "message": "nit: as above.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 37
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3e258a_3948ad69",
+        "filename": "src/trace_redaction/optimize_timeline.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b167a0a3_27e798b8",
       "range": {
         "startLine": 25,
         "startChar": 0,
@@ -267,6 +483,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5cfd240b_b9a2fa37",
+        "filename": "src/trace_redaction/scrub_process_trees.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "In order to merge threads (super-redaction / super-anonymization) thread information needs to persist until a transform can re-map thread T running on cpu C into proxy thread P.\n\nI don\u0027t think we can capture all that information during a collect phase, we\u0027d be effectively saving a large subset of the trace in memory, breaking our minimize memory objective.\n\nMy plan (right now) is to remove thread names, and allow a later transformation to remove them.",
+      "parentUuid": "ba19ff1a_c4c4f77c",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 3
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c9ade57_04d426f2",
         "filename": "src/trace_redaction/timeline.h",
         "patchSetId": 10
@@ -278,6 +518,30 @@
       "writtenOn": "2024-03-19T15:44:09Z",
       "side": 1,
       "message": "Can we make this slightly more specific? Maybe ProcessThreadTimeline?",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fe0544_373f3885",
+        "filename": "src/trace_redaction/timeline.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c9ade57_04d426f2",
       "range": {
         "startLine": 27,
         "startChar": 6,
@@ -301,6 +565,30 @@
       "writtenOn": "2024-03-19T15:44:09Z",
       "side": 1,
       "message": "nit: please add a comment.",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 161,
+        "endChar": 37
+      },
+      "revId": "41e3603c0035fe2bd3629e9c34809cc37dff9954",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711e12ef_508c6930",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-19T19:48:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9fb2d4c_eb81a06a",
       "range": {
         "startLine": 160,
         "startChar": 0,
