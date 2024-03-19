@@ -361,8 +361,9 @@ bool TrackEventInternal::IsCategoryEnabled(
     }
   }
 
-  // If nothing matched, enable the category by default.
-  return true;
+  // If nothing matched, disable the category by default. This behavior has been
+  // changed in perfetto v44.
+  return false;
 }
 
 // static
