@@ -13,8 +13,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-from python.generators.diff_tests.testing import Path, DataPath, Metric
-from python.generators.diff_tests.testing import Csv, Json, TextProto
+from python.generators.diff_tests.testing import Path, DataPath
+from python.generators.diff_tests.testing import Csv
 from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 
@@ -244,4 +244,29 @@ class StdlibSched(TestSuite):
         "Running","[NULL]",2,"[NULL]",4655524
         "D","[NULL]","[NULL]","[NULL]",563645
         "R+","[NULL]","[NULL]","[NULL]",380156
+        """))
+
+  def test_sched_previous_runnable_slice_on_thread(self):
+    return DiffTestBlueprint(
+        trace=DataPath('example_android_trace_30s.pb'),
+        query="""
+        INCLUDE PERFETTO MODULE sched.slices;
+
+        SELECT *
+        FROM sched_previous_runnable_slice_on_thread
+        ORDER BY id DESC
+        LIMIT 10;
+        """,
+        out=Csv("""
+        "id","prev_runnable_id"
+        549903,549903
+        549902,549901
+        549901,549901
+        549900,549899
+        549899,549899
+        549898,549897
+        549897,549897
+        549896,549896
+        549895,549895
+        549894,549893
         """))
