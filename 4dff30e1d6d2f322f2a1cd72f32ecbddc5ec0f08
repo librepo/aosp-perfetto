@@ -16,6 +16,161 @@
       "message": "Lalit, would you please take a look? Thanks.",
       "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee208d0c_2c039df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:28:45Z",
+      "side": 1,
+      "message": "I got through reviewing half this CL and just got overwhelmed by the scope. Can we think about splitting this up into multiple pieces? 1300 complicated lines spread throughout is too hard to review.\n\nAlso I\u0027m very very skeptical of the ProtoRegistryFactory stuff you have here but I want to deal with that as part of a separate CL: for now, I\u0027d really like to unblock at least part of this CL and start landing it.",
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edab2af_459bb99f",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:28:45Z",
+      "side": 1,
+      "message": "This seems the wrong place to put this TBH. This will appear in the public API.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7331349_c7decf4f",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:28:45Z",
+      "side": 1,
+      "message": "I\u0027d appreciate if we could separate this out and have mayzner@ look at this. This seems quite orthogonal to the rest of the CL.",
+      "range": {
+        "startLine": 333,
+        "startChar": 39,
+        "endLine": 347,
+        "endChar": 48
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b30c654_b33ad02b",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:28:45Z",
+      "side": 1,
+      "message": "IMO this seems strictly more confusing than what we were doing before. Why can we not keep just the direct insert approach?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97ee5585_b9fe8d67",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:28:45Z",
+      "side": 1,
+      "message": "nit: please add a comment about this check.",
+      "range": {
+        "startLine": 127,
+        "startChar": 47,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cad65ac_03a613e6",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:28:45Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 235,
+        "startChar": 52,
+        "endLine": 236,
+        "endChar": 73
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7417a0d_b6cd97d9",
+        "filename": "src/trace_processor/importers/common/thread_state_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-19T15:28:45Z",
+      "side": 1,
+      "message": "nit: please update.",
+      "range": {
+        "startLine": 129,
+        "startChar": 77,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
