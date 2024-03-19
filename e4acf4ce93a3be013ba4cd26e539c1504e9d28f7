@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0759ad2_1d2545cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-19T13:01:35Z",
+      "side": 1,
+      "message": "makes sense to me but Daniele or Primiano should probably take a look also",
+      "revId": "e4acf4ce93a3be013ba4cd26e539c1504e9d28f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
