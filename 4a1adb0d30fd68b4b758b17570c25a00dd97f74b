@@ -85,6 +85,30 @@
       },
       "revId": "4a1adb0d30fd68b4b758b17570c25a00dd97f74b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0af06ccc_120ae27e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/slices.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-19T17:24:18Z",
+      "side": 1,
+      "message": "I\u0027m trying to understand: the goal of this is to find the last slice with `waker_utid and `irq_context !\u003d 1` for every \"Running\" slice on the thread. Is this the same as filtering for slices that are `R` or `R+`? \n\nAlso, I don\u0027t really understand the:\n```\nWHERE (state \u003d \u0027R\u0027 AND waker_utid IS NOT NULL) OR state \u003d \u0027Running\u0027\n```\nWhat is the point of creating the union with `state \u003d \u0027R\u0027 AND waker_utid IS NOT NULL` and then filtering it immediately out?",
+      "parentUuid": "ab19b980_39ee8376",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "4a1adb0d30fd68b4b758b17570c25a00dd97f74b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
