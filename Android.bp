@@ -15256,12 +15256,6 @@ cc_binary {
     defaults: [
         "perfetto_defaults",
     ],
-    required: [
-        "libperfetto_android_internal",
-        "mm_events",
-        "traced_perf",
-        "trigger_perfetto",
-    ],
     target: {
         android: {
             shared_libs: [
@@ -15269,6 +15263,16 @@ cc_binary {
             ],
         },
     },
+}
+
+phony {
+    name: "traced_probes.android",
+    required: [
+        "libperfetto_android_internal",
+        "mm_events",
+        "traced_perf",
+        "trigger_perfetto",
+    ],
 }
 
 // GN: //src/perfetto_cmd:trigger_perfetto
