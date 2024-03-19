@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01c55ed4_e73c5239",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/sched_state.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-19T17:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8471e28_79b25ec2",
+      "range": {
+        "startLine": 1,
+        "startChar": 1,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "0e470fc8951b7975cb9efb96c5348351f8931e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11bc13a1_0866b719",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-19T15:08:45Z",
       "side": 1,
       "message": "Why do we need a subquery? I think you could do this much simpler without it.",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 17
+      },
+      "revId": "0e470fc8951b7975cb9efb96c5348351f8931e9c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b71ac825_62a8472f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/sched_state.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-19T17:58:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11bc13a1_0866b719",
       "range": {
         "startLine": 34,
         "startChar": 22,
