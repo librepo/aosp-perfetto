@@ -56,8 +56,18 @@ message AndroidBootMetric {
     optional int64 alloc_gc_count = 11;
     optional double mb_per_ms_of_gc = 12;
   }
+  message OomAdjusterAggregation {
+    // name of the item aggregated by. example: process_name, oom_adjuster_reason
+    optional string name = 1;
+    // Average Duration until the next oom_adj score change of the process.
+    optional double avg_dur = 2;
+    // Average Duration of the latest oom_adj update in the system_server.
+    optional double avg_oom_adj_dur = 3;
+  }
   optional ProcessStartAggregation full_trace_process_start_aggregation = 6;
   optional ProcessStartAggregation post_boot_process_start_aggregation = 7;
   optional GarbageCollectionAggregation full_trace_gc_aggregation = 8;
   optional GarbageCollectionAggregation post_boot_gc_aggregation = 9;
+  repeated OomAdjusterAggregation post_boot_oom_adjuster_aggregation_by_bucket = 10;
+  repeated OomAdjusterAggregation post_boot_oom_adjuster_aggregation_by_reason = 11;
 }

@@ -17,6 +17,7 @@
 INCLUDE PERFETTO MODULE android.process_metadata;
 INCLUDE PERFETTO MODULE android.app_process_starts;
 INCLUDE PERFETTO MODULE android.garbage_collection;
+INCLUDE PERFETTO MODULE android.oom_adjuster;
 
 CREATE OR REPLACE PERFETTO FUNCTION get_durations(process_name STRING)
 RETURNS TABLE(uint_sleep_dur LONG, total_dur LONG) AS
@@ -180,5 +181,29 @@ SELECT AndroidBootMetric(
                 ASC LIMIT 1 )
             )
         ))
+    ),
+    'post_boot_oom_adjuster_aggregation_by_bucket',(SELECT RepeatedField(
+        AndroidBootMetric_OomAdjusterAggregation(
+            'name', bucket,
+            'avg_dur', avg_dur,
+            'avg_oom_adj_dur',  avg_oom_adj_dur
+        )
+      ) FROM (SELECT bucket, AVG(dur) as avg_dur, AVG(oom_adj_dur) as avg_oom_adj_dur FROM android_oom_adj_intervals
+              WHERE ts > (SELECT COALESCE(MIN(ts), 0) FROM thread_slice
+                WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1 )
+              GROUP BY bucket)
+    ),
+    'post_boot_oom_adjuster_aggregation_by_reason',(SELECT RepeatedField(
+        AndroidBootMetric_OomAdjusterAggregation(
+            'name', oom_adj_reason,
+            'avg_dur', avg_dur,
+            'avg_oom_adj_dur',  avg_oom_adj_dur
+        )
+    ) FROM (SELECT oom_adj_reason, AVG(dur) as avg_dur, AVG(oom_adj_dur) as avg_oom_adj_dur FROM android_oom_adj_intervals
+            WHERE ts > (SELECT COALESCE(MIN(ts), 0) FROM thread_slice
+                WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1 )
+            GROUP BY oom_adj_reason)
     )
 );

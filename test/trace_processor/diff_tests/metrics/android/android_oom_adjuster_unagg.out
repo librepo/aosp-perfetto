@@ -1,0 +1,2427 @@
+android_oom_adjuster_unagg {
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/init"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/init"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/ueventd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/prng_seeder"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/logd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/lmkd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/servicemanager"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/system_ext/bin/hwservicemanager"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/vndservicemanager"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/vold"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/hw/android.system.suspend-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/keystore2"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.boot-service.default-pixel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.security.keymint-service.citadel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.security.keymint-service.trusty"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/citadeld"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/surfaceflinger"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.graphics.allocator-V2-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.composer.hwc3-service.pixel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.power-service.pixel-libperfmgr"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/tombstoned"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/sscoredump"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.android.os.statsd/bin/statsd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/netd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "zygote64"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/iptables-restore"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/ip6tables-restore"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/system_ext/bin/hw/android.hidl.allocator@1.0-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system_ext/bin/hw/vendor.google.edgetpu_app_service@1.0-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.audio.service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.authsecret-service.citadel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.bluetooth-service.bcmbtlinux"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.google.pixel.camera.hal/bin/hw/android.hardware.camera.provider@2.7-service-google"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.cas@1.2-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.confirmationui-service.trusty.vendor"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.contexthub-service.generic"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.drm-service.clearkey"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.dumpstate-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.gatekeeper-service.trusty"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.health-service.gs201"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.identity@1.0-service.citadel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.neuralnetworks@service-darwinn-aidl"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.oemlock-service.citadel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.power.stats-service.pixel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.google.pixel.camera.hal/bin/rlsservice"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.secure_element@1.2-service-gto-ese2"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.secure_element@1.2-service-gto"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.secure_element@1.2-uicc-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.sensors-service.multihal"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.usb-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.usb.gadget-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.weaver-service.citadel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/google.hardware.media.c2@1.0-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.gnss@2.1-service-brcm"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.memtrack-service.pixel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.nfc-service.st"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/samsung.hardware.media.c2@1.0-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/vendor.dolby.media.c2@1.0-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/vendor.google.audiometricext@1.0-service-vendor"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/vendor.google.google_battery-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/vendor.google.radioext@1.0-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/vendor.google.wireless_charger-default"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.android.hardware.cas/bin/hw/android.hardware.cas-service.example"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.google.android.widevine/bin/hw/android.hardware.drm-service.widevine"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.google.pixel.wifi.ext/bin/hw/vendor.google.wifi_ext-service-vendor"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/audioserver"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/credstore"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/gpuservice"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system_ext/bin/gs_watchdogd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/modem_svc_sit"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/ramdump"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.android.adbd/bin/adbd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/drmserver"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/traced_probes"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/traced"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/vendor/bin/wfc-pkt-router"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/cameraserver"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/incidentd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/installd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "media.extractor"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "media.metrics"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/mediaserver"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/storaged"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/wificond"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/bipchmgr"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/cbd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/dmd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/lhd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -400
+bucket: "unknown_native"
+process_name: "/vendor/bin/hw/gpsd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/scd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/rfsd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/rild_exynos"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/sced"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/securedpud.slider"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/trusty_metricsd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/vcd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "media.swcodec"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/gatekeeperd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/update_engine"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.edgetpu.logging@service-edgetpu-logging"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.gxp.logging@service-gxp-logging"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/aocd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/chre"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/apex/com.google.android.hardware.biometrics.face/bin/hw/android.hardware.biometrics.face-service.22.pixel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -600
+bucket: "logcat"
+process_name: "logcat"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/twoshay"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.vibrator-service.cs40l26"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -900
+bucket: "system"
+process_name: "system_server"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.neuralnetworks@service-darwinn-aidl"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/battery_mitigation"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.thermal-service.pixel"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/storageproxyd"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.biometrics.fingerprint-service.goodix"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.android.systemui"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "webview_zygote"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 130897054
+score: 700
+bucket: "previous_app"
+process_name: "com.google.android.flipendo"
+}
+oom_adjuster_events {
+ts: 38070140927
+dur: 56672527
+score: 995
+bucket: "cached_app_lmk_first"
+process_name: "com.google.android.flipendo"
+oom_adj_id: 12765
+oom_adj_ts: 38066793597
+oom_adj_dur: 3206421
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 38126813454
+dur: 2063730581
+score: 945
+bucket: "cached_app"
+process_name: "com.google.android.flipendo"
+oom_adj_id: 17807
+oom_adj_ts: 38126114682
+oom_adj_dur: 10092
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "uiVisibility"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.android.networkstack.process"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/android.hardware.input.processor-service"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 1380911215
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.permissioncontroller"
+}
+oom_adjuster_events {
+ts: 39320155088
+dur: 870388947
+score: 925
+bucket: "cached_app"
+process_name: "com.google.android.permissioncontroller"
+oom_adj_id: 90073
+oom_adj_ts: 39319425189
+oom_adj_dur: 7292196
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -700
+bucket: "persistent_service"
+process_name: "com.google.android.bluetooth"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.google.android.pixelsystemservice"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/system/bin/virtual_camera"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.android.hbmsvmanager"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.google.pixel.camera.services"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.google.android.grilservice"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.samsung.slsi.telephony.oem.oemrilhookservice"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.android.se"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.shannon.rcsservice"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.shannon.imsservice"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.google.android.apps.cbrsnetworkmonitor"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.samsung.slsi.telephony.oemril"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -800
+bucket: "persistent_proc"
+process_name: "com.android.phone"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 1284247641
+score: 0
+bucket: "foreground_app"
+process_name: "com.android.settings"
+}
+oom_adjuster_events {
+ts: 39223491514
+dur: 967052521
+score: 905
+bucket: "cached_app"
+process_name: "com.android.settings"
+oom_adj_id: 84777
+oom_adj_ts: 39222969419
+oom_adj_dur: 266887
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: 100
+bucket: "visible_app"
+process_name: "com.google.android.ext.services"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 590167685
+score: 100
+bucket: "visible_app"
+process_name: "com.google.android.apps.nexuslauncher"
+}
+oom_adjuster_events {
+ts: 38529411558
+dur: 1661132477
+score: 0
+bucket: "foreground_app"
+process_name: "com.google.android.apps.nexuslauncher"
+oom_adj_id: 48736
+oom_adj_ts: 38529253354
+oom_adj_dur: 67180
+oom_adj_track_id: 141
+oom_adj_thread_name: "system_server"
+oom_adj_reason: "bindService"
+oom_adj_trigger: "bindService:{com.google.android.apps.nexuslauncher/com.android.launcher3.notification.NotificationListener}"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 130107951
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.cellbroadcastreceiver"
+}
+oom_adjuster_events {
+ts: 38069351824
+dur: 56730713
+score: 915
+bucket: "cached_app"
+process_name: "com.google.android.cellbroadcastreceiver"
+oom_adj_id: 12765
+oom_adj_ts: 38066793597
+oom_adj_dur: 3206421
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 38126082537
+dur: 1194149984
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.cellbroadcastreceiver"
+oom_adj_id: 17769
+oom_adj_ts: 38125762672
+oom_adj_dur: 263550
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 39320232521
+dur: 870311514
+score: 925
+bucket: "cached_app"
+process_name: "com.google.android.cellbroadcastreceiver"
+oom_adj_id: 90073
+oom_adj_ts: 39319425189
+oom_adj_dur: 7292196
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: -1000
+bucket: "native"
+process_name: "/vendor/bin/hw/wpa_supplicant"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 214109864
+score: 100
+bucket: "visible_app"
+process_name: "com.google.android.gms.persistent"
+}
+oom_adjuster_events {
+ts: 38153353737
+dur: 2037190298
+score: 0
+bucket: "foreground_app"
+process_name: "com.google.android.gms.persistent"
+oom_adj_id: 19684
+oom_adj_ts: 38153062111
+oom_adj_dur: 106079
+oom_adj_track_id: 141
+oom_adj_thread_name: "system_server"
+oom_adj_reason: "startService"
+oom_adj_trigger: "realStartServiceLocked: com.google.android.gms/.auth.trustagent.ActiveUnlockTrustAgent"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: 100
+bucket: "visible_app"
+process_name: "com.google.android.iwlan"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: 100
+bucket: "visible_app"
+process_name: "com.android.qns"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: 100
+bucket: "visible_app"
+process_name: "com.google.android.euicc"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 130404379
+score: 925
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+}
+oom_adjuster_events {
+ts: 38069648252
+dur: 56696411
+score: 945
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 12765
+oom_adj_ts: 38066793597
+oom_adj_dur: 3206421
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 38126344663
+dur: 27682129
+score: 925
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 17807
+oom_adj_ts: 38126114682
+oom_adj_dur: 10092
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "uiVisibility"
+}
+oom_adjuster_events {
+ts: 38154026792
+dur: 334843669
+score: 915
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 19699
+oom_adj_ts: 38153643898
+oom_adj_dur: 193848
+oom_adj_track_id: 141
+oom_adj_thread_name: "system_server"
+oom_adj_reason: "bindService"
+oom_adj_trigger: "bindService:{com.google.android.gms/com.google.android.gms.auth.trustagent.ActiveUnlockTrustAgent}"
+}
+oom_adjuster_events {
+ts: 38488870461
+dur: 6298380
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 44892
+oom_adj_ts: 38488003029
+oom_adj_dur: 561686
+oom_adj_track_id: 1714
+oom_adj_thread_name: "ActivityManager"
+oom_adj_reason: "startReceiver"
+}
+oom_adjuster_events {
+ts: 38495168841
+dur: 1157389
+score: 915
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 45646
+oom_adj_ts: 38494491107
+oom_adj_dur: 238525
+oom_adj_track_id: 1714
+oom_adj_thread_name: "ActivityManager"
+oom_adj_reason: "startReceiver"
+}
+oom_adjuster_events {
+ts: 38496326230
+dur: 639441407
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 45723
+oom_adj_ts: 38496065203
+oom_adj_dur: 154704
+oom_adj_track_id: 141
+oom_adj_thread_name: "system_server"
+oom_adj_reason: "bindService"
+oom_adj_trigger: "bindService:{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}"
+}
+oom_adjuster_events {
+ts: 39135767637
+dur: 166858195
+score: 915
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 81548
+oom_adj_ts: 39135371356
+oom_adj_dur: 159302
+oom_adj_track_id: 2033
+oom_adj_thread_name: "binder:1442_D"
+oom_adj_reason: "bindService"
+oom_adj_trigger: "bindService:com.google.android.gms.clearcut.service.START"
+}
+oom_adjuster_events {
+ts: 39302625832
+dur: 2947957
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 88940
+oom_adj_ts: 39302313780
+oom_adj_dur: 198934
+oom_adj_track_id: 233
+oom_adj_thread_name: "binder:1442_1"
+oom_adj_reason: "bindService"
+oom_adj_trigger: "bindService:{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}"
+}
+oom_adjuster_events {
+ts: 39305573789
+dur: 884970246
+score: 0
+bucket: "foreground_app"
+process_name: "com.google.android.apps.wellbeing"
+oom_adj_id: 89047
+oom_adj_ts: 39305023741
+oom_adj_dur: 626302
+oom_adj_track_id: 217
+oom_adj_thread_name: "binder:1442_7"
+oom_adj_reason: "getProvider"
+oom_adj_trigger: "publishContentProviders: com.google.android.apps.wellbeing.api"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 1381159791
+score: 700
+bucket: "previous_app"
+process_name: "com.google.euiccpixel"
+}
+oom_adjuster_events {
+ts: 39320403664
+dur: 870140371
+score: 935
+bucket: "cached_app"
+process_name: "com.google.euiccpixel"
+oom_adj_id: 90073
+oom_adj_ts: 39319425189
+oom_adj_dur: 7292196
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 130804281
+score: 975
+bucket: "cached_app_lmk_first"
+process_name: "com.google.android.repairmode"
+}
+oom_adjuster_events {
+ts: 38070048154
+dur: 56648926
+score: 985
+bucket: "cached_app_lmk_first"
+process_name: "com.google.android.repairmode"
+oom_adj_id: 12765
+oom_adj_ts: 38066793597
+oom_adj_dur: 3206421
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 38126697080
+dur: 2063846955
+score: 945
+bucket: "cached_app"
+process_name: "com.google.android.repairmode"
+oom_adj_id: 17807
+oom_adj_ts: 38126114682
+oom_adj_dur: 10092
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "uiVisibility"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 2251300162
+score: 500
+bucket: "service"
+process_name: "com.google.android.apps.scone"
+}
+oom_adjuster_events {
+ts: 37939243873
+dur: 130237834
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.gms"
+}
+oom_adjuster_events {
+ts: 38069481707
+dur: 56709961
+score: 925
+bucket: "cached_app"
+process_name: "com.google.android.gms"
+oom_adj_id: 12765
+oom_adj_ts: 38066793597
+oom_adj_dur: 3206421
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "activityChange"
+}
+oom_adjuster_events {
+ts: 38126191668
+dur: 27679932
+score: 915
+bucket: "cached_app"
+process_name: "com.google.android.gms"
+oom_adj_id: 17807
+oom_adj_ts: 38126114682
+oom_adj_dur: 10092
+oom_adj_track_id: 1744
+oom_adj_thread_name: "android.display"
+oom_adj_reason: "uiVisibility"
+}
+oom_adjuster_events {
+ts: 38153871600
+dur: 341399658
+score: 905
+bucket: "cached_app"
+process_name: "com.google.android.gms"
+oom_adj_id: 19699
+oom_adj_ts: 38153643898
+oom_adj_dur: 193848
+oom_adj_track_id: 141
+oom_adj_thread_name: "system_server"
+oom_adj_reason: "bindService"
+oom_adj_trigger: "bindService:{com.google.android.gms/com.google.android.gms.auth.trustagent.ActiveUnlockTrustAgent}"
+}
+oom_adjuster_events {
+ts: 38495271258
+dur: 1141317
+score: 925
+bucket: "cached_app"
+process_name: "com.google.android.gms"
+oom_adj_id: 45646
+oom_adj_ts: 38494491107
+oom_adj_dur: 238525
+oom_adj_track_id: 1714
+oom_adj_thread_name: "ActivityManager"
+oom_adj_reason: "startReceiver"
+}
+oom_adjuster_events {
+ts: 38496412575
+dur: 37295695
+score: 915
+bucket: "cached_app"
+process_name: "com.google.android.gms"
+oom_adj_id: 45723
+oom_adj_ts: 38496065203
+oom_adj_dur: 154704
+oom_adj_track_id: 141
+oom_adj_thread_name: "system_server"
+oom_adj_reason: "bindService"
+oom_adj_trigger: "bindService:{com.google.android.gms/com.google.android.gms.chimera.PersistentBoundBrokerService}"
+}
+oom_adjuster_events {
+ts: 38533708270
+dur: 228170817
+score: 0
+bucket: "foreground_app"
+process_name: "com.google.android.gms"
+oom_adj_id: 49044
+oom_adj_ts: 38533304746
+oom_adj_dur: 5160522
+oom_adj_track_id: 1714
+oom_adj_thread_name: "ActivityManager"
+oom_adj_reason: "startReceiver"
+}
+oom_adjuster_events {
+ts: 38761879087
+dur: 397030029
+score: 100
+bucket: "visible_app"
+process_name: "com.google.android.gms"
+oom_adj_id: 61837
+oom_adj_ts: 38761400368
+oom_adj_dur: 198120
+oom_adj_track_id: 2078
+oom_adj_thread_name: "binder:1442_A"
+oom_adj_reason: "finishReceiver"
+}
+oom_adjuster_events {
+ts: 39158909116
+dur: 1031634919
+score: 0
+bucket: "foreground_app"
+  process_name: "com.google.android.gms"
+  oom_adj_id: 82373
+  oom_adj_ts: 39158497251
+  oom_adj_dur: 291057
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "getProvider"
+  oom_adj_trigger: "publishContentProviders: com.google.settings"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 130699423
+  score: 935
+  bucket: "cached_app"
+  process_name: "com.google.android.apps.work.clouddpc"
+  }
+  oom_adjuster_events {
+  ts: 38069943296
+  dur: 56667521
+  score: 975
+  bucket: "cached_app_lmk_first"
+  process_name: "com.google.android.apps.work.clouddpc"
+  oom_adj_id: 12765
+  oom_adj_ts: 38066793597
+  oom_adj_dur: 3206421
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "activityChange"
+  }
+  oom_adjuster_events {
+  ts: 38126610817
+  dur: 368480428
+  score: 935
+  bucket: "cached_app"
+  process_name: "com.google.android.apps.work.clouddpc"
+  oom_adj_id: 17807
+  oom_adj_ts: 38126114682
+  oom_adj_dur: 10092
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "uiVisibility"
+  }
+  oom_adjuster_events {
+  ts: 38495091245
+  dur: 1428156007
+  score: 915
+  bucket: "cached_app"
+  process_name: "com.google.android.apps.work.clouddpc"
+  oom_adj_id: 45646
+  oom_adj_ts: 38494491107
+  oom_adj_dur: 238525
+  oom_adj_track_id: 1714
+  oom_adj_thread_name: "ActivityManager"
+  oom_adj_reason: "startReceiver"
+  }
+  oom_adjuster_events {
+  ts: 39923247252
+  dur: 267296783
+  score: 905
+  bucket: "cached_app"
+  process_name: "com.google.android.apps.work.clouddpc"
+  oom_adj_id: 127482
+  oom_adj_ts: 39922752541
+  oom_adj_dur: 225871
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "bindService"
+  oom_adj_trigger: "bindService:com.google.android.apps.gsa.publicsearch.IPublicSearchService"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 2251300162
+  score: -1000
+  bucket: "native"
+  process_name: "/vendor/bin/pixelstats-vendor"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 130598593
+  score: 955
+  bucket: "cached_app_lmk_first"
+  process_name: "com.google.android.deskclock"
+  }
+  oom_adjuster_events {
+  ts: 38069842466
+  dur: 56676798
+  score: 965
+  bucket: "cached_app_lmk_first"
+  process_name: "com.google.android.deskclock"
+  oom_adj_id: 12765
+  oom_adj_ts: 38066793597
+  oom_adj_dur: 3206421
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "activityChange"
+  }
+  oom_adjuster_events {
+  ts: 38126519264
+  dur: 389354777
+  score: 935
+  bucket: "cached_app"
+  process_name: "com.google.android.deskclock"
+  oom_adj_id: 17807
+  oom_adj_ts: 38126114682
+  oom_adj_dur: 10092
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "uiVisibility"
+  }
+  oom_adjuster_events {
+  ts: 38515874041
+  dur: 1674669994
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.deskclock"
+  oom_adj_id: 48001
+  oom_adj_ts: 38515396462
+  oom_adj_dur: 478312
+  oom_adj_track_id: 1714
+  oom_adj_thread_name: "ActivityManager"
+  oom_adj_reason: "startReceiver"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 1381060833
+  score: 700
+  bucket: "previous_app"
+  process_name: "com.google.android.carrier"
+  }
+  oom_adjuster_events {
+  ts: 39320304706
+  dur: 870239329
+  score: 935
+  bucket: "cached_app"
+  process_name: "com.google.android.carrier"
+  oom_adj_id: 90073
+  oom_adj_ts: 39319425189
+  oom_adj_dur: 7292196
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "activityChange"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 130323365
+  score: 915
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  }
+  oom_adjuster_events {
+  ts: 38069567238
+  dur: 56702596
+  score: 935
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  oom_adj_id: 12765
+  oom_adj_ts: 38066793597
+  oom_adj_dur: 3206421
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "activityChange"
+  }
+  oom_adjuster_events {
+  ts: 38126269834
+  dur: 27681518
+  score: 915
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  oom_adj_id: 17807
+  oom_adj_ts: 38126114682
+  oom_adj_dur: 10092
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "uiVisibility"
+  }
+  oom_adjuster_events {
+  ts: 38153951352
+  dur: 335020468
+  score: 905
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  oom_adj_id: 19699
+  oom_adj_ts: 38153643898
+  oom_adj_dur: 193848
+  oom_adj_track_id: 141
+  oom_adj_thread_name: "system_server"
+  oom_adj_reason: "bindService"
+  oom_adj_trigger: "bindService:{com.google.android.gms/com.google.android.gms.auth.trustagent.ActiveUnlockTrustAgent}"
+  }
+  oom_adjuster_events {
+  ts: 38488971820
+  dur: 5944905
+  score: 915
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  oom_adj_id: 44892
+  oom_adj_ts: 38488003029
+  oom_adj_dur: 561686
+  oom_adj_track_id: 1714
+  oom_adj_thread_name: "ActivityManager"
+  oom_adj_reason: "startReceiver"
+  }
+  oom_adjuster_events {
+  ts: 38494916725
+  dur: 825055827
+  score: 905
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  oom_adj_id: 45646
+  oom_adj_ts: 38494491107
+  oom_adj_dur: 238525
+  oom_adj_track_id: 1714
+  oom_adj_thread_name: "ActivityManager"
+  oom_adj_reason: "startReceiver"
+  }
+  oom_adjuster_events {
+  ts: 39319972552
+  dur: 7305705
+  score: 915
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  oom_adj_id: 90073
+  oom_adj_ts: 39319425189
+  oom_adj_dur: 7292196
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "activityChange"
+  }
+  oom_adjuster_events {
+  ts: 39327278257
+  dur: 863265778
+  score: 905
+  bucket: "cached_app"
+  process_name: "com.google.android.dialer"
+  oom_adj_id: 90585
+  oom_adj_ts: 39326930560
+  oom_adj_dur: 193766
+  oom_adj_track_id: 2078
+  oom_adj_thread_name: "binder:1442_A"
+  oom_adj_reason: "getProvider"
+  oom_adj_trigger: "getContentProvider: com.google.android.gms.chimera"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 1427867880
+  score: 700
+  bucket: "previous_app"
+  process_name: "android.process.acore"
+  }
+  oom_adjuster_events {
+  ts: 39367111753
+  dur: 823432282
+  score: 0
+  bucket: "foreground_app"
+  process_name: "android.process.acore"
+  oom_adj_id: 93094
+  oom_adj_ts: 39366597268
+  oom_adj_dur: 424479
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "getProvider"
+  oom_adj_trigger: "publishContentProviders: contacts;com.android.contacts"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 130480225
+  score: 945
+  bucket: "cached_app"
+  process_name: "com.google.android.devicelockcontroller"
+  }
+  oom_adjuster_events {
+  ts: 38069724098
+  dur: 56693278
+  score: 955
+  bucket: "cached_app_lmk_first"
+  process_name: "com.google.android.devicelockcontroller"
+  oom_adj_id: 12765
+  oom_adj_ts: 38066793597
+  oom_adj_dur: 3206421
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "activityChange"
+  }
+  oom_adjuster_events {
+  ts: 38126417376
+  dur: 368414348
+  score: 925
+  bucket: "cached_app"
+  process_name: "com.google.android.devicelockcontroller"
+  oom_adj_id: 17807
+  oom_adj_ts: 38126114682
+  oom_adj_dur: 10092
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "uiVisibility"
+  }
+  oom_adjuster_events {
+  ts: 38494831724
+  dur: 11603068
+  score: 905
+  bucket: "cached_app"
+  process_name: "com.google.android.devicelockcontroller"
+  oom_adj_id: 45646
+  oom_adj_ts: 38494491107
+  oom_adj_dur: 238525
+  oom_adj_track_id: 1714
+  oom_adj_thread_name: "ActivityManager"
+  oom_adj_reason: "startReceiver"
+  }
+  oom_adjuster_events {
+  ts: 38506434792
+  dur: 113408772
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.devicelockcontroller"
+  oom_adj_id: 46642
+  oom_adj_ts: 38504451597
+  oom_adj_dur: 2294270
+  oom_adj_track_id: 2252
+  oom_adj_thread_name: "pool-149-thread"
+  oom_adj_reason: "startService"
+  oom_adj_trigger: "realStartServiceLocked: com.google.android.devicelockcontroller/com.android.devicelockcontroller.DeviceLockControllerService"
+  }
+  oom_adjuster_events {
+  ts: 38619843564
+  dur: 159404419
+  score: 100
+  bucket: "visible_app"
+  process_name: "com.google.android.devicelockcontroller"
+  oom_adj_id: 54215
+  oom_adj_ts: 38619511777
+  oom_adj_dur: 64657
+  oom_adj_track_id: 2078
+  oom_adj_thread_name: "binder:1442_A"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38779247983
+  dur: 2255860
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.devicelockcontroller"
+  oom_adj_id: 62742
+  oom_adj_ts: 38778898211
+  oom_adj_dur: 68645
+  oom_adj_track_id: 2078
+  oom_adj_thread_name: "binder:1442_A"
+  oom_adj_reason: "startService"
+  oom_adj_trigger: "realStartServiceLocked: com.google.android.devicelockcontroller/com.android.devicelockcontroller.storage.GlobalParametersService"
+  }
+  oom_adjuster_events {
+  ts: 38781503843
+  dur: 1409040192
+  score: 100
+  bucket: "visible_app"
+  process_name: "com.google.android.devicelockcontroller"
+  oom_adj_id: 62995
+  oom_adj_ts: 38781157977
+  oom_adj_dur: 91838
+  oom_adj_track_id: 2078
+  oom_adj_thread_name: "binder:1442_A"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 2251300162
+  score: -700
+  bucket: "persistent_service"
+  process_name: "com.google.android.ims"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 2251300162
+  score: 700
+  bucket: "previous_app"
+  process_name: "com.shannon.rcsservice:shannonrcsservice"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 2251300162
+  score: 0
+  bucket: "foreground_app"
+  process_name: ".ShannonImsService"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 2251300162
+  score: -1000
+  bucket: "native"
+  process_name: "perfetto"
+  }
+  oom_adjuster_events {
+  ts: 37939243873
+  dur: 2251300162
+  score: -1000
+  bucket: "native"
+  process_name: "logcat"
+  }
+  oom_adjuster_events {
+  ts: 40165146381
+  dur: 25397654
+  score: -1000
+  bucket: "native"
+  process_name: "/system/bin/apexd"
+  oom_adj_id: 140426
+  oom_adj_ts: 40157470274
+  oom_adj_dur: 288696
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38125941994
+  dur: 518140177
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.providers.media.module"
+  oom_adj_id: 17769
+  oom_adj_ts: 38125762672
+  oom_adj_dur: 263550
+  oom_adj_track_id: 1744
+  oom_adj_thread_name: "android.display"
+  oom_adj_reason: "activityChange"
+  }
+  oom_adjuster_events {
+  ts: 38644082171
+  dur: 1546461864
+  score: -700
+  bucket: "persistent_service"
+  process_name: "com.google.android.providers.media.module"
+  oom_adj_id: 55121
+  oom_adj_ts: 38643388405
+  oom_adj_dur: 511312
+  oom_adj_track_id: 2079
+  oom_adj_thread_name: "binder:1442_B"
+  oom_adj_reason: "startService"
+  oom_adj_trigger: "realStartServiceLocked: com.google.android.providers.media.module/com.android.providers.media.fuse.ExternalStorageServiceImpl"
+  }
+  oom_adjuster_events {
+  ts: 38186843483
+  dur: 2003700552
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.as"
+  oom_adj_id: 22097
+  oom_adj_ts: 38186268410
+  oom_adj_dur: 421630
+  oom_adj_track_id: 186
+  oom_adj_thread_name: "binder:1442_5"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38200860695
+  dur: 1185413249
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.googlequicksearchbox:interactor"
+  oom_adj_id: 23043
+  oom_adj_ts: 38200551775
+  oom_adj_dur: 788371
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39386273944
+  dur: 804270091
+  score: 100
+  bucket: "visible_app"
+  process_name: "com.google.android.googlequicksearchbox:interactor"
+  oom_adj_id: 94284
+  oom_adj_ts: 39386008807
+  oom_adj_dur: 79997
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38259017311
+  dur: 882407675
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.apps.messaging:rcs"
+  oom_adj_id: 27637
+  oom_adj_ts: 38258394223
+  oom_adj_dur: 413331
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39141424986
+  dur: 111130411
+  score: 200
+  bucket: "perceptible_app"
+  process_name: "com.google.android.apps.messaging:rcs"
+  oom_adj_id: 81723
+  oom_adj_ts: 39141121437
+  oom_adj_dur: 99528
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39252555397
+  dur: 109047811
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.apps.messaging:rcs"
+  oom_adj_id: 86303
+  oom_adj_ts: 39252153908
+  oom_adj_dur: 114095
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "startService"
+  oom_adj_trigger: "realStartServiceLocked: com.google.android.apps.messaging/com.google.android.ims.service.JibeService"
+  }
+  oom_adjuster_events {
+  ts: 39361603208
+  dur: 828940827
+  score: 200
+  bucket: "perceptible_app"
+  process_name: "com.google.android.apps.messaging:rcs"
+  oom_adj_id: 92870
+  oom_adj_ts: 39361130756
+  oom_adj_dur: 183064
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "executingService"
+  }
+  oom_adjuster_events {
+  ts: 38306962135
+  dur: 1883581900
+  score: -800
+  bucket: "persistent_proc"
+  process_name: "com.android.nfc"
+  oom_adj_id: 31449
+  oom_adj_ts: 38306595884
+  oom_adj_dur: 155029
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38305064186
+  dur: 1885479849
+  score: -800
+  bucket: "persistent_proc"
+  process_name: "com.google.SSRestartDetector"
+  oom_adj_id: 31303
+  oom_adj_ts: 38304484352
+  oom_adj_dur: 708333
+  oom_adj_track_id: 140
+  oom_adj_thread_name: "binder:1442_8"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38326049863
+  dur: 1864494172
+  score: -800
+  bucket: "persistent_proc"
+  process_name: "com.google.android.connectivitythermalpowermanager"
+  oom_adj_id: 32688
+  oom_adj_ts: 38324707375
+  oom_adj_dur: 1188680
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38338516619
+  dur: 1852027416
+  score: -800
+  bucket: "persistent_proc"
+  process_name: "com.android.pixellogger"
+  oom_adj_id: 33900
+  oom_adj_ts: 38338115293
+  oom_adj_dur: 168213
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38616906512
+  dur: 1573637523
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.calendar"
+  oom_adj_id: 53968
+  oom_adj_ts: 38616496274
+  oom_adj_dur: 161947
+  oom_adj_track_id: 186
+  oom_adj_thread_name: "binder:1442_5"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38631908506
+  dur: 1558635529
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.apps.youtube.music"
+  oom_adj_id: 54619
+  oom_adj_ts: 38631546852
+  oom_adj_dur: 149129
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38723101051
+  dur: 1467442984
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.googlequicksearchbox:search"
+  oom_adj_id: 59932
+  oom_adj_ts: 38722776670
+  oom_adj_dur: 92366
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38694091693
+  dur: 354634074
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.apps.dreamliner"
+  oom_adj_id: 58368
+  oom_adj_ts: 38693670306
+  oom_adj_dur: 183146
+  oom_adj_track_id: 2080
+  oom_adj_thread_name: "binder:1442_4"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39048725767
+  dur: 7658935
+  score: 250
+  bucket: "perceptible_low_app"
+  process_name: "com.google.android.apps.dreamliner"
+  oom_adj_id: 76270
+  oom_adj_ts: 39048377175
+  oom_adj_dur: 70516
+  oom_adj_track_id: 2080
+  oom_adj_thread_name: "binder:1442_4"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39056384702
+  dur: 47975830
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.apps.dreamliner"
+  oom_adj_id: 76668
+  oom_adj_ts: 39055937355
+  oom_adj_dur: 380290
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "unbindService"
+  oom_adj_trigger: "unbindServiceLocked: com.google.android.apps.dreamliner/.notification.DreamlinerNotificationService from system"
+  }
+  oom_adjuster_events {
+  ts: 39104360532
+  dur: 1086183503
+  score: 905
+  bucket: "cached_app"
+  process_name: "com.google.android.apps.dreamliner"
+  oom_adj_id: 80063
+  oom_adj_ts: 39103545225
+  oom_adj_dur: 445394
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "executingService"
+  }
+  oom_adjuster_events {
+  ts: 38740143044
+  dur: 1450400991
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.youtube"
+  oom_adj_id: 60756
+  oom_adj_ts: 38739755633
+  oom_adj_dur: 567220
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38868313657
+  dur: 1322230378
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.amazon.mp3"
+  oom_adj_id: 67776
+  oom_adj_ts: 38867850400
+  oom_adj_dur: 190674
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38922024513
+  dur: 1268519522
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.apple.android.music"
+  oom_adj_id: 71135
+  oom_adj_ts: 38921580422
+  oom_adj_dur: 178670
+  oom_adj_track_id: 2080
+  oom_adj_thread_name: "binder:1442_4"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 38940122495
+  dur: 1250421540
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.blinkslabs.blinkist.android"
+  oom_adj_id: 71815
+  oom_adj_ts: 38939610695
+  oom_adj_dur: 157634
+  oom_adj_track_id: 2080
+  oom_adj_thread_name: "binder:1442_4"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39113580707
+  dur: 1076963328
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.apps.books"
+  oom_adj_id: 80721
+  oom_adj_ts: 39113152972
+  oom_adj_dur: 217570
+  oom_adj_track_id: 2078
+  oom_adj_thread_name: "binder:1442_A"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39256092181
+  dur: 289942139
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.as.oss"
+  oom_adj_id: 86390
+  oom_adj_ts: 39255719419
+  oom_adj_dur: 205200
+  oom_adj_track_id: 233
+  oom_adj_thread_name: "binder:1442_1"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39546034320
+  dur: 9431030
+  score: 250
+  bucket: "perceptible_low_app"
+  process_name: "com.google.android.as.oss"
+  oom_adj_id: 105322
+  oom_adj_ts: 39545685158
+  oom_adj_dur: 565674
+  oom_adj_track_id: 186
+  oom_adj_thread_name: "binder:1442_5"
+  oom_adj_reason: "executingService"
+  }
+  oom_adjuster_events {
+  ts: 39555465350
+  dur: 13966879
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.as.oss"
+  oom_adj_id: 106015
+  oom_adj_ts: 39555049620
+  oom_adj_dur: 165242
+  oom_adj_track_id: 2080
+  oom_adj_thread_name: "binder:1442_4"
+  oom_adj_reason: "unbindService"
+  oom_adj_trigger: "unbindServiceLocked: com.google.android.as.oss/com.google.android.gms.learning.internal.training.InAppJobService from system"
+  }
+  oom_adjuster_events {
+  ts: 39569432229
+  dur: 621111806
+  score: 905
+  bucket: "cached_app"
+  process_name: "com.google.android.as.oss"
+  oom_adj_id: 106999
+  oom_adj_ts: 39568979388
+  oom_adj_dur: 259034
+  oom_adj_track_id: 186
+  oom_adj_thread_name: "binder:1442_5"
+  oom_adj_reason: "executingService"
+  }
+  oom_adjuster_events {
+  ts: 39274551369
+  dur: 733794515
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.ar.core"
+  oom_adj_id: 87278
+  oom_adj_ts: 39274003273
+  oom_adj_dur: 396607
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 40008345884
+  dur: 182198151
+  score: 250
+  bucket: "perceptible_low_app"
+  process_name: "com.google.ar.core"
+  oom_adj_id: 131515
+  oom_adj_ts: 40007882546
+  oom_adj_dur: 242757
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39301505023
+  dur: 889039012
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.overdrive.mobile.android.libby"
+  oom_adj_id: 88775
+  oom_adj_ts: 39299962380
+  oom_adj_dur: 1461914
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39488785297
+  dur: 701758738
+  score: 0
+  bucket: "foreground_app"
+  process_name: "org.thoughtcrime.securesms"
+  oom_adj_id: 100881
+  oom_adj_ts: 39488438902
+  oom_adj_dur: 97453
+  oom_adj_track_id: 2079
+  oom_adj_thread_name: "binder:1442_B"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39582013894
+  dur: 608530141
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.patreon.android"
+  oom_adj_id: 107953
+  oom_adj_ts: 39581749164
+  oom_adj_dur: 97005
+  oom_adj_track_id: 2080
+  oom_adj_thread_name: "binder:1442_4"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39623861875
+  dur: 566682160
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.spotify.music"
+  oom_adj_id: 110198
+  oom_adj_ts: 39623473000
+  oom_adj_dur: 182292
+  oom_adj_track_id: 2080
+  oom_adj_thread_name: "binder:1442_4"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39614390847
+  dur: 576153188
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.keep"
+  oom_adj_id: 109764
+  oom_adj_ts: 39613914651
+  oom_adj_dur: 409423
+  oom_adj_track_id: 140
+  oom_adj_thread_name: "binder:1442_8"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39993676695
+  dur: 196867340
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.android.keychain"
+  oom_adj_id: 131010
+  oom_adj_ts: 39993326109
+  oom_adj_dur: 117554
+  oom_adj_track_id: 3869
+  oom_adj_thread_name: "binder:1442_10"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39829017800
+  dur: 361526235
+  score: 0
+  bucket: "foreground_app"
+  process_name: "org.videolan.vlc"
+  oom_adj_id: 121538
+  oom_adj_ts: 39828673684
+  oom_adj_dur: 134603
+  oom_adj_track_id: 3859
+  oom_adj_thread_name: "binder:1442_6"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39846639911
+  dur: 343904124
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.android.printspooler"
+  oom_adj_id: 123247
+  oom_adj_ts: 39846332375
+  oom_adj_dur: 148438
+  oom_adj_track_id: 2078
+  oom_adj_thread_name: "binder:1442_A"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 39909157896
+  dur: 281386139
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.android.providers.calendar"
+  oom_adj_id: 126740
+  oom_adj_ts: 39908711892
+  oom_adj_dur: 152140
+  oom_adj_track_id: 2033
+  oom_adj_thread_name: "binder:1442_D"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 40012624042
+  dur: 177919993
+  score: 0
+  bucket: "foreground_app"
+  process_name: "com.google.android.apps.wallpaper"
+  oom_adj_id: 131666
+  oom_adj_ts: 40012341734
+  oom_adj_dur: 97656
+  oom_adj_track_id: 3869
+  oom_adj_thread_name: "binder:1442_10"
+  oom_adj_reason: "processBegin"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 40165146381
+  dur: 25397654
+  score: -1000
+  bucket: "native"
+  process_name: "<pre-initialized>"
+  oom_adj_id: 140426
+  oom_adj_ts: 40157470274
+  oom_adj_dur: 288696
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 40165146381
+  dur: 25397654
+  score: -1000
+  bucket: "native"
+  process_name: "<pre-initialized>"
+  oom_adj_id: 140426
+  oom_adj_ts: 40157470274
+  oom_adj_dur: 288696
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+  oom_adjuster_events {
+  ts: 40165146381
+  dur: 25397654
+  score: -1000
+  bucket: "native"
+  process_name: "com.google.android.apps.messaging"
+  oom_adj_id: 140426
+  oom_adj_ts: 40157470274
+  oom_adj_dur: 288696
+  oom_adj_track_id: 217
+  oom_adj_thread_name: "binder:1442_7"
+  oom_adj_reason: "executingService"
+  oom_adj_trigger: "binder reply"
+  }
+}

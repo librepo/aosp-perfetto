@@ -56,4 +56,84 @@ android_boot {
         alloc_gc_count: 0
         mb_per_ms_of_gc: 0.8829305684617433
     }
+    post_boot_oom_adjuster_aggregation_by_bucket {
+        name: "cached_app"
+        avg_dur: 496152209.71428573
+        avg_oom_adj_dur: 1944551.0952380951
+    }
+    post_boot_oom_adjuster_aggregation_by_bucket {
+        name: "foreground_app"
+        avg_dur: 738782983.750000
+        avg_oom_adj_dur: 483407.343750
+    }
+    post_boot_oom_adjuster_aggregation_by_bucket {
+        name: "native"
+        avg_dur: 25397654.000000
+        avg_oom_adj_dur: 288696.000000
+    }
+    post_boot_oom_adjuster_aggregation_by_bucket {
+        name: "perceptible_app"
+        avg_dur: 470035619.000000
+        avg_oom_adj_dur: 141296.000000
+    }
+    post_boot_oom_adjuster_aggregation_by_bucket {
+        name: "perceptible_low_app"
+        avg_dur: 66429372.000000
+        avg_oom_adj_dur: 292982.3333333333
+    }
+    post_boot_oom_adjuster_aggregation_by_bucket {
+        name: "persistent_service"
+        avg_dur: 1546461864.000000
+        avg_oom_adj_dur: 511312.000000
+    }
+    post_boot_oom_adjuster_aggregation_by_bucket {
+        name: "visible_app"
+        avg_dur: 692436182.750000
+        avg_oom_adj_dur: 108653.000000
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "activityChange"
+        avg_dur: 742573064.500000
+        avg_oom_adj_dur: 6121311.166666667
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "bindService"
+        avg_dur: 462495419.000000
+        avg_oom_adj_dur: 160115.83333333334
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "executingService"
+        avg_dur: 380068570.0714286
+        avg_oom_adj_dur: 232660.2142857143
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "finishReceiver"
+        avg_dur: 397030029.000000
+        avg_oom_adj_dur: 198120.000000
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "getProvider"
+        avg_dur: 900825806.250000
+        avg_oom_adj_dur: 383901.000000
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "processBegin"
+        avg_dur: 811923313.9523809
+        avg_oom_adj_dur: 257078.14285714287
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "startReceiver"
+        avg_dur: 464688633.7777778
+        avg_oom_adj_dur: 883870.1111111111
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "startService"
+        avg_dur: 442793576.750000
+        avg_oom_adj_dur: 747080.500000
+    }
+    post_boot_oom_adjuster_aggregation_by_reason {
+        name: "unbindService"
+        avg_dur: 30971354.500000
+        avg_oom_adj_dur: 272766.000000
+    }
 }

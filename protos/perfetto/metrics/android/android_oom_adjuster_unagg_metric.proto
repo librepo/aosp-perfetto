@@ -1,0 +1,49 @@
+/*
+ * Copyright (C) 2024 The Android Open Source Project
+ *
+ * Licensed under the Apache License; Version 2.0 (the "License")= ;
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing; software
+ * distributed under the License is distributed on an "AS IS" BASIS;
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND; either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+syntax = "proto2";
+
+package perfetto.protos;
+
+message AndroidOomAdjusterUnaggMetric {
+  message OomAdjusterEvent {
+    // Timestamp the oom_adj score of the process changed
+    optional int64 ts = 1;
+    // Duration until the next oom_adj score change of the process.
+    optional int64  dur = 2;
+    // oom_adj score of the process.
+    optional int64 score = 3;
+    // oom_adj bucket of the process.
+    optional string bucket = 4;
+    // Name of the process having an oom_adj update.
+    optional string process_name = 5;
+    // Slice id of the latest oom_adj update in the system_server.
+    optional int64 oom_adj_id = 6;
+    // Timestamp of the latest oom_adj update in the system_server.
+    optional int64 oom_adj_ts = 7;
+    // Duration of the latest oom_adj update in the system_server.
+    optional int64 oom_adj_dur = 8;
+    // Track id of the latest oom_adj update in the system_server
+    optional int64 oom_adj_track_id = 9;
+    // Thread name of the latest oom_adj update in the system_server.
+    optional string oom_adj_thread_name = 10;
+    // Reason for the latest oom_adj update in the system_server.
+    optional string oom_adj_reason = 11;
+    // Trigger for the latest oom_adj update in the system_server.
+    optional string oom_adj_trigger = 12;
+  }
+  repeated OomAdjusterEvent oom_adjuster_events = 1;
+}
