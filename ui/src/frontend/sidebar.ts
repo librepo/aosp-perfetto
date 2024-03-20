@@ -945,7 +945,11 @@ export class Sidebar implements m.ClassComponent {
       shouldShowHiringBanner() ? m(HiringBanner) : null,
       m(
         `header.${getCurrentChannel()}`,
-        m(`img[src=${globals.root}assets/brand.png].brand`),
+        m(
+          'a',
+          {href: '/'},
+          m(`img[src=${globals.root}assets/brand.png].brand`),
+        ),
         m(
           'button.sidebar-button',
           {
