@@ -15,17 +15,22 @@
  */
 
 #include "src/trace_processor/importers/proto/winscope/winscope_module.h"
+#include "protos/perfetto/trace/android/winscope_trace_packet.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
 
 using perfetto::protos::pbzero::TracePacket;
+using perfetto::protos::pbzero::WinscopeTracePacket;
 
 WinscopeModule::WinscopeModule(TraceProcessorContext* context)
-    : surfaceflinger_layers_parser_(context),
+    : inputmethod_clients_parser_(context),
+      surfaceflinger_layers_parser_(context),
       surfaceflinger_transactions_parser_(context),
       shell_transitions_parser_(context),
       protolog_parser_(context) {
+  RegisterForField(WinscopeTracePacket::kInputmethodClientsFieldNumber,
+                   context);
   RegisterForField(TracePacket::kSurfaceflingerLayersSnapshotFieldNumber,
                    context);
   RegisterForField(TracePacket::kSurfaceflingerTransactionsFieldNumber,
@@ -41,6 +46,12 @@ void WinscopeModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
                                           const TracePacketData& data,
                                           uint32_t field_id) {
   switch (field_id) {
+    case WinscopeTracePacket::kInputmethodClientsFieldNumber:
+      inputmethod_clients_parser_.Parse(
+          timestamp,
+          decoder.at<WinscopeTracePacket::kInputmethodClientsFieldNumber>()
+              .as_bytes());
+      return;
     case TracePacket::kSurfaceflingerLayersSnapshotFieldNumber:
       surfaceflinger_layers_parser_.Parse(
           timestamp, decoder.surfaceflinger_layers_snapshot());
