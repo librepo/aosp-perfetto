@@ -1,59 +1,933 @@
 android_boot {
-    system_server_durations {
-        total_dur: 90219646678
-        uninterruptible_sleep_dur: 618417159
-    }
-    systemui_durations {
-        total_dur: 48481027953
-        uninterruptible_sleep_dur: 796263
-    }
-    launcher_durations {
-        total_dur: 23595248987
-        uninterruptible_sleep_dur: 257290255
-    }
-    gms_durations {
-        total_dur: 27804143410
-        uninterruptible_sleep_dur: 101685087
-    }
-    launcher_breakdown {
-        cold_start_dur: 403543498
-    }
-    full_trace_process_start_aggregation {
-        total_start_sum: 10678297679
-        num_of_processes: 29
-        average_start_time: 368217161.3448276
-    }
-    post_boot_process_start_aggregation {
-        total_start_sum: 6112984648
-        num_of_processes: 21
-        average_start_time: 291094507.04761904
-    }
-    full_trace_gc_aggregation {
-        total_gc_count: 4
-        num_of_processes_with_gc: 4
-        num_of_threads_with_gc: 4
-        avg_gc_duration: 260516077.75
-        avg_running_gc_duration: 3902628.5
-        full_gc_count: 4
-        collector_transition_gc_count: 0
-        young_gc_count: 0
-        native_alloc_gc_count: 0
-        explicit_gc_count: 0
-        alloc_gc_count: 0
-        mb_per_ms_of_gc: 0.8829305684617432
-    }
-    post_boot_gc_aggregation {
-        total_gc_count: 4
-        num_of_processes_with_gc: 4
-        num_of_threads_with_gc: 4
-        avg_gc_duration: 260516077.75
-        avg_running_gc_duration: 3902628.5
-        full_gc_count: 4
-        collector_transition_gc_count: 0
-        young_gc_count: 0
-        native_alloc_gc_count: 0
-        explicit_gc_count: 0
-        alloc_gc_count: 0
-        mb_per_ms_of_gc: 0.8829305684617432
-    }
+system_server_durations {
+total_dur: 90219646678
+uninterruptible_sleep_dur: 618417159
+}
+systemui_durations {
+total_dur: 48481027953
+uninterruptible_sleep_dur: 796263
+}
+launcher_durations {
+total_dur: 23595248987
+uninterruptible_sleep_dur: 257290255
+}
+gms_durations {
+total_dur: 27804143410
+uninterruptible_sleep_dur: 101685087
+}
+launcher_breakdown {
+cold_start_dur: 403543498
+}
+full_trace_process_start_aggregation {
+total_start_sum: 10678297679
+num_of_processes: 29
+average_start_time: 368217161.3448276
+}
+post_boot_process_start_aggregation {
+total_start_sum: 6112984648
+num_of_processes: 21
+average_start_time: 291094507.04761904
+}
+full_trace_gc_aggregation {
+total_gc_count: 4
+num_of_processes_with_gc: 4
+num_of_threads_with_gc: 4
+avg_gc_duration: 260516077.75
+avg_running_gc_duration: 3902628.5
+full_gc_count: 4
+collector_transition_gc_count: 0
+young_gc_count: 0
+native_alloc_gc_count: 0
+explicit_gc_count: 0
+alloc_gc_count: 0
+mb_per_ms_of_gc: 0.8829305684617432
+}
+post_boot_gc_aggregation {
+total_gc_count: 4
+num_of_processes_with_gc: 4
+num_of_threads_with_gc: 4
+avg_gc_duration: 260516077.75
+avg_running_gc_duration: 3902628.5
+full_gc_count: 4
+collector_transition_gc_count: 0
+young_gc_count: 0
+native_alloc_gc_count: 0
+explicit_gc_count: 0
+alloc_gc_count: 0
+mb_per_ms_of_gc: 0.8829305684617432
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 16
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "foreground_app"
+bucket: "cached_app"
+count: 3
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "previous_app"
+bucket: "cached_app"
+count: 2
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+bucket: "foreground_app"
+count: 21
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 4
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "perceptible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "perceptible_low_app"
+bucket: "foreground_app"
+count: 2
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "previous_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "visible_app"
+bucket: "foreground_app"
+count: 3
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+bucket: "native"
+count: 4
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "foreground_app"
+bucket: "perceptible_app"
+count: 2
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "foreground_app"
+bucket: "perceptible_low_app"
+count: 3
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "foreground_app"
+bucket: "persistent_service"
+count: 1
+}
+oom_adjuster_transition_counts_global {
+name: "GLOBAL"
+previous_bucket: "foreground_app"
+bucket: "visible_app"
+count: 4
+}
+oom_adjuster_transition_counts_by_process {
+name: "/system/bin/apexd"
+bucket: "native"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "<pre-initialized>"
+bucket: "native"
+count: 2
+}
+oom_adjuster_transition_counts_by_process {
+name: "android.process.acore"
+previous_bucket: "previous_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.amazon.mp3"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.android.keychain"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.android.printspooler"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.android.providers.calendar"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.android.settings"
+previous_bucket: "foreground_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.apple.android.music"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.blinkslabs.blinkist.android"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.books"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.dreamliner"
+previous_bucket: "foreground_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.dreamliner"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.dreamliner"
+previous_bucket: "perceptible_low_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.dreamliner"
+previous_bucket: "foreground_app"
+bucket: "perceptible_low_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.messaging"
+bucket: "native"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.messaging:rcs"
+previous_bucket: "perceptible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.messaging:rcs"
+previous_bucket: "foreground_app"
+bucket: "perceptible_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.nexuslauncher"
+previous_bucket: "visible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.wallpaper"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.wellbeing"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 5
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.wellbeing"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.work.clouddpc"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.apps.youtube.music"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.as.oss"
+previous_bucket: "foreground_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.as.oss"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.as.oss"
+previous_bucket: "perceptible_low_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.as.oss"
+previous_bucket: "foreground_app"
+bucket: "perceptible_low_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.calendar"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.carrier"
+previous_bucket: "previous_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.cellbroadcastreceiver"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.deskclock"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.devicelockcontroller"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.devicelockcontroller"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.devicelockcontroller"
+previous_bucket: "visible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.devicelockcontroller"
+previous_bucket: "foreground_app"
+bucket: "visible_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.dialer"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 4
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.gms"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.gms"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.gms"
+previous_bucket: "visible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.gms"
+previous_bucket: "foreground_app"
+bucket: "visible_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.googlequicksearchbox:interactor"
+previous_bucket: "foreground_app"
+bucket: "visible_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.googlequicksearchbox:search"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.keep"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.permissioncontroller"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.providers.media.module"
+previous_bucket: "foreground_app"
+bucket: "persistent_service"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.android.youtube"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.ar.core"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.ar.core"
+previous_bucket: "foreground_app"
+bucket: "perceptible_low_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.google.euiccpixel"
+previous_bucket: "previous_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.overdrive.mobile.android.libby"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.patreon.android"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "com.spotify.music"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "org.thoughtcrime.securesms"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_process {
+name: "org.videolan.vlc"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "activityChange"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 3
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "bindService"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 5
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "getProvider"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "startReceiver"
+previous_bucket: "cached_app"
+bucket: "cached_app"
+count: 7
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "activityChange"
+previous_bucket: "foreground_app"
+bucket: "cached_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "executingService"
+previous_bucket: "foreground_app"
+bucket: "cached_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "activityChange"
+previous_bucket: "previous_app"
+bucket: "cached_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "processBegin"
+bucket: "foreground_app"
+count: 21
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "getProvider"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "startReceiver"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "startService"
+previous_bucket: "cached_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "startService"
+previous_bucket: "perceptible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "unbindService"
+previous_bucket: "perceptible_low_app"
+bucket: "foreground_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "getProvider"
+previous_bucket: "previous_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "bindService"
+previous_bucket: "visible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "getProvider"
+previous_bucket: "visible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "startService"
+previous_bucket: "visible_app"
+bucket: "foreground_app"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "executingService"
+bucket: "native"
+count: 4
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "executingService"
+previous_bucket: "foreground_app"
+bucket: "perceptible_app"
+count: 2
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "executingService"
+previous_bucket: "foreground_app"
+bucket: "perceptible_low_app"
+count: 3
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "startService"
+previous_bucket: "foreground_app"
+bucket: "persistent_service"
+count: 1
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "executingService"
+previous_bucket: "foreground_app"
+bucket: "visible_app"
+count: 3
+}
+oom_adjuster_transition_counts_by_oom_adj_reason {
+name: "finishReceiver"
+previous_bucket: "foreground_app"
+bucket: "visible_app"
+count: 1
+}
+post_boot_oom_adjuster_duration_agg_global {
+name: "GLOBAL"
+min_dur: 64657
+max_dur: 7292196
+avg_dur: 889057.5373134328
+total_dur: 59566855
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "/system/bin/apexd"
+min_dur: 288696
+max_dur: 288696
+avg_dur: 288696.0
+total_dur: 288696
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "<pre-initialized>"
+min_dur: 288696
+max_dur: 288696
+avg_dur: 288696.0
+total_dur: 577392
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "android.process.acore"
+min_dur: 424479
+max_dur: 424479
+avg_dur: 424479.0
+total_dur: 424479
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.amazon.mp3"
+min_dur: 190674
+max_dur: 190674
+avg_dur: 190674.0
+total_dur: 190674
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.android.keychain"
+min_dur: 117554
+max_dur: 117554
+avg_dur: 117554.0
+total_dur: 117554
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.android.printspooler"
+min_dur: 148438
+max_dur: 148438
+avg_dur: 148438.0
+total_dur: 148438
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.android.providers.calendar"
+min_dur: 152140
+max_dur: 152140
+avg_dur: 152140.0
+total_dur: 152140
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.android.settings"
+min_dur: 266887
+max_dur: 266887
+avg_dur: 266887.0
+total_dur: 266887
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.apple.android.music"
+min_dur: 178670
+max_dur: 178670
+avg_dur: 178670.0
+total_dur: 178670
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.blinkslabs.blinkist.android"
+min_dur: 157634
+max_dur: 157634
+avg_dur: 157634.0
+total_dur: 157634
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.books"
+min_dur: 217570
+max_dur: 217570
+avg_dur: 217570.0
+total_dur: 217570
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.dreamliner"
+min_dur: 70516
+max_dur: 445394
+avg_dur: 269836.5
+total_dur: 1079346
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.messaging"
+min_dur: 288696
+max_dur: 288696
+avg_dur: 288696.0
+total_dur: 288696
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.messaging:rcs"
+min_dur: 99528
+max_dur: 183064
+avg_dur: 132229.0
+total_dur: 396687
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.nexuslauncher"
+min_dur: 67180
+max_dur: 67180
+avg_dur: 67180.0
+total_dur: 67180
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.wallpaper"
+min_dur: 97656
+max_dur: 97656
+avg_dur: 97656.0
+total_dur: 97656
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.wellbeing"
+min_dur: 154704
+max_dur: 626302
+avg_dur: 323242.1666666667
+total_dur: 1939453
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.work.clouddpc"
+min_dur: 225871
+max_dur: 238525
+avg_dur: 232198.0
+total_dur: 464396
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.apps.youtube.music"
+min_dur: 149129
+max_dur: 149129
+avg_dur: 149129.0
+total_dur: 149129
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.as.oss"
+min_dur: 165242
+max_dur: 565674
+avg_dur: 298787.5
+total_dur: 1195150
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.calendar"
+min_dur: 161947
+max_dur: 161947
+avg_dur: 161947.0
+total_dur: 161947
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.carrier"
+min_dur: 7292196
+max_dur: 7292196
+avg_dur: 7292196.0
+total_dur: 7292196
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.cellbroadcastreceiver"
+min_dur: 7292196
+max_dur: 7292196
+avg_dur: 7292196.0
+total_dur: 7292196
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.deskclock"
+min_dur: 478312
+max_dur: 478312
+avg_dur: 478312.0
+total_dur: 478312
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.devicelockcontroller"
+min_dur: 64657
+max_dur: 2294270
+avg_dur: 551587.0
+total_dur: 2757935
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.dialer"
+min_dur: 193766
+max_dur: 7292196
+avg_dur: 2071543.25
+total_dur: 8286173
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.gms"
+min_dur: 154704
+max_dur: 5160522
+avg_dur: 1208585.6
+total_dur: 6042928
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.googlequicksearchbox:interactor"
+min_dur: 79997
+max_dur: 79997
+avg_dur: 79997.0
+total_dur: 79997
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.googlequicksearchbox:search"
+min_dur: 92366
+max_dur: 92366
+avg_dur: 92366.0
+total_dur: 92366
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.keep"
+min_dur: 409423
+max_dur: 409423
+avg_dur: 409423.0
+total_dur: 409423
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.permissioncontroller"
+min_dur: 7292196
+max_dur: 7292196
+avg_dur: 7292196.0
+total_dur: 7292196
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.providers.media.module"
+min_dur: 511312
+max_dur: 511312
+avg_dur: 511312.0
+total_dur: 511312
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.android.youtube"
+min_dur: 567220
+max_dur: 567220
+avg_dur: 567220.0
+total_dur: 567220
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.ar.core"
+min_dur: 242757
+max_dur: 396607
+avg_dur: 319682.0
+total_dur: 639364
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.google.euiccpixel"
+min_dur: 7292196
+max_dur: 7292196
+avg_dur: 7292196.0
+total_dur: 7292196
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.overdrive.mobile.android.libby"
+min_dur: 1461914
+max_dur: 1461914
+avg_dur: 1461914.0
+total_dur: 1461914
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.patreon.android"
+min_dur: 97005
+max_dur: 97005
+avg_dur: 97005.0
+total_dur: 97005
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "com.spotify.music"
+min_dur: 182292
+max_dur: 182292
+avg_dur: 182292.0
+total_dur: 182292
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "org.thoughtcrime.securesms"
+min_dur: 97453
+max_dur: 97453
+avg_dur: 97453.0
+total_dur: 97453
+}
+post_boot_oom_adjuster_duration_agg_by_process {
+name: "org.videolan.vlc"
+min_dur: 134603
+max_dur: 134603
+avg_dur: 134603.0
+total_dur: 134603
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "activityChange"
+min_dur: 266887
+max_dur: 7292196
+avg_dur: 6121311.166666667
+total_dur: 36727867
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "bindService"
+min_dur: 67180
+max_dur: 225871
+avg_dur: 160115.83333333334
+total_dur: 960695
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "executingService"
+min_dur: 64657
+max_dur: 565674
+avg_dur: 232660.2142857143
+total_dur: 3257243
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "finishReceiver"
+min_dur: 198120
+max_dur: 198120
+avg_dur: 198120.0
+total_dur: 198120
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "getProvider"
+min_dur: 193766
+max_dur: 626302
+avg_dur: 383901.0
+total_dur: 1535604
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "processBegin"
+min_dur: 92366
+max_dur: 1461914
+avg_dur: 257078.14285714287
+total_dur: 5398641
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "startReceiver"
+min_dur: 238525
+max_dur: 5160522
+avg_dur: 883870.1111111111
+total_dur: 7954831
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "startService"
+min_dur: 68645
+max_dur: 2294270
+avg_dur: 747080.5
+total_dur: 2988322
+}
+post_boot_oom_adjuster_duration_agg_by_oom_adj_reason {
+name: "unbindService"
+min_dur: 165242
+max_dur: 380290
+avg_dur: 272766.0
+total_dur: 545532
+}
 }
