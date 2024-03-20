@@ -1713,6 +1713,8 @@ perfetto_filegroup(
     srcs = [
         "src/trace_processor/importers/proto/winscope/inputmethod_clients_parser.cc",
         "src/trace_processor/importers/proto/winscope/inputmethod_clients_parser.h",
+        "src/trace_processor/importers/proto/winscope/inputmethod_service_parser.cc",
+        "src/trace_processor/importers/proto/winscope/inputmethod_service_parser.h",
         "src/trace_processor/importers/proto/winscope/protolog_messages_tracker.cc",
         "src/trace_processor/importers/proto/winscope/protolog_messages_tracker.h",
         "src/trace_processor/importers/proto/winscope/protolog_parser.cc",

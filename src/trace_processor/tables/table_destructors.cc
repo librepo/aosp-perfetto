@@ -137,6 +137,7 @@ V8RegexpCodeTable::~V8RegexpCodeTable() = default;
 
 // winscope_tables_py.h
 InputMethodClientsTable::~InputMethodClientsTable() = default;
+InputMethodServiceTable::~InputMethodServiceTable() = default;
 SurfaceFlingerLayersSnapshotTable::~SurfaceFlingerLayersSnapshotTable() =
     default;
 SurfaceFlingerLayerTable::~SurfaceFlingerLayerTable() = default;
