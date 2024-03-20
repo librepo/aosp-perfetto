@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "a93645a290f5f3314f984f24ae0504ac5f4bd8d6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a0cb656_ccba45eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T11:12:27Z",
+      "side": 1,
+      "message": "lgtm but we should add an entry to src/frontend/help_modal.ts - https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/ui/src/frontend/help_modal.ts;l\u003d243?q\u003d%22Open%20command%20palette%22 . Actually nowadays we might be able to achieve a long term dream of mine and populate the keyboard help thingy automatically.",
+      "revId": "a93645a290f5f3314f984f24ae0504ac5f4bd8d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
