@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d44eadfd_f3205c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:42:19Z",
+      "side": 1,
+      "message": "Thanks! This also appears to avoid emitting the full proto names for enums:\n\n```\n@@ -1057,7 +1261,7 @@ class PackedRepeatedFields : public ::protozero::Message {\n       51,\n       ::protozero::proto_utils::RepetitionType::kRepeatedPacked,\n       ::protozero::proto_utils::ProtoSchemaType::kEnum,\n-      ::protozero::test::protos::pbzero::SmallEnum,\n+      SmallEnum,\n       PackedRepeatedFields\u003e;\n \n   static constexpr FieldMetadata_SmallEnum kSmallEnum{};\n```\n\nwhich is nice",
+      "revId": "d8dc080d2203aff73903d064994ee321f4bf0a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8756838_5e1fbe33",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:42:19Z",
+      "side": 1,
+      "message": "Nit: we should do reverse iteration here\n```suggestion\n      for (auto it \u003d namespaces.rbegin(); it !\u003d namespaces.rend(); ++it) {\n        const auto\u0026 ns \u003d *it;\n```",
+      "range": {
+        "startLine": 578,
+        "startChar": 0,
+        "endLine": 578,
+        "endChar": 41
+      },
+      "revId": "d8dc080d2203aff73903d064994ee321f4bf0a7e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
