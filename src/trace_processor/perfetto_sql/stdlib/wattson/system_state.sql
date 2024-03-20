@@ -15,6 +15,7 @@
 INCLUDE PERFETTO MODULE wattson.arm_dsu;
 INCLUDE PERFETTO MODULE wattson.cpu_freq;
 INCLUDE PERFETTO MODULE wattson.cpu_idle;
+INCLUDE PERFETTO MODULE wattson.default_attributes;
 
 -- Combines idle and freq tables with all CPUs in the system to create unique system states in time.
 CREATE VIRTUAL TABLE wattson_idle_and_freq
@@ -57,6 +58,20 @@ CREATE VIRTUAL TABLE wattson_idle_freq_ddr_l3
 USING
   SPAN_OUTER_JOIN(wattson_idle_freq_ddr, wattson_l3_rate);
 
+-- Create time window from wrapper table or uses entire trace by default.
+CREATE PERFETTO VIEW wattson_time_window
+AS
+SELECT
+  -- Start time of the window of interest.
+  CAST(start_time_ns as integer) AS ts,
+  -- Duration of the window of interest.
+  CAST(dur_ns as integer) AS dur
+FROM wattson_run_specific_attributes;
+
+-- Final table that is cut off to fit within the requested time window.
+CREATE VIRTUAL TABLE wattson_idle_freq_ddr_l3_window
+USING SPAN_JOIN(wattson_idle_freq_ddr_l3, wattson_time_window);
+
 -- Create final table of system states needed for Wattson to estimate energy.
 CREATE PERFETTO VIEW wattson_system_states
 AS
@@ -70,7 +85,7 @@ WITH
       round(dur * ddr_count_per_ns, 0) AS ddr_count,
       -- Number of L3 counts in this system state.
       round(dur * l3_count_per_ns, 0) AS l3_count
-    FROM wattson_idle_freq_ddr_l3
+    FROM wattson_idle_freq_ddr_l3_window
     WHERE has_idle_freq IS NOT NULL
   )
 SELECT
