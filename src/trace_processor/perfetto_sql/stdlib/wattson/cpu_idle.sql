@@ -12,20 +12,7 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
--- device_specific_values that will be changed by wattson.py based on the devices
-DROP VIEW IF EXISTS wattson_device_specific_values;
-CREATE PERFETTO VIEW wattson_device_specific_values
-AS
-SELECT
-  0 AS CPU0_deep_idle_offset_ns,
-  0 AS CPU1_deep_idle_offset_ns,
-  0 AS CPU2_deep_idle_offset_ns,
-  0 AS CPU3_deep_idle_offset_ns,
-  0 AS CPU4_deep_idle_offset_ns,
-  0 AS CPU5_deep_idle_offset_ns,
-  0 AS CPU6_deep_idle_offset_ns,
-  0 AS CPU7_deep_idle_offset_ns;
+INCLUDE PERFETTO MODULE wattson.default_attributes;
 
 -- Gets all the cpu idle slices with additional info for determining deep idle time offset.
 DROP VIEW IF EXISTS wattson_idle_states;
@@ -98,7 +85,7 @@ SELECT
   ts,
   -- Duration of CPU0 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(0, v.CPU0_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(0, CPU0_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU1
 DROP VIEW IF EXISTS wattson_idle_1;
@@ -111,7 +98,7 @@ SELECT
   ts,
   -- Duration of CPU1 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(1, v.CPU1_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(1, CPU1_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU2
 DROP VIEW IF EXISTS wattson_idle_2;
@@ -124,7 +111,7 @@ SELECT
   ts,
   -- Duration of CPU2 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(2, v.CPU2_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(2, CPU2_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU3
 DROP VIEW IF EXISTS wattson_idle_3;
@@ -137,7 +124,7 @@ SELECT
   ts,
   -- Duration of CPU3 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(3, v.CPU3_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(3, CPU3_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU4
 DROP VIEW IF EXISTS wattson_idle_4;
@@ -150,7 +137,7 @@ SELECT
   ts,
   -- Duration of CPU4 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(4, v.CPU4_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(4, CPU4_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU5
 DROP VIEW IF EXISTS wattson_idle_5;
@@ -163,7 +150,7 @@ SELECT
   ts,
   -- Duration of CPU5 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(5, v.CPU5_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(5, CPU5_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU6
 DROP VIEW IF EXISTS wattson_idle_6;
@@ -176,7 +163,7 @@ SELECT
   ts,
   -- Duration of CPU6 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(6, v.CPU6_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(6, CPU6_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU7
 DROP VIEW IF EXISTS wattson_idle_7;
@@ -189,7 +176,7 @@ SELECT
   ts,
   -- Duration of CPU7 current idle state.
   dur
-FROM wattson_device_specific_values v, _adjust_deep_idle(7, v.CPU7_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(7, CPU7_deep_idle_offset_ns);
 
 -- Combine idle table n with tables that already have 0..n-1 idle.
 DROP TABLE IF EXISTS wattson_idle_01;
