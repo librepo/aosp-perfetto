@@ -176,6 +176,7 @@ gensrcs {
     name: "perfetto_trace_javastream_protos",
     srcs: [
         ":perfetto_winscope_trace_packet_filegroup_proto",
+        "protos/perfetto/trace/android/typedef.proto"
     ],
     tools: [
         "aprotoc",
