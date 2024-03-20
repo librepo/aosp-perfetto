@@ -16,6 +16,12 @@ import("../../../../../gn/perfetto_cc_proto_descriptor.gni")
 
 source_set("full") {
   sources = [
+    "inputmethod_clients_parser.cc",
+    "inputmethod_clients_parser.h",
+    "inputmethod_service_parser.cc",
+    "inputmethod_service_parser.h",
+    "inputmethod_manager_service_parser.cc",
+    "inputmethod_manager_service_parser.h",
     "protolog_messages_tracker.cc",
     "protolog_messages_tracker.h",
     "protolog_parser.cc",
@@ -39,8 +45,9 @@ source_set("full") {
     "../../../../../gn:default_deps",
     "../../../../../protos/perfetto/trace:zero",
     "../../../../../protos/perfetto/trace/android:zero",
-    "../../../../../protos/perfetto/trace/android:winscope_regular:zero",
+    "../../../../../protos/perfetto/trace/android:winscope_common:zero",
     "../../../../../protos/perfetto/trace/android:winscope_extensions:zero",
+    "../../../../../protos/perfetto/trace/android:winscope_regular:zero",
     "../../../../../protos/perfetto/trace/interned_data:zero",
     "../../../../../protos/perfetto/trace/profiling:zero",
     "../../../../protozero",
