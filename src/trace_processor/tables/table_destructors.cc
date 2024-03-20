@@ -131,6 +131,7 @@ V8WasmScriptTable::~V8WasmScriptTable() = default;
 V8JsFunctionTable::~V8JsFunctionTable() = default;
 
 // winscope_tables_py.h
+InputMethodClientsTable::~InputMethodClientsTable() = default;
 SurfaceFlingerLayersSnapshotTable::~SurfaceFlingerLayersSnapshotTable() =
     default;
 SurfaceFlingerLayerTable::~SurfaceFlingerLayerTable() = default;
