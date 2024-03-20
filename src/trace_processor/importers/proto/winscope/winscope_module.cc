@@ -22,10 +22,12 @@ namespace trace_processor {
 using perfetto::protos::pbzero::TracePacket;
 
 WinscopeModule::WinscopeModule(TraceProcessorContext* context)
-    : surfaceflinger_layers_parser_(context),
+    : inputmethod_clients_parser_(context),
+      surfaceflinger_layers_parser_(context),
       surfaceflinger_transactions_parser_(context),
       shell_transitions_parser_(context),
       protolog_parser_(context) {
+  RegisterForField(TracePacket::kInputmethodClientsFieldNumber, context);
   RegisterForField(TracePacket::kSurfaceflingerLayersSnapshotFieldNumber,
                    context);
   RegisterForField(TracePacket::kSurfaceflingerTransactionsFieldNumber,
@@ -41,6 +43,10 @@ void WinscopeModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
                                           const TracePacketData& data,
                                           uint32_t field_id) {
   switch (field_id) {
+    case TracePacket::kInputmethodClientsFieldNumber:
+      inputmethod_clients_parser_.Parse(timestamp,
+                                        decoder.inputmethod_clients());
+      return;
     case TracePacket::kSurfaceflingerLayersSnapshotFieldNumber:
       surfaceflinger_layers_parser_.Parse(
           timestamp, decoder.surfaceflinger_layers_snapshot());
