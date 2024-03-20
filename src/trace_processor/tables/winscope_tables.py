@@ -20,6 +20,22 @@ from python.generators.trace_processor_table.public import TableDoc
 from python.generators.trace_processor_table.public import CppUint32
 from python.generators.trace_processor_table.public import CppString
 
+INPUTMETHOD_CLIENTS_TABLE = Table(
+    python_module=__file__,
+    class_name='InputMethodClients',
+    sql_name='inputmethod_clients',
+    columns=[
+        C('ts', CppInt64()),
+        C('arg_set_id', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='SurfaceFlinger layer',
+        group='Winscope',
+        columns={
+            'ts': 'The timestamp the dump was triggered',
+            'arg_set_id': 'Extra args parsed from the proto message',
+        }))
+
 SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE = Table(
     python_module=__file__,
     class_name='SurfaceFlingerLayersSnapshotTable',
