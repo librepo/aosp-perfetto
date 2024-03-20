@@ -266,7 +266,7 @@ export class Timeline {
 
   // Whenever start/end px of the timeScale is changed, update
   // the resolution.
-  updateLocalLimits(pxStart: number, pxEnd: number) {
+  updateTimelineSize(pxStart: number, pxEnd: number) {
     // Numbers received here can be negative or equal, but we should fix that
     // before updating the timescale.
     pxStart = Math.max(0, pxStart);

@@ -93,21 +93,21 @@ class TraceViewer implements m.ClassComponent {
 
   oncreate(vnode: m.CVnodeDOM) {
     const timeline = globals.timeline;
-    const updateDimensions = () => {
-      const rect = vnode.dom.getBoundingClientRect();
-      timeline.updateLocalLimits(
-        0,
-        rect.width - TRACK_SHELL_WIDTH - getScrollbarWidth(),
-      );
-    };
+    // const updateDimensions = () => {
+    //   const rect = vnode.dom.getBoundingClientRect();
+    //   timeline.updateLocalLimits(
+    //     0,
+    //     rect.width - TRACK_SHELL_WIDTH,
+    //   );
+    // };
 
-    updateDimensions();
+    // updateDimensions();
 
-    // TODO: Do resize handling better.
-    this.onResize = () => {
-      updateDimensions();
-      raf.scheduleFullRedraw();
-    };
+    // // TODO: Do resize handling better.
+    // this.onResize = () => {
+    //   updateDimensions();
+    //   raf.scheduleFullRedraw();
+    // };
 
     // Once ResizeObservers are out, we can stop accessing the window here.
     window.addEventListener('resize', this.onResize);
@@ -306,6 +306,9 @@ class TraceViewer implements m.ClassComponent {
         },
         m(PanelContainer, {
           className: 'header-panel-container',
+          style: {
+            paddingRight: `${getScrollbarWidth()}px`,
+          },
           doesScroll: false,
           panels: [
             ...overviewPanel,
