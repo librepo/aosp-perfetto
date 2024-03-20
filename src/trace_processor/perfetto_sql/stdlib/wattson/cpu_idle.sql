@@ -12,36 +12,7 @@
 -- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
-
--- Device_specific_values that will be changed based on the device.
-CREATE PERFETTO VIEW wattson_device_specific_values(
-  -- Deep idle time offset adjustment for CPU0.
-  CPU0_deep_idle_offset_ns INT,
-  -- Deep idle time offset adjustment for CPU1.
-  CPU1_deep_idle_offset_ns INT,
-  -- Deep idle time offset adjustment for CPU2.
-  CPU2_deep_idle_offset_ns INT,
-  -- Deep idle time offset adjustment for CPU3.
-  CPU3_deep_idle_offset_ns INT,
-  -- Deep idle time offset adjustment for CPU4.
-  CPU4_deep_idle_offset_ns INT,
-  -- Deep idle time offset adjustment for CPU5.
-  CPU5_deep_idle_offset_ns INT,
-  -- Deep idle time offset adjustment for CPU6.
-  CPU6_deep_idle_offset_ns INT,
-  -- Deep idle time offset adjustment for CPU7.
-  CPU7_deep_idle_offset_ns INT
-)
-AS
-SELECT
-  0 AS CPU0_deep_idle_offset_ns,
-  0 AS CPU1_deep_idle_offset_ns,
-  0 AS CPU2_deep_idle_offset_ns,
-  0 AS CPU3_deep_idle_offset_ns,
-  0 AS CPU4_deep_idle_offset_ns,
-  0 AS CPU5_deep_idle_offset_ns,
-  0 AS CPU6_deep_idle_offset_ns,
-  0 AS CPU7_deep_idle_offset_ns;
+INCLUDE PERFETTO MODULE wattson.default_attributes;
 
 -- Gets all the cpu idle slices and info for determining deep idle time offset.
 CREATE PERFETTO VIEW wattson_idle_states(
@@ -124,7 +95,7 @@ SELECT
   ts,
   -- Duration of CPU0 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(0, CPU0_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(0, CPU0_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU1
 CREATE PERFETTO VIEW wattson_idle_1(
@@ -143,7 +114,7 @@ SELECT
   ts,
   -- Duration of CPU1 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(1, CPU1_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(1, CPU1_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU2
 CREATE PERFETTO VIEW wattson_idle_2(
@@ -162,7 +133,7 @@ SELECT
   ts,
   -- Duration of CPU2 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(2, CPU2_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(2, CPU2_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU3
 CREATE PERFETTO VIEW wattson_idle_3(
@@ -181,7 +152,7 @@ SELECT
   ts,
   -- Duration of CPU3 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(3, CPU3_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(3, CPU3_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU4
 CREATE PERFETTO VIEW wattson_idle_4(
@@ -200,7 +171,7 @@ SELECT
   ts,
   -- Duration of CPU4 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(4, CPU4_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(4, CPU4_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU5
 CREATE PERFETTO VIEW wattson_idle_5(
@@ -219,7 +190,7 @@ SELECT
   ts,
   -- Duration of CPU5 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(5, CPU5_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(5, CPU5_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU6
 CREATE PERFETTO VIEW wattson_idle_6(
@@ -238,7 +209,7 @@ SELECT
   ts,
   -- Duration of CPU6 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(6, CPU6_deep_idle_offset_ns);
+FROM wattson_run_specific_attributes, _adjust_deep_idle(6, CPU6_deep_idle_offset_ns);
 
 -- adjust deep idle offset for CPU7
 CREATE PERFETTO VIEW wattson_idle_7(
@@ -257,8 +228,9 @@ SELECT
   ts,
   -- Duration of CPU7 current idle state.
   dur
-FROM wattson_device_specific_values, _adjust_deep_idle(7, CPU7_deep_idle_offset_ns);
--- Combine idle tables to form with info for idle of CPU01.
+FROM wattson_run_specific_attributes, _adjust_deep_idle(7, CPU7_deep_idle_offset_ns);
+
+-- Combine idle table n with tables that already have 0..n-1 idle.
 CREATE VIRTUAL TABLE wattson_idle_01
 USING
   SPAN_OUTER_JOIN(wattson_idle_0, wattson_idle_1);

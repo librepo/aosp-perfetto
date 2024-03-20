@@ -24,6 +24,28 @@ class WattsonStdlib(TestSuite):
       SELECT * FROM wattson_system_states;
        """)
 
+  def test_wattson_device_specific_attributes(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_dsu_pmu.pb'),
+        query=("""
+            CREATE OR REPLACE PERFETTO TABLE wattson_run_specific_attributes AS
+            SELECT
+                0 AS CPU0_deep_idle_offset_ns,
+                0 AS CPU1_deep_idle_offset_ns,
+                0 AS CPU2_deep_idle_offset_ns,
+                0 AS CPU3_deep_idle_offset_ns,
+                0 AS CPU4_deep_idle_offset_ns,
+                0 AS CPU5_deep_idle_offset_ns,
+                200000 AS CPU6_deep_idle_offset_ns,
+                200000 AS CPU7_deep_idle_offset_ns,
+                362426061658 AS start_time_ns,
+                5067704349 AS dur_ns;
+
+            INCLUDE PERFETTO MODULE wattson.system_state;
+            SELECT * FROM wattson_system_states;
+             """),
+        out=Path('wattson_device_specific_attributes.out'))
+
   def test_wattson_dsu_pmu(self):
     return DiffTestBlueprint(
         trace=DataPath('wattson_dsu_pmu.pb'),
