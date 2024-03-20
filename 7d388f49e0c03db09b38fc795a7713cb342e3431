@@ -95,6 +95,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be45c17f_8374030d",
+        "filename": "src/trace_processor/importers/proto/v8_sequence_state.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-20T12:30:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6d28b22b_382a2102",
+      "range": {
+        "startLine": 154,
+        "startChar": 20,
+        "endLine": 154,
+        "endChar": 30
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9511407b_a3dc50bd",
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "Not sure how you usually deal this this in trace processor. In case of deprecated values (as the proto evolves) do you remove them for the proto def (and increment ne next id value), in which case you could chakfail with an old trace, or do you keep all old values in the enum?",
       "parentUuid": "9511407b_a3dc50bd",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a45ef7e_0050bafc",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-20T12:30:31Z",
+      "side": 1,
+      "message": "Lalit convinced me that it\u0027s better if you are responsible for the style of the imported, so which way you want.",
+      "parentUuid": "09b79e99_60d8c763",
       "range": {
         "startLine": 71,
         "startChar": 2,
