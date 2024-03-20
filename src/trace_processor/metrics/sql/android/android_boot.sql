@@ -17,6 +17,7 @@
 INCLUDE PERFETTO MODULE android.process_metadata;
 INCLUDE PERFETTO MODULE android.app_process_starts;
 INCLUDE PERFETTO MODULE android.garbage_collection;
+INCLUDE PERFETTO MODULE android.oom_adjuster;
 
 CREATE OR REPLACE PERFETTO FUNCTION get_durations(process_name STRING)
 RETURNS TABLE(uint_sleep_dur LONG, total_dur LONG) AS
@@ -180,5 +181,78 @@ SELECT AndroidBootMetric(
                 ASC LIMIT 1 )
             )
         ))
+    ),
+    'oom_adjuster_transition_counts_by_process', (
+      SELECT RepeatedField(
+        AndroidBootMetric_OomAdjusterTransitionCounts(
+          'name', process_name,
+          'previous_bucket', prev_bucket,
+          'bucket', bucket,
+          'count', count
+        )
+      ) FROM  (
+          WITH cte AS (SELECT LAG(bucket) OVER (PARTITION BY upid ORDER BY ts) AS prev_bucket, ts, bucket, process_name FROM android_oom_adj_intervals)
+          SELECT prev_bucket, bucket, count(ts) as count, process_name FROM cte WHERE ts > (SELECT COALESCE(MIN(ts), 0) FROM thread_slice
+                WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1 )
+          GROUP BY process_name, bucket, prev_bucket
+        )
+    ),
+    'oom_adjuster_transition_counts_global', (
+      SELECT RepeatedField(
+        AndroidBootMetric_OomAdjusterTransitionCounts(
+          'name', name,
+          'previous_bucket', prev_bucket,
+          'bucket', bucket,
+          'count', count
+        )
+      )
+      FROM (
+        WITH cte AS (SELECT LAG(bucket) OVER (PARTITION BY upid ORDER BY ts) AS prev_bucket, ts, bucket FROM android_oom_adj_intervals)
+        SELECT prev_bucket, bucket, count(ts) as count, "GLOBAL" as name FROM cte
+        WHERE ts > (SELECT COALESCE(MIN(ts), 0) FROM thread_slice
+                WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1 )
+        GROUP BY bucket, prev_bucket
+      )
+    ),
+    'oom_adjuster_transition_counts_by_oom_adj_reason',(
+      SELECT RepeatedField(
+        AndroidBootMetric_OomAdjusterTransitionCounts(
+          'name', name,
+          'previous_bucket', prev_bucket,
+          'bucket', bucket,
+          'count', count
+        )
+      )
+      FROM (
+        WITH cte AS (SELECT LAG(bucket) OVER (PARTITION BY upid ORDER BY ts) AS prev_bucket, ts, bucket, oom_adj_reason FROM android_oom_adj_intervals)
+        SELECT prev_bucket, bucket, count(ts) as count, oom_adj_reason as name FROM cte
+        WHERE ts > (SELECT COALESCE(MIN(ts), 0) FROM thread_slice
+                WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1 )
+        GROUP BY bucket, prev_bucket, oom_adj_reason
+      )
+    ),
+    'post_boot_oom_adj_bucket_duration_agg_global',(SELECT RepeatedField(
+      AndroidBootMetric_OomAdjBucketDurationAggregation(
+            'name', name,
+            'bucket', bucket,
+            'total_dur', total_dur
+      )) FROM (SELECT 'GLOBAL' as name, bucket, SUM(dur) as total_dur
+            FROM android_oom_adj_intervals WHERE ts > (SELECT COALESCE(MIN(ts), 0) FROM thread_slice
+                WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1 ) GROUP BY bucket)
+    ),
+    'post_boot_oom_adj_bucket_duration_agg_by_process',(SELECT RepeatedField(
+        AndroidBootMetric_OomAdjBucketDurationAggregation(
+            'name', name,
+            'bucket', bucket,
+            'total_dur', total_dur
+        )
+    ) FROM (SELECT process_name as name, bucket, SUM(dur) as total_dur
+            FROM android_oom_adj_intervals WHERE ts > (SELECT COALESCE(MIN(ts), 0) FROM thread_slice
+                WHERE name GLOB "*android.intent.action.USER_UNLOCKED*" ORDER BY ts
+                ASC LIMIT 1 ) GROUP BY process_name, bucket)
     )
 );
