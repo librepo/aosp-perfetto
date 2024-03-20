@@ -36,6 +36,22 @@ INPUTMETHOD_CLIENTS_TABLE = Table(
             'arg_set_id': 'Extra args parsed from the proto message',
         }))
 
+INPUTMETHOD_SERVICE_TABLE = Table(
+    python_module=__file__,
+    class_name='InputMethodServiceTable',
+    sql_name='inputmethod_service',
+    columns=[
+        C('ts', CppInt64()),
+        C('arg_set_id', CppUint32()),
+    ],
+    tabledoc=TableDoc(
+        doc='InputMethod service',
+        group='Winscope',
+        columns={
+            'ts': 'The timestamp the dump was triggered',
+            'arg_set_id': 'Extra args parsed from the proto message',
+        }))
+
 SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE = Table(
     python_module=__file__,
     class_name='SurfaceFlingerLayersSnapshotTable',
@@ -145,6 +161,7 @@ PROTOLOG_TABLE = Table(
 ALL_TABLES = [
     PROTOLOG_TABLE,
     INPUTMETHOD_CLIENTS_TABLE,
+    INPUTMETHOD_SERVICE_TABLE,
     SURFACE_FLINGER_LAYERS_SNAPSHOT_TABLE,
     SURFACE_FLINGER_LAYER_TABLE,
     SURFACE_FLINGER_TRANSACTIONS_TABLE,
