@@ -236,6 +236,7 @@ class AndroidMetrics(TestSuite):
         trace=DataPath('android_postboot_unlock.pftrace'),
         query=Metric('android_garbage_collection_unagg'),
         out=Path('android_garbage_collection_unagg.out'))
+<<<<<<< HEAD
 
   def test_android_auto_multiuser_switch(self):
     return DiffTestBlueprint(
@@ -297,3 +298,11 @@ class AndroidMetrics(TestSuite):
          }
        }
        """))
+=======
+  def test_android_oom_adjuster(self):
+    return DiffTestBlueprint(
+      trace=DataPath('android_postboot_unlock.pftrace'),
+      query=Metric("android_oom_adjuster"),
+      out=Path('android_oom_adjuster.out')
+    )
+>>>>>>> fddaf445e (Add metrics for OOM adjuster)
