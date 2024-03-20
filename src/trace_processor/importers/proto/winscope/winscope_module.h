@@ -22,6 +22,7 @@
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/proto/proto_importer_module.h"
 #include "src/trace_processor/importers/proto/winscope/inputmethod_clients_parser.h"
+#include "src/trace_processor/importers/proto/winscope/inputmethod_service_parser.h"
 #include "src/trace_processor/importers/proto/winscope/protolog_parser.h"
 #include "src/trace_processor/importers/proto/winscope/shell_transitions_parser.h"
 #include "src/trace_processor/importers/proto/winscope/surfaceflinger_layers_parser.h"
@@ -43,6 +44,7 @@ class WinscopeModule : public ProtoImporterModule {
 
  private:
   InputMethodClientsParser inputmethod_clients_parser_;
+  InputMethodServiceParser inputmethod_service_parser_;
   SurfaceFlingerLayersParser surfaceflinger_layers_parser_;
   SurfaceFlingerTransactionsParser surfaceflinger_transactions_parser_;
   ShellTransitionsParser shell_transitions_parser_;
