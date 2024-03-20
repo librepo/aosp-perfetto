@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Trash} from '../base/disposable';
-import {findRef, getScrollbarWidth} from '../base/dom_utils';
+import {findRef} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
 import {SimpleResizeObserver} from '../base/resize_observer';
 import {time} from '../base/time';
@@ -73,6 +73,7 @@ export interface PanelContainerAttrs {
   doesScroll: boolean;
   kind: 'TRACKS' | 'OVERVIEW';
   className?: string;
+  style?: {};
 }
 
 interface PanelInfo {
@@ -88,7 +89,7 @@ export class PanelContainer
   implements m.ClassComponent<PanelContainerAttrs>, PerfStatsSource
 {
   // These values are updated with proper values in oncreate.
-  private parentWidth = 0;
+  private contentWidth = 0;
   private parentHeight = 0;
   private scrollTop = 0;
   private panelInfos: PanelInfo[] = [];
@@ -239,6 +240,8 @@ export class PanelContainer
     this.updateCanvasDimensions();
     this.repositionCanvas();
 
+    this.maybeUpdateTimelineSize();
+
     const scrollLimiter = assertExists(findRef(dom, this.SCROLL_LIMITER_REF));
     this.trash.add(
       new SimpleResizeObserver(scrollLimiter, () => {
@@ -262,6 +265,15 @@ export class PanelContainer
       this.trash.addCallback(() => {
         dom.removeEventListener('scroll', parentOnScroll);
       });
+    }
+  }
+
+  private maybeUpdateTimelineSize(): void {
+    if (this.attrs.kind === 'TRACKS') {
+      globals.timeline.updateTimelineSize(
+        0,
+        this.contentWidth - TRACK_SHELL_WIDTH,
+      );
     }
   }
 
@@ -305,7 +317,7 @@ export class PanelContainer
 
     return m(
       '.pf-panel-container',
-      {className: attrs.className},
+      {className: attrs.className, style: attrs.style},
       m(
         '.pf-panels',
         {ref: this.PANELS_REF},
@@ -322,17 +334,12 @@ export class PanelContainer
   onupdate({dom}: m.CVnodeDOM<PanelContainerAttrs>) {
     const totalPanelHeightChanged = this.readPanelHeightsFromDom(dom);
     const parentSizeChanged = this.readParentSizeFromDom(dom);
+    this.maybeUpdateTimelineSize();
     const canvasSizeShouldChange =
       parentSizeChanged || (!this.attrs.doesScroll && totalPanelHeightChanged);
     if (canvasSizeShouldChange) {
       this.updateCanvasDimensions();
       this.repositionCanvas();
-      if (this.attrs.kind === 'TRACKS') {
-        globals.timeline.updateLocalLimits(
-          0,
-          this.parentWidth - TRACK_SHELL_WIDTH,
-        );
-      }
       this.renderCanvas();
     }
   }
@@ -357,7 +364,7 @@ export class PanelContainer
     }
 
     const dpr = window.devicePixelRatio;
-    ctx.canvas.width = this.parentWidth * dpr;
+    ctx.canvas.width = this.contentWidth * dpr;
     ctx.canvas.height = this.canvasHeight * dpr;
     ctx.scale(dpr, dpr);
   }
@@ -373,15 +380,16 @@ export class PanelContainer
   // Reads dimensions of parent node. Returns true if read dimensions are
   // different from what was cached in the state.
   private readParentSizeFromDom(dom: Element): boolean {
-    const oldWidth = this.parentWidth;
+    const oldWidth = this.contentWidth;
     const oldHeight = this.parentHeight;
     const clientRect = dom.getBoundingClientRect();
-    // On non-MacOS if there is a solid scroll bar it can cover important
-    // pixels, reduce the size of the canvas so it doesn't overlap with
-    // the scroll bar.
-    this.parentWidth = clientRect.width - getScrollbarWidth();
+
+    const panels = assertExists(findRef(dom, this.PANELS_REF));
+    const panelsRect = panels.getBoundingClientRect();
+
+    this.contentWidth = panelsRect.width;
     this.parentHeight = clientRect.height;
-    return this.parentHeight !== oldHeight || this.parentWidth !== oldWidth;
+    return this.parentHeight !== oldHeight || this.contentWidth !== oldWidth;
   }
 
   // Reads dimensions of panels. Returns true if total panel height is different
@@ -424,7 +432,7 @@ export class PanelContainer
   private renderCanvas() {
     const redrawStart = debugNow();
     if (!this.ctx) return;
-    this.ctx.clearRect(0, 0, this.parentWidth, this.canvasHeight);
+    this.ctx.clearRect(0, 0, this.contentWidth, this.canvasHeight);
     const canvasYStart = Math.floor(
       this.scrollTop - this.getCanvasOverdrawHeightPerSide(),
     );
@@ -434,7 +442,7 @@ export class PanelContainer
     let panelYStart = 0;
     let totalOnCanvas = 0;
     const flowEventsRendererArgs = new FlowEventsRendererArgs(
-      this.parentWidth,
+      this.contentWidth,
       this.canvasHeight,
     );
     for (let i = 0; i < this.panelInfos.length; i++) {
@@ -454,7 +462,7 @@ export class PanelContainer
       this.ctx.save();
       this.ctx.translate(0, yStartOnCanvas);
       const clipRect = new Path2D();
-      const size = {width: this.parentWidth, height: panelHeight};
+      const size = {width: this.contentWidth, height: panelHeight};
       clipRect.rect(0, 0, size.width, size.height);
       this.ctx.clip(clipRect);
       const beforeRender = debugNow();
@@ -531,7 +539,7 @@ export class PanelContainer
       this.ctx,
       0,
       0,
-      this.parentWidth - TRACK_SHELL_WIDTH,
+      this.contentWidth - TRACK_SHELL_WIDTH,
       this.totalPanelHeight,
     );
 

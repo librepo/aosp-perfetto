@@ -34,10 +34,15 @@
       top: 0;
       left: 0;
       bottom: 0;
+      right: 0;
       overflow: hidden;
 
       // Make this overlay invisible to pointer events.
       pointer-events: none;
+
+      .pf-overlay-canvas {
+        width: 100%;
+      }
     }
 
     .pf-panel {
