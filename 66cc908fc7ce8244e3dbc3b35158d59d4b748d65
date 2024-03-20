@@ -16,6 +16,184 @@
       "message": "ptal, thanks!",
       "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f1790d7_08bb4add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": "Thanks! I\u0027ve taken the liberty of suggesting style improvements, but feel free to submit as it is.",
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e46a2027_db96769a",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": "a session",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79cdd625_870ab7cf",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": ", ..., \n```suggestion\nWhile most data sources implemented with the Perfetto SDK, as most of the data sources provided by the Perfetto team, support concurrent tracing sessions others do not. This can be due to:\n```",
+      "range": {
+        "startLine": 14,
+        "startChar": 58,
+        "endLine": 14,
+        "endChar": 115
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e6431e4_e980ad8e",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": "multiple sessions?\n```suggestion\n- `traced_perf` in general supports multiple sessions but the kernel has a limit on counters so may reject a config.\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e8df14c_354b822a",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": ": for example",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8bcae3e_91831f89",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": "or more?",
+      "range": {
+        "startLine": 52,
+        "startChar": 22,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bad643b_bb3ae18c",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": ",",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fa9c3e6_95cf1f20",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-20T19:17:46Z",
+      "side": 1,
+      "message": "Nit: I would remove the `-`",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
