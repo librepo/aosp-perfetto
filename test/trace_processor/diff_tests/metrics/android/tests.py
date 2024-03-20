@@ -236,3 +236,9 @@ class AndroidMetrics(TestSuite):
         trace=DataPath('android_postboot_unlock.pftrace'),
         query=Metric('android_garbage_collection_unagg'),
         out=Path('android_garbage_collection_unagg.out'))
+  def test_android_oom_adjuster_unagg(self):
+    return DiffTestBlueprint(
+      trace=DataPath('android_postboot_unlock.pftrace'),
+      query=Metric("android_oom_adjuster_unagg"),
+      out=Path('android_oom_adjuster_unagg.out')
+    )

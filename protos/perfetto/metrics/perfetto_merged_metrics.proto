@@ -185,10 +185,20 @@ message AndroidBootMetric {
     optional int64 alloc_gc_count = 11;
     optional double mb_per_ms_of_gc = 12;
   }
+  message OomAdjusterAggregation {
+    // name of the item aggregated by. example: process_name, oom_adjuster_reason
+    optional string name = 1;
+    // Average Duration until the next oom_adj score change of the process.
+    optional double avg_dur = 2;
+    // Average Duration of the latest oom_adj update in the system_server.
+    optional double avg_oom_adj_dur = 3;
+  }
   optional ProcessStartAggregation full_trace_process_start_aggregation = 6;
   optional ProcessStartAggregation post_boot_process_start_aggregation = 7;
   optional GarbageCollectionAggregation full_trace_gc_aggregation = 8;
   optional GarbageCollectionAggregation post_boot_gc_aggregation = 9;
+  repeated OomAdjusterAggregation post_boot_oom_adjuster_aggregation_by_bucket = 10;
+  repeated OomAdjusterAggregation post_boot_oom_adjuster_aggregation_by_reason = 11;
 }
 
 // End of protos/perfetto/metrics/android/android_boot.proto
@@ -346,6 +356,39 @@ message AndroidFrameTimelineMetric {
 
 
 // End of protos/perfetto/metrics/android/android_frame_timeline_metric.proto
+
+// Begin of protos/perfetto/metrics/android/android_oom_adjuster_unagg_metric.proto
+
+message AndroidOomAdjusterUnaggMetric {
+  message OomAdjusterEvent {
+    // Timestamp the oom_adj score of the process changed
+    optional int64 ts = 1;
+    // Duration until the next oom_adj score change of the process.
+    optional int64  dur = 2;
+    // oom_adj score of the process.
+    optional int64 score = 3;
+    // oom_adj bucket of the process.
+    optional string bucket = 4;
+    // Name of the process having an oom_adj update.
+    optional string process_name = 5;
+    // Slice id of the latest oom_adj update in the system_server.
+    optional int64 oom_adj_id = 6;
+    // Timestamp of the latest oom_adj update in the system_server.
+    optional int64 oom_adj_ts = 7;
+    // Duration of the latest oom_adj update in the system_server.
+    optional int64 oom_adj_dur = 8;
+    // Track id of the latest oom_adj update in the system_server
+    optional int64 oom_adj_track_id = 9;
+    // Thread name of the latest oom_adj update in the system_server.
+    optional string oom_adj_thread_name = 10;
+    // Reason for the latest oom_adj update in the system_server.
+    optional string oom_adj_reason = 11;
+    // Trigger for the latest oom_adj update in the system_server.
+    optional string oom_adj_trigger = 12;
+  }
+  repeated OomAdjusterEvent oom_adjuster_events = 1;
+}
+// End of protos/perfetto/metrics/android/android_oom_adjuster_unagg_metric.proto
 
 // Begin of protos/perfetto/metrics/android/android_sysui_notifications_blocking_calls_metric.proto
 
@@ -2694,6 +2737,10 @@ message TraceMetrics {
   // Android garbage collection metrics
   optional AndroidGarbageCollectionUnaggMetric android_garbage_collection_unagg = 63;
 
+  // Android OOM unaggregated metrics.
+  optional AndroidOomAdjusterUnaggMetric android_oom_adjuster_unagg = 64;
+
+  // Android
   // Demo extensions.
   extensions 450 to 499;
 
