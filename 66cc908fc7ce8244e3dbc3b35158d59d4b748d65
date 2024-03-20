@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3593da_7b2c854d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e46a2027_db96769a",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-03-20T19:17:46Z",
       "side": 1,
       "message": "a session",
+      "range": {
+        "startLine": 9,
+        "startChar": 51,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e25e0e_334e7296",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e46a2027_db96769a",
       "range": {
         "startLine": 9,
         "startChar": 51,
@@ -81,6 +122,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1526bd19_abedef73",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Thanks, reworded.",
+      "parentUuid": "79cdd625_870ab7cf",
+      "range": {
+        "startLine": 14,
+        "startChar": 58,
+        "endLine": 14,
+        "endChar": 115
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e6431e4_e980ad8e",
@@ -94,6 +159,30 @@
       "writtenOn": "2024-03-20T19:17:46Z",
       "side": 1,
       "message": "multiple sessions?\n```suggestion\n- `traced_perf` in general supports multiple sessions but the kernel has a limit on counters so may reject a config.\n```",
+      "range": {
+        "startLine": 25,
+        "startChar": 35,
+        "endLine": 25,
+        "endChar": 36
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea72c3fa_9016d013",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e6431e4_e980ad8e",
       "range": {
         "startLine": 25,
         "startChar": 35,
@@ -127,6 +216,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9061b18_3d309c3d",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e8df14c_354b822a",
+      "range": {
+        "startLine": 35,
+        "startChar": 55,
+        "endLine": 35,
+        "endChar": 58
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8bcae3e_91831f89",
@@ -140,6 +253,30 @@
       "writtenOn": "2024-03-20T19:17:46Z",
       "side": 1,
       "message": "or more?",
+      "range": {
+        "startLine": 52,
+        "startChar": 22,
+        "endLine": 52,
+        "endChar": 24
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5612d553_dca6c7a2",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8bcae3e_91831f89",
       "range": {
         "startLine": 52,
         "startChar": 22,
@@ -173,6 +310,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aeb4cbab_0806b068",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bad643b_bb3ae18c",
+      "range": {
+        "startLine": 60,
+        "startChar": 12,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8fa9c3e6_95cf1f20",
@@ -186,6 +347,30 @@
       "writtenOn": "2024-03-20T19:17:46Z",
       "side": 1,
       "message": "Nit: I would remove the `-`",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 1
+      },
+      "revId": "66cc908fc7ce8244e3dbc3b35158d59d4b748d65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19b4c427_ffbdba88",
+        "filename": "docs/concepts/concurrent-tracing-sessions.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-20T20:20:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa9c3e6_95cf1f20",
       "range": {
         "startLine": 69,
         "startChar": 0,
