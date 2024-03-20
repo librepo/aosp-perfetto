@@ -26,6 +26,7 @@
     flex-shrink: 0;
     overflow: hidden;
     overflow-y: auto;
+    scrollbar-gutter: stable;
   }
 
   .scrolling-panel-container {
@@ -33,6 +34,7 @@
     overflow-y: auto;
     flex: 1 1 auto;
     will-change: transform; // Force layer creation.
+    scrollbar-gutter: stable;
   }
 
   .details-panel-container {
