@@ -66,6 +66,12 @@ ClockSnapshotVector CaptureClockSnapshots() {
       ClockReading(protos::pbzero::BUILTIN_CLOCK_MONOTONIC, wall_time_ns));
 #endif
 
+#if defined(__x86_64__)
+  // X86-specific but OS-independent TSC clocksource
+  snapshot_data.push_back(
+      ClockReading(protos::pbzero::BUILTIN_CLOCK_TSC, __rdtsc()));
+#endif
+
   return snapshot_data;
 }
 
