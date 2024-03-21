@@ -192,6 +192,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3362614a_0d663c15",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-21T10:06:02Z",
+      "side": 1,
+      "message": "Well it is my first importer really, so I am open to suggestions/advice.",
+      "parentUuid": "1a45ef7e_0050bafc",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ec72ceb_b7d5711e",
         "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
         "patchSetId": 12
