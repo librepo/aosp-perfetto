@@ -25,12 +25,15 @@ using perfetto::protos::pbzero::WinscopeTracePacket;
 
 WinscopeModule::WinscopeModule(TraceProcessorContext* context)
     : inputmethod_clients_parser_(context),
+      inputmethod_manager_service_parser_(context),
       inputmethod_service_parser_(context),
       surfaceflinger_layers_parser_(context),
       surfaceflinger_transactions_parser_(context),
       shell_transitions_parser_(context),
       protolog_parser_(context) {
   RegisterForField(WinscopeTracePacket::kInputmethodClientsFieldNumber,
+                   context);
+  RegisterForField(WinscopeTracePacket::kInputmethodManagerServiceFieldNumber,
                    context);
   RegisterForField(WinscopeTracePacket::kInputmethodServiceFieldNumber,
                    context);
@@ -53,6 +56,13 @@ void WinscopeModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
       inputmethod_clients_parser_.Parse(
           timestamp,
           decoder.at<WinscopeTracePacket::kInputmethodClientsFieldNumber>()
+              .as_bytes());
+      return;
+    case WinscopeTracePacket::kInputmethodManagerServiceFieldNumber:
+      inputmethod_manager_service_parser_.Parse(
+          timestamp,
+          decoder
+              .at<WinscopeTracePacket::kInputmethodManagerServiceFieldNumber>()
               .as_bytes());
       return;
     case WinscopeTracePacket::kInputmethodServiceFieldNumber:

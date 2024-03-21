@@ -804,6 +804,15 @@ class TraceStorage {
     return &inputmethod_clients_table_;
   }
 
+  const tables::InputMethodManagerServiceTable&
+  inputmethod_manager_service_table() const {
+    return inputmethod_manager_service_table_;
+  }
+  tables::InputMethodManagerServiceTable*
+  mutable_inputmethod_manager_service_table() {
+    return &inputmethod_manager_service_table_;
+  }
+
   const tables::InputMethodServiceTable& inputmethod_service_table() const {
     return inputmethod_service_table_;
   }
@@ -1129,6 +1138,8 @@ class TraceStorage {
 
   // Winscope tables
   tables::InputMethodClientsTable inputmethod_clients_table_{&string_pool_};
+  tables::InputMethodManagerServiceTable inputmethod_manager_service_table_{
+      &string_pool_};
   tables::InputMethodServiceTable inputmethod_service_table_{&string_pool_};
   tables::SurfaceFlingerLayersSnapshotTable
       surfaceflinger_layers_snapshot_table_{&string_pool_};
