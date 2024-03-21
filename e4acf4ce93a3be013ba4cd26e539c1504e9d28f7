@@ -33,6 +33,24 @@
       "message": "I am not sure I understand why you are proposing to split the dependencies at this level. \nI can understand if you say \"I don\u0027t want traced_probes on microdroid\" but here it seems you are saying \"on microdroid, I don\u0027t want traced_probes to depends on a bunch of its internal dependencies (trigger_perfetto etc etc)\"\n\nWHy is that? Can you please elaborate on your rationale? It\u0027s not obvious to me",
       "revId": "e4acf4ce93a3be013ba4cd26e539c1504e9d28f7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29b6e327_14779190",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132673
+      },
+      "writtenOn": "2024-03-21T13:54:05Z",
+      "side": 1,
+      "message": "Hi Primiano, \n\nI\u0027ve left a lengthy explanation in the other CL. Hope that answers your questions. If needed, let\u0027s continue the discussion there.",
+      "parentUuid": "ede55d41_d2c4681e",
+      "revId": "e4acf4ce93a3be013ba4cd26e539c1504e9d28f7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
