@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60eff77a_100e0af8",
+        "filename": "ui/src/common/flamegraph_util.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "nit: let\u0027s name these more clearly: DOMINATOR_TREE_OBJ_SIZE, DOMINATOR_TREE_OBJ_COUNT ?",
+      "range": {
+        "startLine": 54,
+        "startChar": 53,
+        "endLine": 54,
+        "endChar": 79
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f525dde2_1d866297",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "What is the rationale for introducing another one (they\u0027re both CallsiteInfo after all)? This also means that in the rest of the code you\u0027d need to always check for the mode",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 43
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af285da0_5c4e4ecf",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "Do we need another one here? should the notion of dominator tree be embedded in the flamegraphDatasets key instead?",
+      "range": {
+        "startLine": 114,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 73
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e79867c_8205ed5d",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "Doesn\u0027t this have entirely different functionality compared to the other view? (afaict it won\u0027t recompute visible nodes, it\u0027ll just highlight them?)\n\nIf so that might confusing (and not super helpful either - you won\u0027t be able to zoom in on super-small nodes). In which case, for the first version I\u0027d just disable the focus textbox and decouple the dominator tree from this",
+      "range": {
+        "startLine": 329,
+        "startChar": 22,
+        "endLine": 329,
+        "endChar": 44
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edc67f18_be6565b0",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "Why not do this for all nodes?",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 522,
+        "endChar": 63
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53d1f34d_2588d1af",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "Please add some comments describing what we are trying to get out of the query plus the rest of the code",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 28
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39223785_e00e442d",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "No need to demangle, there\u0027s no mangled native symbol in the heap dump. Ditto below",
+      "range": {
+        "startLine": 527,
+        "startChar": 22,
+        "endLine": 527,
+        "endChar": 30
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87f38d40_ce0951fa",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 596,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "Why are we doing grouping in ts instead of sql",
+      "range": {
+        "startLine": 596,
+        "startChar": 0,
+        "endLine": 596,
+        "endChar": 52
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44510f8b_9bd4253b",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-21T18:41:33Z",
+      "side": 1,
+      "message": "Why not just larger totalSize first? What\u0027s the value of smaller depth?",
+      "range": {
+        "startLine": 638,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 31
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
