@@ -16,6 +16,24 @@
       "message": "I don\u0027t think that we should disable tests: they run on Perfetto CI fine, which suggests that it\u0027s a problem with Chrome infra rather than with the test.\n\nAlso, linked bug is closed as obsolete. Could you link a fresh bug, please?",
       "revId": "173bd26656c71466e1ade0d874dd1d6461dd3114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67537c80_390438c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1623036
+      },
+      "writtenOn": "2024-03-21T21:27:18Z",
+      "side": 1,
+      "message": "\u003e they run on Perfetto CI fine, which suggests that it\u0027s a problem with Chrome infra rather than with the test\n\nCan you help point me to an example on the perfetto CI? I tried to look for one but no luck.\nAFAIK, chromium/chrome infra does anything special other than just compiling and running this test suites.\n\n\n\u003e Also, linked bug is closed as obsolete. Could you link a fresh bug, please?\n\nThanks for catching that. Rather than creating a new one, I just reopen the original ticket.",
+      "parentUuid": "2fa6db0d_f6544aaf",
+      "revId": "173bd26656c71466e1ade0d874dd1d6461dd3114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
