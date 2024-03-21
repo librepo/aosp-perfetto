@@ -13,13 +13,26 @@
 // limitations under the License.
 
 import {
-  addDebugSliceTrack,
   Plugin,
   PluginContext,
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
+import {
+  addDebugCounterTrack,
+  addDebugSliceTrack,
+} from '../../frontend/debug_tracks';
 import {EngineProxy} from '../../trace_processor/engine';
+import {runQuery} from '../../common/queries';
+
+const THREAD_TASK_UTIL_TRACK_PRECONDITION = `
+  SELECT
+    str_value
+  FROM metadata
+  WHERE
+    name = 'trace_config_pbtxt'
+    AND str_value GLOB '*ftrace_events: "sched/sched_pelt_se"*'
+`;
 
 class AndroidPerf implements Plugin {
   onActivate(_ctx: PluginContext): void {}
@@ -202,6 +215,34 @@ class AndroidPerf implements Plugin {
         }
       },
     });
+
+    const resp = await runQuery(THREAD_TASK_UTIL_TRACK_PRECONDITION, ctx.engine);
+    if (resp.totalRowCount != 0) {
+      ctx.registerCommand({
+        id: 'dev.perfetto.AndroidPerf#ThreadTaskUtil',
+        name: 'Add a track to show a thread task util',
+        callback: async (tid) => {
+          if (tid === undefined) {
+            tid = prompt('Enter a thread tid', '');
+            if (tid === null) return;
+          }
+          await addDebugCounterTrack(
+            {
+              sqlSource: `
+                SELECT
+                  ts,
+                  EXTRACT_ARG(arg_set_id, 'util') AS value
+                FROM raw
+                  WHERE name = 'sched_pelt_se' AND EXTRACT_ARG(arg_set_id, 'pid') = ${tid}
+              `,
+              columns: ['ts', 'value'],
+            },
+            tid + '_task_util',
+            {ts: 'ts', value: 'value'},
+          );
+        },
+      });
+    }
   }
 }
 
