@@ -73,6 +73,11 @@ void HttpServer::Start(int port) {
   }
 }
 
+void HttpServer::Shutdown() {
+  sock4_->Shutdown(false);
+  sock6_->Shutdown(false);
+}
+
 void HttpServer::AddAllowedOrigin(const std::string& origin) {
   allowed_origins_.emplace_back(origin);
 }

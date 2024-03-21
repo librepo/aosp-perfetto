@@ -32,6 +32,18 @@ perfetto_component("http") {
   ]
 }
 
+
+executable("oauth2") {
+  deps = [
+    ":http",
+    "../../../gn:default_deps",
+  ]
+  sources = [
+    "oauth2_client.cc",
+  ]
+}
+
+
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
