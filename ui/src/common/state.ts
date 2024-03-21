@@ -386,7 +386,7 @@ export interface GenericSliceSelection {
   detailsPanelConfig: {kind: string; config: GenericSliceDetailsTabConfigBase};
 }
 
-export type Selection = (
+export type LegacySelection = (
   | NoteSelection
   | SliceSelection
   | CounterSelection
@@ -399,7 +399,7 @@ export type Selection = (
   | LogSelection
   | GenericSliceSelection
 ) & {trackKey?: string};
-export type SelectionKind = Selection['kind']; // 'THREAD_STATE' | 'SLICE' ...
+export type SelectionKind = LegacySelection['kind']; // 'THREAD_STATE' | 'SLICE' ...
 
 export interface Pagination {
   offset: number;
@@ -573,7 +573,7 @@ export interface State {
   permalink: PermalinkConfig;
   notes: ObjectById<Note | AreaNote>;
   status: Status;
-  currentSelection: Selection | null;
+  currentSelection: LegacySelection | null;
   currentFlamegraphState: FlamegraphState | null;
   logsPagination: Pagination;
   ftracePagination: Pagination;
