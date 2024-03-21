@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aae49b51_a1037ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-21T19:15:01Z",
+      "side": 1,
+      "message": "PTAL!\n\nI wonder if we introduced many trace points that broke this rule in the past year",
+      "revId": "0bdfcee6a8175afd66d5adfb4ac43163a20649f8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
