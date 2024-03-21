@@ -70,7 +70,7 @@ ConvertThreadId(const PerfettoLegacyCurrentThreadId&);
                                                 ...)                          \
   PERFETTO_INTERNAL_TRACK_EVENT_WITH_METHOD(                                  \
       TraceForCategory, category,                                             \
-      ::perfetto::internal::DecayEventNameType(name),                         \
+      name,                         \
       ::perfetto::internal::TrackEventLegacy::PhaseToType(phase), track,      \
       ##__VA_ARGS__);
 
@@ -78,7 +78,7 @@ ConvertThreadId(const PerfettoLegacyCurrentThreadId&);
     phase, category, name, track, flags, ...)                            \
   PERFETTO_INTERNAL_TRACK_EVENT_WITH_METHOD(                             \
       TraceForCategoryLegacy, category,                                  \
-      ::perfetto::internal::DecayEventNameType(name),                    \
+      name,                    \
       ::perfetto::internal::TrackEventLegacy::PhaseToType(phase), track, \
       phase, flags, ##__VA_ARGS__);
 
@@ -86,7 +86,7 @@ ConvertThreadId(const PerfettoLegacyCurrentThreadId&);
     phase, category, name, track, flags, thread_id, id, ...)             \
   PERFETTO_INTERNAL_TRACK_EVENT_WITH_METHOD(                             \
       TraceForCategoryLegacyWithId, category,                            \
-      ::perfetto::internal::DecayEventNameType(name),                    \
+      name,                    \
       ::perfetto::internal::TrackEventLegacy::PhaseToType(phase), track, \
       phase, flags, thread_id, id, ##__VA_ARGS__);
 
