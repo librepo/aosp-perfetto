@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad4d748_2ddb89a4",
+        "filename": "include/perfetto/public/protos/common/data_source_descriptor.pzc.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 3356140
+      },
+      "writtenOn": "2024-03-21T12:00:30Z",
+      "side": 0,
+      "message": "3008528: shared_lib: Update generated protos | https://android-review.googlesource.com/c/platform/external/perfetto/+/3008528",
+      "revId": "ffdb70487c4f3213d519c9fea52b8f0237ae56aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
