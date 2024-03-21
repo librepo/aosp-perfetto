@@ -14,7 +14,9 @@
 
 source_set("http") {
   sources = [
+    "download_from_google_storage.h",
     "http_server.h",
+    "oauth2_client.h",
     "sha1.h",
   ]
   public_deps = [ "..:base" ]
