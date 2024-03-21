@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3abf590f_6602c221",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-21T13:01:22Z",
+      "side": 1,
+      "message": "the package name",
+      "range": {
+        "startLine": 21,
+        "startChar": 51,
+        "endLine": 21,
+        "endChar": 58
+      },
+      "revId": "30ce69ea260b0617870b6574f105c5b172607d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8405d3c2_df744759",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-21T13:01:22Z",
+      "side": 1,
+      "message": "nit: underscore (`_`)\n```suggestion\n- The name of each standard libraru object needs to start with `{module_name}_` or be prefixed with an underscore (`_`) for internal objects.\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 103,
+        "endLine": 26,
+        "endChar": 113
+      },
+      "revId": "30ce69ea260b0617870b6574f105c5b172607d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9f2a4c_271f9d90",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-21T13:01:22Z",
+      "side": 1,
+      "message": "nit: library",
+      "range": {
+        "startLine": 26,
+        "startChar": 28,
+        "endLine": 26,
+        "endChar": 35
+      },
+      "revId": "30ce69ea260b0617870b6574f105c5b172607d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d0b7b0d_fb187094",
+        "filename": "docs/contributing/common-tasks.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-21T13:01:22Z",
+      "side": 1,
+      "message": "Inside the standard library, I don\u0027t think there\u0027s a problem with using _ objects. It\u0027s only not an API outside the stdlib.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 191
+      },
+      "revId": "30ce69ea260b0617870b6574f105c5b172607d21",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
