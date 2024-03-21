@@ -236,3 +236,9 @@ class AndroidMetrics(TestSuite):
         trace=DataPath('android_postboot_unlock.pftrace'),
         query=Metric('android_garbage_collection_unagg'),
         out=Path('android_garbage_collection_unagg.out'))
+
+  def test_android_auto_multiuser_switch(self):
+      return DiffTestBlueprint(
+          trace=DataPath('auto_user_switch.perfetto-trace'),
+          query=Metric('android_auto_multiuser'),
+          out=Path('auto_user_switch.out'))

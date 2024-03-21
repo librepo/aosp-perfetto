@@ -1,0 +1,5 @@
+android_auto_multiuser {
+  user_switch {
+    duration_ms: 3878
+  }
+}
