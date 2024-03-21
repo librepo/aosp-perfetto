@@ -185,6 +185,24 @@ export enum FlamegraphStateViewingOption {
   OBJECTS_ALLOCATED_NOT_FREED_KEY = 'OBJECTS',
   OBJECTS_ALLOCATED_KEY = 'ALLOC_OBJECTS',
   PERF_SAMPLES_KEY = 'PERF_SAMPLES',
+  SPACE_MEMORY_DOMINATED_KEY = 'SPACE_DOMINATED',
+  OBJECTS_DOMINATED_KEY = 'OBJECTS_DOMINATED',
+}
+
+const HEAP_GRAPH_DOMINATOR_TREE_VIEWING_OPTIONS = [
+  FlamegraphStateViewingOption.SPACE_MEMORY_DOMINATED_KEY,
+  FlamegraphStateViewingOption.OBJECTS_DOMINATED_KEY,
+] as const;
+
+export type HeapGraphDominatorTreeViewingOption =
+  (typeof HEAP_GRAPH_DOMINATOR_TREE_VIEWING_OPTIONS)[number];
+
+export function isHeapGraphDominatorTreeViewingOption(
+  option: FlamegraphStateViewingOption,
+): option is HeapGraphDominatorTreeViewingOption {
+  return (
+    HEAP_GRAPH_DOMINATOR_TREE_VIEWING_OPTIONS as readonly FlamegraphStateViewingOption[]
+  ).includes(option);
 }
 
 export interface CallsiteInfo {
@@ -350,6 +368,7 @@ export interface FlamegraphState {
   viewingOption: FlamegraphStateViewingOption;
   focusRegex: string;
   expandedCallsite?: CallsiteInfo;
+  expandedDominatorCallsite?: CallsiteInfo;
 }
 
 export interface CpuProfileSampleSelection {
