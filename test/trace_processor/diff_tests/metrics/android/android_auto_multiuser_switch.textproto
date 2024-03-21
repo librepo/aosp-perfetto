@@ -1,0 +1,25 @@
+packet {
+  ftrace_events {
+    cpu: 2
+    event {
+      timestamp: 3000000000
+      pid: 4032
+      print {
+        buf: "S|5993|UserController.startUser-11-fg-start-mode-1|0\n"
+      }
+    }
+  }
+}
+packet {
+  ftrace_events {
+    cpu: 2
+    event {
+      timestamp: 6878000000
+      pid: 4065
+      print {
+        buf: "S|2609|launching: com.android.car.carlauncher|0\n"
+      }
+    }
+  }
+}
+
