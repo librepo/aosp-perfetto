@@ -16,6 +16,24 @@
       "message": "I\u0027d change the default for C++ as well. Should we do that in the same patch, so it doesn\u0027t get even more confusing? 😊",
       "revId": "b81ac520f60942b9962f7a8605770b6e174986e8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdd2d2fd_73900d92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-21T12:07:26Z",
+      "side": 1,
+      "message": "Hmm no. The c++ one is the more likely to bounce back, and it\u0027s better that bounces back alone than both. (or if we end up walking back on our steps for reasons nobody has thought before) (Also to keep the CHANGELOG in sync)",
+      "parentUuid": "d73ed7f5_5cfe25c4",
+      "revId": "b81ac520f60942b9962f7a8605770b6e174986e8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
