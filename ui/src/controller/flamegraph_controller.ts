@@ -25,12 +25,14 @@ import {
   CallsiteInfo,
   FlamegraphState,
   FlamegraphStateViewingOption,
+  HeapGraphDominatorTreeViewingOption,
   ProfileType,
+  isHeapGraphDominatorTreeViewingOption,
 } from '../common/state';
 import {FlamegraphDetails, globals} from '../frontend/globals';
 import {publishFlamegraphDetails} from '../frontend/publish';
 import {Engine} from '../trace_processor/engine';
-import {NUM, STR} from '../trace_processor/query_result';
+import {NUM, STR, STR_NULL} from '../trace_processor/query_result';
 import {PERF_SAMPLES_PROFILE_TRACK_KIND} from '../tracks/perf_samples_profile';
 
 import {AreaSelectionHandler} from './area_selection_handler';
@@ -109,6 +111,7 @@ class TablesCache {
 
 export class FlamegraphController extends Controller<'main'> {
   private flamegraphDatasets: Map<string, CallsiteInfo[]> = new Map();
+  private dominatorTreeDatasets: Map<string, CallsiteInfo[]> = new Map();
   private lastSelectedFlamegraphState?: FlamegraphState;
   private requestingData = false;
   private queuedRequest = false;
@@ -197,13 +200,13 @@ export class FlamegraphController extends Controller<'main'> {
 
     this.lastSelectedFlamegraphState = {...selection};
 
-    const expandedId = selectedFlamegraphState.expandedCallsite
-      ? selectedFlamegraphState.expandedCallsite.id
-      : -1;
-    const rootSize =
-      selectedFlamegraphState.expandedCallsite === undefined
-        ? undefined
-        : selectedFlamegraphState.expandedCallsite.totalSize;
+    const expandedCallsite = isHeapGraphDominatorTreeViewingOption(
+      selectedFlamegraphState.viewingOption,
+    )
+      ? selectedFlamegraphState.expandedDominatorCallsite
+      : selectedFlamegraphState.expandedCallsite;
+    const expandedId = expandedCallsite ? expandedCallsite.id : -1;
+    const rootSize = expandedCallsite?.totalSize;
 
     const key = `${selectedFlamegraphState.upids};${selectedFlamegraphState.start};${selectedFlamegraphState.end}`;
 
@@ -238,7 +241,7 @@ export class FlamegraphController extends Controller<'main'> {
           this.lastSelectedFlamegraphState.viewingOption,
           isInAreaSelection,
           rootSize,
-          this.lastSelectedFlamegraphState.expandedCallsite,
+          expandedCallsite,
         );
       }
     } finally {
@@ -265,7 +268,9 @@ export class FlamegraphController extends Controller<'main'> {
           selection.viewingOption ||
         this.lastSelectedFlamegraphState.focusRegex !== selection.focusRegex ||
         this.lastSelectedFlamegraphState.expandedCallsite !==
-          selection.expandedCallsite)
+          selection.expandedCallsite ||
+        this.lastSelectedFlamegraphState.expandedDominatorCallsite !==
+          selection.expandedDominatorCallsite)
     );
   }
 
@@ -297,6 +302,16 @@ export class FlamegraphController extends Controller<'main'> {
     publishFlamegraphDetails(flamegraphDetails);
   }
 
+  private markFocusedNodes(nodes: CallsiteInfo[], focusRegex: string) {
+    for (let i = 0; i < nodes.length; i++) {
+      nodes[i].highlighted = FlamegraphController.nameIsFocused(
+        nodes[i].name,
+        focusRegex,
+      );
+    }
+    return nodes;
+  }
+
   async getFlamegraphData(
     baseKey: string,
     viewingOption: FlamegraphStateViewingOption,
@@ -308,10 +323,27 @@ export class FlamegraphController extends Controller<'main'> {
   ): Promise<CallsiteInfo[]> {
     let currentData: CallsiteInfo[];
     const key = `${baseKey}-${viewingOption}`;
+
+    if (isHeapGraphDominatorTreeViewingOption(viewingOption)) {
+      if (this.dominatorTreeDatasets.has(key)) {
+        currentData = this.markFocusedNodes(
+          this.dominatorTreeDatasets.get(key)!,
+          focusRegex,
+        );
+      } else {
+        currentData = await this.getFlamegraphForHeapGraphDominatorTree(
+          viewingOption,
+          focusRegex,
+        );
+      }
+      this.dominatorTreeDatasets.set(key, currentData);
+      return currentData;
+    }
+
     if (this.flamegraphDatasets.has(key)) {
       currentData = this.flamegraphDatasets.get(key)!;
     } else {
-      // TODO(hjd): Show loading state.
+      // TODO(b/330703412): Show loading state.
 
       // Collecting data for drawing flamegraph for selected profile.
       // Data needs to be in following format:
@@ -330,12 +362,16 @@ export class FlamegraphController extends Controller<'main'> {
       );
       this.flamegraphDatasets.set(key, currentData);
     }
+
     return currentData;
   }
 
   async getFlamegraphDataFromTables(
     tableName: string,
-    viewingOption: FlamegraphStateViewingOption,
+    viewingOption: Exclude<
+      FlamegraphStateViewingOption,
+      HeapGraphDominatorTreeViewingOption
+    >,
     focusRegex: string,
   ) {
     let orderBy = '';
@@ -422,9 +458,7 @@ export class FlamegraphController extends Controller<'main'> {
       const totalSize = it[totalColumnName];
       const selfSize = it[selfColumnName];
       const mapping = it.mapping;
-      const highlighted =
-        focusRegex !== '' &&
-        name.toLocaleLowerCase().includes(focusRegex.toLocaleLowerCase());
+      const highlighted = FlamegraphController.nameIsFocused(name, focusRegex);
       const parentId = hashToindex.has(+parentHash)
         ? hashToindex.get(+parentHash)!
         : -1;
@@ -457,6 +491,170 @@ export class FlamegraphController extends Controller<'main'> {
         highlighted,
         location,
       });
+    }
+    return flamegraphData;
+  }
+
+  async getFlamegraphForHeapGraphDominatorTree(
+    viewingOption: HeapGraphDominatorTreeViewingOption,
+    focusRegex: string,
+  ) {
+    let totalColumnName: 'dominatedCount' | 'dominatedSize' = 'dominatedSize';
+    let selfColumnName: 'size' | 'count' = 'size';
+    const maxDepth = 100;
+
+    switch (viewingOption) {
+      case FlamegraphStateViewingOption.OBJECTS_DOMINATED_KEY:
+        totalColumnName = 'dominatedCount';
+        selfColumnName = 'count';
+        break;
+      case FlamegraphStateViewingOption.SPACE_MEMORY_DOMINATED_KEY:
+        totalColumnName = 'dominatedSize';
+        selfColumnName = 'size';
+        break;
+      default:
+        const exhaustiveCheck: never = viewingOption;
+        throw new Error(`Unhandled case: ${exhaustiveCheck}`);
+        break;
+    }
+
+    // Leaf nodes (dominated_obj_count is 1) of the same type under the same
+    // parent are merged into one row to reduce number of rows.
+    const dominatedQuery = `
+      INCLUDE PERFETTO MODULE memory.heap_graph_dominator_tree;
+      SELECT
+        node.id,
+        IFNULL(IFNULL(DEMANGLE(IFNULL(cls.deobfuscated_name, cls.name)), cls.name), '[NULL]') AS name,
+        obj.root_type AS rootType,
+        IFNULL(idom_id, -1) AS idomId,
+        node.depth - 1 AS depth,
+        dominated_size_bytes + dominated_native_size_bytes AS dominatedSize,
+        dominated_obj_count AS dominatedCount,
+        obj.self_size AS size,
+        1 AS count
+      FROM memory_heap_graph_dominator_tree node
+      JOIN heap_graph_object obj USING(id)
+      JOIN heap_graph_class cls ON obj.type_id = cls.id
+      where depth < ${maxDepth} AND dominated_obj_count > 1
+      UNION ALL
+      SELECT
+        min(node.id) AS id,
+        IFNULL(IFNULL(DEMANGLE(IFNULL(cls.deobfuscated_name, cls.name)), cls.name), '[NULL]') AS name,
+        obj.root_type AS rootType,
+        IFNULL(idom_id, -1) AS idomId,
+        node.depth - 1 AS depth,
+        sum(dominated_size_bytes + dominated_native_size_bytes) AS dominatedSize,
+        sum(dominated_obj_count) AS dominatedCount,
+        sum(obj.self_size) AS size,
+        count(*) AS count
+      FROM memory_heap_graph_dominator_tree node
+      JOIN heap_graph_object obj USING(id)
+      JOIN heap_graph_class cls ON obj.type_id = cls.id
+      WHERE depth < ${maxDepth} AND dominated_obj_count = 1
+      GROUP BY name, rootType, idomId, depth
+      ORDER BY depth, idomId, ${totalColumnName} DESC, name`;
+
+    const objectNodes = await this.args.engine.query(dominatedQuery);
+
+    const it = objectNodes.iter({
+      id: NUM,
+      name: STR,
+      rootType: STR_NULL,
+      idomId: NUM,
+      depth: NUM,
+      dominatedSize: NUM,
+      dominatedCount: NUM,
+      size: NUM,
+      count: NUM,
+    });
+    const flamegraphData: CallsiteInfo[] = [];
+    const hashToIndex: Map<number, number> = new Map();
+    const aggByParentAndType: Map<string, CallsiteInfo> = new Map();
+    let currentDepth = -1;
+    let index = 0;
+    for (; it.valid(); it.next()) {
+      if (it.depth > currentDepth) {
+        // we moved down one depth level, flush aggregated data to
+        // flamegraphData, because they are now finalised.
+        flamegraphData.push(...aggByParentAndType.values());
+        aggByParentAndType.clear();
+        currentDepth = it.depth;
+      }
+
+      const hash = it.id;
+      let name = it.rootType ? `${it.name} [${it.rootType}]` : it.name;
+      const parentHash = it.idomId;
+      const depth = it.depth;
+      const totalSize = it[totalColumnName];
+      const selfSize = it[selfColumnName];
+      // The super root has id -1.
+      const parentId = hashToIndex.has(+parentHash)
+        ? hashToIndex.get(+parentHash)!
+        : -1;
+      const highlighted = FlamegraphController.nameIsFocused(name, focusRegex);
+
+      const groupKey = `p:${parentId};c:${it.name}`;
+      let flamegraphId;
+      if (aggByParentAndType.has(groupKey)) {
+        const base = aggByParentAndType.get(groupKey)!;
+        aggByParentAndType.set(
+          groupKey,
+          Object.assign(base, {
+            totalSize: base.totalSize + totalSize,
+            selfSize: base.selfSize + selfSize,
+          }),
+        );
+        flamegraphId = base.id;
+      } else {
+        if (depth === maxDepth - 1) {
+          name += ' [tree truncated]';
+        }
+        aggByParentAndType.set(groupKey, {
+          id: index,
+          totalSize,
+          depth,
+          parentId,
+          name,
+          selfSize,
+          mapping: '',
+          merged: false,
+          highlighted,
+          location: undefined,
+        });
+        flamegraphId = index;
+        index++;
+      }
+      hashToIndex.set(hash, flamegraphId);
+    }
+    // final flush
+    flamegraphData.push(...aggByParentAndType.values());
+
+    flamegraphData.sort((a, b) => {
+      // smaller depth first
+      let diff = a.depth - b.depth;
+      if (diff !== 0) {
+        return diff;
+      }
+      // larger totalSize first
+      diff = b.totalSize - a.totalSize;
+      if (diff !== 0) {
+        return diff;
+      }
+      // at last order by name
+      if (a.name! < b.name!) {
+        return -1;
+      }
+      return 1;
+    });
+
+    // Flamegraph expects nodes to have id's the same as their index in the data
+    // array, so we have to re-index flamegraphData after the sorting.
+    const idToNewId = new Map(flamegraphData.map((node, i) => [node.id, i]));
+    // the super root
+    idToNewId.set(-1, -1);
+    for (let i = 0; i < flamegraphData.length; i++) {
+      flamegraphData[i].id = i;
+      flamegraphData[i].parentId = idToNewId.get(flamegraphData[i].parentId)!;
     }
     return flamegraphData;
   }
@@ -572,5 +770,13 @@ export class FlamegraphController extends Controller<'main'> {
 
   private static serializeUpidGroup(upids: number[]) {
     return new Array(upids).join();
+  }
+
+  private static nameIsFocused(name: string | undefined, focusStr: string) {
+    return (
+      (focusStr !== '' &&
+        name?.toLocaleLowerCase().includes(focusStr.toLocaleLowerCase())) ||
+      false
+    );
   }
 }

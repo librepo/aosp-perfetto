@@ -12,12 +12,20 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {featureFlags} from '../core/feature_flags';
 import {CallsiteInfo, FlamegraphStateViewingOption, ProfileType} from './state';
 
 interface ViewingOption {
   option: FlamegraphStateViewingOption;
   name: string;
 }
+
+const SHOW_HEAP_GRAPH_DOMINATOR_TREE_FLAG = featureFlags.register({
+  id: 'showHeapGraphDominatorTree',
+  name: 'Show heap graph dominator tree',
+  description: 'Show dominated size and objects tabs in Java heap graph view.',
+  defaultValue: false,
+});
 
 export function viewingOptions(profileType: ProfileType): Array<ViewingOption> {
   switch (profileType) {
@@ -39,7 +47,20 @@ export function viewingOptions(profileType: ProfileType): Array<ViewingOption> {
           option: FlamegraphStateViewingOption.OBJECTS_ALLOCATED_NOT_FREED_KEY,
           name: 'Objects',
         },
-      ];
+      ].concat(
+        SHOW_HEAP_GRAPH_DOMINATOR_TREE_FLAG.get()
+          ? [
+              {
+                option: FlamegraphStateViewingOption.SPACE_MEMORY_DOMINATED_KEY,
+                name: 'Dominated size',
+              },
+              {
+                option: FlamegraphStateViewingOption.OBJECTS_DOMINATED_KEY,
+                name: 'Dominated objects',
+              },
+            ]
+          : [],
+      );
     case ProfileType.HEAP_PROFILE:
       return [
         {
@@ -118,6 +139,11 @@ export function expandCallsites(
   data: CallsiteInfo[],
   clickedCallsiteIndex: number,
 ): CallsiteInfo[] {
+  // TODO(b/330703412): for heap graph, node id's does not necessarily match
+  // between the size tree and the object tree, which causes the focused node
+  // to sometimes change when changing between object and size tabs. This is
+  // an issue for both experimental_flamegraph and dominator tree.
+
   if (clickedCallsiteIndex === -1) return data;
   const expandedCallsites: CallsiteInfo[] = [];
   if (clickedCallsiteIndex >= data.length || clickedCallsiteIndex < -1) {
