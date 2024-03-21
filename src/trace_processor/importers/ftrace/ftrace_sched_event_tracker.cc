@@ -263,7 +263,7 @@ void FtraceSchedEventTracker::PushSchedWakingCompact(uint32_t cpu,
   // Add a waking entry to the ThreadState table.
   auto wakee_utid = context_->process_tracker->GetOrCreateThread(wakee_pid);
   ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(
-      ts, wakee_utid, curr_utid, common_flags);
+      ts, wakee_utid, curr_utid, common_flags, target_cpu);
 }
 
 PERFETTO_ALWAYS_INLINE

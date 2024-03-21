@@ -48,12 +48,35 @@ void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
   // details and an example on when this happens.
   ClosePendingState(event_ts, next_utid, false);
   AddOpenState(event_ts, next_utid, running_string_id_, cpu);
+
+  MarkCpuSchedStateKnown(cpu);
 }
 
-void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
-                                         UniqueTid utid,
-                                         UniqueTid waker_utid,
-                                         std::optional<uint16_t> common_flags) {
+// Notes:
+// * target_cpu not that accurate (presumably migration before the thread
+//   actually gets scheduled). So this doesn't improve enough cases.
+//
+// * if we instead waited for "at least one sched event on all cpus",
+//   then mostly-idle cores pessimize the rest of the trace parsing.
+//   Imagine a cpu7 sitting in idle state for 90% of the trace.
+//
+// * even with soft-drops, there is a super-tiny window where we might "miss" a
+//   switch due the first compact_sched_switch per cpu not propagating to this
+//   tracker. Unlikely to manifest in practice, even at large-scale trace
+//   analysis.
+void ThreadStateTracker::PushWakingEvent(
+    int64_t event_ts,
+    UniqueTid utid,
+    UniqueTid waker_utid,
+    std::optional<uint16_t> common_flags,
+    std::optional<uint32_t> target_cpu_hint) {
+  if (target_cpu_hint.has_value() &&
+      !IsCpuSchedStateKnown(target_cpu_hint.value())) {
+    PERFETTO_LOG("dropping ts=%" PRId64 ", cpu=%" PRIu32 "", event_ts,
+                 *target_cpu_hint);
+    return;
+  }
+
   // If thread has not had a sched switch event, just open a runnable state.
   // There's no pending state to close.
   if (!HasPreviousRowNumbersForUtid(utid)) {
@@ -174,6 +197,9 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
   }
 }
 
+// Note: if we want "interrupt context", then we should also include
+// TRACE_FLAG_NMI. But currently this function is used only for sched_waking,
+// and that doesn't get emitted from NMI context.
 uint32_t ThreadStateTracker::CommonFlagsToIrqContext(uint32_t common_flags) {
   // If common_flags contains TRACE_FLAG_HARDIRQ | TRACE_FLAG_SOFTIRQ, wakeup
   // was emitted in interrupt context.

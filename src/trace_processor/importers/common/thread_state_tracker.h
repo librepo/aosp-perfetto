@@ -17,6 +17,8 @@
 #ifndef SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_THREAD_STATE_TRACKER_H_
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_THREAD_STATE_TRACKER_H_
 
+#include <vector>
+
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -53,7 +55,8 @@ class ThreadStateTracker : public Destructible {
   void PushWakingEvent(int64_t event_ts,
                        UniqueTid utid,
                        UniqueTid waker_utid,
-                       std::optional<uint16_t> common_flags = std::nullopt);
+                       std::optional<uint16_t> common_flags = std::nullopt,
+                       std::optional<uint32_t> target_cpu_hint = std::nullopt);
 
   // Will add a runnable state for utid. For a new task there are no previous
   // states to close.
@@ -89,6 +92,18 @@ class ThreadStateTracker : public Destructible {
     return row_number.ToRowReference(storage_->mutable_thread_state_table());
   }
 
+  void MarkCpuSchedStateKnown(uint32_t cpu) {
+    if (cpu >= seen_switch_on_cpu.size())
+      seen_switch_on_cpu.resize(cpu + 1);
+    seen_switch_on_cpu[cpu] = true;
+  }
+
+  bool IsCpuSchedStateKnown(uint32_t cpu) {
+    if (cpu >= seen_switch_on_cpu.size())
+      return false;
+    return seen_switch_on_cpu[cpu];
+  }
+
   TraceStorage* const storage_;
 
   // Strings
@@ -101,6 +116,7 @@ class ThreadStateTracker : public Destructible {
   };
 
   std::vector<std::optional<RelatedRows>> prev_row_numbers_for_thread_;
+  std::vector<bool> seen_switch_on_cpu;
 };
 }  // namespace trace_processor
 }  // namespace perfetto

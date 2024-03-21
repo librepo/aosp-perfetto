@@ -15,6 +15,7 @@
  */
 
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
+#include <optional>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
@@ -1411,11 +1412,13 @@ void FtraceParser::ParseSchedWaking(int64_t timestamp,
   protos::pbzero::SchedWakingFtraceEvent::Decoder sw(blob.data, blob.size);
   uint32_t wakee_pid = static_cast<uint32_t>(sw.pid());
   StringId name_id = context_->storage->InternString(sw.comm());
-  auto wakee_utid = context_->process_tracker->UpdateThreadName(
+  UniqueTid wakee_utid = context_->process_tracker->UpdateThreadName(
       wakee_pid, name_id, ThreadNamePriority::kFtrace);
-  UniqueTid utid = context_->process_tracker->GetOrCreateThread(pid);
-  ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(timestamp,
-                                                             wakee_utid, utid);
+  UniqueTid waker_utid = context_->process_tracker->GetOrCreateThread(pid);
+  uint32_t target_cpu = static_cast<uint32_t>(sw.target_cpu());
+  ThreadStateTracker::GetOrCreate(context_)->PushWakingEvent(
+      timestamp, wakee_utid, waker_utid, /*common_flags=*/std::nullopt,
+      target_cpu);
 }
 
 void FtraceParser::ParseSchedProcessFree(int64_t timestamp, ConstBytes blob) {
