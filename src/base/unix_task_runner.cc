@@ -16,10 +16,14 @@
 
 #include "perfetto/base/build_config.h"
 
+#include "perfetto/ext/base/file_utils.h"
 #include "perfetto/ext/base/platform.h"
+#include "perfetto/ext/base/scoped_file.h"
+#include "perfetto/ext/base/string_utils.h"
 #include "perfetto/ext/base/unix_task_runner.h"
 
 #include <errno.h>
+#include <fcntl.h>
 #include <stdlib.h>
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
@@ -30,12 +34,20 @@
 #endif
 
 #include <algorithm>
-#include <limits>
 
 #include "perfetto/ext/base/watchdog.h"
 
 namespace perfetto {
 namespace base {
+
+namespace {
+
+void AtraceLog(const std::string& msg) {
+  base::ScopedFile atrace_fd =
+      base::OpenFile("/sys/kernel/tracing/trace_marker", O_RDWR);
+  PERFETTO_EINTR(write(*atrace_fd, msg.data(), msg.length()));
+}
+}  // namespace
 
 UnixTaskRunner::UnixTaskRunner() {
   AddFileDescriptorWatch(event_.fd(), [] {
@@ -186,6 +198,9 @@ void UnixTaskRunner::PostFileDescriptorWatches(uint64_t windows_wait_result) {
 
     // Binding to |this| is safe since we are the only object executing the
     // task.
+    base::StackString<512> ss{"I|%d|PostFileDescriptorWatches -> PostTask",
+                              getpid()};
+    AtraceLog(ss.ToStdString());
     PostTask(std::bind(&UnixTaskRunner::RunFileDescriptorWatch, this, handle));
 
     // Flag the task as pending.
@@ -252,6 +267,10 @@ void UnixTaskRunner::PostTask(std::function<void()> task) {
   bool was_empty;
   {
     std::lock_guard<std::mutex> lock(lock_);
+
+    base::StackString<512> ss{"I|%d|PostTask", getpid()};
+    AtraceLog(ss.ToStdString());
+
     was_empty = immediate_tasks_.empty();
     immediate_tasks_.push_back(std::move(task));
   }
@@ -264,6 +283,10 @@ void UnixTaskRunner::PostDelayedTask(std::function<void()> task,
   TimeMillis runtime = GetWallTimeMs() + TimeMillis(delay_ms);
   {
     std::lock_guard<std::mutex> lock(lock_);
+
+    base::StackString<512> ss{"I|%d|PostDelayedTask", getpid()};
+    AtraceLog(ss.ToStdString());
+
     delayed_tasks_.insert(std::make_pair(runtime, std::move(task)));
   }
   WakeUp();

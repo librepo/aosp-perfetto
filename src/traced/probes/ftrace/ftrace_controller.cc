@@ -393,7 +393,8 @@ uint32_t FtraceController::GetTickPeriodMs() {
 void FtraceController::UpdateBufferWatermarkWatches(
     FtraceInstanceState* instance,
     const std::string& instance_name) {
-  PERFETTO_DCHECK(buffer_watermark_support_ != PollSupport::kUntested);
+  PERFETTO_LOG("UpdateBufferWatermarkWatches");
+  PERFETTO_CHECK(buffer_watermark_support_ != PollSupport::kUntested);
   if (buffer_watermark_support_ == PollSupport::kUnsupported)
     return;
 
@@ -419,6 +420,7 @@ void FtraceController::UpdateBufferWatermarkWatches(
 
 void FtraceController::RemoveBufferWatermarkWatches(
     FtraceInstanceState* instance) {
+  PERFETTO_LOG("RemoveBufferWatermarkWatches");
   if (!instance->buffer_watches_posted)
     return;
 
@@ -427,6 +429,34 @@ void FtraceController::RemoveBufferWatermarkWatches(
     task_runner_->RemoveFileDescriptorWatch(fd);
   }
   instance->buffer_watches_posted = false;
+}
+
+void FtraceController::LogAtrace(size_t cpu, bool repoll_watermark) {
+  int pid = getpid();
+  base::ScopedFile atrace_fd =
+      base::OpenFile("/sys/kernel/tracing/trace_marker", O_RDWR);
+
+  std::string buf_percent_str;
+  PERFETTO_CHECK(
+      base::ReadFile("/sys/kernel/tracing/buffer_percent", &buf_percent_str));
+
+  base::StackString<256> stats_path{"/sys/kernel/tracing/per_cpu/cpu%zu/stats",
+                                    cpu};
+  std::string cpu_stats_str;
+  PERFETTO_CHECK(base::ReadFile(
+      base::StackString<256>{"/sys/kernel/tracing/per_cpu/cpu%zu/stats", cpu}
+          .c_str(),
+      &cpu_stats_str));
+
+  std::string atrace_msg =
+      base::StackString<256>{"I|%d|OnBuffer, cpu=[%zu], repoll=[%d], ", pid,
+                             cpu, repoll_watermark}
+          .c_str();
+  atrace_msg += "buf_pct=[" + base::StripSuffix(buf_percent_str, "\n") + "], ";
+  atrace_msg +=
+      "stats=[" + base::ReplaceAll(cpu_stats_str, std::string{'\0'}, ";") + "]";
+
+  PERFETTO_EINTR(write(*atrace_fd, atrace_msg.data(), atrace_msg.length()));
 }
 
 // TODO(rsavitski): consider calling OnFtraceData only if we're not reposting
@@ -442,6 +472,8 @@ void FtraceController::OnBufferPastWatermark(std::string instance_name,
   FtraceInstanceState* instance = GetInstance(instance_name);
   if (!instance || cpu >= instance->cpu_readers.size())
     return;
+
+  LogAtrace(cpu, repoll_watermark);
 
   // Repoll all per-cpu buffers with zero timeout to confirm that at least
   // one is still past the watermark. This might not be true if a different

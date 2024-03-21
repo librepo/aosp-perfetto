@@ -159,6 +159,8 @@ class FtraceController {
   template <typename F /* void(FtraceInstanceState*) */>
   void ForEachInstance(F fn);
 
+  void LogAtrace(size_t cpu, bool repoll_watermark);
+
   base::TaskRunner* const task_runner_;
   Observer* const observer_;
   CpuReader::ParsingBuffers parsing_mem_;
