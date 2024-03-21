@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e4b424a_962dbaff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-21T09:39:56Z",
+      "side": 1,
+      "message": "Thanks for working on this!\n\nI think we shouldn\u0027t move `StartTracing` after `StartAppActivity`. The goal of `ProfileStartup()` is to test what happens when we first start a tracing session and then we start an app.\n\nWe have other tests where `StartTracing` is after `StartAppActivity`: they use the `ProfileRuntime()` function.\n\nThere is already a solution to make this tests shorter, which is merged on the main branch: https://r.android.com/2994717 . I haven\u0027t cherry-picked it to android12L-tests-dev because I think cherry-picks require a more serious justification, but let me know if you need this for other reasons.",
+      "revId": "0ee57d9ea20c832c6b595accc709a70bcdd3fa07",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
