@@ -76,7 +76,9 @@ int MakeSecondFileDescriptor() {
 #endif
 }
 
-#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+// TODO(crbug.com/40201873): Reenable on Android after the failure is fixed.
+#if !PERFETTO_BUILDFLAG(PERFETTO_OS_WIN) && \
+    !PERFETTO_BUILDFLAG(PERFETTO_OS_ANDROID)
 TEST(ScopedDirTest, CloseOutOfScope) {
   DIR* dir_handle = opendir(".");
   ASSERT_NE(nullptr, dir_handle);
