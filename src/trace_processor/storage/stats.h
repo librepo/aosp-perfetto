@@ -303,6 +303,11 @@ namespace stats {
       "InputMethod clients packet has unknown fields, which results in "       \
       "some arguments missing. You may need a newer version of trace "         \
       "processor to parse them."),                                             \
+  F(winscope_inputmethod_manager_service_parse_errors,                         \
+                                          kSingle,  kInfo,     kAnalysis,      \
+      "InputMethod manager service packet has unknown fields, which results "  \
+      "in some arguments missing. You may need a newer version of trace "      \
+      "processor to parse them."),                                             \
   F(winscope_inputmethod_service_parse_errors,                                 \
                                           kSingle,  kInfo,     kAnalysis,      \
       "InputMethod service packet has unknown fields, which results in "       \
