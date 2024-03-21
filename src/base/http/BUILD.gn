@@ -27,7 +27,9 @@ perfetto_component("http") {
     "../../../include/perfetto/ext/base/http",
   ]
   sources = [
+    "download_from_google_storage.cc",
     "http_server.cc",
+    "oauth2_client.cc",
     "sha1.cc",
   ]
 }
