@@ -132,6 +132,7 @@ V8JsFunctionTable::~V8JsFunctionTable() = default;
 
 // winscope_tables_py.h
 InputMethodClientsTable::~InputMethodClientsTable() = default;
+InputMethodManagerServiceTable::~InputMethodManagerServiceTable() = default;
 InputMethodServiceTable::~InputMethodServiceTable() = default;
 SurfaceFlingerLayersSnapshotTable::~SurfaceFlingerLayersSnapshotTable() =
     default;
