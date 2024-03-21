@@ -141,6 +141,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3ace0137_2e1e9858",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-21T20:00:13Z",
+      "side": 1,
+      "message": "As discussed with Ioannis offline there is a way to do all the aggregation in SQL (Thanks Ioannis!) instead of involving typescript code: group by HASH(path formed by object class types from root). I am currently working on a next revision using this approach.",
+      "parentUuid": "53d1f34d_2588d1af",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 28
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "39223785_e00e442d",
         "filename": "ui/src/controller/flamegraph_controller.ts",
         "patchSetId": 6
