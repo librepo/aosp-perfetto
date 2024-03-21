@@ -15,6 +15,7 @@
 source_set("http") {
   sources = [
     "http_server.h",
+    "oauth2_client.h",
     "sha1.h",
   ]
   public_deps = [ "..:base" ]
