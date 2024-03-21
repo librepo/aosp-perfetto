@@ -50,6 +50,7 @@ from diff_tests.parser.android.tests import AndroidParser
 from diff_tests.parser.android.tests_bugreport import AndroidBugreport
 from diff_tests.parser.android.tests_games import AndroidGames
 from diff_tests.parser.android.tests_inputmethod_clients import InputMethodClients
+from diff_tests.parser.android.tests_inputmethod_manager_service import InputMethodManagerService
 from diff_tests.parser.android.tests_inputmethod_service import InputMethodService
 from diff_tests.parser.android.tests_surfaceflinger_layers import SurfaceFlingerLayers
 from diff_tests.parser.android.tests_surfaceflinger_transactions import SurfaceFlingerTransactions
@@ -184,6 +185,8 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *SmokeSchedEvents(index_path, 'parser/smoke', 'SmokeSchedEvents').fetch(),
       *InputMethodClients(index_path, 'parser/android',
                             'InputMethodClients').fetch(),
+      *InputMethodManagerService(index_path, 'parser/android',
+                            'InputMethodManagerService').fetch(),
       *InputMethodService(index_path, 'parser/android',
                             'InputMethodService').fetch(),
       *SurfaceFlingerLayers(index_path, 'parser/android',
