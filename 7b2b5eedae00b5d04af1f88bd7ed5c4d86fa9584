@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7493b9_8f9fad87",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-03-21T12:04:08Z",
+      "side": 1,
+      "message": "Spiritually yes, but this is a little bit more complicated\n\n1. the right arch define is defined(_M_X64) on MSVC and defined(__x86_64__) on clang/gcc (and perhaps mingw)\n\n2. On clang/gcc you need to include #include \u003cx86intrin.h\u003e (although clang accepts it even without, I think has a builting), on MSVC you need to include #include \u003cintrin.h\u003e\n\n3. The return value is signed on MSVC, unsigned on clang/gcc\n\nSee also:  https://godbolt.org/z/K64ff1req\n\nMy proposal here would be:\n\n1. In base/build_config add a \n\n```\n#if defined(__x86_64__) || defined(_M_X64)\n#define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_ARCH_CPU_X86_64() 1\n#else\n#define PERFETTO_BUILDFLAG_DEFINE_PERFETTO_ARCH_CPU_X86_64() 0\n#endif\n```\n\n2. in base/time.h do the include dance based on PERFETTO_COMPILER_MSVC vs CLANG/GCC\n\n3. Define an inline uint64_t Rdtsc() and force static_cast the result to uint64_t before reading from __rdtsc()",
+      "revId": "7b2b5eedae00b5d04af1f88bd7ed5c4d86fa9584",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
