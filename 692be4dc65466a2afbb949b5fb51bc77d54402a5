@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f9ac05_317abe95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T13:06:24Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "692be4dc65466a2afbb949b5fb51bc77d54402a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e379db_65809428",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_executing_span.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T13:06:24Z",
+      "side": 1,
+      "message": "You\u0027ll want to sort by _waker_map to make it efficient to join below.",
+      "range": {
+        "startLine": 199,
+        "startChar": 3,
+        "endLine": 200,
+        "endChar": 70
+      },
+      "revId": "692be4dc65466a2afbb949b5fb51bc77d54402a5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
