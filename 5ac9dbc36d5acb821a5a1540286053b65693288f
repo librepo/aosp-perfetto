@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8206c094_6ebbd2c9",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-22T18:42:33Z",
+      "side": 1,
+      "message": "Probably simpler to do Map\u003cFlamegraphStateViewingOption, CallsiteInfo\u003e expandedCallsitesByTab?",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 40
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05c11e64_67608c1d",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-22T18:42:33Z",
+      "side": 1,
+      "message": "why do we do this in a special way? should we conform to the format so the query afterwards works?",
+      "range": {
+        "startLine": 400,
+        "startChar": 18,
+        "endLine": 402,
+        "endChar": 9
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0de948dd_13b02f8e",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-22T18:42:33Z",
+      "side": 1,
+      "message": "also check type \u003d\u003d\u003d ProfileType.JAVA_HEAP_GRAPH ?",
+      "range": {
+        "startLine": 517,
+        "startChar": 7,
+        "endLine": 517,
+        "endChar": 8
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48f121b2_8b701164",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-22T18:42:33Z",
+      "side": 1,
+      "message": "shouldn\u0027t this use the same method as the other cases? (cached execution of the dominator tree query?)",
+      "range": {
+        "startLine": 519,
+        "startChar": 13,
+        "endLine": 519,
+        "endChar": 40
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da23b0b5_27ad664c",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-22T18:42:33Z",
+      "side": 1,
+      "message": "It is possible that a single trace contains multiple heap dumps for the same process; this should also accept a timestamp and use it in the queries",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 58
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd6200a0_4cdf168a",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-22T18:42:33Z",
+      "side": 1,
+      "message": "Why do we need this for the purposes of the path computation? Let\u0027s avoid it; ditto below",
+      "range": {
+        "startLine": 568,
+        "startChar": 30,
+        "endLine": 568,
+        "endChar": 68
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13056990_83ef10ee",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-03-22T18:42:33Z",
+      "side": 1,
+      "message": "use COALESCE",
+      "range": {
+        "startLine": 591,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 16
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
