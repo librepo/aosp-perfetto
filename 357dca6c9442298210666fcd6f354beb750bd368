@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8489ff6_1f0b19fe",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T17:07:14Z",
+      "side": 1,
+      "message": "There was a bug where the expandedCallsite state was never reset when switch between tabs. Updated to code to reset properly.",
+      "parentUuid": "f525dde2_1d866297",
+      "range": {
+        "startLine": 370,
+        "startChar": 0,
+        "endLine": 371,
+        "endChar": 43
+      },
+      "revId": "357dca6c9442298210666fcd6f354beb750bd368",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af285da0_5c4e4ecf",
