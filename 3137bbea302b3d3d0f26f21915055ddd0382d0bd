@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50929a4_7021383d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1935010
+      },
+      "writtenOn": "2024-03-22T19:09:56Z",
+      "side": 1,
+      "message": "Hey Lalit and Primiano, can you take a look at the changes below and let me know if that is what you were expecting in order to have the Profiling module be able to call the trace_redactor binary?  This change along with adding the trace_redactor as a product_package allows me to call it just like we call perfetto in code.  It makes sense to me but not sure if you envisioned a different way?  Thanks!",
+      "revId": "3137bbea302b3d3d0f26f21915055ddd0382d0bd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
