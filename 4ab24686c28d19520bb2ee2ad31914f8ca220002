@@ -16,6 +16,213 @@
       "message": "Anna can you PTAL at this?",
       "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfca7e2_59d00597",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 2478,
+        "startChar": 0,
+        "endLine": 2478,
+        "endChar": 0
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1e1d878_01ec196c",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "Add a license header - copy from other .sql files in perfetto",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "569d1241_ee381ce6",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "Can you please add a comment explaining why do you want to get the newest .StartUser slice? Also you are only going to get one value from this. Is this expected?",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaf4562d_6c38668f",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "Please add a comment explaining the point of this view",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 36
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854729a8_aa65d146",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "This is only one value, you might want to materialize it.",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e97376ba_103bc191",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "why? Add a comment",
+      "range": {
+        "startLine": 27,
+        "startChar": 57,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab5cfd40_2eb36231",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "there is `cast_int!` macro you might want to use",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "381bc624_434a9b7f",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_auto_multiuser_switch.textproto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "Please inline",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b9d6c52_aec4a98f",
+        "filename": "test/trace_processor/diff_tests/metrics/android/auto_user_switch.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T07:56:09Z",
+      "side": 1,
+      "message": "Please inline",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
