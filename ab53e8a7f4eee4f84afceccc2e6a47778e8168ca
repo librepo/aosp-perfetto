@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70c9ec8f_7242cf14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T08:33:54Z",
+      "side": 1,
+      "message": "Please, modify previous CLs rather than adding next CL that does it.",
+      "revId": "ab53e8a7f4eee4f84afceccc2e6a47778e8168ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
