@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "269b05ad_c81a6da1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T08:36:42Z",
+      "side": 1,
+      "message": "Please use `_interval_intersect!` macro for this. It\u0027s not an official public API now, but we will take care of migrating it and it should be more efficient and significantly cleaner.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "98306830b703dbd223a92c19a8f01c8aeb96116c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
