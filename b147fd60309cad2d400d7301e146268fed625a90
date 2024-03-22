@@ -158,6 +158,30 @@
       },
       "revId": "b147fd60309cad2d400d7301e146268fed625a90",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cab73fb0_3af0f53f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T08:06:12Z",
+      "side": 1,
+      "message": "Could you please move add it in this patch? I believe this might make the code a lot more readable and maybe we will see more optimisations.",
+      "parentUuid": "3c146aef_c152ff6f",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 20
+      },
+      "revId": "b147fd60309cad2d400d7301e146268fed625a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
