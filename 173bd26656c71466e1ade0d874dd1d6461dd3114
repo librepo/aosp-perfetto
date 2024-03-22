@@ -34,6 +34,24 @@
       "parentUuid": "2fa6db0d_f6544aaf",
       "revId": "173bd26656c71466e1ade0d874dd1d6461dd3114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40da85da_c93f8bbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-03-22T02:16:40Z",
+      "side": 1,
+      "message": "Perfetto CI is at ci.perfetto.dev.\n\nRe: bug: could you please ensure that the bug has a link to a recent failure which has the error message?",
+      "parentUuid": "67537c80_390438c6",
+      "revId": "173bd26656c71466e1ade0d874dd1d6461dd3114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
