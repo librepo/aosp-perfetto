@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d6ca12_02c1ed54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T08:30:12Z",
+      "side": 1,
+      "message": "This should also be happening in the first CL. In general next CLs should not change the state of the new code from the previous ones, as this makes it all more difficult to review properly and see the final goal",
+      "revId": "b1fbe242c19cb532a7d8dd5a82ba8fbe551ff7e9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
