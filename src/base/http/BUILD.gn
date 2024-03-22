@@ -34,6 +34,14 @@ perfetto_component("http") {
   ]
 }
 
+executable("gcs_oauth2_example") {
+  deps = [
+    ":http",
+    "../../../gn:default_deps",
+  ]
+  sources = [ "gcs_oauth2_example.cc" ]
+}
+
 perfetto_unittest_source_set("unittests") {
   testonly = true
   deps = [
