@@ -39,6 +39,53 @@
       },
       "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72cbd084_65480076",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T15:45:51Z",
+      "side": 1,
+      "message": "No definitely not. See below also.",
+      "parentUuid": "5998f4ed_8c04e78b",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d85f3b83_f1b7a9b9",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T15:45:51Z",
+      "side": 1,
+      "message": "Please do not rely on the raw table as it is not guaranteed to exist. If this is an event you need, you should add parsing capabilities for this to TP.",
+      "range": {
+        "startLine": 231,
+        "startChar": 26,
+        "endLine": 236,
+        "endChar": 90
+      },
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
