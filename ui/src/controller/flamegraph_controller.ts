@@ -26,6 +26,7 @@ import {
   FlamegraphState,
   FlamegraphStateViewingOption,
   ProfileType,
+  isHeapGraphDominatorTreeViewingOption,
 } from '../common/state';
 import {FlamegraphDetails, globals} from '../frontend/globals';
 import {publishFlamegraphDetails} from '../frontend/publish';
@@ -115,6 +116,7 @@ export class FlamegraphController extends Controller<'main'> {
   private flamegraphDetails: FlamegraphDetails = {};
   private areaSelectionHandler: AreaSelectionHandler;
   private cache: TablesCache;
+  private upidOfDominatorTreeLoaded = -1;
 
   constructor(private args: FlamegraphControllerArgs) {
     super('main');
@@ -197,13 +199,13 @@ export class FlamegraphController extends Controller<'main'> {
 
     this.lastSelectedFlamegraphState = {...selection};
 
-    const expandedId = selectedFlamegraphState.expandedCallsite
-      ? selectedFlamegraphState.expandedCallsite.id
-      : -1;
-    const rootSize =
-      selectedFlamegraphState.expandedCallsite === undefined
-        ? undefined
-        : selectedFlamegraphState.expandedCallsite.totalSize;
+    const expandedCallsite = isHeapGraphDominatorTreeViewingOption(
+      selectedFlamegraphState.viewingOption,
+    )
+      ? selectedFlamegraphState.expandedDominatorCallsite
+      : selectedFlamegraphState.expandedCallsite;
+    const expandedId = expandedCallsite ? expandedCallsite.id : -1;
+    const rootSize = expandedCallsite?.totalSize;
 
     const key = `${selectedFlamegraphState.upids};${selectedFlamegraphState.start};${selectedFlamegraphState.end}`;
 
@@ -238,7 +240,7 @@ export class FlamegraphController extends Controller<'main'> {
           this.lastSelectedFlamegraphState.viewingOption,
           isInAreaSelection,
           rootSize,
-          this.lastSelectedFlamegraphState.expandedCallsite,
+          expandedCallsite,
         );
       }
     } finally {
@@ -265,7 +267,9 @@ export class FlamegraphController extends Controller<'main'> {
           selection.viewingOption ||
         this.lastSelectedFlamegraphState.focusRegex !== selection.focusRegex ||
         this.lastSelectedFlamegraphState.expandedCallsite !==
-          selection.expandedCallsite)
+          selection.expandedCallsite ||
+        this.lastSelectedFlamegraphState.expandedDominatorCallsite !==
+          selection.expandedDominatorCallsite)
     );
   }
 
@@ -311,7 +315,7 @@ export class FlamegraphController extends Controller<'main'> {
     if (this.flamegraphDatasets.has(key)) {
       currentData = this.flamegraphDatasets.get(key)!;
     } else {
-      // TODO(hjd): Show loading state.
+      // TODO(b/330703412): Show loading state.
 
       // Collecting data for drawing flamegraph for selected profile.
       // Data needs to be in following format:
@@ -322,6 +326,7 @@ export class FlamegraphController extends Controller<'main'> {
         upids,
         type,
         focusRegex,
+        viewingOption,
       );
       currentData = await this.getFlamegraphDataFromTables(
         tableName,
@@ -374,14 +379,28 @@ export class FlamegraphController extends Controller<'main'> {
         totalColumnName = 'cumulativeSize';
         selfColumnName = 'size';
         break;
+      case FlamegraphStateViewingOption.DOMINATOR_TREE_OBJ_COUNT_KEY:
+        orderBy = `where depth < ${maxDepth} order by depth,
+          cumulativeCount desc, name`;
+        totalColumnName = 'cumulativeCount';
+        selfColumnName = 'count';
+        break;
+      case FlamegraphStateViewingOption.DOMINATOR_TREE_OBJ_SIZE_KEY:
+        orderBy = `where depth < ${maxDepth} order by depth,
+          cumulativeSize desc, name`;
+        totalColumnName = 'cumulativeSize';
+        selfColumnName = 'size';
+        break;
       default:
         const exhaustiveCheck: never = viewingOption;
         throw new Error(`Unhandled case: ${exhaustiveCheck}`);
         break;
     }
 
-    const callsites = await this.args.engine.query(`
-        SELECT
+    const query = isHeapGraphDominatorTreeViewingOption(viewingOption)
+      ? `SELECT * FROM ${tableName} ${orderBy}`
+      : `
+      SELECT
         id as hash,
         IFNULL(IFNULL(DEMANGLE(name), name), '[NULL]') as name,
         IFNULL(parent_id, -1) as parentHash,
@@ -395,7 +414,8 @@ export class FlamegraphController extends Controller<'main'> {
         count,
         IFNULL(source_file, '') as sourceFile,
         IFNULL(line_number, -1) as lineNumber
-        from ${tableName} ${orderBy}`);
+      from ${tableName} ${orderBy}`;
+    const callsites = await this.args.engine.query(query);
 
     const flamegraphData: CallsiteInfo[] = [];
     const hashToindex: Map<number, number> = new Map();
@@ -467,6 +487,7 @@ export class FlamegraphController extends Controller<'main'> {
     upids: number[],
     type: ProfileType,
     focusRegex: string,
+    viewingOption: FlamegraphStateViewingOption,
   ): Promise<string> {
     const flamegraphType = getFlamegraphType(type);
     if (type === ProfileType.PERF_SAMPLE) {
@@ -493,6 +514,10 @@ export class FlamegraphController extends Controller<'main'> {
           )`,
       );
     }
+    if (isHeapGraphDominatorTreeViewingOption(viewingOption)) {
+      this.loadHeapGraphDominatorTree(upids[0]);
+      return 'heap_graph_type_dominated';
+    }
     return this.cache.getTableName(
       `select id, name, map_name, parent_id, depth, cumulative_size,
           cumulative_alloc_size, cumulative_count, cumulative_alloc_count,
@@ -506,6 +531,89 @@ export class FlamegraphController extends Controller<'main'> {
             '${focusRegex}'
           )`,
     );
+  }
+
+  private async loadHeapGraphDominatorTree(upid: number) {
+    if (this.upidOfDominatorTreeLoaded === upid) {
+      return;
+    }
+    this.upidOfDominatorTreeLoaded = upid;
+    this.args.engine.query(`
+    INCLUDE PERFETTO MODULE memory.heap_graph_dominator_tree;
+
+    -- heap graph dominator tree with objects as nodes and all relavant
+    -- object self stats and dominated stats
+    CREATE PERFETTO TABLE heap_graph_object_dominated AS
+    SELECT
+     node.id,
+     node.idom_id,
+     node.dominated_obj_count,
+     node.dominated_size_bytes + node.dominated_native_size_bytes AS dominated_size,
+     node.depth,
+     obj.type_id,
+     obj.root_type,
+     obj.self_size + obj.native_size AS self_size
+    FROM memory_heap_graph_dominator_tree node
+    JOIN heap_graph_object obj USING(id)
+    WHERE obj.upid = ${upid}
+    -- required to accelerate the recursive cte below
+    ORDER BY idom_id;
+
+    -- calculate for each object node in the dominator tree the
+    -- HASH(path of type_id's from the super root to the object)
+    CREATE PERFETTO TABLE _dominator_tree_path_hash AS
+    WITH RECURSIVE _tree_visitor(id, path, path_hash) AS (
+      SELECT
+        id,
+        CAST(type_id AS text) || '[' || IFNULL(root_type, '') || ']' AS path,
+        HASH(
+          CAST(type_id AS text) || '[' || IFNULL(root_type, '')  || ']'
+        ) AS path_hash
+      FROM heap_graph_object_dominated
+      WHERE depth = 1
+      UNION ALL
+      SELECT
+        child.id,
+        parent.path || '/' || CAST(type_id AS text) AS path,
+        HASH(parent.path || '/' || CAST(type_id AS text)) AS path_hash
+      FROM heap_graph_object_dominated child
+      JOIN _tree_visitor parent ON child.idom_id = parent.id
+    )
+    SELECT * from _tree_visitor
+    ORDER BY id;
+
+    -- merge object nodes with the same path into one "class type node", so the
+    -- end result is a tree where nodes are identified by their types and the
+    -- dominator relationships are preserved.
+    CREATE PERFETTO TABLE heap_graph_type_dominated AS
+    SELECT
+      map.path_hash as hash,
+      IFNULL(
+        IFNULL(
+          IFNULL(
+            cls.deobfuscated_name, cls.name
+          ), cls.name
+        ), '[NULL]'
+      ) || IIF(
+        node.root_type IS NOT NULL,
+        ' [' || node.root_type || ']', ''
+      ) AS name,
+      IFNULL(parent_map.path_hash, -1) AS parentHash,
+      node.depth - 1 AS depth,
+      sum(dominated_size) AS cumulativeSize,
+      -1 AS cumulativeAllocSize,
+      sum(dominated_obj_count) AS cumulativeCount,
+      -1 AS cumulativeAllocCount,
+      '' as mapping,
+      '' as sourceFile,
+      -1 as lineNumber,
+      sum(self_size) AS size,
+      count(*) AS count
+    FROM heap_graph_object_dominated node
+    JOIN _dominator_tree_path_hash map USING(id)
+    LEFT JOIN _dominator_tree_path_hash parent_map ON node.idom_id = parent_map.id
+    JOIN heap_graph_class cls ON node.type_id = cls.id
+    GROUP BY hash, name, parentHash, depth, mapping, sourceFile, lineNumber;`);
   }
 
   getMinSizeDisplayed(
