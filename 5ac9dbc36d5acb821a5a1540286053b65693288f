@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06dde691_ee5dbb51",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T19:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8206c094_6ebbd2c9",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 40
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "05c11e64_67608c1d",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-22T18:42:33Z",
       "side": 1,
       "message": "why do we do this in a special way? should we conform to the format so the query afterwards works?",
+      "range": {
+        "startLine": 400,
+        "startChar": 18,
+        "endLine": 402,
+        "endChar": 9
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46a9a55f_3328701f",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T19:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05c11e64_67608c1d",
       "range": {
         "startLine": 400,
         "startChar": 18,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58638c6b_431fe141",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T19:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0de948dd_13b02f8e",
+      "range": {
+        "startLine": 517,
+        "startChar": 7,
+        "endLine": 517,
+        "endChar": 8
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "48f121b2_8b701164",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-22T18:42:33Z",
       "side": 1,
       "message": "shouldn\u0027t this use the same method as the other cases? (cached execution of the dominator tree query?)",
+      "range": {
+        "startLine": 519,
+        "startChar": 13,
+        "endLine": 519,
+        "endChar": 40
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a44db09_ba4cea5b",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T19:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48f121b2_8b701164",
       "range": {
         "startLine": 519,
         "startChar": 13,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40f300db_66df7d6a",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T19:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da23b0b5_27ad664c",
+      "range": {
+        "startLine": 536,
+        "startChar": 0,
+        "endLine": 536,
+        "endChar": 58
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd6200a0_4cdf168a",
@@ -139,6 +259,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa1a48b1_bae8af8a",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 568,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T19:56:25Z",
+      "side": 1,
+      "message": "Because the path should be different for objects of the same class type but different root_type. Updated the format to be a bit simpler though.",
+      "parentUuid": "fd6200a0_4cdf168a",
+      "range": {
+        "startLine": 568,
+        "startChar": 30,
+        "endLine": 568,
+        "endChar": 68
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13056990_83ef10ee",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-03-22T18:42:33Z",
       "side": 1,
       "message": "use COALESCE",
+      "range": {
+        "startLine": 591,
+        "startChar": 0,
+        "endLine": 593,
+        "endChar": 16
+      },
+      "revId": "5ac9dbc36d5acb821a5a1540286053b65693288f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f10da6fa_c89236a6",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-22T19:56:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13056990_83ef10ee",
       "range": {
         "startLine": 591,
         "startChar": 0,
