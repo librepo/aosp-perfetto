@@ -16,6 +16,75 @@
       "message": "PTAL thanks!",
       "revId": "8b1ae72b0ffaf17ba344abbbd09031f9065513ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8956d1c4_4f043862",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T11:38:51Z",
+      "side": 1,
+      "message": "Maybe those should have their own file? I\u0027m not sure utils is a good place for them",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "8b1ae72b0ffaf17ba344abbbd09031f9065513ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "672ba03a_c01d37fe",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T11:38:51Z",
+      "side": 1,
+      "message": "Is this necessary?",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "8b1ae72b0ffaf17ba344abbbd09031f9065513ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "295665d5_4ca08075",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T11:38:51Z",
+      "side": 1,
+      "message": "Please add a comment here and below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "8b1ae72b0ffaf17ba344abbbd09031f9065513ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
