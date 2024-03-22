@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "595c3d56_28509b61",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-22T04:28:28Z",
+      "side": 1,
+      "message": "No errors because I used `git push aosp` to upload to Gerritt. I changed everything to 80 chars.",
+      "parentUuid": "2e47f949_1f9c43c7",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 91
+      },
+      "revId": "b147fd60309cad2d400d7301e146268fed625a90",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "68ad0e04_e90a20fc",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
         "patchSetId": 1

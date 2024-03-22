@@ -16,6 +16,24 @@
       "message": "It seems to me that presubmit is not running correctly. Are you using depot tools and uploading using `git cl upload` command? https://perfetto.dev/docs/contributing/getting-started#contributing\nI will review those CLs after you fix all of presubmit errors, as now I will mostly just point to stuff it would point to.",
       "revId": "cb1173689535d67404bb8bc2a9c83621b5328d3e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf6c4a8_f55c4ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-22T04:28:28Z",
+      "side": 1,
+      "message": "I fixed all the presubmit errors",
+      "parentUuid": "1419f705_e03a30a1",
+      "revId": "cb1173689535d67404bb8bc2a9c83621b5328d3e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
