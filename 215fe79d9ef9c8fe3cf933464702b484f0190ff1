@@ -110,6 +110,30 @@
       },
       "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dab5708_b0686e1f",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T16:37:58Z",
+      "side": 1,
+      "message": "I\u0027m afraid then this feature simply cannot land. No one should depend on raw as an API. It is not and never will be an API.",
+      "parentUuid": "965b9078_1b315c72",
+      "range": {
+        "startLine": 231,
+        "startChar": 26,
+        "endLine": 236,
+        "endChar": 90
+      },
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
