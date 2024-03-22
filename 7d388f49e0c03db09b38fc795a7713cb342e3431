@@ -216,6 +216,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14c6fe41_d73e890f",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T11:33:55Z",
+      "side": 1,
+      "message": "I\u0027d prefer (and we prefer in other parts of the code) to list all values in the switch, as a check that we handle everything we want to handle.",
+      "parentUuid": "3362614a_0d663c15",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4ec72ceb_b7d5711e",
         "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
         "patchSetId": 12

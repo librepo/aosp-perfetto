@@ -39,6 +39,30 @@
       },
       "revId": "2bb8b57cd4336991535ba75592b192ba8a84f660",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7b4d0b_b67bf420",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T11:33:55Z",
+      "side": 1,
+      "message": "Also you should not refer to internal objects in standard library.",
+      "parentUuid": "6e192069_df1aaec9",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "2bb8b57cd4336991535ba75592b192ba8a84f660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
