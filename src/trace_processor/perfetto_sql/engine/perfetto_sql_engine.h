@@ -40,8 +40,8 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/static_table_function.h"
 #include "src/trace_processor/sqlite/query_cache.h"
 #include "src/trace_processor/sqlite/sql_source.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/util/sql_argument.h"
 #include "src/trace_processor/util/sql_modules.h"
 
@@ -267,13 +267,13 @@ void WrapSqlFunction(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   base::Status status =
       Function::Run(ud, static_cast<size_t>(argc), argv, value, destructors);
   if (!status.ok()) {
-    sqlite_utils::result::Error(ctx, status.c_message());
+    sqlite::result::Error(ctx, status.c_message());
     return;
   }
 
   if (Function::kVoidReturn) {
     if (!value.is_null()) {
-      sqlite_utils::result::Error(ctx, "void SQL function returned value");
+      sqlite::result::Error(ctx, "void SQL function returned value");
       return;
     }
 
@@ -285,13 +285,13 @@ void WrapSqlFunction(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
     static char kVoidValue[] = "";
     sqlite3_result_pointer(ctx, kVoidValue, "VOID", nullptr);
   } else {
-    sqlite_utils::ReportSqlValue(ctx, value, destructors.string_destructor,
-                                 destructors.bytes_destructor);
+    sqlite::ReportSqlValue(ctx, value, destructors.string_destructor,
+                           destructors.bytes_destructor);
   }
 
   status = Function::VerifyPostConditions(ud);
   if (!status.ok()) {
-    sqlite_utils::result::Error(ctx, status.c_message());
+    sqlite::result::Error(ctx, status.c_message());
     return;
   }
 }

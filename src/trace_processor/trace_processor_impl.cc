@@ -42,7 +42,7 @@
 #include "perfetto/trace_processor/iterator.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "perfetto/trace_processor/trace_processor.h"
-#include "sqlite/sqlite_utils.h"
+#include "sqlite/sqlite_api.h"
 #include "src/trace_processor/importers/android_bugreport/android_bugreport_parser.h"
 #include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/metadata_tracker.h"
@@ -193,14 +193,14 @@ void ValueAtMaxTsStep(sqlite3_context* ctx, int, sqlite3_value** argv) {
   // on the first call of the function.
   if (PERFETTO_UNLIKELY(!fn_ctx->initialized)) {
     if (sqlite3_value_type(ts) != SQLITE_INTEGER) {
-      return sqlite_utils::result::Error(
+      return sqlite::result::Error(
           ctx, "VALUE_AT_MAX_TS: ts passed was not an integer");
     }
 
     fn_ctx->value_type = sqlite3_value_type(value);
     if (fn_ctx->value_type != SQLITE_INTEGER &&
         fn_ctx->value_type != SQLITE_FLOAT) {
-      return sqlite_utils::result::Error(
+      return sqlite::result::Error(
           ctx, "VALUE_AT_MAX_TS: value passed was not an integer or float");
     }
 
@@ -211,12 +211,12 @@ void ValueAtMaxTsStep(sqlite3_context* ctx, int, sqlite3_value** argv) {
   // On dcheck builds however, we check every passed ts and value.
 #if PERFETTO_DCHECK_IS_ON()
   if (sqlite3_value_type(ts) != SQLITE_INTEGER) {
-    return sqlite_utils::result::Error(
+    return sqlite::result::Error(
         ctx, "VALUE_AT_MAX_TS: ts passed was not an integer");
   }
   if (sqlite3_value_type(value) != fn_ctx->value_type) {
-    return sqlite_utils::result::Error(
-        ctx, "VALUE_AT_MAX_TS: value type is inconsistent");
+    return sqlite::result::Error(ctx,
+                                 "VALUE_AT_MAX_TS: value type is inconsistent");
   }
 #endif
 
@@ -236,13 +236,13 @@ void ValueAtMaxTsFinal(sqlite3_context* ctx) {
   ValueAtMaxTsContext* fn_ctx =
       reinterpret_cast<ValueAtMaxTsContext*>(sqlite3_aggregate_context(ctx, 0));
   if (!fn_ctx) {
-    sqlite_utils::result::Null(ctx);
+    sqlite::result::Null(ctx);
     return;
   }
   if (fn_ctx->value_type == SQLITE_INTEGER) {
-    sqlite_utils::result::Long(ctx, fn_ctx->int_value_at_max_ts);
+    sqlite::result::Long(ctx, fn_ctx->int_value_at_max_ts);
   } else {
-    sqlite_utils::result::Double(ctx, fn_ctx->double_value_at_max_ts);
+    sqlite::result::Double(ctx, fn_ctx->double_value_at_max_ts);
   }
 }
 
