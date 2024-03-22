@@ -120,7 +120,7 @@ int BenchmarkCursor::Eof() {
 int BenchmarkCursor::Column(sqlite3_context* ctx, int col_int) {
   const auto col = static_cast<size_t>(col_int);
   PERFETTO_CHECK(col < column_buffer_.size());
-  sqlite3_result_int64(ctx, column_buffer_[col][row_]);
+  sqlite_utils::result::Long(ctx, column_buffer_[col][row_]);
   return SQLITE_OK;
 }
 

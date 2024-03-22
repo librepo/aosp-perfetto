@@ -162,8 +162,8 @@ void FinalWrapper(sqlite3_context* ctx) {
   if (!slice_packer || !*slice_packer) {
     return;
   }
-  sqlite3_result_int64(ctx,
-                       static_cast<int64_t>((*slice_packer)->GetLastDepth()));
+  sqlite_utils::result::Long(
+      ctx, static_cast<int64_t>((*slice_packer)->GetLastDepth()));
   delete *slice_packer;
 }
 
@@ -174,7 +174,7 @@ void ValueWrapper(sqlite3_context* ctx) {
     sqlite_utils::SetSqliteError(ctx, kFunctionName, slice_packer.status());
     return;
   }
-  sqlite3_result_int64(
+  sqlite_utils::result::Long(
       ctx, static_cast<int64_t>(slice_packer.value()->GetLastDepth()));
 }
 

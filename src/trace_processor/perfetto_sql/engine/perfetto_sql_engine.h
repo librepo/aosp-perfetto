@@ -267,13 +267,13 @@ void WrapSqlFunction(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
   base::Status status =
       Function::Run(ud, static_cast<size_t>(argc), argv, value, destructors);
   if (!status.ok()) {
-    sqlite3_result_error(ctx, status.c_message(), -1);
+    sqlite_utils::result::Error(ctx, status.c_message());
     return;
   }
 
   if (Function::kVoidReturn) {
     if (!value.is_null()) {
-      sqlite3_result_error(ctx, "void SQL function returned value", -1);
+      sqlite_utils::result::Error(ctx, "void SQL function returned value");
       return;
     }
 
@@ -291,7 +291,7 @@ void WrapSqlFunction(sqlite3_context* ctx, int argc, sqlite3_value** argv) {
 
   status = Function::VerifyPostConditions(ud);
   if (!status.ok()) {
-    sqlite3_result_error(ctx, status.c_message(), -1);
+    sqlite_utils::result::Error(ctx, status.c_message());
     return;
   }
 }

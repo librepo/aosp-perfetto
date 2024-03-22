@@ -235,7 +235,7 @@ base::Status RuntimeTableFunction::Cursor::Column(sqlite3_context* ctx, int i) {
     // which we passed in and return them here. Not doing this to because it
     // doesn't seem necessary for any useful thing but something which may need
     // to be changed in the future.
-    sqlite3_result_null(ctx);
+    sqlite_utils::result::Null(ctx);
   } else {
     PERFETTO_DCHECK(state_->IsPrimaryKeyColumn(idx));
     sqlite3_result_int(ctx, next_call_count_);

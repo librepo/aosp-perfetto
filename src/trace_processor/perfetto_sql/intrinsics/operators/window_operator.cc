@@ -128,13 +128,13 @@ base::Status WindowOperatorTable::Cursor::Column(sqlite3_context* context,
                                                  int N) {
   switch (N) {
     case Column::kQuantum: {
-      sqlite3_result_int64(context,
-                           static_cast<sqlite_int64>(table_->quantum_));
+      sqlite_utils::result::Long(context,
+                                 static_cast<sqlite_int64>(table_->quantum_));
       break;
     }
     case Column::kWindowStart: {
-      sqlite3_result_int64(context,
-                           static_cast<sqlite_int64>(table_->window_start_));
+      sqlite_utils::result::Long(
+          context, static_cast<sqlite_int64>(table_->window_start_));
       break;
     }
     case Column::kWindowDur: {
@@ -142,19 +142,22 @@ base::Status WindowOperatorTable::Cursor::Column(sqlite3_context* context,
       break;
     }
     case Column::kTs: {
-      sqlite3_result_int64(context, static_cast<sqlite_int64>(current_ts_));
+      sqlite_utils::result::Long(context,
+                                 static_cast<sqlite_int64>(current_ts_));
       break;
     }
     case Column::kDuration: {
-      sqlite3_result_int64(context, static_cast<sqlite_int64>(step_size_));
+      sqlite_utils::result::Long(context,
+                                 static_cast<sqlite_int64>(step_size_));
       break;
     }
     case Column::kQuantumTs: {
-      sqlite3_result_int64(context, static_cast<sqlite_int64>(quantum_ts_));
+      sqlite_utils::result::Long(context,
+                                 static_cast<sqlite_int64>(quantum_ts_));
       break;
     }
     case Column::kRowId: {
-      sqlite3_result_int64(context, static_cast<sqlite_int64>(row_id_));
+      sqlite_utils::result::Long(context, static_cast<sqlite_int64>(row_id_));
       break;
     }
     default: {
