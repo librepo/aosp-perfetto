@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4929a67d_e90dbf46",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/layout_functions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T13:48:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7af0457_723be8fb",
+      "range": {
+        "startLine": 174,
+        "startChar": 19,
+        "endLine": 174,
+        "endChar": 33
+      },
+      "revId": "94014aa5a674edff32572390e3b26a5e3e564851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "519eae20_2a3efe85",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-22T13:45:56Z",
       "side": 1,
       "message": "Add comments. Here and below. To use IDE help with debugging.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 1
+      },
+      "revId": "94014aa5a674edff32572390e3b26a5e3e564851",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "443d87a0_fc474090",
+        "filename": "src/trace_processor/sqlite/sqlite_result.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T13:48:47Z",
+      "side": 1,
+      "message": "IMO the functions in this file are trivial. If you are interacting with them you should know what you are doing.",
+      "parentUuid": "519eae20_2a3efe85",
       "range": {
         "startLine": 32,
         "startChar": 0,
