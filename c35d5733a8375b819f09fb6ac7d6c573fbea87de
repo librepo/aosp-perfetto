@@ -56,6 +56,30 @@
       },
       "revId": "c35d5733a8375b819f09fb6ac7d6c573fbea87de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3b6ac4_ba82446a",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-22T22:41:24Z",
+      "side": 1,
+      "message": "Considered both before uploading, but in the end kept the variable as is because its \"span\" is just this loop. So its function documents its purpose imo. As in, if I was reading the code and wondered why |last_read_ts| is here, the only explanation is that each loop iteration needs a fresh copy.",
+      "parentUuid": "ae6249aa_45cf7182",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 16
+      },
+      "revId": "c35d5733a8375b819f09fb6ac7d6c573fbea87de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
