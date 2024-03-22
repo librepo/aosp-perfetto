@@ -271,6 +271,11 @@ void DbSqliteTable::BestIndex(const Table::Schema& schema,
     // can handle filtering.
     std::optional<FilterOp> opt_op = SqliteOpToFilterOp(cs[i].op);
     info->sqlite_omit_constraint[i] = opt_op.has_value();
+
+    if (schema.columns[static_cast<uint32_t>(cs[i].column)].is_id &&
+        sqlite_utils::IsOpEq(cs[i].op)) {
+      info->onerow = true;
+    }
   }
 
   // We can sort on any column correctly.

@@ -186,6 +186,8 @@ class SqliteTable : public sqlite3_vtab {
 
     // Estimated row count.
     int64_t estimated_rows = 0;
+
+    bool onerow = false;
   };
 
   SqliteTable();

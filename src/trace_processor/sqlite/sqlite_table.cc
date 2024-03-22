@@ -435,6 +435,9 @@ int TypedSqliteTableBase::xBestIndex(sqlite3_vtab* t, sqlite3_index_info* idx) {
   idx->idxStr = out_qc_str.release();
   idx->needToFreeIdxStr = true;
   idx->idxNum = ++table->best_index_num_;
+  idx->idxFlags = info.onerow ? SQLITE_INDEX_SCAN_UNIQUE : 0;
+
+  PERFETTO_ELOG("%u", idx->idxFlags);
 
   return SQLITE_OK;
 }
