@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "705d2913_c05211c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-03-22T17:48:01Z",
+      "side": 1,
+      "message": "Follow-up to Chromium CL",
+      "revId": "bab58d1a8099ff7888eea49b4c356aff5f7dad1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
