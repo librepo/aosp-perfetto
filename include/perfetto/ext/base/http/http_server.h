@@ -159,6 +159,7 @@ class HttpServer : public UnixSocket::EventListener {
   HttpServer(TaskRunner*, HttpRequestHandler*);
   ~HttpServer() override;
   void Start(int port);
+  void Shutdown();
   void AddAllowedOrigin(const std::string&);
 
  private:

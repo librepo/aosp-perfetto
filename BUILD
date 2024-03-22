@@ -571,7 +571,9 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "include_perfetto_ext_base_http_http",
     srcs = [
+        "include/perfetto/ext/base/http/download_from_google_storage.h",
         "include/perfetto/ext/base/http/http_server.h",
+        "include/perfetto/ext/base/http/oauth2_client.h",
         "include/perfetto/ext/base/http/sha1.h",
     ],
 )
@@ -1008,7 +1010,9 @@ perfetto_filegroup(
 perfetto_cc_library(
     name = "src_base_http_http",
     srcs = [
+        "src/base/http/download_from_google_storage.cc",
         "src/base/http/http_server.cc",
+        "src/base/http/oauth2_client.cc",
         "src/base/http/sha1.cc",
     ],
     hdrs = [
