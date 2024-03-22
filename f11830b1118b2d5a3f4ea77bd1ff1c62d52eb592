@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e366ce2_5cfeb279",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T16:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1516d53d_b0c6ccb0",
+      "range": {
+        "startLine": 160,
+        "startChar": 13,
+        "endLine": 160,
+        "endChar": 22
+      },
+      "revId": "f11830b1118b2d5a3f4ea77bd1ff1c62d52eb592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b850e77d_4eaa2221",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-03-22T16:14:00Z",
       "side": 1,
       "message": "Not needed",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 56
+      },
+      "revId": "f11830b1118b2d5a3f4ea77bd1ff1c62d52eb592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54cdc690_63f75635",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T16:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b850e77d_4eaa2221",
       "range": {
         "startLine": 30,
         "startChar": 50,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2fa18e4_397c1e54",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/pprof_functions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T16:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d4da93_8f739426",
+      "range": {
+        "startLine": 31,
+        "startChar": 54,
+        "endLine": 31,
+        "endChar": 61
+      },
+      "revId": "f11830b1118b2d5a3f4ea77bd1ff1c62d52eb592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fef40ed_4e8370f1",
@@ -110,6 +182,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96499cf6_6fca15cb",
+        "filename": "src/trace_processor/sqlite/sqlite_aggregate_function.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T16:20:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fef40ed_4e8370f1",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "f11830b1118b2d5a3f4ea77bd1ff1c62d52eb592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a07f655d_a594eee5",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-03-22T16:14:00Z",
       "side": 1,
       "message": "Why is this in trace_processor_impl.cc?",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 177,
+        "endChar": 53
+      },
+      "revId": "f11830b1118b2d5a3f4ea77bd1ff1c62d52eb592",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1a34a8_b5901d9d",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T16:20:00Z",
+      "side": 1,
+      "message": "Historical reasons, I don\u0027t want to move in this CL as I\u0027d lose LGTM. This is a classic future cleanup situation 😊",
+      "parentUuid": "a07f655d_a594eee5",
       "range": {
         "startLine": 177,
         "startChar": 0,
