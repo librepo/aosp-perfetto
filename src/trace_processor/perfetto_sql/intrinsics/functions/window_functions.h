@@ -22,7 +22,7 @@
 #include <type_traits>
 
 #include "perfetto/base/logging.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 
 namespace perfetto::trace_processor {
 // Keeps track of the latest non null value and its position withing the
@@ -95,14 +95,14 @@ inline void LastNonNullStep(sqlite3_context* ctx,
                             int argc,
                             sqlite3_value** argv) {
   if (argc != 1) {
-    return sqlite_utils::result::Error(
+    return sqlite::result::Error(
         ctx, "Unsupported number of args passed to LAST_NON_NULL");
   }
 
   auto* ptr = LastNonNullAggregateContext::GetOrCreate(ctx);
   if (!ptr) {
-    return sqlite_utils::result::Error(
-        ctx, "LAST_NON_NULL: Failed to allocate context");
+    return sqlite::result::Error(ctx,
+                                 "LAST_NON_NULL: Failed to allocate context");
   }
 
   ptr->PushBack(argv[0]);
@@ -117,7 +117,7 @@ inline void LastNonNullInverse(sqlite3_context* ctx, int, sqlite3_value**) {
 inline void LastNonNullValue(sqlite3_context* ctx) {
   auto* ptr = LastNonNullAggregateContext::GetOrCreate(ctx);
   if (!ptr || !ptr->last_non_null_value()) {
-    return sqlite_utils::result::Null(ctx);
+    return sqlite::result::Null(ctx);
   }
   sqlite3_result_value(ctx, ptr->last_non_null_value());
 }
@@ -125,7 +125,7 @@ inline void LastNonNullValue(sqlite3_context* ctx) {
 inline void LastNonNullFinal(sqlite3_context* ctx) {
   auto* ptr = LastNonNullAggregateContext::Get(ctx);
   if (!ptr || !ptr->last_non_null_value()) {
-    return sqlite_utils::result::Null(ctx);
+    return sqlite::result::Null(ctx);
   }
   sqlite3_result_value(ctx, ptr->last_non_null_value());
   ptr->Destroy();

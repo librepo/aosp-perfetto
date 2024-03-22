@@ -21,8 +21,8 @@
 #include "perfetto/base/status.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/sqlite/query_constraints.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
@@ -76,47 +76,47 @@ base::Status StatsTable::Cursor::Filter(const QueryConstraints&,
 base::Status StatsTable::Cursor::Column(sqlite3_context* ctx, int N) {
   switch (N) {
     case Column::kName:
-      sqlite_utils::result::StaticString(ctx, stats::kNames[key_]);
+      sqlite::result::StaticString(ctx, stats::kNames[key_]);
       break;
     case Column::kIndex:
       if (stats::kTypes[key_] == stats::kIndexed) {
         sqlite3_result_int(ctx, index_->first);
       } else {
-        sqlite_utils::result::Null(ctx);
+        sqlite::result::Null(ctx);
       }
       break;
     case Column::kSeverity:
       switch (stats::kSeverities[key_]) {
         case stats::kInfo:
-          sqlite_utils::result::StaticString(ctx, "info");
+          sqlite::result::StaticString(ctx, "info");
           break;
         case stats::kDataLoss:
-          sqlite_utils::result::StaticString(ctx, "data_loss");
+          sqlite::result::StaticString(ctx, "data_loss");
           break;
         case stats::kError:
-          sqlite_utils::result::StaticString(ctx, "error");
+          sqlite::result::StaticString(ctx, "error");
           break;
       }
       break;
     case Column::kSource:
       switch (stats::kSources[key_]) {
         case stats::kTrace:
-          sqlite_utils::result::StaticString(ctx, "trace");
+          sqlite::result::StaticString(ctx, "trace");
           break;
         case stats::kAnalysis:
-          sqlite_utils::result::StaticString(ctx, "analysis");
+          sqlite::result::StaticString(ctx, "analysis");
           break;
       }
       break;
     case Column::kValue:
       if (stats::kTypes[key_] == stats::kIndexed) {
-        sqlite_utils::result::Long(ctx, index_->second);
+        sqlite::result::Long(ctx, index_->second);
       } else {
-        sqlite_utils::result::Long(ctx, storage_->stats()[key_].value);
+        sqlite::result::Long(ctx, storage_->stats()[key_].value);
       }
       break;
     case Column::kDescription:
-      sqlite_utils::result::StaticString(ctx, stats::kDescriptions[key_]);
+      sqlite::result::StaticString(ctx, stats::kDescriptions[key_]);
       break;
     default:
       PERFETTO_FATAL("Unknown column %d", N);

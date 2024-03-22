@@ -22,7 +22,7 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/common/system_info_tracker.h"
 #include "src/trace_processor/importers/ftrace/ftrace_descriptors.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 #include "src/trace_processor/types/gfp_flags.h"
 #include "src/trace_processor/types/softirq_action.h"
 #include "src/trace_processor/types/task_state.h"

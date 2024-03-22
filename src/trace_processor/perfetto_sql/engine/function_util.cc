@@ -18,7 +18,7 @@
 
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_view.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 #include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto {

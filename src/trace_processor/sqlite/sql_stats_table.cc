@@ -23,7 +23,7 @@
 #include <numeric>
 
 #include "perfetto/base/status.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -83,17 +83,16 @@ base::Status SqlStatsTable::Cursor::Column(sqlite3_context* context, int col) {
   const TraceStorage::SqlStats& stats = storage_->sql_stats();
   switch (col) {
     case Column::kQuery:
-      sqlite_utils::result::StaticString(context,
-                                         stats.queries()[row_].c_str());
+      sqlite::result::StaticString(context, stats.queries()[row_].c_str());
       break;
     case Column::kTimeStarted:
-      sqlite_utils::result::Long(context, stats.times_started()[row_]);
+      sqlite::result::Long(context, stats.times_started()[row_]);
       break;
     case Column::kTimeFirstNext:
-      sqlite_utils::result::Long(context, stats.times_first_next()[row_]);
+      sqlite::result::Long(context, stats.times_first_next()[row_]);
       break;
     case Column::kTimeEnded:
-      sqlite_utils::result::Long(context, stats.times_ended()[row_]);
+      sqlite::result::Long(context, stats.times_ended()[row_]);
       break;
   }
   return base::OkStatus();

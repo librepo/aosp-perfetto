@@ -17,14 +17,10 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/window_operator.h"
 
 #include "perfetto/base/status.h"
-#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 
 namespace perfetto {
 namespace trace_processor {
-
-namespace {
-using namespace sqlite_utils;
-}  // namespace
 
 WindowOperatorTable::WindowOperatorTable(sqlite3*, const TraceStorage*) {}
 WindowOperatorTable::~WindowOperatorTable() = default;
@@ -114,7 +110,7 @@ base::Status WindowOperatorTable::Cursor::Filter(const QueryConstraints& qc,
   // return the first row.
   bool return_first = qc.constraints().size() == 1 &&
                       qc.constraints()[0].column == Column::kRowId &&
-                      IsOpEq(qc.constraints()[0].op) &&
+                      sqlite::IsOpEq(qc.constraints()[0].op) &&
                       sqlite3_value_int(argv[0]) == 0;
   if (return_first) {
     filter_type_ = FilterType::kReturnFirst;
@@ -128,13 +124,13 @@ base::Status WindowOperatorTable::Cursor::Column(sqlite3_context* context,
                                                  int N) {
   switch (N) {
     case Column::kQuantum: {
-      sqlite_utils::result::Long(context,
-                                 static_cast<sqlite_int64>(table_->quantum_));
+      sqlite::result::Long(context,
+                           static_cast<sqlite_int64>(table_->quantum_));
       break;
     }
     case Column::kWindowStart: {
-      sqlite_utils::result::Long(
-          context, static_cast<sqlite_int64>(table_->window_start_));
+      sqlite::result::Long(context,
+                           static_cast<sqlite_int64>(table_->window_start_));
       break;
     }
     case Column::kWindowDur: {
@@ -142,22 +138,19 @@ base::Status WindowOperatorTable::Cursor::Column(sqlite3_context* context,
       break;
     }
     case Column::kTs: {
-      sqlite_utils::result::Long(context,
-                                 static_cast<sqlite_int64>(current_ts_));
+      sqlite::result::Long(context, static_cast<sqlite_int64>(current_ts_));
       break;
     }
     case Column::kDuration: {
-      sqlite_utils::result::Long(context,
-                                 static_cast<sqlite_int64>(step_size_));
+      sqlite::result::Long(context, static_cast<sqlite_int64>(step_size_));
       break;
     }
     case Column::kQuantumTs: {
-      sqlite_utils::result::Long(context,
-                                 static_cast<sqlite_int64>(quantum_ts_));
+      sqlite::result::Long(context, static_cast<sqlite_int64>(quantum_ts_));
       break;
     }
     case Column::kRowId: {
-      sqlite_utils::result::Long(context, static_cast<sqlite_int64>(row_id_));
+      sqlite::result::Long(context, static_cast<sqlite_int64>(row_id_));
       break;
     }
     default: {
