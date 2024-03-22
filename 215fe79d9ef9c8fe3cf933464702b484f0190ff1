@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c541a96e_da2c8029",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-03-22T16:43:32Z",
+      "side": 1,
+      "message": "I thought we have consensus on b/317842576#comment2. Any better solution for b/317842576",
+      "parentUuid": "72cbd084_65480076",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d85f3b83_f1b7a9b9",
         "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
         "patchSetId": 1
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "I\u0027m afraid then this feature simply cannot land. No one should depend on raw as an API. It is not and never will be an API.",
       "parentUuid": "965b9078_1b315c72",
+      "range": {
+        "startLine": 231,
+        "startChar": 26,
+        "endLine": 236,
+        "endChar": 90
+      },
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5df24533_48bdaeb4",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-03-22T16:43:32Z",
+      "side": 1,
+      "message": "Got it.",
+      "parentUuid": "8dab5708_b0686e1f",
       "range": {
         "startLine": 231,
         "startChar": 26,
