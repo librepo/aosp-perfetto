@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7ef332e_f2a38867",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-22T15:44:35Z",
+      "side": 1,
+      "message": "+Lalit",
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5998f4ed_8c04e78b",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-22T15:44:35Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we should rely on this table, I\u0027ll let Lalit take a look?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
