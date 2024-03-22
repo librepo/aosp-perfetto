@@ -16,6 +16,46 @@
       "message": "PTAL, I ended up verifying this manually with a modified trace_processor_shell that would crash if there were contradictions (data from a cpu predating its own safe timestamp). I can try adding this to trace_processor proper, but it\u0027d require a refactoring since it currently doesn\u0027t have to track per-cpu timestamps (it just keeps a running max-1).",
       "revId": "c35d5733a8375b819f09fb6ac7d6c573fbea87de",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5663ca0_4168563c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-22T19:31:17Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c35d5733a8375b819f09fb6ac7d6c573fbea87de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6249aa_45cf7182",
+        "filename": "src/traced/probes/ftrace/cpu_reader.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-03-22T19:31:17Z",
+      "side": 1,
+      "message": "Should we add a comment?\n\nMaybe rename `last_read_ts` to `last_read_ts_on_this_data_source` (I\u0027m not sure)",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 16
+      },
+      "revId": "c35d5733a8375b819f09fb6ac7d6c573fbea87de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
