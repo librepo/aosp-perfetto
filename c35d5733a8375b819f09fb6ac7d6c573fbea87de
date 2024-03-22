@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b017df58_9499c720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-22T18:56:07Z",
+      "side": 1,
+      "message": "PTAL, I ended up verifying this manually with a modified trace_processor_shell that would crash if there were contradictions (data from a cpu predating its own safe timestamp). I can try adding this to trace_processor proper, but it\u0027d require a refactoring since it currently doesn\u0027t have to track per-cpu timestamps (it just keeps a running max-1).",
+      "revId": "c35d5733a8375b819f09fb6ac7d6c573fbea87de",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
