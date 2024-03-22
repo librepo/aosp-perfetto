@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134c540b_47a92f25",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_name.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T08:33:17Z",
+      "side": 1,
+      "message": "Create tables not views, unless there is strong reason to do otherwise",
+      "range": {
+        "startLine": 17,
+        "startChar": 16,
+        "endLine": 17,
+        "endChar": 20
+      },
+      "revId": "1b1d0cbf1a1888162179f653463104db150f775f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c1bf946_a257efd6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_name.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T08:33:17Z",
+      "side": 1,
+      "message": "Not needed.",
+      "range": {
+        "startLine": 18,
+        "startChar": 17,
+        "endLine": 18,
+        "endChar": 50
+      },
+      "revId": "1b1d0cbf1a1888162179f653463104db150f775f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
