@@ -725,6 +725,7 @@ export const StateActions = {
       type: args.type,
       viewingOption: args.viewingOption,
       focusRegex: '',
+      expandedCallsites: [],
     };
   },
 
@@ -742,10 +743,26 @@ export const StateActions = {
 
   expandFlamegraphState(
     state: StateDraft,
-    args: {expandedCallsite?: CallsiteInfo},
+    args: {
+      expandedCallsite?: CallsiteInfo;
+      viewingOption?: FlamegraphStateViewingOption;
+    },
   ): void {
     if (state.currentFlamegraphState === null) return;
-    state.currentFlamegraphState.expandedCallsite = args.expandedCallsite;
+    if (undefined === args.viewingOption) return;
+    const optionIndex =
+      state.currentFlamegraphState.expandedCallsites.findIndex(
+        (c) => c.viewingOption === args.viewingOption,
+      );
+    if (-1 === optionIndex) {
+      state.currentFlamegraphState.expandedCallsites.push({
+        viewingOption: args.viewingOption,
+        callsite: args.expandedCallsite,
+      });
+    } else {
+      state.currentFlamegraphState.expandedCallsites[optionIndex].callsite =
+        args.expandedCallsite;
+    }
   },
 
   changeViewFlamegraphState(
