@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-#include "src/trace_processor/sqlite/sqlite_utils.h"
+#include "src/trace_processor/sqlite/sqlite_api.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -32,7 +32,7 @@
 #include "src/trace_processor/sqlite/scoped_db.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
-namespace perfetto::trace_processor::sqlite_utils {
+namespace perfetto::trace_processor::sqlite {
 namespace internal {
 namespace {
 std::string ToExpectedTypesString(ExpectedTypesSet expected_types) {
@@ -75,7 +75,7 @@ base::StatusOr<SqlValue> ExtractArgument(size_t argc,
     return MissingArgumentError(argument_name);
   }
 
-  SqlValue value = sqlite_utils::SqliteValueToSqlValue(argv[arg_index]);
+  SqlValue value = sqlite::SqliteValueToSqlValue(argv[arg_index]);
   if (!expected_types.test(value.type)) {
     return InvalidArgumentTypeError(argument_name, arg_index, value.type,
                                     expected_types);
@@ -250,7 +250,7 @@ base::Status TypeCheckSqliteValue(sqlite3_value* value,
                                   SqlValue::Type expected_type,
                                   const char* expected_type_str) {
   SqlValue::Type actual_type =
-      sqlite_utils::SqliteTypeToSqlValueType(sqlite3_value_type(value));
+      sqlite::SqliteTypeToSqlValueType(sqlite3_value_type(value));
   if (actual_type != SqlValue::Type::kNull && actual_type != expected_type) {
     return base::ErrStatus(
         "does not have expected type: expected %s, actual %s",
@@ -339,4 +339,4 @@ base::Status ToInvalidArgumentError(const char* argument_name,
                          arg_index + 1, error.message().c_str());
 }
 
-}  // namespace perfetto::trace_processor::sqlite_utils
+}  // namespace perfetto::trace_processor::sqlite_api

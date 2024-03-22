@@ -14,8 +14,8 @@
  * limitations under the License.
  */
 
-#ifndef SRC_TRACE_PROCESSOR_SQLITE_SQLITE_UTILS_H_
-#define SRC_TRACE_PROCESSOR_SQLITE_SQLITE_UTILS_H_
+#ifndef SRC_TRACE_PROCESSOR_SQLITE_SQLITE_API_H_
+#define SRC_TRACE_PROCESSOR_SQLITE_SQLITE_API_H_
 
 #include <sqlite3.h>
 #include <bitset>
@@ -32,12 +32,11 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
-namespace perfetto::trace_processor::sqlite_utils {
+namespace perfetto::trace_processor::sqlite {
+namespace result {
 
 const auto kSqliteStatic = reinterpret_cast<sqlite3_destructor_type>(0);
 const auto kSqliteTransient = reinterpret_cast<sqlite3_destructor_type>(-1);
-
-namespace result {
 
 inline void Null(sqlite3_context* ctx) {
   sqlite3_result_null(ctx);
@@ -63,10 +62,10 @@ inline void RawString(sqlite3_context* ctx,
   RawString(ctx, str, -1, destructor);
 }
 inline void StaticString(sqlite3_context* ctx, const char* str) {
-  RawString(ctx, str, sqlite_utils::kSqliteStatic);
+  RawString(ctx, str, sqlite::result::kSqliteStatic);
 }
 inline void TransientString(sqlite3_context* ctx, const char* str) {
-  RawString(ctx, str, sqlite_utils::kSqliteTransient);
+  RawString(ctx, str, sqlite::result::kSqliteTransient);
 }
 
 inline void RawBytes(sqlite3_context* ctx,
@@ -76,10 +75,10 @@ inline void RawBytes(sqlite3_context* ctx,
   sqlite3_result_blob(ctx, bytes, size, destructor);
 }
 inline void StaticBytes(sqlite3_context* ctx, const void* bytes, int size) {
-  RawBytes(ctx, bytes, size, sqlite_utils::kSqliteStatic);
+  RawBytes(ctx, bytes, size, sqlite::result::kSqliteStatic);
 }
 inline void TransientBytes(sqlite3_context* ctx, const void* bytes, int size) {
-  RawBytes(ctx, bytes, size, sqlite_utils::kSqliteTransient);
+  RawBytes(ctx, bytes, size, sqlite::result::kSqliteTransient);
 }
 
 inline void Error(sqlite3_context* ctx, const char* error) {
@@ -163,8 +162,8 @@ inline std::optional<std::string> SqlValueToString(SqlValue value) {
 inline void ReportSqlValue(
     sqlite3_context* ctx,
     const SqlValue& value,
-    sqlite3_destructor_type string_destructor = kSqliteTransient,
-    sqlite3_destructor_type bytes_destructor = kSqliteTransient) {
+    sqlite3_destructor_type string_destructor = result::kSqliteTransient,
+    sqlite3_destructor_type bytes_destructor = result::kSqliteTransient) {
   switch (value.type) {
     case SqlValue::Type::kLong:
       result::Long(ctx, value.long_value);
@@ -309,6 +308,6 @@ base::StatusOr<SqlValue> ExtractArgument(size_t argc,
       internal::ToExpectedTypesSet(expected_type, expected_type_args...));
 }
 
-}  // namespace perfetto::trace_processor::sqlite_utils
+}  // namespace perfetto::trace_processor::sqlite
 
-#endif  // SRC_TRACE_PROCESSOR_SQLITE_SQLITE_UTILS_H_
+#endif  // SRC_TRACE_PROCESSOR_SQLITE_SQLITE_API_H_
