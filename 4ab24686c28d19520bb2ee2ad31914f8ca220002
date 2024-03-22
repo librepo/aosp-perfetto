@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddae8bd2_8708768e",
+        "filename": "protos/perfetto/metrics/perfetto_merged_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2478,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cfca7e2_59d00597",
+      "range": {
+        "startLine": 2478,
+        "startChar": 0,
+        "endLine": 2478,
+        "endChar": 0
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1e1d878_01ec196c",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e427a00_2f1deaa7",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1e1d878_01ec196c",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 49
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "569d1241_ee381ce6",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-22T07:56:09Z",
       "side": 1,
       "message": "Can you please add a comment explaining why do you want to get the newest .StartUser slice? Also you are only going to get one value from this. Is this expected?",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baad0f39_1946a19b",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Added the comment.\n\n\u003e Also you are only going to get one value from this. Is this expected?\nYes. I want to measure a single user switch whilst there might be several during the test.\n\n\n\u003e Can you please add a comment explaining why do you want to get the newest .StartUser slice?\n\nThis is specific to our use case. The test switches users multiple times(2, to be precise) and I am only interested in the last one.\n\nI don\u0027t mind collecting all user switch timings but I need a way to distinguish between them which I\u0027m not sure how to achieve.\n\nI\u0027m not interested in UserX to User10 switch but I am interested in User10 to UserX switch.\n\n\nExample trace:\nhttps://android-build.googleplex.com/builds/I45300010255505763/view/11572414/cts/inv_9293952227045762445/subprocess-perfetto_android.platform.scenario.multiuser.SwitchToNewGuestBenchmark$2_testSwitch-1_15158641245826770591.perfetto-trace_15841808432487920057.perfetto-trace.gz",
+      "parentUuid": "569d1241_ee381ce6",
       "range": {
         "startLine": 11,
         "startChar": 11,
@@ -158,6 +230,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c137db_c851a7ab",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "I run both queries(android_log and android_startups) locally and the diff didn\u0027t get bigger than ~30ms.\n\nIMO android_startups and more modeled after core android multiuser metric https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/metrics/sql/android/android_multiuser_populator.sql",
+      "parentUuid": "9c845bac_2500abdd",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaf4562d_6c38668f",
@@ -199,6 +295,54 @@
         "startChar": 5,
         "endLine": 24,
         "endChar": 9
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bd20159_892ba716",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "What is the benefit of materializing this?",
+      "parentUuid": "854729a8_aa65d146",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95610f4d_7fd64d07",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaf4562d_6c38668f",
+      "range": {
+        "startLine": 24,
+        "startChar": 20,
+        "endLine": 24,
+        "endChar": 36
       },
       "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
@@ -250,6 +394,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cfd6c8a_a8b89c7b",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Keeping it consistent with https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/metrics/sql/android/android_multiuser_populator.sql;drc\u003d485d3d7bd69d0649cff91f87b3cfceee15073013;l\u003d56\n\nI\u0027m assuming it is a way to round up the number of ms",
+      "parentUuid": "e97376ba_103bc191",
+      "range": {
+        "startLine": 27,
+        "startChar": 57,
+        "endLine": 27,
+        "endChar": 60
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29f909f_e14faf33",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab5cfd40_2eb36231",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 6
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "381bc624_434a9b7f",
@@ -273,6 +465,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c258d7f0_cb3f0fa2",
+        "filename": "test/trace_processor/diff_tests/metrics/android/android_auto_multiuser_switch.textproto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "381bc624_434a9b7f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 1
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b9d6c52_aec4a98f",
@@ -286,6 +502,30 @@
       "writtenOn": "2024-03-22T07:56:09Z",
       "side": 1,
       "message": "Please inline",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 1
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efdab81a_2818493c",
+        "filename": "test/trace_processor/diff_tests/metrics/android/auto_user_switch.out",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-22T22:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9d6c52_aec4a98f",
       "range": {
         "startLine": 1,
         "startChar": 0,
