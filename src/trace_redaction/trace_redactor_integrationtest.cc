@@ -24,10 +24,13 @@
 #include "src/base/test/status_matchers.h"
 #include "src/base/test/tmp_dir_tree.h"
 #include "src/base/test/utils.h"
+#include "src/trace_redaction/build_timeline.h"
 #include "src/trace_redaction/find_package_uid.h"
+#include "src/trace_redaction/optimize_timeline.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
+#include "src/trace_redaction/scrub_task_rename.h"
 #include "src/trace_redaction/scrub_trace_packet.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redactor.h"
@@ -360,6 +363,82 @@ TEST_F(BroadphaseTraceRedactorIntegrationTest,
   ASSERT_FALSE(events_after.count(FtraceEvent::kSchedWakeupNewFieldNumber));
   ASSERT_FALSE(events_after.count(FtraceEvent::kSchedProcessExitFieldNumber));
   ASSERT_FALSE(events_after.count(FtraceEvent::kOomScoreAdjUpdateFieldNumber));
+}
+
+class RenameEventsTraceRedactorIntegrationTest
+    : public TraceRedactorIntegrationTest {
+ protected:
+  void SetUp() override {
+    TraceRedactorIntegrationTest::SetUp();
+
+    // In order for ScrubTaskRename to work, it needs the timeline. All
+    // registered primitives are there to generate the timeline.
+    redactor_.collectors()->emplace_back(new FindPackageUid());
+    redactor_.collectors()->emplace_back(new BuildTimeline());
+    redactor_.builders()->emplace_back(new OptimizeTimeline());
+    redactor_.transformers()->emplace_back(new ScrubTaskRename());
+  }
+
+  static std::vector<uint32_t> GetAllRenamedPids(
+      const protos::pbzero::Trace::Decoder& trace) {
+    std::vector<uint32_t> renamed_pids;
+
+    for (auto packet_it = trace.packet(); packet_it; ++packet_it) {
+      protos::pbzero::TracePacket::Decoder packet_decoder(*packet_it);
+
+      if (!packet_decoder.has_ftrace_events()) {
+        continue;
+      }
+
+      protos::pbzero::FtraceEventBundle::Decoder bundle_decoder(
+          packet_decoder.ftrace_events());
+
+      for (auto event_it = bundle_decoder.event(); event_it; ++event_it) {
+        protos::pbzero::FtraceEvent::Decoder event(*event_it);
+
+        if (event.has_task_rename()) {
+          renamed_pids.push_back(event.pid());
+        }
+      }
+    }
+
+    return renamed_pids;
+  }
+};
+
+TEST_F(RenameEventsTraceRedactorIntegrationTest, RemovesUnwantedRenameTasks) {
+  auto pre_redaction_file = src_trace();
+  auto post_redaction_file = tmp_dir_.AbsolutePath("dst.pftrace");
+
+  auto pre_redaction_buffer = ReadRawTrace(pre_redaction_file);
+  ASSERT_OK(pre_redaction_buffer) << pre_redaction_buffer.status().message();
+
+  protos::pbzero::Trace::Decoder pre_redaction_trace(*pre_redaction_buffer);
+
+  auto renamed_pids_pre = GetAllRenamedPids(pre_redaction_trace);
+  std::sort(renamed_pids_pre.begin(), renamed_pids_pre.end());
+
+  // The test trace has found rename events. This assert is just to document
+  // theme.
+  ASSERT_EQ(renamed_pids_pre.size(), 4u);
+  ASSERT_EQ(renamed_pids_pre[0], 7971u);
+  ASSERT_EQ(renamed_pids_pre[1], 7972u);
+  ASSERT_EQ(renamed_pids_pre[2], 7973u);
+  ASSERT_EQ(renamed_pids_pre[3], 7974u);
+
+  auto result =
+      redactor_.Redact(pre_redaction_file, post_redaction_file, &context_);
+  tmp_dir_.TrackFile("dst.pftrace");
+  ASSERT_OK(result) << result.message();
+
+  auto post_redaction_buffer = ReadRawTrace(post_redaction_file);
+  ASSERT_OK(post_redaction_buffer) << post_redaction_buffer.status().message();
+
+  protos::pbzero::Trace::Decoder redaction_trace_post(*post_redaction_buffer);
+
+  // All rename events should have been dropped.
+  auto renamed_pids_post = GetAllRenamedPids(redaction_trace_post);
+  ASSERT_TRUE(renamed_pids_post.empty());
 }
 
 }  // namespace
