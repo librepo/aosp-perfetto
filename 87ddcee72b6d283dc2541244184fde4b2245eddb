@@ -16,6 +16,29 @@
       "message": "Could you take a look at the OOM metrics?",
       "revId": "87ddcee72b6d283dc2541244184fde4b2245eddb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a212b92_ad456779",
+        "filename": "src/trace_processor/metrics/sql/android/android_oom_adjuster_unagg.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-22T15:48:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure if the unagg metric is very useful. It\u0027s too spammy. I think just having counts for the following categories/transitions might be more useful:\n\n1. process_name transition (prev_bucket -\u003e bucket)\n2. global transitions (prev_bucket -\u003e bucket)\n3. oom_adj_reason (prev_bucket -\u003e bucket)",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "87ddcee72b6d283dc2541244184fde4b2245eddb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
