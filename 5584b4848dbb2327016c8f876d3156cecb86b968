@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6337b4c4_6ba02785",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-22T08:26:39Z",
+      "side": 1,
+      "message": "It\u0027s generally a good idea to have a test where you can inline the result. Maybe there is some aggregation or other filter you might apply so that the result is under 20 lines?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 48
+      },
+      "revId": "5584b4848dbb2327016c8f876d3156cecb86b968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
