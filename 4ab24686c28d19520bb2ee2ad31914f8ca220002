@@ -112,6 +112,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "877ccb0d_35ef9abc",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T17:44:29Z",
+      "side": 1,
+      "message": "Trying to rely on logcat for events in general is a \"very bad idea\": the whole point of tracing is avoid error prone parsing of logs.\n\nLikely there is a slice matching whatever you want your endpoint to be and you should use that.",
+      "parentUuid": "612382b8_72d5ac4a",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 4
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "aaf4562d_6c38668f",
         "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
         "patchSetId": 3
