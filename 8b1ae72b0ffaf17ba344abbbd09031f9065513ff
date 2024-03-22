@@ -64,6 +64,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f4ef5e6_102b1980",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T13:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "672ba03a_c01d37fe",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 16
+      },
+      "revId": "8b1ae72b0ffaf17ba344abbbd09031f9065513ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e24f12_8e7e07ba",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T13:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8956d1c4_4f043862",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "8b1ae72b0ffaf17ba344abbbd09031f9065513ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "295665d5_4ca08075",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-22T11:38:51Z",
       "side": 1,
       "message": "Please add a comment here and below.",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "8b1ae72b0ffaf17ba344abbbd09031f9065513ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c6da717_fb9c15df",
+        "filename": "src/trace_processor/sqlite/sqlite_utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-22T13:31:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "295665d5_4ca08075",
       "range": {
         "startLine": 42,
         "startChar": 12,
