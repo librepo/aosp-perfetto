@@ -109,6 +109,7 @@ def read_descriptor(file_name):
 
 def serialize_textproto_trace(trace_descriptor_path, extension_descriptor_paths,
                               text_proto_path, out_stream):
+  print('descriptor path:', trace_descriptor_path)
   proto = create_message_factory([trace_descriptor_path] +
                                  extension_descriptor_paths,
                                  'perfetto.protos.Trace')()

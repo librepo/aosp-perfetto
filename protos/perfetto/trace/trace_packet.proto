@@ -28,7 +28,6 @@ import "protos/perfetto/trace/android/frame_timeline_event.proto";
 import "protos/perfetto/trace/android/gpu_mem_event.proto";
 import "protos/perfetto/trace/android/graphics_frame_event.proto";
 import "protos/perfetto/trace/android/initial_display_state.proto";
-import "protos/perfetto/trace/android/inputmethodeditor.proto";
 import "protos/perfetto/trace/android/network_trace.proto";
 import "protos/perfetto/trace/android/packages_list.proto";
 import "protos/perfetto/trace/android/protolog.proto";
@@ -82,6 +81,13 @@ import "protos/perfetto/trace/test_event.proto";
 import "protos/perfetto/trace/ui_state.proto";
 
 package perfetto.protos;
+
+// Winscope messages
+// Explicitely left empty to avoid importing and building the actual messages here.
+// The actual messages are defined in protos/perfetto/trace/android and are only used for TP.
+message InputMethodClientsTraceProto {};
+message InputMethodManagerServiceTraceProto {};
+message InputMethodServiceTraceProto {};
 
 // TracePacket is the root object of a Perfetto trace.
 // A Perfetto trace is a linear sequence of TracePacket(s).
