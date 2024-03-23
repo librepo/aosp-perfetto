@@ -16,6 +16,57 @@
       "message": "ptal!",
       "revId": "2751d42b6fed069890e84cc22ade5f790785bddd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07370e71_36d13e37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-23T09:07:21Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "2751d42b6fed069890e84cc22ade5f790785bddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac416705_ef38677f",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-23T09:07:21Z",
+      "side": 1,
+      "message": "Apologies for the merge conflict, but hopefully this should be cleaner with TabsV1 gone now.",
+      "revId": "2751d42b6fed069890e84cc22ade5f790785bddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "681b2672_1d1f21c2",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-23T09:07:21Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "2751d42b6fed069890e84cc22ade5f790785bddd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
