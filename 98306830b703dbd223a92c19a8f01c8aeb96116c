@@ -22,6 +22,30 @@
       },
       "revId": "98306830b703dbd223a92c19a8f01c8aeb96116c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "500bbd11_a4f2964a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:58:08Z",
+      "side": 1,
+      "message": "I am not sure that `_interval_intersect!` is equivalent to `SPAN_JOIN` in both input and output.\n\nI thought it should have been a simple `s/SPAN_JOIN/_interval_intersect/`, but even with that and a few additional modifications, I couldn\u0027t get the same output. Perhaps I was just calling the macro incorrectly, but `_interval_intersect!` requires `id` as inputs, and the outputs remove any additional information in the table, such as `cpu_0`, `idle_0`, ..., `cpu_7`,  and `idle_7`, which are essential for the output I am looking for.",
+      "parentUuid": "269b05ad_c81a6da1",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 48
+      },
+      "revId": "98306830b703dbd223a92c19a8f01c8aeb96116c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
