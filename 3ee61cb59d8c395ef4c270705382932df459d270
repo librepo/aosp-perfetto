@@ -47,6 +47,78 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "57937980_4cb40cdf",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2e423fc_896e75ef",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 37
+      },
+      "revId": "3ee61cb59d8c395ef4c270705382932df459d270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e307ff92_50f3ce7a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8a8fef_0a624b13",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "3ee61cb59d8c395ef4c270705382932df459d270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08a2b929_768194ff",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b8a8fef_0a624b13",
+      "range": {
+        "startLine": 46,
+        "startChar": 3,
+        "endLine": 46,
+        "endChar": 7
+      },
+      "revId": "3ee61cb59d8c395ef4c270705382932df459d270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b18e2af_54d5d423",
@@ -60,6 +132,30 @@
       "writtenOn": "2024-03-22T08:06:12Z",
       "side": 1,
       "message": "Not needed. Here and below",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 28
+      },
+      "revId": "3ee61cb59d8c395ef4c270705382932df459d270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1fa4d50_575c6c6c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b18e2af_54d5d423",
       "range": {
         "startLine": 50,
         "startChar": 21,
@@ -93,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6617dd1_15095c8e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6d0813d_854170fd",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 64
+      },
+      "revId": "3ee61cb59d8c395ef4c270705382932df459d270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ff2b291_52ca3be9",
@@ -116,6 +236,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e864af82_23693f56",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:52:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ff2b291_52ca3be9",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 24
+      },
+      "revId": "3ee61cb59d8c395ef4c270705382932df459d270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b16f746f_807bb779",
@@ -129,6 +273,30 @@
       "writtenOn": "2024-03-22T08:06:12Z",
       "side": 1,
       "message": "Why do you want to remove nullability? Nullable columns are a lot more efficient.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 780,
+        "endChar": 35
+      },
+      "revId": "3ee61cb59d8c395ef4c270705382932df459d270",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5da816b3_67b7881a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 8
+      },
+      "lineNbr": 780,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-23T00:52:43Z",
+      "side": 1,
+      "message": "This variable should be binary for us, either the system is suspended or not. I\u0027d like for the `suspended` value to either be `0` or `1` instead of `\"NULL\"` or `1`.\n\nThis output is the final output that is postprocessed later, and it is much cleaner/simpler to handle `0/1` instead of `\"NULL\"/1`. When the postprocessing is moved into SQL and this becomes an intermediate table, I can remove this conversion to take advantage of the efficiency.",
+      "parentUuid": "b16f746f_807bb779",
       "range": {
         "startLine": 780,
         "startChar": 0,
