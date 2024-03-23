@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dcf275f_6e7d3987",
+        "filename": "src/trace_redaction/scrub_task_rename.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-23T01:48:19Z",
+      "side": 1,
+      "message": "I\u0027d just inline this, it will feel cleaner.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 73,
+        "endChar": 0
+      },
+      "revId": "858e77588063995f5f086a41ea5e5856b1733783",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "08f6a513_94668782",
+        "filename": "src/trace_redaction/scrub_task_rename.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-23T01:48:19Z",
+      "side": 1,
+      "message": "nit: !context.timeline",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 36
+      },
+      "revId": "858e77588063995f5f086a41ea5e5856b1733783",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dad8ed7_5572c3ed",
+        "filename": "src/trace_redaction/scrub_task_rename.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-23T01:48:19Z",
+      "side": 1,
+      "message": "Aren\u0027t you calling SkipRedaction twice recursively here and above? I\u0027d really avoid multiple decode creation as that\u0027s a non-trivial operation.",
+      "range": {
+        "startLine": 100,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 5
+      },
+      "revId": "858e77588063995f5f086a41ea5e5856b1733783",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
