@@ -63,6 +63,30 @@
       },
       "revId": "2bb8b57cd4336991535ba75592b192ba8a84f660",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88c70342_d6df07db",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 14
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-23T00:46:20Z",
+      "side": 1,
+      "message": "Lalit wanted to think a bit more about this interface and suggested using this name for now:\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/2969254/comment/bd43ddf8_96cd953e/",
+      "parentUuid": "7c7b4d0b_b67bf420",
+      "range": {
+        "startLine": 161,
+        "startChar": 5,
+        "endLine": 161,
+        "endChar": 26
+      },
+      "revId": "2bb8b57cd4336991535ba75592b192ba8a84f660",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

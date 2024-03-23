@@ -238,6 +238,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d1baca_5a46a166",
+        "filename": "src/trace_processor/importers/proto/v8_tracker.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-23T00:46:20Z",
+      "side": 1,
+      "message": "Well that is the problem here really, this is an enum from a proto, so if you load a new trace with an old processor you will not know that value. Similarly, if you deprecate a value in the enum you can never remove it from the proto definition either (although not sure how unknown enum values are handled in proto parser...)\n\nI guess loading a trace with an old TP is fine to CHECK FAIL (just update your TP :) ). For the other case I don\u0027t really know so I\u0027ll defer to your expert judgement. So I went with your proposed change.",
+      "parentUuid": "14c6fe41_d73e890f",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ec72ceb_b7d5711e",
