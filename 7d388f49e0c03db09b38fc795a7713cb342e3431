@@ -520,6 +520,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d4feb1_4701669c",
+        "filename": "test/trace_processor/diff_tests/parser/chrome/tests_v8.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-23T00:47:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa6ce8e5_6eba535a",
+      "range": {
+        "startLine": 68,
+        "startChar": 24,
+        "endLine": 68,
+        "endChar": 35
+      },
+      "revId": "7d388f49e0c03db09b38fc795a7713cb342e3431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "65fdad0c_9d1d3a2a",
