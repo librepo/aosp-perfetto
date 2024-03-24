@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
 
+#include "src/base/test/status_matchers.h"
 #include "src/trace_processor/sqlite/sql_source.h"
 #include "src/trace_processor/tables/slice_tables_py.h"
 #include "test/gtest_and_gmock.h"
@@ -316,6 +317,15 @@ TEST_F(PerfettoSqlEngineTest, MismatchedRange) {
   auto res = engine_.Execute(
       SqlSource::FromExecuteQuery("SELECT * FROM child WHERE ts > 3"));
   ASSERT_TRUE(res.ok()) << res.status().c_message();
+}
+
+TEST_F(PerfettoSqlEngineTest, TransactionAroundCreateStatements) {
+  ASSERT_OK(engine_.Execute(SqlSource::FromExecuteQuery("begin")));
+  ASSERT_OK(engine_.Execute(
+      SqlSource::FromExecuteQuery("create perfetto table foo as select 1 x")));
+  ASSERT_OK(engine_.Execute(SqlSource::FromExecuteQuery(
+      "create perfetto function bar() returns table(x INT) as select 1 x")));
+  ASSERT_OK(engine_.Execute(SqlSource::FromExecuteQuery("rollback")));
 }
 
 }  // namespace
