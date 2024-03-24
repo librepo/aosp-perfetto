@@ -16,23 +16,27 @@
 
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
-#include <string.h>
+#include <sqlite3.h>
 #include <algorithm>
 #include <cinttypes>
-#include <map>
+#include <cstddef>
+#include <cstdint>
 #include <memory>
+#include <string>
+#include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
-#include "sqlite3.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/status_macros.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 namespace {
 
@@ -222,7 +226,7 @@ SqliteTable::Column::Column(size_t index,
                             std::string name,
                             SqlValue::Type type,
                             bool hidden)
-    : index_(index), name_(name), type_(type), hidden_(hidden) {}
+    : index_(index), name_(std::move(name)), type_(type), hidden_(hidden) {}
 
 ////////////////////////////////////////////////////////////////////////////////
 // SqliteTable::Schema implementation
@@ -276,7 +280,9 @@ std::string SqliteTable::Schema::ToCreateTableStmt() const {
 // TypedSqliteTableBase implementation
 ////////////////////////////////////////////////////////////////////////////////
 
-TypedSqliteTableBase::~TypedSqliteTableBase() = default;
+TypedSqliteTableBase::~TypedSqliteTableBase() {
+  engine_->OnSqliteTableDestroyed(name_);
+}
 
 base::Status TypedSqliteTableBase::DeclareAndAssignVtab(
     std::unique_ptr<SqliteTable> table,
@@ -290,7 +296,6 @@ base::Status TypedSqliteTableBase::DeclareAndAssignVtab(
 
 int TypedSqliteTableBase::xDestroy(sqlite3_vtab* t) {
   auto* table = static_cast<SqliteTable*>(t);
-  table->engine_->OnSqliteTableDestroyed(table->name_);
   delete table;
   return SQLITE_OK;
 }
@@ -439,5 +444,4 @@ int TypedSqliteTableBase::xBestIndex(sqlite3_vtab* t, sqlite3_index_info* idx) {
   return SQLITE_OK;
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor
