@@ -119,17 +119,16 @@ SqliteEngine::~SqliteEngine() {
   // them) because |OnSqliteTableDestroyed| will be called as each DROP is
   // executed.
   std::vector<std::string> drop_stmts;
-  std::unordered_set<std::string> dropped_tables;
   for (auto it = all_created_sqlite_tables_.rbegin();
        it != all_created_sqlite_tables_.rend(); it++) {
     if (auto* type = sqlite_tables_.Find(*it);
         !type || *type != SqliteTable::TableType::kExplicitCreate) {
       continue;
     }
-    if (auto it_and_ins = dropped_tables.insert(*it); !it_and_ins.second) {
-      continue;
-    }
-    base::StackString<1024> drop("DROP TABLE %s", it->c_str());
+    // Note: this query contains |IF EXISTS| as SQLite calls xDisconnect instead
+    // of xDestroy for virtual tables when transactions are rolled back.
+    // TODO(lalitm): change this when SQLite fixes this behaviour.
+    base::StackString<1024> drop("DROP TABLE IF EXISTS %s", it->c_str());
     drop_stmts.emplace_back(drop.ToStdString());
   }
   for (const auto& drop : drop_stmts) {
