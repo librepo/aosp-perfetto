@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6bb18c5_b3c41847",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T13:57:38Z",
+      "side": 1,
+      "message": "Given you never actually want to lookup this vector by index, I think it would be more efficient to make this dense and store a struct of `{id, weight}` instead.",
+      "range": {
+        "startLine": 85,
+        "startChar": 58,
+        "endLine": 86,
+        "endChar": 47
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2bdb24f_d6fd23e5",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T13:57:38Z",
+      "side": 1,
+      "message": "Given this doesn\u0027t actually change in size, would probably be more efficient if you do `std::fill(source_to_destinations_map.begin(), source_to_destinations_map.end(), 0);` instead and resize outside.",
+      "range": {
+        "startLine": 129,
+        "startChar": 48,
+        "endLine": 131,
+        "endChar": 60
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba50daea_a89d0f95",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T13:57:38Z",
+      "side": 1,
+      "message": "nit: a comment here would be good.",
+      "range": {
+        "startLine": 141,
+        "startChar": 43,
+        "endLine": 145,
+        "endChar": 7
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8052d5a7_331173b7",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T13:57:38Z",
+      "side": 1,
+      "message": "This whole comment needs updating.",
+      "range": {
+        "startLine": 31,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "347f703d_fe2689b3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T13:57:38Z",
+      "side": 1,
+      "message": "nit: I would not say artificially: it is sort of the point of the algorithm.",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 41
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef0264d_a1fc19f3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T13:57:38Z",
+      "side": 1,
+      "message": "We also need to state here whether the bound is inclusive or exclusive.",
+      "range": {
+        "startLine": 104,
+        "startChar": 93,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eded1ec_6d315f15",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T13:57:38Z",
+      "side": 1,
+      "message": "nit: please change this example for something more appropriate.",
+      "range": {
+        "startLine": 117,
+        "startChar": 59,
+        "endLine": 128,
+        "endChar": 5
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
