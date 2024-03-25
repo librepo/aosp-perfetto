@@ -115,6 +115,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cbd23c3_2c20ebb0",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1872738
+      },
+      "writtenOn": "2024-03-25T08:51:07Z",
+      "side": 1,
+      "message": "Thanks. But the option 2 also checks raw table. Should I change it to below?\n\n```\nselect * from ftrace_event WHERE name\u003d\u0027sched_pelt_se\u0027 limit 1;\n```",
+      "parentUuid": "5c0de198_e13005a9",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 62
+      },
+      "revId": "215fe79d9ef9c8fe3cf933464702b484f0190ff1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d85f3b83_f1b7a9b9",
         "filename": "ui/src/plugins/dev.perfetto.AndroidPerf/index.ts",
         "patchSetId": 1
