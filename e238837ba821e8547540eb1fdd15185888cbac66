@@ -46,6 +46,30 @@
       },
       "revId": "e238837ba821e8547540eb1fdd15185888cbac66",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0dd4118_24c59f43",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-25T14:12:11Z",
+      "side": 1,
+      "message": "I think Lalit didn\u0027t mean that you should expose this as a public table. Please don\u0027t expose any intrinsic/internal stuff in the stdlib. You can make this view internal for now.",
+      "parentUuid": "24772f3a_df23a413",
+      "range": {
+        "startLine": 187,
+        "startChar": 40,
+        "endLine": 187,
+        "endChar": 63
+      },
+      "revId": "e238837ba821e8547540eb1fdd15185888cbac66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
