@@ -131,14 +131,6 @@ void DfsWeightBoundedImpl(
         continue;
       }
       seen_node_ids[stack_state.id] = true;
-
-      // We want to greedily return all possible edges that are reachable within
-      // the target weight. If an edge already fails the requirement, skip it
-      // and don't include it's weight but continue the search, some other edges
-      // might fit.
-      if (total_weight + stack_state.weight > root.weight) {
-        continue;
-      }
       total_weight += stack_state.weight;
 
       tables::DfsWeightBoundedTable::Row row;
@@ -146,6 +138,10 @@ void DfsWeightBoundedImpl(
       row.node_id = stack_state.id;
       row.parent_node_id = stack_state.parent_id;
       table->Insert(row);
+
+      if (total_weight > root.weight) {
+        continue;
+      }
 
       PERFETTO_DCHECK(stack_state.id < source_to_destinations_map.size());
 
@@ -184,9 +180,12 @@ base::StatusOr<std::unique_ptr<Table>> DfsWeightBounded::ComputeTable(
   const SqlValue& raw_root_ids = arguments[3];
   const SqlValue& raw_root_max_weights = arguments[4];
 
-  if (raw_source_ids.is_null() && raw_dest_ids.is_null() &&
-      raw_edge_weights.is_null() && raw_root_ids.is_null() &&
-      raw_root_max_weights.is_null()) {
+  if (raw_source_ids.is_null() && raw_dest_ids.is_null() && raw_edge_weights.is_null()) {
+    return std::unique_ptr<Table>(
+        std::make_unique<tables::DfsWeightBoundedTable>(pool_));
+  }
+
+  if (raw_root_ids.is_null() && raw_root_max_weights.is_null()) {
     return std::unique_ptr<Table>(
         std::make_unique<tables::DfsWeightBoundedTable>(pool_));
   }
