@@ -34,15 +34,25 @@ COUNTER_TABLE = Table(
         C('track_id', CppTableId(COUNTER_TRACK_TABLE)),
         C('value', CppDouble()),
         C('arg_set_id', CppOptional(CppUint32())),
+        C('machine', CppOptional(CppUint32())),
     ],
     tabledoc=TableDoc(
         doc='''''',
         group='Events',
         columns={
-            'ts': '''''',
-            'track_id': '''''',
-            'value': '''''',
-            'arg_set_id': '''''',
+            'ts':
+                '''''',
+            'track_id':
+                '''''',
+            'value':
+                '''''',
+            'arg_set_id':
+                '''''',
+            'machine':
+                '''
+                  Machine identifier, non-null for counters from a remote
+                  machine.
+                ''',
         }))
 
 # Keep this list sorted.
