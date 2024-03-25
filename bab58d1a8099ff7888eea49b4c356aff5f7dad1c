@@ -16,6 +16,23 @@
       "message": "Follow-up to Chromium CL",
       "revId": "bab58d1a8099ff7888eea49b4c356aff5f7dad1c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c874480c_cc938275",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-03-25T12:47:08Z",
+      "side": 1,
+      "message": "lgtm after landing and rolling the chrome-side change",
+      "revId": "bab58d1a8099ff7888eea49b4c356aff5f7dad1c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
