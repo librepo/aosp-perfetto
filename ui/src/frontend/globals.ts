@@ -14,6 +14,7 @@
 
 import {BigintMath} from '../base/bigint_math';
 import {assertExists} from '../base/logging';
+import {createStore, Store} from '../base/store';
 import {duration, Span, Time, time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
@@ -30,6 +31,7 @@ import {
 } from '../common/high_precision_time';
 import {MetricResult} from '../common/metric_data';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+import {onSelectionChanged} from '../common/selection_observer';
 import {
   CallsiteInfo,
   EngineConfig,
@@ -41,19 +43,21 @@ import {
 import {TabManager} from '../common/tab_registry';
 import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
 import {TrackManager} from '../common/track_cache';
+import {TABS_V2_FLAG} from '../core/feature_flags';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';
 import {HttpRpcState} from '../trace_processor/http_rpc_engine';
 
 import {Analytics, initAnalytics} from './analytics';
+import {BottomTabList} from './bottom_tab';
 import {Timeline} from './frontend_local_state';
 import {Router} from './router';
 import {horizontalScrollToTs} from './scroll_helper';
 import {ServiceWorkerController} from './service_worker_controller';
 import {SliceSqlId} from './sql_types';
-import {createStore, Store} from '../base/store';
 import {PxSpan, TimeScale} from './time_scale';
+import {SelectionManager} from '../core/selection_manager';
 
 const INSTANT_FOCUS_DURATION = 1n;
 const INCOMPLETE_SLICE_DURATION = 30_000n;
@@ -236,9 +240,11 @@ export interface MakeSelectionOpts {
 class Globals {
   readonly root = getRoot();
 
+  bottomTabList?: BottomTabList = undefined;
+
   private _testing = false;
   private _dispatch?: Dispatch = undefined;
-  private _store = createStore(createEmptyState());
+  private _store = createStore<State>(createEmptyState());
   private _timeline?: Timeline = undefined;
   private _serviceWorkerController?: ServiceWorkerController = undefined;
   private _logging?: Analytics = undefined;
@@ -276,6 +282,7 @@ class Globals {
   private _traceTzOffset = Time.ZERO;
   private _tabManager = new TabManager();
   private _trackManager = new TrackManager(this._store);
+  private _selectionManager = new SelectionManager(this._store);
 
   scrollToTrackKey?: string | number;
   httpRpcState: HttpRpcState = {connected: false};
@@ -333,6 +340,7 @@ class Globals {
     this._flamegraphDetails = {};
     this._cpuProfileDetails = {};
     this.engines.clear();
+    this._selectionManager.clear();
   }
 
   // Only initialises the store - useful for testing.
@@ -618,15 +626,35 @@ class Globals {
   makeSelection(action: DeferredAction<{}>, opts: MakeSelectionOpts = {}) {
     const {switchToCurrentSelectionTab = true, clearSearch = true} = opts;
 
+    const previousState = this.state;
+
     const currentSelectionTabUri = 'current_selection';
 
     // A new selection should cancel the current search selection.
     clearSearch && globals.dispatch(Actions.setSearchIndex({index: -1}));
 
-    if (action.type !== 'deselect' && switchToCurrentSelectionTab) {
-      globals.dispatch(Actions.showTab({uri: currentSelectionTabUri}));
+    if (switchToCurrentSelectionTab) {
+      if (TABS_V2_FLAG.get()) {
+        globals.dispatch(Actions.showTab({uri: currentSelectionTabUri}));
+      } else {
+        globals.dispatch(Actions.setCurrentTab({tab: currentSelectionTabUri}));
+      }
     }
     globals.dispatch(action);
+
+    // HACK(stevegolton + altimin): This is a workaround to allow passing the
+    // next tab state to the Bottom Tab API
+    const currentSelection = getLegacySelection(this.state);
+    const previousSelection = getLegacySelection(previousState);
+    if (currentSelection !== previousSelection) {
+      // TODO(altimin): Currently we are not triggering this when changing
+      // the set of selected tracks via toggling per-track checkboxes.
+      // Fix that.
+      onSelectionChanged(
+        currentSelection ?? undefined,
+        switchToCurrentSelectionTab,
+      );
+    }
   }
 
   resetForTesting() {
@@ -848,6 +876,12 @@ class Globals {
 
   panToTimestamp(ts: time): void {
     horizontalScrollToTs(ts);
+  }
+
+  clearSelection(): void {
+    globals.dispatch(Actions.setSearchIndex({index: -1}));
+    this._selectionManager.clear();
+    onSelectionChanged(undefined, /* switchToCurrentSelectionTab */ true);
   }
 }
 
