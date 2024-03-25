@@ -151,7 +151,19 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
   if (trackId === undefined) {
     return;
   }
-  globals.makeSelection(Actions.selectSlice({id, trackKey: trackId}));
+  globals.setLegacySelection(
+    {
+      kind: 'SLICE',
+      id,
+      trackKey: trackId,
+    },
+    {
+      clearSearch: true,
+      pendingScrollId: id,
+      switchToCurrentSelectionTab: false,
+    },
+  );
+
   scrollToTrackAndTs(trackId, ts);
 }
 
