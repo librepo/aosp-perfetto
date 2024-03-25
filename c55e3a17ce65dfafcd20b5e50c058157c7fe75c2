@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4567f545_5f0b14af",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-25T12:01:11Z",
+      "side": 1,
+      "message": "Do they have to be in the loop?",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 49
+      },
+      "revId": "c55e3a17ce65dfafcd20b5e50c058157c7fe75c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
