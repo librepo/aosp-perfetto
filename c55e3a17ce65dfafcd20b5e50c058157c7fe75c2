@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6285ef59_93b1d4d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-25T12:37:58Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "c55e3a17ce65dfafcd20b5e50c058157c7fe75c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4567f545_5f0b14af",
@@ -14,6 +31,30 @@
       "writtenOn": "2024-03-25T12:01:11Z",
       "side": 1,
       "message": "Do they have to be in the loop?",
+      "range": {
+        "startLine": 418,
+        "startChar": 0,
+        "endLine": 419,
+        "endChar": 49
+      },
+      "revId": "c55e3a17ce65dfafcd20b5e50c058157c7fe75c2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6f3992b_18c53ea7",
+        "filename": "src/trace_processor/importers/proto/system_probes_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-25T12:37:58Z",
+      "side": 1,
+      "message": "They don\u0027t, but the compiler should be able to trivially lift them out.",
+      "parentUuid": "4567f545_5f0b14af",
       "range": {
         "startLine": 418,
         "startChar": 0,
