@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37a67009_5978533b",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-03-25T14:39:55Z",
+      "side": 1,
+      "message": "Yeah this part is done\nI wanted to add the code to parse the recording state to pass it to chrome for ETW. Should I do it in a separate CL?",
+      "parentUuid": "17373a3e_9212c66a",
+      "range": {
+        "startLine": 645,
+        "startChar": 34,
+        "endLine": 645,
+        "endChar": 35
+      },
+      "revId": "ada743eaf030b040d4b43f4c538bd02f2713ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3054ec_76757818",
@@ -99,6 +123,30 @@
         "id": 1047376
       },
       "writtenOn": "2024-03-25T11:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3054ec_76757818",
+      "range": {
+        "startLine": 668,
+        "startChar": 23,
+        "endLine": 668,
+        "endChar": 26
+      },
+      "revId": "ada743eaf030b040d4b43f4c538bd02f2713ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc18c113_0e0b4bf4",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-03-25T14:39:55Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "9d3054ec_76757818",
