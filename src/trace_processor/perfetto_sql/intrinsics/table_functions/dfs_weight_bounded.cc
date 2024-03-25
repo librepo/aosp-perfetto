@@ -184,9 +184,12 @@ base::StatusOr<std::unique_ptr<Table>> DfsWeightBounded::ComputeTable(
   const SqlValue& raw_root_ids = arguments[3];
   const SqlValue& raw_root_max_weights = arguments[4];
 
-  if (raw_source_ids.is_null() && raw_dest_ids.is_null() &&
-      raw_edge_weights.is_null() && raw_root_ids.is_null() &&
-      raw_root_max_weights.is_null()) {
+  if (raw_source_ids.is_null() && raw_dest_ids.is_null() && raw_edge_weights.is_null()) {
+    return std::unique_ptr<Table>(
+        std::make_unique<tables::DfsWeightBoundedTable>(pool_));
+  }
+
+  if (raw_root_ids.is_null() && raw_root_max_weights.is_null()) {
     return std::unique_ptr<Table>(
         std::make_unique<tables::DfsWeightBoundedTable>(pool_));
   }
