@@ -22,6 +22,44 @@ INCLUDE PERFETTO MODULE slices.flat_slices;
 -- spans blocked on an interrupt.
 -- We consider the id of this span to be the id of the first thread_state in the span.
 
+-- Previous runnable slice on the same thread.
+-- For each "Running" thread state finds:
+-- - previous "Runnable" (or runnable preempted) state.
+-- - previous uninterrupted "Runnable" state with a valid waker thread.
+CREATE PERFETTO TABLE sched_previous_runnable_on_thread(
+    -- `thread_state.id` id.
+    id INT,
+    -- Previous running `thread_state.id`.
+    prev_runnable_id INT,
+    -- Previous uninterrupted running `thread_state.id` with valid waker
+    -- thread.
+    prev_wakup_runnable_id INT
+) AS
+SELECT
+  id,
+  prev_runnable_id,
+  prev_wakup_runnable_id
+FROM (
+    SELECT
+        id,
+        state,
+        MAX(id)
+          FILTER (WHERE state != 'Running')
+          OVER utid_part AS prev_runnable_id,
+        MAX(id)
+          FILTER (WHERE
+            state = 'R'
+            AND waker_utid IS NOT NULL
+            AND (irq_context IS NULL OR irq_context != 1))
+          OVER utid_part AS prev_wakup_runnable_id
+    FROM thread_state
+    -- Optimal operation for state IN (R, R+, Running)
+    WHERE state GLOB 'R*'
+    WINDOW utid_part AS (PARTITION BY utid ORDER BY id)
+) x
+WHERE state = 'Running'
+ORDER BY id;
+
 --
 -- Finds all runnable states that are woken up by a process.
 --
