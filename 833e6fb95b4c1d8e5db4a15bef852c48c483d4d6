@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06890204_bb02e375",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T15:02:09Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be edge?",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 11
+      },
+      "revId": "833e6fb95b4c1d8e5db4a15bef852c48c483d4d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f273389_f689896d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T15:02:09Z",
+      "side": 1,
+      "message": "const auto\u0026 root : roots",
+      "range": {
+        "startLine": 122,
+        "startChar": 7,
+        "endLine": 122,
+        "endChar": 70
+      },
+      "revId": "833e6fb95b4c1d8e5db4a15bef852c48c483d4d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2d9a07f_fd2d0faf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T15:02:09Z",
+      "side": 1,
+      "message": "You can declare the variable here, unlike the vectors, reusing the storage is not necessary for an integer 😊",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 21
+      },
+      "revId": "833e6fb95b4c1d8e5db4a15bef852c48c483d4d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b377c724_d0e76f6d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-25T15:02:09Z",
+      "side": 1,
+      "message": "nit: for (uint32_t_total_weight \u003d 0; !stack.empty();)",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 128,
+        "endChar": 28
+      },
+      "revId": "833e6fb95b4c1d8e5db4a15bef852c48c483d4d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
