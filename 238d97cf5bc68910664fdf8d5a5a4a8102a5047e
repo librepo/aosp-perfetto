@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8c082d0_e0190804",
+        "filename": "src/trace_redaction/scrub_task_rename.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-25T19:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdc85966_11c92bea",
+      "range": {
+        "startLine": 33,
+        "startChar": 70,
+        "endLine": 37,
+        "endChar": 0
+      },
+      "revId": "238d97cf5bc68910664fdf8d5a5a4a8102a5047e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56efbf60_33a65cab",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec231484_0470140d",
+        "filename": "src/trace_redaction/scrub_task_rename.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-25T19:35:24Z",
+      "side": 1,
+      "message": "Thank you, this will come up later and this is a much nicer pattern to follow.",
+      "parentUuid": "56efbf60_33a65cab",
+      "range": {
+        "startLine": 42,
+        "startChar": 39,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "238d97cf5bc68910664fdf8d5a5a4a8102a5047e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30dad3f1_80139014",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-25T19:24:52Z",
       "side": 1,
       "message": "I don\u0027t think this separate check is necessary. The chance of an ftrace_event_bundle not having a ftrace_event field is ~zero so making a copy of those fields is not a huge deal.",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 0
+      },
+      "revId": "238d97cf5bc68910664fdf8d5a5a4a8102a5047e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "006db163_6616e565",
+        "filename": "src/trace_redaction/scrub_task_rename.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-25T19:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30dad3f1_80139014",
       "range": {
         "startLine": 103,
         "startChar": 0,
