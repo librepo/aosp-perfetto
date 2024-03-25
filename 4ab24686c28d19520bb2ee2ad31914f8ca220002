@@ -159,6 +159,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a44701c_df8f4b69",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-25T20:55:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "baad0f39_1946a19b",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 46
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "612382b8_72d5ac4a",
@@ -362,6 +386,30 @@
       "side": 1,
       "message": "Good when you might want to reuse this value. For example run the function/table using this value twice (in the UI, for debugging or development, or simply use it in other place).",
       "parentUuid": "8bd20159_892ba716",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "4ab24686c28d19520bb2ee2ad31914f8ca220002",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f5a5592_78bf2ca8",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-03-25T20:55:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b83dd71_750cb0bb",
       "range": {
         "startLine": 24,
         "startChar": 5,
