@@ -14,8 +14,6 @@
 -- limitations under the License.
 --
 
-INCLUDE PERFETTO MODULE slices.flat_slices;
-
 -- A 'thread_executing_span' is thread_state span starting with a runnable slice
 -- until the next runnable slice that's woken up by a process (as opposed
 -- to an interrupt). Note that within a 'thread_executing_span' we can have sleep
@@ -33,6 +31,10 @@ INCLUDE PERFETTO MODULE slices.flat_slices;
 -- so this table might contain wakeups from interrupt context, consequently, the
 -- wakeup graph generated might not be accurate.
 --
+
+INCLUDE PERFETTO MODULE graphs.search;
+INCLUDE PERFETTO MODULE slices.flat_slices;
+
 CREATE PERFETTO VIEW _runnable_state
 AS
 SELECT
@@ -197,7 +199,7 @@ SELECT id, waker_id, utid, state FROM _runnable_state
           OVER (PARTITION BY utid ORDER BY id) AS id
     FROM x
   )
-SELECT id, waker_id FROM y WHERE state = 'Running' AND id IS NOT NULL ORDER BY waker_id;
+SELECT id, waker_id FROM y WHERE state = 'Running' ORDER BY waker_id;
 
 --
 -- Builds the parent-child chain from all thread_executing_spans. The parent is the waker and
@@ -222,8 +224,27 @@ SELECT
 FROM _wakeup
 JOIN _waker_map USING(waker_id);
 
+CREATE OR REPLACE
+  PERFETTO MACRO _critical_path_partition(_critical_path_table TableOrSubquery)
+RETURNS TableOrSubquery
+AS (
+  WITH
+    x AS (
+      SELECT
+        lead(ts) OVER (PARTITION BY root_node_id ORDER BY node_id) AS ts,
+        node_id,
+        ts AS node_ts,
+        root_node_id,
+        utid AS node_utid
+      FROM $_critical_path_table
+      JOIN _wakeup_chain
+        ON node_id = id
+    )
+  SELECT node_ts AS ts, root_node_id, node_id, ts - node_ts AS dur, node_utid FROM x
+);
+
 -- The inverse of thread_executing_spans. All the sleeping periods between thread_executing_spans.
-CREATE PERFETTO TABLE _sleeping_span
+CREATE OR REPLACE PERFETTO TABLE _sleeping_span
 AS
 WITH
   x AS (
@@ -231,162 +252,164 @@ WITH
       id,
       ts,
       lag(end_ts) OVER (PARTITION BY utid ORDER BY id) AS prev_end_ts,
-      utid
+      utid,
+      state,
+      blocked_function
     FROM _wakeup_chain
   )
 SELECT
-  ts - prev_end_ts AS dur, prev_end_ts AS ts, id AS root_id, utid AS root_utid
+  ts - prev_end_ts AS dur,
+  prev_end_ts AS ts,
+  id AS root_node_id,
+  utid AS root_utid,
+  id AS blocked_id,
+  ts - prev_end_ts AS blocked_dur,
+  state AS blocked_state,
+  blocked_function
 FROM x
 WHERE ts IS NOT NULL;
 
---
--- Finds the roots of the |_wakeup_chain|.
-CREATE PERFETTO TABLE _wakeup_root
+CREATE OR REPLACE PERFETTO TABLE _userspace
 AS
-WITH
-  _wakeup_root_id AS (
-    SELECT DISTINCT parent_id AS id FROM _wakeup_chain
-    EXCEPT
-    SELECT DISTINCT id FROM _wakeup_chain
-  )
-SELECT NULL AS parent_id, _wakeup.*
-FROM _wakeup
-JOIN _wakeup_root_id USING(id);
+SELECT *
+FROM
+  graph_reachable_weight_bounded_dfs
+    !(
+      (
+        SELECT
+          id AS source_node_id,
+          COALESCE(IIF(is_kernel, prev_id, parent_id), id) AS dest_node_id,
+          id - COALESCE(IIF(is_kernel, prev_id, parent_id), id) AS edge_weight
+        FROM _wakeup_chain
+      ),
+      (
+        SELECT id AS root_node_id, id - COALESCE(prev_id, id) AS root_max_weight
+        FROM _wakeup_chain
+      ));
 
---
--- Finds the leafs of the |_wakeup_chain|.
-CREATE PERFETTO TABLE _wakeup_leaf AS
-WITH
-  _wakeup_leaf_id AS (
-    SELECT DISTINCT id AS id FROM _wakeup_chain
-    EXCEPT
-    SELECT DISTINCT parent_id AS id FROM _wakeup_chain
-  )
-SELECT _wakeup_chain.*
-FROM _wakeup_chain
-JOIN _wakeup_leaf_id USING(id);
+CREATE OR REPLACE PERFETTO TABLE _userspace_partition
+AS SELECT * FROM _critical_path_partition!(_userspace);
 
---
--- Merges the roots, leafs and the rest of the chain.
-CREATE TABLE _wakeup_graph
+DROP TABLE IF EXISTS _userspace_critical_path_sp;
+CREATE VIRTUAL TABLE _userspace_critical_path_sp
+USING
+  span_join(
+    _userspace_partition partitioned root_node_id, _sleeping_span partitioned root_node_id);
+
+CREATE OR REPLACE PERFETTO VIEW _userspace_critical_path
 AS
-SELECT
-  _wakeup_chain.parent_id,
-  _wakeup_chain.id,
-  _wakeup_chain.ts,
-  _wakeup_chain.end_ts - _wakeup_chain.ts AS dur,
-  _wakeup_chain.utid,
-  _wakeup_chain.prev_end_ts,
-  _wakeup_chain.state,
-  _wakeup_chain.blocked_function,
-  0 AS is_root,
-  (_wakeup_leaf.id IS NOT NULL) AS is_leaf
-FROM _wakeup_chain
-LEFT JOIN _wakeup_leaf
-  USING (id)
+SELECT ts, dur, root_node_id, node_id, root_utid, node_utid, blocked_id, blocked_dur, blocked_state, blocked_function, 0 AS is_kernel FROM _userspace_critical_path_sp
 UNION ALL
 SELECT
-  _wakeup_root.parent_id,
-  _wakeup_root.id,
-  _wakeup_root.ts,
-  _wakeup_root.end_ts - _wakeup_root.ts AS dur,
-  _wakeup_root.utid,
-  _wakeup_root.prev_end_ts,
-  _wakeup_root.state,
-  _wakeup_root.blocked_function,
-  1 AS is_root,
-  0 AS is_leaf
-FROM _wakeup_root;
-
--- Thread_executing_span graph of all wakeups across all processes.
---
--- @column root_id            Id of thread_executing_span that initiated the wakeup of |id|.
--- @column parent_id          Id of thread_executing_span that directly woke |id|.
--- @column id                 Id of the first (runnable) thread state in thread_executing_span.
--- @column ts                 Timestamp of first thread_state in thread_executing_span.
--- @column dur                Duration of thread_executing_span.
--- @column utid               Utid of thread with thread_state.
--- @column blocked_dur        Duration of blocking thread state before waking up.
--- @column blocked_state      Thread state ('D' or 'S') of blocked thread_state before waking up.
--- @column blocked_function   Kernel blocked_function of thread state before waking up.
--- @column is_root            Whether the thread_executing_span is a root.
--- @column depth              Tree depth of thread executing span from the root.
-CREATE TABLE _thread_executing_span_graph AS
-WITH roots AS (
-SELECT
-  id AS root_id,
-  parent_id,
-  id,
   ts,
   end_ts - ts AS dur,
-  utid,
-  ts - prev_end_ts AS blocked_dur,
-  state AS blocked_state,
-  blocked_function AS blocked_function,
-  1 AS is_root,
-  0 AS depth
-FROM _wakeup_root
-), chain AS (
-  SELECT * FROM roots
-  UNION ALL
-  SELECT
-    chain.root_id,
-    graph.parent_id,
-    graph.id,
-    graph.ts,
-    graph.dur,
-    graph.utid,
-    graph.ts - graph.prev_end_ts AS blocked_dur,
-    graph.state AS blocked_state,
-    graph.blocked_function AS blocked_function,
-    0 AS is_root,
-    chain.depth + 1 AS depth
-  FROM _wakeup_graph graph
-  JOIN chain ON chain.id = graph.parent_id
-) SELECT chain.*, thread.upid FROM chain LEFT JOIN thread USING(utid);
+  id AS root_node_id,
+  id AS node_id,
+  utid AS root_utid,
+  utid AS node_utid,
+  NULL AS blocked_id,
+  NULL AS blocked_dur,
+  NULL AS blocked_state,
+  NULL AS blocked_function,
+  0 AS is_kernel
+FROM _wakeup_chain;
 
--- It finds the MAX between the start of the critical span and the start
--- of the blocked region. This ensures that the critical path doesn't overlap
--- the preceding thread_executing_span before the blocked region.
-CREATE PERFETTO FUNCTION _critical_path_start_ts(ts LONG, leaf_blocked_ts LONG)
-RETURNS LONG AS SELECT MAX($ts, IFNULL($leaf_blocked_ts, $ts));
-
--- See |_thread_executing_span_critical_path|
-CREATE PERFETTO TABLE _critical_path
+CREATE OR REPLACE PERFETTO TABLE _kernel_graph
 AS
-WITH chain AS (
-  SELECT
-    parent_id,
-    id,
-    ts,
-    dur,
-    utid,
-    id AS critical_path_id,
-    ts - blocked_dur AS critical_path_blocked_ts,
-    blocked_dur AS critical_path_blocked_dur,
-    blocked_state AS critical_path_blocked_state,
-    blocked_function AS critical_path_blocked_function,
-    utid AS critical_path_utid,
-    upid AS critical_path_upid
-  FROM _thread_executing_span_graph graph
-  UNION ALL
-  SELECT
-    graph.parent_id,
-    graph.id,
-    _critical_path_start_ts(graph.ts, chain.critical_path_blocked_ts) AS ts,
-    MIN(_critical_path_start_ts(graph.ts, chain.critical_path_blocked_ts) + graph.dur, chain.ts)
-      - _critical_path_start_ts(graph.ts, chain.critical_path_blocked_ts) AS dur,
-    graph.utid,
-    chain.critical_path_id,
-    chain.critical_path_blocked_ts,
-    chain.critical_path_blocked_dur,
-    chain.critical_path_blocked_state,
-    chain.critical_path_blocked_function,
-    chain.critical_path_utid,
-    chain.critical_path_upid
-  FROM _thread_executing_span_graph graph
-  JOIN chain ON (chain.parent_id = graph.id AND (chain.ts > chain.critical_path_blocked_ts))
-) SELECT * FROM chain;
+SELECT *
+FROM
+  graph_reachable_weight_bounded_dfs
+    !(
+      (
+        SELECT
+          id AS source_node_id,
+          COALESCE(parent_id, id) AS dest_node_id,
+          id - COALESCE(parent_id, id) AS edge_weight
+        FROM _wakeup_chain
+      ),
+      (
+        SELECT
+          id AS root_node_id,
+          id - COALESCE(prev_id, id) AS root_max_weight
+        FROM _wakeup_chain
+        WHERE is_kernel = 1
+      ));
+
+CREATE OR REPLACE PERFETTO TABLE _kernel
+AS
+WITH
+  _userspace_nodes AS (
+    SELECT
+      _userspace.root_node_id,
+      _userspace.node_id,
+      _wakeup_chain.utid AS root_utid,
+      _wakeup_chain.prev_end_ts AS root_prev_end_ts
+    FROM _userspace
+    JOIN _wakeup_chain
+      ON _wakeup_chain.id = _userspace.node_id
+  )
+SELECT _userspace_nodes.root_node_id, _userspace_nodes.root_utid, _userspace_nodes.root_prev_end_ts, _kernel_graph.node_id
+FROM _kernel_graph
+JOIN _userspace_nodes
+  ON _userspace_nodes.node_id = _kernel_graph.root_node_id;
+
+CREATE OR REPLACE PERFETTO TABLE _kernel_bounds
+AS
+SELECT
+  _kernel.*,
+  _wakeup_chain.ts AS kernel_ts,
+  _wakeup_chain.id AS kernel_node_id,
+  _wakeup_chain.prev_end_ts AS kernel_prev_end_ts,
+  MAX(_wakeup_chain.prev_end_ts, _kernel.root_prev_end_ts) AS prev_end_ts
+FROM _kernel
+JOIN _wakeup_chain
+  ON _wakeup_chain.id = _kernel.node_id;
+
+CREATE OR REPLACE PERFETTO TABLE _kernel_partition
+AS SELECT * FROM _critical_path_partition!(_kernel_graph);
+
+DROP TABLE IF EXISTS _kernel_critical_path;
+CREATE VIRTUAL TABLE _kernel_critical_path
+USING
+  span_join(
+    _kernel_partition partitioned root_node_id, _sleeping_span partitioned root_node_id);
+
+CREATE OR REPLACE PERFETTO TABLE _critical_path
+AS
+WITH
+  x AS (
+    SELECT
+      ts,
+      dur,
+      root_node_id AS root_id,
+      node_id AS id,
+      node_utid AS utid,
+      root_utid AS critical_path_utid,
+      blocked_id AS critical_path_id,
+      blocked_dur AS critical_path_blocked_dur,
+      blocked_state AS critical_path_blocked_state,
+      blocked_function AS critical_path_blocked_function,
+      0 AS is_kernel
+    FROM _userspace_critical_path
+    UNION ALL
+    SELECT
+      ts,
+      dur,
+      root_node_id AS root_id,
+      node_id AS id,
+      node_utid AS utid,
+      root_utid AS critical_path_utid,
+      blocked_id AS critical_path_id,
+      blocked_dur AS critical_path_blocked_dur,
+      blocked_state AS critical_path_blocked_state,
+      blocked_function AS critical_path_blocked_function,
+      1 AS is_kernel
+    FROM _kernel_critical_path
+  )
+SELECT *
+FROM x
+GROUP BY root_id, critical_path_utid, ts
+HAVING is_kernel = MAX(is_kernel);
 
 -- Thread executing span critical paths for all threads. For each thread, the critical path of
 -- every sleeping thread state is computed and unioned with the thread executing spans on that thread.
@@ -449,13 +472,6 @@ WITH span_starts AS (
 CREATE PERFETTO VIEW _span_thread_state_view
 AS SELECT id AS thread_state_id, ts, dur, utid, state, blocked_function as function, io_wait, cpu FROM thread_state;
 
--- |_thread_executing_span_graph| span joined with thread_state information.
-CREATE VIRTUAL TABLE _span_graph_thread_state_sp
-USING
-  SPAN_JOIN(
-    _thread_executing_span_graph PARTITIONED utid,
-    _span_thread_state_view PARTITIONED utid);
-
 -- Limited slice_view that will later be span joined with the |_thread_executing_span_graph|.
 CREATE PERFETTO VIEW _span_slice_view
 AS
@@ -468,27 +484,21 @@ SELECT
   utid
 FROM _slice_flattened;
 
--- |_thread_executing_span_graph| span joined with slice information.
-CREATE VIRTUAL TABLE _span_graph_slice_sp
+CREATE VIRTUAL TABLE _span_thread_state_slice_view
 USING
-  SPAN_JOIN(
-    _thread_executing_span_graph PARTITIONED utid,
+  SPAN_LEFT_JOIN(
+    _span_thread_state_view PARTITIONED utid,
     _span_slice_view PARTITIONED utid);
 
--- Limited |_thread_executing_span_graph| + thread_state view.
-CREATE PERFETTO VIEW _span_graph_thread_state
-AS
-SELECT ts, dur, id, thread_state_id, state, function, io_wait, cpu
-FROM _span_graph_thread_state_sp;
-
--- Limited |_thread_executing_span_graph| + slice view.
-CREATE PERFETTO VIEW _span_graph_slice
-AS
-SELECT ts, dur, id, slice_id, slice_depth, slice_name
-FROM _span_graph_slice_sp;
+-- |_thread_executing_span_graph| span joined with thread_state information.
+CREATE VIRTUAL TABLE _span_critical_path_thread_state_slice_sp
+USING
+  SPAN_JOIN(
+    _critical_path PARTITIONED utid,
+    _span_thread_state_slice_view PARTITIONED utid);
 
 -- |_thread_executing_span_graph| + thread_state view joined with critical_path information.
-CREATE PERFETTO TABLE _critical_path_thread_state AS
+CREATE PERFETTO TABLE _critical_path_thread_state_slice AS
 WITH span AS MATERIALIZED (
     SELECT * FROM _critical_path
   ),
@@ -508,9 +518,12 @@ WITH span AS MATERIALIZED (
       thread_state.state,
       thread_state.function,
       thread_state.cpu,
-      thread_state.io_wait
+      thread_state.io_wait,
+      thread_state.slice_id,
+      thread_state.slice_name,
+      thread_state.slice_depth
     FROM span
-    JOIN _span_graph_thread_state_sp thread_state USING(id)
+    JOIN _span_critical_path_thread_state_slice_sp thread_state USING(id)
   )
 SELECT
   id,
@@ -522,6 +535,9 @@ SELECT
   function,
   cpu,
   io_wait,
+  slice_id,
+  slice_name,
+  slice_depth,
   critical_path_id,
   critical_path_blocked_dur,
   critical_path_blocked_state,
@@ -529,14 +545,6 @@ SELECT
   critical_path_utid
 FROM span_starts
 WHERE MIN(span_end_ts, thread_state_end_ts) - ts > 0;
-
--- |_thread_executing_span_graph| + thread_state + critical_path span joined with
--- |_thread_executing_span_graph| + slice view.
-CREATE VIRTUAL TABLE _critical_path_sp
-USING
-  SPAN_LEFT_JOIN(
-    _critical_path_thread_state PARTITIONED id,
-     _span_graph_slice PARTITIONED id);
 
 -- Flattened slices span joined with their thread_states. This contains the 'self' information
 -- without 'critical_path' (blocking) information.
@@ -567,7 +575,7 @@ CREATE VIRTUAL TABLE _self_and_critical_path_sp
 USING
   SPAN_JOIN(
     _self_view PARTITIONED critical_path_utid,
-    _critical_path_sp PARTITIONED critical_path_utid);
+    _critical_path_thread_state_slice PARTITIONED critical_path_utid);
 
 -- Returns a view of |_self_and_critical_path_sp| unpivoted over the following columns:
 -- self thread_state.
