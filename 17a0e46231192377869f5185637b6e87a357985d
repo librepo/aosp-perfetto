@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0911bdda_09874407",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T14:44:43Z",
+      "side": 1,
+      "message": "Good point",
+      "parentUuid": "d6bb18c5_b3c41847",
+      "range": {
+        "startLine": 85,
+        "startChar": 58,
+        "endLine": 86,
+        "endChar": 47
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a2bdb24f_d6fd23e5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-25T13:57:38Z",
       "side": 1,
       "message": "Given this doesn\u0027t actually change in size, would probably be more efficient if you do `std::fill(source_to_destinations_map.begin(), source_to_destinations_map.end(), 0);` instead and resize outside.",
+      "range": {
+        "startLine": 129,
+        "startChar": 48,
+        "endLine": 131,
+        "endChar": 60
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a334109f_ab300696",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T14:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2bdb24f_d6fd23e5",
       "range": {
         "startLine": 129,
         "startChar": 48,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fd97e8_efee971e",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T14:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba50daea_a89d0f95",
+      "range": {
+        "startLine": 141,
+        "startChar": 43,
+        "endLine": 145,
+        "endChar": 7
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8052d5a7_331173b7",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-03-25T13:57:38Z",
       "side": 1,
       "message": "This whole comment needs updating.",
+      "range": {
+        "startLine": 31,
+        "startChar": 37,
+        "endLine": 54,
+        "endChar": 17
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "630cdf31_c5ebd448",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/table_functions/dfs_weight_bounded.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T14:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8052d5a7_331173b7",
       "range": {
         "startLine": 31,
         "startChar": 37,
@@ -139,6 +235,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "913db751_a2c8d5a7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T14:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef0264d_a1fc19f3",
+      "range": {
+        "startLine": 104,
+        "startChar": 93,
+        "endLine": 106,
+        "endChar": 62
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc089b7a_6d46e43e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T14:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "347f703d_fe2689b3",
+      "range": {
+        "startLine": 106,
+        "startChar": 29,
+        "endLine": 106,
+        "endChar": 41
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1eded1ec_6d315f15",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-03-25T13:57:38Z",
       "side": 1,
       "message": "nit: please change this example for something more appropriate.",
+      "range": {
+        "startLine": 117,
+        "startChar": 59,
+        "endLine": 128,
+        "endChar": 5
+      },
+      "revId": "17a0e46231192377869f5185637b6e87a357985d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef3fcf3f_469552ac",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T14:44:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1eded1ec_6d315f15",
       "range": {
         "startLine": 117,
         "startChar": 59,
