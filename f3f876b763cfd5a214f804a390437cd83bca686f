@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c74ca4a_fbb6b979",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_executing_span.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T13:11:34Z",
+      "side": 1,
+      "message": "Can you please leave a todo here on me to switch _waker_map in this file to use this impl",
+      "range": {
+        "startLine": 29,
+        "startChar": 22,
+        "endLine": 29,
+        "endChar": 55
+      },
+      "revId": "f3f876b763cfd5a214f804a390437cd83bca686f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c6f509c_85f7a194",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_executing_span.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T13:11:34Z",
+      "side": 1,
+      "message": "nit: wakeup",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "f3f876b763cfd5a214f804a390437cd83bca686f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0eddd4ae_d93368b8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_executing_span.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T13:11:34Z",
+      "side": 1,
+      "message": "This condition is redundant",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 23
+      },
+      "revId": "f3f876b763cfd5a214f804a390437cd83bca686f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2e9f9d6_1b4c18e4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_executing_span.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-25T13:11:34Z",
+      "side": 1,
+      "message": "I also ended up filtering out dur \u003d -1",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 25
+      },
+      "revId": "f3f876b763cfd5a214f804a390437cd83bca686f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
