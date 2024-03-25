@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "738c731a_5bba097c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-25T09:58:14Z",
+      "side": 1,
+      "message": "Looks great! Though, I\u0027d like @altimin to take a look first.",
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61e629b9_b0df1705",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-25T09:58:14Z",
+      "side": 1,
+      "message": "I think the second `await` can be omitted here\n\n```suggestion\n    const iter \u003d pivotValues.iter({});\n```",
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
