@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7982361_591e67bc",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 645,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-25T11:08:48Z",
+      "side": 1,
+      "message": "I think you\u0027ve resolved these right?",
+      "parentUuid": "17373a3e_9212c66a",
+      "range": {
+        "startLine": 645,
+        "startChar": 34,
+        "endLine": 645,
+        "endChar": 35
+      },
+      "revId": "ada743eaf030b040d4b43f4c538bd02f2713ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d3054ec_76757818",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-02-21T10:48:00Z",
       "side": 1,
       "message": "dito",
+      "range": {
+        "startLine": 668,
+        "startChar": 23,
+        "endLine": 668,
+        "endChar": 26
+      },
+      "revId": "ada743eaf030b040d4b43f4c538bd02f2713ff57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59960085_6da79083",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 668,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-25T11:08:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d3054ec_76757818",
       "range": {
         "startLine": 668,
         "startChar": 23,
