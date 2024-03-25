@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da5a775b_7a166137",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/v8/jit.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-25T12:13:05Z",
+      "side": 1,
+      "message": "Do we have to expose the internal table here? And below",
+      "range": {
+        "startLine": 187,
+        "startChar": 40,
+        "endLine": 187,
+        "endChar": 63
+      },
+      "revId": "e238837ba821e8547540eb1fdd15185888cbac66",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
