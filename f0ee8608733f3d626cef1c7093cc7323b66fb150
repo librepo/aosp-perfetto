@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae506d49_26a959a6",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-25T12:03:16Z",
+      "side": 1,
+      "message": "Comma or period before \"this\"",
+      "range": {
+        "startLine": 145,
+        "startChar": 53,
+        "endLine": 145,
+        "endChar": 58
+      },
+      "revId": "f0ee8608733f3d626cef1c7093cc7323b66fb150",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
