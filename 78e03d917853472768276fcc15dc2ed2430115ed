@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e361cc_2fa8a922",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Note in this revision: the other building blocks (definition in storage tables, machine_id in context for insertion, trace sorter) are separated out to individual CLs in the chain.\n\nThis CL pieces them together to implement the \u0027fork the object graph\u0027 approach in injesting multi-machine trace data.",
+      "revId": "78e03d917853472768276fcc15dc2ed2430115ed",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

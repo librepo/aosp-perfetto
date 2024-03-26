@@ -53,6 +53,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c98b1e66_34452738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f8cf2bb_6cf150f1",
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3edab2af_459bb99f",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-03-19T15:28:45Z",
       "side": 1,
       "message": "This seems the wrong place to put this TBH. This will appear in the public API.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 0
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60625b16_c808e6a2",
+        "filename": "include/perfetto/trace_processor/basic_types.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3edab2af_459bb99f",
       "range": {
         "startLine": 39,
         "startChar": 0,
@@ -99,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "795712e7_0723005b",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7331349_c7decf4f",
+      "range": {
+        "startLine": 333,
+        "startChar": 39,
+        "endLine": 347,
+        "endChar": 48
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b30c654_b33ad02b",
@@ -112,6 +178,30 @@
       "writtenOn": "2024-03-19T15:28:45Z",
       "side": 1,
       "message": "IMO this seems strictly more confusing than what we were doing before. Why can we not keep just the direct insert approach?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 22
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba91a823_439f2de6",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b30c654_b33ad02b",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -145,6 +235,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6902bdc1_6eb7f8fa",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97ee5585_b9fe8d67",
+      "range": {
+        "startLine": 127,
+        "startChar": 47,
+        "endLine": 129,
+        "endChar": 69
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cad65ac_03a613e6",
@@ -168,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "74c90af5_99d1fd33",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cad65ac_03a613e6",
+      "range": {
+        "startLine": 235,
+        "startChar": 52,
+        "endLine": 236,
+        "endChar": 73
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7417a0d_b6cd97d9",
@@ -181,6 +319,30 @@
       "writtenOn": "2024-03-19T15:28:45Z",
       "side": 1,
       "message": "nit: please update.",
+      "range": {
+        "startLine": 129,
+        "startChar": 77,
+        "endLine": 131,
+        "endChar": 26
+      },
+      "revId": "4dff30e1d6d2f322f2a1cd72f32ecbddc5ec0f08",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3360f9a4_f299c3cb",
+        "filename": "src/trace_processor/importers/common/thread_state_tracker.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:35:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7417a0d_b6cd97d9",
       "range": {
         "startLine": 129,
         "startChar": 77,
