@@ -16,6 +16,23 @@
       "message": "All PTAL. did some slight changes and need all the approvals again 😞",
       "revId": "6439ddb8bd9fafd863fc8f45fe3977d5d37cbc77",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25a49c39_f05684ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-26T09:09:30Z",
+      "side": 1,
+      "message": "Friendly ping. I just need a stamp for the latest nits addressing the final comments.",
+      "revId": "6439ddb8bd9fafd863fc8f45fe3977d5d37cbc77",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
