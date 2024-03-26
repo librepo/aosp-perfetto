@@ -16,6 +16,75 @@
       "message": "Anna, would you please take a look at this CL?\n\nFor the context, this CL will be used in the subsequent CL for diff_tests that exercises the machine_id in trace packets.\n\nThanks.",
       "revId": "16ccd5acd0b288a4044d9f3100be3d695a768fc8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b498a43e_5cb7f025",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-26T13:51:43Z",
+      "side": 1,
+      "message": "Please add a docstring",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 22
+      },
+      "revId": "16ccd5acd0b288a4044d9f3100be3d695a768fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64dcad34_d8750f72",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-26T13:51:43Z",
+      "side": 1,
+      "message": "If possible, can you make this class more generalised? So `TraceInjector` with `inject_machine_id([str],val)`?",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 21
+      },
+      "revId": "16ccd5acd0b288a4044d9f3100be3d695a768fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8a76f30_c46beb18",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-26T13:51:43Z",
+      "side": 1,
+      "message": "Can this value be a function argument? This might increase readability. Otherwise please add it to the function name",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "16ccd5acd0b288a4044d9f3100be3d695a768fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
