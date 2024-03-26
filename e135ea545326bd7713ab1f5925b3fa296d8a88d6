@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64d0ad4f_5ef96dea",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-26T14:46:52Z",
+      "side": 1,
+      "message": "Uhhh why are we adding this here? Shouldn\u0027t this be handled by the default initialization?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "e135ea545326bd7713ab1f5925b3fa296d8a88d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526011ff_4ebac652",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-26T14:46:52Z",
+      "side": 1,
+      "message": "This needs some non-trivial testing. It\u0027s not obviously clear to me why this logic is correct (what if two different machines had queues which with the lowest and second lowest timestamp?). I think the below logic would fail in that case no?",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 57
+      },
+      "revId": "e135ea545326bd7713ab1f5925b3fa296d8a88d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
