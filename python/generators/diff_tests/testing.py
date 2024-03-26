@@ -16,7 +16,7 @@
 import inspect
 import os
 from dataclasses import dataclass
-from typing import List, Union, Callable
+from typing import Any, List, Union, Callable
 from enum import Enum
 import re
 
