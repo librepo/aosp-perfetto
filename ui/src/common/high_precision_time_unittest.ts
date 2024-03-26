@@ -266,6 +266,13 @@ describe('HighPrecisionTimeSpan', () => {
     expect(span.end).toEqual(mkTime('20'));
   });
 
+  it('can be constructed from nanoseconds', () => {
+    const span = HPTimeInterval.fromNanos(20000, 50000);
+    expect(span.start.nanos).toBe(20000);
+    expect(span.end.nanos).toBe(50000);
+    expect(span.duration.nanos).toBe(30000);
+  });
+
   it('throws when start is later than end', () => {
     expect(() => new HPTimeInterval(mkTime('0.1'), mkTime('0'))).toThrow();
     expect(
