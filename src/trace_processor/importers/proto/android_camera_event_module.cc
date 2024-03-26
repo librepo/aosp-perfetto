@@ -54,7 +54,7 @@ ModuleResult AndroidCameraEventModule::TokenizePacket(
           decoder.android_camera_frame_event());
   context_->sorter->PushTracePacket(
       android_camera_frame_event.request_processing_started_ns(),
-      state->current_generation(), std::move(*packet));
+      state->current_generation(), std::move(*packet), context_->machine_id);
   return ModuleResult::Handled();
 }
 

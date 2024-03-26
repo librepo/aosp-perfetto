@@ -245,9 +245,9 @@ ModuleResult StatsdModule::TokenizePacket(const TracePacket::Decoder& decoder,
     std::vector<uint8_t> vec = forged.SerializeAsArray();
     TraceBlob blob = TraceBlob::CopyFrom(vec.data(), vec.size());
 
-    context_->sorter->PushTracePacket(atom_timestamp,
-                                      state->current_generation(),
-                                      TraceBlobView(std::move(blob)));
+    context_->sorter->PushTracePacket(
+        atom_timestamp, state->current_generation(),
+        TraceBlobView(std::move(blob)), context_->machine_id);
   }
 
   return ModuleResult::Handled();
