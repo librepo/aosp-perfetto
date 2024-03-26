@@ -112,7 +112,8 @@ ALLOWED_PREFIXES = {
     'chrome/util': 'cr',
     'intervals': 'interval',
     'graphs': 'graph',
-    'slices': 'slice'
+    'slices': 'slice',
+    'trees': 'tree'
 }
 
 # Allows for nonstandard object names.
