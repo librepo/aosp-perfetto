@@ -194,6 +194,9 @@ export function postMessageHandler(messageEvent: MessageEvent) {
     // downloading and sharing a trace.
     postedTrace.localOnly = true;
     globals.dispatch(Actions.openTraceFromBuffer(postedTrace));
+    if (postedTrace.expandAllTrackGroups) {
+      expandAllTrackGroups();
+    }
   };
 
   const trustAndOpenTrace = () => {
@@ -228,6 +231,7 @@ function sanitizePostedTrace(postedTrace: PostedTrace): PostedTrace {
     title: sanitizeString(postedTrace.title),
     buffer: postedTrace.buffer,
     keepApiOpen: postedTrace.keepApiOpen,
+    expandAllTrackGroups: postedTrace.expandAllTrackGroups,
   };
   if (postedTrace.url !== undefined) {
     result.url = sanitizeString(postedTrace.url);
@@ -246,22 +250,47 @@ function isTraceViewerReady(): boolean {
 const _maxScrollToRangeAttempts = 20;
 async function scrollToTimeRange(
   postedScrollToRange: PostedScrollToRange,
-  maxAttempts?: number,
+  attempt?: number,
 ) {
   const ready = isTraceViewerReady();
   if (!ready) {
-    if (maxAttempts === undefined) {
-      maxAttempts = 0;
+    if (attempt === undefined) {
+      attempt = 0;
     }
-    if (maxAttempts > _maxScrollToRangeAttempts) {
+    if (attempt > _maxScrollToRangeAttempts) {
       console.warn('Could not scroll to time range. Trace viewer not ready.');
       return;
     }
-    setTimeout(scrollToTimeRange, 200, postedScrollToRange, maxAttempts + 1);
+    setTimeout(scrollToTimeRange, 200, postedScrollToRange, attempt + 1);
   } else {
     const start = Time.fromSeconds(postedScrollToRange.timeStart);
     const end = Time.fromSeconds(postedScrollToRange.timeEnd);
     focusHorizontalRange(start, end, postedScrollToRange.viewPercentage);
+  }
+}
+
+const _maxExpandTrackGroupsAttempts = 20;
+async function expandAllTrackGroups(attempt?: number) {
+  const ready = isTraceViewerReady();
+  if (!ready) {
+    if (attempt === undefined) {
+      attempt = 0;
+    }
+    if (attempt > _maxExpandTrackGroupsAttempts) {
+      console.warn(
+        'Could not expand all track groups. Trace viewer not ready.',
+      );
+      return;
+    }
+    setTimeout(expandAllTrackGroups, 200, attempt + 1);
+  } else {
+    const groups = globals.state.trackGroups;
+    const groupsToExpand = Object.values(groups)
+      .filter((group) => group.collapsed)
+      .map((group) => group.id);
+    for (const trackGroupId of groupsToExpand) {
+      globals.dispatch(Actions.toggleTrackGroupCollapsed({trackGroupId}));
+    }
   }
 }
 

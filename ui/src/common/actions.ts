@@ -90,6 +90,7 @@ export interface PostedTrace {
   uuid?: string;
   localOnly?: boolean;
   keepApiOpen?: boolean;
+  expandAllTrackGroups?: boolean;
 }
 
 export interface PostedScrollToRange {
