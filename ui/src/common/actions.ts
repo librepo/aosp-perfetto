@@ -741,6 +741,7 @@ export const StateActions = {
       type: args.type,
       viewingOption: args.viewingOption,
       focusRegex: '',
+      expandedCallsiteByViewingOption: new Map(),
     };
   },
 
@@ -761,10 +762,17 @@ export const StateActions = {
 
   expandFlamegraphState(
     state: StateDraft,
-    args: {expandedCallsite?: CallsiteInfo},
+    args: {
+      expandedCallsite?: CallsiteInfo;
+      viewingOption?: FlamegraphStateViewingOption;
+    },
   ): void {
     if (state.currentFlamegraphState === null) return;
-    state.currentFlamegraphState.expandedCallsite = args.expandedCallsite;
+    if (undefined === args.viewingOption) return;
+    state.currentFlamegraphState.expandedCallsiteByViewingOption.set(
+      args.viewingOption,
+      args.expandedCallsite,
+    );
   },
 
   changeViewFlamegraphState(
