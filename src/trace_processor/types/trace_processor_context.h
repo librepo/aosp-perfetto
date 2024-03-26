@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_TYPES_TRACE_PROCESSOR_CONTEXT_H_
 
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
@@ -25,6 +26,9 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+// MachineIdValue is an monotonic identifier of remote machines.
+using MachineIdValue = uint32_t;
 
 enum TraceType {
   kUnknownTraceType,
@@ -171,6 +175,10 @@ class TraceProcessorContext {
   bool uuid_found_in_trace = false;
 
   TraceType trace_type = kUnknownTraceType;
+
+  // A non-zero monotonic ID for remote machiens (from
+  // tables::MachineTable::Id::value).
+  std::optional<MachineIdValue> machine_id;
 };
 
 }  // namespace trace_processor
