@@ -161,13 +161,6 @@ DFS_TABLE = Table(
     columns=[
         C("node_id", CppUint32()),
         C("parent_node_id", CppOptional(CppUint32())),
-        C("in_source_node_ids",
-          CppOptional(CppString()),
-          flags=ColumnFlag.HIDDEN),
-        C("in_dest_node_ids", CppOptional(CppString()),
-          flags=ColumnFlag.HIDDEN),
-        C("in_start_node_id", CppOptional(CppUint32()),
-          flags=ColumnFlag.HIDDEN),
     ])
 
 INTERVAL_INTERSECT_TABLE = Table(
