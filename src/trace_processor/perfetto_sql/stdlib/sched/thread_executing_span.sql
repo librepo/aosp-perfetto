@@ -15,6 +15,7 @@
 --
 
 INCLUDE PERFETTO MODULE slices.flat_slices;
+INCLUDE PERFETTO MODULE sched.runnable;
 
 -- A 'thread_executing_span' is thread_state span starting with a runnable slice
 -- until the next runnable slice that's woken up by a process (as opposed
@@ -22,17 +23,6 @@ INCLUDE PERFETTO MODULE slices.flat_slices;
 -- spans blocked on an interrupt.
 -- We consider the id of this span to be the id of the first thread_state in the span.
 
---
--- Finds all runnable states that are woken up by a process.
---
--- We achieve this by checking that the |thread_state.irq_context|
--- value is NOT 1. In otherwords, it is either 0 or NULL. The NULL check
--- is important to support older Android versions.
---
--- On older versions of Android (<U). We don't have IRQ context information,
--- so this table might contain wakeups from interrupt context, consequently, the
--- wakeup graph generated might not be accurate.
---
 CREATE PERFETTO VIEW _runnable_state
 AS
 SELECT
@@ -43,22 +33,11 @@ SELECT
   thread_state.utid,
   thread_state.waker_id,
   thread_state.waker_utid
-FROM thread_state
-WHERE
-  thread_state.dur != -1
-  AND thread_state.waker_utid IS NOT NULL
-  AND (thread_state.irq_context = 0 OR thread_state.irq_context IS NULL);
+FROM sched_runnable_states
+JOIN thread_state USING (id);
 
--- Similar to |_runnable_state| but finds the first runnable state at thread.
 CREATE PERFETTO VIEW _first_runnable_state
 AS
-WITH
-  first_state AS (
-    SELECT
-      MIN(thread_state.id) AS id
-    FROM thread_state
-    GROUP BY utid
-  )
 SELECT
   thread_state.id,
   thread_state.ts,
@@ -67,13 +46,9 @@ SELECT
   thread_state.utid,
   thread_state.waker_id,
   thread_state.waker_utid
-FROM thread_state
-JOIN first_state
-  USING (id)
-WHERE
-  thread_state.dur != -1
-  AND thread_state.state = 'R'
-  AND (thread_state.irq_context = 0 OR thread_state.irq_context IS NULL);
+FROM sched_first_runnable_state_on_thread
+JOIN thread_state USING (id);
+
 
 --
 -- Finds all sleep states including interruptible (S) and uninterruptible (D).
@@ -180,6 +155,7 @@ LEFT JOIN _thread_end_ts thread_end
   USING (utid);
 
 -- Mapping from running thread state to runnable
+-- TODO(zezeozue): Switch to use `sched_previous_runnable_on_thread`.
 CREATE PERFETTO TABLE _waker_map
 AS
 WITH x AS (
