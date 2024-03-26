@@ -30,6 +30,8 @@ source_set("engine") {
     "perfetto_sql_preprocessor.h",
     "runtime_table_function.cc",
     "runtime_table_function.h",
+    "value_table_module.cc",
+    "value_table_module.h",
   ]
   deps = [
     "../..:metatrace",
