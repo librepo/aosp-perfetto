@@ -39,6 +39,30 @@
       },
       "revId": "80ab68d9e882c4f8a04c9c0165f90646cb7a6a13",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891f50e4_56eabac0",
+        "filename": "protos/perfetto/trace/perfetto_trace.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 13774,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-03-26T20:07:18Z",
+      "side": 1,
+      "message": "I\u0027ve sent https://r.android.com/3014156 that should cover this case as well. I assume you don\u0027t mind :--). Thanks for bringing it up.",
+      "parentUuid": "acd570df_c3d8cd1d",
+      "range": {
+        "startLine": 13774,
+        "startChar": 45,
+        "endLine": 13774,
+        "endChar": 64
+      },
+      "revId": "80ab68d9e882c4f8a04c9c0165f90646cb7a6a13",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
