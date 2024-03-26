@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e48c7be7_803c0220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-03-26T09:30:48Z",
+      "side": 1,
+      "message": "Anna, would you please take a look at this CL?\n\nFor the context, this CL will be used in the subsequent CL for diff_tests that exercises the machine_id in trace packets.\n\nThanks.",
+      "revId": "16ccd5acd0b288a4044d9f3100be3d695a768fc8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
