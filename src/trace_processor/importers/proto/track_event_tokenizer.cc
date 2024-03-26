@@ -370,7 +370,8 @@ void TrackEventTokenizer::TokenizeTrackEventPacket(
     return;
   }
 
-  context_->sorter->PushTrackEventPacket(timestamp, std::move(data));
+  context_->sorter->PushTrackEventPacket(timestamp, std::move(data),
+                                         context_->machine_id);
 }
 
 template <typename T>
