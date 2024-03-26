@@ -59,13 +59,13 @@ CREATE PERFETTO MACRO graph_reachable_dfs(
 -- search of the graph.
 RETURNS TableOrSubquery AS
 (
-  WITH __temp_graph_table AS (SELECT * FROM $graph_table)
-  SELECT dt.node_id, dt.parent_node_id
-  FROM __intrinsic_dfs(
-    (SELECT RepeatedField(source_node_id) FROM __temp_graph_table),
-    (SELECT RepeatedField(dest_node_id) FROM __temp_graph_table),
-    $start_node_id
-  ) dt
+  SELECT c0 AS node_id, c1 AS parent_node_id
+  FROM __intrinsic_value_table((
+    SELECT __intrinsic_dfs(g.source_node_id, g.dest_node_id, $start_node_id)
+    FROM $graph_table g
+  ))
+  WHERE __intrinsic_value_table_bind(c0, 'node_id')
+    AND __intrinsic_value_table_bind(c1, 'parent_node_id')
 );
 
 -- Computes the next sibling node in a directed graph. The next node under a parent node
