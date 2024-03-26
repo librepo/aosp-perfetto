@@ -39,6 +39,30 @@
       },
       "revId": "21ce3eea37362f384ed7eb8781c5000296172415",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3206d139_f2720120",
+        "filename": "ui/src/controller/flamegraph_controller.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-03-26T14:33:51Z",
+      "side": 1,
+      "message": "We cannot feed the whole dominator tree query directly to this.cache.getTableName because the first line `INCLUDE PERFETTO MODULE memory.heap_graph_dominator_tree;` won\u0027t work in the cache query statement `create temp table if not exists ${tableName} as ${query}`.\n\nWe don\u0027t want to put the rest of the query in a big `WITH xxx AS ..., yyy as ... ... ` block to feed into this.cache.getTableName either, because for example we need `CREATE PERFETTO TABLE heap_graph_object_dominated AS ...  ORDER BY idom_id` so the recursive query below it has good performance.\n\nSo we might as well run the majority of the dominator tree query out side of this.cache.getTableName.\n\nI did move the cached select to be returned by the loadHeapGraphDominatorTreeQuery function as it improves the abstraction.",
+      "parentUuid": "075cca48_7baf808b",
+      "range": {
+        "startLine": 522,
+        "startChar": 1,
+        "endLine": 528,
+        "endChar": 8
+      },
+      "revId": "21ce3eea37362f384ed7eb8781c5000296172415",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
