@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_TYPES_TRACE_PROCESSOR_CONTEXT_H_
 
 #include <memory>
+#include <optional>
 #include <vector>
 
 #include "perfetto/trace_processor/basic_types.h"
@@ -25,6 +26,10 @@
 
 namespace perfetto {
 namespace trace_processor {
+
+// MachineId is an integral ID emitted from the tracing service for trace
+// packets from producers running in remote machines.
+using MachineId = uint32_t;
 
 enum TraceType {
   kUnknownTraceType,
@@ -171,6 +176,9 @@ class TraceProcessorContext {
   bool uuid_found_in_trace = false;
 
   TraceType trace_type = kUnknownTraceType;
+
+  // Support multi-machine tracing.
+  std::optional<MachineId> machine_id;
 };
 
 }  // namespace trace_processor

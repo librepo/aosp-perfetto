@@ -407,6 +407,7 @@ util::Status ProtoTraceReader::ParseClockSnapshot(ConstBytes blob,
         clock_timestamp.timestamp * clock_timestamp.clock.unit_multiplier_ns;
     row.clock_name = GetBuiltinClockNameOrNull(clock_timestamp.clock.id);
     row.snapshot_id = *snapshot_id;
+    row.machine = context_->machine_id;
 
     context_->storage->mutable_clock_snapshot_table()->Insert(row);
   }
