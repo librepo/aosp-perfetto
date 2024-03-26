@@ -30,6 +30,8 @@ import {Button} from '../widgets/button';
 import {Icon} from '../widgets/icon';
 import {Modal, ModalAttrs} from '../widgets/modal';
 import {Popup} from '../widgets/popup';
+import {EmptyState} from '../widgets/empty_state';
+import {Spinner} from '../widgets/spinner';
 
 import {Flamegraph, NodeRendering} from './flamegraph';
 import {globals} from './globals';
@@ -148,20 +150,28 @@ export class FlamegraphDetailsPanel implements m.ClassComponent {
             ]),
           ],
         ),
-        m(`canvas[ref=canvas]`, {
-          style: `height:${height}px; width:100%`,
-          onmousemove: (e: MouseEvent) => {
-            const {offsetX, offsetY} = e;
-            this.onMouseMove({x: offsetX, y: offsetY});
-          },
-          onmouseout: () => {
-            this.onMouseOut();
-          },
-          onclick: (e: MouseEvent) => {
-            const {offsetX, offsetY} = e;
-            this.onMouseClick({x: offsetX, y: offsetY});
-          },
-        }),
+        flamegraphDetails.graphStale
+          ? m(
+              EmptyState,
+              {
+                title: 'Computing graph...',
+              },
+              m(Spinner, {easing: true}),
+            )
+          : m(`canvas[ref=canvas]`, {
+              style: `height:${height}px; width:100%`,
+              onmousemove: (e: MouseEvent) => {
+                const {offsetX, offsetY} = e;
+                this.onMouseMove({x: offsetX, y: offsetY});
+              },
+              onmouseout: () => {
+                this.onMouseOut();
+              },
+              onclick: (e: MouseEvent) => {
+                const {offsetX, offsetY} = e;
+                this.onMouseClick({x: offsetX, y: offsetY});
+              },
+            }),
       );
     } else {
       return m(

@@ -291,6 +291,7 @@ export class FlamegraphController extends Controller<'main'> {
     this.flamegraphDetails.expandedCallsite = expandedCallsite;
     this.flamegraphDetails.viewingOption = viewingOption;
     this.flamegraphDetails.isInAreaSelection = isInAreaSelection;
+    this.flamegraphDetails.graphStale = false;
     this.checkCompletionAndPublishFlamegraph(this.flamegraphDetails);
   }
 
@@ -324,6 +325,10 @@ export class FlamegraphController extends Controller<'main'> {
       // Collecting data for drawing flamegraph for selected profile.
       // Data needs to be in following format:
       // id, name, parent_id, depth, total_size
+      publishFlamegraphDetails({
+        ...globals.flamegraphDetails,
+        graphStale: true,
+      });
       const tableName = await this.prepareViewsAndTables(
         start,
         end,
