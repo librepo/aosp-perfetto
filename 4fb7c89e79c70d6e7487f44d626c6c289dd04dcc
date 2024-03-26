@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "340bc262_a45e09d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-26T13:54:49Z",
+      "side": 1,
+      "message": "Are we going to have a \"machine\" table? Seems like something useful. If we do, we can make all the Uint32 -\u003e MachineTable::Id instead which would be cleaner.",
+      "revId": "4fb7c89e79c70d6e7487f44d626c6c289dd04dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
