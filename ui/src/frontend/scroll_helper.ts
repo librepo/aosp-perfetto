@@ -52,13 +52,12 @@ export function horizontalScrollToTs(ts: time) {
 //   to cover 1/5 of the viewport.
 // - Otherwise, preserve the zoom range.
 export function focusHorizontalRange(
-  start: time,
-  end: time,
+  timeSpan: HighPrecisionTimeSpan,
   viewPercentage?: number,
 ) {
   const visible = globals.timeline.visibleWindowTime;
   const trace = globals.stateTraceTime();
-  const select = HighPrecisionTimeSpan.fromTime(start, end);
+  const select = timeSpan;
 
   if (viewPercentage !== undefined) {
     if (viewPercentage <= 0.0 || viewPercentage > 1.0) {
@@ -169,5 +168,6 @@ export function reveal(
   openGroup = false,
 ) {
   verticalScrollToTrack(trackKey, openGroup);
-  focusHorizontalRange(start, end);
+  const timeSpan = HighPrecisionTimeSpan.fromTime(start, end);
+  focusHorizontalRange(timeSpan);
 }

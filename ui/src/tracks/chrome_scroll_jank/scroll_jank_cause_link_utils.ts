@@ -18,6 +18,7 @@ import {Icons} from '../../base/semantic_icons';
 import {duration, Time, time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {Actions} from '../../common/actions';
+import {HighPrecisionTimeSpan} from '../../common/high_precision_time';
 import {globals} from '../../frontend/globals';
 import {
   focusHorizontalRange,
@@ -206,7 +207,11 @@ export function getCauseLink(
         onclick: () => {
           verticalScrollToTrack(trackKeys[0], true);
           if (exists(ts) && exists(dur)) {
-            focusHorizontalRange(ts, Time.fromRaw(ts + dur), 0.3);
+            const timeSpan = HighPrecisionTimeSpan.fromTime(
+              ts,
+              Time.fromRaw(ts + dur),
+            );
+            focusHorizontalRange(timeSpan, 0.3);
             globals.timeline.selectArea(ts, Time.fromRaw(ts + dur), trackKeys);
 
             globals.dispatch(

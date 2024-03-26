@@ -14,6 +14,7 @@
 
 import {Actions} from '../common/actions';
 import {Area, getLegacySelection} from '../common/state';
+import {HighPrecisionTimeSpan} from '../common/high_precision_time';
 
 import {Flow, globals} from './globals';
 import {focusHorizontalRange, verticalScrollToTrack} from './scroll_helper';
@@ -127,7 +128,8 @@ export function findCurrentSelection() {
 
   const range = globals.findTimeRangeOfSelection();
   if (range.start !== -1n && range.end !== -1n) {
-    focusHorizontalRange(range.start, range.end);
+    const timeSpan = HighPrecisionTimeSpan.fromTime(range.start, range.end);
+    focusHorizontalRange(timeSpan);
   }
 
   if (selection.trackKey) {

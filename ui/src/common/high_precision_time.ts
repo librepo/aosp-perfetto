@@ -244,6 +244,13 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
     );
   }
 
+  static fromNanos(start: number, end: number): HighPrecisionTimeSpan {
+    return new HighPrecisionTimeSpan(
+      HighPrecisionTime.fromNanos(start),
+      HighPrecisionTime.fromNanos(end),
+    );
+  }
+
   get duration(): HighPrecisionTime {
     return this.end.sub(this.start);
   }

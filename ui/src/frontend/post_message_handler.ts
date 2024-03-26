@@ -15,6 +15,7 @@
 import m from 'mithril';
 
 import {Actions, PostedScrollToRange, PostedTrace} from '../common/actions';
+import {HighPrecisionTimeSpan} from '../common/high_precision_time';
 import {showModal} from '../widgets/modal';
 
 import {initCssConstants} from './css_constants';
@@ -258,11 +259,11 @@ async function scrollToTimeRange(
     }
     setTimeout(scrollToTimeRange, 200, postedScrollToRange, maxAttempts + 1);
   } else {
-    focusHorizontalRange(
+    const timeSpan = HighPrecisionTimeSpan.fromNanos(
       postedScrollToRange.timeStart,
       postedScrollToRange.timeEnd,
-      postedScrollToRange.viewPercentage,
     );
+    focusHorizontalRange(timeSpan, postedScrollToRange.viewPercentage);
   }
 }
 

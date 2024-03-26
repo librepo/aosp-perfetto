@@ -19,6 +19,7 @@ import {Icons} from '../../base/semantic_icons';
 import {duration, Time, time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {Actions} from '../../common/actions';
+import {HighPrecisionTimeSpan} from '../../common/high_precision_time';
 import {EngineProxy} from '../../trace_processor/engine';
 import {
   LONG,
@@ -229,10 +230,11 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
           verticalScrollToTrack(trackKey, true);
           // Clamp duration to 1 - i.e. for instant events
           const dur = BigintMath.max(1n, vnode.attrs.dur);
-          focusHorizontalRange(
+          const timeSpan = HighPrecisionTimeSpan.fromTime(
             vnode.attrs.ts,
             Time.fromRaw(vnode.attrs.ts + dur),
           );
+          focusHorizontalRange(timeSpan);
           globals.makeSelection(
             Actions.selectChromeSlice({
               id: vnode.attrs.id,
