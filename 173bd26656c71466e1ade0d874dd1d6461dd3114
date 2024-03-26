@@ -70,6 +70,24 @@
       "parentUuid": "40da85da_c93f8bbf",
       "revId": "173bd26656c71466e1ade0d874dd1d6461dd3114",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e07505c1_f23d7e62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-03-26T14:49:03Z",
+      "side": 1,
+      "message": "Seems that the opendir operation is failing on those devices for some reason. Permissions maybe? Not sure what the chrome testing infra allows / disallows. I guess as a first step we could log the errno to narrow down what the issue is? WDYT?",
+      "parentUuid": "d08f3271_4158aab7",
+      "revId": "173bd26656c71466e1ade0d874dd1d6461dd3114",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
