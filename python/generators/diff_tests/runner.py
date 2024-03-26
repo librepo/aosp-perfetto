@@ -28,7 +28,8 @@ from google.protobuf import text_format, message_factory, descriptor_pool
 from python.generators.diff_tests.testing import TestCase, TestType, BinaryProto
 from python.generators.diff_tests.utils import (
     ColorFormatter, create_message_factory, get_env, get_trace_descriptor_path,
-    read_all_tests, serialize_python_trace, serialize_textproto_trace)
+    read_all_tests, serialize_python_trace, serialize_textproto_trace,
+    modify_trace)
 
 ROOT_DIR = os.path.dirname(
     os.path.dirname(
@@ -328,7 +329,25 @@ class TestCaseRunner:
         trace_file.write(self.test.blueprint.trace.contents)
 
     if gen_trace_file:
+      if self.test.blueprint.trace_modifier is not None:
+        # Need to modify the input trace data: overwrite |gen_trace_file|.
+        modify_trace(self.trace_descriptor_path, extension_descriptor_paths,
+                     gen_trace_file.name, gen_trace_file.name,
+                     self.test.blueprint.trace_modifier)
       trace_path = os.path.realpath(gen_trace_file.name)
+    elif self.test.blueprint.trace_modifier is not None:
+      # gen_trace_file is None, but we need to modify the trace: need to
+      # create |gen_trace_file|.
+      gen_trace_file = tempfile.NamedTemporaryFile(delete=False)
+      if modify_trace(self.trace_descriptor_path, extension_descriptor_paths,
+                      self.test.trace_path, gen_trace_file.name,
+                      self.test.blueprint.trace_modifier):
+        # If the trace is decoded as binary proto, then use the modified
+        # |gen_trace_file| as the input.
+        trace_path = os.path.realpath(gen_trace_file.name)
+      else:
+        # Failed to decode: don't modify the input.
+        gen_trace_file = None
     else:
       trace_path = self.test.trace_path
 

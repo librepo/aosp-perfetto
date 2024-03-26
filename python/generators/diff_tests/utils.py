@@ -20,6 +20,7 @@ from typing import List
 import subprocess
 
 from google.protobuf import descriptor_pb2, message_factory, text_format
+from google.protobuf.message import DecodeError
 
 from python.generators.diff_tests import testing
 
@@ -147,6 +148,28 @@ def get_trace_descriptor_path(out_path: str, trace_descriptor: str):
     trace_descriptor_path = os.path.join(out_path, 'gcc_like_host', *path)
 
   return trace_descriptor_path
+
+
+def modify_trace(trace_descriptor_path, extension_descriptor_paths,
+                 in_trace_path, out_trace_path, modifier) -> bool:
+  trace_proto = create_message_factory([trace_descriptor_path] +
+                                       extension_descriptor_paths,
+                                       'perfetto.protos.Trace')()
+
+  with open(in_trace_path, "rb") as f:
+    try:
+      trace_proto.ParseFromString(f.read())
+    except DecodeError as e:
+      # Do not modify the trace data if it's not binary proto.
+      return False
+
+    # Modify the trace proto object with the provided modifier function.
+    modifier.inject(trace_proto)
+
+  with open(out_trace_path, "wb") as f:
+    f.write(trace_proto.SerializeToString())
+    f.flush()
+  return True
 
 
 def read_all_tests(name_filter: str, root_dir: str) -> List[testing.TestCase]:
