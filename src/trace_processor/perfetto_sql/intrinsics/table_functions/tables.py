@@ -201,6 +201,16 @@ DFS_WEIGHT_BOUNDED_TABLE = Table(
           flags=ColumnFlag.HIDDEN),
     ])
 
+STRUCTURAL_TREE_PARTITION_TABLE = Table(
+    python_module=__file__,
+    class_name="StructuralTreePartitionTable",
+    sql_name="__intrinsic_structural_tree_partition",
+    columns=[
+        C("node_id", CppUint32()),
+        C("parent_node_id", CppOptional(CppUint32())),
+        C("partition_key", CppUint32()),
+    ])
+
 # Keep this list sorted.
 ALL_TABLES = [
     ANCESTOR_SLICE_BY_STACK_TABLE,
@@ -217,5 +227,6 @@ ALL_TABLES = [
     EXPERIMENTAL_SCHED_UPID_TABLE,
     EXPERIMENTAL_SLICE_LAYOUT_TABLE,
     INTERVAL_INTERSECT_TABLE,
+    STRUCTURAL_TREE_PARTITION_TABLE,
     TABLE_INFO_TABLE,
 ]
