@@ -39,6 +39,30 @@
       },
       "revId": "87ddcee72b6d283dc2541244184fde4b2245eddb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "95ac7150_e9670da8",
+        "filename": "src/trace_processor/metrics/sql/android/android_oom_adjuster_unagg.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-03-26T20:07:25Z",
+      "side": 1,
+      "message": "We should also add metrics on how long the oom adjuster runs take. So\n\noom_adj_reason: min, max, avg, total dur",
+      "parentUuid": "5a212b92_ad456779",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 3
+      },
+      "revId": "87ddcee72b6d283dc2541244184fde4b2245eddb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
