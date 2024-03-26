@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c68dbf0_cf83a2da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-26T13:06:49Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "d599846dbc815fdf9070351f3b4ca7a1876d1a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a431246_f4f8d46f",
+        "filename": "ui/src/core/selection_manager.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-26T13:06:49Z",
+      "side": 1,
+      "message": "Nit: could use `assertUnreachable()` here.\n\n```suggestion\n          assertUnreachable(draft.selection);\n```",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 221,
+        "endChar": 64
+      },
+      "revId": "d599846dbc815fdf9070351f3b4ca7a1876d1a57",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
