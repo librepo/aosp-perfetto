@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0447b23d_211db8ef",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-27T14:15:39Z",
+      "side": 1,
+      "message": "This part is redundant :). Here and below.",
+      "range": {
+        "startLine": 32,
+        "startChar": 3,
+        "endLine": 32,
+        "endChar": 21
+      },
+      "revId": "b0d0d17eb7fe937300d42e87378628fa952c6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21ca02a9_d8d1b777",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-27T14:15:39Z",
+      "side": 1,
+      "message": "Maybe `ddr_rate` would be cleaner? Here and below",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 18
+      },
+      "revId": "b0d0d17eb7fe937300d42e87378628fa952c6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b45eca81_ee7f17df",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-27T14:15:39Z",
+      "side": 1,
+      "message": "Not needed as everything is by default in ns in perfetto.",
+      "range": {
+        "startLine": 107,
+        "startChar": 14,
+        "endLine": 107,
+        "endChar": 28
+      },
+      "revId": "b0d0d17eb7fe937300d42e87378628fa952c6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cca25d0d_1e6028a0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/device_name.sql",
+        "patchSetId": 12
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-27T14:15:39Z",
+      "side": 1,
+      "message": "Is this wattson specific? Maybe we can expose it outside of wattson?",
+      "range": {
+        "startLine": 17,
+        "startChar": 22,
+        "endLine": 17,
+        "endChar": 36
+      },
+      "revId": "b0d0d17eb7fe937300d42e87378628fa952c6b51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
