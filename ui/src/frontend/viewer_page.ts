@@ -40,6 +40,10 @@ import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel} from './track_panel';
 import {assertExists} from '../base/logging';
 import {getLegacySelection} from '../common/state';
+import {
+  FlowEventsRenderer,
+  FlowEventsRendererArgs,
+} from './flow_events_renderer';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -93,21 +97,21 @@ class TraceViewer implements m.ClassComponent {
 
   oncreate(vnode: m.CVnodeDOM) {
     const timeline = globals.timeline;
-    const updateDimensions = () => {
-      const rect = vnode.dom.getBoundingClientRect();
-      timeline.updateLocalLimits(
-        0,
-        rect.width - TRACK_SHELL_WIDTH - getScrollbarWidth(),
-      );
-    };
+    // const updateDimensions = () => {
+    //   const rect = vnode.dom.getBoundingClientRect();
+    //   timeline.updateLocalLimits(
+    //     0,
+    //     rect.width - TRACK_SHELL_WIDTH,
+    //   );
+    // };
 
-    updateDimensions();
+    // updateDimensions();
 
-    // TODO: Do resize handling better.
-    this.onResize = () => {
-      updateDimensions();
-      raf.scheduleFullRedraw();
-    };
+    // // TODO: Do resize handling better.
+    // this.onResize = () => {
+    //   updateDimensions();
+    //   raf.scheduleFullRedraw();
+    // };
 
     // Once ResizeObservers are out, we can stop accessing the window here.
     window.addEventListener('resize', this.onResize);
@@ -233,17 +237,79 @@ class TraceViewer implements m.ClassComponent {
   }
 
   view() {
-    const scrollingPanels: PanelOrGroup[] = globals.state.scrollingTracks.map(
-      (key) => {
+    const result = m(
+      '.page.viewer-page',
+      m(
+        '.pan-and-zoom-content',
+        {
+          ref: this.PAN_ZOOM_CONTENT_REF,
+          onclick: () => {
+            // We don't want to deselect when panning/drag selecting.
+            if (this.keepCurrentSelection) {
+              this.keepCurrentSelection = false;
+              return;
+            }
+            globals.makeSelection(Actions.deselect({}));
+          },
+        },
+        this.renderHeader(),
+        globals.state.pinnedTracks.length > 0 && this.renderPinnedTracks(),
+        this.renderScrollingTracks(),
+      ),
+      m(TabPanel),
+    );
+
+    globals.trackManager.flushOldTracks();
+    return result;
+  }
+
+  private renderHeader(): m.Children {
+    const panels = [
+      this.timeAxisPanel,
+      this.timeSelectionPanel,
+      this.notesPanel,
+      this.tickmarkPanel,
+    ];
+
+    if (OVERVIEW_PANEL_FLAG.get()) {
+      panels.unshift(this.overviewTimelinePanel);
+    }
+
+    return m(PanelContainer, {
+      className: 'header-panel-container',
+      style: {
+        paddingRight: `${getScrollbarWidth()}px`,
+      },
+      panels,
+    });
+  }
+
+  private renderPinnedTracks(): m.Children {
+    return m(PanelContainer, {
+      className: 'pinned-panel-container',
+      panels: globals.state.pinnedTracks.map((key) => {
         const trackBundle = this.resolveTrack(key);
         return new TrackPanel({
           trackKey: key,
           title: trackBundle.title,
           tags: trackBundle.tags,
           trackFSM: trackBundle.trackFSM,
+          revealOnCreate: true,
         });
-      },
-    );
+      }),
+    });
+  }
+
+  private renderScrollingTracks(): m.Children {
+    const panels: PanelOrGroup[] = globals.state.scrollingTracks.map((key) => {
+      const trackBundle = this.resolveTrack(key);
+      return new TrackPanel({
+        trackKey: key,
+        title: trackBundle.title,
+        tags: trackBundle.tags,
+        trackFSM: trackBundle.trackFSM,
+      });
+    });
 
     for (const group of Object.values(globals.state.trackGroups)) {
       const key = group.tracks[0];
@@ -275,7 +341,7 @@ class TraceViewer implements m.ClassComponent {
         }
       }
 
-      scrollingPanels.push({
+      panels.push({
         kind: 'group',
         collapsed: group.collapsed,
         childTracks,
@@ -284,65 +350,25 @@ class TraceViewer implements m.ClassComponent {
       });
     }
 
-    const overviewPanel = [];
-    if (OVERVIEW_PANEL_FLAG.get()) {
-      overviewPanel.push(this.overviewTimelinePanel);
-    }
-
-    const result = m(
-      '.page.viewer-page',
-      m(
-        '.pan-and-zoom-content',
-        {
-          ref: this.PAN_ZOOM_CONTENT_REF,
-          onclick: () => {
-            // We don't want to deselect when panning/drag selecting.
-            if (this.keepCurrentSelection) {
-              this.keepCurrentSelection = false;
-              return;
-            }
-            globals.makeSelection(Actions.deselect({}));
-          },
-        },
-        m(PanelContainer, {
-          className: 'header-panel-container',
-          doesScroll: false,
-          panels: [
-            ...overviewPanel,
-            this.timeAxisPanel,
-            this.timeSelectionPanel,
-            this.notesPanel,
-            this.tickmarkPanel,
-          ],
-          kind: 'OVERVIEW',
-        }),
-        m(PanelContainer, {
-          className: 'pinned-panel-container',
-          doesScroll: true,
-          panels: globals.state.pinnedTracks.map((key) => {
-            const trackBundle = this.resolveTrack(key);
-            return new TrackPanel({
-              trackKey: key,
-              title: trackBundle.title,
-              tags: trackBundle.tags,
-              trackFSM: trackBundle.trackFSM,
-              revealOnCreate: true,
-            });
-          }),
-          kind: 'TRACKS',
-        }),
-        m(PanelContainer, {
-          className: 'scrolling-panel-container',
-          doesScroll: true,
-          panels: scrollingPanels,
-          kind: 'TRACKS',
-        }),
-      ),
-      this.renderTabPanel(),
-    );
-
-    globals.trackManager.flushOldTracks();
-    return result;
+    return m(PanelContainer, {
+      className: 'scrolling-panel-container',
+      panels,
+      onContentResized: (width) => {
+        globals.timeline.updateTimelineWidth(0, width - TRACK_SHELL_WIDTH);
+      },
+      renderCanvasTopLayer: (ctx, size, panelInfos) => {
+        const args = new FlowEventsRendererArgs(size.width, size.height);
+        for (const panel of panelInfos) {
+          args.registerTrack(
+            panel.panel as TrackPanel,
+            panel.top,
+            panel.height,
+          );
+        }
+        const renderer = new FlowEventsRenderer(args);
+        renderer.render(ctx);
+      },
+    });
   }
 
   // Resolve a track and its metadata through the track cache
@@ -362,10 +388,6 @@ class TraceViewer implements m.ClassComponent {
       labels,
       trackIds,
     };
-  }
-
-  private renderTabPanel() {
-    return m(TabPanel);
   }
 }
 

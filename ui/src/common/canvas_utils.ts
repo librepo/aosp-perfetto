@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {assertUnreachable} from '../base/logging';
 import {isString} from '../base/object_utils';
 import {globals} from '../frontend/globals';
 
@@ -194,4 +195,155 @@ export function canvasClip(
   ctx.beginPath();
   ctx.rect(x, y, w, h);
   ctx.clip();
+}
+
+export enum ArrowCap {
+  None,
+  Circle,
+  Arrow,
+}
+
+export enum Ordinal {
+  West,
+  East,
+  North,
+  South,
+}
+
+export interface ArrowOpts {
+  startCap: ArrowCap;
+  startDir: Ordinal;
+  endCap: ArrowCap;
+  endDir: Ordinal;
+  bezierOffset: number;
+}
+
+export interface Vector2D {
+  x: number;
+  y: number;
+}
+
+export function drawBezierArrow(
+  ctx: CanvasRenderingContext2D,
+  startX: number,
+  startY: number,
+  endX: number,
+  endY: number,
+  opts: Partial<ArrowOpts> = {},
+): void {
+  const {
+    bezierOffset = 30, // TODO(stevegolton): Work this out automatically?
+    startCap = ArrowCap.None,
+    startDir = Ordinal.East,
+    endCap = ArrowCap.None,
+    endDir = Ordinal.West,
+  } = opts;
+
+  const startVec = getUnitVec(startDir);
+  const endVec = getUnitVec(endDir);
+
+  const newStart = drawLineCap(ctx, startX, startY, startCap, startDir);
+  const newEnd = drawLineCap(ctx, endX, endY, endCap, endDir);
+
+  const cp1 = newStart.sub(startVec.scale(bezierOffset));
+  const cp2 = newEnd.sub(endVec.scale(bezierOffset));
+
+  ctx.beginPath();
+  ctx.moveTo(newStart.x, newStart.y);
+  ctx.bezierCurveTo(cp1.x, cp1.y, cp2.x, cp2.y, newEnd.x, newEnd.y);
+  ctx.stroke();
+}
+
+function drawLineCap(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  cap: ArrowCap,
+  dir: Ordinal,
+): Vector2DImpl {
+  switch (cap) {
+    case ArrowCap.Arrow:
+      return drawLineCapArrow(ctx, x, y, dir);
+    case ArrowCap.Circle:
+      drawLineCapCircle(ctx, x, y);
+      break;
+    case ArrowCap.None:
+      break;
+    default:
+      assertUnreachable(cap);
+  }
+
+  return new Vector2DImpl(x, y);
+}
+
+// Returns a unit vector pointing in a given ordinal direction
+function getUnitVec(dir: Ordinal): Vector2DImpl {
+  switch (dir) {
+    case Ordinal.West:
+      return new Vector2DImpl(-1, 0);
+    case Ordinal.East:
+      return new Vector2DImpl(1, 0);
+    case Ordinal.North:
+      return new Vector2DImpl(0, -1);
+    case Ordinal.South:
+      return new Vector2DImpl(0, 1);
+    default:
+      assertUnreachable(dir);
+  }
+}
+
+class Vector2DImpl implements Vector2D {
+  readonly x: number;
+  readonly y: number;
+
+  constructor(x: number, y: number) {
+    this.x = x;
+    this.y = y;
+  }
+
+  add(other: Vector2D): Vector2DImpl {
+    return new Vector2DImpl(this.x + other.x, this.y + other.y);
+  }
+
+  sub(other: Vector2D): Vector2DImpl {
+    return new Vector2DImpl(this.x - other.x, this.y - other.y);
+  }
+
+  scale(scalar: number): Vector2DImpl {
+    return new Vector2DImpl(this.x * scalar, this.y * scalar);
+  }
+}
+
+function drawLineCapArrow(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  direction: Ordinal,
+): Vector2DImpl {
+  const SIZE = 5;
+  const unitVec = getUnitVec(direction);
+  const offset = unitVec.scale(SIZE);
+
+  ctx.beginPath();
+  ctx.moveTo(x, y);
+  ctx.lineTo(x - offset.x - offset.y, y + offset.x - offset.y);
+  ctx.lineTo(x - offset.x + offset.y, y - offset.x - offset.y);
+  ctx.closePath();
+  ctx.fill();
+
+  // Return the location of the back of the arrow - ie. where we should attach
+  // our line.
+  return new Vector2DImpl(x, y).sub(offset);
+}
+
+function drawLineCapCircle(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+): void {
+  const CIRCLE_RADIUS = 3;
+  ctx.beginPath();
+  ctx.arc(x, y, CIRCLE_RADIUS, 0, 2 * Math.PI);
+  ctx.closePath();
+  ctx.fill();
 }

@@ -23,6 +23,7 @@ import {
   RunningStatistics,
   runningStatStr,
 } from './perf';
+import {Disposable, DisposableCallback} from '../base/disposable';
 
 function statTableHeader() {
   return m(
@@ -84,11 +85,14 @@ export class RafScheduler implements PerfStatsSource {
     this.actionCallbacks.delete(cb);
   }
 
-  addRedrawCallback(cb: RedrawCallback) {
+  addRedrawCallback(cb: RedrawCallback): Disposable {
     this.canvasRedrawCallbacks.add(cb);
+    return new DisposableCallback(() => {
+      this.removeRedrawCallback(cb);
+    });
   }
 
-  removeRedrawCallback(cb: RedrawCallback) {
+  removeRedrawCallback(cb: RedrawCallback): void {
     this.canvasRedrawCallbacks.delete(cb);
   }
 

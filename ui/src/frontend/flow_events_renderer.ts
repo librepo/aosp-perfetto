@@ -14,17 +14,15 @@
 
 import {time} from '../base/time';
 import {exists} from '../base/utils';
+import {ArrowCap, Ordinal, drawBezierArrow} from '../common/canvas_utils';
 import {TrackState} from '../common/state';
 import {SliceRect} from '../public';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {ALL_CATEGORIES, getFlowCategories} from './flow_events_panel';
 import {Flow, FlowPoint, globals} from './globals';
-import {Panel} from './panel_container';
 
 const TRACK_GROUP_CONNECTION_OFFSET = 5;
-const TRIANGLE_SIZE = 5;
-const CIRCLE_RADIUS = 3;
 const BEZIER_OFFSET = 30;
 
 const CONNECTED_FLOW_HUE = 10;
@@ -37,16 +35,21 @@ const HIGHLIGHTED_FLOW_INTENSITY = 45;
 const FOCUSED_FLOW_INTENSITY = 55;
 const DEFAULT_FLOW_INTENSITY = 70;
 
-type LineDirection = 'LEFT' | 'RIGHT' | 'UP' | 'DOWN';
 type ConnectionType = 'TRACK' | 'TRACK_GROUP';
 
+interface TrackPanel {
+  getSliceRect?(tStart: time, tDur: time, depth: number): SliceRect | undefined;
+  trackKey?: string;
+  trackGroupId?: string;
+}
+
 interface TrackPanelInfo {
-  panel: Panel;
+  panel: TrackPanel;
   yStart: number;
 }
 
 interface TrackGroupPanelInfo {
-  panel: Panel;
+  panel: TrackPanel;
   yStart: number;
   height: number;
 }
@@ -65,15 +68,15 @@ export class FlowEventsRendererArgs {
     this.groupIdToTrackGroupPanel = new Map<string, TrackGroupPanelInfo>();
   }
 
-  registerPanel(panel: Panel, yStart: number, height: number) {
+  registerTrack(panel: TrackPanel, yStart: number, height: number) {
     if (exists(panel.trackKey)) {
       const track = globals.state.tracks[panel.trackKey];
       for (const trackId of getTrackIds(track)) {
-        this.trackIdToTrackPanel.set(trackId, {panel, yStart});
+        this.trackIdToTrackPanel.set(trackId, {panel: panel, yStart});
       }
     } else if (exists(panel.trackGroupId)) {
       this.groupIdToTrackGroupPanel.set(panel.trackGroupId, {
-        panel,
+        panel: panel,
         yStart,
         height,
       });
@@ -82,20 +85,19 @@ export class FlowEventsRendererArgs {
 }
 
 export class FlowEventsRenderer {
+  constructor(private readonly args: FlowEventsRendererArgs) {}
+
   private getTrackGroupIdByTrackId(trackId: number): string | undefined {
     const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
     return trackKey ? globals.state.tracks[trackKey].trackGroup : undefined;
   }
 
-  private getTrackGroupYCoordinate(
-    args: FlowEventsRendererArgs,
-    trackId: number,
-  ): number | undefined {
+  private getTrackGroupYCoordinate(trackId: number): number | undefined {
     const trackGroupId = this.getTrackGroupIdByTrackId(trackId);
     if (!trackGroupId) {
       return undefined;
     }
-    const trackGroupInfo = args.groupIdToTrackGroupPanel.get(trackGroupId);
+    const trackGroupInfo = this.args.groupIdToTrackGroupPanel.get(trackGroupId);
     if (!trackGroupInfo) {
       return undefined;
     }
@@ -106,32 +108,26 @@ export class FlowEventsRenderer {
     );
   }
 
-  private getTrackYCoordinate(
-    args: FlowEventsRendererArgs,
-    trackId: number,
-  ): number | undefined {
-    return args.trackIdToTrackPanel.get(trackId)?.yStart;
+  private getTrackYCoordinate(trackId: number): number | undefined {
+    return this.args.trackIdToTrackPanel.get(trackId)?.yStart;
   }
 
   private getYConnection(
-    args: FlowEventsRendererArgs,
     trackId: number,
     rect?: SliceRect,
   ): {y: number; connection: ConnectionType} | undefined {
     if (!rect) {
-      const y = this.getTrackGroupYCoordinate(args, trackId);
+      const y = this.getTrackGroupYCoordinate(trackId);
       if (y === undefined) {
         return undefined;
       }
       return {y, connection: 'TRACK_GROUP'};
     }
     const y =
-      (this.getTrackYCoordinate(args, trackId) ?? 0) +
-      rect.top +
-      rect.height * 0.5;
+      (this.getTrackYCoordinate(trackId) ?? 0) + rect.top + rect.height * 0.5;
 
     return {
-      y: Math.min(Math.max(0, y), args.canvasHeight),
+      y: Math.min(Math.max(0, y), this.args.canvasHeight),
       connection: 'TRACK',
     };
   }
@@ -140,11 +136,8 @@ export class FlowEventsRenderer {
     return globals.timeline.visibleTimeScale.timeToPx(ts);
   }
 
-  private getSliceRect(
-    args: FlowEventsRendererArgs,
-    point: FlowPoint,
-  ): SliceRect | undefined {
-    const trackPanel = args.trackIdToTrackPanel.get(point.trackId)?.panel;
+  private getSliceRect(point: FlowPoint): SliceRect | undefined {
+    const trackPanel = this.args.trackIdToTrackPanel.get(point.trackId)?.panel;
     if (!trackPanel) {
       return undefined;
     }
@@ -155,14 +148,19 @@ export class FlowEventsRenderer {
     );
   }
 
-  render(ctx: CanvasRenderingContext2D, args: FlowEventsRendererArgs) {
+  render(ctx: CanvasRenderingContext2D) {
     ctx.save();
     ctx.translate(TRACK_SHELL_WIDTH, 0);
-    ctx.rect(0, 0, args.canvasWidth - TRACK_SHELL_WIDTH, args.canvasHeight);
+    ctx.rect(
+      0,
+      0,
+      this.args.canvasWidth - TRACK_SHELL_WIDTH,
+      this.args.canvasHeight,
+    );
     ctx.clip();
 
     globals.connectedFlows.forEach((flow) => {
-      this.drawFlow(ctx, args, flow, CONNECTED_FLOW_HUE);
+      this.drawFlow(ctx, flow, CONNECTED_FLOW_HUE);
     });
 
     globals.selectedFlows.forEach((flow) => {
@@ -172,7 +170,7 @@ export class FlowEventsRenderer {
           globals.visibleFlowCategories.get(cat) ||
           globals.visibleFlowCategories.get(ALL_CATEGORIES)
         ) {
-          this.drawFlow(ctx, args, flow, SELECTED_FLOW_HUE);
+          this.drawFlow(ctx, flow, SELECTED_FLOW_HUE);
           break;
         }
       }
@@ -181,37 +179,29 @@ export class FlowEventsRenderer {
     ctx.restore();
   }
 
-  private drawFlow(
-    ctx: CanvasRenderingContext2D,
-    args: FlowEventsRendererArgs,
-    flow: Flow,
-    hue: number,
-  ) {
-    const beginSliceRect = this.getSliceRect(args, flow.begin);
-    const endSliceRect = this.getSliceRect(args, flow.end);
+  private drawFlow(ctx: CanvasRenderingContext2D, flow: Flow, hue: number) {
+    const beginSliceRect = this.getSliceRect(flow.begin);
+    const endSliceRect = this.getSliceRect(flow.end);
 
     const beginYConnection = this.getYConnection(
-      args,
       flow.begin.trackId,
       beginSliceRect,
     );
-    const endYConnection = this.getYConnection(
-      args,
-      flow.end.trackId,
-      endSliceRect,
-    );
+    const endYConnection = this.getYConnection(flow.end.trackId, endSliceRect);
 
     if (!beginYConnection || !endYConnection) {
       return;
     }
 
-    let beginDir: LineDirection = 'LEFT';
-    let endDir: LineDirection = 'RIGHT';
+    let beginDir = Ordinal.West;
+    let endDir = Ordinal.East;
     if (beginYConnection.connection === 'TRACK_GROUP') {
-      beginDir = beginYConnection.y > endYConnection.y ? 'DOWN' : 'UP';
+      beginDir =
+        beginYConnection.y > endYConnection.y ? Ordinal.South : Ordinal.North;
     }
     if (endYConnection.connection === 'TRACK_GROUP') {
-      endDir = endYConnection.y > beginYConnection.y ? 'DOWN' : 'UP';
+      endDir =
+        endYConnection.y > beginYConnection.y ? Ordinal.South : Ordinal.North;
     }
 
     const begin = {
@@ -248,106 +238,40 @@ export class FlowEventsRenderer {
     if (highlighted) {
       intensity = HIGHLIGHTED_FLOW_INTENSITY;
     }
-    this.drawFlowArrow(ctx, begin, end, hue, intensity, width);
-  }
 
-  private getDeltaX(dir: LineDirection, offset: number): number {
-    switch (dir) {
-      case 'LEFT':
-        return -offset;
-      case 'RIGHT':
-        return offset;
-      case 'UP':
-        return 0;
-      case 'DOWN':
-        return 0;
-      default:
-        return 0;
-    }
-  }
+    const endCap = this.getEndCapStyle(end.dir, begin.x, end.x);
+    const startCap = this.getStartCapStyle(begin.dir);
 
-  private getDeltaY(dir: LineDirection, offset: number): number {
-    switch (dir) {
-      case 'LEFT':
-        return 0;
-      case 'RIGHT':
-        return 0;
-      case 'UP':
-        return -offset;
-      case 'DOWN':
-        return offset;
-      default:
-        return 0;
-    }
-  }
-
-  private drawFlowArrow(
-    ctx: CanvasRenderingContext2D,
-    begin: {x: number; y: number; dir: LineDirection},
-    end: {x: number; y: number; dir: LineDirection},
-    hue: number,
-    intensity: number,
-    width: number,
-  ) {
-    const hasArrowHead = Math.abs(begin.x - end.x) > 3 * TRIANGLE_SIZE;
-    const END_OFFSET =
-      (end.dir === 'RIGHT' || end.dir === 'LEFT') && hasArrowHead
-        ? TRIANGLE_SIZE
-        : 0;
     const color = `hsl(${hue}, 50%, ${intensity}%)`;
-    // draw curved line from begin to end (bezier curve)
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
-    ctx.beginPath();
-    ctx.moveTo(begin.x, begin.y);
-    ctx.bezierCurveTo(
-      begin.x - this.getDeltaX(begin.dir, BEZIER_OFFSET),
-      begin.y - this.getDeltaY(begin.dir, BEZIER_OFFSET),
-      end.x - this.getDeltaX(end.dir, BEZIER_OFFSET + END_OFFSET),
-      end.y - this.getDeltaY(end.dir, BEZIER_OFFSET + END_OFFSET),
-      end.x - this.getDeltaX(end.dir, END_OFFSET),
-      end.y - this.getDeltaY(end.dir, END_OFFSET),
-    );
-    ctx.stroke();
+    ctx.fillStyle = color;
 
-    // TODO (andrewbb): probably we should add a parameter 'MarkerType' to be
-    // able to choose what marker we want to draw _before_ the function call.
-    // e.g. triangle, circle, square?
-    if (begin.dir !== 'RIGHT' && begin.dir !== 'LEFT') {
-      // draw a circle if we the line has a vertical connection
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(begin.x, begin.y, 3, 0, 2 * Math.PI);
-      ctx.closePath();
-      ctx.fill();
-    }
+    drawBezierArrow(ctx, begin.x, begin.y, end.x, end.y, {
+      bezierOffset: BEZIER_OFFSET,
+      startDir: begin.dir,
+      endDir: end.dir,
+      endCap: endCap,
+      startCap: startCap,
+    });
+  }
 
-    if (end.dir !== 'RIGHT' && end.dir !== 'LEFT') {
-      // draw a circle if we the line has a vertical connection
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(end.x, end.y, CIRCLE_RADIUS, 0, 2 * Math.PI);
-      ctx.closePath();
-      ctx.fill();
-    } else if (hasArrowHead) {
-      this.drawArrowHead(end, ctx, color);
+  private getEndCapStyle(dir: Ordinal, startX: number, endX: number): ArrowCap {
+    const roomForArrowHead = Math.abs(startX - endX) > 15;
+    if (dir === Ordinal.North || dir === Ordinal.South) {
+      return ArrowCap.Circle;
+    } else if (roomForArrowHead) {
+      return ArrowCap.Arrow;
+    } else {
+      return ArrowCap.None;
     }
   }
 
-  private drawArrowHead(
-    end: {x: number; y: number; dir: LineDirection},
-    ctx: CanvasRenderingContext2D,
-    color: string,
-  ) {
-    const dx = this.getDeltaX(end.dir, TRIANGLE_SIZE);
-    const dy = this.getDeltaY(end.dir, TRIANGLE_SIZE);
-    // draw small triangle
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.moveTo(end.x, end.y);
-    ctx.lineTo(end.x - dx - dy, end.y + dx - dy);
-    ctx.lineTo(end.x - dx + dy, end.y - dx - dy);
-    ctx.closePath();
-    ctx.fill();
+  private getStartCapStyle(dir: Ordinal): ArrowCap {
+    if (dir === Ordinal.North || dir === Ordinal.South) {
+      return ArrowCap.Circle;
+    } else {
+      return ArrowCap.None;
+    }
   }
 }

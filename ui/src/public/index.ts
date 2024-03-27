@@ -201,7 +201,15 @@ export interface Track {
    */
   onDestroy?(): Promise<void> | void;
 
+  /**
+   * Render the track content to the canvas. It is expected that the canvas
+   * starts at 0, 0 and extends to |size|.
+   *
+   * @param ctx Canvas context to use for drawing.
+   * @param size Size of the canvas area we should draw to.
+   */
   render(ctx: CanvasRenderingContext2D, size: PanelSize): void;
+
   onFullRedraw?(): void;
   getSliceRect?(tStart: time, tEnd: time, depth: number): SliceRect | undefined;
   getHeight(): number;

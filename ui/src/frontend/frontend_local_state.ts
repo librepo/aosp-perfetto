@@ -266,11 +266,16 @@ export class Timeline {
 
   // Whenever start/end px of the timeScale is changed, update
   // the resolution.
-  updateLocalLimits(pxStart: number, pxEnd: number) {
+  updateTimelineWidth(pxStart: number, pxEnd: number) {
     // Numbers received here can be negative or equal, but we should fix that
     // before updating the timescale.
     pxStart = Math.max(0, pxStart);
     pxEnd = Math.max(0, pxEnd);
+
+    if (pxStart === this._windowSpan.start && pxEnd === this._windowSpan.end) {
+      return;
+    }
+
     if (pxStart === pxEnd) pxEnd = pxStart + 1;
     this._timeScale = this.visibleWindow.createTimeScale(pxStart, pxEnd);
     this._windowSpan = new PxSpan(pxStart, pxEnd);

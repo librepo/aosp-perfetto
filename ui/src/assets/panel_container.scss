@@ -29,12 +29,12 @@
     // repositioned, we need the canvas to be in a div with overflow hidden and
     // height equalling the total height of the content to prevent scrolling
     // height from growing.
-    .pf-scroll-limiter {
+    .pf-virtual-canvas-overlay {
       position: absolute;
       top: 0;
       left: 0;
       bottom: 0;
-      overflow: hidden;
+      right: 0;
 
       // Make this overlay invisible to pointer events.
       pointer-events: none;
