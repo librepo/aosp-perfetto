@@ -38,6 +38,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9288e803_d2465b3a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-03-27T15:43:49Z",
+      "side": 1,
+      "message": "This seems to be crashing for me with the following repro steps:\n- Open a Chrome example trace\n- Select a random subset of the trace\n- Pivot table will show — go to \"ThreadControllerImpl::RunTask\" row and press the arrow to go to the table view\n- Click \"show debug track\" button\n- Select pivot by \"thread_name\"\n- Crash:\n\n\n```\nUI: https://storage.googleapis.com/v43.2-4e464c63d\n\nUncaught Error: Traceback (most recent call last):\n  File \"stdin\" line 20 col 6\n         where thread_name \u003d \u0027CrBrowserMain\u0027\n         ^\nnear \"where\": syntax error\n - WasmEngineProxy.query (/perfetto-ci-artifacts/20240320201554--cls-3008523-2--ui-clang-x86_64-release/uifrontend_bundle.js:328475:14)\n - async EngineProxy.query (/perfetto-ci-artifacts/20240320201554--cls-3008523-2--ui-clang-x86_64-release/uifrontend_bundle.js:328605:17)\n - async DebugTrackV2.createTrackTable (/perfetto-ci-artifacts/20240320201554--cls-3008523-2--ui-clang-x86_64-release/uifrontend_bundle.js:431920:10)\n - async DebugTrackV2.getSqlDataSource (/perfetto-ci-artifacts/20240320201554--cls-3008523-2--ui-clang-x86_64-release/uifrontend_bundle.js:431885:10)\n - async DebugTrackV2.onInit (/perfetto-ci-artifacts/20240320201554--cls-3008523-2--ui-clang-x86_64-release/uifrontend_bundle.js:346208:25)\n - async DebugTrackV2.onCreate (/perfetto-ci-artifacts/20240320201554--cls-3008523-2--ui-clang-x86_64-release/uifrontend_bundle.js:345237:28)\n\nTrace: https://storage.googleapis.com/perfetto-misc/chrome_example_wikipedia.perfetto_trace.gz\nUA: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/123.0.0.0 Safari/537.36\nReferrer: \n```   \n\n(also @hjd@google.com @stevegolton@google.com: we don\u0027t seem to include the entire query when re-raising the exception from the track, which is inconvenient as you can\u0027t see the entire query and re-run it)",
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61e629b9_b0df1705",
         "filename": "ui/src/frontend/debug_tracks.ts",
         "patchSetId": 2
