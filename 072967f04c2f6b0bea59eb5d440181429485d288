@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13f2e295_d9bfdd99",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-27T13:28:02Z",
+      "side": 1,
+      "message": "If the trace is inlined this should be done manually",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 63
+      },
+      "revId": "072967f04c2f6b0bea59eb5d440181429485d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be0de85d_2598066f",
+        "filename": "test/trace_processor/diff_tests/parser/graphics/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-27T13:28:02Z",
+      "side": 1,
+      "message": "If the file doesn\u0027t have to be edited the functionality is not properly tested. Also, try to inline the out if possible (maybe limit 10?)",
+      "range": {
+        "startLine": 314,
+        "startChar": 18,
+        "endLine": 314,
+        "endChar": 39
+      },
+      "revId": "072967f04c2f6b0bea59eb5d440181429485d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d6b20de_1a6612ec",
+        "filename": "test/trace_processor/diff_tests/parser/parsing/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1386,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-03-27T13:28:02Z",
+      "side": 1,
+      "message": "If this change doesn\u0027t change the outcome then how is it tested? Here and everywhere where it happens.",
+      "range": {
+        "startLine": 1386,
+        "startChar": 0,
+        "endLine": 1386,
+        "endChar": 58
+      },
+      "revId": "072967f04c2f6b0bea59eb5d440181429485d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
