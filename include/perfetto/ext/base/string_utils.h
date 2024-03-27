@@ -133,7 +133,7 @@ std::string ReplaceAll(std::string str,
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 bool WideToUTF8(const std::wstring& source, std::string& output);
 bool UTF8ToWide(const std::string& source, std::wstring& output);
-#endif // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 // A BSD-style strlcpy without the return value.
 // Copies at most |dst_size|-1 characters. Unlike strncpy, it always \0
@@ -202,19 +202,23 @@ std::optional<LineWithOffset> FindLineWithOffset(base::StringView str,
 //   by fearing unknown snprintf failure modes).
 // - Makes the code more robust in case of snprintf truncations (len() and
 //  string_view() will return the truncated length, unlike snprintf).
-template <size_t N>
-class StackString {
+//
+// Implementation-wise this is split into a typed-erased class and a minimal
+// templated wrapper. The reason for this is that chaining vararg functions
+// via va_list is quite-expensive in terms of binary size emitted.
+
+#if defined(__clang_major__) && __clang_major__ >= 16
+#define STACK_STRING_FMT(x, y) PERFETTO_PRINTF_FORMAT(x, y)
+#else
+// GCC and clang <16 dont support attribute(format) on template args.
+// Only check the format string, not the args.
+#define STACK_STRING_FMT(x, y) PERFETTO_PRINTF_FORMAT(x, 0)
+#endif
+
+class StackStringBase {
  public:
-  explicit PERFETTO_PRINTF_FORMAT(/* 1=this */ 2, 3)
-      StackString(const char* fmt, ...) {
-    buf_[0] = '\0';
-    va_list args;
-    va_start(args, fmt);
-    int res = vsnprintf(buf_, sizeof(buf_), fmt, args);
-    va_end(args);
-    buf_[sizeof(buf_) - 1] = '\0';
-    len_ = res < 0 ? 0 : std::min(static_cast<size_t>(res), sizeof(buf_) - 1);
-  }
+  StackStringBase(char* buf, size_t buf_size, const char* fmt, ...)
+      STACK_STRING_FMT(/* 1=this */ 4, 5);
 
   StringView string_view() const { return StringView(buf_, len_); }
   std::string ToStdString() const { return std::string(buf_, len_); }
@@ -222,9 +226,30 @@ class StackString {
   size_t len() const { return len_; }
   char* mutable_data() { return buf_; }
 
- private:
-  char buf_[N];
+ protected:
   size_t len_ = 0;  // Does not include the \0.
+  char* buf_ = nullptr;
+};
+
+template <size_t N>
+class StackString : public StackStringBase {
+ public:
+  template <typename... Params>
+#if PERFETTO_BUILDFLAG(PERFETTO_COMPILER_CLANG)
+#pragma clang diagnostic push
+// It is fine to ignore -Wgcc-compat because we deal with it above when defining
+// STACK_STRING_FMT only for clang.
+#pragma clang diagnostic ignored "-Wgcc-compat"
+#endif
+  explicit StackString(const char* fmt, Params&&... args) STACK_STRING_FMT(2, 3)
+#if PERFETTO_BUILDFLAG(PERFETTO_COMPILER_CLANG)
+#pragma clang diagnostic pop
+#endif
+      : StackStringBase(stack_buf_, N, fmt, std::forward<Params>(args)...) {
+  }
+
+ private:
+  char stack_buf_[N];
 };
 
 }  // namespace base
