@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ad86a9_ed96ab10",
+        "filename": "protos/perfetto/trace/track_event/modem.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T16:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ecc9800_43a088a4",
+      "revId": "2727dc23cd19df49221ba46baa34a7f1d3ec5f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcfeb440_219fa4bd",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-03-27T14:11:44Z",
       "side": 1,
       "message": "ModemArguments seems a little bit too generic. How about `PixelModelEventInsight`?",
+      "range": {
+        "startLine": 261,
+        "startChar": 11,
+        "endLine": 261,
+        "endChar": 25
+      },
+      "revId": "2727dc23cd19df49221ba46baa34a7f1d3ec5f55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27ae07f3_dffc903e",
+        "filename": "protos/perfetto/trace/track_event/track_event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T16:14:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcfeb440_219fa4bd",
       "range": {
         "startLine": 261,
         "startChar": 11,
