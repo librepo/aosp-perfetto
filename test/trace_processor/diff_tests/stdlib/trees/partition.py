@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# Copyright (C) 2024 The Android Open Source Project
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License a
+#
+#      http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+from python.generators.diff_tests.testing import DataPath
+from python.generators.diff_tests.testing import Csv
+from python.generators.diff_tests.testing import DiffTestBlueprint
+from python.generators.diff_tests.testing import TestSuite
+
+
+class TreePartitionTests(TestSuite):
+
+  def test_tree_structural_partition(self):
+    return DiffTestBlueprint(
+        trace=DataPath('counters.json'),
+        query="""
+          INCLUDE PERFETTO MODULE trees.partition;
+
+          CREATE PERFETTO TABLE foo AS
+          SELECT 1 AS id, NULL AS parent_id, 1 AS group_key
+          UNION ALL
+          VALUES (2, 1, 1)
+          UNION ALL
+          VALUES (3, 2, 2)
+          UNION ALL
+          VALUES (4, 2, 2)
+          UNION ALL
+          VALUES (5, 4, 1)
+          UNION ALL
+          VALUES (6, 4, 3)
+          UNION ALL
+          VALUES (7, 4, 2);
+
+          SELECT *
+          FROM tree_structural_partition_by_group!(foo)
+          ORDER BY id;
+        """,
+        out=Csv("""
+        "id","parent_id","group_key"
+        1,"[NULL]",1
+        2,1,1
+        3,"[NULL]",2
+        4,"[NULL]",2
+        5,2,1
+        6,"[NULL]",3
+        7,4,2
+        """))
