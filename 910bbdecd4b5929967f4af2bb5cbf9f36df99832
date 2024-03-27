@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7a63bc9_322d6cf9",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-27T19:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fc0df65_85247236",
+      "range": {
+        "startLine": 35,
+        "startChar": 59,
+        "endLine": 43,
+        "endChar": 3
+      },
+      "revId": "910bbdecd4b5929967f4af2bb5cbf9f36df99832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1047b3f1_3baff8c4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-27T18:59:58Z",
       "side": 1,
       "message": "You already have the trace packet decoder above, you should just be able to use that?",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 0
+      },
+      "revId": "910bbdecd4b5929967f4af2bb5cbf9f36df99832",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c151347_3e181917",
+        "filename": "src/trace_redaction/prune_package_list.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-27T19:11:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1047b3f1_3baff8c4",
       "range": {
         "startLine": 65,
         "startChar": 0,
