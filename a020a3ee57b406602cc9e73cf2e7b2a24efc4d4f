@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "09c90707_ba797902",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/BUILD.gn",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a16c4084_eb0fb4e3",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d9aaf7c6_5b356430",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
         "patchSetId": 10
@@ -70,6 +94,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc4fed12_15db7d7b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11f81767_33e0d23c",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 5
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bebc8e3_2933a02c",
@@ -83,6 +131,30 @@
       "writtenOn": "2024-03-25T13:05:44Z",
       "side": 1,
       "message": "Please write more detailed description of wattson library API objects. The better the description the more likely you and your team will be to use it in the future.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 65
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba35244f_8761d289",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bebc8e3_2933a02c",
       "range": {
         "startLine": 31,
         "startChar": 0,
@@ -116,6 +188,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6834da64_e1448c1f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8ce1ec5_ebc3499f",
+      "range": {
+        "startLine": 32,
+        "startChar": 16,
+        "endLine": 32,
+        "endChar": 20
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf99466_78514690",
@@ -129,6 +225,30 @@
       "writtenOn": "2024-03-25T13:05:44Z",
       "side": 1,
       "message": "You don\u0027t need those",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 31
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27404467_784fdbc7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cf99466_78514690",
       "range": {
         "startLine": 43,
         "startChar": 0,
@@ -162,6 +282,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d76968_d11f60c0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "299f42f1_173dc64e",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f309c796_a1b76f05",
@@ -185,6 +329,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5788fae_f8209235",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f309c796_a1b76f05",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 0
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72123249_d366121c",
@@ -198,6 +366,30 @@
       "writtenOn": "2024-03-25T13:05:44Z",
       "side": 1,
       "message": "Those comments don\u0027t add anything and decrease readability. Can you please remove them?",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "a020a3ee57b406602cc9e73cf2e7b2a24efc4d4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0eab0db_964b9ed9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-03-27T00:45:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72123249_d366121c",
       "range": {
         "startLine": 117,
         "startChar": 0,
