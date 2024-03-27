@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed80e1d_13d8859b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-27T14:31:16Z",
+      "side": 1,
+      "message": "Looks good % state version number",
+      "revId": "52961dcf4aa712750bc248a462cf6893439d4bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "028354df_3f66da59",
+        "filename": "ui/src/common/actions.ts",
+        "patchSetId": 14
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-27T14:31:16Z",
+      "side": 1,
+      "message": "Nit: can we make `viewingOption` a required arg and avoid this check?",
+      "range": {
+        "startLine": 771,
+        "startChar": 0,
+        "endLine": 771,
+        "endChar": 49
+      },
+      "revId": "52961dcf4aa712750bc248a462cf6893439d4bbc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

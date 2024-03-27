@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8de15c0d_fc6efd86",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 15
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-27T14:31:16Z",
+      "side": 1,
+      "message": "Could you bump the state version number here please?\n```suggestion\n// 51. Changed structure of FlamegraphState.expandedCallsiteByViewingOption\nexport const STATE_VERSION \u003d 51;\n```",
+      "range": {
+        "startLine": 150,
+        "startChar": 13,
+        "endLine": 150,
+        "endChar": 26
+      },
+      "revId": "8a24873bca22a7ae52fc8c0d119165d2d29bc335",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
