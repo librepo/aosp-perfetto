@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0741a45_c641f5a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-27T07:52:33Z",
+      "side": 1,
+      "message": "Conceptually, looks good! But could you take a look at reducing code duplication? Thanks!",
+      "revId": "cf0957fe4a3f5a3fabc059fa101d4a08e23ad058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "407a87f7_e6887606",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-27T07:52:33Z",
+      "side": 1,
+      "message": "I appreciate the rename here 😊",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 9
+      },
+      "revId": "cf0957fe4a3f5a3fabc059fa101d4a08e23ad058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fd5bd7a_978368fc",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-27T07:52:33Z",
+      "side": 1,
+      "message": "There\u0027s a lot of duplication being introduced here.\n\nI think a better approach might be to poll until `isTraceViewerReady()` in one place then execute all trace viewer related commands.\n\nOtherwise we could pull out the common parts into an async function. Something like:\n```ts\nfunction waitForTraceReady(): Promise\u003cvoid\u003e {\n   ... set timeouts, do polling ...\n}\n\n// Usage:\nwaitForTraceReady().then(() \u003d\u003e {\n  focusHorizontalRange();\n  expandAll();\n  \n});\n\n// Or (within an async function):\nawait waitForTraceReady();\nfocusHorizontalRange();\nexpandAll();\n```",
+      "revId": "cf0957fe4a3f5a3fabc059fa101d4a08e23ad058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "393d6201_a8e9a9b6",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-27T07:52:33Z",
+      "side": 1,
+      "message": "Instead of dispatching in a loop, it would be better to dispatch all actions at once.\n\nSome work is run after each edit so this would result in less overhead.\n\n\n```suggestion\n    const actions \u003d groupsToExpand.map((trackGroupId) \u003d\u003e {\n      return Actions.toggleTrackGroupCollapsed({trackGroupId});\n    });\n    globals.dispatchMultiple(actions);\n```",
+      "range": {
+        "startLine": 291,
+        "startChar": 4,
+        "endLine": 293,
+        "endChar": 5
+      },
+      "revId": "cf0957fe4a3f5a3fabc059fa101d4a08e23ad058",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
