@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ef8a1a3_ccc136c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T17:01:08Z",
+      "side": 1,
+      "message": "LGTM.",
+      "revId": "c17f1e382a03d6b3e7f5b20eb2a998c2c31b3494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab060490_e7c91c95",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/per_frame_metrics.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T17:01:08Z",
+      "side": 1,
+      "message": "Here and below: can we point to the doc defining these metrics (commenting that it\u0027s only available for Googlers?)",
+      "range": {
+        "startLine": 16,
+        "startChar": 48,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "c17f1e382a03d6b3e7f5b20eb2a998c2c31b3494",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
