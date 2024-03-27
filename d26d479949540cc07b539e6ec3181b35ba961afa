@@ -16,6 +16,161 @@
       "message": "I will add diff tests after getting +1s on the rest - I expect the review process might take some steps and I don\u0027t want to pollute my workspace with uncommited test/data files.",
       "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84c3f9d_9ab800a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T14:02:43Z",
+      "side": 1,
+      "message": "T",
+      "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4611f502_708696b5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T14:02:43Z",
+      "side": 1,
+      "message": "This should live under android as the all the stdlib module is very specific to how Android works.",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e667f8b_07e59179",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/frames/per_frame_metrics.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T14:02:43Z",
+      "side": 1,
+      "message": "nit: The amount by which each frame missed or hit its deadline",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 27
+      },
+      "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac7e0072_91dcae88",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/frames/per_frame_metrics.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T14:02:43Z",
+      "side": 1,
+      "message": "janky?",
+      "range": {
+        "startLine": 19,
+        "startChar": 33,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee8db77b_bf39ce0d",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/frames/per_frame_metrics.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T14:02:43Z",
+      "side": 1,
+      "message": "Is it worth filtering them out in that case?",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 57
+      },
+      "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cc09837_9dee95e9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/frames/timeline.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T14:02:43Z",
+      "side": 1,
+      "message": "a) why is this a function not a table?\nb) why is this public?",
+      "range": {
+        "startLine": 61,
+        "startChar": 29,
+        "endLine": 66,
+        "endChar": 4
+      },
+      "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3df49660_46616ebb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/frames/timeline.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T14:02:43Z",
+      "side": 1,
+      "message": "This should just be android_frames. You want this table to be *the* table people should query if they want to understand the lifecycle of a frame.",
+      "range": {
+        "startLine": 94,
+        "startChar": 22,
+        "endLine": 94,
+        "endChar": 35
+      },
+      "revId": "d26d479949540cc07b539e6ec3181b35ba961afa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
