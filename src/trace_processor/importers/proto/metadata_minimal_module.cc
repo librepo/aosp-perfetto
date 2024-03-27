@@ -112,8 +112,8 @@ void MetadataMinimalModule::ParseChromeMetadataPacket(ConstBytes blob) {
   // differentiate Chrome instances for ChromeMetadataPacket. When a unifying
   // Chrome instance ID is in place, update this code to use the same counter
   // as ChromeMetadata values.
-  base::StackString<6> metadata_prefix(
-      "cr-%c-", static_cast<char>('a' + (chrome_metadata_count_ % 26)));
+  base::StackString<6> metadata_prefix("cr-%c-",
+                                       'a' + (chrome_metadata_count_ % 26));
   chrome_metadata_count_++;
 
   // Typed chrome metadata proto. The untyped metadata is parsed below in
