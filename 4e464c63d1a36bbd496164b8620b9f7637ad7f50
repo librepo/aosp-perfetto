@@ -73,6 +73,46 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1af4f017_1716465d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-03-27T15:59:31Z",
+      "side": 1,
+      "message": "Another UX bit: currently deleting / unpinning a bunch of debug tracks is quite painful.\n\n(Repro: open Chrome example trace, use `select * from thread_slice` query and try to pivot by `thread_name`).\n\nThe smaller problem is that currently you need to press precisely on `x` to close a track (and this button moves for each track). We should copy the logic from \"unpin\" button, where pressing anywhere in the vertical strip is enough.\n\nA more difficult problem is the UX: I think I would recommend creating a new track group and scrolling to it and then allow the user to delete the entire track group in one click.",
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "967c23fb_622d0728",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-03-27T15:59:31Z",
+      "side": 1,
+      "message": "Currently this applies only to the `slice` debug tracks, and not `counter` ones — I think that the same principle should apply to both and we should figure out a way to ensure that the pivot logic applies to all debug track types.\n\n(At some point I think I will add `histogram` and/or `samples` debug track types: the pivoting should work the same for them as well)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61e629b9_b0df1705",
         "filename": "ui/src/frontend/debug_tracks.ts",
         "patchSetId": 2
