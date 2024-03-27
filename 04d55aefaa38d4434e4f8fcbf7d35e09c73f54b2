@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f647c81_c7bf77f5",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/runnable.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T11:50:10Z",
+      "side": 1,
+      "message": "As I said previously this comment is not accurate. This is not finding the first runnable state but instead all the first frames on a thread *if they happen to be runnable*. This is very different and the distinction is important.",
+      "range": {
+        "startLine": 78,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 2
+      },
+      "revId": "04d55aefaa38d4434e4f8fcbf7d35e09c73f54b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9aed2c79_82b4f5b0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/runnable.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T11:50:10Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why this lives here if this is not public and is only used by the executing span code. Why not live in that file?",
+      "range": {
+        "startLine": 87,
+        "startChar": 48,
+        "endLine": 88,
+        "endChar": 54
+      },
+      "revId": "04d55aefaa38d4434e4f8fcbf7d35e09c73f54b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22af011b_329bba63",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/sched/thread_executing_span.sql",
+        "patchSetId": 11
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T11:50:10Z",
+      "side": 1,
+      "message": "This is significantly changing the performance characteristics of code which is quite performance sensitive. I would be hesitant changing this without verifying there are no regressions.",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 0
+      },
+      "revId": "04d55aefaa38d4434e4f8fcbf7d35e09c73f54b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039a79e2_f58be98b",
+        "filename": "test/trace_processor/diff_tests/stdlib/sched/tests.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-27T11:50:10Z",
+      "side": 1,
+      "message": "You\u0027re missing a test for the other table you added.",
+      "range": {
+        "startLine": 265,
+        "startChar": 11,
+        "endLine": 292,
+        "endChar": 0
+      },
+      "revId": "04d55aefaa38d4434e4f8fcbf7d35e09c73f54b2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
