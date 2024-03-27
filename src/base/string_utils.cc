@@ -236,7 +236,7 @@ bool WideToUTF8(const std::wstring& source, std::string& output) {
   }
   return true;
 }
-#endif // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 bool UTF8ToWide(const std::string& source, std::wstring& output) {
@@ -254,7 +254,7 @@ bool UTF8ToWide(const std::string& source, std::wstring& output) {
   }
   return true;
 }
-#endif // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
+#endif  // PERFETTO_BUILDFLAG(PERFETTO_OS_WIN)
 
 size_t SprintfTrunc(char* dst, size_t dst_size, const char* fmt, ...) {
   if (PERFETTO_UNLIKELY(dst_size) == 0)
@@ -305,6 +305,20 @@ std::optional<LineWithOffset> FindLineWithOffset(base::StringView str,
     }
   }
   return std::nullopt;
+}
+
+StackStringBase::StackStringBase(char* buf,
+                                 size_t buf_size,
+                                 const char* fmt,
+                                 ...)
+    : buf_(buf) {
+  buf_[0] = '\0';
+  va_list args;
+  va_start(args, fmt);
+  int res = vsnprintf(buf_, buf_size, fmt, args);
+  va_end(args);
+  buf_[buf_size - 1] = '\0';
+  len_ = res < 0 ? 0 : std::min(static_cast<size_t>(res), buf_size - 1);
 }
 
 }  // namespace base
