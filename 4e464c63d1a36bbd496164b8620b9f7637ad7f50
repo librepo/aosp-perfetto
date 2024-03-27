@@ -144,6 +144,29 @@
       "parentUuid": "61e629b9_b0df1705",
       "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680218e7_e0d65e70",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-27T18:23:07Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t pick up on this. `sqlSource` may already contain a `where` clause. See: https://paste.googleplex.com/5668158767104000\n\nHere you may be able to wrap it:\n\n`select * from (${fragment}) where ${condition}`\n\nor similar",
+      "range": {
+        "startLine": 112,
+        "startChar": 10,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
