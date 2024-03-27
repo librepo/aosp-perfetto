@@ -42,10 +42,9 @@ import {
 import {globals} from './globals';
 import {PanelSize} from './panel';
 import {canvasClip} from '../common/canvas_utils';
+import {VirtualCanvas} from './virtual_canvas';
 
-// If the panel container scrolls, the backing canvas height is
-// SCROLLING_CANVAS_OVERDRAW_FACTOR * parent container height.
-const SCROLLING_CANVAS_OVERDRAW_FACTOR = 1.2;
+const CANVAS_OVERDRAW_PX = 50;
 
 export interface Panel {
   kind: 'panel';
@@ -80,6 +79,8 @@ interface PanelInfo {
   panel: Panel;
   height: number;
   width: number;
+
+  // Position w.r.t. the client
   x: number;
   y: number;
 }
@@ -88,15 +89,23 @@ export class PanelContainer
   implements m.ClassComponent<PanelContainerAttrs>, PerfStatsSource
 {
   // These values are updated with proper values in oncreate.
+
+  // Size of the panel container
   private parentWidth = 0;
   private parentHeight = 0;
-  private scrollTop = 0;
-  private panelInfos: PanelInfo[] = [];
+
+  // Y position of the panel container w.r.t. the client
   private panelContainerTop = 0;
   private panelContainerHeight = 0;
-  private panelByKey = new Map<string, Panel>();
+
+  // Total height of the panels - i.e. the height of pf-panels
   private totalPanelHeight = 0;
-  private canvasHeight = 0;
+
+  // Updated every render cycle in the view() hook
+  private panelByKey = new Map<string, Panel>();
+
+  // Updated every render cycle in the oncreate/onupdate hook
+  private panelInfos: PanelInfo[] = [];
 
   private flowEventsRenderer: FlowEventsRenderer;
 
@@ -118,11 +127,6 @@ export class PanelContainer
 
   private readonly SCROLL_LIMITER_REF = 'scroll-limiter';
   private readonly PANELS_REF = 'panels';
-  private readonly OVERLAY_CANVAS_REF = 'canvas';
-
-  get canvasOverdrawFactor() {
-    return this.attrs.doesScroll ? SCROLLING_CANVAS_OVERDRAW_FACTOR : 1;
-  }
 
   getPanelsInRegion(
     startX: number,
@@ -224,9 +228,27 @@ export class PanelContainer
     });
   }
 
+  private virtualCanvas?: VirtualCanvas;
+
   oncreate({dom}: m.CVnodeDOM<PanelContainerAttrs>) {
+    const vCanvasEl = assertExists(
+      findRef(dom, this.SCROLL_LIMITER_REF),
+    ) as HTMLElement;
+
+    const virtualCanvas = new VirtualCanvas(vCanvasEl, dom, {
+      onResize: (canvas, width, height) => {
+        const dpr = window.devicePixelRatio;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        this.ctx?.scale(dpr, dpr);
+      },
+      overdrawPx: CANVAS_OVERDRAW_PX,
+    });
+    this.trash.add(virtualCanvas);
+    this.virtualCanvas = virtualCanvas;
+
     // Save the canvas context in the state.
-    const canvas = findRef(dom, this.OVERLAY_CANVAS_REF) as HTMLCanvasElement;
+    const canvas = virtualCanvas.canvasElement;
     const ctx = canvas.getContext('2d');
     if (!ctx) {
       throw Error('Cannot create canvas context');
@@ -236,33 +258,18 @@ export class PanelContainer
     this.readParentSizeFromDom(dom);
     this.readPanelHeightsFromDom(dom);
 
-    this.updateCanvasDimensions();
-    this.repositionCanvas();
+    virtualCanvas.setLayoutShiftListener(() => {
+      this.renderCanvas();
+    });
 
-    const scrollLimiter = assertExists(findRef(dom, this.SCROLL_LIMITER_REF));
     this.trash.add(
-      new SimpleResizeObserver(scrollLimiter, () => {
+      new SimpleResizeObserver(dom, () => {
         const parentSizeChanged = this.readParentSizeFromDom(dom);
         if (parentSizeChanged) {
-          this.updateCanvasDimensions();
-          this.repositionCanvas();
           this.renderCanvas();
         }
       }),
     );
-
-    // TODO(dproy): Handle change in doesScroll attribute.
-    if (this.attrs.doesScroll) {
-      const parentOnScroll = () => {
-        this.scrollTop = dom.scrollTop;
-        this.repositionCanvas();
-        raf.scheduleRedraw();
-      };
-      dom.addEventListener('scroll', parentOnScroll, {passive: true});
-      this.trash.addCallback(() => {
-        dom.removeEventListener('scroll', parentOnScroll);
-      });
-    }
   }
 
   onremove() {
@@ -309,11 +316,7 @@ export class PanelContainer
       m(
         '.pf-panels',
         {ref: this.PANELS_REF},
-        m(
-          '.pf-scroll-limiter',
-          {ref: this.SCROLL_LIMITER_REF},
-          m('canvas.pf-overlay-canvas', {ref: this.OVERLAY_CANVAS_REF}),
-        ),
+        m('.pf-scroll-limiter', {ref: this.SCROLL_LIMITER_REF}),
         children,
       ),
     );
@@ -325,8 +328,6 @@ export class PanelContainer
     const canvasSizeShouldChange =
       parentSizeChanged || (!this.attrs.doesScroll && totalPanelHeightChanged);
     if (canvasSizeShouldChange) {
-      this.updateCanvasDimensions();
-      this.repositionCanvas();
       if (this.attrs.kind === 'TRACKS') {
         globals.timeline.updateLocalLimits(
           0,
@@ -335,39 +336,6 @@ export class PanelContainer
       }
       this.renderCanvas();
     }
-  }
-
-  private updateCanvasDimensions() {
-    this.canvasHeight = Math.floor(
-      this.attrs.doesScroll
-        ? this.parentHeight * this.canvasOverdrawFactor
-        : this.totalPanelHeight,
-    );
-    const ctx = assertExists(this.ctx);
-    const canvas = assertExists(ctx.canvas);
-    canvas.style.height = `${this.canvasHeight}px`;
-
-    // If're we're non-scrolling canvas and the scroll-limiter should always
-    // have the same height. Enforce this by explicitly setting the height.
-    if (!this.attrs.doesScroll) {
-      const scrollLimiter = canvas.parentElement;
-      if (scrollLimiter) {
-        scrollLimiter.style.height = `${this.canvasHeight}px`;
-      }
-    }
-
-    const dpr = window.devicePixelRatio;
-    ctx.canvas.width = this.parentWidth * dpr;
-    ctx.canvas.height = this.canvasHeight * dpr;
-    ctx.scale(dpr, dpr);
-  }
-
-  private repositionCanvas() {
-    const canvas = assertExists(assertExists(this.ctx).canvas);
-    const canvasYStart = Math.floor(
-      this.scrollTop - this.getCanvasOverdrawHeightPerSide(),
-    );
-    canvas.style.transform = `translateY(${canvasYStart}px)`;
   }
 
   // Reads dimensions of parent node. Returns true if read dimensions are
@@ -417,17 +385,18 @@ export class PanelContainer
     return this.totalPanelHeight !== prevHeight;
   }
 
-  private overlapsCanvas(yStart: number, yEnd: number) {
-    return yEnd > 0 && yStart < this.canvasHeight;
-  }
-
   private renderCanvas() {
     const redrawStart = debugNow();
     if (!this.ctx) return;
-    this.ctx.clearRect(0, 0, this.parentWidth, this.canvasHeight);
-    const canvasYStart = Math.floor(
-      this.scrollTop - this.getCanvasOverdrawHeightPerSide(),
+    if (!this.virtualCanvas) return;
+
+    this.ctx.clearRect(
+      0,
+      0,
+      this.virtualCanvas.canvasSize.width,
+      this.virtualCanvas.canvasSize.height,
     );
+    const canvasYStart = this.virtualCanvas.canvasRect.top;
 
     this.handleAreaSelection();
 
@@ -435,16 +404,24 @@ export class PanelContainer
     let totalOnCanvas = 0;
     const flowEventsRendererArgs = new FlowEventsRendererArgs(
       this.parentWidth,
-      this.canvasHeight,
+      this.virtualCanvas.canvasSize.height,
     );
     for (let i = 0; i < this.panelInfos.length; i++) {
       const panel = this.panelInfos[i].panel;
       const panelHeight = this.panelInfos[i].height;
+      const panelWidth = this.panelInfos[i].width;
       const yStartOnCanvas = panelYStart - canvasYStart;
 
       flowEventsRendererArgs.registerPanel(panel, yStartOnCanvas, panelHeight);
 
-      if (!this.overlapsCanvas(yStartOnCanvas, yStartOnCanvas + panelHeight)) {
+      if (
+        !this.virtualCanvas.overlapsCanvas({
+          left: 0,
+          top: panelYStart,
+          bottom: panelYStart + panelHeight,
+          right: panelWidth,
+        })
+      ) {
         panelYStart += panelHeight;
         continue;
       }
@@ -452,7 +429,7 @@ export class PanelContainer
       totalOnCanvas++;
 
       this.ctx.save();
-      this.ctx.translate(0, yStartOnCanvas);
+      this.ctx.translate(-this.virtualCanvas.canvasRect.left, yStartOnCanvas);
       const clipRect = new Path2D();
       const size = {width: this.parentWidth, height: panelHeight};
       clipRect.rect(0, 0, size.width, size.height);
@@ -470,8 +447,11 @@ export class PanelContainer
       panelYStart += panelHeight;
     }
 
+    this.ctx.save();
+    this.ctx.translate(-this.virtualCanvas.canvasRect.left, 0);
     this.drawTopLayerOnCanvas();
     this.flowEventsRenderer.render(this.ctx, flowEventsRendererArgs);
+    this.ctx.restore();
     // Collect performance as the last thing we do.
     const redrawDur = debugNow() - redrawStart;
     this.updatePerfStats(redrawDur, this.panelInfos.length, totalOnCanvas);
@@ -481,6 +461,8 @@ export class PanelContainer
   // the whole canvas rather than per panel.
   private drawTopLayerOnCanvas() {
     if (!this.ctx) return;
+    if (!this.virtualCanvas) return;
+
     const area = globals.timeline.selectedArea;
     if (
       area === undefined ||
@@ -521,9 +503,8 @@ export class PanelContainer
     this.ctx.save();
     this.ctx.strokeStyle = SELECTION_STROKE_COLOR;
     this.ctx.lineWidth = 1;
-    const canvasYStart = Math.floor(
-      this.scrollTop - this.getCanvasOverdrawHeightPerSide(),
-    );
+    const canvasYStart = this.virtualCanvas?.canvasRect.top;
+
     this.ctx.translate(TRACK_SHELL_WIDTH, -canvasYStart);
 
     // Clip off any drawing happening outside the bounds of the timeline area
@@ -598,10 +579,5 @@ export class PanelContainer
       ),
       m('div', runningStatStr(this.perfStats.renderStats)),
     ];
-  }
-
-  private getCanvasOverdrawHeightPerSide() {
-    const overdrawHeight = (this.canvasOverdrawFactor - 1) * this.parentHeight;
-    return overdrawHeight / 2;
   }
 }
