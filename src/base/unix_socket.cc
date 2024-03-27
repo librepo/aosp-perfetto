@@ -711,7 +711,7 @@ std::string UnixSocketRaw::GetSockAddr() const {
     auto* saddr = reinterpret_cast<struct sockaddr_in*>(&stg);
     PERFETTO_CHECK(inet_ntop(AF_INET, &saddr->sin_addr, addr, sizeof(addr)));
     uint16_t port = ntohs(saddr->sin_port);
-    base::StackString<255> addr_and_port("%s:%" PRIu16, addr, port);
+    base::StackString<255> addr_and_port("%s:%hu", addr, port);
     return addr_and_port.ToStdString();
   }
 
@@ -719,7 +719,7 @@ std::string UnixSocketRaw::GetSockAddr() const {
     auto* saddr = reinterpret_cast<struct sockaddr_in6*>(&stg);
     PERFETTO_CHECK(inet_ntop(AF_INET6, &saddr->sin6_addr, addr, sizeof(addr)));
     auto port = ntohs(saddr->sin6_port);
-    base::StackString<255> addr_and_port("[%s]:%" PRIu16, addr, port);
+    base::StackString<255> addr_and_port("[%s]:%hu", addr, port);
     return addr_and_port.ToStdString();
   }
 
