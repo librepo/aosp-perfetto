@@ -88,6 +88,42 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92295436_b3eaa0c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-03-28T20:13:01Z",
+      "side": 1,
+      "message": "Just updated! This is hopefully resolved now.",
+      "parentUuid": "06953f60_392276ea",
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b83c55d_f578823b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-03-28T20:13:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1af4f017_1716465d",
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "967c23fb_622d0728",
@@ -101,6 +137,30 @@
       "writtenOn": "2024-03-27T15:59:31Z",
       "side": 1,
       "message": "Currently this applies only to the `slice` debug tracks, and not `counter` ones — I think that the same principle should apply to both and we should figure out a way to ensure that the pivot logic applies to all debug track types.\n\n(At some point I think I will add `histogram` and/or `samples` debug track types: the pivoting should work the same for them as well)",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 17
+      },
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3cc3e41_b5e9dfb4",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-03-28T20:13:01Z",
+      "side": 1,
+      "message": "Good to know - I think this can be modified in a follow up.",
+      "parentUuid": "967c23fb_622d0728",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -159,6 +219,30 @@
       "writtenOn": "2024-03-27T18:23:07Z",
       "side": 1,
       "message": "Sorry I didn\u0027t pick up on this. `sqlSource` may already contain a `where` clause. See: https://paste.googleplex.com/5668158767104000\n\nHere you may be able to wrap it:\n\n`select * from (${fragment}) where ${condition}`\n\nor similar",
+      "range": {
+        "startLine": 112,
+        "startChar": 10,
+        "endLine": 112,
+        "endChar": 76
+      },
+      "revId": "4e464c63d1a36bbd496164b8620b9f7637ad7f50",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3edc55_0499731b",
+        "filename": "ui/src/frontend/debug_tracks.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1974290
+      },
+      "writtenOn": "2024-03-28T20:13:01Z",
+      "side": 1,
+      "message": "Thanks Hector!",
+      "parentUuid": "680218e7_e0d65e70",
       "range": {
         "startLine": 112,
         "startChar": 10,
