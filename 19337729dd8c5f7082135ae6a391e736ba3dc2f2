@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "953882db_b94a63c7",
+        "filename": "ui/src/base/async_limiter.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-28T21:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47e1aecd_fd285ca3",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "19337729dd8c5f7082135ae6a391e736ba3dc2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61ed8446_e3b73870",
@@ -66,6 +90,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e05b52bc_beee13f9",
+        "filename": "ui/src/base/async_limiter.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-28T21:59:11Z",
+      "side": 1,
+      "message": "I just uploaded a patch that maintains a queue of tasks, and always processes them one by one, but just silently resolves any intermediate ones without calling the callback. It means we could end up with this queue expanding quite quickly if we spam run(), but I\u0027m not sure it\u0027s a big deal as we usually only call run from the frame rate which isn\u0027t hugely fast in the grand scheme.\n\nOverall I think I managed to simplify the class a bit too. Let me know what you think.",
+      "parentUuid": "61ed8446_e3b73870",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "19337729dd8c5f7082135ae6a391e736ba3dc2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94b5a9ac_b59fae92",
         "filename": "ui/src/base/async_limiter.ts",
         "patchSetId": 5
@@ -77,6 +125,30 @@
       "writtenOn": "2024-03-28T15:37:45Z",
       "side": 1,
       "message": "What\u0027s the behaviour if the callback throws, should it unset this.running?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "19337729dd8c5f7082135ae6a391e736ba3dc2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be8d61e8_15bc9c1d",
+        "filename": "ui/src/base/async_limiter.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-03-28T21:59:11Z",
+      "side": 1,
+      "message": "Ah good catch. I\u0027ve addressed this in the next patch.",
+      "parentUuid": "94b5a9ac_b59fae92",
       "range": {
         "startLine": 51,
         "startChar": 0,
