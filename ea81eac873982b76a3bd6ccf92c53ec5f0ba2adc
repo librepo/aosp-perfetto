@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69a93a51_4b9e7b66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-03-28T23:10:50Z",
+      "side": 1,
+      "message": "(just a quick heads-up that I\u0027m OOO for the next two weeks, so moving myself from the reviewer set to CC. Please do not block on me — happy to chat about follow-ups when I\u0027m back).",
+      "revId": "ea81eac873982b76a3bd6ccf92c53ec5f0ba2adc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
