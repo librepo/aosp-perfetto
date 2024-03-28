@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896b85cc_2069a291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-28T13:28:18Z",
+      "side": 1,
+      "message": "From my perspective, LGTM. All looks great!",
+      "revId": "1916807b5ef6f733c8fc2e79dc1a099674452293",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
