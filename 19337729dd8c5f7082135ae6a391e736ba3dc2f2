@@ -16,6 +16,75 @@
       "message": "PTAL, thanks!",
       "revId": "19337729dd8c5f7082135ae6a391e736ba3dc2f2",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47e1aecd_fd285ca3",
+        "filename": "ui/src/base/async_limiter.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-28T15:37:45Z",
+      "side": 1,
+      "message": "nit: can we flip the if and else branch then it\u0027s one less condition to flip in your head.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "19337729dd8c5f7082135ae6a391e736ba3dc2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61ed8446_e3b73870",
+        "filename": "ui/src/base/async_limiter.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-28T15:37:45Z",
+      "side": 1,
+      "message": "Feels a bit weird to me that in code like this:\n\n```\nconst limiter \u003d new AsyncLimiter();\n\nconst a \u003d limiter.run(async () \u003d\u003e {\n  await sleep(10);\n  console.log(\u0027a\u0027);\n});\n\nconst b \u003d limiter.run(async () \u003d\u003e {\n  await sleep(10);\n  console.log(\u0027b\u0027);\n});\n\nconst c \u003d limiter.run(async () \u003d\u003e {\n  await sleep(10);\n  console.log(\u0027c\u0027);\n});\n\n```\n\n`b` resolves before `a` or `c` and the b code never runs. On the other hand we can\u0027t leak it and rejecting it seems a bit odd so I can see why it works like this. Not sure I can think of any better alternative.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 7
+      },
+      "revId": "19337729dd8c5f7082135ae6a391e736ba3dc2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94b5a9ac_b59fae92",
+        "filename": "ui/src/base/async_limiter.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-03-28T15:37:45Z",
+      "side": 1,
+      "message": "What\u0027s the behaviour if the callback throws, should it unset this.running?",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 25
+      },
+      "revId": "19337729dd8c5f7082135ae6a391e736ba3dc2f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
