@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b13cbcc_64f4c377",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-29T20:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2441494c_90628b4f",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 3
+      },
+      "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e4cb0a4_ad4dfe69",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85204bab_3002d1b3",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-29T20:46:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e4cb0a4_ad4dfe69",
+      "range": {
+        "startLine": 79,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b54c185a_8248d033",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-03-29T19:44:44Z",
       "side": 1,
       "message": "The fact that we\u0027re going through ftrace many different times in different primitives has concerning perf implications. There\u0027s going to be lot of serialization and deserializtion of ~the same packets over and over. I wonder if we should consider having a singe ftrace redactor and then have sub-redactors for each of the different ftrace fields?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18bd6ff5_cfb6167f",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-03-29T20:46:18Z",
+      "side": 1,
+      "message": "I\u0027ll look into this after this CL. I was thinking about this, but from a code maintenance side - there\u0027s a a lot of boilerplate code.",
+      "parentUuid": "b54c185a_8248d033",
       "range": {
         "startLine": 149,
         "startChar": 0,
