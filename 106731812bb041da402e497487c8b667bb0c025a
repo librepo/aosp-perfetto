@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b9c434c_0d554363",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1059977
+      },
+      "writtenOn": "2024-03-29T15:32:35Z",
+      "side": 1,
+      "message": "Cool! Thanks for sharing.\nHow do we intend on using these?",
+      "revId": "106731812bb041da402e497487c8b667bb0c025a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
