@@ -26,7 +26,16 @@ DFS_TABLE = Table(
         C("parent_node_id", CppOptional(CppUint32())),
     ])
 
+ZOOM_INDEX_TABLE = Table(
+    python_module=__file__,
+    class_name="ZoomIndexTable",
+    sql_name="__intrinsic_zoom_index",
+    columns=[
+        C("out_id", CppUint32()),
+    ])
+
 # Keep this list sorted.
 ALL_TABLES = [
     DFS_TABLE,
+    ZOOM_INDEX_TABLE,
 ]
