@@ -80,6 +80,7 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/functions/window_functions.h"
+#include "src/trace_processor/perfetto_sql/intrinsics/functions/zoom_index.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/window_operator.h"
 #include "src/trace_processor/perfetto_sql/intrinsics/table_functions/ancestor.h"
@@ -694,6 +695,9 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
       engine_.get(), "TO_FTRACE", 1,
       std::make_unique<ToFtrace::Context>(ToFtrace::Context{
           context_.storage.get(), SystraceSerializer(&context_)}));
+  engine_->sqlite_engine()->RegisterFunction(
+      ZoomIndexQuery::kName, ZoomIndexQuery::kArgCount, &ZoomIndexQuery::Step,
+      context_.storage->mutable_string_pool(), nullptr, true);
 
   if constexpr (regex::IsRegexSupported()) {
     RegisterFunction<Regex>(engine_.get(), "regexp", 2);
@@ -935,6 +939,8 @@ void TraceProcessorImpl::InitPerfettoSqlEngine() {
   // Value table aggregate functions.
   engine_->RegisterSqliteAggregateFunction<Dfs>(
       Dfs::kName, Dfs::kArgCount, context_.storage->mutable_string_pool());
+  engine_->RegisterSqliteAggregateFunction<ZoomIndexBuilder>(
+      ZoomIndexBuilder::kName, ZoomIndexBuilder::kArgCount, nullptr);
 
   // Metrics.
   RegisterAllProtoBuilderFunctions(&pool_, engine_.get(), this);
