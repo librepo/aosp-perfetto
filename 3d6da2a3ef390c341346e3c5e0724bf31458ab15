@@ -140,6 +140,30 @@
       },
       "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e513631_f4cdd10b",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-03-30T14:06:41Z",
+      "side": 1,
+      "message": "Copying from email I sent: ```Was thinking about this more: reframing the redactor pass in terms of creating a tree of redactors mimicking fields of the TracePacket might make the redactors simpler and less boilerplatey```",
+      "parentUuid": "18bd6ff5_cfb6167f",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
