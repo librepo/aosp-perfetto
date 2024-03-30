@@ -44,6 +44,8 @@ source_set("functions") {
     "to_ftrace.h",
     "utils.h",
     "window_functions.h",
+    "zoom_index.cc",
+    "zoom_index.h",
   ]
   deps = [
     ":tables",

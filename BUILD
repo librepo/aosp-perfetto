@@ -2267,6 +2267,8 @@ perfetto_filegroup(
         "src/trace_processor/perfetto_sql/intrinsics/functions/to_ftrace.h",
         "src/trace_processor/perfetto_sql/intrinsics/functions/utils.h",
         "src/trace_processor/perfetto_sql/intrinsics/functions/window_functions.h",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/zoom_index.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/functions/zoom_index.h",
     ],
 )
 
