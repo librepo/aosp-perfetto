@@ -1438,10 +1438,18 @@ class TrackDecider {
       union
       select upid as upid, 0 as utid from heap_graph_object
     ),
-    schedSum as materialized (
-      select upid, sum(thread_total_dur) as total_dur
+    schedSummary as materialized (
+      select
+        upid,
+        sum(thread_total_dur) as total_dur,
+        max(thread_max_dur) as total_max_dur,
+        sum(thread_event_count) as total_event_count
       from (
-        select utid, sum(dur) as thread_total_dur
+        select
+          utid,
+          sum(dur) as thread_total_dur,
+          max(dur) as thread_max_dur,
+          count() as thread_event_count
         from sched where dur != -1 and utid != 0
         group by utid
       )
@@ -1465,6 +1473,8 @@ class TrackDecider {
       the_tracks.upid,
       the_tracks.utid,
       total_dur as hasSched,
+      total_max_dur as schedMaxDur,
+      total_event_count as schedEventCount,
       hasHeapProfiles,
       process.pid as pid,
       thread.tid as tid,
@@ -1486,7 +1496,7 @@ class TrackDecider {
          else 0
       end) as chromeProcessRank
     from candidateThreadsAndProcesses the_tracks
-    left join schedSum using(upid)
+    left join schedSummary using(upid)
     left join (
       select
         distinct(upid) as upid,
