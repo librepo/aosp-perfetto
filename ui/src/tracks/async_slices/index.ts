@@ -131,7 +131,7 @@ class AsyncSlicePlugin implements Plugin {
           group_concat(process_track.id) as trackIds,
           count(1) as trackCount
         from process_track
-        left join process using(upid)
+        join process using(upid)
         where
             process_track.name is null or
             process_track.name not like "% Timeline"
