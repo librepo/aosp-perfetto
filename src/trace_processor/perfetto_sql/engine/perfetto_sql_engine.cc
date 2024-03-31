@@ -351,9 +351,14 @@ PerfettoSqlEngine::ExecuteUntilLastStatement(SqlSource sql_source) {
                           record->AddArg("Original SQL", res->original_sql());
                           record->AddArg("Executed SQL", res->sql());
                         });
-      PERFETTO_DLOG("Executing statement");
-      PERFETTO_DLOG("Original SQL: %s", res->original_sql());
-      PERFETTO_DLOG("Executed SQL: %s", res->sql());
+#if PERFETTO_DLOG_IS_ON()
+      if (std::string_view(res->original_sql()) == res->sql()) {
+        PERFETTO_DLOG("Executed SQL: %s", res->sql());
+      } else {
+        PERFETTO_DLOG("Original SQL: %s", res->original_sql());
+        PERFETTO_DLOG("Executed SQL: %s", res->sql());
+      }
+#endif
       res->Step();
       RETURN_IF_ERROR(res->status());
     }

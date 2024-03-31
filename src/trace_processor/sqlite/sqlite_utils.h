@@ -18,16 +18,19 @@
 #define SRC_TRACE_PROCESSOR_SQLITE_SQLITE_UTILS_H_
 
 #include <sqlite3.h>
+#include <algorithm>
 #include <bitset>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <initializer_list>
 #include <optional>
 #include <string>
 #include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
+#include "perfetto/ext/base/small_vector.h"
 #include "perfetto/ext/base/status_or.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
@@ -153,6 +156,34 @@ inline void SetError(sqlite3_context* ctx,
                      const base::Status& status) {
   SetError(ctx, base::ErrStatus("%s: %s", function_name.c_str(),
                                 status.c_message()));
+}
+
+inline bool BestIndexForFunctionArguments(sqlite3_index_info* info,
+                                          std::initializer_list<size_t> cols) {
+  std::vector<bool> present(cols.size());
+  for (int i = 0; i < info->nConstraint; ++i) {
+    const auto& in = info->aConstraint[i];
+    if (!in.usable) {
+      continue;
+    }
+    auto cs_col = static_cast<size_t>(in.iColumn);
+    for (uint32_t c = 0; c < cols.size(); ++c) {
+      if (cols.begin()[c] != cs_col) {
+        continue;
+      }
+      if (present[c] || !IsOpEq(in.op)) {
+        return false;
+      }
+      present[c] = true;
+
+      auto& out = info->aConstraintUsage[i];
+      out.argvIndex = static_cast<int>(1 + c);
+      out.omit = true;
+    }
+  }
+  size_t seen_cols =
+      static_cast<size_t>(std::count(present.begin(), present.end(), true));
+  return seen_cols == cols.size();
 }
 
 // Exracts the given type from the SqlValue if |value| can fit
