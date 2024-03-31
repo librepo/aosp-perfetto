@@ -1366,6 +1366,7 @@ perfetto_cc_library(
         ":include_perfetto_public_base",
         ":include_perfetto_public_protozero",
         "src/trace_processor/containers/bit_vector.h",
+        "src/trace_processor/containers/implicit_inorder_forest.h",
         "src/trace_processor/containers/null_term_string_view.h",
         "src/trace_processor/containers/row_map.h",
         "src/trace_processor/containers/row_map_algorithms.h",
@@ -2298,6 +2299,8 @@ perfetto_filegroup(
         "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.h",
         "src/trace_processor/perfetto_sql/intrinsics/operators/window_operator.cc",
         "src/trace_processor/perfetto_sql/intrinsics/operators/window_operator.h",
+        "src/trace_processor/perfetto_sql/intrinsics/operators/zoom_index_operator.cc",
+        "src/trace_processor/perfetto_sql/intrinsics/operators/zoom_index_operator.h",
     ],
 )
 
