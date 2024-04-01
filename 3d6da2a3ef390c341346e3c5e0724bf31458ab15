@@ -164,6 +164,30 @@
       },
       "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda4b93e_bc41e344",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-01T15:45:21Z",
+      "side": 1,
+      "message": "Using a a tree-pass structure introduces introduces a significant change in complexity.\n\nPreviously, transforms were given the \"atomic\" label. Packet goes in, single modification, packet goes out. With-in the primitive, the transform had complete control over the modification. This is broken when there are nested transforms.\n\nPreviously, transform were given the option to drop packets by clearing the buffer. This stopped future transforms from operating on the packet. Creating a tree like structure does not reduce the number of times something needs to be re-serialized, it will actually increase it because transforms will need more opportunities to drop information, retain partial information, or retain all information.\n\nPreviously, transforms were given the \"stateless\" label. A transform did not need to carry state outside of the top-level main-like function. However, if nested transforms are allowed, transforms will need to carry external state in order to operate on repeated types.\n\nPreviously, testing was simple. Build a packet, transform the packet, evaluate the packet. But if we are to allow nested transforms, there is a greater need for evaluating packet-to-packet interactions.\n\nIn terms of implementation, the interaction between transformations demands a lot more structure which can be more restrictive (breaking the \"easy to extend\" design principle we established early on).",
+      "parentUuid": "7e513631_f4cdd10b",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
