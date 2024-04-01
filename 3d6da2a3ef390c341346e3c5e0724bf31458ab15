@@ -188,6 +188,30 @@
       },
       "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e68728f_d74c833e",
+        "filename": "src/trace_redaction/redact_sched_switch.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-01T15:48:25Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll leave it up to you on design direction. All I\u0027ll say is that I\u0027m a tad concerned in terms of the performance of this design. We can maybe measure to see whether this is a concern in practice on traces and then we can go from there.",
+      "parentUuid": "dda4b93e_bc41e344",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 151,
+        "endChar": 70
+      },
+      "revId": "3d6da2a3ef390c341346e3c5e0724bf31458ab15",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
