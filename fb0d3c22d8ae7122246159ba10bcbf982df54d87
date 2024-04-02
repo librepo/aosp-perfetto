@@ -22,6 +22,30 @@
       },
       "revId": "fb0d3c22d8ae7122246159ba10bcbf982df54d87",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa12323d_035ffc77",
+        "filename": "src/trace_processor/perfetto_sql/engine/table_pointer_module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T13:34:23Z",
+      "side": 1,
+      "message": "No it\u0027s in the perfetto_sql folder for a reason. sqlite namespace is only for things exclusively to do with SQLite. This table is about interaction between our code and SQLite so does not belong there.",
+      "parentUuid": "77e28469_d9212fa3",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "fb0d3c22d8ae7122246159ba10bcbf982df54d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
