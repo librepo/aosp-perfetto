@@ -33,6 +33,24 @@
       "message": "Please add a diff test",
       "revId": "52cff3ddd1234a873ff646fbbb5e4d3f65e16e1b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea7273f_e910658f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T15:26:58Z",
+      "side": 1,
+      "message": "Please ignore, I missed that you are not parsing the event in this CL.",
+      "parentUuid": "85746d01_adde22c8",
+      "revId": "52cff3ddd1234a873ff646fbbb5e4d3f65e16e1b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
