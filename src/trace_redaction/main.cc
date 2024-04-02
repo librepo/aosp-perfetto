@@ -17,12 +17,13 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "src/trace_redaction/build_timeline.h"
+#include "src/trace_redaction/filter_ftrace_using_allowlist.h"
+#include "src/trace_redaction/filter_sched_waking_events.h"
 #include "src/trace_redaction/find_package_uid.h"
 #include "src/trace_redaction/optimize_timeline.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
 #include "src/trace_redaction/redact_sched_switch.h"
-#include "src/trace_redaction/redact_sched_waking.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
 #include "src/trace_redaction/scrub_process_trees.h"
 #include "src/trace_redaction/scrub_task_rename.h"
@@ -49,11 +50,17 @@ static base::Status Main(std::string_view input,
   // Add all transforms.
   redactor.transformers()->emplace_back(new PrunePackageList());
   redactor.transformers()->emplace_back(new ScrubTracePacket());
-  redactor.transformers()->emplace_back(new ScrubFtraceEvents());
+
+  // Implementation detail - put "filter allow-list events" first because it
+  // will cull out the most events with the least cost.
+  auto scrub_ftrace_events = std::make_unique<ScrubFtraceEvents>();
+  scrub_ftrace_events->emplace_back<FilterFtraceUsingAllowlist>();
+  scrub_ftrace_events->emplace_back<FilterSchedWakingEvents>();
+
+  redactor.transformers()->push_back(std::move(scrub_ftrace_events));
   redactor.transformers()->emplace_back(new ScrubProcessTrees());
   redactor.transformers()->emplace_back(new ScrubTaskRename());
   redactor.transformers()->emplace_back(new RedactSchedSwitch());
-  redactor.transformers()->emplace_back(new RedactSchedWaking());
 
   Context context;
   context.package_name = package_name;
