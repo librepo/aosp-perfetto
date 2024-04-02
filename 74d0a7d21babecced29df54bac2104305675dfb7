@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aacf99d0_268e6392",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:22:38Z",
+      "side": 1,
+      "message": "Hmmm I can see the argument for either case but given the nesting is not so deep here and the return is complicated I think this is the better way to go.",
+      "parentUuid": "1e87e136_f7b902fa",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "713f7a65_6cad7eba",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-02T13:05:13Z",
       "side": 1,
       "message": "Maybe we can use a clearer name? Stack is not obvious to me.",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44c6d22a_71b6b374",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:22:38Z",
+      "side": 1,
+      "message": "No sorry this is actually very clear IMO: we are doing a DFS with a explicit stack. If we were using recursion, these would be the function parameters.",
+      "parentUuid": "713f7a65_6cad7eba",
       "range": {
         "startLine": 71,
         "startChar": 11,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "742971dd_c8aafd67",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dfs.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:22:38Z",
+      "side": 1,
+      "message": "No this is a function name,",
+      "parentUuid": "8c98cab4_ca64a570",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fb74ce4b_8019f73c",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-02T13:05:13Z",
       "side": 1,
       "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa46a2b_621e9ef6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/tables.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb74ce4b_8019f73c",
       "range": {
         "startLine": 1,
         "startChar": 16,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f58ee9d_09f41996",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/tables.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39caa6ad_50b59cce",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "858c521d_32c84607",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-02T13:05:13Z",
       "side": 1,
       "message": "Can you please explain this macro here - this will be used in the future to understand how to write new aggr table function macros.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3ba7590_b30020c7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:22:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "858c521d_32c84607",
       "range": {
         "startLine": 62,
         "startChar": 0,
