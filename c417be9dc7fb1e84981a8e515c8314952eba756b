@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1887da4d_d276a679",
+        "filename": "src/trace_processor/perfetto_sql/engine/table_pointer_module.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca73d029_194ce965",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 12
+      },
+      "revId": "c417be9dc7fb1e84981a8e515c8314952eba756b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93aefb8e_9e5b7916",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-02T13:48:57Z",
       "side": 1,
       "message": "If there is something worth mentioning related to performance, please do so.",
+      "range": {
+        "startLine": 31,
+        "startChar": 10,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "c417be9dc7fb1e84981a8e515c8314952eba756b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5231b0d8_2f119305",
+        "filename": "src/trace_processor/perfetto_sql/engine/table_pointer_module.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:14:07Z",
+      "side": 1,
+      "message": "No performance related concerns, this is a purely usability enablement class.",
+      "parentUuid": "93aefb8e_9e5b7916",
       "range": {
         "startLine": 31,
         "startChar": 10,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b12310b_ed762eac",
+        "filename": "src/trace_processor/perfetto_sql/engine/table_pointer_module.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b39e298_9cf4a668",
+      "range": {
+        "startLine": 33,
+        "startChar": 3,
+        "endLine": 33,
+        "endChar": 9
+      },
+      "revId": "c417be9dc7fb1e84981a8e515c8314952eba756b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3502c8f_cc7f128a",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-02T13:48:57Z",
       "side": 1,
       "message": "typo",
+      "range": {
+        "startLine": 39,
+        "startChar": 7,
+        "endLine": 39,
+        "endChar": 12
+      },
+      "revId": "c417be9dc7fb1e84981a8e515c8314952eba756b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87981c7b_d547a20e",
+        "filename": "src/trace_processor/perfetto_sql/engine/table_pointer_module.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T14:14:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3502c8f_cc7f128a",
       "range": {
         "startLine": 39,
         "startChar": 7,
