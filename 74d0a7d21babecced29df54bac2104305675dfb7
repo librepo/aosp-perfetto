@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e87e136_f7b902fa",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:05:13Z",
+      "side": 1,
+      "message": "Isn\u0027t it better to avoid the indentation, even if it means calling the return twice?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 51
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "713f7a65_6cad7eba",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dfs.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:05:13Z",
+      "side": 1,
+      "message": "Maybe we can use a clearer name? Stack is not obvious to me.",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 21
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c98cab4_ca64a570",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dfs.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:05:13Z",
+      "side": 1,
+      "message": "kReturnTableName?",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 29
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb74ce4b_8019f73c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/tables.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:05:13Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 20
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39caa6ad_50b59cce",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/tables.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:05:13Z",
+      "side": 1,
+      "message": "Add a comment for what types of functions/tables should be here. There is also table_functions ofc.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858c521d_32c84607",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/graphs/search.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:05:13Z",
+      "side": 1,
+      "message": "Can you please explain this macro here - this will be used in the future to understand how to write new aggr table function macros.",
+      "range": {
+        "startLine": 62,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 56
+      },
+      "revId": "74d0a7d21babecced29df54bac2104305675dfb7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

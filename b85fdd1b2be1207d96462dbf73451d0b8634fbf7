@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ca67f5_53e59389",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/dfs.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:05:13Z",
+      "side": 1,
+      "message": "Comment to make it easier to parse this logic to reader",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 56
+      },
+      "revId": "b85fdd1b2be1207d96462dbf73451d0b8634fbf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
