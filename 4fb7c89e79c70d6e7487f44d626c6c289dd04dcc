@@ -16,6 +16,41 @@
       "message": "Are we going to have a \"machine\" table? Seems like something useful. If we do, we can make all the Uint32 -\u003e MachineTable::Id instead which would be cleaner.",
       "revId": "4fb7c89e79c70d6e7487f44d626c6c289dd04dcc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19a1f23e_0b1f486c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-02T09:45:23Z",
+      "side": 1,
+      "message": "Lalit: PTAL at the storage table definitions.",
+      "revId": "4fb7c89e79c70d6e7487f44d626c6c289dd04dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3539a2bb_7596754a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-02T09:45:23Z",
+      "side": 1,
+      "message": "Added a machine table in PS#2 for storing the raw machine_id value in trace packets. TP we use the monotonic counter of machine ID.",
+      "parentUuid": "340bc262_a45e09d1",
+      "revId": "4fb7c89e79c70d6e7487f44d626c6c289dd04dcc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
