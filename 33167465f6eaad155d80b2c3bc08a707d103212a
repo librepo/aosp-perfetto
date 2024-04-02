@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d573102_e1bb1c77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-02T09:54:37Z",
+      "side": 1,
+      "message": "Mind \u003d\u003d\u003d blown, nice!",
+      "revId": "33167465f6eaad155d80b2c3bc08a707d103212a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
