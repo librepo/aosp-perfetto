@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d514e34_6b81e275",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Please explain the algorithm",
+      "range": {
+        "startLine": 71,
+        "startChar": 55,
+        "endLine": 71,
+        "endChar": 59
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22e0465b_01dc0b12",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Don\u0027t you have to check the type of the values?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 67
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67ea4cc4_044dd9a4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "\"multiple NULL parent_ids. Only one NULL parent_id expected and it will be the tree.\" or sth like this. People will see this error a lot so it should be verbose.",
+      "range": {
+        "startLine": 93,
+        "startChar": 61,
+        "endLine": 93,
+        "endChar": 66
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a454c76_f22ad83a",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Explain the algorithm.",
+      "range": {
+        "startLine": 111,
+        "startChar": 30,
+        "endLine": 111,
+        "endChar": 35
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d3bec10_fd13f887",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Move comment to the if statement lower. Also return the empty table early to avoid indentation.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 72
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cadd3198_d95527f6",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Rewrite",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 48
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "039cc4ae_3b95de6f",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "I don\u0027t understand what do you mean by dense here? That is has to be a set of contiguous values?",
+      "range": {
+        "startLine": 32,
+        "startChar": 71,
+        "endLine": 32,
+        "endChar": 76
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bebd4a_160753c4",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "I think it would gain a lot if you would show it as a tree graph. And I know it\u0027s a big ask so feel free to ignore. (Or maybe gemini would be able to do it for you?\n\nPS: I checked and got:\n```\n        1 (1)\n       /\n      2 (1)\n     /  \\\n    3 (2) 4 (2)\n           \\\n            5 (1)\n           /  \\\n          6 (3) 7 (2)\n```",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 23
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a51c95b0_ca8dc195",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/trees/BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Not graphs?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 1
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47c77fcc_96d675ab",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/trees/partition.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Copy the visual graph here from the cpp file.\n```suggestion\n-- Input\n--\n--   1\n--  / \\\n-- 2   3\n--    / \\\n--   4   5\n--  / \\\n-- 6   7\n--\n```",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efa6dedc_c4df2040",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/trees/partition.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Please add comments to the macro. I know that it might be redundant but when someone in the future has to fight with this code it should be made as simple as possible to them.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbb1ecc3_7a1964a0",
+        "filename": "test/trace_processor/diff_tests/stdlib/trees/partition.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "graphs.tree_partition?",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2330a60f_e7559381",
+        "filename": "test/trace_processor/diff_tests/stdlib/trees/partition.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:35:07Z",
+      "side": 1,
+      "message": "Add a comment to show what graph are you building here.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 27
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
