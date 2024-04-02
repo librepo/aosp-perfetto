@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "597ddf10e2979c27e2486402ae88f2fb639cc282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3888f8f_0bc932d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-04-02T19:37:13Z",
+      "side": 1,
+      "message": "lgtm but would like someone from perfetto team to approve 😊",
+      "revId": "597ddf10e2979c27e2486402ae88f2fb639cc282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
