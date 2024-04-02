@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "944689cd_f86634c6",
+        "filename": "src/trace_processor/tables/counter_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T13:05:41Z",
+      "side": 1,
+      "message": "This should all be machine_id now and be CppTableId(MACHINE_TABLE) instead.",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "e6093c7f2f4e11bc4e58b9bbbcf8c90a525a9df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
