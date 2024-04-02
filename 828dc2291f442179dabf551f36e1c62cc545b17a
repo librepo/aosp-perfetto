@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe180075_6c881404",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:44:49Z",
+      "side": 1,
+      "message": "Shouldn\u0027t it be treated as part of the `gen_trace_file` logic? You are generating a new trace file here. Also, isn\u0027t there an issue now if we generate a new trace file first and then inject? Those two are strongly intertwined so it\u0027s better to keep them together.",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 48
+      },
+      "revId": "828dc2291f442179dabf551f36e1c62cc545b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1016abeb_525c2a9f",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T13:44:49Z",
+      "side": 1,
+      "message": "TraceModifier: Union[TraceInjector, None] might be better, to avoid different modifiers in the future.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "828dc2291f442179dabf551f36e1c62cc545b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
