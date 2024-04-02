@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4ce437f0_9420098d",
+        "filename": "src/trace_processor/importers/common/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T13:09:36Z",
+      "side": 1,
+      "message": "Here and below: you\u0027ll need to introduce a new \"MachineTracker\" with the introduction of the machine table with a single method to Intern the machine id -\u003e machine table id.\n\nThat\u0027ll be the best way you can get an id to the machine table which you need with the changes in the previous CL.",
+      "range": {
+        "startLine": 67,
+        "startChar": 68,
+        "endLine": 69,
+        "endChar": 70
+      },
+      "revId": "01692d2e37ee5a52c9589ab87a71bd0c891c553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9106b0b6_0fa0e00b",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T13:09:36Z",
+      "side": 1,
+      "message": "A lot of queries everywhere assume that swapper \u003d\u003d 0 always. We might need to introduce a new column to thread called \"is_idle\" or similar and slowly start migrating people to use that as well. We can do that in a separate CL though. When we do that, it would also be nice to have one swapper thread per CPU if at all possible but I understand that might not be feasible.",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "01692d2e37ee5a52c9589ab87a71bd0c891c553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "da2cfa5e_9c5a179a",
         "filename": "src/trace_processor/types/trace_processor_context.h",
         "patchSetId": 2
