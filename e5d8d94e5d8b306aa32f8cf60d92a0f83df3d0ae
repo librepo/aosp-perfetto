@@ -56,6 +56,30 @@
       },
       "revId": "e5d8d94e5d8b306aa32f8cf60d92a0f83df3d0ae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfa16ac1_cbcf6ebf",
+        "filename": "ui/src/plugins/dev.perfetto.AndroidStartup/index.ts",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-02T13:17:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a42eb10_2e9cc8f1",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "e5d8d94e5d8b306aa32f8cf60d92a0f83df3d0ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
