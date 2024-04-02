@@ -30,6 +30,8 @@ import {Button} from '../widgets/button';
 import {Icon} from '../widgets/icon';
 import {Modal, ModalAttrs} from '../widgets/modal';
 import {Popup} from '../widgets/popup';
+import {EmptyState} from '../widgets/empty_state';
+import {Spinner} from '../widgets/spinner';
 
 import {Flamegraph, NodeRendering} from './flamegraph';
 import {globals} from './globals';
@@ -129,6 +131,7 @@ export class FlamegraphDetailsPanel implements m.ClassComponent {
                 m(DurationWidget, {dur: flamegraphDetails.dur}),
               ),
               m('input[type=text][placeholder=Focus]', {
+                style: {marginRight: '6px'},
                 oninput: (e: Event) => {
                   const target = e.target as HTMLInputElement;
                   this.focusRegex = target.value;
@@ -148,20 +151,36 @@ export class FlamegraphDetailsPanel implements m.ClassComponent {
             ]),
           ],
         ),
-        m(`canvas[ref=canvas]`, {
-          style: `height:${height}px; width:100%`,
-          onmousemove: (e: MouseEvent) => {
-            const {offsetX, offsetY} = e;
-            this.onMouseMove({x: offsetX, y: offsetY});
-          },
-          onmouseout: () => {
-            this.onMouseOut();
-          },
-          onclick: (e: MouseEvent) => {
-            const {offsetX, offsetY} = e;
-            this.onMouseClick({x: offsetX, y: offsetY});
-          },
-        }),
+        m(
+          '.flamegraph-content',
+          flamegraphDetails.graphLoading
+            ? m(
+                '.loading-container',
+                m(
+                  EmptyState,
+                  {
+                    icon: 'bar_chart',
+                    title: 'Computing graph ...',
+                    className: 'flamegraph-loading',
+                  },
+                  m(Spinner, {easing: true}),
+                ),
+              )
+            : m(`canvas[ref=canvas]`, {
+                style: `height:${height}px; width:100%`,
+                onmousemove: (e: MouseEvent) => {
+                  const {offsetX, offsetY} = e;
+                  this.onMouseMove({x: offsetX, y: offsetY});
+                },
+                onmouseout: () => {
+                  this.onMouseOut();
+                },
+                onclick: (e: MouseEvent) => {
+                  const {offsetX, offsetY} = e;
+                  this.onMouseClick({x: offsetX, y: offsetY});
+                },
+              }),
+        ),
       );
     } else {
       return m(
