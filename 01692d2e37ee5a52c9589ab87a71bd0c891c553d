@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da2cfa5e_9c5a179a",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-02T09:49:34Z",
+      "side": 1,
+      "message": "The convention is `using MachineId \u003d tables::MachineTable::Id;`. MachineIdValue is `MachineId::value`, without needing to include trace_storage.h.",
+      "revId": "01692d2e37ee5a52c9589ab87a71bd0c891c553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
