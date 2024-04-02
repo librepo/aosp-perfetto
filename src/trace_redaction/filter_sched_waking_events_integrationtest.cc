@@ -26,9 +26,10 @@
 #include "src/base/test/tmp_dir_tree.h"
 #include "src/base/test/utils.h"
 #include "src/trace_redaction/build_timeline.h"
+#include "src/trace_redaction/filter_sched_waking_events.h"
 #include "src/trace_redaction/find_package_uid.h"
 #include "src/trace_redaction/optimize_timeline.h"
-#include "src/trace_redaction/redact_sched_waking.h"
+#include "src/trace_redaction/scrub_ftrace_events.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 #include "src/trace_redaction/trace_redactor.h"
 #include "test/gtest_and_gmock.h"
@@ -50,10 +51,13 @@ constexpr std::string_view kPackageName =
 class RedactSchedWakingIntegrationTest : public testing::Test {
  protected:
   void SetUp() override {
+    auto transformer = std::make_unique<ScrubFtraceEvents>();
+    transformer->emplace_back<FilterSchedWakingEvents>();
+
     redactor_.collectors()->emplace_back(new FindPackageUid());
     redactor_.collectors()->emplace_back(new BuildTimeline());
     redactor_.builders()->emplace_back(new OptimizeTimeline());
-    redactor_.transformers()->emplace_back(new RedactSchedWaking());
+    redactor_.transformers()->push_back(std::move(transformer));
 
     context_.package_name = kPackageName;
 
