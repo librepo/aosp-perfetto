@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7df6142f_17f84a7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-04-02T05:42:19Z",
+      "side": 1,
+      "message": "I would specify in the commit message that this is a generic version of the `android_blocking_calls_cuj`, that instead of only considering what\u0027s happening inside each CUJ considers the entire trace, grouping per process",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 68
+      },
+      "revId": "4844881617b951a3a257698459e5068455d2d968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a90e3a44_f4e6b433",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1523749
+      },
+      "writtenOn": "2024-04-02T05:42:19Z",
+      "side": 1,
+      "message": "nit, optional: consider adding also the flag to filter the execution of those new/modified tests only.",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 74
+      },
+      "revId": "4844881617b951a3a257698459e5068455d2d968",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
