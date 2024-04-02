@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85127fb_fc43c01e",
+        "filename": "protos/perfetto/metrics/android/android_oom_adjuster_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1346941
+      },
+      "writtenOn": "2024-04-02T15:09:26Z",
+      "side": 1,
+      "message": "As discussed offline, this category doesn\u0027t make much sense because there\u0027s no clear event of the process that caused an oom adjust update, what we guess is the processes that transitioned because of an update. \n\nA more interesting metric would be:\n1. The total duration per bucket\n2. The total duration per process per bucket",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 83
+      },
+      "revId": "d312999dd8934c07e50fde162a3360d43364107b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
