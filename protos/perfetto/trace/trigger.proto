@@ -28,4 +28,6 @@ message Trigger {
   optional string producer_name = 2;
   // The verified UID of the producer.
   optional int32 trusted_producer_uid = 3;
+  // MD5 hash of the trigger name.
+  optional string trigger_name_hash = 4;
 }
