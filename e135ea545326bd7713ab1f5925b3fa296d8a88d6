@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4379020d_408f1d5d",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-02T09:56:17Z",
+      "side": 1,
+      "message": "Removed in PS#2.",
+      "parentUuid": "64d0ad4f_5ef96dea",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "e135ea545326bd7713ab1f5925b3fa296d8a88d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "526011ff_4ebac652",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-03-26T14:46:52Z",
       "side": 1,
       "message": "This needs some non-trivial testing. It\u0027s not obviously clear to me why this logic is correct (what if two different machines had queues which with the lowest and second lowest timestamp?). I think the below logic would fail in that case no?",
+      "range": {
+        "startLine": 102,
+        "startChar": 12,
+        "endLine": 121,
+        "endChar": 57
+      },
+      "revId": "e135ea545326bd7713ab1f5925b3fa296d8a88d6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3abafc5b_cee86d06",
+        "filename": "src/trace_processor/sorter/trace_sorter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-02T09:56:17Z",
+      "side": 1,
+      "message": "Added unit test (and locally run with higher strength (50 machines * 5000 trace blob size).",
+      "parentUuid": "526011ff_4ebac652",
       "range": {
         "startLine": 102,
         "startChar": 12,
