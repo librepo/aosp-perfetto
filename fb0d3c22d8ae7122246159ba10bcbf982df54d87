@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77e28469_d9212fa3",
+        "filename": "src/trace_processor/perfetto_sql/engine/table_pointer_module.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-02T12:34:33Z",
+      "side": 1,
+      "message": "Not sqlite namespace?",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 35
+      },
+      "revId": "fb0d3c22d8ae7122246159ba10bcbf982df54d87",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
