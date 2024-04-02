@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e45e492_7b1b3ff8",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-02T13:45:12Z",
+      "side": 1,
+      "message": "All changes in this file are due to `ui/prettier-all`.",
+      "revId": "bbc7e24d2bdd80d19790d86950f4a1bd301a1487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb7b0b19_2f5e8795",
+        "filename": "ui/src/frontend/thread_state_tab.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-02T13:45:12Z",
+      "side": 1,
+      "message": "All changes in this file are due to `ui/prettier-all`.",
+      "revId": "bbc7e24d2bdd80d19790d86950f4a1bd301a1487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
