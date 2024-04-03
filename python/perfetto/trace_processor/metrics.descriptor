@@ -925,8 +925,8 @@ maxRuntime$
 name (	RnameY
 threads (2?.perfetto.protos.AndroidSimpleperfMetric.PerfEventMetric.ThreadRthreads
 total (Rtotal
-—1
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"•0
+Ó8
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"Ñ7
 AndroidStartupMetricG
 startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupó
 TaskStateBreakdown$
@@ -1017,7 +1017,32 @@ firstFrame÷
 dex2oat_dur_ns (Rdex2oatDurNsK
 SlowStartReasonDetailed
 reason (	Rreason
-details (	RdetailsŒ
+details (	Rdetailsê
+SlowStartReason
+reason (	RreasonK
+	reason_id (2..perfetto.protos.AndroidStartupMetric.ReasonIdRreasonId[
+expected_value (24.perfetto.protos.AndroidStartupMetric.ThresholdValueRexpectedValueT
+actual_value (21.perfetto.protos.AndroidStartupMetric.ActualValueRactualValue'
+launch_duration (RlaunchDuration
+duration (RdurationQ
+trace_slice (20.perfetto.protos.AndroidStartupMetric.TraceSliceR
+traceSlice'
+additional_info (	RadditionalInfo”
+ThresholdValue
+value (RvalueG
+unit (23.perfetto.protos.AndroidStartupMetric.ThresholdUnitRunit#
+higher_better (RhigherBetterL
+ActualValue
+value (Rvalue'
+actual_duration (RactualDuration‚
+
+TraceSlice
+
+start_time (R	startTime
+end_time (RendTime
+slice_id (RsliceId
+thread_utid (R
+threadUtidŒ
 Startup
 
 startup_id (R	startupId!
@@ -1043,7 +1068,15 @@ dlopenFile?
 system_state (21.perfetto.protos.AndroidStartupMetric.SystemStateRsystemState*
 slow_start_reason (	RslowStartReasonz
 slow_start_reason_detailed (2=.perfetto.protos.AndroidStartupMetric.SlowStartReasonDetailedRslowStartReasonDetailedJ
-
+"-
+ReasonId
+run_from_apk 
+gc_activity"4
+ThresholdUnit
+ms 
+
+percentage
+boolean
 Ñ
 4protos/perfetto/metrics/android/surfaceflinger.protoperfetto.protos"‡
 AndroidSurfaceflingerMetric#
