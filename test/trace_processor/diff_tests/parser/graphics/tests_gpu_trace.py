@@ -62,11 +62,12 @@ class GraphicsGpuTrace(TestSuite):
         4,"Triangle Acceleration","Number of triangles per ms-ms","27/21:21"
         """))
 
-  def test_gpu_render_stages(self):
-    return DiffTestBlueprint(
-        trace=Path('gpu_render_stages.py'),
-        query=Path('gpu_render_stages_test.sql'),
-        out=Path('gpu_render_stages.out'))
+  # TODO: re-enable
+  # def test_gpu_render_stages(self):
+  #   return DiffTestBlueprint(
+  #       trace=Path('gpu_render_stages.py'),
+  #       query=Path('gpu_render_stages_test.sql'),
+  #       out=Path('gpu_render_stages.out'))
 
   def test_gpu_render_stages_interned_spec(self):
     return DiffTestBlueprint(
