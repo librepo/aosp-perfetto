@@ -925,8 +925,8 @@ maxRuntime$
 name (	RnameY
 threads (2?.perfetto.protos.AndroidSimpleperfMetric.PerfEventMetric.ThreadRthreads
 total (Rtotal
-—1
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"•0
+©>
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"§=
 AndroidStartupMetricG
 startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupó
 TaskStateBreakdown$
@@ -1017,7 +1017,65 @@ firstFrame÷
 dex2oat_dur_ns (Rdex2oatDurNsK
 SlowStartReasonDetailed
 reason (	Rreason
-details (	RdetailsŒ
+details (	Rdetailsà	
+SlowStartReason
+reason (	Rreason[
+	reason_id (2>.perfetto.protos.AndroidStartupMetric.SlowStartReason.ReasonIdRreasonId[
+expected_value (24.perfetto.protos.AndroidStartupMetric.ThresholdValueRexpectedValueT
+actual_value (21.perfetto.protos.AndroidStartupMetric.ActualValueRactualValue'
+launch_duration (RlaunchDuration
+duration (RdurationQ
+trace_slice (20.perfetto.protos.AndroidStartupMetric.TraceSliceR
+traceSlice'
+additional_info (	RadditionalInfo"ã
+ReasonId
+noBaselineOrCloudProfiles 
+
+runFromApk
+unlockRunning
+appInDebuggableMode
+
+gcActivity
+dex2oatRunning
+installdRunning!
+mainThreadTimeSpentInRunnable+
+'mainThreadTimeSpentInInterruptibleSleep#
+mainThreadTimeSpentInBlockingIO	,
+(mainThreadTImeSpentInOpenDexFilesFromOat
+
+timeSpentInBindApplication
+timeSpentInViewInflation+
+'timeSpentInResourcesManagerGetResources
+timeSpentVerifyingClasses,
+(potentialCpuContentionWithAnotherProcess
+jitActivity
+mainThreadLockContention
+mainThreadMonitorContention
+jitCcompiledMethods
+broadcastDispatchedCount
+broadcastReceivedCount
+startupRunningConcurrent'
+#mainThreadBinderTransactionsBlockedÙ
+ThresholdValue
+value (RvalueV
+unit (2B.perfetto.protos.AndroidStartupMetric.ThresholdValue.ThresholdUnitRunit#
+higher_better (RhigherBetter"4
+ThresholdUnit
+ms 
+
+percentage
+booleanL
+ActualValue
+value (Rvalue'
+actual_duration (RactualDuration‚
+
+TraceSlice
+
+start_time (R	startTime
+end_time (RendTime
+slice_id (RsliceId
+thread_utid (R
+threadUtidŒ
 Startup
 
 startup_id (R	startupId!
