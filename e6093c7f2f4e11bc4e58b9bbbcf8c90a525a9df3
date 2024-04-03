@@ -22,6 +22,30 @@
       },
       "revId": "e6093c7f2f4e11bc4e58b9bbbcf8c90a525a9df3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162d479f_be0d721a",
+        "filename": "src/trace_processor/tables/counter_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-03T06:57:30Z",
+      "side": 1,
+      "message": "Should we make this CppOptional(CppTableId(MACHINE_TABLE)) to make this nullable in inserting to the table? Or we can use 0 for the default machine?",
+      "parentUuid": "944689cd_f86634c6",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "e6093c7f2f4e11bc4e58b9bbbcf8c90a525a9df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
