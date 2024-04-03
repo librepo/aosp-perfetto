@@ -189,6 +189,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3557d09_36e48ba3",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-03T10:24:51Z",
+      "side": 1,
+      "message": "For me that is not the explanation of the algorithm is only writing what actions are happening there. With this logic we could argue that those comments are also useless, as one should just understand code. I would imagine explaining the algorithm like:\n\"\"\" To get the forest we first",
+      "parentUuid": "eb4f8ec2_b3df90ac",
+      "range": {
+        "startLine": 111,
+        "startChar": 30,
+        "endLine": 111,
+        "endChar": 35
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d3bec10_fd13f887",
@@ -555,6 +579,30 @@
       "side": 1,
       "message": "No this is an algorithm which only works on trees so should live in its own package.",
       "parentUuid": "dbb1ecc3_7a1964a0",
+      "range": {
+        "startLine": 28,
+        "startChar": 34,
+        "endLine": 28,
+        "endChar": 49
+      },
+      "revId": "a9c81ee6effee37e1a5f7d98df9fa1dbf62921ae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae0612a3_c1f3805c",
+        "filename": "test/trace_processor/diff_tests/stdlib/trees/partition.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-03T10:24:51Z",
+      "side": 1,
+      "message": "Trees are a subcategory of graphs. I don\u0027t believe it\u0027s clear to the user that they should look for trees somewhere else than graphs.",
+      "parentUuid": "9a90bc04_801983d2",
       "range": {
         "startLine": 28,
         "startChar": 34,
