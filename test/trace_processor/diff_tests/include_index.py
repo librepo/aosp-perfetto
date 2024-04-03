@@ -117,6 +117,7 @@ from diff_tests.stdlib.span_join.tests_regression import SpanJoinRegression
 from diff_tests.stdlib.span_join.tests_smoke import SpanJoinSmoke
 from diff_tests.stdlib.tests import StdlibSmoke
 from diff_tests.stdlib.timestamps.tests import Timestamps
+from diff_tests.stdlib.trees.partition import TreePartitionTests
 from diff_tests.syntax.filtering_tests import PerfettoFiltering
 from diff_tests.syntax.function_tests import PerfettoFunction
 from diff_tests.syntax.include_tests import PerfettoInclude
@@ -277,6 +278,8 @@ def fetch_all_diff_tests(index_path: str) -> List['testing.TestCase']:
       *IntervalsIntersect(index_path, 'stdlib/intervals',
                           'StdlibIntervals').fetch(),
       *Timestamps(index_path, 'stdlib/timestamps', 'Timestamps').fetch(),
+      *TreePartitionTests(index_path, 'stdlib/trees',
+                          'TreePartitionTests').fetch(),
   ] + chrome_stdlib_tests
 
   syntax_tests = [
