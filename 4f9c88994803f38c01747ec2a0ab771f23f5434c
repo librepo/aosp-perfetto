@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05b21fda_155c8653",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-03T13:43:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e78b3e1_c8907bce",
+      "range": {
+        "startLine": 73,
+        "startChar": 22,
+        "endLine": 73,
+        "endChar": 48
+      },
+      "revId": "4f9c88994803f38c01747ec2a0ab771f23f5434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1c85a91c_9a7838c9",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-03T12:45:19Z",
       "side": 1,
       "message": "What about for the last slice? This will return null. Please think about what should be there,. If null is intentional, add a comment and test.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 31
+      },
+      "revId": "4f9c88994803f38c01747ec2a0ab771f23f5434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa9239fb_b7eb8c30",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-03T13:43:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1c85a91c_9a7838c9",
       "range": {
         "startLine": 81,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9f0dfbb7_cc8bfafb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-03T13:43:42Z",
+      "side": 1,
+      "message": "I don\u0027t see why. dur \u003d -1 is treated as data loss, which should not render the table unfeasible for interval_intersect. We are filtering it out everywhere either way.",
+      "parentUuid": "be27c419_15b24d37",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "4f9c88994803f38c01747ec2a0ab771f23f5434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96830348_9966c1a2",
         "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
         "patchSetId": 2
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-03T12:45:19Z",
       "side": 1,
       "message": "Why, it doesn\u0027t seem used below?",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 13
+      },
+      "revId": "4f9c88994803f38c01747ec2a0ab771f23f5434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f83bfd8e_c1c74356",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-03T13:43:42Z",
+      "side": 1,
+      "message": "It is used for the partition but yeah, I can just move it to the window there.",
+      "parentUuid": "96830348_9966c1a2",
       "range": {
         "startLine": 84,
         "startChar": 0,
@@ -106,6 +202,30 @@
       "writtenOn": "2024-04-03T12:45:19Z",
       "side": 1,
       "message": "Would be more efficient if you just do a limit 1 + IS NOT NULL instead.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 22
+      },
+      "revId": "4f9c88994803f38c01747ec2a0ab771f23f5434c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a49031b_1ee1d8fa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-03T13:43:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c35bcbac_32514cef",
       "range": {
         "startLine": 85,
         "startChar": 1,
