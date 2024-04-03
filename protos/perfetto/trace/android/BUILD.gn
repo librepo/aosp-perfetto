@@ -29,11 +29,6 @@ perfetto_proto_library("@TYPE@") {
     "initial_display_state.proto",
     "network_trace.proto",
     "packages_list.proto",
-    "protolog.proto",
-    "shell_transition.proto",
-    "surfaceflinger_common.proto",
-    "surfaceflinger_layers.proto",
-    "surfaceflinger_transactions.proto",
   ]
 }
 
@@ -49,9 +44,18 @@ perfetto_proto_library("winscope_deps") {
   ]
 }
 
-perfetto_proto_library("winscope_descriptor") {
-  proto_generators = [ "descriptor" ]
-  generate_descriptor = "winscope.descriptor"
+perfetto_proto_library("winscope_trace_packet:@TYPE@") {
+  proto_generators = [
+    "zero",
+    "source_set",
+  ]
   deps = [ ":winscope_deps" ]
-  sources = [ "winscope.proto" ]
+  sources = [ "winscope_trace_packet.proto" ]
+}
+
+perfetto_proto_library("winscope_descriptor") {
+    proto_generators = [ "descriptor" ]
+    generate_descriptor = "winscope.descriptor"
+    deps = [ ":winscope_deps" ]
+    sources = [ "winscope_trace_packet.proto" ]
 }
