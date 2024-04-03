@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c7a07d_4057c90c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-03T11:33:08Z",
+      "side": 1,
+      "message": "LGTM, but I can\u0027t really comment on the SQL bits.",
+      "revId": "c600205dbf14a8cae296fb860982355ce3382300",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "596bda36_aa7cb5eb",
