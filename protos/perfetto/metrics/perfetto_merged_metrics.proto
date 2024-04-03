@@ -2209,6 +2209,72 @@ message AndroidStartupMetric {
     optional string details = 2;
   }
 
+  // Contains information for slow startup causes.
+  message SlowStartReason {
+    // Brief description for human readability.
+    optional string reason = 1;
+
+    // Points to reason description and solution.
+    optional ReasonId reason_id = 2;
+
+    // Expected value (inherited from threshold definition).
+    optional ThresholdValue expected_value = 3;
+
+    // Actual value
+    repeated ActualValue actual_value = 4;
+
+    // Launch duration
+    optional int64 launch_duration = 5;
+
+    // Sum of durations of slices/threads in trace_slice.
+    // Can be used to decide severity level.
+    optional int64  duration = 6;
+
+    // Information of start, end time and slices/threads to focused on.
+    // sorted by the slice duration in descending order.
+    repeated TraceSlice trace_slice = 7;
+
+    // Details specific for a reason.
+    optional string additional_info = 8;
+  }
+
+  message ThresholdValue {
+    // Expected value. 1 for true and 0 for false for booleans.
+    optional int64  value = 1;
+
+    // Expected value unit. enum, i.e. "ms", "%"
+    optional ThresholdUnit unit = 2;
+
+    // If the value should be higher or lower than threshold.
+    optional bool higher_better = 3;
+  }
+
+  message ActualValue {
+    // Actual value. 1 for true and 0 for false for booleans.
+    optional int64 value = 1;
+
+    // Actual duration for percentage thresholds only.
+    optional int64 actual_duration = 2;
+  }
+
+  message TraceSlice {
+    optional int64 start_time = 1;
+    optional int64 end_time = 2;
+    repeated int64 slice_id = 3;
+    repeated int64  thread_utid = 4;
+  }
+
+  enum ReasonId {
+    run_from_apk = 0;
+    gc_activity = 1;
+  }
+
+  enum ThresholdUnit {
+    ms = 0;
+    percentage = 1;
+    boolean = 2;
+  }
+
   // Next id: 22
   message Startup {
     // Random id uniquely identifying an app startup in this trace.
