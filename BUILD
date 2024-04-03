@@ -318,6 +318,7 @@ perfetto_cc_library(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",
@@ -4579,11 +4580,6 @@ perfetto_proto_library(
         "protos/perfetto/trace/android/initial_display_state.proto",
         "protos/perfetto/trace/android/network_trace.proto",
         "protos/perfetto/trace/android/packages_list.proto",
-        "protos/perfetto/trace/android/protolog.proto",
-        "protos/perfetto/trace/android/shell_transition.proto",
-        "protos/perfetto/trace/android/surfaceflinger_common.proto",
-        "protos/perfetto/trace/android/surfaceflinger_layers.proto",
-        "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
     ],
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,
@@ -4593,9 +4589,20 @@ perfetto_proto_library(
     ],
 )
 
-# GN target: //protos/perfetto/trace/android:winscope_deps
+# GN target: //protos/perfetto/trace/android:winscope_descriptor
+perfetto_proto_descriptor(
+    name = "protos_perfetto_trace_android_winscope_descriptor",
+    deps = [
+        ":protos_perfetto_trace_android_winscope_descriptor_deps_protos",
+    ],
+    outs = [
+        "protos_perfetto_trace_android_winscope_descriptor.bin",
+    ],
+)
+
+# GN target: //protos/perfetto/trace/android:winscope_descriptor_deps
 perfetto_proto_library(
-    name = "protos_perfetto_trace_android_winscope_deps_protos",
+    name = "protos_perfetto_trace_android_winscope_descriptor_deps_protos",
     srcs = [
         "protos/perfetto/trace/android/protolog.proto",
         "protos/perfetto/trace/android/shell_transition.proto",
@@ -4611,14 +4618,94 @@ perfetto_proto_library(
     ],
 )
 
-# GN target: //protos/perfetto/trace/android:winscope_descriptor
-perfetto_proto_descriptor(
-    name = "protos_perfetto_trace_android_winscope_descriptor",
-    deps = [
-        ":protos_perfetto_trace_android_winscope_deps_protos",
+# GN target: //protos/perfetto/trace/android:winscope_trace_packet:source_set
+perfetto_proto_library(
+    name = "protos_perfetto_trace_android_winscope_trace_packet_protos",
+    srcs = [
+        "protos/perfetto/trace/android/protolog.proto",
+        "protos/perfetto/trace/android/shell_transition.proto",
+        "protos/perfetto/trace/android/surfaceflinger_common.proto",
+        "protos/perfetto/trace/android/surfaceflinger_layers.proto",
+        "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
+        "protos/perfetto/trace/android/winscope_trace_packet.proto",
     ],
-    outs = [
-        "protos_perfetto_trace_android_winscope_descriptor.bin",
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+    deps = [
+        ":protos_perfetto_common_protos",
+        ":protos_perfetto_config_android_protos",
+        ":protos_perfetto_config_ftrace_protos",
+        ":protos_perfetto_config_gpu_protos",
+        ":protos_perfetto_config_inode_file_protos",
+        ":protos_perfetto_config_interceptors_protos",
+        ":protos_perfetto_config_power_protos",
+        ":protos_perfetto_config_process_stats_protos",
+        ":protos_perfetto_config_profiling_protos",
+        ":protos_perfetto_config_protos",
+        ":protos_perfetto_config_statsd_protos",
+        ":protos_perfetto_config_sys_stats_protos",
+        ":protos_perfetto_config_system_info_protos",
+        ":protos_perfetto_config_track_event_protos",
+        ":protos_perfetto_trace_android_protos",
+        ":protos_perfetto_trace_chrome_protos",
+        ":protos_perfetto_trace_etw_protos",
+        ":protos_perfetto_trace_filesystem_protos",
+        ":protos_perfetto_trace_ftrace_protos",
+        ":protos_perfetto_trace_gpu_protos",
+        ":protos_perfetto_trace_interned_data_protos",
+        ":protos_perfetto_trace_minimal_protos",
+        ":protos_perfetto_trace_non_minimal_protos",
+        ":protos_perfetto_trace_perfetto_protos",
+        ":protos_perfetto_trace_power_protos",
+        ":protos_perfetto_trace_profiling_protos",
+        ":protos_perfetto_trace_ps_protos",
+        ":protos_perfetto_trace_statsd_protos",
+        ":protos_perfetto_trace_sys_stats_protos",
+        ":protos_perfetto_trace_system_info_protos",
+        ":protos_perfetto_trace_track_event_protos",
+        ":protos_perfetto_trace_translation_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/trace/android:winscope_trace_packet:zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_trace_android_winscope_trace_packet_zero",
+    deps = [
+        ":protos_perfetto_common_source_set",
+        ":protos_perfetto_common_zero",
+        ":protos_perfetto_config_android_source_set",
+        ":protos_perfetto_config_ftrace_source_set",
+        ":protos_perfetto_config_gpu_source_set",
+        ":protos_perfetto_config_inode_file_source_set",
+        ":protos_perfetto_config_interceptors_source_set",
+        ":protos_perfetto_config_power_source_set",
+        ":protos_perfetto_config_process_stats_source_set",
+        ":protos_perfetto_config_profiling_source_set",
+        ":protos_perfetto_config_source_set",
+        ":protos_perfetto_config_statsd_source_set",
+        ":protos_perfetto_config_sys_stats_source_set",
+        ":protos_perfetto_config_system_info_source_set",
+        ":protos_perfetto_config_track_event_source_set",
+        ":protos_perfetto_trace_android_source_set",
+        ":protos_perfetto_trace_android_winscope_trace_packet_protos",
+        ":protos_perfetto_trace_chrome_source_set",
+        ":protos_perfetto_trace_etw_source_set",
+        ":protos_perfetto_trace_filesystem_source_set",
+        ":protos_perfetto_trace_ftrace_source_set",
+        ":protos_perfetto_trace_gpu_source_set",
+        ":protos_perfetto_trace_interned_data_source_set",
+        ":protos_perfetto_trace_minimal_source_set",
+        ":protos_perfetto_trace_non_minimal_source_set",
+        ":protos_perfetto_trace_perfetto_source_set",
+        ":protos_perfetto_trace_power_source_set",
+        ":protos_perfetto_trace_profiling_source_set",
+        ":protos_perfetto_trace_ps_source_set",
+        ":protos_perfetto_trace_statsd_source_set",
+        ":protos_perfetto_trace_sys_stats_source_set",
+        ":protos_perfetto_trace_system_info_source_set",
+        ":protos_perfetto_trace_track_event_source_set",
+        ":protos_perfetto_trace_translation_source_set",
     ],
 )
 
@@ -5787,6 +5874,7 @@ perfetto_cc_library(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",
@@ -5946,6 +6034,7 @@ perfetto_cc_binary(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",
@@ -6174,6 +6263,7 @@ perfetto_cc_binary(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",
