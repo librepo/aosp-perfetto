@@ -17,25 +17,35 @@
 #include "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.h"
 
 #include <sqlite3.h>
-#include <string.h>
-
 #include <algorithm>
+#include <cstdint>
+#include <cstring>
+#include <limits>
+#include <memory>
+#include <optional>
 #include <set>
+#include <string>
+#include <tuple>
 #include <utility>
+#include <vector>
 
 #include "perfetto/base/compiler.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_splitter.h"
 #include "perfetto/ext/base/string_utils.h"
-#include "perfetto/ext/base/string_view.h"
+#include "perfetto/trace_processor/basic_types.h"
+#include "perfetto/trace_processor/status.h"
 #include "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.h"
+#include "src/trace_processor/sqlite/bindings/sqlite_result.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
+#include "src/trace_processor/sqlite/sql_source.h"
+#include "src/trace_processor/sqlite/sqlite_table.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 #include "src/trace_processor/tp_metatrace.h"
 #include "src/trace_processor/util/status_macros.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 namespace {
 
@@ -108,112 +118,114 @@ std::string EscapedSqliteValueAsString(sqlite3_value* value) {
 
 }  // namespace
 
-SpanJoinOperatorTable::SpanJoinOperatorTable(sqlite3*,
+SpanJoinOperatorTable::SpanJoinOperatorTable(std::string module_name,
                                              PerfettoSqlEngine* engine)
     : engine_(engine) {}
-SpanJoinOperatorTable::~SpanJoinOperatorTable() = default;
 
-util::Status SpanJoinOperatorTable::Init(int argc,
-                                         const char* const* argv,
-                                         Schema* schema) {
-  // argv[0] - argv[2] are SQLite populated fields which are always present.
-  if (argc < 5)
-    return util::Status("SPAN_JOIN: expected at least 2 args");
+// util::Status SpanJoinOperatorTable::Init(int argc,
+//                                          const char* const* argv,
+//                                          SqliteTableLegacy::Schema* schema) {
+//   // argv[0] - argv[2] are SQLite populated fields which are always present.
+//   if (argc < 5)
+//     return util::Status("SPAN_JOIN: expected at least 2 args");
 
-  TableDescriptor t1_desc;
-  auto status = TableDescriptor::Parse(
-      std::string(reinterpret_cast<const char*>(argv[3])), &t1_desc);
-  if (!status.ok())
-    return status;
+//   TableDescriptor t1_desc;
+//   auto status = TableDescriptor::Parse(
+//       std::string(reinterpret_cast<const char*>(argv[3])), &t1_desc);
+//   if (!status.ok())
+//     return status;
 
-  TableDescriptor t2_desc;
-  status = TableDescriptor::Parse(
-      std::string(reinterpret_cast<const char*>(argv[4])), &t2_desc);
-  if (!status.ok())
-    return status;
+//   TableDescriptor t2_desc;
+//   status = TableDescriptor::Parse(
+//       std::string(reinterpret_cast<const char*>(argv[4])), &t2_desc);
+//   if (!status.ok())
+//     return status;
 
-  // Check that the partition columns match between the two tables.
-  if (t1_desc.partition_col == t2_desc.partition_col) {
-    partitioning_ = t1_desc.IsPartitioned()
-                        ? PartitioningType::kSamePartitioning
-                        : PartitioningType::kNoPartitioning;
-  } else if (t1_desc.IsPartitioned() && t2_desc.IsPartitioned()) {
-    return util::ErrStatus(
-        "SPAN_JOIN: mismatching partitions between the two tables; "
-        "(partition %s in table %s, partition %s in table %s)",
-        t1_desc.partition_col.c_str(), t1_desc.name.c_str(),
-        t2_desc.partition_col.c_str(), t2_desc.name.c_str());
-  } else {
-    partitioning_ = PartitioningType::kMixedPartitioning;
-  }
+//   // Check that the partition columns match between the two tables.
+//   if (t1_desc.partition_col == t2_desc.partition_col) {
+//     partitioning_ = t1_desc.IsPartitioned()
+//                         ? PartitioningType::kSamePartitioning
+//                         : PartitioningType::kNoPartitioning;
+//   } else if (t1_desc.IsPartitioned() && t2_desc.IsPartitioned()) {
+//     return util::ErrStatus(
+//         "SPAN_JOIN: mismatching partitions between the two tables; "
+//         "(partition %s in table %s, partition %s in table %s)",
+//         t1_desc.partition_col.c_str(), t1_desc.name.c_str(),
+//         t2_desc.partition_col.c_str(), t2_desc.name.c_str());
+//   } else {
+//     partitioning_ = PartitioningType::kMixedPartitioning;
+//   }
 
-  bool t1_part_mixed = t1_desc.IsPartitioned() &&
-                       partitioning_ == PartitioningType::kMixedPartitioning;
-  bool t2_part_mixed = t2_desc.IsPartitioned() &&
-                       partitioning_ == PartitioningType::kMixedPartitioning;
+//   bool t1_part_mixed = t1_desc.IsPartitioned() &&
+//                        partitioning_ == PartitioningType::kMixedPartitioning;
+//   bool t2_part_mixed = t2_desc.IsPartitioned() &&
+//                        partitioning_ == PartitioningType::kMixedPartitioning;
 
-  EmitShadowType t1_shadow_type;
-  if (IsOuterJoin()) {
-    if (t1_part_mixed || partitioning_ == PartitioningType::kNoPartitioning) {
-      t1_shadow_type = EmitShadowType::kPresentPartitionOnly;
-    } else {
-      t1_shadow_type = EmitShadowType::kAll;
-    }
-  } else {
-    t1_shadow_type = EmitShadowType::kNone;
-  }
-  status = CreateTableDefinition(t1_desc, t1_shadow_type, &t1_defn_);
-  if (!status.ok())
-    return status;
+//   EmitShadowType t1_shadow_type;
+//   if (IsOuterJoin()) {
+//     if (t1_part_mixed || partitioning_ == PartitioningType::kNoPartitioning)
+//     {
+//       t1_shadow_type = EmitShadowType::kPresentPartitionOnly;
+//     } else {
+//       t1_shadow_type = EmitShadowType::kAll;
+//     }
+//   } else {
+//     t1_shadow_type = EmitShadowType::kNone;
+//   }
+//   status = CreateTableDefinition(t1_desc, t1_shadow_type, &t1_defn_);
+//   if (!status.ok())
+//     return status;
 
-  EmitShadowType t2_shadow_type;
-  if (IsOuterJoin() || IsLeftJoin()) {
-    if (t2_part_mixed || partitioning_ == PartitioningType::kNoPartitioning) {
-      t2_shadow_type = EmitShadowType::kPresentPartitionOnly;
-    } else {
-      t2_shadow_type = EmitShadowType::kAll;
-    }
-  } else {
-    t2_shadow_type = EmitShadowType::kNone;
-  }
-  status = CreateTableDefinition(t2_desc, t2_shadow_type, &t2_defn_);
-  if (!status.ok())
-    return status;
+//   EmitShadowType t2_shadow_type;
+//   if (IsOuterJoin() || IsLeftJoin()) {
+//     if (t2_part_mixed || partitioning_ == PartitioningType::kNoPartitioning)
+//     {
+//       t2_shadow_type = EmitShadowType::kPresentPartitionOnly;
+//     } else {
+//       t2_shadow_type = EmitShadowType::kAll;
+//     }
+//   } else {
+//     t2_shadow_type = EmitShadowType::kNone;
+//   }
+//   status = CreateTableDefinition(t2_desc, t2_shadow_type, &t2_defn_);
+//   if (!status.ok())
+//     return status;
 
-  std::vector<SqliteTableLegacy::Column> cols;
-  // Ensure the shared columns are consistently ordered and are not
-  // present twice in the final schema
-  cols.emplace_back(Column::kTimestamp, kTsColumnName, SqlValue::Type::kLong);
-  cols.emplace_back(Column::kDuration, kDurColumnName, SqlValue::Type::kLong);
-  if (partitioning_ != PartitioningType::kNoPartitioning)
-    cols.emplace_back(Column::kPartition, partition_col(),
-                      SqlValue::Type::kLong);
+//   std::vector<SqliteTableLegacy::Column> cols;
+//   // Ensure the shared columns are consistently ordered and are not
+//   // present twice in the final schema
+//   cols.emplace_back(Column::kTimestamp, kTsColumnName,
+//   SqlValue::Type::kLong); cols.emplace_back(Column::kDuration,
+//   kDurColumnName, SqlValue::Type::kLong); if (partitioning_ !=
+//   PartitioningType::kNoPartitioning)
+//     cols.emplace_back(Column::kPartition, partition_col(),
+//                       SqlValue::Type::kLong);
 
-  CreateSchemaColsForDefn(t1_defn_, &cols);
-  CreateSchemaColsForDefn(t2_defn_, &cols);
+//   CreateSchemaColsForDefn(t1_defn_, &cols);
+//   CreateSchemaColsForDefn(t2_defn_, &cols);
 
-  // Check if any column has : in its name. This often happens when SELECT *
-  // is used to create a view with the same column name in two joined tables.
-  for (const auto& col : cols) {
-    if (base::Contains(col.name(), ':')) {
-      return util::ErrStatus("SPAN_JOIN: column %s has illegal character :",
-                             col.name().c_str());
-    }
-  }
+//   // Check if any column has : in its name. This often happens when SELECT *
+//   // is used to create a view with the same column name in two joined tables.
+//   for (const auto& col : cols) {
+//     if (base::Contains(col.name(), ':')) {
+//       return util::ErrStatus("SPAN_JOIN: column %s has illegal character :",
+//                              col.name().c_str());
+//     }
+//   }
 
-  if (auto opt_dupe_col = HasDuplicateColumns(cols)) {
-    return util::ErrStatus(
-        "SPAN_JOIN: column %s present in both tables %s and %s",
-        opt_dupe_col->c_str(), t1_defn_.name().c_str(),
-        t2_defn_.name().c_str());
-  }
-  std::vector<size_t> primary_keys = {Column::kTimestamp};
-  if (partitioning_ != PartitioningType::kNoPartitioning)
-    primary_keys.push_back(Column::kPartition);
-  *schema = Schema(cols, primary_keys);
+//   if (auto opt_dupe_col = HasDuplicateColumns(cols)) {
+//     return util::ErrStatus(
+//         "SPAN_JOIN: column %s present in both tables %s and %s",
+//         opt_dupe_col->c_str(), t1_defn_.name().c_str(),
+//         t2_defn_.name().c_str());
+//   }
+//   std::vector<size_t> primary_keys = {Column::kTimestamp};
+//   if (partitioning_ != PartitioningType::kNoPartitioning)
+//     primary_keys.push_back(Column::kPartition);
+//   *schema = SqliteTableLegacy::Schema(cols, primary_keys);
 
-  return util::OkStatus();
-}
+//   return util::OkStatus();
+// }
 
 void SpanJoinOperatorTable::CreateSchemaColsForDefn(
     const TableDefinition& defn,
@@ -231,56 +243,52 @@ void SpanJoinOperatorTable::CreateSchemaColsForDefn(
   }
 }
 
-std::unique_ptr<SqliteTableLegacy::BaseCursor>
-SpanJoinOperatorTable::CreateCursor() {
-  return std::unique_ptr<SpanJoinOperatorTable::Cursor>(
-      new Cursor(this, engine_));
-}
+// int SpanJoinOperatorTable::BestIndex(const QueryConstraints& qc,
+//                                      SqliteTableLegacy::BestIndexInfo* info)
+//                                      {
+//   // TODO(lalitm): figure out cost estimation.
+//   const auto& ob = qc.order_by();
 
-int SpanJoinOperatorTable::BestIndex(const QueryConstraints& qc,
-                                     BestIndexInfo* info) {
-  // TODO(lalitm): figure out cost estimation.
-  const auto& ob = qc.order_by();
+//   if (partitioning_ == PartitioningType::kNoPartitioning) {
+//     // If both tables are not partitioned and we have a single order by on
+//     ts,
+//     // we return data in the correct order.
+//     info->sqlite_omit_order_by =
+//         ob.size() == 1 && ob[0].iColumn == Column::kTimestamp && !ob[0].desc;
+//   } else {
+//     // If one of the tables is partitioned, and we have an order by on the
+//     // partition column followed (optionally) by an order by on timestamp, we
+//     // return data in the correct order.
+//     bool is_first_ob_partition =
+//         !ob.empty() && ob[0].iColumn == Column::kPartition && !ob[0].desc;
+//     bool is_second_ob_ts =
+//         ob.size() >= 2 && ob[1].iColumn == Column::kTimestamp && !ob[1].desc;
+//     info->sqlite_omit_order_by =
+//         (ob.size() == 1 && is_first_ob_partition) ||
+//         (ob.size() == 2 && is_first_ob_partition && is_second_ob_ts);
+//   }
 
-  if (partitioning_ == PartitioningType::kNoPartitioning) {
-    // If both tables are not partitioned and we have a single order by on ts,
-    // we return data in the correct order.
-    info->sqlite_omit_order_by =
-        ob.size() == 1 && ob[0].iColumn == Column::kTimestamp && !ob[0].desc;
-  } else {
-    // If one of the tables is partitioned, and we have an order by on the
-    // partition column followed (optionally) by an order by on timestamp, we
-    // return data in the correct order.
-    bool is_first_ob_partition =
-        ob.size() >= 1 && ob[0].iColumn == Column::kPartition && !ob[0].desc;
-    bool is_second_ob_ts =
-        ob.size() >= 2 && ob[1].iColumn == Column::kTimestamp && !ob[1].desc;
-    info->sqlite_omit_order_by =
-        (ob.size() == 1 && is_first_ob_partition) ||
-        (ob.size() == 2 && is_first_ob_partition && is_second_ob_ts);
-  }
+//   const auto& cs = qc.constraints();
+//   for (uint32_t i = 0; i < cs.size(); ++i) {
+//     if (cs[i].op == kSourceGeqOpCode) {
+//       info->sqlite_omit_constraint[i] = true;
+//     }
+//   }
 
-  const auto& cs = qc.constraints();
-  for (uint32_t i = 0; i < cs.size(); ++i) {
-    if (cs[i].op == kSourceGeqOpCode) {
-      info->sqlite_omit_constraint[i] = true;
-    }
-  }
+//   return SQLITE_OK;
+// }
 
-  return SQLITE_OK;
-}
-
-int SpanJoinOperatorTable::FindFunction(const char* name,
-                                        FindFunctionFn* fn,
-                                        void**) {
-  if (base::CaseInsensitiveEqual(name, "source_geq")) {
-    *fn = [](sqlite3_context* ctx, int, sqlite3_value**) {
-      return sqlite::result::Error(ctx, "Should not be called.");
-    };
-    return kSourceGeqOpCode;
-  }
-  return 0;
-}
+// int SpanJoinOperatorTable::FindFunction(const char* name,
+//                                         FindFunctionFn* fn,
+//                                         void**) {
+//   if (base::CaseInsensitiveEqual(name, "source_geq")) {
+//     *fn = [](sqlite3_context* ctx, int, sqlite3_value**) {
+//       return sqlite::result::Error(ctx, "Should not be called.");
+//     };
+//     return kSourceGeqOpCode;
+//   }
+//   return 0;
+// }
 
 std::vector<std::string>
 SpanJoinOperatorTable::ComputeSqlConstraintsForDefinition(
@@ -364,7 +372,8 @@ util::Status SpanJoinOperatorTable::CreateTableDefinition(
     return util::ErrStatus(
         "SPAN_JOIN: Missing one of columns {ts, dur} in table %s",
         desc.name.c_str());
-  } else if (desc.IsPartitioned() && partition_idx >= cols.size()) {
+  }
+  if (desc.IsPartitioned() && partition_idx >= cols.size()) {
     return util::ErrStatus("SPAN_JOIN: Missing partition column %s in table %s",
                            desc.partition_col.c_str(), desc.name.c_str());
   }
@@ -380,57 +389,59 @@ util::Status SpanJoinOperatorTable::CreateTableDefinition(
 std::string SpanJoinOperatorTable::GetNameForGlobalColumnIndex(
     const TableDefinition& defn,
     int global_column) {
-  size_t col_idx = static_cast<size_t>(global_column);
+  auto col_idx = static_cast<size_t>(global_column);
   if (col_idx == Column::kTimestamp)
     return kTsColumnName;
-  else if (col_idx == Column::kDuration)
+  if (col_idx == Column::kDuration)
     return kDurColumnName;
-  else if (col_idx == Column::kPartition &&
-           partitioning_ != PartitioningType::kNoPartitioning)
-    return defn.partition_col().c_str();
+  if (col_idx == Column::kPartition &&
+      partitioning_ != PartitioningType::kNoPartitioning)
+    return defn.partition_col();
 
   const auto& locator = global_index_to_column_locator_[col_idx];
   if (locator.defn != &defn)
     return "";
-  return defn.columns()[locator.col_index].name().c_str();
+  return defn.columns()[locator.col_index].name();
 }
 
 SpanJoinOperatorTable::Cursor::Cursor(SpanJoinOperatorTable* table,
                                       PerfettoSqlEngine* engine)
-    : SqliteTableLegacy::BaseCursor(table),
-      t1_(table, &table->t1_defn_, engine),
+    : t1_(table, &table->t1_defn_, engine),
       t2_(table, &table->t2_defn_, engine),
       table_(table) {}
-SpanJoinOperatorTable::Cursor::~Cursor() = default;
 
-base::Status SpanJoinOperatorTable::Cursor::Filter(const QueryConstraints& qc,
-                                                   sqlite3_value** argv,
-                                                   FilterHistory) {
-  PERFETTO_TP_TRACE(metatrace::Category::QUERY_DETAILED, "SPAN_JOIN_XFILTER");
+// base::Status SpanJoinOperatorTable::Cursor::Filter(const QueryConstraints&
+// qc,
+//                                                    sqlite3_value** argv,
+//                                                    FilterHistory) {
+//   PERFETTO_TP_TRACE(metatrace::Category::QUERY_DETAILED,
+//   "SPAN_JOIN_XFILTER");
 
-  bool t1_partitioned_mixed =
-      t1_.definition()->IsPartitioned() &&
-      table_->partitioning_ == PartitioningType::kMixedPartitioning;
-  auto t1_eof = table_->IsOuterJoin() && !t1_partitioned_mixed
-                    ? Query::InitialEofBehavior::kTreatAsMissingPartitionShadow
-                    : Query::InitialEofBehavior::kTreatAsEof;
-  RETURN_IF_ERROR(t1_.Initialize(qc, argv, t1_eof));
+//   bool t1_partitioned_mixed =
+//       t1_.definition()->IsPartitioned() &&
+//       table_->partitioning_ == PartitioningType::kMixedPartitioning;
+//   auto t1_eof = table_->IsOuterJoin() && !t1_partitioned_mixed
+//                     ?
+//                     Query::InitialEofBehavior::kTreatAsMissingPartitionShadow
+//                     : Query::InitialEofBehavior::kTreatAsEof;
+//   RETURN_IF_ERROR(t1_.Initialize(qc, argv, t1_eof));
 
-  bool t2_partitioned_mixed =
-      t2_.definition()->IsPartitioned() &&
-      table_->partitioning_ == PartitioningType::kMixedPartitioning;
-  auto t2_eof =
-      (table_->IsLeftJoin() || table_->IsOuterJoin()) && !t2_partitioned_mixed
-          ? Query::InitialEofBehavior::kTreatAsMissingPartitionShadow
-          : Query::InitialEofBehavior::kTreatAsEof;
-  RETURN_IF_ERROR(t2_.Initialize(qc, argv, t2_eof));
-  return FindOverlappingSpan();
-}
+//   bool t2_partitioned_mixed =
+//       t2_.definition()->IsPartitioned() &&
+//       table_->partitioning_ == PartitioningType::kMixedPartitioning;
+//   auto t2_eof =
+//       (table_->IsLeftJoin() || table_->IsOuterJoin()) &&
+//       !t2_partitioned_mixed
+//           ? Query::InitialEofBehavior::kTreatAsMissingPartitionShadow
+//           : Query::InitialEofBehavior::kTreatAsEof;
+//   RETURN_IF_ERROR(t2_.Initialize(qc, argv, t2_eof));
+//   return FindOverlappingSpan();
+// }
 
-base::Status SpanJoinOperatorTable::Cursor::Next() {
-  RETURN_IF_ERROR(next_query_->Next());
-  return FindOverlappingSpan();
-}
+// base::Status SpanJoinOperatorTable::Cursor::Next() {
+//   RETURN_IF_ERROR(next_query_->Next());
+//   return FindOverlappingSpan();
+// }
 
 bool SpanJoinOperatorTable::Cursor::IsOverlappingSpan() {
   // If either of the tables are eof, then we cannot possibly have an
@@ -548,51 +559,51 @@ SpanJoinOperatorTable::Cursor::FindEarliestFinishQuery() {
   return t1_less ? &t1_ : &t2_;
 }
 
-bool SpanJoinOperatorTable::Cursor::Eof() {
-  return t1_.IsEof() || t2_.IsEof();
-}
+// bool SpanJoinOperatorTable::Cursor::Eof() {
+//   return t1_.IsEof() || t2_.IsEof();
+// }
 
-base::Status SpanJoinOperatorTable::Cursor::Column(sqlite3_context* context,
-                                                   int N) {
-  PERFETTO_DCHECK(t1_.IsReal() || t2_.IsReal());
+// base::Status SpanJoinOperatorTable::Cursor::Column(sqlite3_context* context,
+//                                                    int N) {
+//   PERFETTO_DCHECK(t1_.IsReal() || t2_.IsReal());
 
-  switch (N) {
-    case Column::kTimestamp: {
-      auto max_ts = std::max(t1_.ts(), t2_.ts());
-      sqlite::result::Long(context, static_cast<sqlite3_int64>(max_ts));
-      break;
-    }
-    case Column::kDuration: {
-      auto max_start = std::max(t1_.ts(), t2_.ts());
-      auto min_end = std::min(t1_.raw_ts_end(), t2_.raw_ts_end());
-      auto dur = min_end - max_start;
-      sqlite::result::Long(context, static_cast<sqlite3_int64>(dur));
-      break;
-    }
-    case Column::kPartition: {
-      if (table_->partitioning_ != PartitioningType::kNoPartitioning) {
-        int64_t partition;
-        if (table_->partitioning_ == PartitioningType::kMixedPartitioning) {
-          partition = last_mixed_partition_;
-        } else {
-          partition = t1_.IsReal() ? t1_.partition() : t2_.partition();
-        }
-        sqlite::result::Long(context, static_cast<sqlite3_int64>(partition));
-        break;
-      }
-      PERFETTO_FALLTHROUGH;
-    }
-    default: {
-      size_t index = static_cast<size_t>(N);
-      const auto& locator = table_->global_index_to_column_locator_[index];
-      if (locator.defn == t1_.definition())
-        t1_.ReportSqliteResult(context, locator.col_index);
-      else
-        t2_.ReportSqliteResult(context, locator.col_index);
-    }
-  }
-  return base::OkStatus();
-}
+//   switch (N) {
+//     case Column::kTimestamp: {
+//       auto max_ts = std::max(t1_.ts(), t2_.ts());
+//       sqlite::result::Long(context, static_cast<sqlite3_int64>(max_ts));
+//       break;
+//     }
+//     case Column::kDuration: {
+//       auto max_start = std::max(t1_.ts(), t2_.ts());
+//       auto min_end = std::min(t1_.raw_ts_end(), t2_.raw_ts_end());
+//       auto dur = min_end - max_start;
+//       sqlite::result::Long(context, static_cast<sqlite3_int64>(dur));
+//       break;
+//     }
+//     case Column::kPartition: {
+//       if (table_->partitioning_ != PartitioningType::kNoPartitioning) {
+//         int64_t partition;
+//         if (table_->partitioning_ == PartitioningType::kMixedPartitioning) {
+//           partition = last_mixed_partition_;
+//         } else {
+//           partition = t1_.IsReal() ? t1_.partition() : t2_.partition();
+//         }
+//         sqlite::result::Long(context, static_cast<sqlite3_int64>(partition));
+//         break;
+//       }
+//       PERFETTO_FALLTHROUGH;
+//     }
+//     default: {
+//       size_t index = static_cast<size_t>(N);
+//       const auto& locator = table_->global_index_to_column_locator_[index];
+//       if (locator.defn == t1_.definition())
+//         t1_.ReportSqliteResult(context, locator.col_index);
+//       else
+//         t2_.ReportSqliteResult(context, locator.col_index);
+//     }
+//   }
+//   return base::OkStatus();
+// }
 
 SpanJoinOperatorTable::Query::Query(SpanJoinOperatorTable* table,
                                     const TableDefinition* definition,
@@ -872,5 +883,4 @@ util::Status SpanJoinOperatorTable::TableDescriptor::Parse(
   return util::OkStatus();
 }
 
-}  // namespace trace_processor
-}  // namespace perfetto
+}  // namespace perfetto::trace_processor

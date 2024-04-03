@@ -19,25 +19,25 @@
 
 #include <sqlite3.h>
 
-#include <array>
-#include <deque>
+#include <cstddef>
+#include <cstdint>
 #include <limits>
-#include <map>
 #include <memory>
 #include <optional>
 #include <string>
 #include <vector>
 
+#include "perfetto/base/logging.h"
+#include "perfetto/base/status.h"
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/string_utils.h"
-#include "perfetto/trace_processor/basic_types.h"
 #include "perfetto/trace_processor/status.h"
-#include "src/trace_processor/sqlite/scoped_db.h"
+#include "src/trace_processor/sqlite/bindings/sqlite_module.h"
+#include "src/trace_processor/sqlite/query_constraints.h"
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 #include "src/trace_processor/sqlite/sqlite_table.h"
 
-namespace perfetto {
-namespace trace_processor {
+namespace perfetto::trace_processor {
 
 class PerfettoSqlEngine;
 
@@ -73,9 +73,11 @@ class PerfettoSqlEngine;
 //
 // All other columns apart from timestamp (ts), duration (dur) and the join key
 // are passed through unchanged.
-class SpanJoinOperatorTable final
-    : public TypedSqliteTable<SpanJoinOperatorTable, PerfettoSqlEngine*> {
+class SpanJoinOperatorTable final : public sqlite3_vtab {
  public:
+  static constexpr uint32_t kSourceGeqOpCode =
+      SQLITE_INDEX_CONSTRAINT_FUNCTION + 1;
+
   // Enum indicating whether the queries on the two inner tables should
   // emit shadows.
   enum class EmitShadowType {
@@ -325,25 +327,11 @@ class SpanJoinOperatorTable final
   };
 
   // Base class for a cursor on the span table.
-  class Cursor final : public SqliteTableLegacy::BaseCursor {
+  class Cursor final : public sqlite3_vtab_cursor {
    public:
     Cursor(SpanJoinOperatorTable*, PerfettoSqlEngine*);
-    ~Cursor() final;
-
-    base::Status Filter(const QueryConstraints& qc,
-                        sqlite3_value** argv,
-                        FilterHistory);
-    base::Status Next();
-    base::Status Column(sqlite3_context* context, int N);
-    bool Eof();
 
    private:
-    Cursor(Cursor&) = delete;
-    Cursor& operator=(const Cursor&) = delete;
-
-    Cursor(Cursor&&) noexcept = default;
-    Cursor& operator=(Cursor&&) = default;
-
     bool IsOverlappingSpan();
     util::Status FindOverlappingSpan();
     Query* FindEarliestFinishQuery();
@@ -359,14 +347,7 @@ class SpanJoinOperatorTable final
     SpanJoinOperatorTable* table_;
   };
 
-  SpanJoinOperatorTable(sqlite3*, PerfettoSqlEngine*);
-  ~SpanJoinOperatorTable() final;
-
-  // Table implementation.
-  util::Status Init(int, const char* const*, SqliteTableLegacy::Schema*) final;
-  std::unique_ptr<SqliteTableLegacy::BaseCursor> CreateCursor() final;
-  int BestIndex(const QueryConstraints& qc, BestIndexInfo* info) final;
-  int FindFunction(const char* name, FindFunctionFn* fn, void** args) final;
+  SpanJoinOperatorTable(std::string, PerfettoSqlEngine*);
 
  private:
   // Columns of the span operator table.
@@ -407,10 +388,10 @@ class SpanJoinOperatorTable final
   };
 
   bool IsLeftJoin() const {
-    return base::CaseInsensitiveEqual(module_name(), "span_left_join");
+    return base::CaseInsensitiveEqual(module_name_, "span_left_join");
   }
   bool IsOuterJoin() const {
-    return base::CaseInsensitiveEqual(module_name(), "span_outer_join");
+    return base::CaseInsensitiveEqual(module_name_, "span_outer_join");
   }
 
   const std::string& partition_col() const {
@@ -434,6 +415,7 @@ class SpanJoinOperatorTable final
   void CreateSchemaColsForDefn(const TableDefinition& defn,
                                std::vector<SqliteTableLegacy::Column>* cols);
 
+  std::string module_name_;
   TableDefinition t1_defn_;
   TableDefinition t2_defn_;
   PartitioningType partitioning_;
@@ -442,7 +424,45 @@ class SpanJoinOperatorTable final
   PerfettoSqlEngine* engine_ = nullptr;
 };
 
-}  // namespace trace_processor
-}  // namespace perfetto
+struct SpanJoinOperatorModule : public sqlite::Module<SpanJoinOperatorModule> {
+  static int Create(sqlite3*,
+                    void*,
+                    int,
+                    const char* const*,
+                    sqlite3_vtab**,
+                    char**);
+  static int Destroy(sqlite3_vtab*);
+
+  static int Connect(sqlite3*,
+                     void*,
+                     int,
+                     const char* const*,
+                     sqlite3_vtab**,
+                     char**);
+  static int Disconnect(sqlite3_vtab*);
+
+  static int BestIndex(sqlite3_vtab*, sqlite3_index_info*);
+
+  static int Open(sqlite3_vtab*, sqlite3_vtab_cursor**);
+  static int Close(sqlite3_vtab_cursor*);
+
+  static int Filter(sqlite3_vtab_cursor*,
+                    int,
+                    const char*,
+                    int,
+                    sqlite3_value**);
+  static int Next(sqlite3_vtab_cursor*);
+  static int Eof(sqlite3_vtab_cursor*);
+  static int Column(sqlite3_vtab_cursor*, sqlite3_context*, int);
+  static int Rowid(sqlite3_vtab_cursor*, sqlite_int64*);
+
+  static int FindFunction(sqlite3_vtab*,
+                          int,
+                          const char*,
+                          FindFunctionFn**,
+                          void**);
+}
+
+}  // namespace perfetto::trace_processor
 
 #endif  // SRC_TRACE_PROCESSOR_PERFETTO_SQL_INTRINSICS_OPERATORS_SPAN_JOIN_OPERATOR_H_
