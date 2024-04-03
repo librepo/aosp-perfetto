@@ -234,6 +234,100 @@ message AndroidStartupMetric {
     optional string details = 2;
   }
 
+  // Contains information for slow startup causes.
+  message SlowStartReason {
+    optional ReasonId reason_id = 1;
+
+    // Points to reason description and solution.
+    enum ReasonId {
+      NO_BASELINE_OR_CLOUD_PROFILES = 1;
+      RUN_FROM_APK = 2;
+      UNLOCK_RUNNING = 3;
+      APP_IN_DEBUGGABLE_MODE = 4;
+      GC_ACTIVITY = 5;
+      DEX2OAT_RUNNING = 6;
+      INSTALLD_RUNNING = 7;
+      MAIN_THREAD_TIME_SPENT_IN_RUNNABLE = 8;
+      MAIN_THREAD_TIME_SPENT_IN_INTERRUPTIBLE_SLEEP = 9;
+      MAIN_THREAD_TIME_SPENT_IN_BLOCKING_IO = 10;
+      MAIN_THREAD_TIME_SPENT_IN_OPEN_DEX_FILES_FROM_OAT = 11;
+      TIME_SPENT_IN_BIND_APPLICATION = 12;
+      TIME_SPENT_IN_VIEW_INFLATION = 13;
+      TIME_SPENT_IN_RESOURCES_MANAGER_GET_RESOURCES = 14;
+      TIME_SPENT_VERIFYING_CLASSES = 15;
+      POTENTIAL_CPU_CONTENTION_WITH_ANOTHER_PROCESS = 16;
+      JIT_ACTIVITY = 17;
+      MAIN_THREAD_LOCK_CONTENTION = 18;
+      MAIN_THREAD_MONITOR_CONTENTION = 19;
+      JIT_COMPILED_METHODS = 20;
+      BROADCAST_DISPATCHED_COUNT = 21;
+      BROADCAST_RECEIVED_COUNT = 22;
+      STARTUP_RUNNING_CONCURRENT = 23;
+      MAIN_THREAD_BINDER_TRANSCATIONS_BLOCKED = 24;
+    }
+
+    // Brief description for human readability.
+    optional string reason = 2;
+
+    // Expected value (inherited from threshold definition).
+    optional ThresholdValue expected_value = 3;
+
+    // Actual value
+    repeated ActualValue actual_value = 4;
+
+    // Launch duration
+    optional int64 launch_dur_ns = 5;
+
+    // Sum of durations of slices and thread states in trace_slices_and_threads.
+    // Can be used to decide severity level.
+    optional int64  duration_ns = 6;
+
+    // Information of start and end time, slices and threads to focused on.
+    // sorted by the duration in descending order.
+    optional TraceSlicesAndThreads trace_slices_and_threads = 7;
+
+    // Details specific for a reason.
+    optional string additional_info = 8;
+  }
+
+  message ThresholdValue {
+    // Expected value. 1 for true and 0 for false for booleans.
+    optional int64  value = 1;
+
+    // Expected value unit. enum, i.e. "ms", "%"
+    enum ThresholdUnit {
+      MS = 1;
+      PERCENTAGE = 2;
+      TRUE_OR_FALSE = 3;
+    }
+    optional ThresholdUnit unit = 2;
+
+    // If the value should be higher or lower than threshold.
+    optional bool higher_better = 3;
+  }
+
+  message ActualValue {
+    // Actual value. 1 for true and 0 for false for booleans.
+    optional int64 value = 1;
+
+    // Actual duration for percentage thresholds only.
+    // i.e.,if the threashold is 20% and the launch_duration is 1000ms,
+    // then the actual duration is more than 200ms.
+    optional int64 actual_dur_ns = 2;
+  }
+
+  message TraceSlicesAndThreads {
+    // Minimum start timestamp in the trace for the slices/threads listed.
+    optional int64 start_timestamp = 1;
+
+    // Maximum end timestamp in the trace for the slices/threads listed.
+    optional int64 end_timestamp = 2;
+
+    repeated int64 slice_id = 3;
+
+    repeated int64  thread_utid = 4;
+  }
+
   // Next id: 22
   message Startup {
     // Random id uniquely identifying an app startup in this trace.
