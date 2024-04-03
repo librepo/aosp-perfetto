@@ -926,8 +926,8 @@ maxRuntime$
 name (	RnameY
 threads (2?.perfetto.protos.AndroidSimpleperfMetric.PerfEventMetric.ThreadRthreads
 total (Rtotal
-—1
-4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"•0
+ñ?
+4protos/perfetto/metrics/android/startup_metric.protoperfetto.protos6protos/perfetto/metrics/android/process_metadata.proto"ï>
 AndroidStartupMetricG
 startup (2-.perfetto.protos.AndroidStartupMetric.StartupRstartupó
 TaskStateBreakdown$
@@ -1018,7 +1018,65 @@ firstFrame÷
 dex2oat_dur_ns (Rdex2oatDurNsK
 SlowStartReasonDetailed
 reason (	Rreason
-details (	RdetailsŒ
+details (	Rdetailsê
+
+SlowStartReason[
+	reason_id (2>.perfetto.protos.AndroidStartupMetric.SlowStartReason.ReasonIdRreasonId
+reason (	Rreason[
+expected_value (24.perfetto.protos.AndroidStartupMetric.ThresholdValueRexpectedValueT
+actual_value (21.perfetto.protos.AndroidStartupMetric.ActualValueRactualValue"
+launch_dur_ns (RlaunchDurNs
+duration_ns (R
+durationNsq
+trace_slices_and_threads (28.perfetto.protos.AndroidStartupMetric.TraceSliceOrThreadRtraceSlicesAndThreads'
+additional_info (	RadditionalInfo"Í
+ReasonId
+REASON_ID_UNSPECIFIED !
+NO_BASELINE_OR_CLOUD_PROFILES
+RUN_FROM_APK
+UNLOCK_RUNNING
+APP_IN_DEBUGGABLE_MODE
+GC_ACTIVITY
+DEX2OAT_RUNNING
+INSTALLD_RUNNING&
+"MAIN_THREAD_TIME_SPENT_IN_RUNNABLE1
+-MAIN_THREAD_TIME_SPENT_IN_INTERRUPTIBLE_SLEEP	)
+%MAIN_THREAD_TIME_SPENT_IN_BLOCKING_IO
+5
+1MAIN_THREAD_TIME_SPENT_IN_OPEN_DEX_FILES_FROM_OAT"
+TIME_SPENT_IN_BIND_APPLICATION 
+TIME_SPENT_IN_VIEW_INFLATION1
+-TIME_SPENT_IN_RESOURCES_MANAGER_GET_RESOURCES 
+TIME_SPENT_VERIFYING_CLASSES1
+-POTENTIAL_CPU_CONTENTION_WITH_ANOTHER_PROCESS
+JIT_ACTIVITY
+MAIN_THREAD_LOCK_CONTENTION"
+MAIN_THREAD_MONITOR_CONTENTION
+JIT_COMPILED_METHODS
+BROADCAST_DISPATCHED_COUNT
+BROADCAST_RECEIVED_COUNT
+STARTUP_RUNNING_CONCURRENT+
+'MAIN_THREAD_BINDER_TRANSCATIONS_BLOCKEDó
+ThresholdValue
+value (RvalueV
+unit (2B.perfetto.protos.AndroidStartupMetric.ThresholdValue.ThresholdUnitRunit#
+higher_better (RhigherBetter"N
+ThresholdUnit
+THRESHOLD_UNIT 
+MS
+
+PERCENTAGE
+TRUE_OR_FALSEG
+ActualValue
+value (Rvalue"
+actual_dur_ns (RactualDurNs«
+TraceSliceOrThread'
+start_timestamp (RstartTimestamp#
+end_timestamp (RendTimestamp
+slice_id (H RsliceId!
+thread_utid (H R
+threadUtidB
+unionŒ
 Startup
 
 startup_id (R	startupId!
