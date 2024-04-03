@@ -34,7 +34,7 @@ packet {
   first_packet_on_sequence: true
   timestamp: 2748300281655
   timestamp_clock_id: 3
-  surfaceflinger_layers_snapshot {
+  [perfetto.protos.WinscopeTracePacket.surfaceflinger_layers_snapshot] {
     elapsed_realtime_nanos: 2748300281655
     where: "visibleRegionsDirty"
     layers {
@@ -219,7 +219,7 @@ packet {
 packet {
   timestamp: 2749500341063
   timestamp_clock_id: 3
-  surfaceflinger_layers_snapshot {
+  [perfetto.protos.WinscopeTracePacket.surfaceflinger_layers_snapshot] {
     elapsed_realtime_nanos: 2749500341063
     where: "bufferLatched"
     layers {

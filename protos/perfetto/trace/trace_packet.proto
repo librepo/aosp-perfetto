@@ -30,10 +30,6 @@ import "protos/perfetto/trace/android/graphics_frame_event.proto";
 import "protos/perfetto/trace/android/initial_display_state.proto";
 import "protos/perfetto/trace/android/network_trace.proto";
 import "protos/perfetto/trace/android/packages_list.proto";
-import "protos/perfetto/trace/android/protolog.proto";
-import "protos/perfetto/trace/android/shell_transition.proto";
-import "protos/perfetto/trace/android/surfaceflinger_layers.proto";
-import "protos/perfetto/trace/android/surfaceflinger_transactions.proto";
 import "protos/perfetto/trace/chrome/chrome_benchmark_metadata.proto";
 import "protos/perfetto/trace/chrome/chrome_metadata.proto";
 import "protos/perfetto/trace/chrome/chrome_trace_event.proto";
@@ -218,14 +214,6 @@ message TracePacket {
     // comments for more details.
     TrackEventRangeOfInterest track_event_range_of_interest = 90;
 
-    // Winscope traces
-    LayersSnapshotProto surfaceflinger_layers_snapshot = 93;
-    TransactionTraceEntry surfaceflinger_transactions = 94;
-    ShellTransition shell_transition = 96;
-    ShellHandlerMappings shell_handler_mappings = 97;
-    ProtoLogMessage protolog_message = 104;
-    ProtoLogViewerConfig protolog_viewer_config = 105;
-
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;
 
@@ -249,6 +237,9 @@ message TracePacket {
     //   the field id is large enough.
     TestEvent for_testing = 900;
   }
+
+  // Winscope traces (defined in winscope_trace_packet.proto)
+  extensions 93, 94, 96, 97, 104, 105;
 
   // Trusted user id of the producer which generated this packet. Keep in sync
   // with TrustedPacket.trusted_uid.
