@@ -316,6 +316,7 @@ perfetto_cc_library(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",
@@ -4578,6 +4579,31 @@ perfetto_proto_descriptor(
     ],
 )
 
+# GN target: //protos/perfetto/trace/android:winscope_trace_packet_source_set
+perfetto_proto_library(
+    name = "protos_perfetto_trace_android_winscope_trace_packet_protos",
+    srcs = [
+        "protos/perfetto/trace/android/winscope_trace_packet.proto",
+    ],
+    visibility = [
+        PERFETTO_CONFIG.proto_library_visibility,
+    ],
+    deps = [
+        ":protos_perfetto_common_protos",
+        ":protos_perfetto_trace_android_winscope_deps_protos",
+    ],
+)
+
+# GN target: //protos/perfetto/trace/android:winscope_trace_packet_zero
+perfetto_cc_protozero_library(
+    name = "protos_perfetto_trace_android_winscope_trace_packet_zero",
+    deps = [
+        ":protos_perfetto_common_source_set",
+        ":protos_perfetto_trace_android_winscope_deps",
+        ":protos_perfetto_trace_android_winscope_trace_packet_protos",
+    ],
+)
+
 # GN target: //protos/perfetto/trace/android:zero
 perfetto_cc_protozero_library(
     name = "protos_perfetto_trace_android_zero",
@@ -5740,6 +5766,7 @@ perfetto_cc_library(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",
@@ -5897,6 +5924,7 @@ perfetto_cc_binary(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",
@@ -6123,6 +6151,7 @@ perfetto_cc_binary(
                ":protos_perfetto_config_system_info_zero",
                ":protos_perfetto_config_track_event_zero",
                ":protos_perfetto_config_zero",
+               ":protos_perfetto_trace_android_winscope_trace_packet_zero",
                ":protos_perfetto_trace_android_zero",
                ":protos_perfetto_trace_chrome_zero",
                ":protos_perfetto_trace_etw_zero",

@@ -49,9 +49,18 @@ perfetto_proto_library("winscope_deps") {
   ]
 }
 
-perfetto_proto_library("winscope_descriptor") {
-  proto_generators = [ "descriptor" ]
-  generate_descriptor = "winscope.descriptor"
+perfetto_proto_library("winscope_trace_packet_@TYPE@") {
+  proto_generators = [
+    "zero",
+    "source_set",
+  ]
   deps = [ ":winscope_deps" ]
-  sources = [ "winscope.proto" ]
+  sources = [ "winscope_trace_packet.proto" ]
+}
+
+perfetto_proto_library("winscope_descriptor") {
+    proto_generators = [ "descriptor" ]
+    generate_descriptor = "winscope.descriptor"
+    deps = [ ":winscope_deps" ]
+    sources = [ "winscope_trace_packet.proto" ]
 }

@@ -18,6 +18,7 @@ syntax = "proto2";
 
 package perfetto.protos;
 
+import "protos/perfetto/trace/trace_packet.proto";
 import "protos/perfetto/trace/android/protolog.proto";
 import "protos/perfetto/trace/android/shell_transition.proto";
 import "protos/perfetto/trace/android/surfaceflinger_layers.proto";
@@ -25,9 +26,13 @@ import "protos/perfetto/trace/android/surfaceflinger_transactions.proto";
 
 // This file is used to generated descriptors for all the winscope protos.
 // List all the winscope top-level trace messages here:
-message WinscopeTraceData {
-  optional LayersSnapshotProto layers_snapshot = 1;
-  optional TransactionTraceEntry transactions = 2;
-  optional ShellTransition shell_transition = 3;
-  optional ProtoLogMessage protolog_message = 4;
+message WinscopeTracePacket {
+  extend TracePacket {
+    optional LayersSnapshotProto surfaceflinger_layers_snapshot = 93;
+    optional TransactionTraceEntry surfaceflinger_transactions = 94;
+    optional ShellTransition shell_transition = 96;
+    optional ShellHandlerMappings shell_handler_mappings = 97;
+    optional ProtoLogMessage protolog_message = 104;
+    optional ProtoLogViewerConfig protolog_viewer_config = 105;
+  }
 }
