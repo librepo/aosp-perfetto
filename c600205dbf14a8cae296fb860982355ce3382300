@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab6381c3_41413225",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-03T12:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "596bda36_aa7cb5eb",
+      "range": {
+        "startLine": 206,
+        "startChar": 4,
+        "endLine": 206,
+        "endChar": 19
+      },
+      "revId": "c600205dbf14a8cae296fb860982355ce3382300",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f59bbf34_3e180c11",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-03T10:24:27Z",
       "side": 1,
       "message": "maybe it\u0027s better to add `__` or some special keyword to avoid name clashes.",
+      "range": {
+        "startLine": 212,
+        "startChar": 29,
+        "endLine": 212,
+        "endChar": 45
+      },
+      "revId": "c600205dbf14a8cae296fb860982355ce3382300",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af096df_e304e292",
+        "filename": "ui/src/controller/trace_controller.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-03T12:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f59bbf34_3e180c11",
       "range": {
         "startLine": 212,
         "startChar": 29,
