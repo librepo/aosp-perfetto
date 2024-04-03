@@ -22,6 +22,7 @@
 
 #include "perfetto/base/logging.h"
 #include "src/trace_processor/sqlite/bindings/sqlite_result.h"
+#include "src/trace_processor/sqlite/module_lifecycle_manager.h"
 #include "src/trace_processor/sqlite/sqlite_utils.h"
 
 namespace perfetto::trace_processor {
@@ -52,24 +53,15 @@ int WindowOperatorModule::Create(sqlite3* db,
     return ret;
   }
   auto* ctx = GetContext(raw_ctx);
-  auto it_and_inserted = ctx->state_by_name.Insert(argv[2], nullptr);
-  PERFETTO_CHECK(
-      it_and_inserted.second ||
-      (it_and_inserted.first && it_and_inserted.first->get()->disconnected));
-  *it_and_inserted.first = std::make_unique<State>();
-
   std::unique_ptr<Vtab> res = std::make_unique<Vtab>();
-  res->context = ctx;
-  res->name = argv[2];
-  res->state = it_and_inserted.first->get();
+  res->state = ctx->manager.OnCreate(argv);
   *vtab = res.release();
   return SQLITE_OK;
 }
 
 int WindowOperatorModule::Destroy(sqlite3_vtab* vtab) {
-  auto* tab = GetVtab(vtab);
-  PERFETTO_CHECK(tab->context->state_by_name.Erase(tab->name));
-  delete tab;
+  std::unique_ptr<Vtab> tab(GetVtab(vtab));
+  sqlite::ModuleStateManager<WindowOperatorModule>::OnDestroy(tab->state);
   return SQLITE_OK;
 }
 
@@ -84,24 +76,15 @@ int WindowOperatorModule::Connect(sqlite3* db,
     return ret;
   }
   auto* ctx = GetContext(raw_ctx);
-  auto* ptr = ctx->state_by_name.Find(argv[2]);
-  PERFETTO_CHECK(ptr);
-  ptr->get()->disconnected = false;
-
   std::unique_ptr<Vtab> res = std::make_unique<Vtab>();
-  res->context = ctx;
-  res->name = argv[2];
-  res->state = ptr->get();
+  res->state = ctx->manager.OnConnect(argv);
   *vtab = res.release();
   return SQLITE_OK;
 }
 
 int WindowOperatorModule::Disconnect(sqlite3_vtab* vtab) {
-  auto* tab = GetVtab(vtab);
-  auto* ptr = tab->context->state_by_name.Find(tab->name);
-  PERFETTO_CHECK(ptr);
-  ptr->get()->disconnected = true;
-  delete tab;
+  std::unique_ptr<Vtab> tab(GetVtab(vtab));
+  sqlite::ModuleStateManager<WindowOperatorModule>::OnDisconnect(tab->state);
   return SQLITE_OK;
 }
 
