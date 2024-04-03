@@ -66,3 +66,24 @@ SELECT
 FROM _merged_events
 ORDER BY ts
 );
+
+-- Does table contain overlapping intervals. Useful for checking if provided
+-- table/subquery can be used for intervals_intersect macro.
+-- Requires provided table or subquery to have |ts| and |dur| columns.
+CREATE PERFETTO MACRO intervals_overlap_in_table(
+  -- Table/subquery of intervals with |ts| and |dur| columns.
+  intervals TableOrSubquery)
+-- Returns 1 if table contains overlapping intervals. Otherwise returns 0.
+RETURNS Expr AS (
+WITH ts_with_next AS (
+  SELECT
+    ts + dur AS ts_end,
+    LEAD(ts) OVER () AS next_ts
+  FROM $intervals
+  WHERE dur != -1
+  ORDER BY ts
+)
+SELECT count() > 0 AS has_overlaps
+FROM ts_with_next
+WHERE ts_end > next_ts
+);
