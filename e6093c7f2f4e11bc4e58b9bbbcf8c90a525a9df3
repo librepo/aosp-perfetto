@@ -70,6 +70,30 @@
       },
       "revId": "e6093c7f2f4e11bc4e58b9bbbcf8c90a525a9df3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2d68c8_06f81de7",
+        "filename": "src/trace_processor/tables/counter_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-03T07:04:20Z",
+      "side": 1,
+      "message": "Will do. Thanks.",
+      "parentUuid": "66fe4302_5cb036fe",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "e6093c7f2f4e11bc4e58b9bbbcf8c90a525a9df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
