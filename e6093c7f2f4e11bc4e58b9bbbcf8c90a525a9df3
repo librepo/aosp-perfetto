@@ -46,6 +46,30 @@
       },
       "revId": "e6093c7f2f4e11bc4e58b9bbbcf8c90a525a9df3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66fe4302_5cb036fe",
+        "filename": "src/trace_processor/tables/counter_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-03T07:00:08Z",
+      "side": 1,
+      "message": "Yes you should make it optional. Don\u0027t use zero if you can avoid it.",
+      "parentUuid": "162d479f_be0d721a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 47
+      },
+      "revId": "e6093c7f2f4e11bc4e58b9bbbcf8c90a525a9df3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
