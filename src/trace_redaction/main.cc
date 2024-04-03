@@ -17,6 +17,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "src/trace_redaction/build_timeline.h"
+#include "src/trace_redaction/filter_packet_using_allowlist.h"
 #include "src/trace_redaction/find_package_uid.h"
 #include "src/trace_redaction/optimize_timeline.h"
 #include "src/trace_redaction/populate_allow_lists.h"
@@ -48,7 +49,11 @@ static base::Status Main(std::string_view input,
 
   // Add all transforms.
   redactor.transformers()->emplace_back(new PrunePackageList());
-  redactor.transformers()->emplace_back(new ScrubTracePacket());
+
+  auto scrub_trace_packet = std::make_unique<ScrubTracePacket>();
+  scrub_trace_packet->emplace_back<FilterPacketUsingAllowlist>();
+
+  redactor.transformers()->push_back(std::move(scrub_trace_packet));
   redactor.transformers()->emplace_back(new ScrubFtraceEvents());
   redactor.transformers()->emplace_back(new ScrubProcessTrees());
   redactor.transformers()->emplace_back(new ScrubTaskRename());
