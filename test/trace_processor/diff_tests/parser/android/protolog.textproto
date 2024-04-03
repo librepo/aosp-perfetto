@@ -34,7 +34,7 @@ packet {
   sequence_flags: 2
   trusted_pid: 1716
   timestamp: 857384100
-  protolog_message {
+  [perfetto.protos.WinscopeTracePacket.protolog_message] {
     message_id: 6924537961316301726
     str_param_iids: 1
     sint64_params: 888
@@ -56,7 +56,7 @@ packet {
   trusted_packet_sequence_id: 3
   trusted_pid: 1716
   timestamp: 857384110
-  protolog_message {
+  [perfetto.protos.WinscopeTracePacket.protolog_message] {
     message_id: 1994837961123301128
     sint64_params: 888
     sint64_params: 888
@@ -93,7 +93,7 @@ packet {
   sequence_flags: 2
   trusted_pid: 1716
   timestamp: 857384130
-  protolog_message {
+  [perfetto.protos.WinscopeTracePacket.protolog_message] {
     message_id: 9274895847396301003
     str_param_iids: 1
     str_param_iids: 1
@@ -107,7 +107,7 @@ packet {
   previous_packet_dropped: true
   trusted_pid: 2063
   first_packet_on_sequence: true
-  protolog_viewer_config {
+  [perfetto.protos.WinscopeTracePacket.protolog_viewer_config] {
     messages {
       message_id: 6924537961316301726
       message: "Test message with a string (%s), an int (%d), a double %g, and a boolean %b."

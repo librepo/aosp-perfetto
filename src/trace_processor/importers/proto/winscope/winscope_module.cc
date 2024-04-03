@@ -15,25 +15,29 @@
  */
 
 #include "src/trace_processor/importers/proto/winscope/winscope_module.h"
+#include "protos/perfetto/trace/android/winscope_trace_packet.pbzero.h"
 
 namespace perfetto {
 namespace trace_processor {
 
 using perfetto::protos::pbzero::TracePacket;
+using perfetto::protos::pbzero::WinscopeTracePacket;
 
 WinscopeModule::WinscopeModule(TraceProcessorContext* context)
     : surfaceflinger_layers_parser_(context),
       surfaceflinger_transactions_parser_(context),
       shell_transitions_parser_(context),
       protolog_parser_(context) {
-  RegisterForField(TracePacket::kSurfaceflingerLayersSnapshotFieldNumber,
+  RegisterForField(
+      WinscopeTracePacket::kSurfaceflingerLayersSnapshotFieldNumber, context);
+  RegisterForField(WinscopeTracePacket::kSurfaceflingerTransactionsFieldNumber,
                    context);
-  RegisterForField(TracePacket::kSurfaceflingerTransactionsFieldNumber,
+  RegisterForField(WinscopeTracePacket::kShellTransitionFieldNumber, context);
+  RegisterForField(WinscopeTracePacket::kShellHandlerMappingsFieldNumber,
                    context);
-  RegisterForField(TracePacket::kShellTransitionFieldNumber, context);
-  RegisterForField(TracePacket::kShellHandlerMappingsFieldNumber, context);
-  RegisterForField(TracePacket::kProtologMessageFieldNumber, context);
-  RegisterForField(TracePacket::kProtologViewerConfigFieldNumber, context);
+  RegisterForField(WinscopeTracePacket::kProtologMessageFieldNumber, context);
+  RegisterForField(WinscopeTracePacket::kProtologViewerConfigFieldNumber,
+                   context);
 }
 
 void WinscopeModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
@@ -41,28 +45,41 @@ void WinscopeModule::ParseTracePacketData(const TracePacket::Decoder& decoder,
                                           const TracePacketData& data,
                                           uint32_t field_id) {
   switch (field_id) {
-    case TracePacket::kSurfaceflingerLayersSnapshotFieldNumber:
+    case WinscopeTracePacket::kSurfaceflingerLayersSnapshotFieldNumber:
       surfaceflinger_layers_parser_.Parse(
-          timestamp, decoder.surfaceflinger_layers_snapshot());
+          timestamp, decoder
+                         .at<WinscopeTracePacket::
+                                 kSurfaceflingerLayersSnapshotFieldNumber>()
+                         .as_bytes());
       return;
-    case TracePacket::kSurfaceflingerTransactionsFieldNumber:
+    case WinscopeTracePacket::kSurfaceflingerTransactionsFieldNumber:
       surfaceflinger_transactions_parser_.Parse(
-          timestamp, decoder.surfaceflinger_transactions());
+          timestamp,
+          decoder
+              .at<WinscopeTracePacket::kSurfaceflingerTransactionsFieldNumber>()
+              .as_bytes());
       return;
-    case TracePacket::kShellTransitionFieldNumber:
-      shell_transitions_parser_.ParseTransition(decoder.shell_transition());
+    case WinscopeTracePacket::kShellTransitionFieldNumber:
+      shell_transitions_parser_.ParseTransition(
+          decoder.at<WinscopeTracePacket::kShellTransitionFieldNumber>()
+              .as_bytes());
       return;
-    case TracePacket::kShellHandlerMappingsFieldNumber:
+    case WinscopeTracePacket::kShellHandlerMappingsFieldNumber:
       shell_transitions_parser_.ParseHandlerMappings(
-          decoder.shell_handler_mappings());
+          decoder.at<WinscopeTracePacket::kShellHandlerMappingsFieldNumber>()
+              .as_bytes());
       return;
-    case TracePacket::kProtologMessageFieldNumber:
+    case WinscopeTracePacket::kProtologMessageFieldNumber:
       protolog_parser_.ParseProtoLogMessage(
-          data.sequence_state.get(), decoder.protolog_message(), timestamp);
+          data.sequence_state.get(),
+          decoder.at<WinscopeTracePacket::kProtologMessageFieldNumber>()
+              .as_bytes(),
+          timestamp);
       return;
-    case TracePacket::kProtologViewerConfigFieldNumber:
+    case WinscopeTracePacket::kProtologViewerConfigFieldNumber:
       protolog_parser_.ParseProtoLogViewerConfig(
-          decoder.protolog_viewer_config());
+          decoder.at<WinscopeTracePacket::kProtologViewerConfigFieldNumber>()
+              .as_bytes());
       return;
   }
 }
