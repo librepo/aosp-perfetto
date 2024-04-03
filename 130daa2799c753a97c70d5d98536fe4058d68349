@@ -112,6 +112,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "966353e5_d6847366",
+        "filename": "ui/src/tracks/process_summary/index.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-03T08:03:03Z",
+      "side": 1,
+      "message": "Ah I see now, LGTM",
+      "parentUuid": "1991008d_db78bffe",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 46
+      },
+      "revId": "130daa2799c753a97c70d5d98536fe4058d68349",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5abfd11a_c15e0067",
