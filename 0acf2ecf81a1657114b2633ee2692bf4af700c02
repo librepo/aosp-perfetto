@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17079dfb_d8affe4b",
+        "filename": "test/trace_processor/diff_tests/stdlib/graphs/partition_tests.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T21:34:53Z",
+      "side": 1,
+      "message": "Maybe this schema would be cleaner:\n```\n        CREATE PERFETTO TABLE tree AS\n        WITH data(id, parent_id, group_keu) as (VALUES\n          (1, NULL, 2),\n          (2, 1, 1),\n          (3, 1, 1),\n\n        )\n        SELECT * FROM data;\n```",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "0acf2ecf81a1657114b2633ee2692bf4af700c02",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
