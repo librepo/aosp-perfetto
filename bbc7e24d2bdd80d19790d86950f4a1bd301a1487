@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "144288ee_e5e3d0ed",
+        "filename": "ui/src/frontend/app.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-04T12:34:08Z",
+      "side": 1,
+      "message": "I think these formatting issues have been resolved on main now if you wanted to rebase?",
+      "parentUuid": "6e45e492_7b1b3ff8",
+      "revId": "bbc7e24d2bdd80d19790d86950f4a1bd301a1487",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb7b0b19_2f5e8795",
         "filename": "ui/src/frontend/thread_state_tab.ts",
         "patchSetId": 4

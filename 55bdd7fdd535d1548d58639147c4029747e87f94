@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f166de11_97fe0818",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-04T12:34:08Z",
+      "side": 1,
+      "message": "I added a comment about the CSS, but other than that looks great!",
+      "revId": "55bdd7fdd535d1548d58639147c4029747e87f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a01054c2_fd059bff",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-04T12:34:08Z",
+      "side": 1,
+      "message": "Be careful about where else this class is being used, and how these changes might affect those places.\n\nFor example, the aggregation panels no longer have the sticky header affect as far as I can tell.\n\nI\u0027d either create new classes to be used by the flamegraph, or convert all the users of these classes to work in the way flamegraph does. I\u0027m not sure which is more effort but the latter requires more testing.\n\nAlternatively, you could avoid using this class at all, and make use of the `DetailsShell` widget. It provides a standardized title bar and comes by default with a lot of these features, but it\u0027s not an insignificant amount of work, and the titlebar will look slightly different compared to how it looks currently, so it\u0027s a bigger change.\n\nE.g.\n\n```ts\n      m(DetailsShell,\n      {\n        title: \u0027Foo\u0027,\n        description: ...some mithril displayed on the left of the title bar...,\n        buttons: ...some other mithril displayed on the right of the title bar...,\n      })\n```",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "55bdd7fdd535d1548d58639147c4029747e87f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
