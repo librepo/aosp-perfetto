@@ -36,6 +36,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43a42559_254f70fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-04-04T20:19:46Z",
+      "side": 1,
+      "message": "I think we are optimizing things too early and trying abstract things out too early.\n\nI\u0027d like to covert Wattson to perfetto and not worry about making it more generic first. I\u0027d rather move all of this back into stdlib/wattson and just get it working correctly and efficiently and cleanly (as in, use functions, macros, etc).\n\nWe\u0027ll definitely come back and pull things out once the dust settles a bit.",
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bccb6744_a1c5ff0c",
