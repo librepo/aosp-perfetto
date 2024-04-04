@@ -39,6 +39,30 @@
       },
       "revId": "55bdd7fdd535d1548d58639147c4029747e87f94",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fb0b178_159760c0",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 8
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-04T13:58:48Z",
+      "side": 1,
+      "message": "Moved them into a nested class for flamegraph as it seems to require the least effort.",
+      "parentUuid": "a01054c2_fd059bff",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 25
+      },
+      "revId": "55bdd7fdd535d1548d58639147c4029747e87f94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
