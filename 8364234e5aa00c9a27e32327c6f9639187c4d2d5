@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6965570_a941fcde",
+        "filename": "src/trace_processor/sqlite/module_lifecycle_manager.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T12:12:53Z",
+      "side": 1,
+      "message": "It feels weird to access the internal state (with underscore) outside",
+      "range": {
+        "startLine": 111,
+        "startChar": 35,
+        "endLine": 111,
+        "endChar": 49
+      },
+      "revId": "8364234e5aa00c9a27e32327c6f9639187c4d2d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
