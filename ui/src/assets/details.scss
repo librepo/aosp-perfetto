@@ -96,6 +96,12 @@
   // dialogs within the panel, as they use position: absolute.
   position: relative;
 
+  &.flamegraph-profile {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
   .material-icons {
     @include transition(0.3s);
     font-size: 16px;
@@ -115,8 +121,6 @@
 
   .details-panel-heading {
     padding: 10px 0 5px 0;
-    position: sticky;
-    top: 0;
 
     // Relative/absolute/etc.. (non static) elements stack on top of this sticky
     // header, so setting the z-index here to 1 forces this header to render
@@ -250,6 +254,18 @@
 
   .auto-layout {
     table-layout: auto;
+  }
+
+  .flamegraph-content {
+    overflow: auto;
+    height: 100%;
+
+    .loading-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+    }
   }
 }
 
@@ -708,4 +724,12 @@
 
 .pf-noselection {
   height: 100%;
+}
+
+.flamegraph-loading {
+  .material-icons {
+    font-size: 5em;
+    transition: unset;
+    margin-left: unset;
+  }
 }
