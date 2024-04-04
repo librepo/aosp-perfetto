@@ -54,7 +54,7 @@ export async function getUserScrollDeltas(
 
     SELECT
       ts,
-      IFNULL(scroll_update_id, "") AS scrollUpdateId,
+      IFNULL(scroll_update_id, 0) AS scrollUpdateId,
       delta_y AS deltaY,
       offset_y AS offsetY
     FROM chrome_scroll_input_offsets
@@ -224,9 +224,9 @@ export function buildScrollOffsetsGraph(
           "scale": {"zero":false}
         },
         "y": {
-          "field": "offset",
+          "field": "delta",
           "type": "quantitative",
-          "title": "Offset (pixels)",
+          "title": "Delta (pixels)",
           "scale": {"zero":false}
         },
         "color": {
@@ -241,7 +241,7 @@ export function buildScrollOffsetsGraph(
           }
         },
         "tooltip": [
-          {"field": "delta", "type": "quantitative", "title": "Delta"},
+          {"field": "offset", "type": "quantitative", "title": "Offset"},
           {"field": "scrollUpdateIds", "type": "nominal", "title": "Trace Ids"}
         ]
       }
