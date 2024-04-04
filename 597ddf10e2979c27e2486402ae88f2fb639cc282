@@ -50,6 +50,23 @@
       "message": "+hjd@ to get input from perfetto",
       "revId": "597ddf10e2979c27e2486402ae88f2fb639cc282",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1eba593_68c84b09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-04-04T18:22:41Z",
+      "side": 1,
+      "message": "There was some discussion on the chat: https://chat.google.com/room/AAAA9zSs8pQ/mAD5wY0gvb4\n\nSounds like the main delta was:\n- s/MD5/FNV1a\n- Maybe should be a separate packet?\n\nI\u0027m unclear how much churn using a separate packet would cause however.\nIs Chrome already emitting/consuming the Trigger packet?",
+      "revId": "597ddf10e2979c27e2486402ae88f2fb639cc282",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
