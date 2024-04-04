@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fbde99_8928f261",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T13:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c54b69ff_2c2e82cc",
+      "range": {
+        "startLine": 70,
+        "startChar": 3,
+        "endLine": 70,
+        "endChar": 44
+      },
+      "revId": "ced939b662486564662656e9c993b5b5fd5e0242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fedb9d2d_67afcc07",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9037350c_68f2e1d2",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T13:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fedb9d2d_67afcc07",
+      "range": {
+        "startLine": 82,
+        "startChar": 78,
+        "endLine": 82,
+        "endChar": 79
+      },
+      "revId": "ced939b662486564662656e9c993b5b5fd5e0242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9ba45f_0e80e5fb",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-04-03T13:54:57Z",
       "side": 1,
       "message": "The count needs to be separate from the limit as it will be a noop otherwise.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 90,
+        "endChar": 7
+      },
+      "revId": "ced939b662486564662656e9c993b5b5fd5e0242",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bb64b5_0cc8c057",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/intervals/overlap.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T13:45:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e9ba45f_0e80e5fb",
       "range": {
         "startLine": 86,
         "startChar": 1,
