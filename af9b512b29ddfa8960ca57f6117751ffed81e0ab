@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cff9c913_6499738f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T12:11:05Z",
+      "side": 1,
+      "message": "Span join (interval_intersect) requires the table to don\u0027t have overlapping slices. Is this the case here?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 68
+      },
+      "revId": "af9b512b29ddfa8960ca57f6117751ffed81e0ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36a79fab_9a5d0011",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T12:11:05Z",
+      "side": 1,
+      "message": "Please use `_interval_intersect`.",
+      "range": {
+        "startLine": 23,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 42
+      },
+      "revId": "af9b512b29ddfa8960ca57f6117751ffed81e0ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2b2f0fb_7aa9479e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T12:11:05Z",
+      "side": 1,
+      "message": "Why do you add it here already? It\u0027s better, for clarity, to add stuff like this as late as it\u0027s viable.",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "af9b512b29ddfa8960ca57f6117751ffed81e0ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ff03a6_6babb190",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T12:11:05Z",
+      "side": 1,
+      "message": "I\u0027m quite sure that this table contains overlapping slices.",
+      "range": {
+        "startLine": 36,
+        "startChar": 36,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "af9b512b29ddfa8960ca57f6117751ffed81e0ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
