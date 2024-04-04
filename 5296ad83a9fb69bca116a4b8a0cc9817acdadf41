@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78fd474_82288fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "Please add diff tests to every public table/function/macro",
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bccb6744_a1c5ff0c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "Please write more detailed description.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 60
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea445cf3_7e2fbe1a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "Those are not slices, those are counter values with duration. Slices suggest that the id would be joinable with the slice table. Change the mention of slice in other places accordingly.",
+      "range": {
+        "startLine": 19,
+        "startChar": 22,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96ca57a7_aafc4549",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "`Counter id` is enough.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 74
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d22d0eb_673ba20c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "Please write the columns and variables surrounded by  \\` to make it more obvious how it should be used.  \n```suggestion\n  -- Joinable with `counter_track.id`.\n```",
+      "range": {
+        "startLine": 22,
+        "startChar": 19,
+        "endLine": 22,
+        "endChar": 35
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff98c3b_16a042ba",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "How long the counter had the value or something above this lines. You don\u0027t really create slices here, you just say how long is the time between this and the next ts.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 27
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "362717a9_ce621dd6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "Maybe mention the unit?",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 57
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39491c8c_f2682e61",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "I think the value is already INT, it\u0027s not?",
+      "range": {
+        "startLine": 38,
+        "startChar": 12,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cfcd987_6fcfd49a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure about doing this join here. Whether it should be here or not is strongly dependant on how valuable is this table without mentioning the cpu - i.e how often (if the CPU is not here) people would have to join with track to get the CPU. Here and in the `idle` table.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955151d8_6db1aea0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "I would go in this direction. You can do additional joins where you need them. \n```\nCREATE PERFETTO TABLE cpu_idle_counter(\n  -- Counter id.\n  id INT,\n  -- Track id.\n  track_id INT,\n  -- Timestamp.\n  ts INT,\n  -- Duration.\n  dur INT,\n  -- Counter value. NULL if not found (raw counter value is 4294967295).\n  value INT\n) AS\nWITH idle_cpu_counter_track AS (\n  SELECT c.*\n  FROM counter c\n  JOIN cpu_counter_track cct \n    ON (cct.id \u003d c.track_id AND cct.name \u003d \u0027cpuidle\u0027)\n)\nSELECT\n  id,\n  track_id,\n  ts,\n  dur,\n  cast_int!(IIF(value \u003d 4294967295, NULL, value)) AS value\nFROM counter_leading_intervals!(idle_cpu_counter_track);\n```",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d76efca_19bbc50a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t understand how an INT can be `idle`. What does `idle` value i.e 3 mean?",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc3664c_6632decd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "Why -1 and not NULL? NULL handling is more efficient. And whatever you choose, please mention this in the description of `idle` column. Same below.",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1339312_ab901863",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-04T11:54:05Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 41,
+        "startChar": 2,
+        "endLine": 41,
+        "endChar": 10
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
