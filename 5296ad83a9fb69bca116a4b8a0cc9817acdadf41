@@ -613,6 +613,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfca41b1_fffe18ab",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-04-05T16:42:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68a6d7fa_59da3b21",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fcc3664c_6632decd",
