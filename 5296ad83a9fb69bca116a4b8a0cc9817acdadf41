@@ -447,6 +447,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8191073a_9f027310",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/freq.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:21:18Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "ce68e110_83d108fb",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "955151d8_6db1aea0",
@@ -494,6 +518,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2af6bb_68693e22",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:21:18Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "73358875_6044711d",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 38
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7d76efca_19bbc50a",
@@ -531,6 +579,30 @@
       "side": 1,
       "message": "`idle\u003d-1` (i.e. 4294967295) is defined to be active state, and then the larger the idle state value is, the deeper the idle state of the CPU. So if a CPU\u0027s `idle\u003d3`, the CPU is in a deeper idle state than if it were `idle\u003d2`. It is just the convention in how idle states have been defined.",
       "parentUuid": "7d76efca_19bbc50a",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 6
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a6d7fa_59da3b21",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:21:18Z",
+      "side": 1,
+      "message": "Change `idle` to `idle_state` if it\u0027s the nomenclature you are already using. Feel free to leave it how it is if it\u0027s more natural with `idle`.",
+      "parentUuid": "537e66df_d07d1e45",
       "range": {
         "startLine": 29,
         "startChar": 2,
@@ -625,6 +697,30 @@
       "side": 1,
       "message": "NULL is used if the idle state is unknown/undefined (e.g. at the very beginning of a trace before events have occured), and is a value that happens sometimes. `-1` means a non-idle/active CPU. Updated description of `idle` column to reflect that, along with the comment above about what values `idle` can take on.",
       "parentUuid": "fcc3664c_6632decd",
+      "range": {
+        "startLine": 41,
+        "startChar": 48,
+        "endLine": 41,
+        "endChar": 50
+      },
+      "revId": "5296ad83a9fb69bca116a4b8a0cc9817acdadf41",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7ea83d_d7c9516c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/cpu/idle.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:21:18Z",
+      "side": 1,
+      "message": "Thanks",
+      "parentUuid": "8ed8d84d_95627e31",
       "range": {
         "startLine": 41,
         "startChar": 48,
