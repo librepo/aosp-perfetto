@@ -33,6 +33,24 @@
       "message": "If you\u0027re going to use this approach, you also need to include a selector here to enable `position: sticky` if you\u0027re not in a `flamegraph-profile` class.",
       "revId": "28bd121861c53593a5dedc65dc502a3810afc294",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "450e66dc_e58413c8",
+        "filename": "ui/src/assets/details.scss",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-05T16:24:21Z",
+      "side": 1,
+      "message": "Thanks! Looks like it\u0027s making the styling more and more specific. Changed to use details_shell instead.",
+      "parentUuid": "34184262_b169ef45",
+      "revId": "28bd121861c53593a5dedc65dc502a3810afc294",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
