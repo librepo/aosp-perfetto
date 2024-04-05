@@ -142,6 +142,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "158cc1ef_703550c9",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bb78c6d3_96da30c7",
+      "range": {
+        "startLine": 29,
+        "startChar": 11,
+        "endLine": 29,
+        "endChar": 28
+      },
+      "revId": "af9b512b29ddfa8960ca57f6117751ffed81e0ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7ff03a6_6babb190",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "I have not seen any case where this is overlapping. There is only one slice that matches `GLOB \"timekeeping_freeze*\"`. I changed it to `GLOB \"timekeeping_freeze(0)\"` to be more precise. \n\nI also tried a few traces and didn\u0027t see any overlap with _intervals_overlap_in_table!() macro.",
       "parentUuid": "e7ff03a6_6babb190",
+      "range": {
+        "startLine": 36,
+        "startChar": 36,
+        "endLine": 36,
+        "endChar": 50
+      },
+      "revId": "af9b512b29ddfa8960ca57f6117751ffed81e0ab",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e7f645_e4c0aae1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 16
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "If there is only one slice it\u0027s better to make sure by doing LIMIT 1 on the _suspend_slice table",
+      "parentUuid": "eb3fdb8f_fa29b191",
       "range": {
         "startLine": 36,
         "startChar": 36,

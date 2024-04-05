@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d5e68a_b4cc4f15",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/device_info.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "I would expect table `android_device_info` to return more detailed info. Maybe call it `android_device_name`? And \"Extract device name based on trace metadata\"",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 69
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22195e1a_035d4351",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "As before - those are not slices, those are counters. It\u0027s better to use this naming.",
+      "range": {
+        "startLine": 61,
+        "startChar": 44,
+        "endLine": 61,
+        "endChar": 50
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32b0a68_327ff81f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "`time_from_us(1)` from `time.conversion` module",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 16
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f48090a5_30c483ce",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "use triple quotes for readability",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 21
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b09b029_fe0ce839",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "You can use https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/intervals/intersect.sql;l\u003d36-53 here, it was created for this use case",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 70
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c92e4cd_e90e310b",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-05T11:41:30Z",
+      "side": 1,
+      "message": "Just a small tip, feel free to ignore. You can do sth like that:\n```\nSELECT X, Y, sum(Z) AS z \nFROM t \nGROUP BY X, Y \nORDER BY z;\n-- Is the same as\nSELECT X, Y, sum(Z) AS z\nFROM t\nGROUP BY 1, 2\nORDER BY 3;\n```",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 73
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
