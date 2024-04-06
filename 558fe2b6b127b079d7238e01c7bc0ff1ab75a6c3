@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "151297fb_85d4e232",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/device_info.sql",
+        "patchSetId": 19
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-06T12:08:18Z",
+      "side": 1,
+      "message": "Please change the description of the table.",
+      "parentUuid": "c2d18ce7_75e91fa9",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 69
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "22195e1a_035d4351",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
         "patchSetId": 19
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "I don\u0027t have the `id`, which `_interval_intersect_single!()` outputs, of anything in `wattson_system_states` to be able to reconstruct the appropriate table for testing.",
       "parentUuid": "8b09b029_fe0ce839",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 70
+      },
+      "revId": "558fe2b6b127b079d7238e01c7bc0ff1ab75a6c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6b1ed14_1f3ae52d",
+        "filename": "test/trace_processor/diff_tests/stdlib/wattson/tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-06T12:08:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b58633fa_c2fed5f6",
       "range": {
         "startLine": 45,
         "startChar": 0,
