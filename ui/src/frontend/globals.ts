@@ -15,7 +15,7 @@
 import {BigintMath} from '../base/bigint_math';
 import {assertExists} from '../base/logging';
 import {createStore, Store} from '../base/store';
-import {duration, Span, Time, time, TimeSpan} from '../base/time';
+import {Duration, Span, Time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {Args} from '../common/arg_types';
@@ -56,8 +56,8 @@ import {SliceSqlId} from './sql_types';
 import {PxSpan, TimeScale} from './time_scale';
 import {SelectionManager, LegacySelection} from '../core/selection_manager';
 
-const INSTANT_FOCUS_DURATION = 1n;
-const INCOMPLETE_SLICE_DURATION = 30_000n;
+const INSTANT_FOCUS_DURATION = Duration(1n);
+const INCOMPLETE_SLICE_DURATION = Duration(30_000n);
 
 type Dispatch = (action: DeferredAction) => void;
 type TrackDataStore = Map<string, {}>;
@@ -66,18 +66,18 @@ type AggregateDataStore = Map<string, AggregateData>;
 type Description = Map<string, string>;
 
 export interface SliceDetails {
-  ts?: time;
+  ts?: Time;
   absTime?: string;
-  dur?: duration;
-  threadTs?: time;
-  threadDur?: duration;
+  dur?: Duration;
+  threadTs?: Time;
+  threadDur?: Duration;
   priority?: number;
   endState?: string | null;
   cpu?: number;
   id?: number;
   threadStateId?: number;
   utid?: number;
-  wakeupTs?: time;
+  wakeupTs?: Time;
   wakerUtid?: number;
   wakerCpu?: number;
   category?: string;
@@ -99,8 +99,8 @@ export interface FlowPoint {
   sliceName: string;
   sliceCategory: string;
   sliceId: SliceSqlId;
-  sliceStartTs: time;
-  sliceEndTs: time;
+  sliceStartTs: Time;
+  sliceEndTs: Time;
   // Thread and process info. Only set in sliceSelected not in areaSelected as
   // the latter doesn't display per-flow info and it'd be a waste to join
   // additional tables for undisplayed info in that case. Nothing precludes
@@ -121,7 +121,7 @@ export interface Flow {
 
   begin: FlowPoint;
   end: FlowPoint;
-  dur: duration;
+  dur: Duration;
 
   // Whether this flow connects a slice with its descendant.
   flowToDescendant: boolean;
@@ -131,23 +131,23 @@ export interface Flow {
 }
 
 export interface CounterDetails {
-  startTime?: time;
+  startTime?: Time;
   value?: number;
   delta?: number;
-  duration?: duration;
+  duration?: Duration;
   name?: string;
 }
 
 export interface ThreadStateDetails {
-  ts?: time;
-  dur?: duration;
+  ts?: Time;
+  dur?: Duration;
 }
 
 export interface FlamegraphDetails {
   type?: ProfileType;
   id?: number;
-  start?: time;
-  dur?: duration;
+  start?: Time;
+  dur?: Duration;
   pids?: number[];
   upids?: number[];
   flamegraph?: CallsiteInfo[];
@@ -164,14 +164,14 @@ export interface FlamegraphDetails {
 
 export interface CpuProfileDetails {
   id?: number;
-  ts?: time;
+  ts?: Time;
   utid?: number;
   stack?: CallsiteInfo[];
 }
 
 export interface QuantizedLoad {
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
   load: number;
 }
 type OverviewStore = Map<string, QuantizedLoad[]>;
@@ -565,7 +565,7 @@ class Globals {
     this.aggregateDataStore.set(kind, data);
   }
 
-  getCurResolution(): duration {
+  getCurResolution(): Duration {
     // Truncate the resolution to the closest power of 2 (in nanosecond space).
     // We choose to work in ns space because resolution is consumed be track
     // controllers for quantization and they rely on resolution to be a power
@@ -585,7 +585,7 @@ class Globals {
 
     const timePerPx = timeScale.pxDeltaToDuration(this.quantPx);
 
-    return BigintMath.bitFloor(timePerPx.toTime('floor'));
+    return Duration(BigintMath.bitFloor(timePerPx.toTime('floor')));
   }
 
   getCurrentEngine(): EngineConfig | undefined {
@@ -698,13 +698,13 @@ class Globals {
     return HighPrecisionTimeSpan.fromTime(start, end);
   }
 
-  stateTraceTimeTP(): Span<time, duration> {
+  stateTraceTimeTP(): Span<Time, Duration> {
     const {start, end} = this.state.traceTime;
     return new TimeSpan(start, end);
   }
 
   // Get the state version of the visible time bounds
-  stateVisibleTime(): Span<time, duration> {
+  stateVisibleTime(): Span<Time, Duration> {
     const {start, end} = this.state.frontendLocalState.visibleState;
     return new TimeSpan(start, end);
   }
@@ -722,31 +722,31 @@ class Globals {
   // This is the ts value at the time of the Unix epoch.
   // Normally some large negative value, because the unix epoch is normally in
   // the past compared to ts=0.
-  get realtimeOffset(): time {
+  get realtimeOffset(): Time {
     return this._realtimeOffset;
   }
 
-  set realtimeOffset(time: time) {
+  set realtimeOffset(time: Time) {
     this._realtimeOffset = time;
   }
 
   // This is the timestamp that we should use for our offset when in UTC mode.
   // Usually the most recent UTC midnight compared to the trace start time.
-  get utcOffset(): time {
+  get utcOffset(): Time {
     return this._utcOffset;
   }
 
-  set utcOffset(offset: time) {
+  set utcOffset(offset: Time) {
     this._utcOffset = offset;
   }
 
   // Trace TZ is like UTC but keeps into account also the timezone_off_mins
   // recorded into the trace, to show timestamps in the device local time.
-  get traceTzOffset(): time {
+  get traceTzOffset(): Time {
     return this._traceTzOffset;
   }
 
-  set traceTzOffset(offset: time) {
+  set traceTzOffset(offset: Time) {
     this._traceTzOffset = offset;
   }
 
@@ -759,7 +759,7 @@ class Globals {
   }
 
   // Offset between t=0 and the configured time domain.
-  timestampOffset(): time {
+  timestampOffset(): Time {
     const fmt = timestampFormat();
     switch (fmt) {
       case TimestampFormat.Timecode:
@@ -779,11 +779,11 @@ class Globals {
   }
 
   // Convert absolute time to domain time.
-  toDomainTime(ts: time): time {
+  toDomainTime(ts: Time): Time {
     return Time.sub(ts, this.timestampOffset());
   }
 
-  findTimeRangeOfSelection(): {start: time; end: time} {
+  findTimeRangeOfSelection(): {start: Time; end: Time} {
     const selection = getLegacySelection(this.state);
     let start = Time.INVALID;
     let end = Time.INVALID;
@@ -847,7 +847,7 @@ class Globals {
     return {start, end};
   }
 
-  panToTimestamp(ts: time): void {
+  panToTimestamp(ts: Time): void {
     horizontalScrollToTs(ts);
   }
 }

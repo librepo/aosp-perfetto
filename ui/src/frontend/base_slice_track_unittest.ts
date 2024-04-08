@@ -19,9 +19,9 @@ import {Slice} from '../public';
 import {filterVisibleSlicesForTesting as filterVisibleSlices} from './base_slice_track';
 
 function slice(start: number, duration: number, depth: number = 0): Slice {
-  const startNsQ = Time.fromRaw(BigInt(start));
-  const durNsQ = Time.fromRaw(BigInt(duration));
-  const endNsQ = Time.fromRaw(startNsQ + durNsQ);
+  const startNsQ = Time(BigInt(start));
+  const durNsQ = Time(BigInt(duration));
+  const endNsQ = Time(startNsQ + durNsQ);
   return {
     id: 42,
     startNsQ,
@@ -40,7 +40,7 @@ function slice(start: number, duration: number, depth: number = 0): Slice {
 }
 
 const s = slice;
-const t = Time.fromRaw;
+const t = Time;
 
 test('filterVisibleSlices', () => {
   expect(filterVisibleSlices([], t(0n), t(100n))).toEqual([]);

@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Span, time, Time, TimeSpan} from '../base/time';
+import {Duration, Span, Time, TimeSpan} from '../base/time';
 import {timestampFormat, TimestampFormat} from '../core/timestamp_format';
 
 import {
@@ -207,7 +207,7 @@ export class TimeSelectionPanel implements Panel {
     ctx.restore();
   }
 
-  renderHover(ctx: CanvasRenderingContext2D, size: PanelSize, ts: time) {
+  renderHover(ctx: CanvasRenderingContext2D, size: PanelSize, ts: Time) {
     const {visibleTimeScale} = globals.timeline;
     const xPos = TRACK_SHELL_WIDTH + Math.floor(visibleTimeScale.timeToPx(ts));
     const domainTime = globals.toDomainTime(ts);
@@ -218,7 +218,7 @@ export class TimeSelectionPanel implements Panel {
   renderSpan(
     ctx: CanvasRenderingContext2D,
     size: PanelSize,
-    span: Span<time, duration>,
+    span: Span<Time, Duration>,
   ) {
     const {visibleTimeScale} = globals.timeline;
     const xLeft = visibleTimeScale.timeToPx(span.start);
@@ -247,7 +247,7 @@ export class TimeSelectionPanel implements Panel {
   }
 }
 
-function stringifyTimestamp(time: time): string {
+function stringifyTimestamp(time: Time): string {
   const fmt = timestampFormat();
   switch (fmt) {
     case TimestampFormat.UTC:

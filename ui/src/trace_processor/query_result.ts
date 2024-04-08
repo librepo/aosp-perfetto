@@ -55,7 +55,7 @@ import protobuf from 'protobufjs/minimal';
 import {defer, Deferred} from '../base/deferred';
 import {assertExists, assertFalse, assertTrue} from '../base/logging';
 import {utf8Decode} from '../base/string_utils';
-import {Duration, duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 
 export const NUM = 0;
 export const STR = 'str';
@@ -999,11 +999,11 @@ export function createQueryResult(
 
 // Throws if the value cannot be reasonably converted to a bigint.
 // Assumes value is in native time units.
-export function timeFromSql(value: ColumnType): time {
+export function timeFromSql(value: ColumnType): Time {
   if (typeof value === 'bigint') {
-    return Time.fromRaw(value);
+    return Time(value);
   } else if (typeof value === 'number') {
-    return Time.fromRaw(BigInt(Math.floor(value)));
+    return Time(BigInt(Math.floor(value)));
   } else if (value === null) {
     return Time.ZERO;
   } else {
@@ -1013,11 +1013,11 @@ export function timeFromSql(value: ColumnType): time {
 
 // Throws if the value cannot be reasonably converted to a bigint.
 // Assumes value is in nanoseconds.
-export function durationFromSql(value: ColumnType): duration {
+export function durationFromSql(value: ColumnType): Duration {
   if (typeof value === 'bigint') {
-    return value;
+    return Duration(value);
   } else if (typeof value === 'number') {
-    return BigInt(Math.floor(value));
+    return Duration(BigInt(Math.floor(value)));
   } else if (value === null) {
     return Duration.ZERO;
   } else {

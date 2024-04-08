@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Icons} from '../../base/semantic_icons';
-import {duration, time, Time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {globals} from '../../frontend/globals';
 import {scrollToTrackAndTs} from '../../frontend/scroll_helper';
@@ -36,9 +36,9 @@ interface BasicSlice {
   // ID of slice.
   sliceId: number;
   // Timestamp of the beginning of this slice in nanoseconds.
-  ts: time;
+  ts: Time;
   // Duration of this slice in nanoseconds.
-  dur: duration;
+  dur: Duration;
 }
 
 async function getSlicesFromTrack(
@@ -63,8 +63,8 @@ async function getSlicesFromTrack(
   for (; it.valid(); it.next()) {
     result.push({
       sliceId: it.sliceId as number,
-      ts: Time.fromRaw(it.ts),
-      dur: it.dur,
+      ts: Time(it.ts),
+      dur: Duration(it.dur),
     });
   }
   return result;
@@ -129,8 +129,8 @@ export async function getEventLatencyDescendantSlice(
   for (; it.valid(); it.next()) {
     result.push({
       sliceId: it.sliceId as SliceSqlId,
-      ts: Time.fromRaw(it.ts),
-      dur: it.dur,
+      ts: Time(it.ts),
+      dur: Duration(it.dur),
     });
   }
 
@@ -153,8 +153,8 @@ export async function getEventLatencyDescendantSlice(
 
 interface BasicScrollJankSliceRefAttrs {
   id: number;
-  ts: time;
-  dur: duration;
+  ts: Time;
+  dur: Duration;
   name: string;
   kind: string;
 }
