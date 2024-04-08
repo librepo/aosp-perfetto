@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f82ddb8_a32dc6b2",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-08T17:53:21Z",
+      "side": 1,
+      "message": "* Significantly improved trace load times.\n* Improved counter track view modes, including log scale, expanded view, and the \n  ability for plugin authors to link scales of several counter tracks together.\n* Add dominated size and objects to Java heap graph view.\n* Added hotkey `Q` to open and close bottom drawer.\n* Fixed bug where timeline header and tracks could become horizontally misaligned \n  when using browser zoom.\n* Fixed crash when hot-reloading Sass during development.\n* Fixed bug where crashed debug tracks could not be closed.\n* Fixed missing flame graph details for area selections.\n* Consistent reporting of durations for incomplete slices.\n* Switch to using prettier for formatting TS \u0026 Sass instead of ESLint.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "f7a85c09b348f05ab5d2d92e8994c87d342974f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
