@@ -17,6 +17,7 @@
 #include "src/trace_processor/db/column/selector_overlay.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <memory>
 #include <utility>
@@ -33,6 +34,11 @@
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 namespace perfetto::trace_processor::column {
+namespace {
+
+static constexpr uint32_t kIndexOfNthSetRatio = 32;
+
+}
 
 SelectorOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> inner,
                                       const BitVector* selector)
@@ -88,11 +94,20 @@ void SelectorOverlay::ChainImpl::IndexSearchValidated(FilterOp op,
                                                       Indices& indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB,
                     "SelectorOverlay::ChainImpl::IndexSearch");
-
-  // To go from TableIndexVector to StorageIndexVector we need to find index in
-  // |selector_| by looking only into set bits.
-  for (auto& token : indices.tokens) {
-    token.index = selector_->IndexOfNthSet(token.index);
+  if (selector_->size() == selector_->CountSetBits()) {
+    return inner_->IndexSearchValidated(op, sql_val, indices);
+  }
+  if (indices.tokens.size() < selector_->size() / kIndexOfNthSetRatio) {
+    for (auto& token : indices.tokens) {
+      token.index = selector_->IndexOfNthSet(token.index);
+    }
+  } else {
+    // TODO(mayzner): once we have a reverse index for IndexOfNthSet in
+    // BitVector, this should no longer be necessary.
+    std::vector<uint32_t> lookup = selector_->GetSetBitIndices();
+    for (auto& token : indices.tokens) {
+      token.index = lookup[token.index];
+    }
   }
   return inner_->IndexSearchValidated(op, sql_val, indices);
 }
@@ -101,6 +116,10 @@ Range SelectorOverlay::ChainImpl::OrderedIndexSearchValidated(
     FilterOp op,
     SqlValue sql_val,
     const OrderedIndices& indices) const {
+  if (selector_->size() == selector_->CountSetBits()) {
+    return inner_->OrderedIndexSearchValidated(op, sql_val, indices);
+  }
+
   // To go from TableIndexVector to StorageIndexVector we need to find index in
   // |selector_| by looking only into set bits.
   std::vector<uint32_t> inner_indices(indices.size);
@@ -117,8 +136,26 @@ Range SelectorOverlay::ChainImpl::OrderedIndexSearchValidated(
 void SelectorOverlay::ChainImpl::StableSort(SortToken* start,
                                             SortToken* end,
                                             SortDirection direction) const {
-  for (SortToken* it = start; it != end; ++it) {
-    it->index = selector_->IndexOfNthSet(it->index);
+  if (selector_->size() == selector_->CountSetBits()) {
+    return inner_->StableSort(start, end, direction);
+  }
+
+  // If there are a lot of rows of that we need to lookup, it's faster to
+  // conver tthe whole BitVector to an std::vector<uint32_t> and lookup
+  // elements in that instead. Use the ratio of the two operations to figure
+  // out what should be done.
+  if (static_cast<size_t>(end - start) <
+      selector_->size() / kIndexOfNthSetRatio) {
+    for (SortToken* it = start; it != end; ++it) {
+      it->index = selector_->IndexOfNthSet(it->index);
+    }
+  } else {
+    // TODO(mayzner): once we have a reverse index for IndexOfNthSet in
+    // BitVector, this should no longer be necessary.
+    std::vector<uint32_t> lookup = selector_->GetSetBitIndices();
+    for (SortToken* it = start; it != end; ++it) {
+      it->index = lookup[it->index];
+    }
   }
   inner_->StableSort(start, end, direction);
 }

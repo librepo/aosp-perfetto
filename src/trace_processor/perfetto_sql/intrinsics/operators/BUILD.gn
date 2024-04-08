@@ -22,6 +22,8 @@ source_set("operators") {
     "span_join_operator.h",
     "window_operator.cc",
     "window_operator.h",
+    "zoom_index_operator.cc",
+    "zoom_index_operator.h",
   ]
   deps = [
     "../../..:metatrace",
@@ -29,6 +31,7 @@ source_set("operators") {
     "../../../../../gn:sqlite",
     "../../../../../include/perfetto/trace_processor",
     "../../../../base",
+    "../../../containers",
     "../../../sqlite",
     "../../../util",
     "../../engine",
