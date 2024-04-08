@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ae6f021_dab792b6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/power_rails.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-08T16:16:48Z",
+      "side": 1,
+      "message": "Exposing these directly is antithetical to the spirit of the spirit of the standard library. We should be opinionated here and anyone who needs anything more can always join to recover.\n\nInstead I\u0027d focus on exposing the \"power rail name\" or similar and make that in some sense an API.",
+      "range": {
+        "startLine": 22,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 13
+      },
+      "revId": "24ace6bfe516611a648a967f74c061ab115a3502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7ff05bf_714cb25e",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/power_rails.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-08T16:16:48Z",
+      "side": 1,
+      "message": "I would not expose this for now. Ideally we figure out what args people care about expose that instead.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 18
+      },
+      "revId": "24ace6bfe516611a648a967f74c061ab115a3502",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
