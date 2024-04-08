@@ -270,7 +270,6 @@ class PerfettoSqlEngine {
       const std::string& key,
       const PerfettoSqlParser& parser);
 
-  std::unique_ptr<QueryCache> query_cache_;
   StringPool* pool_ = nullptr;
 
   uint64_t static_function_count_ = 0;
