@@ -523,6 +523,10 @@ def gen_proto_label(target: GnParser.Target):
   if target.proto_plugin == 'descriptor':
     plugin_label.outs = [plugin_label_name + '.bin']
 
+
+  if (target.name == '//protos/perfetto/trace/android:winscope_trace_packet:zero'):
+    plugin_label.external_deps += ['PERFETTO_CONFIG.deps.protobuf_descriptor_proto']
+
   return plugin_label
 
 
