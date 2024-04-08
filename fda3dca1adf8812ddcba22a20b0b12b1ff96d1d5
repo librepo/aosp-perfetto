@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7cfae460_2bc787aa",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/device_info.sql",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-08T15:53:05Z",
+      "side": 1,
+      "message": "Please rename to android/device.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "fda3dca1adf8812ddcba22a20b0b12b1ff96d1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
