@@ -22,6 +22,30 @@
       },
       "revId": "fda3dca1adf8812ddcba22a20b0b12b1ff96d1d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ebb48f4_43bb1fd1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/device_info.sql",
+        "patchSetId": 22
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-04-08T16:12:26Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cfae460_2bc787aa",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "fda3dca1adf8812ddcba22a20b0b12b1ff96d1d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
