@@ -4,6 +4,17 @@ Unreleased:
   Trace Processor:
     *
   UI:
+    *
+  SDK:
+    *
+
+
+v44.0 - 2024-04-08:
+  Tracing service and probes:
+    *
+  Trace Processor:
+    *
+  UI:
     * Per-cpu scheduling tracks now distinguish real-time priority threads with
       a hatched pattern and name prefix. Based on priority during switch-in.
     * Added ftrace event cropping for traces recorded by perfetto v44+.
