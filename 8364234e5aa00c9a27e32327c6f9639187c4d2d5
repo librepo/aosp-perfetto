@@ -22,6 +22,30 @@
       },
       "revId": "8364234e5aa00c9a27e32327c6f9639187c4d2d5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "883ef26a_8da4fc52",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-08T10:41:09Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b4cab512_da674817",
+      "range": {
+        "startLine": 776,
+        "startChar": 61,
+        "endLine": 776,
+        "endChar": 64
+      },
+      "revId": "8364234e5aa00c9a27e32327c6f9639187c4d2d5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

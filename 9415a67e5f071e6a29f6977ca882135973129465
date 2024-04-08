@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1586c39_86784edf",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-08T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81e34c73_e4a9c86e",
+      "range": {
+        "startLine": 63,
+        "startChar": 34,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "9415a67e5f071e6a29f6977ca882135973129465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7785f98_548e1b0a",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-04T12:28:24Z",
       "side": 1,
       "message": "Use quotes for names. Here and below",
+      "range": {
+        "startLine": 218,
+        "startChar": 48,
+        "endLine": 218,
+        "endChar": 50
+      },
+      "revId": "9415a67e5f071e6a29f6977ca882135973129465",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b25b851e_d743cf82",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-08T10:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7785f98_548e1b0a",
       "range": {
         "startLine": 218,
         "startChar": 48,
