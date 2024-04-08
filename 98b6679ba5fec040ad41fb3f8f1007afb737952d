@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31674cf6_aa59e451",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-08T15:50:52Z",
+      "side": 1,
+      "message": "New modules added to standard library: `frames.timeline`, `frame.per_frame_metrics`, `sched.time_in_state`,",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 18
+      },
+      "revId": "98b6679ba5fec040ad41fb3f8f1007afb737952d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
