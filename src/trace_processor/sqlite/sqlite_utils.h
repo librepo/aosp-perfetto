@@ -18,10 +18,13 @@
 #define SRC_TRACE_PROCESSOR_SQLITE_SQLITE_UTILS_H_
 
 #include <sqlite3.h>
+#include <algorithm>
 #include <bitset>
 #include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <functional>
+#include <initializer_list>
 #include <optional>
 #include <string>
 #include <utility>
@@ -154,6 +157,53 @@ inline void SetError(sqlite3_context* ctx,
                      const base::Status& status) {
   SetError(ctx, base::ErrStatus("%s: %s", function_name.c_str(),
                                 status.c_message()));
+}
+
+// For a given |sqlite3_index_info| struct received in a BestIndex call, returns
+// whether all |arg_count| arguments (with |is_arg_column| indicating whether a
+// given column is a function argument) have exactly one equaltiy constraint
+// associated with them.
+//
+// If so, the associated constraint is omitted and the argvIndex is mapped to
+// the corresponding argument's index.
+inline base::Status ValidateFunctionArguments(
+    sqlite3_index_info* info,
+    size_t arg_count,
+    const std::function<bool(size_t)>& is_arg_column) {
+  std::vector<bool> present(arg_count);
+  for (int i = 0; i < info->nConstraint; ++i) {
+    const auto& in = info->aConstraint[i];
+    if (!in.usable) {
+      continue;
+    }
+    auto cs_col = static_cast<size_t>(in.iColumn);
+    for (uint32_t c = 0; c < arg_count; ++c) {
+      if (!is_arg_column(cs_col)) {
+        continue;
+      }
+      if (!IsOpEq(in.op)) {
+        return base::ErrStatus(
+            "Unexpected non equality constraints for argument %u", c);
+      }
+      if (present[c]) {
+        return base::ErrStatus(
+            "Unexpected multiple constraints for argument %u", c);
+      }
+      present[c] = true;
+
+      auto& out = info->aConstraintUsage[i];
+      out.argvIndex = static_cast<int>(1 + c);
+      out.omit = true;
+    }
+  }
+  size_t seen_cols =
+      static_cast<size_t>(std::count(present.begin(), present.end(), true));
+  if (seen_cols != arg_count) {
+    return base::ErrStatus(
+        "Unexpected missing argument: expected %zu, actual %zu", seen_cols,
+        arg_count);
+  }
+  return base::OkStatus();
 }
 
 // Converts the given SqlValue type to the type string SQLite understands.
