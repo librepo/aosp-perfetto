@@ -14,10 +14,9 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {BigintMath as BIMath} from '../../base/bigint_math';
 import {search, searchEq, searchSegment} from '../../base/binary_search';
 import {assertExists, assertTrue} from '../../base/logging';
-import {Duration, duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {getLegacySelection} from '../../common/state';
@@ -44,6 +43,7 @@ import {
   Track,
 } from '../../public';
 import {LONG, NUM, STR_NULL} from '../../trace_processor/query_result';
+import {BigintMath} from '../../base/bigint_math';
 
 export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
 
@@ -70,8 +70,8 @@ class CpuSliceTrack implements Track {
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
 
   private uuid = uuidv4();
-  private cachedBucketSize = BIMath.INT64_MAX;
-  private maxDur: duration = 0n;
+  private cachedBucketSize = BigintMath.INT64_MAX;
+  private maxDur = Duration.ZERO;
   private lastRowId = -1;
   private engine: EngineProxy;
   private cpu: number;
@@ -117,7 +117,7 @@ class CpuSliceTrack implements Track {
     this.lastRowId = queryLastSlice.firstRow({lastSliceId: NUM}).lastSliceId;
 
     const row = queryRes.firstRow({maxDur: LONG, rowCount: NUM});
-    this.maxDur = row.maxDur;
+    this.maxDur = Duration(row.maxDur);
     const rowCount = row.rowCount;
     const bucketSize = calcCachedBucketSize(rowCount);
     if (bucketSize === undefined) {
@@ -146,11 +146,14 @@ class CpuSliceTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
-    assertTrue(BIMath.popcount(resolution) === 1, `${resolution} not pow of 2`);
+    assertTrue(
+      BigintMath.popcount(resolution) === 1,
+      `${resolution} not pow of 2`,
+    );
 
     const isCached = this.cachedBucketSize <= resolution;
     const queryTsq = isCached
@@ -210,7 +213,7 @@ class CpuSliceTrack implements Track {
       // If the slice is incomplete, the end calculated later.
       if (!it.isIncomplete) {
         const minEnd = startQ + resolution;
-        const endQ = BIMath.max(BIMath.quant(end, resolution), minEnd);
+        const endQ = BigintMath.max(BigintMath.quant(end, resolution), minEnd);
         slices.ends[row] = endQ;
       }
 
@@ -236,7 +239,10 @@ class CpuSliceTrack implements Track {
       }
       const endTime = row === slices.length - 1 ? end : slices.starts[row + 1];
       const minEnd = slices.starts[row] + resolution;
-      const endQ = BIMath.max(BIMath.quant(endTime, resolution), minEnd);
+      const endQ = BigintMath.max(
+        BigintMath.quant(endTime, resolution),
+        minEnd,
+      );
       slices.ends[row] = endQ;
     }
     return slices;
@@ -298,8 +304,8 @@ class CpuSliceTrack implements Track {
     const endIdx = rawEndIdx === -1 ? data.starts.length : rawEndIdx;
 
     for (let i = startIdx; i < endIdx; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      let tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      let tEnd = Time(data.ends[i]);
       const utid = data.utids[i];
 
       // If the last slice is incomplete, it should end with the end of the
@@ -398,8 +404,8 @@ class CpuSliceTrack implements Track {
     if (selection !== null && selection.kind === 'SLICE') {
       const [startIndex, endIndex] = searchEq(data.ids, selection.id);
       if (startIndex !== endIndex) {
-        const tStart = Time.fromRaw(data.starts[startIndex]);
-        const tEnd = Time.fromRaw(data.ends[startIndex]);
+        const tStart = Time(data.starts[startIndex]);
+        const tEnd = Time(data.ends[startIndex]);
         const utid = data.utids[startIndex];
         const color = colorForThread(globals.threads.get(utid));
         const rectStart = visibleTimeScale.timeToPx(tStart);
@@ -424,7 +430,7 @@ class CpuSliceTrack implements Track {
             latencyWidth >= 20,
           );
           // Latency time with a white semi-transparent background.
-          const latency = tStart - details.wakeupTs;
+          const latency = Time.diff(tStart, details.wakeupTs);
           const displayText = Duration.humanise(latency);
           const measured = ctx.measureText(displayText);
           if (latencyWidth >= measured.width + 2) {
@@ -492,8 +498,8 @@ class CpuSliceTrack implements Track {
     let hoveredUtid = -1;
 
     for (let i = 0; i < data.starts.length; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      const tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      const tEnd = Time(data.ends[i]);
       const utid = data.utids[i];
       if (t.gte(tStart) && t.lt(tEnd)) {
         hoveredUtid = utid;

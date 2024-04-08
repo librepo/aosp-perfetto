@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {raf} from '../../core/raf_scheduler';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
@@ -54,9 +54,9 @@ interface Data {
   // Scroll ID.
   id: number;
   // Timestamp of the beginning of this slice in nanoseconds.
-  ts: time;
+  ts: Time;
   // DurationWidget of this slice in nanoseconds.
-  dur: duration;
+  dur: Duration;
 }
 
 interface Metrics {
@@ -74,7 +74,7 @@ interface Metrics {
 interface JankSliceDetails {
   cause: string;
   jankSlice: ScrollJankSlice;
-  delayDur: duration;
+  delayDur: Duration;
   delayVsync: number;
 }
 
@@ -123,8 +123,8 @@ export class ScrollDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig> 
     });
     this.data = {
       id: iter.id,
-      ts: Time.fromRaw(iter.ts),
-      dur: iter.dur,
+      ts: Time(iter.ts),
+      dur: Duration(iter.dur),
     };
 
     await this.loadMetrics();
@@ -223,7 +223,7 @@ export class ScrollDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig> 
         this.orderedJankSlices.push({
           cause: iter.cause,
           jankSlice: jankSlices[0],
-          delayDur: iter.delayDur,
+          delayDur: Duration(iter.delayDur),
           delayVsync: iter.delayVsync,
         });
       }

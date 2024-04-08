@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {copyToClipboard} from '../../base/clipboard';
 import {Icons} from '../../base/semantic_icons';
-import {Duration, duration} from '../../base/time';
+import {Duration} from '../../base/time';
 import {
   DurationPrecision,
   durationPrecision,
@@ -31,7 +31,7 @@ import {MenuDivider, MenuItem, PopupMenu2} from '../../widgets/menu';
 import {menuItemForFormat} from './timestamp';
 
 interface DurationWidgetAttrs {
-  dur: duration;
+  dur: Duration;
   extraMenuItems?: m.Child[];
 }
 
@@ -108,7 +108,7 @@ function durationPrecisionHasEffect(): boolean {
   }
 }
 
-export function renderDuration(dur: duration): string {
+export function renderDuration(dur: Duration): string {
   const fmt = timestampFormat();
   switch (fmt) {
     case TimestampFormat.UTC:
@@ -127,7 +127,7 @@ export function renderDuration(dur: duration): string {
   }
 }
 
-function renderFormattedDuration(dur: duration): string {
+function renderFormattedDuration(dur: Duration): string {
   const fmt = durationPrecision();
   switch (fmt) {
     case DurationPrecision.HumanReadable:

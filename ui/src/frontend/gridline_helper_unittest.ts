@@ -33,10 +33,7 @@ test('gridline helper to have sensible step sizes', () => {
 
 describe('TickGenerator', () => {
   it('can generate ticks with span starting at origin', () => {
-    const tickGen = new TickGenerator(
-      new TimeSpan(Time.fromRaw(0n), Time.fromRaw(10n)),
-      1,
-    );
+    const tickGen = new TickGenerator(new TimeSpan(Time(0n), Time(10n)), 1);
     const expected = [
       {type: TickType.MAJOR, time: 0n},
       {type: TickType.MINOR, time: 1n},
@@ -54,10 +51,7 @@ describe('TickGenerator', () => {
   });
 
   it('can generate ticks when span has an offset', () => {
-    const tickGen = new TickGenerator(
-      new TimeSpan(Time.fromRaw(10n), Time.fromRaw(20n)),
-      1,
-    );
+    const tickGen = new TickGenerator(new TimeSpan(Time(10n), Time(20n)), 1);
     const expected = [
       {type: TickType.MAJOR, time: 10n},
       {type: TickType.MINOR, time: 11n},
@@ -76,7 +70,7 @@ describe('TickGenerator', () => {
 
   it('can generate ticks when span is large', () => {
     const tickGen = new TickGenerator(
-      new TimeSpan(Time.fromRaw(1000000000n), Time.fromRaw(2000000000n)),
+      new TimeSpan(Time(1000000000n), Time(2000000000n)),
       1,
     );
     const expected = [
@@ -103,7 +97,7 @@ describe('TickGenerator', () => {
 
   it('throws an error when max ticks is 0', () => {
     expect(() => {
-      new TickGenerator(new TimeSpan(Time.fromRaw(0n), Time.fromRaw(1n)), 0);
+      new TickGenerator(new TimeSpan(Time(0n), Time(1n)), 0);
     }).toThrow(Error);
   });
 });

@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Hotkey} from '../base/hotkeys';
-import {duration, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {Migrate, Store} from '../base/store';
 import {ColorScheme} from '../core/colorizer';
 import {LegacySelection} from '../common/state';
@@ -45,11 +45,11 @@ export interface Slice {
   // These properties are updated only once per query result when the Slice
   // object is created and don't change afterwards.
   readonly id: number;
-  readonly startNsQ: time;
-  readonly endNsQ: time;
-  readonly durNsQ: duration;
-  readonly ts: time;
-  readonly dur: duration;
+  readonly startNsQ: Time;
+  readonly endNsQ: Time;
+  readonly durNsQ: Duration;
+  readonly ts: Time;
+  readonly dur: Duration;
   readonly depth: number;
   readonly flags: number;
 
@@ -203,7 +203,7 @@ export interface Track {
 
   render(ctx: CanvasRenderingContext2D, size: PanelSize): void;
   onFullRedraw?(): void;
-  getSliceRect?(tStart: time, tEnd: time, depth: number): SliceRect | undefined;
+  getSliceRect?(tStart: Time, tEnd: Time, depth: number): SliceRect | undefined;
   getHeight(): number;
   getTrackShellButtons?(): m.Children;
   onMouseMove?(position: {x: number; y: number}): void;
@@ -375,7 +375,7 @@ export interface PluginContextTrace extends PluginContext {
     tracks: TrackRef[];
 
     // Bring a timestamp into view.
-    panToTimestamp(ts: time): void;
+    panToTimestamp(ts: Time): void;
   };
 
   // Control over the bottom details pane.

@@ -17,7 +17,7 @@ import m from 'mithril';
 import {BigintMath} from '../base/bigint_math';
 import {copyToClipboard} from '../base/clipboard';
 import {isString} from '../base/object_utils';
-import {Time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {QueryResponse} from '../common/queries';
 import {Row} from '../trace_processor/query_result';
@@ -146,9 +146,9 @@ class QueryTableRow implements m.ClassComponent<QueryTableRowAttrs> {
     switchToCurrentSelectionTab: boolean,
   ) {
     const trackId = Number(row.track_id);
-    const sliceStart = Time.fromRaw(BigInt(row.ts));
+    const sliceStart = Time(BigInt(row.ts));
     // row.dur can be negative. Clamp to 1ns.
-    const sliceDur = BigintMath.max(BigInt(row.dur), 1n);
+    const sliceDur = Duration(BigintMath.max(BigInt(row.dur), 1n));
     const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
     if (trackKey !== undefined) {
       reveal(trackKey, sliceStart, Time.add(sliceStart, sliceDur), true);

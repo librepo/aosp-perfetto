@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Icons} from '../base/semantic_icons';
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {translateState} from '../common/thread_state';
@@ -43,9 +43,9 @@ export interface ThreadState {
   // Id of the corresponding entry in the |sched| table.
   schedSqlId?: SchedSqlId;
   // Timestamp of the beginning of this thread state in nanoseconds.
-  ts: time;
+  ts: Time;
   // Duration of this thread state in nanoseconds.
-  dur: duration;
+  dur: Duration;
   // CPU id if this thread state corresponds to a thread running on the CPU.
   cpu?: number;
   // Human-readable name of this thread state.
@@ -105,8 +105,8 @@ export async function getThreadStateFromConstraints(
     result.push({
       threadStateSqlId: it.threadStateSqlId as ThreadStateSqlId,
       schedSqlId: fromNumNull(it.schedSqlId) as SchedSqlId | undefined,
-      ts: Time.fromRaw(it.ts),
-      dur: it.dur,
+      ts: Time(it.ts),
+      dur: Duration(it.dur),
       cpu: fromNumNull(it.cpu),
       state: translateState(it.state || undefined, ioWait),
       blockedFunction: it.blockedFunction || undefined,
@@ -135,7 +135,7 @@ export async function getThreadState(
   return result[0];
 }
 
-export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
+export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: Time) {
   let trackId: string | undefined;
   for (const track of Object.values(globals.state.tracks)) {
     if (exists(track?.uri)) {
@@ -169,8 +169,8 @@ export function goToSchedSlice(cpu: number, id: SchedSqlId, ts: time) {
 
 interface ThreadStateRefAttrs {
   id: ThreadStateSqlId;
-  ts: time;
-  dur: duration;
+  ts: Time;
+  dur: Duration;
   utid: Utid;
   // If not present, a placeholder name will be used.
   name?: string;

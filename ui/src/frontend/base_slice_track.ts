@@ -15,7 +15,7 @@
 import {Disposable, NullDisposable} from '../base/disposable';
 import {assertExists} from '../base/logging';
 import {clamp, floatEqual} from '../base/math_utils';
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {
@@ -79,8 +79,8 @@ export const FADE_THIN_SLICES_FLAG = featureFlags.register({
 // visible to subclasses.
 function filterVisibleSlices<S extends Slice>(
   slices: S[],
-  start: time,
-  end: time,
+  start: Time,
+  end: Time,
 ): S[] {
   // Here we aim to reduce the number of slices we have to draw
   // by ignoring those that are not visible. A slice is visible iff:
@@ -202,7 +202,7 @@ export abstract class BaseSliceTrack<
   // then unconditionally render them. This should be efficient since
   // there are at most |depth| slices.
   private incomplete = new Array<CastInternal<T['slice']>>();
-  private maxDurNs: duration = 0n;
+  private maxDur = Duration.ZERO;
 
   // The currently selected slice.
   // TODO(hjd): We should fetch this from the underlying data rather
@@ -628,7 +628,7 @@ export abstract class BaseSliceTrack<
           ifnull(max(dur), 0) as maxDur, count(1) as rowCount
           from (${this.getSqlSource()})`);
       const row = queryRes.firstRow({maxDur: LONG, rowCount: NUM});
-      this.maxDurNs = row.maxDur;
+      this.maxDur = Duration(row.maxDur);
 
       {
         // TODO(hjd): Consider case below:
@@ -726,7 +726,7 @@ export abstract class BaseSliceTrack<
 
     const constraint = constraintsToQuerySuffix({
       filters: [
-        `ts >= ${slicesKey.start - this.maxDurNs}`,
+        `ts >= ${slicesKey.start - this.maxDur}`,
         `ts <= ${slicesKey.end}`,
       ],
       groupBy: [maybeDepth, 'tsq'],
@@ -789,10 +789,10 @@ export abstract class BaseSliceTrack<
   }
 
   rowToSlice(row: T['row']): T['slice'] {
-    const startNsQ = Time.fromRaw(row.tsq);
-    const endNsQ = Time.fromRaw(row.tsqEnd);
-    const ts = Time.fromRaw(row.ts);
-    const dur: duration = row.dur;
+    const startNsQ = Time(row.tsq);
+    const endNsQ = Time(row.tsqEnd);
+    const ts = Time(row.ts);
+    const dur = Duration(row.dur);
 
     let flags = 0;
     if (row.dur === -1n) {
@@ -805,7 +805,7 @@ export abstract class BaseSliceTrack<
       id: row.id,
       startNsQ,
       endNsQ,
-      durNsQ: endNsQ - startNsQ,
+      durNsQ: Time.diff(endNsQ, startNsQ),
       ts,
       dur,
       flags,
@@ -914,8 +914,8 @@ export abstract class BaseSliceTrack<
   }
 
   private getVisibleSlicesInternal(
-    start: time,
-    end: time,
+    start: Time,
+    end: Time,
   ): Array<CastInternal<T['slice']>> {
     // Slice visibility is computed using tsq / endTsq. The means an
     // event at ts=100n can end up with tsq=90n depending on the bucket
@@ -1015,7 +1015,7 @@ export abstract class BaseSliceTrack<
     return this.computedTrackHeight;
   }
 
-  getSliceRect(tStart: time, tEnd: time, depth: number): SliceRect | undefined {
+  getSliceRect(tStart: Time, tEnd: Time, depth: number): SliceRect | undefined {
     this.updateSliceAndTrackHeight();
 
     const {windowSpan, visibleTimeScale, visibleTimeSpan} = globals.timeline;

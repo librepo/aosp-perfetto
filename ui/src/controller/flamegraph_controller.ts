@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {
@@ -116,7 +116,7 @@ export class FlamegraphController extends Controller<'main'> {
   private flamegraphDetails: FlamegraphDetails = {};
   private areaSelectionHandler: AreaSelectionHandler;
   private cache: TablesCache;
-  private heapGraphSelected: {upid: number; timestamp: time} = {
+  private heapGraphSelected: {upid: number; timestamp: Time} = {
     upid: -1,
     timestamp: Time.INVALID,
   };
@@ -306,8 +306,8 @@ export class FlamegraphController extends Controller<'main'> {
   async getFlamegraphData(
     baseKey: string,
     viewingOption: FlamegraphStateViewingOption,
-    start: time,
-    end: time,
+    start: Time,
+    end: Time,
     upids: number[],
     type: ProfileType,
     focusRegex: string,
@@ -481,8 +481,8 @@ export class FlamegraphController extends Controller<'main'> {
   }
 
   private async prepareViewsAndTables(
-    start: time,
-    end: time,
+    start: Time,
+    end: Time,
     upids: number[],
     type: ProfileType,
     focusRegex: string,
@@ -536,7 +536,7 @@ export class FlamegraphController extends Controller<'main'> {
     );
   }
 
-  private async loadHeapGraphDominatorTreeQuery(upid: number, timestamp: time) {
+  private async loadHeapGraphDominatorTreeQuery(upid: number, timestamp: Time) {
     const selectTreeQuery = `
     -- cache invalidate: upid ${upid}, ts ${timestamp}
     SELECT * FROM heap_graph_type_dominated`;
@@ -628,7 +628,7 @@ export class FlamegraphController extends Controller<'main'> {
     const timeState = globals.state.frontendLocalState.visibleState;
     const dur = globals.stateVisibleTime().duration;
     // TODO(stevegolton): Does this actually do what we want???
-    let width = Duration.toSeconds(dur / timeState.resolution);
+    let width = Duration.toSeconds(Duration(dur / timeState.resolution));
     // TODO(168048193): Remove screen size hack:
     width = Math.max(width, 800);
     if (rootSize === undefined) {
@@ -639,8 +639,8 @@ export class FlamegraphController extends Controller<'main'> {
 
   async getFlamegraphMetadata(
     type: ProfileType,
-    start: time,
-    end: time,
+    start: Time,
+    end: Time,
     upids: number[],
   ): Promise<FlamegraphDetails | undefined> {
     // Don't do anything if selection of the marker stayed the same.
@@ -668,7 +668,8 @@ export class FlamegraphController extends Controller<'main'> {
     for (let i = 0; it.valid(); ++i, it.next()) {
       pids.push(it.pid);
     }
-    return {start, dur: end - start, pids, upids, type};
+    const dur = Time.diff(end, start);
+    return {start, dur, pids, upids, type};
   }
 
   private static areArraysEqual(a: number[], b: number[]) {

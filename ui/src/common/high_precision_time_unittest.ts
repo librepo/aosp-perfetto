@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Time, time} from '../base/time';
+import {Time} from '../base/time';
 
 import {
   HighPrecisionTime as HPTime,
@@ -70,20 +70,20 @@ describe('Time', () => {
   });
 
   it('should store timestamps without losing precision', () => {
-    let time = HPTime.fromTime(123n as time);
-    expect(time.toTime()).toBe(123n as time);
+    let time = HPTime.fromTime(123n as Time);
+    expect(time.toTime()).toBe(123n as Time);
 
-    time = HPTime.fromTime(1152921504606846976n as time);
-    expect(time.toTime()).toBe(1152921504606846976n as time);
+    time = HPTime.fromTime(1152921504606846976n as Time);
+    expect(time.toTime()).toBe(1152921504606846976n as Time);
   });
 
   it('should store and manipulate timestamps without losing precision', () => {
-    let time = HPTime.fromTime(123n as time);
-    time = time.addTime(Time.fromRaw(456n));
+    let time = HPTime.fromTime(123n as Time);
+    time = time.addTime(Time(456n));
     expect(time.toTime()).toBe(579n);
 
-    time = HPTime.fromTime(2315700508990407843n as time);
-    time = time.addTime(2315718101717517451n as time);
+    time = HPTime.fromTime(2315700508990407843n as Time);
+    time = time.addTime(2315718101717517451n as Time);
     expect(time.toTime()).toBe(4631418610707925294n);
   });
 
@@ -261,7 +261,7 @@ describe('HighPrecisionTimeSpan', () => {
   });
 
   it('can be constructed from integer time', () => {
-    const span = new HPTimeInterval(Time.fromRaw(10n), Time.fromRaw(20n));
+    const span = new HPTimeInterval(Time(10n), Time(20n));
     expect(span.start).toEqual(mkTime('10'));
     expect(span.end).toEqual(mkTime('20'));
   });

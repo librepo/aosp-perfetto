@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {Time, time, toISODateOnly} from '../base/time';
+import {Time, toISODateOnly} from '../base/time';
 import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
@@ -101,7 +101,7 @@ export class TimeAxisPanel implements Panel {
 
 function renderTimestamp(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  time: Time,
   x: number,
   y: number,
   minWidth: number,
@@ -143,7 +143,7 @@ function renderRawTimestamp(
 // Returns the resultant width of the timecode.
 function renderTimecode(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  time: Time,
   x: number,
   y: number,
   minWidth: number,
