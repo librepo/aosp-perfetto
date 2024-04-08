@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Span, Time, time} from '../base/time';
+import {Duration, Span, Time} from '../base/time';
 import {colorForCpu} from '../core/colorizer';
 import {timestampFormat, TimestampFormat} from '../core/timestamp_format';
 
@@ -47,7 +47,7 @@ export class OverviewTimelinePanel implements Panel {
   private width = 0;
   private gesture?: DragGestureHandler;
   private timeScale?: TimeScale;
-  private traceTime?: Span<time, duration>;
+  private traceTime?: Span<Time, Duration>;
   private dragStrategy?: DragStrategy;
   private readonly boundOnMouseMove = this.onMouseMove.bind(this);
 
@@ -260,7 +260,7 @@ export class OverviewTimelinePanel implements Panel {
 // Print a timestamp in the configured time format
 function renderTimestamp(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  time: Time,
   x: number,
   y: number,
   minWidth: number,
@@ -292,7 +292,7 @@ function renderTimestamp(
 // mmm uuu nnn
 function renderTimecode(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  time: Time,
   x: number,
   y: number,
   minWidth: number,

@@ -14,7 +14,7 @@
 
 import {BigintMath} from '../base/bigint_math';
 import {assertTrue} from '../base/logging';
-import {duration, time, Time} from '../base/time';
+import {Duration, Time} from '../base/time';
 
 export const BUCKETS_PER_PIXEL = 2;
 
@@ -55,21 +55,21 @@ export const BUCKETS_PER_PIXEL = 2;
 // non-normal window at a higher resolution. Normalization is used to
 // avoid re-fetching data on tiny zooms/moves/resizes.
 export class CacheKey {
-  readonly start: time;
-  readonly end: time;
-  readonly bucketSize: duration;
+  readonly start: Time;
+  readonly end: Time;
+  readonly bucketSize: Duration;
   readonly windowSizePx: number;
 
-  static create(startNs: time, endNs: time, windowSizePx: number): CacheKey {
-    const bucketNs =
+  static create(startNs: Time, endNs: Time, windowSizePx: number): CacheKey {
+    const bucketSize =
       (endNs - startNs) / BigInt(Math.round(windowSizePx * BUCKETS_PER_PIXEL));
-    return new CacheKey(startNs, endNs, bucketNs, windowSizePx);
+    return new CacheKey(startNs, endNs, Duration(bucketSize), windowSizePx);
   }
 
   private constructor(
-    startNs: time,
-    endNs: time,
-    bucketNs: duration,
+    startNs: Time,
+    endNs: Time,
+    bucketNs: Duration,
     windowSizePx: number,
   ) {
     this.start = startNs;
@@ -79,7 +79,7 @@ export class CacheKey {
   }
 
   static zero(): CacheKey {
-    return new CacheKey(Time.ZERO, Time.ZERO, 0n, 100);
+    return new CacheKey(Time.ZERO, Time.ZERO, Duration.ZERO, 100);
   }
 
   get normalizedBucketNs(): bigint {
@@ -95,9 +95,9 @@ export class CacheKey {
     const windowSizePx = this.normalizedWindowSizePx;
     const bucketNs = this.normalizedBucketNs;
     const windowNs = BigInt(windowSizePx * BUCKETS_PER_PIXEL) * bucketNs;
-    const startNs = Time.quantFloor(this.start, windowNs);
-    const endNs = Time.quantCeil(this.end, windowNs);
-    return new CacheKey(startNs, endNs, bucketNs, windowSizePx);
+    const startNs = Time.quantFloor(this.start, Duration(windowNs));
+    const endNs = Time.quantCeil(this.end, Duration(windowNs));
+    return new CacheKey(startNs, endNs, Duration(bucketNs), windowSizePx);
   }
 
   isNormalized(): boolean {

@@ -20,7 +20,7 @@ import {findRef} from '../base/dom_utils';
 import {FuzzyFinder} from '../base/fuzzy';
 import {assertExists} from '../base/logging';
 import {undoCommonChatAppReplacements} from '../base/string_utils';
-import {duration, Span, Time, time, TimeSpan} from '../base/time';
+import {Duration, Span, Time, TimeSpan} from '../base/time';
 import {Actions} from '../common/actions';
 import {getLegacySelection} from '../common/state';
 import {runQuery} from '../common/queries';
@@ -1000,7 +1000,7 @@ export class App implements m.ClassComponent {
 
 // Returns the time span of the current selection, or the visible window if
 // there is no current selection.
-function getTimeSpanOfSelectionOrVisibleWindow(): Span<time, duration> {
+function getTimeSpanOfSelectionOrVisibleWindow(): Span<Time, Duration> {
   const range = globals.findTimeRangeOfSelection();
   if (range.end !== Time.INVALID && range.start !== Time.INVALID) {
     return new TimeSpan(range.start, range.end);
