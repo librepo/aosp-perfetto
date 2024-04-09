@@ -8328,6 +8328,32 @@ message FastrpcDmaStatFtraceEvent {
   optional int64 len = 2;
   optional uint64 total_allocated = 3;
 }
+message FastrpcDmaFreeFtraceEvent {
+  optional int32 cid = 1;
+  optional uint64 phys = 2;
+  optional uint64 size = 3;
+}
+message FastrpcDmaAllocFtraceEvent {
+  optional int32 cid = 1;
+  optional uint64 phys = 2;
+  optional uint64 size = 3;
+  optional uint64 attr = 4;
+  optional int32 mflags = 5;
+}
+message FastrpcDmaUnmapFtraceEvent {
+  optional int32 cid = 1;
+  optional uint64 phys = 2;
+  optional uint64 size = 3;
+}
+message FastrpcDmaMapFtraceEvent {
+  optional int32 cid = 1;
+  optional int32 fd = 2;
+  optional uint64 phys = 3;
+  optional uint64 size = 4;
+  optional uint64 len = 5;
+  optional uint32 attr = 6;
+  optional int32 mflags = 7;
+}
 
 // End of protos/perfetto/trace/ftrace/fastrpc.proto
 
@@ -9322,12 +9348,10 @@ message DsiTxFtraceEvent {
   optional uint32 type = 3;
 }
 message PanelWriteGenericFtraceEvent {
-  optional int32 pid = 1;
-  optional string trace_name = 2;
-  optional uint32 trace_begin = 3;
-  optional string name = 4;
-  optional uint32 type = 5;
-  optional int32 value = 6;
+  optional uint32 type = 1;
+  optional int32 pid = 2;
+  optional string name = 3;
+  optional int32 value = 4;
 }
 
 // End of protos/perfetto/trace/ftrace/panel.proto
@@ -9335,23 +9359,23 @@ message PanelWriteGenericFtraceEvent {
 // Begin of protos/perfetto/trace/ftrace/perf_trace_counters.proto
 
 message SchedSwitchWithCtrsFtraceEvent {
-  optional int32 old_pid = 1;
-  optional int32 new_pid = 2;
-  optional uint32 cctr = 3;
-  optional uint32 ctr0 = 4;
-  optional uint32 ctr1 = 5;
-  optional uint32 ctr2 = 6;
-  optional uint32 ctr3 = 7;
-  optional uint32 lctr0 = 8;
-  optional uint32 lctr1 = 9;
-  optional uint32 ctr4 = 10;
-  optional uint32 ctr5 = 11;
-  optional string prev_comm = 12;
-  optional int32 prev_pid = 13;
-  optional uint32 cyc = 14;
-  optional uint32 inst = 15;
-  optional uint32 stallbm = 16;
-  optional uint32 l3dm = 17;
+  optional string prev_comm = 1;
+  optional int32 prev_pid = 2;
+  optional uint32 cyc = 3;
+  optional uint32 inst = 4;
+  optional uint32 stallbm = 5;
+  optional uint32 l3dm = 6;
+  optional int32 old_pid = 7;
+  optional int32 new_pid = 8;
+  optional uint32 cctr = 9;
+  optional uint32 ctr0 = 10;
+  optional uint32 ctr1 = 11;
+  optional uint32 ctr2 = 12;
+  optional uint32 ctr3 = 13;
+  optional uint32 lctr0 = 14;
+  optional uint32 lctr1 = 15;
+  optional uint32 ctr4 = 16;
+  optional uint32 ctr5 = 17;
 }
 
 // End of protos/perfetto/trace/ftrace/perf_trace_counters.proto
@@ -10674,6 +10698,10 @@ message FtraceEvent {
     F2fsBackgroundGcFtraceEvent f2fs_background_gc = 495;
     F2fsGcBeginFtraceEvent f2fs_gc_begin = 496;
     F2fsGcEndFtraceEvent f2fs_gc_end = 497;
+    FastrpcDmaFreeFtraceEvent fastrpc_dma_free = 498;
+    FastrpcDmaAllocFtraceEvent fastrpc_dma_alloc = 499;
+    FastrpcDmaUnmapFtraceEvent fastrpc_dma_unmap = 500;
+    FastrpcDmaMapFtraceEvent fastrpc_dma_map = 501;
   }
 }
 
