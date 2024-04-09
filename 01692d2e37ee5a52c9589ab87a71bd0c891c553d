@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00f03f9b_2aafabde",
+        "filename": "src/trace_processor/importers/common/event_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-09T07:35:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ce437f0_9420098d",
+      "range": {
+        "startLine": 67,
+        "startChar": 68,
+        "endLine": 69,
+        "endChar": 70
+      },
+      "revId": "01692d2e37ee5a52c9589ab87a71bd0c891c553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9106b0b6_0fa0e00b",
@@ -60,6 +84,24 @@
       "writtenOn": "2024-04-02T09:49:34Z",
       "side": 1,
       "message": "The convention is `using MachineId \u003d tables::MachineTable::Id;`. MachineIdValue is `MachineId::value`, without needing to include trace_storage.h.",
+      "revId": "01692d2e37ee5a52c9589ab87a71bd0c891c553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4966c4e_789c6bae",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-09T07:35:25Z",
+      "side": 1,
+      "message": "Updated to use tables::MachineTable::Id.",
+      "parentUuid": "da2cfa5e_9c5a179a",
       "revId": "01692d2e37ee5a52c9589ab87a71bd0c891c553d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
