@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e3a93e91_588464ca",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-04-09T18:12:13Z",
+      "side": 1,
+      "message": "Yes, it should be l3_miss. An access goes to the bus if it misses L3 (or is uncached -- but we don\u0027t need to distinguish that). But calling it ddr is misleading. Especially in Pixel 6 where there\u0027s a system cache IIRC.",
+      "parentUuid": "59e0cfb5_167b01bd",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0764d546_6f3351ab",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
         "patchSetId": 23
