@@ -16,6 +16,98 @@
       "message": "Please take another look,\nThanks",
       "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94d0c61_708fcc97",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-04-09T15:38:10Z",
+      "side": 1,
+      "message": "nit: can this condition go next to the \u0027WINDOWS\u0027 one above now. Thanks!",
+      "range": {
+        "startLine": 654,
+        "startChar": 37,
+        "endLine": 654,
+        "endChar": 71
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e829ef_a01bd189",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-04-09T15:38:10Z",
+      "side": 1,
+      "message": "nit: just kernelFlags is fine, kernelFlagsAr is a bit opaque",
+      "range": {
+        "startLine": 772,
+        "startChar": 21,
+        "endLine": 772,
+        "endChar": 23
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5b6c4fa_0029b53d",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-04-09T15:38:10Z",
+      "side": 1,
+      "message": "?",
+      "range": {
+        "startLine": 819,
+        "startChar": 45,
+        "endLine": 819,
+        "endChar": 47
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bb3ce6_e01db8ac",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1047376
+      },
+      "writtenOn": "2024-04-09T15:38:10Z",
+      "side": 1,
+      "message": "Is this accurate?",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 45
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
