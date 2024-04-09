@@ -83,6 +83,7 @@ perfetto_proto_library("winscope_descriptor_deps") {
   proto_generators = [ "source_set" ]
   deps = [ "../../common:@TYPE@" ]
   sources = winscope_protos
+  import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }
 
 

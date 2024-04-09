@@ -4639,7 +4639,7 @@ perfetto_proto_library(
     ],
     deps = [
         ":protos_perfetto_common_protos",
-    ],
+    ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,
 )
 
 # GN target: //protos/perfetto/trace/android:winscope_trace_packet:source_set
