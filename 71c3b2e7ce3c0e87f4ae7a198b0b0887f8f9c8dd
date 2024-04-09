@@ -1,5 +1,40 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c08ce161_8e63a740",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-04-09T12:46:22Z",
+      "side": 1,
+      "message": "Here we call `res.release()`...",
+      "revId": "71c3b2e7ce3c0e87f4ae7a198b0b0887f8f9c8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2664ae4f_c75112de",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1096713
+      },
+      "writtenOn": "2024-04-09T12:46:22Z",
+      "side": 1,
+      "message": "...so when we dereference `res` here, I believe this is dereferencing a nullptr.\n\nDo we want to pass `*vtab-\u003estate` here instead?",
+      "revId": "71c3b2e7ce3c0e87f4ae7a198b0b0887f8f9c8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
