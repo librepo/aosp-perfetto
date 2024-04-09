@@ -611,5 +611,9 @@ message FtraceEvent {
     DpuDsiCmdFifoStatusFtraceEvent dpu_dsi_cmd_fifo_status = 492;
     DpuDsiRxFtraceEvent dpu_dsi_rx = 493;
     DpuDsiTxFtraceEvent dpu_dsi_tx = 494;
+    FastrpcDmaFreeFtraceEvent fastrpc_dma_free = 495;
+    FastrpcDmaAllocFtraceEvent fastrpc_dma_alloc = 496;
+    FastrpcDmaUnmapFtraceEvent fastrpc_dma_unmap = 497;
+    FastrpcDmaMapFtraceEvent fastrpc_dma_map = 498;
   }
 }

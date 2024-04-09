@@ -489,3 +489,7 @@ sched/sched_migrate_task
 dpu/dsi_cmd_fifo_status
 dpu/dsi_rx
 dpu/dsi_tx
+fastrpc/fastrpc_dma_free
+fastrpc/fastrpc_dma_alloc
+fastrpc/fastrpc_dma_unmap
+fastrpc/fastrpc_dma_map

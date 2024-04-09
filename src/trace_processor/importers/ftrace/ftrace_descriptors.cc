@@ -24,7 +24,7 @@ namespace perfetto {
 namespace trace_processor {
 namespace {
 
-std::array<FtraceMessageDescriptor, 492> descriptors{{
+std::array<FtraceMessageDescriptor, 499> descriptors{{
     {nullptr, 0, {}},
     {nullptr, 0, {}},
     {nullptr, 0, {}},
@@ -5356,6 +5356,12 @@ std::array<FtraceMessageDescriptor, 492> descriptors{{
         17,
         {
             {},
+            {"prev_comm", ProtoSchemaType::kString},
+            {"prev_pid", ProtoSchemaType::kInt32},
+            {"cyc", ProtoSchemaType::kUint32},
+            {"inst", ProtoSchemaType::kUint32},
+            {"stallbm", ProtoSchemaType::kUint32},
+            {"l3dm", ProtoSchemaType::kUint32},
             {"old_pid", ProtoSchemaType::kInt32},
             {"new_pid", ProtoSchemaType::kInt32},
             {"cctr", ProtoSchemaType::kUint32},
@@ -5367,12 +5373,6 @@ std::array<FtraceMessageDescriptor, 492> descriptors{{
             {"lctr1", ProtoSchemaType::kUint32},
             {"ctr4", ProtoSchemaType::kUint32},
             {"ctr5", ProtoSchemaType::kUint32},
-            {"prev_comm", ProtoSchemaType::kString},
-            {"prev_pid", ProtoSchemaType::kInt32},
-            {"cyc", ProtoSchemaType::kUint32},
-            {"inst", ProtoSchemaType::kUint32},
-            {"stallbm", ProtoSchemaType::kUint32},
-            {"l3dm", ProtoSchemaType::kUint32},
         },
     },
     {
@@ -5398,14 +5398,12 @@ std::array<FtraceMessageDescriptor, 492> descriptors{{
     },
     {
         "panel_write_generic",
-        6,
+        4,
         {
             {},
-            {"pid", ProtoSchemaType::kInt32},
-            {"trace_name", ProtoSchemaType::kString},
-            {"trace_begin", ProtoSchemaType::kUint32},
-            {"name", ProtoSchemaType::kString},
             {"type", ProtoSchemaType::kUint32},
+            {"pid", ProtoSchemaType::kInt32},
+            {"name", ProtoSchemaType::kString},
             {"value", ProtoSchemaType::kInt32},
         },
     },
@@ -5421,6 +5419,81 @@ std::array<FtraceMessageDescriptor, 492> descriptors{{
             {"dest_cpu", ProtoSchemaType::kInt32},
             {"running", ProtoSchemaType::kInt32},
             {"load", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "dpu_dsi_cmd_fifo_status",
+        2,
+        {
+            {},
+            {"header", ProtoSchemaType::kUint32},
+            {"payload", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "dpu_dsi_rx",
+        2,
+        {
+            {},
+            {"cmd", ProtoSchemaType::kUint32},
+            {"rx_buf", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "dpu_dsi_tx",
+        4,
+        {
+            {},
+            {"type", ProtoSchemaType::kUint32},
+            {"tx_buf", ProtoSchemaType::kUint32},
+            {"last", ProtoSchemaType::kUint32},
+            {"delay_ms", ProtoSchemaType::kUint32},
+        },
+    },
+    {
+        "fastrpc_dma_free",
+        3,
+        {
+            {},
+            {"cid", ProtoSchemaType::kInt32},
+            {"phys", ProtoSchemaType::kUint64},
+            {"size", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "fastrpc_dma_alloc",
+        5,
+        {
+            {},
+            {"cid", ProtoSchemaType::kInt32},
+            {"phys", ProtoSchemaType::kUint64},
+            {"size", ProtoSchemaType::kUint64},
+            {"attr", ProtoSchemaType::kUint64},
+            {"mflags", ProtoSchemaType::kInt32},
+        },
+    },
+    {
+        "fastrpc_dma_unmap",
+        3,
+        {
+            {},
+            {"cid", ProtoSchemaType::kInt32},
+            {"phys", ProtoSchemaType::kUint64},
+            {"size", ProtoSchemaType::kUint64},
+        },
+    },
+    {
+        "fastrpc_dma_map",
+        7,
+        {
+            {},
+            {"cid", ProtoSchemaType::kInt32},
+            {"fd", ProtoSchemaType::kInt32},
+            {"phys", ProtoSchemaType::kUint64},
+            {"size", ProtoSchemaType::kUint64},
+            {"len", ProtoSchemaType::kUint64},
+            {"attr", ProtoSchemaType::kUint32},
+            {"mflags", ProtoSchemaType::kInt32},
         },
     },
 }};
