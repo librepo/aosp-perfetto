@@ -338,8 +338,8 @@ class TraceSorter {
   }
 
   void ParseTracePacket(const TimestampedEvent&);
-  void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
   void ParseEtwPacket(uint32_t cpu, const TimestampedEvent&);
+  void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
 
   void MaybeExtractEvent(size_t queue_idx, const TimestampedEvent&);
   void ExtractAndDiscardTokenizedObject(const TimestampedEvent& event);
