@@ -38,6 +38,9 @@ class TraceRedactionIntegrationFixure {
 
   base::StatusOr<std::string> LoadRedacted() const;
 
+  std::vector<protozero::Field> FindFtraceEvents(const std::string& bytes,
+                                                 int32_t event_ids) const;
+
   Context* context() { return &context_; }
 
   TraceRedactor* trace_redactor() { return &trace_redactor_; }
