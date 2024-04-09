@@ -68,6 +68,30 @@
       },
       "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd0928b_f4bb62cb",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-09T10:06:59Z",
+      "side": 1,
+      "message": "It can be moved later to the separate file, as long as it is internal table, so it is not a priority.",
+      "parentUuid": "852e69e4_d5e8d7d8",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
