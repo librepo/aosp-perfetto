@@ -16,18 +16,29 @@
 
 #include "src/trace_processor/importers/perf/perf_data_tokenizer.h"
 
+#include <cstddef>
 #include <cstdint>
 #include <cstring>
+#include <optional>
+#include <utility>
 #include <vector>
 
+#include "perfetto/base/flat_set.h"
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
+#include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "protos/perfetto/trace/clock_snapshot.pbzero.h"
+#include "src/trace_processor/importers/common/clock_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
+#include "src/trace_processor/importers/perf/attrs_section_reader.h"
 #include "src/trace_processor/importers/perf/perf_data_reader.h"
-#include "src/trace_processor/importers/perf/perf_data_tracker.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
+#include "src/trace_processor/importers/perf/perf_event_attrs.h"
+#include "src/trace_processor/importers/perf/perf_file.h"
+#include "src/trace_processor/importers/perf/perf_session.h"
+#include "src/trace_processor/importers/perf/record.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/util/status_macros.h"
@@ -38,34 +49,38 @@ namespace perfetto {
 namespace trace_processor {
 namespace perf_importer {
 namespace {
-protos::pbzero::Profiling::CpuMode GetCpuMode(const perf_event_header& header) {
-  switch (header.misc & kPerfRecordMiscCpumodeMask) {
-    case PERF_RECORD_MISC_KERNEL:
-      return protos::pbzero::Profiling::MODE_KERNEL;
-    case PERF_RECORD_MISC_USER:
-      return protos::pbzero::Profiling::MODE_USER;
-    case PERF_RECORD_MISC_HYPERVISOR:
-      return protos::pbzero::Profiling::MODE_HYPERVISOR;
-    case PERF_RECORD_MISC_GUEST_KERNEL:
-      return protos::pbzero::Profiling::MODE_GUEST_KERNEL;
-    case PERF_RECORD_MISC_GUEST_USER:
-      return protos::pbzero::Profiling::MODE_GUEST_USER;
-    default:
-      return protos::pbzero::Profiling::MODE_UNKNOWN;
+
+void AddIds(uint8_t id_offset,
+            uint64_t flags,
+            base::FlatSet<uint8_t>& feature_ids) {
+  for (size_t i = 0; i < sizeof(flags) * 8; ++i) {
+    if (flags & 1) {
+      feature_ids.insert(id_offset);
+    }
+    flags >>= 1;
+    ++id_offset;
   }
 }
+
+base::FlatSet<uint8_t> ExtractFeatureIds(const uint64_t& flags,
+                                         const uint64_t (&flags1)[3]) {
+  base::FlatSet<uint8_t> feature_ids;
+  AddIds(0, flags, feature_ids);
+  AddIds(64, flags1[0], feature_ids);
+  AddIds(128, flags1[1], feature_ids);
+  AddIds(192, flags1[2], feature_ids);
+  return feature_ids;
+}
+
 }  // namespace
 
 PerfDataTokenizer::PerfDataTokenizer(TraceProcessorContext* ctx)
-    : context_(ctx),
-      tracker_(PerfDataTracker::GetOrCreate(context_)),
-      reader_() {}
+    : context_(ctx) {}
 
 PerfDataTokenizer::~PerfDataTokenizer() = default;
 
 // A normal perf.data consts of:
 // [ header ]
-// [ event ids (one array per attr) ]
 // [ attr section ]
 // [ data section ]
 // [ optional feature sections ]
@@ -75,221 +90,260 @@ PerfDataTokenizer::~PerfDataTokenizer() = default;
 // Most file format documentation is outdated or misleading, instead see
 // perf_session__do_write_header() in linux/tools/perf/util/header.c.
 base::Status PerfDataTokenizer::Parse(TraceBlobView blob) {
-  reader_.Append(std::move(blob));
+  buffer_.Append(std::move(blob));
 
-  while (parsing_state_ != ParsingState::Records) {
-    base::StatusOr<ParsingResult> parsed = ParsingResult::Success;
+  base::StatusOr<ParsingResult> result = ParsingResult::Success;
+  while (result.ok() && result.value() == ParsingResult::Success &&
+         buffer_.size() != 0) {
     switch (parsing_state_) {
-      case ParsingState::Records:
+      case ParsingState::kHeader:
+        result = ParseHeader();
         break;
-      case ParsingState::Header:
-        parsed = ParseHeader();
+
+      case ParsingState::kAttrs:
+        result = ParseAttrs();
         break;
-      case ParsingState::AfterHeaderBuffer:
-        parsed = ParseAfterHeaderBuffer();
+
+      case ParsingState::kRecords:
+        result = ParseRecords();
         break;
-      case ParsingState::Attrs:
-        parsed = ParseAttrs();
+
+      case ParsingState::kFeatures:
+        result = ParseFeatures();
         break;
-      case ParsingState::AttrIdsFromBuffer:
-        parsed = ParseAttrIdsFromBuffer();
+
+      case ParsingState::kFeatureSections:
+        result = ParseFeatureSections();
         break;
-      case ParsingState::AttrIds:
-        parsed = ParseAttrIds();
-        break;
+
+      case ParsingState::kDone:
+        PERFETTO_FATAL("Unexpected data");
     }
+  }
+  return result.status();
+}
 
-    // There has been an error while parsing.
-    RETURN_IF_ERROR(parsed.status());
+base::StatusOr<PerfDataTokenizer::ParsingResult>
+PerfDataTokenizer::ParseHeader() {
+  PerfFile::Section section{0, sizeof(PerfFile::Header)};
+  // We dropped too much data!
+  PERFETTO_DCHECK(buffer_.file_offset() <= section.offset);
+  if (!buffer_.HasDataForSection(section)) {
+    return ParsingResult::NoSpace;
+  }
+  PERFETTO_CHECK(Reader(buffer_.FlatSliceSection(section)).Read(header_));
+  buffer_.PopFront(section.size);
 
-    // There is not enough data to parse so we need to load another blob.
-    if (*parsed == ParsingResult::NoSpace)
-      return base::OkStatus();
+  // TODO: Check for endianess (big endian will have letters reversed);
+  if (memcmp(header_.magic, PerfFile::kPerfMagic,
+             sizeof(PerfFile::kPerfMagic)) != 0) {
+    return util::ErrStatus("Invalid magic string");
   }
 
-  while (reader_.current_file_offset() < header_.data.end()) {
-    // Make sure |perf_event_header| of the sample is available.
-    if (!reader_.CanReadSize(sizeof(perf_event_header))) {
-      return base::OkStatus();
+  if (header_.size != sizeof(PerfFile::Header)) {
+    return util::ErrStatus("Failed to perf file header size. Expected %" PRIu64
+                           ", found %zu",
+                           sizeof(PerfFile::Header));
+  }
+
+  feature_ids_ = ExtractFeatureIds(header_.flags, header_.flags1);
+  feature_headers_section_ = {header_.data.end(),
+                              feature_ids_.size() * sizeof(PerfFile::Section)};
+  context_->clock_tracker->SetTraceTimeClock(
+      protos::pbzero::ClockSnapshot::Clock::MONOTONIC);
+  parsing_state_ = ParsingState::kAttrs;
+  return ParsingResult::Success;
+}
+
+base::StatusOr<PerfDataTokenizer::ParsingResult>
+PerfDataTokenizer::ParseAttrs() {
+  // We dropped too much data!
+  PERFETTO_DCHECK(buffer_.file_offset() <= header_.attrs.offset);
+  if (!buffer_.HasDataForSection(header_.attrs)) {
+    return ParsingResult::NoSpace;
+  }
+
+  base::StatusOr<AttrsSectionReader> attr_reader = AttrsSectionReader::Create(
+      header_, buffer_.FlatSliceSection(header_.attrs));
+  if (!attr_reader.ok()) {
+    return attr_reader.status();
+  }
+  PerfEventAttrs::Builder builder;
+  while (attr_reader->HasMore()) {
+    PerfFile::AttrsEntry entry;
+    RETURN_IF_ERROR(attr_reader->ReadNext(entry));
+
+    if (entry.ids.size % sizeof(uint64_t) != 0) {
+      return base::ErrStatus("Invalid id section size: %" PRIu64,
+                             entry.ids.size);
     }
 
-    perf_event_header ev_header;
-    reader_.Peek(ev_header);
-    PERFETTO_CHECK(ev_header.size >= sizeof(perf_event_header));
-
-    if (!reader_.CanReadSize(ev_header.size)) {
-      return base::OkStatus();
+    // We dropped too much data!
+    PERFETTO_DCHECK(buffer_.file_offset() <= entry.ids.offset);
+    if (!buffer_.HasDataForSection(entry.ids)) {
+      return ParsingResult::NoSpace;
     }
 
-    reader_.Skip<perf_event_header>();
-    uint64_t record_offset = reader_.current_file_offset();
-    uint64_t record_size = ev_header.size - sizeof(perf_event_header);
+    std::vector<uint64_t> ids;
+    ids.resize(entry.ids.size / sizeof(uint64_t));
+    PERFETTO_CHECK(Reader(buffer_.FlatSliceSection(entry.ids)).ReadVector(ids));
 
-    switch (ev_header.type) {
-      case PERF_RECORD_SAMPLE: {
-        TraceBlobView tbv = reader_.PeekTraceBlobView(record_size);
-        auto sample_status = tracker_->ParseSample(reader_);
-        if (!sample_status.ok()) {
-          continue;
-        }
-        PerfDataTracker::PerfSample sample = *sample_status;
-        if (!ValidateSample(*sample_status)) {
-          continue;
-        }
-        context_->sorter->PushTraceBlobView(
-            static_cast<int64_t>(*sample_status->ts), std::move(tbv));
-        break;
-      }
-      case PERF_RECORD_MMAP2: {
-        PERFETTO_CHECK(ev_header.size >=
-                       sizeof(PerfDataTracker::Mmap2Record::Numeric));
-        auto record = ParseMmap2Record(record_size);
-        RETURN_IF_ERROR(record.status());
-        record->cpu_mode = GetCpuMode(ev_header);
-        tracker_->PushMmap2Record(*record);
-        break;
-      }
-      default:
-        break;
+    builder.AddAttrAndIds(entry.attr, std::move(ids));
+  }
+
+  auto attrs = builder.Build();
+  if (!attrs.ok()) {
+    return attrs.status();
+  }
+
+  session_ = PerfSession::Create(context_, std::move(*attrs));
+
+  parsing_state_ = ParsingState::kRecords;
+  return ParsingResult::Success;
+}
+
+base::StatusOr<PerfDataTokenizer::ParsingResult>
+PerfDataTokenizer::ParseRecords() {
+  if (buffer_.file_offset() < header_.data.offset) {
+    size_t skip = header_.data.offset - buffer_.file_offset();
+    if (buffer_.size() < skip) {
+      buffer_.PopFront(buffer_.size());
+      return ParsingResult::NoSpace;
+    }
+    buffer_.PopFront(skip);
+  }
+
+  while (buffer_.file_offset() < header_.data.end()) {
+    perf_event_header header;
+    PerfFile::Section header_section{buffer_.file_offset(), sizeof(header)};
+    // We dropped too much data!
+    PERFETTO_DCHECK(buffer_.file_offset() <= header_section.offset);
+    if (!buffer_.HasDataForSection(header_section)) {
+      return ParsingResult::NoSpace;
+    }
+    PERFETTO_CHECK(
+        Reader(buffer_.FlatSliceSection(header_section)).Read(header));
+
+    if (header.size < sizeof(header)) {
+      return base::ErrStatus("Invalid record size: %" PRIu16, header.size);
     }
 
-    reader_.Skip((record_offset + record_size) - reader_.current_file_offset());
+    PerfFile::Section payload_section{header_section.end(),
+                                      header.size - header_section.size};
+    // We dropped too much data!
+    PERFETTO_DCHECK(buffer_.file_offset() <= payload_section.offset);
+    if (!buffer_.HasDataForSection(payload_section)) {
+      return ParsingResult::NoSpace;
+    }
+    base::StatusOr<Record> record = Record::Create(
+        session_, header, buffer_.FlatSliceSection(payload_section));
+    buffer_.PopFront(header.size);
+
+    if (!record.ok()) {
+      context_->storage->IncrementStats(stats::perf_record_skipped);
+      continue;
+    }
+
+    if (!PushRecord(std::move(*record)).ok()) {
+      context_->storage->IncrementStats(stats::perf_record_skipped);
+      continue;
+    }
+  }
+
+  parsing_state_ = ParsingState::kFeatureSections;
+  return ParsingResult::Success;
+}
+
+base::StatusOr<int64_t> PerfDataTokenizer::ToTraceTimestamp(
+    std::optional<uint64_t> time) {
+  base::StatusOr<int64_t> trace_ts =
+      time.has_value()
+          ? context_->clock_tracker->ToTraceTime(
+                protos::pbzero::ClockSnapshot::Clock::MONOTONIC,
+                static_cast<int64_t>(*time))
+          : std::max(latest_timestamp_, context_->sorter->max_timestamp());
+
+  if (PERFETTO_LIKELY(trace_ts.ok())) {
+    latest_timestamp_ = std::max(latest_timestamp_, *trace_ts);
+  }
+
+  return trace_ts;
+}
+
+base::Status PerfDataTokenizer::PushRecord(Record record) {
+  std::optional<uint64_t> time;
+  if (!record.ReadTime(time)) {
+    return base::ErrStatus("Failed to read time from record");
+  }
+
+  base::StatusOr<int64_t> trace_ts = ToTraceTimestamp(time);
+  if (!trace_ts.ok()) {
+    return trace_ts.status();
+  }
+
+  switch (record.type()) {
+    case PERF_RECORD_AUXTRACE_INFO:
+    case PERF_RECORD_AUXTRACE:
+    case PERF_RECORD_AUX:
+      break;
+    default:
+      context_->sorter->PushPerfRecord(*trace_ts, std::move(record));
+      break;
   }
 
   return base::OkStatus();
 }
 
 base::StatusOr<PerfDataTokenizer::ParsingResult>
-PerfDataTokenizer::ParseHeader() {
-  if (!reader_.CanReadSize(sizeof(PerfHeader))) {
+PerfDataTokenizer::ParseFeatureSections() {
+  PERFETTO_CHECK(buffer_.file_offset() == header_.data.end());
+  if (!buffer_.HasDataForSection(feature_headers_section_)) {
     return ParsingResult::NoSpace;
   }
-  reader_.Read(header_);
-  PERFETTO_CHECK(header_.size == sizeof(PerfHeader));
-  if (header_.attr_size !=
-      sizeof(perf_event_attr) + sizeof(PerfDataTracker::PerfFileSection)) {
-    return base::ErrStatus(
-        "Unsupported: perf.data collected with a different ABI version of "
-        "perf_event_attr.");
+
+  Reader reader(buffer_.FlatSliceSection(feature_headers_section_));
+  for (auto feature_id : feature_ids_) {
+    feature_sections_.emplace_back(std::piecewise_construct,
+                                   std::forward_as_tuple(feature_id),
+                                   std::forward_as_tuple());
+    PERFETTO_CHECK(reader.Read(feature_sections_.back().second));
   }
 
-  if (header_.attrs.offset > header_.data.offset) {
-    return base::ErrStatus(
-        "Can only import files where samples are located after the metadata.");
-  }
+  std::sort(feature_sections_.begin(), feature_sections_.end(),
+            [](const std::pair<uint8_t, PerfFile::Section>& lhs,
+               const std::pair<uint8_t, PerfFile::Section>& rhs) {
+              return lhs.second.offset > rhs.second.offset;
+            });
 
-  if (header_.size == header_.attrs.offset) {
-    parsing_state_ = ParsingState::Attrs;
-  } else {
-    parsing_state_ = ParsingState::AfterHeaderBuffer;
-  }
+  buffer_.PopFront(feature_headers_section_.size);
+  parsing_state_ =
+      feature_sections_.empty() ? ParsingState::kDone : ParsingState::kFeatures;
   return ParsingResult::Success;
 }
 
 base::StatusOr<PerfDataTokenizer::ParsingResult>
-PerfDataTokenizer::ParseAfterHeaderBuffer() {
-  if (!reader_.CanAccessFileRange(header_.size, header_.attrs.offset)) {
-    return ParsingResult::NoSpace;
+PerfDataTokenizer::ParseFeatures() {
+  while (!feature_sections_.empty()) {
+    const auto feature_id = feature_sections_.back().first;
+    const auto& section = feature_sections_.back().second;
+    // We dropped too much data!
+    PERFETTO_DCHECK(buffer_.file_offset() <= section.offset);
+    if (!buffer_.HasDataForSection(section)) {
+      return ParsingResult::NoSpace;
+    }
+
+    RETURN_IF_ERROR(
+        ParseFeature(feature_id, buffer_.FlatSliceSection(section)));
+    buffer_.PopFront(section.size);
+    feature_sections_.pop_back();
   }
-  after_header_buffer_.resize(
-      static_cast<size_t>(header_.attrs.offset - header_.size));
-  reader_.ReadVector(after_header_buffer_);
-  parsing_state_ = ParsingState::Attrs;
+
+  parsing_state_ = ParsingState::kDone;
   return ParsingResult::Success;
 }
 
-base::StatusOr<PerfDataTokenizer::ParsingResult>
-PerfDataTokenizer::ParseAttrs() {
-  if (!reader_.CanAccessFileRange(header_.attrs.offset, header_.attrs.end())) {
-    return ParsingResult::NoSpace;
-  }
-  reader_.Skip(header_.attrs.offset - reader_.current_file_offset());
-  PerfDataTracker::PerfFileAttr attr;
-  for (uint64_t i = header_.attrs.offset; i < header_.attrs.end();
-       i += header_.attr_size) {
-    reader_.Read(attr);
-    PERFETTO_CHECK(attr.ids.size % sizeof(uint64_t) == 0);
-    ids_start_ = std::min(ids_start_, attr.ids.offset);
-    ids_end_ = std::max(ids_end_, attr.ids.end());
-    attrs_.push_back(attr);
-  }
-
-  if (ids_start_ == header_.size && ids_end_ <= header_.attrs.offset) {
-    parsing_state_ = ParsingState::AttrIdsFromBuffer;
-  } else {
-    parsing_state_ = ParsingState::AttrIds;
-  }
-  return ParsingResult::Success;
-}
-
-base::StatusOr<PerfDataTokenizer::ParsingResult>
-PerfDataTokenizer::ParseAttrIds() {
-  if (!reader_.CanAccessFileRange(ids_start_, ids_end_)) {
-    return ParsingResult::NoSpace;
-  }
-  for (const auto& attr_file : attrs_) {
-    reader_.Skip(attr_file.ids.offset - reader_.current_file_offset());
-    std::vector<uint64_t> ids(static_cast<size_t>(attr_file.ids.size) /
-                              sizeof(uint64_t));
-    reader_.ReadVector(ids);
-    tracker_->PushAttrAndIds({attr_file.attr, std::move(ids)});
-  }
-  tracker_->ComputeCommonSampleType();
-
-  reader_.Skip(header_.data.offset - reader_.current_file_offset());
-  parsing_state_ = ParsingState::Records;
-  return ParsingResult::Success;
-}
-
-base::StatusOr<PerfDataTokenizer::ParsingResult>
-PerfDataTokenizer::ParseAttrIdsFromBuffer() {
-  // Each attribute points at an array of event ids. In this case, the ids are
-  // in |after_header_buffer_|, i.e. the file contents between the header and
-  // the start of the attr section.
-  for (const auto& attr_file : attrs_) {
-    size_t num_ids = static_cast<size_t>(attr_file.ids.size / sizeof(uint64_t));
-    std::vector<uint64_t> ids(num_ids);
-    size_t rd_offset = static_cast<size_t>(attr_file.ids.offset - ids_start_);
-    size_t rd_size = static_cast<size_t>(attr_file.ids.size);
-    PERFETTO_CHECK(rd_offset + rd_size <= after_header_buffer_.size());
-    memcpy(ids.data(), after_header_buffer_.data() + rd_offset, rd_size);
-
-    tracker_->PushAttrAndIds({attr_file.attr, std::move(ids)});
-  }
-  after_header_buffer_.clear();
-  tracker_->ComputeCommonSampleType();
-
-  reader_.Skip(header_.data.offset - reader_.current_file_offset());
-  parsing_state_ = ParsingState::Records;
-  return ParsingResult::Success;
-}
-
-base::StatusOr<PerfDataTracker::Mmap2Record>
-PerfDataTokenizer::ParseMmap2Record(uint64_t record_size) {
-  uint64_t start_offset = reader_.current_file_offset();
-  PerfDataTracker::Mmap2Record record;
-  reader_.Read(record.num);
-  std::vector<char> filename_buffer(
-      static_cast<size_t>(record_size) -
-      sizeof(PerfDataTracker::Mmap2Record::Numeric));
-  reader_.ReadVector(filename_buffer);
-  if (filename_buffer.back() != '\0') {
-    return base::ErrStatus(
-        "Invalid MMAP2 record: filename is not null terminated.");
-  }
-  record.filename = std::string(filename_buffer.begin(), filename_buffer.end());
-  PERFETTO_CHECK(reader_.current_file_offset() == start_offset + record_size);
-  return record;
-}
-
-bool PerfDataTokenizer::ValidateSample(
-    const PerfDataTracker::PerfSample& sample) {
-  if (!sample.cpu.has_value() || !sample.ts.has_value() ||
-      sample.callchain.empty() || !sample.pid.has_value()) {
-    context_->storage->IncrementStats(stats::perf_samples_skipped);
-    return false;
-  }
-  return true;
+base::Status PerfDataTokenizer::ParseFeature(uint8_t, TraceBlobView) {
+  return base::OkStatus();
 }
 
 void PerfDataTokenizer::NotifyEndOfFile() {}

@@ -19,167 +19,159 @@
 
 #include <stdint.h>
 #include <cstddef>
+#include <cstdint>
 #include <cstring>
 #include <optional>
+#include <string>
+#include <type_traits>
 #include <vector>
 
-#include "perfetto/base/logging.h"
-#include "perfetto/trace_processor/trace_blob.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/importers/perf/chunked_trace_blob_view.h"
+#include "src/trace_processor/importers/perf/perf_file.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace perf_importer {
 
-// Reader class for tokenizing and parsing. Currently used by perf importer, but
-// it's design is not related to perf. Responsible for hiding away the
-// complexity of reading values from TraceBlobView and glueing the tbvs together
-// in case there is data between many of them.
-class Reader {
+// Wrapper around a ChunkedTraceBlobView that keeps track of the position in the
+// perf file. It also provides convenience methods to access data in a given
+// section.
+// As you read data from a perf file you can append it. Then use
+// `FlatSliceSection` to obtain contiguous chunks of memory to perform reads and
+// finally use `PopFront` to free space in the buffer once tha data is no longer
+// needed.
+class PerfFileBuffer {
  public:
-  Reader() = default;
-  explicit Reader(TraceBlobView tbv) : tbv_(std::move(tbv)) {}
+  PerfFileBuffer() = default;
 
-  // Updates old TraceBlobView with new one. If there is data left in the old
-  // one, it will be saved in the buffer.
-  void Append(TraceBlobView tbv) {
-    uint64_t size_before = BytesAvailable();
-    buffer_.insert(buffer_.end(), tbv_.data() + blob_offset_,
-                   tbv_.data() + tbv_.size());
-    tbv_ = std::move(tbv);
-    blob_offset_ = 0;
+  // Appends data to the buffer.
+  void Append(TraceBlobView tbv) { buffer_.PushBack(std::move(tbv)); }
 
-    // Post condition. Checks whether no data has been lost in the Append.
-    PERFETTO_DCHECK(BytesAvailable() == size_before + tbv.size());
+  // Check whether the buffer contains all the data for the given section.
+  // Note that if the start of the section is before the file_offset() it will
+  // be impossible to ever see that data again (we can only append).
+  bool HasDataForSection(const PerfFile::Section& section) const {
+    return section.offset >= file_offset_ && section.end() <= end();
   }
 
-  // Reads the |obj| and updates |file_offset_| of the reader.
-  // NOTE: Assumes count of bytes available is higher than sizeof(T).
-  template <typename T>
-  void Read(T& obj) {
-    Peek(obj);
-    Skip<T>();
+  //
+  TraceBlobView FlatSliceSection(const PerfFile::Section& section) const {
+    PERFETTO_CHECK(section.offset >= file_offset_);
+    return buffer_.FlatSliceOff(section.offset - file_offset_, section.size);
   }
 
-  // Reads the T value for std::optional<T>.
-  // NOTE: Assumes count of bytes available is higher than sizeof(T).
-  template <typename T>
-  void ReadOptional(std::optional<T>& obj) {
-    T val;
-    Read(val);
-    obj = val;
+  // Shrinks the buffer by the given amount by dropping bytes from the front of
+  // the buffer. This increases the file_offset by that same amount.
+  void PopFront(uint64_t bytes) {
+    buffer_.PopFront(bytes);
+    file_offset_ += bytes;
   }
 
-  // Reads all of the data in the |vec| and updates |file_offset_| of the
-  // reader.
-  // NOTE: Assumes count of bytes available is higher than sizeof(T).
-  template <typename T>
-  void ReadVector(std::vector<T>& vec) {
-    PERFETTO_DCHECK(CanReadSize(sizeof(T) * vec.size()));
-    for (T& val : vec) {
-      Read(val);
-    }
-  }
+  // Byte location in the perf file of the first byte available in the buffer.
+  size_t file_offset() const { return file_offset_; }
 
-  // Updates the |file_offset_| by the sizeof(T).
-  // NOTE: Assumes count of bytes available is higher than sizeof(T).
-  template <typename T>
-  void Skip() {
-    Skip(sizeof(T));
-  }
-
-  // Updates the |file_offset_| by the |bytes_to_skip|.
-  // NOTE: Assumes count of bytes available is higher than sizeof(T).
-  void Skip(uint64_t bytes_to_skip) {
-    uint64_t bytes_available_before = BytesAvailable();
-    PERFETTO_DCHECK(CanReadSize(bytes_to_skip));
-    size_t skip = static_cast<size_t>(bytes_to_skip);
-
-    // Incrementing file offset is not related to the way data is split.
-    file_offset_ += skip;
-    size_t bytes_in_buffer = BytesInBuffer();
-
-    // Empty buffer. Increment |blob_offset_|.
-    if (PERFETTO_LIKELY(bytes_in_buffer == 0)) {
-      buffer_offset_ = 0;
-      buffer_.clear();
-      blob_offset_ += skip;
-    } else {
-      SkipSlow(skip);
-    }
-    PERFETTO_DCHECK(BytesAvailable() == bytes_available_before - skip);
-  }
-
-  // Peeks the |obj| without updating the |file_offset_| of the reader.
-  // NOTE: Assumes count of bytes available is higher than sizeof(T).
-  template <typename T>
-  void Peek(T& obj) const {
-    PERFETTO_DCHECK(CanReadSize(sizeof(T)));
-    size_t bytes_available_before = BytesAvailable();
-
-    // Read from blob.
-    if (PERFETTO_LIKELY(BytesInBuffer() == 0)) {
-      memcpy(&obj, tbv_.data() + blob_offset_, sizeof(T));
-    } else {
-      PeekSlow(reinterpret_cast<uint8_t*>(&obj), sizeof(T));
-    }
-
-    PERFETTO_DCHECK(BytesAvailable() == bytes_available_before);
-  }
-
-  // Creates TraceBlobView with data of |data_size| bytes from current offset.
-  // NOTE: Assumes count of bytes available is higher than sizeof(T).
-  TraceBlobView PeekTraceBlobView(uint64_t data_size) const {
-    PERFETTO_DCHECK(CanReadSize(data_size));
-    size_t size = static_cast<size_t>(data_size);
-    size_t bytes_in_buffer = BytesInBuffer();
-
-    // Data is in blob, so it's enough to slice the existing |tbv_|.
-    if (PERFETTO_LIKELY(bytes_in_buffer == 0)) {
-      return tbv_.slice(tbv_.data() + blob_offset_, size);
-    }
-    return PeekTraceBlobViewSlow(size);
-  }
-
-  // Returns if there is enough data to read offsets between |start| and |end|.
-  bool CanAccessFileRange(uint64_t start, uint64_t end) const {
-    return CanAccessFileOffset(static_cast<size_t>(start)) &&
-           CanAccessFileOffset(static_cast<size_t>(end));
-  }
-
-  // Returns if there is enough data to read |size| bytes.
-  bool CanReadSize(uint64_t size) const { return size <= BytesAvailable(); }
-
-  uint64_t current_file_offset() const { return file_offset_; }
+  // Total amount of data available in the buffer.
+  size_t size() const { return buffer_.size(); }
 
  private:
-  void SkipSlow(size_t bytes_to_skip);
+  size_t end() const { return buffer_.size() + file_offset_; }
 
-  void PeekSlow(uint8_t* obj_data, size_t) const;
+  ChunkedTraceBlobView buffer_;
 
-  TraceBlobView PeekTraceBlobViewSlow(size_t) const;
-
-  size_t BytesInBuffer() const {
-    PERFETTO_DCHECK(buffer_.size() >= buffer_offset_);
-    return buffer_.size() - buffer_offset_;
-  }
-  size_t BytesInBlob() const { return tbv_.size() - blob_offset_; }
-  size_t BytesAvailable() const { return BytesInBuffer() + BytesInBlob(); }
-
-  bool CanAccessFileOffset(size_t off) const {
-    return off >= file_offset_ && off <= file_offset_ + BytesAvailable();
-  }
-
-  TraceBlobView tbv_;
-  std::vector<uint8_t> buffer_;
-
-  // Where we are in relation to the current blob.
-  size_t blob_offset_ = 0;
   // Where we are in relation to the file.
   size_t file_offset_ = 0;
-  // Where we are in relation to the buffer.
-  size_t buffer_offset_ = 0;
 };
+
+// Helper to read various types of data fields contained in a perf file.
+// All methods return a boolean indicating whether the read was successful. A
+// false value means there was not enough data in the underlying buffer to
+// satisfy the read.
+class Reader {
+ public:
+  explicit Reader(TraceBlobView tbv)
+      : buffer_(tbv.blob()),
+        current_(tbv.data()),
+        end_(current_ + tbv.size()) {}
+
+  // Data left to be read. The value returned here decrements as read or skip
+  // methods are called.
+  size_t size_left() const { return static_cast<size_t>(end_ - current_); }
+
+  template <typename T>
+  bool Read(T& obj) {
+    static_assert(std::has_unique_object_representations_v<T>);
+    return Read(&obj, sizeof(T));
+  }
+
+  bool Read(void* dest, size_t size) {
+    if (size_left() < size) {
+      return false;
+    }
+    memcpy(dest, current_, size);
+    current_ += size;
+    return true;
+  }
+
+  bool Skip(size_t size) {
+    if (size_left() < size) {
+      return false;
+    }
+    current_ += size;
+    return true;
+  }
+
+  template <typename T>
+  bool Skip() {
+    return Skip(sizeof(T));
+  }
+
+  // Reads consecutive values and stores them in the given vector. Reads as many
+  // entries as the current vector size.
+  template <typename T>
+  bool ReadVector(std::vector<T>& vec) {
+    static_assert(std::has_unique_object_representations_v<T>);
+    size_t size = sizeof(T) * vec.size();
+    if (size_left() < size) {
+      return false;
+    }
+    memcpy(vec.data(), current_, size);
+    current_ += size;
+    return true;
+  }
+
+  // Convenience helper for reading values and storing them in an optional<>
+  // wrapper.
+  template <typename T>
+  bool ReadOptional(std::optional<T>& obj) {
+    T val;
+    if (!Read(val)) {
+      return false;
+    }
+    obj = val;
+    return true;
+  }
+
+  // Reads a null terminated string.
+  bool ReadCString(std::string& out) {
+    for (const uint8_t* ptr = current_; ptr != end_; ++ptr) {
+      if (*ptr == 0) {
+        out = std::string(reinterpret_cast<const char*>(current_),
+                          static_cast<size_t>(ptr - current_));
+        current_ = ptr;
+        return true;
+      }
+    }
+
+    return false;
+  }
+
+ private:
+  RefPtr<TraceBlob> buffer_;
+  const uint8_t* current_;
+  const uint8_t* end_;
+};
+
 }  // namespace perf_importer
 }  // namespace trace_processor
 }  // namespace perfetto

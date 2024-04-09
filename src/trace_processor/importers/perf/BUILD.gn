@@ -16,15 +16,25 @@ import("../../../../gn/test.gni")
 
 source_set("perf") {
   sources = [
+    "attrs_section_reader.cc",
+    "attrs_section_reader.h",
+    "chunked_trace_blob_view.cc",
+    "chunked_trace_blob_view.h",
     "perf_data_parser.cc",
     "perf_data_parser.h",
-    "perf_data_reader.cc",
     "perf_data_reader.h",
     "perf_data_tokenizer.cc",
     "perf_data_tokenizer.h",
     "perf_data_tracker.cc",
     "perf_data_tracker.h",
     "perf_event.h",
+    "perf_event_attrs.cc",
+    "perf_event_attrs.h",
+    "perf_file.h",
+    "perf_session.cc",
+    "perf_session.h",
+    "record.cc",
+    "record.h",
   ]
   deps = [
     "../../../../gn:default_deps",
@@ -41,8 +51,10 @@ source_set("perf") {
 perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
+    "chunked_trace_blob_view_unittest.cc",
     "perf_data_reader_unittest.cc",
     "perf_data_tracker_unittest.cc",
+    "perf_event_attrs_unittest.cc",
   ]
   deps = [
     ":perf",

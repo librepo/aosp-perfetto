@@ -17,15 +17,22 @@
 #include "src/trace_processor/importers/perf/perf_data_reader.h"
 
 #include <stddef.h>
+#include <cstdint>
 
 #include "perfetto/base/build_config.h"
+#include "perfetto/trace_processor/trace_blob.h"
+#include "perfetto/trace_processor/trace_blob_view.h"
 #include "test/gtest_and_gmock.h"
 
 namespace perfetto {
 namespace trace_processor {
 namespace perf_importer {
-
 namespace {
+
+using ::testing::ElementsAre;
+using ::testing::Eq;
+using ::testing::SizeIs;
+
 template <typename T>
 TraceBlobView TraceBlobViewFromVector(std::vector<T> nums) {
   size_t data_size = sizeof(T) * nums.size();
@@ -33,28 +40,81 @@ TraceBlobView TraceBlobViewFromVector(std::vector<T> nums) {
   memcpy(blob.data(), nums.data(), data_size);
   return TraceBlobView(std::move(blob));
 }
-}  // namespace
 
-TEST(PerfDataReaderUnittest, AppendToEmpty) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{1, 2, 3});
-  Reader reader;
-  EXPECT_FALSE(reader.CanReadSize(1));
-  reader.Append(std::move(tbv));
-  EXPECT_TRUE(reader.CanReadSize(sizeof(uint64_t) * 2));
+TEST(PerfFileBufferUnittest, Append) {
+  PerfFileBuffer buffer;
+  EXPECT_THAT(buffer, SizeIs(0u));
+  EXPECT_THAT(buffer.file_offset(), Eq(0u));
+
+  TraceBlobView tbv_1(TraceBlob::Allocate(10));
+  buffer.Append(tbv_1.copy());
+  EXPECT_THAT(buffer, SizeIs(tbv_1.size()));
+  EXPECT_THAT(buffer.file_offset(), Eq(0u));
+
+  TraceBlobView tbv_2(TraceBlob::Allocate(20));
+  buffer.Append(tbv_2.copy());
+  EXPECT_THAT(buffer, SizeIs(tbv_1.size() + tbv_2.size()));
+  EXPECT_THAT(buffer.file_offset(), Eq(0u));
 }
 
-TEST(PerfDataReaderUnittest, Append) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{1, 2, 3});
-  Reader reader(std::move(tbv));
+TEST(PerfFileBufferUnittest, PopFront) {
+  PerfFileBuffer buffer;
+  TraceBlobView tbv_1(TraceBlob::Allocate(10));
+  buffer.Append(tbv_1.copy());
+  TraceBlobView tbv_2(TraceBlob::Allocate(20));
+  buffer.Append(tbv_2.copy());
 
-  EXPECT_TRUE(reader.CanReadSize(sizeof(uint64_t) * 3));
-  EXPECT_FALSE(reader.CanReadSize(sizeof(uint64_t) * 3 + 1));
+  buffer.PopFront(1);
+  EXPECT_THAT(buffer, SizeIs(tbv_1.size() + tbv_2.size() - 1));
+  EXPECT_THAT(buffer.file_offset(), Eq(1u));
 
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 2}));
-  EXPECT_TRUE(reader.CanReadSize(sizeof(uint64_t) * 5));
+  buffer.PopFront(tbv_1.size());
+  EXPECT_THAT(buffer, SizeIs(tbv_2.size() - 1));
+  EXPECT_THAT(buffer.file_offset(), Eq(tbv_1.size() + 1));
 }
 
-TEST(PerfDataReaderUnittest, Read) {
+TEST(PerfFileBufferUnittest, HasDataForSection) {
+  PerfFileBuffer buffer;
+  EXPECT_TRUE(buffer.HasDataForSection({0, 0}));
+  EXPECT_FALSE(buffer.HasDataForSection({0, 1}));
+
+  TraceBlobView tbv_1(TraceBlob::Allocate(10));
+  buffer.Append(tbv_1.copy());
+  EXPECT_TRUE(buffer.HasDataForSection({0, 10}));
+  EXPECT_TRUE(buffer.HasDataForSection({5, 5}));
+
+  TraceBlobView tbv_2(TraceBlob::Allocate(20));
+  buffer.Append(tbv_2.copy());
+  EXPECT_TRUE(buffer.HasDataForSection({0, tbv_1.size() + tbv_2.size()}));
+  EXPECT_TRUE(buffer.HasDataForSection({5, tbv_2.size()}));
+
+  buffer.PopFront(5);
+  EXPECT_FALSE(buffer.HasDataForSection({0, tbv_1.size() + tbv_2.size()}));
+  EXPECT_TRUE(buffer.HasDataForSection({5, tbv_2.size()}));
+}
+
+TEST(PerfFileBufferUnittest, FlatSliceSection) {
+  PerfFileBuffer buffer;
+  buffer.Append(TraceBlobViewFromVector(std::vector<uint64_t>{0, 1}));
+  buffer.Append(TraceBlobViewFromVector(std::vector<uint64_t>{2, 3}));
+
+  {
+    Reader reader(buffer.FlatSliceSection({0, sizeof(uint64_t) * 4}));
+    std::vector<uint64_t> res(4);
+    reader.ReadVector(res);
+    EXPECT_THAT(res, ElementsAre(0, 1, 2, 3));
+  }
+  {
+    buffer.PopFront(sizeof(uint64_t));
+    Reader reader(
+        buffer.FlatSliceSection({sizeof(uint64_t), sizeof(uint64_t) * 2}));
+    std::vector<uint64_t> res(2);
+    reader.ReadVector(res);
+    EXPECT_THAT(res, ElementsAre(1, 2));
+  }
+}
+
+TEST(ReaderUnittest, Read) {
   TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 8});
   Reader reader(std::move(tbv));
   uint64_t val;
@@ -62,37 +122,7 @@ TEST(PerfDataReaderUnittest, Read) {
   EXPECT_EQ(val, 2u);
 }
 
-TEST(PerfDataReaderUnittest, ReadFromBuffer) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 6});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3}));
-
-  // Now the first vector should be in the buffer.
-  uint64_t val;
-  reader.Read(val);
-  EXPECT_EQ(val, 2u);
-}
-
-TEST(PerfDataReaderUnittest, ReadBetweenBufferAndBlob) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3, 5}));
-
-  struct Nums {
-    uint64_t x;
-    uint64_t y;
-    uint64_t z;
-  };
-
-  Nums nums;
-  reader.Read(nums);
-
-  EXPECT_EQ(nums.x, 2u);
-  EXPECT_EQ(nums.y, 4u);
-  EXPECT_EQ(nums.z, 1u);
-}
-
-TEST(PerfDataReaderUnittest, ReadOptional) {
+TEST(ReaderUnittest, ReadOptional) {
   TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 8});
   Reader reader(std::move(tbv));
   std::optional<uint64_t> val;
@@ -100,7 +130,7 @@ TEST(PerfDataReaderUnittest, ReadOptional) {
   EXPECT_EQ(val, 2u);
 }
 
-TEST(PerfDataReaderUnittest, ReadVector) {
+TEST(ReaderUnittest, ReadVector) {
   TraceBlobView tbv =
       TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 8, 16, 32});
   Reader reader(std::move(tbv));
@@ -112,7 +142,7 @@ TEST(PerfDataReaderUnittest, ReadVector) {
   EXPECT_EQ(res, valid);
 }
 
-TEST(PerfDataReaderUnittest, Skip) {
+TEST(ReaderUnittest, Skip) {
   TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 8});
   Reader reader(std::move(tbv));
 
@@ -123,112 +153,7 @@ TEST(PerfDataReaderUnittest, Skip) {
   EXPECT_EQ(val, 4u);
 }
 
-TEST(PerfDataReaderUnittest, SkipInBuffer) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3, 5}));
-
-  reader.Skip<uint64_t>();
-  EXPECT_EQ(reader.current_file_offset(), sizeof(uint64_t));
-}
-
-TEST(PerfDataReaderUnittest, SkipBetweenBufferAndBlob) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3, 5}));
-
-  struct Nums {
-    uint64_t x;
-    uint64_t y;
-    uint64_t z;
-  };
-
-  reader.Skip<Nums>();
-  EXPECT_EQ(reader.current_file_offset(), sizeof(Nums));
-}
-
-TEST(PerfDataReaderUnittest, Peek) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 8});
-  Reader reader(std::move(tbv));
-
-  uint64_t peek_val;
-  reader.Peek(peek_val);
-
-  uint64_t val;
-  reader.Read(val);
-  EXPECT_EQ(val, 2u);
-}
-
-TEST(PerfDataReaderUnittest, PeekFromBuffer) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 6});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3}));
-
-  uint64_t val;
-  reader.Peek(val);
-  EXPECT_EQ(val, 2u);
-}
-
-TEST(PerfDataReaderUnittest, PeekBetweenBufferAndBlob) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3, 5}));
-
-  struct Nums {
-    uint64_t x;
-    uint64_t y;
-    uint64_t z;
-  };
-
-  Nums nums;
-  reader.Peek(nums);
-
-  EXPECT_EQ(nums.x, 2u);
-  EXPECT_EQ(nums.y, 4u);
-  EXPECT_EQ(nums.z, 1u);
-}
-
-TEST(PerfDataReaderUnittest, GetTraceBlobView) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 8});
-  Reader reader(std::move(tbv));
-  EXPECT_TRUE(reader.CanReadSize(sizeof(uint64_t) * 3));
-
-  TraceBlobView new_tbv = reader.PeekTraceBlobView(sizeof(uint64_t) * 2);
-  Reader new_reader(std::move(new_tbv));
-  EXPECT_TRUE(new_reader.CanReadSize(sizeof(uint64_t) * 2));
-  EXPECT_FALSE(new_reader.CanReadSize(sizeof(uint64_t) * 3));
-}
-
-TEST(PerfDataReaderUnittest, GetTraceBlobViewFromBuffer) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3, 5}));
-
-  TraceBlobView new_tbv = reader.PeekTraceBlobView(sizeof(uint64_t) * 2);
-  Reader new_reader(std::move(new_tbv));
-  EXPECT_TRUE(new_reader.CanReadSize(sizeof(uint64_t) * 2));
-  EXPECT_FALSE(new_reader.CanReadSize(sizeof(uint64_t) * 3));
-}
-
-TEST(PerfDataReaderUnittest, GetTraceBlobViewFromBetweenBufferAndBlob) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4});
-  Reader reader(std::move(tbv));
-  reader.Append(TraceBlobViewFromVector(std::vector<uint64_t>{1, 3, 5}));
-
-  TraceBlobView new_tbv = reader.PeekTraceBlobView(sizeof(uint64_t) * 3);
-  Reader new_reader(std::move(new_tbv));
-  EXPECT_TRUE(new_reader.CanReadSize(sizeof(uint64_t) * 3));
-  EXPECT_FALSE(new_reader.CanReadSize(sizeof(uint64_t) * 4));
-}
-
-TEST(PerfDataReaderUnittest, CanAccessFileRange) {
-  TraceBlobView tbv = TraceBlobViewFromVector(std::vector<uint64_t>{2, 4, 8});
-  Reader reader(std::move(tbv));
-  EXPECT_TRUE(reader.CanAccessFileRange(2, sizeof(uint64_t) * 3));
-  EXPECT_FALSE(reader.CanAccessFileRange(2, sizeof(uint64_t) * 3 + 10));
-}
-
+}  // namespace
 }  // namespace perf_importer
-
 }  // namespace trace_processor
 }  // namespace perfetto
