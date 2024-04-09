@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41d29416_3520bfa3",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-09T15:51:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c08ce161_8e63a740",
+      "revId": "71c3b2e7ce3c0e87f4ae7a198b0b0887f8f9c8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2664ae4f_c75112de",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-09T12:46:22Z",
       "side": 1,
       "message": "...so when we dereference `res` here, I believe this is dereferencing a nullptr.\n\nDo we want to pass `*vtab-\u003estate` here instead?",
+      "revId": "71c3b2e7ce3c0e87f4ae7a198b0b0887f8f9c8dd",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e595e21c_7033f81d",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/span_join_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-09T15:51:06Z",
+      "side": 1,
+      "message": "Thanks for pointing this out! I\u0027ve sent the fix in aosp/3033560 - we actually want to hold off on calling release until later on in this function.",
+      "parentUuid": "2664ae4f_c75112de",
       "revId": "71c3b2e7ce3c0e87f4ae7a198b0b0887f8f9c8dd",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
