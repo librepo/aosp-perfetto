@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea5dad6_015cdb80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-09T14:53:47Z",
+      "side": 1,
+      "message": "This is the first patch in the series of perf related patches I intend to send. \n\nThis one is rather huge, sorry about that. I wanted to keep it self contained and show how all the new pieces interact with each other. Alternatively I could split it and have dedicated cls for the new classes (without actually using them) and then have one cl that replaces the existing code with the new classes. Let me know if you prefer that.\n\nAlso let me know if you\u0027d rather see somme of the followup patches before reviewing this one (to better understand some of the design choices).\n\nI could non find any existing diff tests for the perf parser. I ran some tests locally and I don\u0027t seem to be breaking existing functionality. \n\nI plan to add a lot of new diff tests in future patches (once parsing is reworked). I considered adding a basic one in this already huge patch, but I noticed that the current code actually does not handle stacks correctly (they are shown upside down in the UI). So I was not sure about adding a tests that expects a wrong output.",
+      "revId": "3cea0825854b934edbff139b56586e09f47ef48c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
