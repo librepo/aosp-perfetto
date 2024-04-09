@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60fc87b8_f618a95c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-04-09T01:19:13Z",
+      "side": 1,
+      "message": "Can we rename this to _arm_l3_miss_rate? Because the L3 misses might not always go to a DDR. There could be a system cache too. \n```suggestion\nCREATE PERFETTO TABLE _arm_l3_miss_rate\n```",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0764d546_6f3351ab",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-04-09T01:19:13Z",
+      "side": 1,
+      "message": "Can we rename this to _arm_l3_hit_rate?\n```suggestion\nCREATE PERFETTO TABLE _arm_l3_hit_rate\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "852e69e4_d5e8d7d8",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1446383
+      },
+      "writtenOn": "2024-04-09T01:19:13Z",
+      "side": 1,
+      "message": "This part is probably going to keep growing. Should this be in a separate file?",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
