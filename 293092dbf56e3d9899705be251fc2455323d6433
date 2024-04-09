@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab801303_f1f938e0",
+        "filename": "src/trace_processor/importers/proto/multi_machine_trace_manager.cc",
+        "patchSetId": 31
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-09T15:08:42Z",
+      "side": 1,
+      "message": "nit: share",
+      "range": {
+        "startLine": 78,
+        "startChar": 5,
+        "endLine": 78,
+        "endChar": 9
+      },
+      "revId": "293092dbf56e3d9899705be251fc2455323d6433",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
