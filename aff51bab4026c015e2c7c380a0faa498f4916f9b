@@ -39,6 +39,30 @@
       },
       "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0fa5e3b_6b27386c",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1272573
+      },
+      "writtenOn": "2024-04-09T23:32:33Z",
+      "side": 1,
+      "message": "yes i think it should be target\u003d_blank because some traces take ages to load, and they aren\u0027t reflected in the URL, so you can\u0027t click back in your browser to get back to them",
+      "parentUuid": "ff0708c1_d731436e",
+      "range": {
+        "startLine": 266,
+        "startChar": 13,
+        "endLine": 266,
+        "endChar": 28
+      },
+      "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
