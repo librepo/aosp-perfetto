@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dae27b9_074d30cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-09T20:22:45Z",
+      "side": 1,
+      "message": "LGTM % 1 comment and % running `tools/gen_all out/xxx` to make CI happy",
+      "revId": "28f6916c1b837c4df692f8182607c5c5d69853aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb106d46_dae5e092",
+        "filename": "include/perfetto/base/time.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-09T20:22:45Z",
+      "side": 1,
+      "message": "I\u0027d rather not define this on other archs, so you make sure the call site has to have the marching X86_64 ifdef, so just\n\n```suggestion\n#if PERFETTO_BUILDFLAG(PERFETTO_ARCH_CPU_X86_64)\ninline uint64_t Rdtsc() {\n  return static_cast\u003cuint64_t\u003e(__rdtsc());\n}\n#endif\n```",
+      "range": {
+        "startLine": 283,
+        "startChar": 0,
+        "endLine": 291,
+        "endChar": 0
+      },
+      "revId": "28f6916c1b837c4df692f8182607c5c5d69853aa",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
