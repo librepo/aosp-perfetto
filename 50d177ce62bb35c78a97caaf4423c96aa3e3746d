@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a11b6a0e_1fa9af76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-09T07:33:58Z",
+      "side": 1,
+      "message": "Updates:\n* added a \u0027machine\u0027 table that tracks the raw machine_id in trace packets.\n* Have the \u0027machine_id\u0027 column of other tables refer to the ID of the machine table.\n\nWould you please take a look? Thanks.",
+      "revId": "50d177ce62bb35c78a97caaf4423c96aa3e3746d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
