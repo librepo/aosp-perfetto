@@ -22,6 +22,30 @@
       },
       "revId": "f7a85c09b348f05ab5d2d92e8994c87d342974f5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fabb91c_94fb65d0",
+        "filename": "CHANGELOG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-09T14:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f82ddb8_a32dc6b2",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "f7a85c09b348f05ab5d2d92e8994c87d342974f5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
