@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d0e7e1b_f5ad5697",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-09T13:19:35Z",
+      "side": 1,
+      "message": "Looks great, thanks!",
+      "revId": "a5e7b9ca218b26addc06b325611641681feb86f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "558828a2_85d8ab0d",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-09T13:19:35Z",
+      "side": 1,
+      "message": "Just a small thing: If you put buttons inside a `ButtonBar` component they\u0027ll get spaced out a little.\n\n```suggestion\n      ButtonBar,\n```",
+      "revId": "a5e7b9ca218b26addc06b325611641681feb86f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
