@@ -33,6 +33,24 @@
       "message": "Just a small thing: If you put buttons inside a `ButtonBar` component they\u0027ll get spaced out a little.\n\n```suggestion\n      ButtonBar,\n```",
       "revId": "a5e7b9ca218b26addc06b325611641681feb86f6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d25638fe_51d737d1",
+        "filename": "ui/src/frontend/flamegraph_panel.ts",
+        "patchSetId": 13
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-09T13:35:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558828a2_85d8ab0d",
+      "revId": "a5e7b9ca218b26addc06b325611641681feb86f6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
