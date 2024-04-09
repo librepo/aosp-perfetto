@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "59e0cfb5_167b01bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-04-09T16:41:47Z",
+      "side": 1,
+      "message": "This table is derived from reading the event counter `bus_access`. Should this really be `l3_miss` instead of `ddr_hit`?",
+      "parentUuid": "60fc87b8_f618a95c",
+      "range": {
+        "startLine": 34,
+        "startChar": 22,
+        "endLine": 34,
+        "endChar": 35
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0764d546_6f3351ab",
         "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
         "patchSetId": 23
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-09T01:19:13Z",
       "side": 1,
       "message": "Can we rename this to _arm_l3_hit_rate?\n```suggestion\nCREATE PERFETTO TABLE _arm_l3_hit_rate\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 34
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c06ac6f_e8f39f4a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/arm_dsu.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-04-09T16:41:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0764d546_6f3351ab",
       "range": {
         "startLine": 44,
         "startChar": 22,
@@ -84,6 +132,30 @@
       "side": 1,
       "message": "It can be moved later to the separate file, as long as it is internal table, so it is not a priority.",
       "parentUuid": "852e69e4_d5e8d7d8",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 19
+      },
+      "revId": "f60f71edffb0ed855bfeac1cb633a777b51a1a11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db90a399_ba14189b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
+        "patchSetId": 23
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1978967
+      },
+      "writtenOn": "2024-04-09T16:41:47Z",
+      "side": 1,
+      "message": "Acknowledged. I can move to separate file the next time we add another device.",
+      "parentUuid": "8dd0928b_f4bb62cb",
       "range": {
         "startLine": 19,
         "startChar": 0,
