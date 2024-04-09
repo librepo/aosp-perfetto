@@ -29,6 +29,7 @@
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/perf/record.h"
 #include "src/trace_processor/importers/systrace/systrace_line.h"
 #include "src/trace_processor/sorter/trace_token_buffer.h"
 #include "src/trace_processor/types/trace_processor_context.h"
@@ -95,9 +96,9 @@ class TraceSorter {
               SortingMode);
   ~TraceSorter();
 
-  inline void PushTraceBlobView(int64_t timestamp, TraceBlobView tbv) {
-    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(tbv));
-    AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kTraceBlobView, id);
+  inline void PushPerfRecord(int64_t timestamp, perf_importer::Record record) {
+    TraceTokenBuffer::Id id = token_buffer_.Append(std::move(record));
+    AppendNonFtraceEvent(timestamp, TimestampedEvent::Type::kPerfRecord, id);
   }
 
   inline void PushTracePacket(int64_t timestamp, TracePacketData data) {
@@ -216,7 +217,7 @@ class TraceSorter {
   struct TimestampedEvent {
     enum class Type : uint8_t {
       kFtraceEvent,
-      kTraceBlobView,
+      kPerfRecord,
       kTracePacket,
       kInlineSchedSwitch,
       kInlineSchedWaking,
