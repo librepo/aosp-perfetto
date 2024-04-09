@@ -1680,8 +1680,6 @@ perfetto_filegroup(
         "src/trace_processor/importers/perf/attrs_section_reader.h",
         "src/trace_processor/importers/perf/chunked_trace_blob_view.cc",
         "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
-        "src/trace_processor/importers/perf/perf_data_parser.cc",
-        "src/trace_processor/importers/perf/perf_data_parser.h",
         "src/trace_processor/importers/perf/perf_data_reader.h",
         "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
         "src/trace_processor/importers/perf/perf_data_tokenizer.h",
@@ -1695,6 +1693,8 @@ perfetto_filegroup(
         "src/trace_processor/importers/perf/perf_session.h",
         "src/trace_processor/importers/perf/record.cc",
         "src/trace_processor/importers/perf/record.h",
+        "src/trace_processor/importers/perf/record_parser.cc",
+        "src/trace_processor/importers/perf/record_parser.h",
     ],
 )
 

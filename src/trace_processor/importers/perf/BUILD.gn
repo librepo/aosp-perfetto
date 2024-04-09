@@ -20,8 +20,6 @@ source_set("perf") {
     "attrs_section_reader.h",
     "chunked_trace_blob_view.cc",
     "chunked_trace_blob_view.h",
-    "perf_data_parser.cc",
-    "perf_data_parser.h",
     "perf_data_reader.h",
     "perf_data_tokenizer.cc",
     "perf_data_tokenizer.h",
@@ -35,6 +33,8 @@ source_set("perf") {
     "perf_session.h",
     "record.cc",
     "record.h",
+    "record_parser.cc",
+    "record_parser.h",
   ]
   deps = [
     "../../../../gn:default_deps",
