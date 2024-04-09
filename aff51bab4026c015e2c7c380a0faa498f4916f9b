@@ -16,6 +16,29 @@
       "message": "PTAL, thanks!",
       "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0708c1_d731436e",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-09T13:22:45Z",
+      "side": 1,
+      "message": "should it be target: \u0027_blank\u0027 so you don\u0027t lose the trace by clicking on that button? I think back then I did window.open to avoid bothering plumbing the target: property through the items. If you want to do this, you have to plumb that.\n\nPeople complained in the past about the \"I clicked on an icon somewhere in the UI and I lost the trace because navigated away\"",
+      "range": {
+        "startLine": 266,
+        "startChar": 13,
+        "endLine": 266,
+        "endChar": 28
+      },
+      "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
