@@ -42,11 +42,18 @@ CREATE PERFETTO TABLE android_frames_choreographer_do_frame(
     -- `slice.id`
     id INT,
     -- Frame id
-    frame_id INT
+    frame_id INT,
+    -- Utid of the UI thread
+    ui_thread_utid INT
 ) AS
-SELECT * FROM _get_frame_table_with_id('Choreographer#doFrame*');
+SELECT 
+    c.*,
+    thread_track.utid AS ui_thread_utid
+FROM _get_frame_table_with_id('Choreographer#doFrame*') c
+JOIN slice USING (id)
+JOIN thread_track ON (thread_track.id = slice.track_id);
 
--- All of the `DrawFrame` slices with their frame id.
+-- All of the `DrawFrame` slices with their frame id and render thread.
 -- There might be multiple DrawFrames slices for a single vsync (frame id).
 -- This happens when we are drawing multiple layers (e.g. status bar and
 -- notifications).
@@ -54,9 +61,16 @@ CREATE PERFETTO TABLE android_frames_draw_frame(
     -- `slice.id`
     id INT,
     -- Frame id
-    frame_id INT
+    frame_id INT,
+    -- Utid of the render thread
+    render_thread_utid INT
 ) AS
-SELECT * FROM _get_frame_table_with_id('DrawFrame*');
+SELECT 
+    d.*, 
+    thread_track.utid AS render_thread_utid
+FROM _get_frame_table_with_id('DrawFrame*') d
+JOIN slice USING (id)
+JOIN thread_track ON (thread_track.id = slice.track_id);
 
 -- `actual_frame_timeline_slice` returns the same slice on different tracks.
 -- We are getting the first slice with one frame id.
@@ -89,14 +103,20 @@ CREATE PERFETTO TABLE android_frames(
     -- `slice.id` from `actual_frame_timeline_slice`
     actual_frame_timeline_id INT,
     -- `slice.id` from `expected_frame_timeline_slice`
-    expected_frame_timeline_id INT
+    expected_frame_timeline_id INT,
+    -- `utid` of the render thread
+    render_thread_utid INT,
+    -- `utid` of the UI thread
+    ui_thread_utid INT
 ) AS
 SELECT
     frame_id,
     do_frame.id AS do_frame_id,
     draw_frame.id AS draw_frame_id,
     act.id AS actual_frame_timeline_id,
-    exp.id AS expected_frame_timeline_id
+    exp.id AS expected_frame_timeline_id,
+    draw_frame.render_thread_utid,
+    do_frame.ui_thread_utid
 FROM android_frames_choreographer_do_frame do_frame
 JOIN android_frames_draw_frame draw_frame USING (frame_id)
 JOIN _distinct_from_actual_timeline_slice act USING (frame_id)
