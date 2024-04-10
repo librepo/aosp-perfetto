@@ -25,6 +25,7 @@
 #include "src/trace_redaction/optimize_timeline.h"
 #include "src/trace_redaction/populate_allow_lists.h"
 #include "src/trace_redaction/prune_package_list.h"
+#include "src/trace_redaction/redact_ftrace_event.h"
 #include "src/trace_redaction/redact_sched_switch.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
 #include "src/trace_redaction/scrub_process_stats.h"
@@ -61,8 +62,10 @@ static base::Status Main(std::string_view input,
   scrub_ftrace_events->emplace_back<FilterSchedWakingEvents>();
   scrub_ftrace_events->emplace_back<FilterTaskRename>();
 
+  auto redact_ftrace_events = redactor.emplace_transform<RedactFtraceEvent>();
+  redact_ftrace_events->emplace_back<RedactSchedSwitch>();
+
   redactor.emplace_transform<ScrubProcessTrees>();
-  redactor.emplace_transform<RedactSchedSwitch>();
   redactor.emplace_transform<ScrubProcessStats>();
 
   Context context;
