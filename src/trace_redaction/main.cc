@@ -55,7 +55,7 @@ static base::Status Main(std::string_view input,
 
   // Scrub ftrace events before other ftrace events in order to reduce the
   // number of events they need to iterate over.
-  auto scrub_ftrace_events = redactor.emplace_transform<ScrubFtraceEvents>();
+  auto* scrub_ftrace_events = redactor.emplace_transform<ScrubFtraceEvents>();
   scrub_ftrace_events->emplace_back<FilterFtraceUsingAllowlist>();
   scrub_ftrace_events->emplace_back<FilterPrintEvents>();
   scrub_ftrace_events->emplace_back<FilterSchedWakingEvents>();
