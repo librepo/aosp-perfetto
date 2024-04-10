@@ -95,6 +95,8 @@ source_set("lib") {
   sources = [
     "deobfuscate_profile.cc",
     "deobfuscate_profile.h",
+    "pprof_reader.cc",
+    "pprof_reader.h",
     "symbolize_profile.cc",
     "symbolize_profile.h",
     "trace_to_hprof.cc",
@@ -147,5 +149,8 @@ perfetto_unittest_source_set("unittests") {
     "../../include/perfetto/base",
     "../../include/perfetto/ext/base:base",
   ]
-  sources = [ "trace_to_text_unittest.cc" ]
+  sources = [
+    "trace_to_pprof_unittest.cc",
+    "trace_to_text_unittest.cc",
+  ]
 }

@@ -3028,6 +3028,8 @@ perfetto_filegroup(
     srcs = [
         "src/traceconv/deobfuscate_profile.cc",
         "src/traceconv/deobfuscate_profile.h",
+        "src/traceconv/pprof_reader.cc",
+        "src/traceconv/pprof_reader.h",
         "src/traceconv/symbolize_profile.cc",
         "src/traceconv/symbolize_profile.h",
         "src/traceconv/trace_to_hprof.cc",
