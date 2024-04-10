@@ -17,7 +17,11 @@
 #include "src/trace_redaction/trace_redaction_integration_fixture.h"
 
 #include "perfetto/ext/base/file_utils.h"
+#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "src/base/test/utils.h"
+
+#include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
+#include "protos/perfetto/trace/trace.pbzero.h"
 
 namespace perfetto::trace_redaction {
 
@@ -45,6 +49,41 @@ base::StatusOr<std::string> TraceRedactionIntegrationFixure::LoadOriginal()
 base::StatusOr<std::string> TraceRedactionIntegrationFixure::LoadRedacted()
     const {
   return ReadRawTrace(dest_trace_);
+}
+
+std::vector<protozero::Field> TraceRedactionIntegrationFixure::FindFtraceEvents(
+    const std::string& bytes,
+    int32_t event_id) const {
+  std::vector<protozero::Field> found_fields;
+
+  protos::pbzero::Trace::Decoder trace_decoder(bytes);
+
+  // FindField needs a unsigned value, but the constants are signed.
+  auto u_event_id = static_cast<uint32_t>(event_id);
+
+  for (auto packet = trace_decoder.packet(); packet; ++packet) {
+    protos::pbzero::TracePacket::Decoder packet_decoder(*packet);
+
+    if (!packet_decoder.has_ftrace_events()) {
+      continue;
+    }
+
+    protos::pbzero::FtraceEventBundle::Decoder ftrace_events_decoder(
+        packet_decoder.ftrace_events());
+
+    for (auto event = ftrace_events_decoder.event(); event; ++event) {
+      // protos::pbzero::FtraceEvent::Decoder
+      protozero::ProtoDecoder event_decoder(*event);
+
+      auto field = event_decoder.FindField(u_event_id);
+
+      if (field.valid()) {
+        found_fields.push_back(field);
+      }
+    }
+  }
+
+  return found_fields;
 }
 
 base::StatusOr<std::string> TraceRedactionIntegrationFixure::ReadRawTrace(
