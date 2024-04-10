@@ -22,6 +22,30 @@
       },
       "revId": "6b6e6fa05765cb005b50e5e9cabc12affaaf19d9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae8ecfe7_4b276681",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-10T10:45:01Z",
+      "side": 1,
+      "message": "It\u0027s an option but realistically, these should *never* fail so fataling is only realistic option.",
+      "parentUuid": "e75a498b_5de2476d",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 4
+      },
+      "revId": "6b6e6fa05765cb005b50e5e9cabc12affaaf19d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
