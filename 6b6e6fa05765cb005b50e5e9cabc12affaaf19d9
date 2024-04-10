@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e75a498b_5de2476d",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-10T07:41:05Z",
+      "side": 1,
+      "message": "Maybe those `Register` functions can return status? This way FATAL handling would be in one place and you wouldn\u0027t have to handle the errors here",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 4
+      },
+      "revId": "6b6e6fa05765cb005b50e5e9cabc12affaaf19d9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

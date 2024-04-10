@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0bfdefc_c4b8eec5",
+        "filename": "src/trace_processor/perfetto_sql/engine/perfetto_sql_engine.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-10T07:41:05Z",
+      "side": 0,
+      "message": "We don\u0027t need the destructor anymore?",
+      "range": {
+        "startLine": 202,
+        "startChar": 19,
+        "endLine": 202,
+        "endChar": 39
+      },
+      "revId": "cf4df524b1248231412d0f4f69029ce17feb76fb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
