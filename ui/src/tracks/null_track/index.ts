@@ -14,7 +14,6 @@
 
 import {
   Plugin,
-  PluginContext,
   PluginContextTrace,
   PluginDescriptor,
   Track,
@@ -32,8 +31,6 @@ export class NullTrack implements Track {
 }
 
 class NullTrackPlugin implements Plugin {
-  onActivate(_ctx: PluginContext): void {}
-
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     // TODO(stevegolton): This is not the right way to handle blank tracks,
     // instead we should probably just render some blank element at render time
