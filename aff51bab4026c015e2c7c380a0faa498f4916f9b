@@ -63,6 +63,30 @@
       },
       "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a8593eb_2da24e8b",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-10T08:32:47Z",
+      "side": 1,
+      "message": "Yes, this was one of the requirements for this change. The plumbing already exists; `target: \"_blank\"` is added when `a` is a string rather than a function. See line 828 below.\n\nAlso see: https://screenshot.googleplex.com/8ZHLqH5DqaFpE6K.png",
+      "parentUuid": "c0fa5e3b_6b27386c",
+      "range": {
+        "startLine": 266,
+        "startChar": 13,
+        "endLine": 266,
+        "endChar": 28
+      },
+      "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
