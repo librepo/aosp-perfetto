@@ -12908,6 +12908,7 @@ filegroup {
     name: "perfetto_src_traceconv_lib",
     srcs: [
         "src/traceconv/deobfuscate_profile.cc",
+        "src/traceconv/pprof_reader.cc",
         "src/traceconv/symbolize_profile.cc",
         "src/traceconv/trace_to_hprof.cc",
         "src/traceconv/trace_to_json.cc",
@@ -12938,6 +12939,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_traceconv_unittests",
     srcs: [
+        "src/traceconv/trace_to_pprof_unittest.cc",
         "src/traceconv/trace_to_text_unittest.cc",
     ],
 }
