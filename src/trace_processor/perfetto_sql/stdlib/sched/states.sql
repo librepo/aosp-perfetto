@@ -46,6 +46,12 @@ WHEN 'K' THEN 'Wakekill'
 WHEN 'W' THEN 'Waking'
 WHEN 'P' THEN 'Parked'
 WHEN 'N' THEN 'No Load'
+-- ETW SPECIFIC STATES
+WHEN 'STAND' THEN 'Stand By'
+WHEN 'INIT' THEN 'Initialized'
+WHEN 'WAIT' THEN 'Waiting'
+WHEN 'ET' THEN 'Transition'
+WHEN 'DR' THEN 'Deferred Ready'
 ELSE $short_name
 END;
 
