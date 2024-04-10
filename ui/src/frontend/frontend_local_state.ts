@@ -13,12 +13,8 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {duration, Span, Time, time, TimeSpan} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {Actions} from '../common/actions';
-import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../common/high_precision_time';
 import {
   Area,
   FrontendLocalState as FrontendState,
@@ -29,7 +25,8 @@ import {raf} from '../core/raf_scheduler';
 
 import {globals} from './globals';
 import {ratelimit} from './rate_limiters';
-import {PxSpan, TimeScale} from './time_scale';
+import {TimeScale} from '../base/time_scale';
+import {PreciseTimeInterval} from './precise_time_interval';
 
 interface Range {
   start?: number;
@@ -46,141 +43,143 @@ function chooseLatest<T extends Timestamped>(current: T, next: T): T {
   return current;
 }
 
-// Immutable object describing a (high precision) time window, providing methods
-// for common mutation operations (pan, zoom), and accessors for common
-// properties such as spans and durations in several formats.
-// This object relies on the trace time span in globals and ensures start and
-// ends of the time window remain within the confines of the trace time, and
-// also applies a hard-coded minimum zoom level.
-export class TimeWindow {
-  readonly hpTimeSpan = HighPrecisionTimeSpan.ZERO;
-  readonly timeSpan = TimeSpan.ZERO;
-
-  private readonly MIN_DURATION_NS = 10;
-
-  constructor(start = HighPrecisionTime.ZERO, durationNanos = 1e9) {
-    durationNanos = Math.max(this.MIN_DURATION_NS, durationNanos);
-
-    const traceTimeSpan = globals.stateTraceTime();
-    const traceDurationNanos = traceTimeSpan.duration.nanos;
-
-    if (durationNanos > traceDurationNanos) {
-      start = traceTimeSpan.start;
-      durationNanos = traceDurationNanos;
-    }
-
-    if (start.lt(traceTimeSpan.start)) {
-      start = traceTimeSpan.start;
-    }
-
-    const end = start.addNanos(durationNanos);
-    if (end.gt(traceTimeSpan.end)) {
-      start = traceTimeSpan.end.subNanos(durationNanos);
-    }
-
-    this.hpTimeSpan = new HighPrecisionTimeSpan(
-      start,
-      start.addNanos(durationNanos),
-    );
-    this.timeSpan = new TimeSpan(
-      this.hpTimeSpan.start.toTime('floor'),
-      this.hpTimeSpan.end.toTime('ceil'),
-    );
-  }
-
-  static fromHighPrecisionTimeSpan(span: Span<HighPrecisionTime>): TimeWindow {
-    return new TimeWindow(span.start, span.duration.nanos);
-  }
-
-  // Pan the window by certain number of seconds
-  pan(offset: HighPrecisionTime) {
-    return new TimeWindow(
-      this.hpTimeSpan.start.add(offset),
-      this.hpTimeSpan.duration.nanos,
-    );
-  }
-
-  // Zoom in or out a bit centered on a specific offset from the root
-  // Offset represents the center of the zoom as a normalized value between 0
-  // and 1 where 0 is the start of the time window and 1 is the end
-  zoom(ratio: number, offset: number) {
-    const traceDuration = globals.stateTraceTime().duration;
-    const minDuration = Math.min(this.MIN_DURATION_NS, traceDuration.nanos);
-    const currentDurationNanos = this.hpTimeSpan.duration.nanos;
-    const newDurationNanos = Math.max(
-      currentDurationNanos * ratio,
-      minDuration,
-    );
-    // Delta between new and old duration
-    // +ve if new duration is shorter than old duration
-    const durationDeltaNanos = currentDurationNanos - newDurationNanos;
-    // If offset is 0, don't move the start at all
-    // If offset if 1, move the start by the amount the duration has changed
-    // If new duration is shorter - move start to right
-    // If new duration is longer - move start to left
-    const start = this.hpTimeSpan.start.addNanos(durationDeltaNanos * offset);
-    const durationNanos = newDurationNanos;
-    return new TimeWindow(start, durationNanos);
-  }
-
-  createTimeScale(startPx: number, endPx: number): TimeScale {
-    return new TimeScale(
-      this.hpTimeSpan.start,
-      this.hpTimeSpan.duration.nanos,
-      new PxSpan(startPx, endPx),
-    );
-  }
-
-  get earliest(): time {
-    return this.timeSpan.start;
-  }
-
-  get latest(): time {
-    return this.timeSpan.end;
-  }
-}
+const DEFAULT_VIEWPORT = PreciseTimeInterval.fromIntegerEndpoints(
+  Time.ZERO,
+  Time.fromSeconds(10),
+);
+const MIN_DURATION = 1;
 
 /**
  * State that is shared between several frontend components, but not the
  * controller. This state is updated at 60fps.
  */
 export class Timeline {
-  private visibleWindow = new TimeWindow();
-  private _timeScale = this.visibleWindow.createTimeScale(0, 0);
-  private _windowSpan = PxSpan.ZERO;
+  // TODO(stevegolton): there is some redundancy in the fact that both
+  // |viewport| and a |timeScale| have a notion of time range. That should live
+  // in one place only.
+  private _viewport = DEFAULT_VIEWPORT;
+  private _timeScale = new TimeScale(this._viewport, 0, 0);
 
-  // This is used to calculate the tracks within a Y range for area selection.
-  areaY: Range = {};
+  // TODO(stevegolton): Remove this.
+  private _windowSpan: [number, number] = [0, 0];
 
   private _visibleState: VisibleState = {
     lastUpdate: 0,
     start: Time.ZERO,
     end: Time.fromSeconds(10),
-    resolution: 1n,
   };
 
-  private _selectedArea?: Area;
-
-  // TODO: there is some redundancy in the fact that both |visibleWindowTime|
-  // and a |timeScale| have a notion of time range. That should live in one
-  // place only.
-
-  zoomVisibleWindow(ratio: number, centerPoint: number) {
-    this.visibleWindow = this.visibleWindow.zoom(ratio, centerPoint);
-    this._timeScale = this.visibleWindow.createTimeScale(
-      this._windowSpan.start,
-      this._windowSpan.end,
-    );
-    this.kickUpdateLocalState();
+  /**
+   * Apply a new viewport. The viewport is sanitized before use.
+   * @param window The new viewport value to use.
+   */
+  setViewport(window: PreciseTimeInterval): void {
+    const traceTime = globals.state.traceTime;
+    const cropped = window
+      .ensureMinDuration(MIN_DURATION)
+      .fitWithin(traceTime.start, traceTime.end);
+    this._viewport = cropped;
+    this._timeScale = new TimeScale(cropped, ...this._windowSpan);
+    this.updateLocalState();
   }
 
-  panVisibleWindow(delta: HighPrecisionTime) {
-    this.visibleWindow = this.visibleWindow.pan(delta);
-    this._timeScale = this.visibleWindow.createTimeScale(
-      this._windowSpan.start,
-      this._windowSpan.end,
-    );
-    this.kickUpdateLocalState();
+  /**
+   * Slide the viewport forwards or backward through time without changing its
+   * duration.
+   * If the resultant pan ends up pushing the viewport off the end of the trace
+   * the viewport will be shifted back into range rather than being cropped,
+   * which would change the duration.
+   * @param delta The amount to pan by.
+   */
+  panViewport(delta: number): void {
+    const panned = this._viewport.translate(delta);
+    this.setViewport(panned);
+  }
+
+  /**
+   * Resize the timeline, centered on a specific time.
+   * @param ratio The amount to scale the duration by.
+   * @param center Reference point to use as the center of the zoom.
+   */
+  zoomViewport(ratio: number, center: number) {
+    const centerTime = this.viewport.lerp(center);
+    const zoomed = this.viewport.scale(ratio, centerTime, MIN_DURATION);
+    this.setViewport(zoomed);
+  }
+
+  // Given a timestamp, if |ts| is not currently in view move the view to
+  // center |ts|, keeping the same zoom level.
+  horizontalScrollToTs(ts: Time): void {
+    const visibleWindow = this.viewport;
+    if (!visibleWindow.contains(ts)) {
+      // TODO(hjd): This is an ugly jump, we should do a smooth pan instead.
+      const newWindow = this._viewport.centerOnTime(ts);
+      this.setViewport(newWindow);
+    }
+  }
+
+  // Given a start and end timestamp (in ns), move the viewport to center this
+  // range and zoom if necessary:
+  // - If the new range is more than 50% of the viewport, zoom out to a level
+  // where
+  //   the range is 1/5 of the viewport.
+  // - If the new range is already centered, update the zoom level for the
+  // viewport
+  //   to cover 1/5 of the viewport.
+  // - Otherwise, preserve the zoom range.
+  focusViewportOnSpan(start: Time, end: Time): void {
+    const span = PreciseTimeInterval.fromIntegerEndpoints(start, end);
+
+    // If the range is too large to fit in the current zoom level, resize.
+    if (span.duration > this.viewport.duration / 2) {
+      const padded = span.expand(span.duration * 2);
+      this.setViewport(padded);
+    } else {
+      // Calculate the new visible window preserving the zoom level.
+      const newView = this.viewport.centerOnSpan(start, end);
+
+      // If preserving the zoom doesn't change the viewport, update the zoom
+      // level.
+      if (newView.equals(this.viewport)) {
+        const padded = span.expand(span.duration * 2);
+        this.setViewport(padded);
+      } else {
+        this.setViewport(newView);
+      }
+    }
+  }
+
+  // Given a start and end time, shift and zoom to viewport so that the
+  // specified span fills a fraction of the viewport described by |viewRatio|.
+  fitViewportToSpan(start: Time, end: Time, viewRatio: number): void {
+    if (viewRatio <= 0.0 || viewRatio > 1.0) {
+      console.warn(
+        'Invalid value for [viewRatio]. ' +
+          'Value must be between 0.0 (exclusive) and 1.0 (inclusive).',
+      );
+      // Default to 50%.
+      viewRatio = 0.5;
+    }
+
+    const spanDuration = Duration.toNumber(Time.diff(start, end));
+    const paddingRatio = 1.0 - viewRatio;
+    const paddingDuration = spanDuration * paddingRatio;
+    const newWindow = this.viewport.expand(paddingDuration / 2);
+    this.setViewport(newWindow);
+  }
+
+  // Whenever start/end px of the timeScale is changed, update
+  // the resolution.
+  // TODO(stevegolton): Remove this.
+  updateWindowSpan(pxStart: number, pxEnd: number): void {
+    // Numbers received here can be negative or equal, but we should fix that
+    // before updating the timescale.
+    pxStart = Math.max(0, pxStart);
+    pxEnd = Math.max(0, pxEnd);
+    if (pxStart === pxEnd) pxEnd = pxStart + 1;
+    this._windowSpan = [pxStart, pxEnd];
+    this._timeScale = new TimeScale(this._viewport, ...this._windowSpan);
+    this.updateLocalState();
   }
 
   mergeState(state: FrontendState): void {
@@ -195,19 +194,57 @@ export class Timeline {
     this._visibleState = chooseLatest(this._visibleState, state.visibleState);
     const visibleStateWasUpdated = previousVisibleState !== this._visibleState;
     if (visibleStateWasUpdated) {
-      this.updateLocalTime(
-        new HighPrecisionTimeSpan(
-          HighPrecisionTime.fromTime(this._visibleState.start),
-          HighPrecisionTime.fromTime(this._visibleState.end),
-        ),
+      const viz = this._visibleState;
+      const newWindow = PreciseTimeInterval.fromIntegerEndpoints(
+        viz.start,
+        viz.end,
       );
+      this.setViewport(newWindow);
     }
   }
 
+  // Get the time scale for the visible window.
+  //
+  // TODO(stevegolton): This concept is only relevant to ViewerPage, but is
+  // stored here on this global object for convenience. This and the window span
+  // should be stored in ViewerPage and passed to panels/tracks as required.
+  get visibleTimeScale(): TimeScale {
+    return this._timeScale;
+  }
+
+  // Get the bounds of the window in pixels
+  // TODO(stevegolton): Remove this.
+  get windowSpan(): [number, number] {
+    return this._windowSpan;
+  }
+
+  get viewport(): PreciseTimeInterval {
+    return this._viewport;
+  }
+
+  private ratelimitedUpdateVisible = ratelimit(() => {
+    globals.dispatch(Actions.setVisibleTraceTime(this._visibleState));
+  }, 50);
+
+  private updateLocalState(): void {
+    this._visibleState.lastUpdate = Date.now() / 1000;
+    const visibleTimeSpan = this._viewport.timeInterval;
+    this._visibleState.start = visibleTimeSpan.start;
+    this._visibleState.end = visibleTimeSpan.end;
+    this.ratelimitedUpdateVisible();
+  }
+
+  // TODO(stevegolton): Remove everything below here.
+
+  // This is used to calculate the tracks within a Y range for area selection.
+  areaY: Range = {};
+
+  private _selectedArea?: Area;
+
   // Set the highlight box to draw
   selectArea(
-    start: time,
-    end: time,
+    start: Time,
+    end: Time,
     tracks = this._selectedArea ? this._selectedArea.tracks : [],
   ) {
     assertTrue(
@@ -225,80 +262,5 @@ export class Timeline {
 
   get selectedArea(): Area | undefined {
     return this._selectedArea;
-  }
-
-  private ratelimitedUpdateVisible = ratelimit(() => {
-    globals.dispatch(Actions.setVisibleTraceTime(this._visibleState));
-  }, 50);
-
-  private updateLocalTime(ts: Span<HighPrecisionTime>) {
-    const traceBounds = globals.stateTraceTime();
-    const start = ts.start.clamp(traceBounds.start, traceBounds.end);
-    const end = ts.end.clamp(traceBounds.start, traceBounds.end);
-    this.visibleWindow = TimeWindow.fromHighPrecisionTimeSpan(
-      new HighPrecisionTimeSpan(start, end),
-    );
-    this._timeScale = this.visibleWindow.createTimeScale(
-      this._windowSpan.start,
-      this._windowSpan.end,
-    );
-    this.updateResolution();
-  }
-
-  private updateResolution() {
-    this._visibleState.lastUpdate = Date.now() / 1000;
-    this._visibleState.resolution = globals.getCurResolution();
-    this.ratelimitedUpdateVisible();
-  }
-
-  private kickUpdateLocalState() {
-    this._visibleState.lastUpdate = Date.now() / 1000;
-    this._visibleState.start = this.visibleWindowTime.start.toTime();
-    this._visibleState.end = this.visibleWindowTime.end.toTime();
-    this._visibleState.resolution = globals.getCurResolution();
-    this.ratelimitedUpdateVisible();
-  }
-
-  updateVisibleTime(ts: Span<HighPrecisionTime>) {
-    this.updateLocalTime(ts);
-    this.kickUpdateLocalState();
-  }
-
-  // Whenever start/end px of the timeScale is changed, update
-  // the resolution.
-  updateLocalLimits(pxStart: number, pxEnd: number) {
-    // Numbers received here can be negative or equal, but we should fix that
-    // before updating the timescale.
-    pxStart = Math.max(0, pxStart);
-    pxEnd = Math.max(0, pxEnd);
-    if (pxStart === pxEnd) pxEnd = pxStart + 1;
-    this._timeScale = this.visibleWindow.createTimeScale(pxStart, pxEnd);
-    this._windowSpan = new PxSpan(pxStart, pxEnd);
-    this.updateResolution();
-  }
-
-  // Get the time scale for the visible window
-  get visibleTimeScale(): TimeScale {
-    return this._timeScale;
-  }
-
-  // Produces a TimeScale object for this time window provided start and end px
-  getTimeScale(startPx: number, endPx: number): TimeScale {
-    return this.visibleWindow.createTimeScale(startPx, endPx);
-  }
-
-  // Get the bounds of the window in pixels
-  get windowSpan(): PxSpan {
-    return this._windowSpan;
-  }
-
-  // Get the bounds of the visible window as a high-precision time span
-  get visibleWindowTime(): Span<HighPrecisionTime> {
-    return this.visibleWindow.hpTimeSpan;
-  }
-
-  // Get the bounds of the visible window as a time span
-  get visibleTimeSpan(): Span<time, duration> {
-    return this.visibleWindow.timeSpan;
   }
 }

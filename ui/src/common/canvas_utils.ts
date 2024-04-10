@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {isString} from '../base/object_utils';
-import {globals} from '../frontend/globals';
+import {PanelSize} from '../frontend/panel';
 
 export function cropText(str: string, charWidth: number, rectWidth: number) {
   let displayText = '';
@@ -117,7 +117,7 @@ export function drawIncompleteSlice(
 export function drawTrackHoverTooltip(
   ctx: CanvasRenderingContext2D,
   pos: {x: number; y: number},
-  maxHeight: number,
+  size: PanelSize,
   text: string,
   text2?: string,
 ) {
@@ -154,15 +154,14 @@ export function drawTrackHoverTooltip(
   y -= 10;
 
   // Ensure the box is on screen:
-  const endPx = globals.timeline.visibleTimeScale.pxSpan.end;
-  if (x + width > endPx) {
-    x -= x + width - endPx;
+  if (x + width > size.width) {
+    x -= x + width - size.width;
   }
   if (y < 0) {
     y = 0;
   }
-  if (y + height > maxHeight) {
-    y -= y + height - maxHeight;
+  if (y + height > size.height) {
+    y -= y + height - size.height;
   }
 
   // Draw everything:

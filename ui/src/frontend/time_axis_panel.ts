@@ -14,8 +14,8 @@
 
 import m from 'mithril';
 
-import {Time, time, toISODateOnly} from '../base/time';
 import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
+import {Duration, Time, Timecode, toISODateOnly} from '../base/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
@@ -24,10 +24,10 @@ import {
   MIN_PX_PER_STEP,
   TickGenerator,
   TickType,
-  timeScaleForVisibleWindow,
 } from './gridline_helper';
 import {PanelSize} from './panel';
 import {Panel} from './panel_container';
+import {TimeScale} from '../base/time_scale';
 
 export class TimeAxisPanel implements Panel {
   readonly kind = 'panel';
@@ -58,16 +58,14 @@ export class TimeAxisPanel implements Panel {
       case TimestampFormat.UTC:
         const offsetDate = Time.toDate(
           globals.utcOffset,
-          globals.realtimeOffset,
+          Duration(globals.realtimeOffset),
         );
         const dateStr = toISODateOnly(offsetDate);
         ctx.fillText(`UTC ${dateStr}`, 6, 10);
         break;
       case TimestampFormat.TraceTz:
-        const offsetTzDate = Time.toDate(
-          globals.traceTzOffset,
-          globals.realtimeOffset,
-        );
+        const realtimeOffset = Duration(globals.realtimeOffset);
+        const offsetTzDate = Time.toDate(globals.traceTzOffset, realtimeOffset);
         const dateTzStr = toISODateOnly(offsetTzDate);
         ctx.fillText(dateTzStr, 6, 10);
         break;
@@ -79,10 +77,11 @@ export class TimeAxisPanel implements Panel {
     ctx.clip();
 
     // Draw time axis.
-    const span = globals.timeline.visibleTimeSpan;
+    const span = globals.timeline.viewport.timeInterval;
     if (size.width > TRACK_SHELL_WIDTH && span.duration > 0n) {
       const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
-      const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
+      const viewport = globals.timeline.viewport;
+      const map = new TimeScale(viewport, TRACK_SHELL_WIDTH, size.width);
 
       const tickGen = new TickGenerator(span, maxMajorTicks, offset);
       for (const {type, time} of tickGen) {
@@ -101,7 +100,7 @@ export class TimeAxisPanel implements Panel {
 
 function renderTimestamp(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  value: Duration,
   x: number,
   y: number,
   minWidth: number,
@@ -111,13 +110,19 @@ function renderTimestamp(
     case TimestampFormat.UTC:
     case TimestampFormat.TraceTz:
     case TimestampFormat.Timecode:
-      return renderTimecode(ctx, time, x, y, minWidth);
+      return renderTimecode(ctx, value, x, y, minWidth);
     case TimestampFormat.Raw:
-      return renderRawTimestamp(ctx, time.toString(), x, y, minWidth);
+      return renderRawTimestamp(ctx, value.toString(), x, y, minWidth);
     case TimestampFormat.RawLocale:
-      return renderRawTimestamp(ctx, time.toLocaleString(), x, y, minWidth);
+      return renderRawTimestamp(ctx, value.toLocaleString(), x, y, minWidth);
     case TimestampFormat.Seconds:
-      return renderRawTimestamp(ctx, Time.formatSeconds(time), x, y, minWidth);
+      return renderRawTimestamp(
+        ctx,
+        Duration.formatSeconds(value),
+        x,
+        y,
+        minWidth,
+      );
     default:
       const z: never = fmt;
       throw new Error(`Invalid timestamp ${z}`);
@@ -143,12 +148,12 @@ function renderRawTimestamp(
 // Returns the resultant width of the timecode.
 function renderTimecode(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  value: bigint,
   x: number,
   y: number,
   minWidth: number,
 ): number {
-  const timecode = Time.toTimecode(time);
+  const timecode = new Timecode(value);
   ctx.font = '11px Roboto Condensed';
 
   const {dhhmmss} = timecode;

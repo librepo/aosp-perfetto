@@ -39,6 +39,7 @@ import {
   PROCESS_SUMMARY_TRACK,
   ProcessSummaryTrack,
 } from './process_summary_track';
+import {Duration} from '../../base/time';
 
 // This plugin now manages both process "scheduling" and "summary" tracks.
 class ProcessSummaryPlugin implements Plugin {
@@ -211,8 +212,6 @@ class ProcessSummaryPlugin implements Plugin {
       const upid = it.upid;
       const pid = it.pid;
       const hasSched = Boolean(it.hasSched);
-      const schedMaxDur = it.schedMaxDur;
-      const schedEventCount = it.schedEventCount;
       const isDebuggable = Boolean(it.isDebuggable);
 
       // Group by upid if present else by utid.
@@ -232,6 +231,9 @@ class ProcessSummaryPlugin implements Plugin {
             utid,
           };
 
+          const schedMaxDur = Duration(assertExists(it.schedMaxDur));
+          const schedEventCount = assertExists(it.schedEventCount);
+
           ctx.registerTrack({
             uri,
             displayName: `${upid === null ? tid : pid} schedule`,
@@ -243,8 +245,8 @@ class ProcessSummaryPlugin implements Plugin {
               new ProcessSchedulingTrack(
                 ctx.engine,
                 config,
-                assertExists(schedMaxDur),
-                assertExists(schedEventCount),
+                schedMaxDur,
+                schedEventCount,
               ),
           });
         } else {

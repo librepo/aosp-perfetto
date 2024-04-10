@@ -27,8 +27,8 @@ beforeAll(() => {
 test('validAreaAfterUndefinedArea', () => {
   const areaId = '0';
   const latestArea: AreaById = {
-    start: Time.fromRaw(0n),
-    end: Time.fromRaw(1n),
+    start: Time(0n),
+    end: Time(1n),
     tracks: [],
     id: areaId,
   };
@@ -50,8 +50,8 @@ test('validAreaAfterUndefinedArea', () => {
 test('UndefinedAreaAfterValidArea', () => {
   const previousAreaId = '0';
   const previous: AreaById = {
-    start: Time.fromRaw(0n),
-    end: Time.fromRaw(1n),
+    start: Time(0n),
+    end: Time(1n),
     tracks: [],
     id: previousAreaId,
   };
@@ -109,8 +109,8 @@ test('UndefinedAreaAfterUndefinedArea', () => {
 test('validAreaAfterValidArea', () => {
   const previousAreaId = '0';
   const previous: AreaById = {
-    start: Time.fromRaw(0n),
-    end: Time.fromRaw(1n),
+    start: Time(0n),
+    end: Time(1n),
     tracks: [],
     id: previousAreaId,
   };
@@ -129,8 +129,8 @@ test('validAreaAfterValidArea', () => {
 
   const currentAreaId = '1';
   const current: AreaById = {
-    start: Time.fromRaw(1n),
-    end: Time.fromRaw(2n),
+    start: Time(1n),
+    end: Time(2n),
     tracks: [],
     id: currentAreaId,
   };
@@ -153,8 +153,8 @@ test('validAreaAfterValidArea', () => {
 test('sameAreaSelected', () => {
   const previousAreaId = '0';
   const previous: AreaById = {
-    start: Time.fromRaw(0n),
-    end: Time.fromRaw(1n),
+    start: Time(0n),
+    end: Time(1n),
     tracks: [],
     id: previousAreaId,
   };
@@ -173,8 +173,8 @@ test('sameAreaSelected', () => {
 
   const currentAreaId = '0';
   const current: AreaById = {
-    start: Time.fromRaw(0n),
-    end: Time.fromRaw(1n),
+    start: Time(0n),
+    end: Time(1n),
     tracks: [],
     id: currentAreaId,
   };
@@ -209,8 +209,8 @@ test('NonAreaSelectionAfterUndefinedArea', () => {
       kind: 'legacy',
       legacySelection: {
         kind: 'COUNTER',
-        leftTs: Time.fromRaw(0n),
-        rightTs: Time.fromRaw(0n),
+        leftTs: Time(0n),
+        rightTs: Time(0n),
         id: 1,
       },
     };

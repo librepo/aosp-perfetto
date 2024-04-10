@@ -35,6 +35,8 @@ import {
   TrackContent,
 } from './track_panel';
 import {canvasClip} from '../common/canvas_utils';
+import {TimeScale} from '../base/time_scale';
+import {Time} from '../base/time';
 
 interface Attrs {
   trackGroupId: string;
@@ -171,57 +173,56 @@ export class TrackGroupPanel implements Panel {
     }
   }
 
-  highlightIfTrackSelected(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    const {visibleTimeScale} = globals.timeline;
+  private highlightIfTrackSelected(
+    ctx: CanvasRenderingContext2D,
+    map: TimeScale,
+    size: PanelSize,
+  ) {
     const selection = getLegacySelection(globals.state);
     if (!selection || selection.kind !== 'AREA') return;
     const selectedArea = globals.state.areas[selection.areaId];
-    const selectedAreaDuration = selectedArea.end - selectedArea.start;
+    const selectedAreaDur = Time.diff(selectedArea.start, selectedArea.end);
     if (selectedArea.tracks.includes(this.trackGroupId)) {
       ctx.fillStyle = 'rgba(131, 152, 230, 0.3)';
       ctx.fillRect(
-        visibleTimeScale.timeToPx(selectedArea.start) + TRACK_SHELL_WIDTH,
+        map.timeToPx(selectedArea.start),
         0,
-        visibleTimeScale.durationToPx(selectedAreaDuration),
+        map.durationToPx(selectedAreaDur),
         size.height,
       );
     }
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    const {collapsed, trackFSM: track} = this.attrs;
+    const trackSize = {
+      width: size.width - TRACK_SHELL_WIDTH,
+      height: size.height,
+    };
 
+    const {collapsed, trackFSM: track} = this.attrs;
     if (!collapsed) return;
 
     ctx.save();
-    canvasClip(
-      ctx,
-      TRACK_SHELL_WIDTH,
-      0,
-      size.width - TRACK_SHELL_WIDTH,
-      size.height,
-    );
-    drawGridLines(ctx, size.width, size.height);
 
+    ctx.translate(TRACK_SHELL_WIDTH, 0);
+    canvasClip(ctx, 0, 0, trackSize.width, trackSize.height);
+
+    drawGridLines(ctx, trackSize.width, trackSize.height);
+    const map = new TimeScale(globals.timeline.viewport, 0, trackSize.width);
     if (track) {
-      ctx.save();
-      ctx.translate(TRACK_SHELL_WIDTH, 0);
-      const trackSize = {...size, width: size.width - TRACK_SHELL_WIDTH};
       if (!track.getError()) {
-        track.update();
-        track.track.render(ctx, trackSize);
+        track.update(trackSize);
+        track.render(ctx, trackSize, map);
       }
-      ctx.restore();
     }
 
-    this.highlightIfTrackSelected(ctx, size);
+    this.highlightIfTrackSelected(ctx, map, trackSize);
 
-    const {visibleTimeScale} = globals.timeline;
     // Draw vertical line when hovering on the notes panel.
-    renderHoveredNoteVertical(ctx, visibleTimeScale, size);
-    renderHoveredCursorVertical(ctx, visibleTimeScale, size);
-    renderWakeupVertical(ctx, visibleTimeScale, size);
-    renderNoteVerticals(ctx, visibleTimeScale, size);
+    renderHoveredNoteVertical(ctx, map, trackSize);
+    renderHoveredCursorVertical(ctx, map, trackSize);
+    renderWakeupVertical(ctx, map, trackSize);
+    renderNoteVerticals(ctx, map, trackSize);
 
     ctx.restore();
   }

@@ -14,7 +14,7 @@
 
 import {BigintMath} from '../base/bigint_math';
 import {assertTrue} from '../base/logging';
-import {duration, time, Time} from '../base/time';
+import {Duration, Time} from '../base/time';
 
 export const BUCKETS_PER_PIXEL = 2;
 
@@ -55,36 +55,37 @@ export const BUCKETS_PER_PIXEL = 2;
 // non-normal window at a higher resolution. Normalization is used to
 // avoid re-fetching data on tiny zooms/moves/resizes.
 export class CacheKey {
-  readonly start: time;
-  readonly end: time;
-  readonly bucketSize: duration;
+  readonly start: Time;
+  readonly end: Time;
+  readonly bucketSize: Duration;
   readonly windowSizePx: number;
 
-  static create(startNs: time, endNs: time, windowSizePx: number): CacheKey {
-    const bucketNs =
-      (endNs - startNs) / BigInt(Math.round(windowSizePx * BUCKETS_PER_PIXEL));
-    return new CacheKey(startNs, endNs, bucketNs, windowSizePx);
+  static create(start: Time, end: Time, windowSizePx: number): CacheKey {
+    const bucketSize =
+      Time.diff(start, end) /
+      BigInt(Math.round(windowSizePx * BUCKETS_PER_PIXEL));
+    return new CacheKey(start, end, Duration(bucketSize), windowSizePx);
   }
 
   private constructor(
-    startNs: time,
-    endNs: time,
-    bucketNs: duration,
+    startNs: Time,
+    endNs: Time,
+    bucketSize: Duration,
     windowSizePx: number,
   ) {
     this.start = startNs;
     this.end = endNs;
-    this.bucketSize = bucketNs;
+    this.bucketSize = bucketSize;
     this.windowSizePx = windowSizePx;
   }
 
   static zero(): CacheKey {
-    return new CacheKey(Time.ZERO, Time.ZERO, 0n, 100);
+    return new CacheKey(Time.ZERO, Time.ZERO, Duration.ZERO, 100);
   }
 
-  get normalizedBucketNs(): bigint {
+  get normalizedBucketSize(): Duration {
     // Round bucketNs down to the nearest smaller power of 2 (minimum 1):
-    return BigintMath.max(1n, BigintMath.bitFloor(this.bucketSize));
+    return Duration(BigintMath.max(1n, BigintMath.bitFloor(this.bucketSize)));
   }
 
   get normalizedWindowSizePx(): number {
@@ -93,11 +94,13 @@ export class CacheKey {
 
   normalize(): CacheKey {
     const windowSizePx = this.normalizedWindowSizePx;
-    const bucketNs = this.normalizedBucketNs;
-    const windowNs = BigInt(windowSizePx * BUCKETS_PER_PIXEL) * bucketNs;
-    const startNs = Time.quantFloor(this.start, windowNs);
-    const endNs = Time.quantCeil(this.end, windowNs);
-    return new CacheKey(startNs, endNs, bucketNs, windowSizePx);
+    const bucketSize = this.normalizedBucketSize;
+    const windowSize = Duration(
+      BigInt(windowSizePx * BUCKETS_PER_PIXEL) * bucketSize,
+    );
+    const startNs = Time.quantFloor(this.start, windowSize);
+    const endNs = Time.quantCeil(this.end, windowSize);
+    return new CacheKey(startNs, endNs, bucketSize, windowSizePx);
   }
 
   isNormalized(): boolean {
@@ -108,7 +111,7 @@ export class CacheKey {
     let r = true;
     r = r && other.start <= this.start;
     r = r && other.end >= this.end;
-    r = r && other.normalizedBucketNs === this.normalizedBucketNs;
+    r = r && other.normalizedBucketSize === this.normalizedBucketSize;
     r = r && other.normalizedWindowSizePx === this.normalizedWindowSizePx;
     return r;
   }

@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {duration, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {Store} from '../base/store';
 import {assertUnreachable} from '../base/logging';
 import {GenericSliceDetailsTabConfigBase} from './generic_slice_details_types';
@@ -51,8 +51,8 @@ export interface SliceSelection {
 
 export interface CounterSelection {
   kind: 'COUNTER';
-  leftTs: time;
-  rightTs: time;
+  leftTs: Time;
+  rightTs: Time;
   id: number;
 }
 
@@ -60,7 +60,7 @@ export interface HeapProfileSelection {
   kind: 'HEAP_PROFILE';
   id: number;
   upid: number;
-  ts: time;
+  ts: Time;
   type: ProfileType;
 }
 
@@ -68,8 +68,8 @@ export interface PerfSamplesSelection {
   kind: 'PERF_SAMPLES';
   id: number;
   upid: number;
-  leftTs: time;
-  rightTs: time;
+  leftTs: Time;
+  rightTs: Time;
   type: ProfileType;
 }
 
@@ -77,7 +77,7 @@ export interface CpuProfileSampleSelection {
   kind: 'CPU_PROFILE_SAMPLE';
   id: number;
   utid: number;
-  ts: time;
+  ts: Time;
 }
 
 export interface ChromeSliceSelection {
@@ -101,8 +101,8 @@ export interface GenericSliceSelection {
   kind: 'GENERIC_SLICE';
   id: number;
   sqlTableName: string;
-  start: time;
-  duration: duration;
+  start: Time;
+  duration: Duration;
   // NOTE: this config can be expanded for multiple details panel types.
   detailsPanelConfig: {kind: string; config: GenericSliceDetailsTabConfigBase};
 }
@@ -137,8 +137,8 @@ export interface SingleSelection {
 export interface NewAreaSelection {
   kind: 'area';
   trackKey: string;
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
 }
 
 export interface UnionSelection {

@@ -26,16 +26,13 @@ import {Button} from '../widgets/button';
 import {BottomTab, NewBottomTabArgs} from './bottom_tab';
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
-import {
-  getMaxMajorTicks,
-  TickGenerator,
-  TickType,
-  timeScaleForVisibleWindow,
-} from './gridline_helper';
+import {getMaxMajorTicks, TickGenerator, TickType} from './gridline_helper';
 import {PanelSize} from './panel';
 import {Panel} from './panel_container';
 import {isTraceLoaded} from './sidebar';
 import {Timestamp} from './widgets/timestamp';
+import {TimeScale} from '../base/time_scale';
+import {canvasClip} from '../common/canvas_utils';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -58,6 +55,7 @@ export class NotesPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  private map?: TimeScale;
 
   hoveredX: null | number = null;
 
@@ -138,22 +136,26 @@ export class NotesPanel implements Panel {
     ctx.fillStyle = '#999';
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(TRACK_SHELL_WIDTH, 0, size.width - TRACK_SHELL_WIDTH, size.height);
-    ctx.clip();
+    const trackSize = {
+      width: size.width - TRACK_SHELL_WIDTH,
+      height: size.height,
+    };
 
-    const span = globals.timeline.visibleTimeSpan;
-    const {visibleTimeScale} = globals.timeline;
-    if (size.width > TRACK_SHELL_WIDTH && span.duration > 0n) {
-      const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
-      const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
+    ctx.save();
+    ctx.translate(TRACK_SHELL_WIDTH, 0);
+    canvasClip(ctx, 0, 0, trackSize.width, trackSize.height);
+    const map = new TimeScale(globals.timeline.viewport, 0, trackSize.width);
+    this.map = map;
+
+    const span = globals.timeline.viewport.timeInterval;
+    if (trackSize.width > 0 && span.duration > 0n) {
+      const maxMajorTicks = getMaxMajorTicks(trackSize.width);
       const offset = globals.timestampOffset();
       const tickGen = new TickGenerator(span, maxMajorTicks, offset);
       for (const {type, time} of tickGen) {
         const px = Math.floor(map.timeToPx(time));
         if (type === TickType.MAJOR) {
-          ctx.fillRect(px, 0, 1, size.height);
+          ctx.fillRect(px, 0, 1, trackSize.height);
         }
       }
     }
@@ -182,8 +184,8 @@ export class NotesPanel implements Panel {
         selection !== null &&
         ((selection.kind === 'NOTE' && selection.id === note.id) ||
           (selection.kind === 'AREA' && selection.noteId === note.id));
-      const x = visibleTimeScale.timeToPx(timestamp);
-      const left = Math.floor(x + TRACK_SHELL_WIDTH);
+      const x = map.timeToPx(timestamp);
+      const left = Math.floor(x);
 
       // Draw flag or marker.
       if (note.noteType === 'AREA') {
@@ -191,12 +193,12 @@ export class NotesPanel implements Panel {
         this.drawAreaMarker(
           ctx,
           left,
-          Math.floor(visibleTimeScale.timeToPx(area.end) + TRACK_SHELL_WIDTH),
+          Math.floor(map.timeToPx(area.end)),
           note.color,
           isSelected,
         );
       } else {
-        this.drawFlag(ctx, left, size.height, note.color, isSelected);
+        this.drawFlag(ctx, left, trackSize.height, note.color, isSelected);
       }
 
       if (note.text) {
@@ -206,12 +208,12 @@ export class NotesPanel implements Panel {
         ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
         ctx.fillRect(
           left + FLAG_WIDTH + 2,
-          size.height + 2,
+          trackSize.height + 2,
           measured.width + 2,
           -12,
         );
         ctx.fillStyle = '#3c4b5d';
-        ctx.fillText(summary, left + FLAG_WIDTH + 3, size.height + 1);
+        ctx.fillText(summary, left + FLAG_WIDTH + 3, trackSize.height + 1);
       }
     }
 
@@ -223,12 +225,12 @@ export class NotesPanel implements Panel {
 
     // View preview note flag when hovering on notes panel.
     if (!aNoteIsHovered && this.hoveredX !== null) {
-      const timestamp = visibleTimeScale.pxToHpTime(this.hoveredX).toTime();
+      const timestamp = map.pxToHpTime(this.hoveredX).round();
       if (span.contains(timestamp)) {
         globals.dispatch(Actions.setHoveredNoteTimestamp({ts: timestamp}));
-        const x = visibleTimeScale.timeToPx(timestamp);
-        const left = Math.floor(x + TRACK_SHELL_WIDTH);
-        this.drawFlag(ctx, left, size.height, '#aaa', /* fill */ true);
+        const x = map.timeToPx(timestamp);
+        const left = Math.floor(x);
+        this.drawFlag(ctx, left, trackSize.height, '#aaa', /* fill */ true);
       }
     }
 
@@ -301,8 +303,9 @@ export class NotesPanel implements Panel {
 
   private onClick(x: number, _: number) {
     if (x < 0) return;
-    const {visibleTimeScale} = globals.timeline;
-    const timestamp = visibleTimeScale.pxToHpTime(x).toTime();
+    if (!this.map) return;
+
+    const timestamp = this.map.pxToHpTime(x).round();
     for (const note of Object.values(globals.state.notes)) {
       if (this.hoveredX !== null && this.mouseOverNote(this.hoveredX, note)) {
         if (note.noteType === 'AREA') {
@@ -320,14 +323,14 @@ export class NotesPanel implements Panel {
   }
 
   private mouseOverNote(x: number, note: AreaNote | Note): boolean {
-    const timeScale = globals.timeline.visibleTimeScale;
-    const noteX = timeScale.timeToPx(getStartTimestamp(note));
+    if (!this.map) return false;
+    const noteX = this.map.timeToPx(getStartTimestamp(note));
     if (note.noteType === 'AREA') {
       const noteArea = globals.state.areas[note.areaId];
       return (
         (noteX <= x && x < noteX + AREA_TRIANGLE_WIDTH) ||
-        (timeScale.timeToPx(noteArea.end) > x &&
-          x > timeScale.timeToPx(noteArea.end) - AREA_TRIANGLE_WIDTH)
+        (this.map.timeToPx(noteArea.end) > x &&
+          x > this.map.timeToPx(noteArea.end) - AREA_TRIANGLE_WIDTH)
       );
     } else {
       const width = FLAG_WIDTH;

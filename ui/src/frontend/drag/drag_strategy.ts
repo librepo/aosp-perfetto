@@ -11,13 +11,11 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import {
-  HighPrecisionTime,
-  HighPrecisionTimeSpan,
-} from '../../common/high_precision_time';
+import {PreciseTime} from '../../base/precise_time';
+import {PreciseTimeInterval} from '../precise_time_interval';
 import {raf} from '../../core/raf_scheduler';
 import {globals} from '../globals';
-import {TimeScale} from '../time_scale';
+import {TimeScale} from '../../base/time_scale';
 
 export abstract class DragStrategy {
   constructor(protected map: TimeScale) {}
@@ -26,9 +24,9 @@ export abstract class DragStrategy {
 
   abstract onDragStart(x: number): void;
 
-  protected updateGlobals(tStart: HighPrecisionTime, tEnd: HighPrecisionTime) {
-    const vizTime = new HighPrecisionTimeSpan(tStart, tEnd);
-    globals.timeline.updateVisibleTime(vizTime);
+  protected updateGlobals(tStart: PreciseTime, tEnd: PreciseTime) {
+    const viewport = PreciseTimeInterval.fromEndpoints(tStart, tEnd);
+    globals.timeline.setViewport(viewport);
     raf.scheduleRedraw();
   }
 }

@@ -17,7 +17,7 @@ import {v4 as uuidv4} from 'uuid';
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {search, searchEq, searchSegment} from '../../base/binary_search';
 import {assertExists, assertTrue} from '../../base/logging';
-import {Duration, duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {getLegacySelection} from '../../common/state';
@@ -44,6 +44,8 @@ import {
   Track,
 } from '../../public';
 import {LONG, NUM, STR_NULL} from '../../trace_processor/query_result';
+import {TimeInterval} from '../../base/time_interval';
+import {TimeScale} from '../../base/time_scale';
 
 export const CPU_SLICE_TRACK_KIND = 'CpuSliceTrack';
 
@@ -70,12 +72,13 @@ class CpuSliceTrack implements Track {
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
 
   private uuid = uuidv4();
-  private cachedBucketSize = BIMath.INT64_MAX;
-  private maxDur: duration = 0n;
+  private cachedBucketSize = Duration.MAX;
+  private maxDur = Duration.ZERO;
   private lastRowId = -1;
   private engine: EngineProxy;
   private cpu: number;
   private trackKey: string;
+  private map?: TimeScale;
 
   constructor(engine: EngineProxy, trackKey: string, cpu: number) {
     this.engine = engine;
@@ -117,7 +120,7 @@ class CpuSliceTrack implements Track {
     this.lastRowId = queryLastSlice.firstRow({lastSliceId: NUM}).lastSliceId;
 
     const row = queryRes.firstRow({maxDur: LONG, rowCount: NUM});
-    this.maxDur = row.maxDur;
+    this.maxDur = Duration(row.maxDur);
     const rowCount = row.rowCount;
     const bucketSize = calcCachedBucketSize(rowCount);
     if (bucketSize === undefined) {
@@ -141,14 +144,14 @@ class CpuSliceTrack implements Track {
     this.cachedBucketSize = bucketSize;
   }
 
-  async onUpdate() {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: PanelSize) {
+    await this.fetcher.requestDataForCurrentViewport(size.width);
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     assertTrue(BIMath.popcount(resolution) === 1, `${resolution} not pow of 2`);
 
@@ -255,9 +258,8 @@ class CpuSliceTrack implements Track {
     return TRACK_HEIGHT;
   }
 
-  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  render(ctx: CanvasRenderingContext2D, size: PanelSize, map: TimeScale): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
-    const {visibleTimeScale} = globals.timeline;
     const data = this.fetcher.data;
 
     if (data === undefined) return; // Can't possibly draw anything.
@@ -269,27 +271,33 @@ class CpuSliceTrack implements Track {
       this.getHeight(),
       0,
       size.width,
-      visibleTimeScale.timeToPx(data.start),
-      visibleTimeScale.timeToPx(data.end),
+      map.timeToPx(data.start),
+      map.timeToPx(data.end),
     );
 
-    this.renderSlices(ctx, data);
+    this.renderSlices(ctx, data, size, map);
   }
 
-  renderSlices(ctx: CanvasRenderingContext2D, data: Data): void {
-    const {visibleTimeScale, visibleTimeSpan, visibleWindowTime} =
-      globals.timeline;
+  renderSlices(
+    ctx: CanvasRenderingContext2D,
+    data: Data,
+    size: PanelSize,
+    map: TimeScale,
+  ): void {
+    const {viewport} = globals.timeline;
+    this.map = map;
     assertTrue(data.starts.length === data.ends.length);
     assertTrue(data.starts.length === data.utids.length);
 
-    const visWindowEndPx = visibleTimeScale.hpTimeToPx(visibleWindowTime.end);
+    const visWindowEndPx = map.hpTimeToPx(viewport.end);
 
     ctx.textAlign = 'center';
     ctx.font = '12px Roboto Condensed';
     const charWidth = ctx.measureText('dbpqaouk').width / 8;
 
-    const startTime = visibleTimeSpan.start;
-    const endTime = visibleTimeSpan.end;
+    const viewportTimeSpan = viewport.timeInterval;
+    const startTime = viewportTimeSpan.start;
+    const endTime = viewportTimeSpan.end;
 
     const rawStartIdx = data.ends.findIndex((end) => end >= startTime);
     const startIdx = rawStartIdx === -1 ? 0 : rawStartIdx;
@@ -298,8 +306,8 @@ class CpuSliceTrack implements Track {
     const endIdx = rawEndIdx === -1 ? data.starts.length : rawEndIdx;
 
     for (let i = startIdx; i < endIdx; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      let tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      let tEnd = Time(data.ends[i]);
       const utid = data.utids[i];
 
       // If the last slice is incomplete, it should end with the end of the
@@ -311,8 +319,8 @@ class CpuSliceTrack implements Track {
       ) {
         tEnd = endTime;
       }
-      const rectStart = visibleTimeScale.timeToPx(tStart);
-      const rectEnd = visibleTimeScale.timeToPx(tEnd);
+      const rectStart = map.timeToPx(tStart);
+      const rectEnd = map.timeToPx(tEnd);
       const rectWidth = Math.max(1, rectEnd - rectStart);
 
       const threadInfo = globals.threads.get(utid);
@@ -398,12 +406,12 @@ class CpuSliceTrack implements Track {
     if (selection !== null && selection.kind === 'SLICE') {
       const [startIndex, endIndex] = searchEq(data.ids, selection.id);
       if (startIndex !== endIndex) {
-        const tStart = Time.fromRaw(data.starts[startIndex]);
-        const tEnd = Time.fromRaw(data.ends[startIndex]);
+        const tStart = Time(data.starts[startIndex]);
+        const tEnd = Time(data.ends[startIndex]);
         const utid = data.utids[startIndex];
         const color = colorForThread(globals.threads.get(utid));
-        const rectStart = visibleTimeScale.timeToPx(tStart);
-        const rectEnd = visibleTimeScale.timeToPx(tEnd);
+        const rectStart = map.timeToPx(tStart);
+        const rectEnd = map.timeToPx(tEnd);
         const rectWidth = Math.max(1, rectEnd - rectStart);
 
         // Draw a rectangle around the slice that is currently selected.
@@ -414,7 +422,7 @@ class CpuSliceTrack implements Track {
         ctx.closePath();
         // Draw arrow from wakeup time of current slice.
         if (details.wakeupTs) {
-          const wakeupPos = visibleTimeScale.timeToPx(details.wakeupTs);
+          const wakeupPos = map.timeToPx(details.wakeupTs);
           const latencyWidth = rectStart - wakeupPos;
           drawDoubleHeadedArrow(
             ctx,
@@ -424,7 +432,7 @@ class CpuSliceTrack implements Track {
             latencyWidth >= 20,
           );
           // Latency time with a white semi-transparent background.
-          const latency = tStart - details.wakeupTs;
+          const latency = Time.diff(details.wakeupTs, tStart);
           const displayText = Duration.humanise(latency);
           const measured = ctx.measureText(displayText);
           if (latencyWidth >= measured.width + 2) {
@@ -448,9 +456,7 @@ class CpuSliceTrack implements Track {
 
       // Draw diamond if the track being drawn is the cpu of the waker.
       if (this.cpu === details.wakerCpu && details.wakeupTs) {
-        const wakeupPos = Math.floor(
-          visibleTimeScale.timeToPx(details.wakeupTs),
-        );
+        const wakeupPos = Math.floor(map.timeToPx(details.wakeupTs));
         ctx.beginPath();
         ctx.moveTo(wakeupPos, MARGIN_TOP + RECT_HEIGHT / 2 + 8);
         ctx.fillStyle = 'black';
@@ -463,7 +469,6 @@ class CpuSliceTrack implements Track {
     }
 
     const hoveredThread = globals.threads.get(this.utidHoveredInThisTrack);
-    const maxHeight = this.getHeight();
     if (hoveredThread !== undefined && this.mousePos !== undefined) {
       const tidText = `T: ${hoveredThread.threadName}
       [${hoveredThread.tid}]`;
@@ -471,9 +476,9 @@ class CpuSliceTrack implements Track {
       if (hoveredThread.pid) {
         const pidText = `P: ${hoveredThread.procName}
         [${hoveredThread.pid}]`;
-        drawTrackHoverTooltip(ctx, this.mousePos, maxHeight, pidText, tidText);
+        drawTrackHoverTooltip(ctx, this.mousePos, size, pidText, tidText);
       } else {
-        drawTrackHoverTooltip(ctx, this.mousePos, maxHeight, tidText);
+        drawTrackHoverTooltip(ctx, this.mousePos, size, tidText);
       }
     }
   }
@@ -482,20 +487,21 @@ class CpuSliceTrack implements Track {
     const data = this.fetcher.data;
     this.mousePos = pos;
     if (data === undefined) return;
-    const {visibleTimeScale} = globals.timeline;
+    if (!this.map) return;
     if (pos.y < MARGIN_TOP || pos.y > MARGIN_TOP + RECT_HEIGHT) {
       this.utidHoveredInThisTrack = -1;
       globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
       return;
     }
-    const t = visibleTimeScale.pxToHpTime(pos.x);
+    const mouseTime = this.map.pxToHpTime(pos.x);
     let hoveredUtid = -1;
 
     for (let i = 0; i < data.starts.length; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      const tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      const tEnd = Time(data.ends[i]);
+      const sliceSpan = TimeInterval.fromEndpoints(tStart, tEnd);
       const utid = data.utids[i];
-      if (t.gte(tStart) && t.lt(tEnd)) {
+      if (sliceSpan.contains(mouseTime.floor())) {
         hoveredUtid = utid;
         break;
       }
@@ -515,12 +521,12 @@ class CpuSliceTrack implements Track {
     this.mousePos = undefined;
   }
 
-  onMouseClick({x}: {x: number}) {
+  onMouseClick({x}: {x: number}): boolean {
     const data = this.fetcher.data;
     if (data === undefined) return false;
-    const {visibleTimeScale} = globals.timeline;
-    const time = visibleTimeScale.pxToHpTime(x);
-    const index = search(data.starts, time.toTime());
+    if (!this.map) return false;
+    const time = this.map.pxToHpTime(x);
+    const index = search(data.starts, time.floor());
     const id = index === -1 ? undefined : data.ids[index];
     // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
     if (!id || this.utidHoveredInThisTrack === -1) return false;

@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {BigintMath} from '../base/bigint_math';
-import {Duration, duration} from '../base/time';
+import {Duration} from '../base/time';
 import {globals} from '../frontend/globals';
 
 // We choose 100000 as the table size to cache as this is roughly the point
@@ -24,13 +24,13 @@ const MIN_TABLE_SIZE_TO_CACHE = 100000;
 // provided whether a TrackController subclass should cache its quantized
 // data. Returns the bucket size (in ns) if caching should happen and
 // undefined otherwise.
-export function calcCachedBucketSize(numRows: number): duration | undefined {
+export function calcCachedBucketSize(numRows: number): Duration | undefined {
   // Ensure that we're not caching when the table size isn't even that big.
   if (numRows < MIN_TABLE_SIZE_TO_CACHE) {
     return undefined;
   }
 
-  const traceDuration = globals.stateTraceTimeTP().duration;
+  const traceDuration = globals.traceTimeInterval().duration;
 
   // For large traces, going through the raw table in the most zoomed-out
   // states can be very expensive as this can involve going through O(millions
@@ -88,5 +88,5 @@ export function calcCachedBucketSize(numRows: number): duration | undefined {
   // divide by.
   const cachedBucketSize = outermostBucketSize / bucketSubIntervals;
 
-  return cachedBucketSize;
+  return Duration(cachedBucketSize);
 }

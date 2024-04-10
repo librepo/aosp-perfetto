@@ -14,9 +14,9 @@
 
 import m from 'mithril';
 
-import {duration, Span, Time, time} from '../base/time';
 import {colorForCpu} from '../core/colorizer';
 import {timestampFormat, TimestampFormat} from '../core/timestamp_format';
+import {Duration, Timecode} from '../base/time';
 
 import {
   OVERVIEW_TIMELINE_NON_VISIBLE_COLOR,
@@ -36,7 +36,8 @@ import {
 } from './gridline_helper';
 import {PanelSize} from './panel';
 import {Panel} from './panel_container';
-import {PxSpan, TimeScale} from './time_scale';
+import {TimeScale} from '../base/time_scale';
+import {PreciseTimeInterval} from './precise_time_interval';
 
 export class OverviewTimelinePanel implements Panel {
   private static HANDLE_SIZE_PX = 5;
@@ -44,54 +45,53 @@ export class OverviewTimelinePanel implements Panel {
   readonly selectable = false;
   readonly trackKey = undefined;
 
-  private width = 0;
+  // private width = 0;
   private gesture?: DragGestureHandler;
   private timeScale?: TimeScale;
-  private traceTime?: Span<time, duration>;
+  // private traceTime?: TimeInterval;
   private dragStrategy?: DragStrategy;
-  private readonly boundOnMouseMove = this.onMouseMove.bind(this);
 
   constructor(readonly key: string) {}
 
   // Must explicitly type now; arguments types are no longer auto-inferred.
   // https://github.com/Microsoft/TypeScript/issues/1373
-  onupdate({dom}: m.CVnodeDOM) {
-    this.width = dom.getBoundingClientRect().width;
-    this.traceTime = globals.stateTraceTimeTP();
-    const traceTime = globals.stateTraceTime();
-    if (this.width > TRACK_SHELL_WIDTH) {
-      const pxSpan = new PxSpan(TRACK_SHELL_WIDTH, this.width);
-      this.timeScale = TimeScale.fromHPTimeSpan(traceTime, pxSpan);
-      if (this.gesture === undefined) {
-        this.gesture = new DragGestureHandler(
-          dom as HTMLElement,
-          this.onDrag.bind(this),
-          this.onDragStart.bind(this),
-          this.onDragEnd.bind(this),
-        );
-      }
-    } else {
-      this.timeScale = undefined;
-    }
+  onupdate(_: m.CVnodeDOM) {
+    // this.width = dom.getBoundingClientRect().width;
+    // this.traceTime = globals.traceTimeInterval();
+    // if (this.width > TRACK_SHELL_WIDTH) {
+    //   const window = PreciseTimeInterval.fromTime(
+    //     this.traceTime.start,
+    //     this.traceTime.end,
+    //   );
+    //   this.timeScale = new TimeScale(window, ...globals.timeline.windowSpan);
+    //   if (this.gesture === undefined) {
+    //     this.gesture = new DragGestureHandler(
+    //         dom as HTMLElement,
+    //         this.onDrag.bind(this),
+    //         this.onDragStart.bind(this),
+    //         this.onDragEnd.bind(this));
+    //   }
+    // } else {
+    //   this.timeScale = undefined;
+    // }
   }
 
   oncreate(vnode: m.CVnodeDOM) {
     this.onupdate(vnode);
-    (vnode.dom as HTMLElement).addEventListener(
-      'mousemove',
-      this.boundOnMouseMove,
+
+    this.gesture = new DragGestureHandler(
+      vnode.dom as HTMLElement,
+      this.onDrag.bind(this),
+      this.onDragStart.bind(this),
+      this.onDragEnd.bind(this),
     );
   }
 
-  onremove({dom}: m.CVnodeDOM) {
+  onremove(_: m.CVnodeDOM) {
     if (this.gesture) {
       this.gesture.dispose();
       this.gesture = undefined;
     }
-    (dom as HTMLElement).removeEventListener(
-      'mousemove',
-      this.boundOnMouseMove,
-    );
   }
 
   render(): m.Children {
@@ -99,28 +99,35 @@ export class OverviewTimelinePanel implements Panel {
       oncreate: (vnode) => this.oncreate(vnode),
       onupdate: (vnode) => this.onupdate(vnode),
       onremove: (vnode) => this.onremove(vnode),
+      onmousemove: (e: MouseEvent) => this.onMouseMove(e),
     });
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    if (this.width === undefined) return;
-    if (this.traceTime === undefined) return;
-    if (this.timeScale === undefined) return;
+    const {start, end} = globals.state.traceTime;
+    const window = PreciseTimeInterval.fromIntegerEndpoints(start, end);
+    const timeScale = new TimeScale(window, TRACK_SHELL_WIDTH, size.width);
+    this.timeScale = timeScale;
+
     const headerHeight = 20;
     const tracksHeight = size.height - headerHeight;
 
-    if (size.width > TRACK_SHELL_WIDTH && this.traceTime.duration > 0n) {
-      const maxMajorTicks = getMaxMajorTicks(this.width - TRACK_SHELL_WIDTH);
+    if (size.width > TRACK_SHELL_WIDTH && window.duration > 0) {
+      const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
       const offset = globals.timestampOffset();
-      const tickGen = new TickGenerator(this.traceTime, maxMajorTicks, offset);
+      const tickGen = new TickGenerator(
+        window.timeInterval,
+        maxMajorTicks,
+        offset,
+      );
 
       // Draw time labels
       ctx.font = '10px Roboto Condensed';
       ctx.fillStyle = '#999';
       for (const {type, time} of tickGen) {
-        const xPos = Math.floor(this.timeScale.timeToPx(time));
+        const xPos = Math.floor(timeScale.timeToPx(time));
         if (xPos <= 0) continue;
-        if (xPos > this.width) break;
+        if (xPos > size.width) break;
         if (type === TickType.MAJOR) {
           ctx.fillRect(xPos - 1, 0, 1, headerHeight - 5);
           const domainTime = globals.toDomainTime(time);
@@ -141,8 +148,8 @@ export class OverviewTimelinePanel implements Panel {
       for (const key of globals.overviewStore.keys()) {
         const loads = globals.overviewStore.get(key)!;
         for (let i = 0; i < loads.length; i++) {
-          const xStart = Math.floor(this.timeScale.timeToPx(loads[i].start));
-          const xEnd = Math.ceil(this.timeScale.timeToPx(loads[i].end));
+          const xStart = Math.floor(timeScale.timeToPx(loads[i].start));
+          const xEnd = Math.ceil(timeScale.timeToPx(loads[i].end));
           const yOff = Math.floor(headerHeight + y * trackHeight);
           const lightness = Math.ceil((1 - loads[i].load * 0.7) * 100);
           const color = colorForCpu(y).setHSL({s: 50, l: lightness});
@@ -155,12 +162,11 @@ export class OverviewTimelinePanel implements Panel {
 
     // Draw bottom border.
     ctx.fillStyle = '#dadada';
-    ctx.fillRect(0, size.height - 1, this.width, 1);
+    ctx.fillRect(0, size.height - 1, size.width, 1);
 
     // Draw semi-opaque rects that occlude the non-visible time range.
-    const [vizStartPx, vizEndPx] = OverviewTimelinePanel.extractBounds(
-      this.timeScale,
-    );
+    const [vizStartPx, vizEndPx] =
+      OverviewTimelinePanel.viewportBoundsPx(timeScale);
 
     ctx.fillStyle = OVERVIEW_TIMELINE_NON_VISIBLE_COLOR;
     ctx.fillRect(
@@ -169,7 +175,7 @@ export class OverviewTimelinePanel implements Panel {
       vizStartPx - TRACK_SHELL_WIDTH,
       tracksHeight,
     );
-    ctx.fillRect(vizEndPx, headerHeight, this.width - vizEndPx, tracksHeight);
+    ctx.fillRect(vizEndPx, headerHeight, size.width - vizEndPx, tracksHeight);
 
     // Draw brushes.
     ctx.fillStyle = '#999';
@@ -202,7 +208,7 @@ export class OverviewTimelinePanel implements Panel {
 
   private chooseCursor(x: number) {
     if (this.timeScale === undefined) return 'default';
-    const [startBound, endBound] = OverviewTimelinePanel.extractBounds(
+    const [startBound, endBound] = OverviewTimelinePanel.viewportBoundsPx(
       this.timeScale,
     );
     if (
@@ -226,7 +232,7 @@ export class OverviewTimelinePanel implements Panel {
 
   onDragStart(x: number) {
     if (this.timeScale === undefined) return;
-    const pixelBounds = OverviewTimelinePanel.extractBounds(this.timeScale);
+    const pixelBounds = OverviewTimelinePanel.viewportBoundsPx(this.timeScale);
     if (
       OverviewTimelinePanel.inBorderRange(x, pixelBounds[0]) ||
       OverviewTimelinePanel.inBorderRange(x, pixelBounds[1])
@@ -244,11 +250,11 @@ export class OverviewTimelinePanel implements Panel {
     this.dragStrategy = undefined;
   }
 
-  private static extractBounds(timeScale: TimeScale): [number, number] {
-    const vizTime = globals.timeline.visibleWindowTime;
+  private static viewportBoundsPx(timeScale: TimeScale): [number, number] {
+    const viewport = globals.timeline.viewport;
     return [
-      Math.floor(timeScale.hpTimeToPx(vizTime.start)),
-      Math.ceil(timeScale.hpTimeToPx(vizTime.end)),
+      Math.floor(timeScale.hpTimeToPx(viewport.start)),
+      Math.ceil(timeScale.hpTimeToPx(viewport.end)),
     ];
   }
 
@@ -260,7 +266,7 @@ export class OverviewTimelinePanel implements Panel {
 // Print a timestamp in the configured time format
 function renderTimestamp(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  value: Duration,
   x: number,
   y: number,
   minWidth: number,
@@ -270,16 +276,16 @@ function renderTimestamp(
     case TimestampFormat.UTC:
     case TimestampFormat.TraceTz:
     case TimestampFormat.Timecode:
-      renderTimecode(ctx, time, x, y, minWidth);
+      renderTimecode(ctx, value, x, y, minWidth);
       break;
     case TimestampFormat.Raw:
-      ctx.fillText(time.toString(), x, y, minWidth);
+      ctx.fillText(value.toString(), x, y, minWidth);
       break;
     case TimestampFormat.RawLocale:
-      ctx.fillText(time.toLocaleString(), x, y, minWidth);
+      ctx.fillText(value.toLocaleString(), x, y, minWidth);
       break;
     case TimestampFormat.Seconds:
-      ctx.fillText(Time.formatSeconds(time), x, y, minWidth);
+      ctx.fillText(Duration.formatSeconds(value), x, y, minWidth);
       break;
     default:
       const z: never = fmt;
@@ -292,12 +298,12 @@ function renderTimestamp(
 // mmm uuu nnn
 function renderTimecode(
   ctx: CanvasRenderingContext2D,
-  time: time,
+  value: Duration,
   x: number,
   y: number,
   minWidth: number,
 ): void {
-  const timecode = Time.toTimecode(time);
+  const timecode = new Timecode(value);
   const {dhhmmss} = timecode;
   ctx.fillText(dhhmmss, x, y, minWidth);
 }

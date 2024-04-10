@@ -13,8 +13,9 @@
 // limitations under the License.
 
 import {Disposable} from '../base/disposable';
-import {duration, Time, time, TimeSpan} from '../base/time';
 export {Store} from '../base/store';
+import {Duration, Time} from '../base/time';
+import {TimeInterval} from '../base/time_interval';
 import {raf} from '../core/raf_scheduler';
 import {globals} from '../frontend/globals';
 
@@ -29,9 +30,9 @@ export {
 } from '../trace_processor/query_result';
 
 type FetchTimeline<Data> = (
-  start: time,
-  end: time,
-  resolution: duration,
+  start: Time,
+  end: Time,
+  resolution: Duration,
 ) => Promise<Data>;
 
 // This helper provides the logic to call |doFetch()| only when more
@@ -44,27 +45,35 @@ export class TimelineFetcher<Data> implements Disposable {
 
   // Timespan and resolution of the latest *request*. data_ may cover
   // a different time window.
-  private latestTimespan: TimeSpan;
-  private latestResolution: duration;
+  private latestTimespan: TimeInterval;
+  private latestResolution: Duration;
 
   constructor(doFetch: FetchTimeline<Data>) {
     this.doFetch = doFetch;
-    this.latestTimespan = TimeSpan.ZERO;
-    this.latestResolution = 0n;
+    this.latestTimespan = TimeInterval.EMPTY;
+    this.latestResolution = Duration.ZERO;
   }
 
-  async requestDataForCurrentTime(): Promise<void> {
-    const currentTimeSpan = globals.timeline.visibleTimeSpan;
-    const currentResolution = globals.getCurResolution();
+  /**
+   * Maybe load new data given the current viewport and track width.
+   *
+   * @param trackWidth The width of the track area, used to work out resolution.
+   */
+  async requestDataForCurrentViewport(trackWidth: number): Promise<void> {
+    const currentTimeSpan = globals.timeline.viewport.timeInterval;
+    const currentResolution = globals.getCurResolution(trackWidth);
     await this.requestData(currentTimeSpan, currentResolution);
   }
 
-  async requestData(timespan: TimeSpan, resolution: duration): Promise<void> {
+  async requestData(
+    timespan: TimeInterval,
+    resolution: Duration,
+  ): Promise<void> {
     if (this.shouldLoadNewData(timespan, resolution)) {
       // Over request data, one page worth to the left and right.
       const start = Time.sub(timespan.start, timespan.duration);
       const end = Time.add(timespan.end, timespan.duration);
-      this.latestTimespan = new TimeSpan(start, end);
+      this.latestTimespan = TimeInterval.fromEndpoints(start, end);
       this.latestResolution = resolution;
       await this.loadData();
     }
@@ -78,7 +87,10 @@ export class TimelineFetcher<Data> implements Disposable {
     this.data_ = undefined;
   }
 
-  private shouldLoadNewData(timespan: TimeSpan, resolution: duration): boolean {
+  private shouldLoadNewData(
+    timespan: TimeInterval,
+    resolution: Duration,
+  ): boolean {
     if (this.data_ === undefined) {
       return true;
     }

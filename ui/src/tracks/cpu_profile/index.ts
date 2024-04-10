@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {searchSegment} from '../../base/binary_search';
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {getLegacySelection} from '../../common/state';
 import {Actions} from '../../common/actions';
 import {colorForSample} from '../../core/colorizer';
@@ -22,7 +22,7 @@ import {TimelineFetcher} from '../../common/track_helper';
 import {CpuProfileDetailsPanel} from '../../frontend/cpu_profile_panel';
 import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
-import {TimeScale} from '../../frontend/time_scale';
+import {TimeScale} from '../../base/time_scale';
 import {
   EngineProxy,
   Plugin,
@@ -53,24 +53,25 @@ interface Data extends TrackData {
 class CpuProfileTrack implements Track {
   private centerY = this.getHeight() / 2 + BAR_HEIGHT;
   private markerWidth = (this.getHeight() - MARGIN_TOP - BAR_HEIGHT) / 2;
-  private hoveredTs: time | undefined = undefined;
+  private hoveredTs: Time | undefined = undefined;
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
   private engine: EngineProxy;
   private utid: number;
+  private map?: TimeScale;
 
   constructor(engine: EngineProxy, utid: number) {
     this.engine = engine;
     this.utid = utid;
   }
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: PanelSize): Promise<void> {
+    await this.fetcher.requestDataForCurrentViewport(size.width);
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     const query = `select
         id,
@@ -110,14 +111,14 @@ class CpuProfileTrack implements Track {
     return MARGIN_TOP + RECT_HEIGHT - 1;
   }
 
-  render(ctx: CanvasRenderingContext2D, _size: PanelSize): void {
-    const {visibleTimeScale: timeScale} = globals.timeline;
+  render(ctx: CanvasRenderingContext2D, _: PanelSize, map: TimeScale): void {
     const data = this.fetcher.data;
+    this.map = map;
 
     if (data === undefined) return;
 
     for (let i = 0; i < data.tsStarts.length; i++) {
-      const centerX = Time.fromRaw(data.tsStarts[i]);
+      const centerX = Time(data.tsStarts[i]);
       const selection = getLegacySelection(globals.state);
       const isHovered = this.hoveredTs === centerX;
       const isSelected =
@@ -127,7 +128,7 @@ class CpuProfileTrack implements Track {
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
         ctx,
-        timeScale.timeToPx(centerX),
+        map.timeToPx(centerX),
         this.centerY,
         isHovered,
         strokeWidth,
@@ -154,10 +155,10 @@ class CpuProfileTrack implements Track {
 
       // If there are multiple CPU samples in the cluster, draw a line.
       if (clusterStartIndex !== clusterEndIndex) {
-        const startX = Time.fromRaw(data.tsStarts[clusterStartIndex]);
-        const endX = Time.fromRaw(data.tsStarts[clusterEndIndex]);
-        const leftPx = timeScale.timeToPx(startX) - this.markerWidth;
-        const rightPx = timeScale.timeToPx(endX) + this.markerWidth;
+        const startX = Time(data.tsStarts[clusterStartIndex]);
+        const endX = Time(data.tsStarts[clusterEndIndex]);
+        const leftPx = map.timeToPx(startX) - this.markerWidth;
+        const rightPx = map.timeToPx(endX) + this.markerWidth;
         const width = rightPx - leftPx;
         ctx.fillStyle = colorForSample(callsiteId, false);
         ctx.fillRect(leftPx, MARGIN_TOP, width, BAR_HEIGHT);
@@ -194,31 +195,30 @@ class CpuProfileTrack implements Track {
   onMouseMove({x, y}: {x: number; y: number}) {
     const data = this.fetcher.data;
     if (data === undefined) return;
-    const {visibleTimeScale: timeScale} = globals.timeline;
-    const time = timeScale.pxToHpTime(x);
-    const [left, right] = searchSegment(data.tsStarts, time.toTime());
-    const index = this.findTimestampIndex(left, timeScale, data, x, y, right);
-    this.hoveredTs =
-      index === -1 ? undefined : Time.fromRaw(data.tsStarts[index]);
+    if (!this.map) return;
+    const time = this.map.pxToHpTime(x);
+    const [left, right] = searchSegment(data.tsStarts, time.round());
+    const index = this.findTimestampIndex(left, this.map, data, x, y, right);
+    this.hoveredTs = index === -1 ? undefined : Time(data.tsStarts[index]);
   }
 
   onMouseOut() {
     this.hoveredTs = undefined;
   }
 
-  onMouseClick({x, y}: {x: number; y: number}) {
+  onMouseClick({x, y}: {x: number; y: number}): boolean {
     const data = this.fetcher.data;
     if (data === undefined) return false;
-    const {visibleTimeScale: timeScale} = globals.timeline;
+    if (!this.map) return false;
 
-    const time = timeScale.pxToHpTime(x);
-    const [left, right] = searchSegment(data.tsStarts, time.toTime());
+    const time = this.map.pxToHpTime(x);
+    const [left, right] = searchSegment(data.tsStarts, time.round());
 
-    const index = this.findTimestampIndex(left, timeScale, data, x, y, right);
+    const index = this.findTimestampIndex(left, this.map, data, x, y, right);
 
     if (index !== -1) {
       const id = data.ids[index];
-      const ts = Time.fromRaw(data.tsStarts[index]);
+      const ts = Time(data.tsStarts[index]);
 
       globals.makeSelection(
         Actions.selectCpuProfileSample({id, utid: this.utid, ts}),
@@ -231,7 +231,7 @@ class CpuProfileTrack implements Track {
   // If the markers overlap the rightmost one will be selected.
   findTimestampIndex(
     left: number,
-    timeScale: TimeScale,
+    map: TimeScale,
     data: Data,
     x: number,
     y: number,
@@ -239,15 +239,15 @@ class CpuProfileTrack implements Track {
   ): number {
     let index = -1;
     if (left !== -1) {
-      const start = Time.fromRaw(data.tsStarts[left]);
-      const centerX = timeScale.timeToPx(start);
+      const start = Time(data.tsStarts[left]);
+      const centerX = map.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = left;
       }
     }
     if (right !== -1) {
-      const start = Time.fromRaw(data.tsStarts[right]);
-      const centerX = timeScale.timeToPx(start);
+      const start = Time(data.tsStarts[right]);
+      const centerX = map.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = right;
       }

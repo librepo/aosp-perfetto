@@ -115,7 +115,6 @@ export function createEmptyState(): State {
       visibleState: {
         ...defaultTraceTime,
         lastUpdate: 0,
-        resolution: 0n,
       },
     },
 

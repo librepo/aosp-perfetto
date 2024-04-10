@@ -14,8 +14,8 @@
 
 import m from 'mithril';
 
-import {duration, Span, time, Time, TimeSpan} from '../base/time';
 import {timestampFormat, TimestampFormat} from '../core/timestamp_format';
+import {Duration, Time, Timecode} from '../base/time';
 
 import {
   BACKGROUND_COLOR,
@@ -23,16 +23,14 @@ import {
   TRACK_SHELL_WIDTH,
 } from './css_constants';
 import {globals} from './globals';
-import {
-  getMaxMajorTicks,
-  TickGenerator,
-  TickType,
-  timeScaleForVisibleWindow,
-} from './gridline_helper';
+import {getMaxMajorTicks, TickGenerator, TickType} from './gridline_helper';
 import {PanelSize} from './panel';
 import {Panel} from './panel_container';
 import {renderDuration} from './widgets/duration';
 import {getLegacySelection} from '../common/state';
+import {TimeInterval} from '../base/time_interval';
+import {TimeScale} from '../base/time_scale';
+import {canvasClip} from '../common/canvas_utils';
 
 export interface BBox {
   x: number;
@@ -152,22 +150,25 @@ export class TimeSelectionPanel implements Panel {
     ctx.fillStyle = '#999';
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
 
+    const trackSize = {
+      width: size.width - TRACK_SHELL_WIDTH,
+      height: size.height,
+    };
+
     ctx.save();
-    ctx.beginPath();
-    ctx.rect(TRACK_SHELL_WIDTH, 0, size.width - TRACK_SHELL_WIDTH, size.height);
-    ctx.clip();
+    ctx.translate(TRACK_SHELL_WIDTH, 0);
+    canvasClip(ctx, 0, 0, trackSize.width, trackSize.height);
+    const map = new TimeScale(globals.timeline.viewport, 0, trackSize.width);
 
-    const span = globals.timeline.visibleTimeSpan;
-    if (size.width > TRACK_SHELL_WIDTH && span.duration > 0n) {
-      const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
-      const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
-
+    const span = globals.timeline.viewport.timeInterval;
+    if (trackSize.width > 0 && span.duration > 0n) {
+      const maxMajorTicks = getMaxMajorTicks(trackSize.width);
       const offset = globals.timestampOffset();
       const tickGen = new TickGenerator(span, maxMajorTicks, offset);
       for (const {type, time} of tickGen) {
         const px = Math.floor(map.timeToPx(time));
         if (type === TickType.MAJOR) {
-          ctx.fillRect(px, 0, 1, size.height);
+          ctx.fillRect(px, 0, 1, trackSize.height);
         }
       }
     }
@@ -177,16 +178,26 @@ export class TimeSelectionPanel implements Panel {
     if (localArea !== undefined) {
       const start = Time.min(localArea.start, localArea.end);
       const end = Time.max(localArea.start, localArea.end);
-      this.renderSpan(ctx, size, new TimeSpan(start, end));
+      this.renderSpan(
+        ctx,
+        trackSize,
+        map,
+        TimeInterval.fromEndpoints(start, end),
+      );
     } else if (selection !== null && selection.kind === 'AREA') {
       const selectedArea = globals.state.areas[selection.areaId];
       const start = Time.min(selectedArea.start, selectedArea.end);
       const end = Time.max(selectedArea.start, selectedArea.end);
-      this.renderSpan(ctx, size, new TimeSpan(start, end));
+      this.renderSpan(
+        ctx,
+        trackSize,
+        map,
+        TimeInterval.fromEndpoints(start, end),
+      );
     }
 
     if (globals.state.hoverCursorTimestamp !== -1n) {
-      this.renderHover(ctx, size, globals.state.hoverCursorTimestamp);
+      this.renderHover(ctx, trackSize, map, globals.state.hoverCursorTimestamp);
     }
 
     for (const note of Object.values(globals.state.notes)) {
@@ -199,7 +210,8 @@ export class TimeSelectionPanel implements Panel {
         this.renderSpan(
           ctx,
           size,
-          new TimeSpan(selectedArea.start, selectedArea.end),
+          map,
+          TimeInterval.fromEndpoints(selectedArea.start, selectedArea.end),
         );
       }
     }
@@ -207,9 +219,13 @@ export class TimeSelectionPanel implements Panel {
     ctx.restore();
   }
 
-  renderHover(ctx: CanvasRenderingContext2D, size: PanelSize, ts: time) {
-    const {visibleTimeScale} = globals.timeline;
-    const xPos = TRACK_SHELL_WIDTH + Math.floor(visibleTimeScale.timeToPx(ts));
+  renderHover(
+    ctx: CanvasRenderingContext2D,
+    size: PanelSize,
+    map: TimeScale,
+    ts: Time,
+  ) {
+    const xPos = Math.floor(map.timeToPx(ts));
     const domainTime = globals.toDomainTime(ts);
     const label = stringifyTimestamp(domainTime);
     drawIBar(ctx, xPos, this.bounds(size), label);
@@ -218,16 +234,16 @@ export class TimeSelectionPanel implements Panel {
   renderSpan(
     ctx: CanvasRenderingContext2D,
     size: PanelSize,
-    span: Span<time, duration>,
+    map: TimeScale,
+    span: TimeInterval,
   ) {
-    const {visibleTimeScale} = globals.timeline;
-    const xLeft = visibleTimeScale.timeToPx(span.start);
-    const xRight = visibleTimeScale.timeToPx(span.end);
+    const xLeft = map.timeToPx(span.start);
+    const xRight = map.timeToPx(span.end);
     const label = renderDuration(span.duration);
     drawHBar(
       ctx,
       {
-        x: TRACK_SHELL_WIDTH + xLeft,
+        x: xLeft,
         y: 0,
         width: xRight - xLeft,
         height: size.height,
@@ -239,28 +255,28 @@ export class TimeSelectionPanel implements Panel {
 
   private bounds(size: PanelSize): BBox {
     return {
-      x: TRACK_SHELL_WIDTH,
+      x: 0,
       y: 0,
-      width: size.width - TRACK_SHELL_WIDTH,
+      width: size.width,
       height: size.height,
     };
   }
 }
 
-function stringifyTimestamp(time: time): string {
+function stringifyTimestamp(value: Duration): string {
   const fmt = timestampFormat();
   switch (fmt) {
     case TimestampFormat.UTC:
     case TimestampFormat.TraceTz:
     case TimestampFormat.Timecode:
       const THIN_SPACE = '\u2009';
-      return Time.toTimecode(time).toString(THIN_SPACE);
+      return new Timecode(value).toString(THIN_SPACE);
     case TimestampFormat.Raw:
-      return time.toString();
+      return value.toString();
     case TimestampFormat.RawLocale:
-      return time.toLocaleString();
+      return value.toLocaleString();
     case TimestampFormat.Seconds:
-      return Time.formatSeconds(time);
+      return Duration.formatSeconds(value);
     default:
       const z: never = fmt;
       throw new Error(`Invalid timestamp ${z}`);

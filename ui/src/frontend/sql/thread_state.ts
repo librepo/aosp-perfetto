@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, TimeSpan} from '../../base/time';
+import {Duration} from '../../base/time';
 import {EngineProxy} from '../../public';
 import {
   LONG,
@@ -25,18 +25,19 @@ import {
 import {TreeNode} from '../../widgets/tree';
 import {Utid} from '../sql_types';
 import {DurationWidget} from '../widgets/duration';
+import {TimeInterval} from '../../base/time_interval';
 
 // An individual node of the thread state breakdown tree.
 class Node {
   parent?: Node;
   children: Map<string, Node>;
-  dur: duration;
+  dur: Duration;
   startsCollapsed: boolean = true;
 
   constructor(parent?: Node) {
     this.parent = parent;
     this.children = new Map();
-    this.dur = 0n;
+    this.dur = Duration.ZERO;
   }
 
   getOrCreateChild(name: string) {
@@ -48,10 +49,10 @@ class Node {
     return child;
   }
 
-  addDuration(dur: duration) {
+  addDuration(dur: Duration) {
     let node: Node | undefined = this;
     while (node !== undefined) {
-      node.dur += dur;
+      node.dur = Duration.add(node.dur, dur);
       node = node.parent;
     }
   }
@@ -68,7 +69,7 @@ export interface BreakdownByThreadState {
 // interval.
 export async function breakDownIntervalByThreadState(
   engine: EngineProxy,
-  range: TimeSpan,
+  range: TimeInterval,
   utid: Utid,
 ): Promise<BreakdownByThreadState> {
   // TODO(altimin): this probably should share some code with pivot tables when
@@ -109,21 +110,21 @@ export async function breakDownIntervalByThreadState(
     if (it.blockedFunction !== null) {
       currentNode = currentNode.getOrCreateChild(`${it.blockedFunction}`);
     }
-    currentNode.addDuration(it.dur);
+    currentNode.addDuration(Duration(it.dur));
   }
   return {
     root,
   };
 }
 
-function renderChildren(node: Node, totalDur: duration): m.Child[] {
+function renderChildren(node: Node, totalDur: Duration): m.Child[] {
   const res = Array.from(node.children.entries()).map(([name, child]) =>
     renderNode(child, name, totalDur),
   );
   return res;
 }
 
-function renderNode(node: Node, name: string, totalDur: duration): m.Child {
+function renderNode(node: Node, name: string, totalDur: Duration): m.Child {
   const durPercent = (100 * Number(node.dur)) / Number(totalDur);
   return m(
     TreeNode,
@@ -140,7 +141,7 @@ function renderNode(node: Node, name: string, totalDur: duration): m.Child {
 }
 
 interface BreakdownByThreadStateTreeNodeAttrs {
-  dur: duration;
+  dur: Duration;
   data: BreakdownByThreadState;
 }
 

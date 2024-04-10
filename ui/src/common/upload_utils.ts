@@ -19,7 +19,7 @@ export const BUCKET_NAME = 'perfetto-ui-data';
 import {v4 as uuidv4} from 'uuid';
 import {State} from './state';
 import {defer} from '../base/deferred';
-import {Time} from '../base/time';
+import {Duration, Timecode} from '../base/time';
 
 export class TraceGcsUploader {
   state: 'UPLOADING' | 'UPLOADED' | 'ERROR' = 'UPLOADING';
@@ -69,7 +69,7 @@ export class TraceGcsUploader {
     const elapsed = (performance.now() - this.startTime) / 1000;
     const rate = this.uploadedSize / elapsed;
     const etaSecs = Math.round((this.totalSize - this.uploadedSize) / rate);
-    str += ' - ETA: ' + Time.toTimecode(Time.fromSeconds(etaSecs)).dhhmmss;
+    str += ' - ETA: ' + new Timecode(Duration.fromSeconds(etaSecs)).dhhmmss;
     return str;
   }
 

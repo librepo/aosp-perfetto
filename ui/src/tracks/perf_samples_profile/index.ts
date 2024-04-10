@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {searchSegment} from '../../base/binary_search';
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {ProfileType, getLegacySelection} from '../../common/state';
 import {TrackData} from '../../common/track_data';
@@ -22,7 +22,7 @@ import {FLAMEGRAPH_HOVERED_COLOR} from '../../frontend/flamegraph';
 import {FlamegraphDetailsPanel} from '../../frontend/flamegraph_panel';
 import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
-import {TimeScale} from '../../frontend/time_scale';
+import {TimeScale} from '../../base/time_scale';
 import {
   EngineProxy,
   Plugin,
@@ -48,18 +48,19 @@ const RECT_HEIGHT = 30.5;
 class PerfSamplesProfileTrack implements Track {
   private centerY = this.getHeight() / 2;
   private markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
-  private hoveredTs: time | undefined = undefined;
+  private hoveredTs: Time | undefined = undefined;
   private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
   private upid: number;
   private engine: EngineProxy;
+  private map?: TimeScale;
 
   constructor(engine: EngineProxy, upid: number) {
     this.upid = upid;
     this.engine = engine;
   }
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: PanelSize): Promise<void> {
+    await this.fetcher.requestDataForCurrentViewport(size.width);
   }
 
   async onDestroy(): Promise<void> {
@@ -67,9 +68,9 @@ class PerfSamplesProfileTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     if (this.upid === undefined) {
       return {
@@ -106,14 +107,14 @@ class PerfSamplesProfileTrack implements Track {
     return MARGIN_TOP + RECT_HEIGHT - 1;
   }
 
-  render(ctx: CanvasRenderingContext2D, _size: PanelSize): void {
-    const {visibleTimeScale} = globals.timeline;
+  render(ctx: CanvasRenderingContext2D, _: PanelSize, map: TimeScale): void {
     const data = this.fetcher.data;
+    this.map = map;
 
     if (data === undefined) return;
 
     for (let i = 0; i < data.tsStarts.length; i++) {
-      const centerX = Time.fromRaw(data.tsStarts[i]);
+      const centerX = Time(data.tsStarts[i]);
       const selection = getLegacySelection(globals.state);
       const isHovered = this.hoveredTs === centerX;
       const isSelected =
@@ -124,7 +125,7 @@ class PerfSamplesProfileTrack implements Track {
       const strokeWidth = isSelected ? 3 : 0;
       this.drawMarker(
         ctx,
-        visibleTimeScale.timeToPx(centerX),
+        map.timeToPx(centerX),
         this.centerY,
         isHovered,
         strokeWidth,
@@ -158,44 +159,29 @@ class PerfSamplesProfileTrack implements Track {
   onMouseMove({x, y}: {x: number; y: number}) {
     const data = this.fetcher.data;
     if (data === undefined) return;
-    const {visibleTimeScale} = globals.timeline;
-    const time = visibleTimeScale.pxToHpTime(x);
-    const [left, right] = searchSegment(data.tsStarts, time.toTime());
-    const index = this.findTimestampIndex(
-      left,
-      visibleTimeScale,
-      data,
-      x,
-      y,
-      right,
-    );
-    this.hoveredTs =
-      index === -1 ? undefined : Time.fromRaw(data.tsStarts[index]);
+    if (!this.map) return;
+    const time = this.map.pxToHpTime(x);
+    const [left, right] = searchSegment(data.tsStarts, time.round());
+    const index = this.findTimestampIndex(left, this.map, data, x, y, right);
+    this.hoveredTs = index === -1 ? undefined : Time(data.tsStarts[index]);
   }
 
   onMouseOut() {
     this.hoveredTs = undefined;
   }
 
-  onMouseClick({x, y}: {x: number; y: number}) {
+  onMouseClick({x, y}: {x: number; y: number}): boolean {
     const data = this.fetcher.data;
     if (data === undefined) return false;
-    const {visibleTimeScale} = globals.timeline;
+    if (!this.map) return false;
 
-    const time = visibleTimeScale.pxToHpTime(x);
-    const [left, right] = searchSegment(data.tsStarts, time.toTime());
+    const time = this.map.pxToHpTime(x);
+    const [left, right] = searchSegment(data.tsStarts, time.round());
 
-    const index = this.findTimestampIndex(
-      left,
-      visibleTimeScale,
-      data,
-      x,
-      y,
-      right,
-    );
+    const index = this.findTimestampIndex(left, this.map, data, x, y, right);
 
     if (index !== -1) {
-      const ts = Time.fromRaw(data.tsStarts[index]);
+      const ts = Time(data.tsStarts[index]);
       globals.makeSelection(
         Actions.selectPerfSamples({
           id: index,
@@ -221,14 +207,14 @@ class PerfSamplesProfileTrack implements Track {
   ): number {
     let index = -1;
     if (left !== -1) {
-      const start = Time.fromRaw(data.tsStarts[left]);
+      const start = Time(data.tsStarts[left]);
       const centerX = timeScale.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = left;
       }
     }
     if (right !== -1) {
-      const start = Time.fromRaw(data.tsStarts[right]);
+      const start = Time(data.tsStarts[right]);
       const centerX = timeScale.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = right;

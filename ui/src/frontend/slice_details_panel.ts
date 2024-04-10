@@ -29,6 +29,7 @@ import {scrollToTrackAndTs} from './scroll_helper';
 import {SlicePanel} from './slice_panel';
 import {DurationWidget} from './widgets/duration';
 import {Timestamp} from './widgets/timestamp';
+import {Time} from '../base/time';
 
 const MIN_NORMAL_SCHED_PRIORITY = 100;
 
@@ -104,7 +105,7 @@ export class SliceDetailsPanel extends SlicePanel {
       return null;
     }
 
-    const latency = sliceInfo.ts - sliceInfo.wakeupTs;
+    const latency = Time.diff(sliceInfo.wakeupTs, sliceInfo.ts);
     return m(
       '.slice-details-latency-text',
       m('', `Scheduling latency: `, m(DurationWidget, {dur: latency})),

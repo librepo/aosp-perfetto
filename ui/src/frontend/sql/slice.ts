@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {BigintMath} from '../../base/bigint_math';
 import {Icons} from '../../base/semantic_icons';
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {EngineProxy} from '../../trace_processor/engine';
 import {
@@ -29,7 +29,7 @@ import {
 } from '../../trace_processor/query_result';
 import {Anchor} from '../../widgets/anchor';
 import {globals} from '../globals';
-import {focusHorizontalRange, verticalScrollToTrack} from '../scroll_helper';
+import {verticalScrollToTrack} from '../scroll_helper';
 import {
   asArgSetId,
   asSliceSqlId,
@@ -53,16 +53,16 @@ import {Arg, getArgs} from './args';
 export interface SliceDetails {
   id: SliceSqlId;
   name: string;
-  ts: time;
+  ts: Time;
   absTime?: string;
-  dur: duration;
+  dur: Duration;
   parentId?: SliceSqlId;
   trackId: number;
   depth: number;
   thread?: ThreadInfo;
   process?: ProcessInfo;
-  threadTs?: time;
-  threadDur?: duration;
+  threadTs?: Time;
+  threadDur?: Duration;
   category?: string;
   args?: Arg[];
 }
@@ -168,15 +168,15 @@ export async function getSliceFromConstraints(
     result.push({
       id: asSliceSqlId(it.id),
       name: it.name,
-      ts: Time.fromRaw(it.ts),
-      dur: it.dur,
+      ts: Time(it.ts),
+      dur: Duration(it.dur),
       trackId: it.trackId,
       depth: it.depth,
       parentId: asSliceSqlId(it.parentId ?? undefined),
       thread,
       process,
-      threadDur: it.threadDur ?? undefined,
-      threadTs: exists(it.threadTs) ? Time.fromRaw(it.threadTs) : undefined,
+      threadDur: it.threadDur === null ? undefined : Duration(it.threadDur),
+      threadTs: exists(it.threadTs) ? Time(it.threadTs) : undefined,
       category: it.category ?? undefined,
       args: await getArgs(engine, asArgSetId(it.argSetId)),
       absTime: it.absTime ?? undefined,
@@ -204,8 +204,8 @@ export async function getSlice(
 interface SliceRefAttrs {
   readonly id: SliceSqlId;
   readonly name: string;
-  readonly ts: time;
-  readonly dur: duration;
+  readonly ts: Time;
+  readonly dur: Duration;
   readonly sqlTrackId: number;
 
   // Whether clicking on the reference should change the current tab
@@ -228,9 +228,9 @@ export class SliceRef implements m.ClassComponent<SliceRefAttrs> {
           verticalScrollToTrack(trackKey, true);
           // Clamp duration to 1 - i.e. for instant events
           const dur = BigintMath.max(1n, vnode.attrs.dur);
-          focusHorizontalRange(
+          globals.timeline.focusViewportOnSpan(
             vnode.attrs.ts,
-            Time.fromRaw(vnode.attrs.ts + dur),
+            Time(vnode.attrs.ts + dur),
           );
 
           globals.setLegacySelection(

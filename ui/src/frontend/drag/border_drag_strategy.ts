@@ -11,7 +11,7 @@
 // WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 // See the License for the specific language governing permissions and
 // limitations under the License.
-import {TimeScale} from '../time_scale';
+import {TimeScale} from '../../base/time_scale';
 import {DragStrategy} from './drag_strategy';
 
 export class BorderDragStrategy extends DragStrategy {
@@ -22,12 +22,14 @@ export class BorderDragStrategy extends DragStrategy {
   }
 
   onDrag(x: number) {
-    let tStart = this.map.pxToHpTime(this.moveStart ? x : this.pixelBounds[0]);
-    let tEnd = this.map.pxToHpTime(!this.moveStart ? x : this.pixelBounds[1]);
-    if (tStart.gt(tEnd)) {
+    let startPx = this.moveStart ? x : this.pixelBounds[0];
+    let endPx = !this.moveStart ? x : this.pixelBounds[1];
+    if (startPx > endPx) {
       this.moveStart = !this.moveStart;
-      [tEnd, tStart] = [tStart, tEnd];
+      [endPx, startPx] = [startPx, endPx];
     }
+    const tStart = this.map.pxToHpTime(startPx);
+    const tEnd = this.map.pxToHpTime(endPx);
     super.updateGlobals(tStart, tEnd);
     this.pixelBounds = [this.map.hpTimeToPx(tStart), this.map.hpTimeToPx(tEnd)];
   }

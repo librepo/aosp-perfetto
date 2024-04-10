@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Brand} from '../../../base/brand';
-import {Time} from '../../../base/time';
+import {Duration, Time} from '../../../base/time';
 import {exists} from '../../../base/utils';
 import {raf} from '../../../core/raf_scheduler';
 import {EngineProxy} from '../../../public';
@@ -703,7 +703,7 @@ function renderValue(
         );
       } else {
         rhs = m(TimestampWidget, {
-          ts: Time.fromRaw(ts),
+          ts: Time(ts),
         });
       }
       return m(TreeNode, {
@@ -718,7 +718,7 @@ function renderValue(
         right:
           typeof dur === 'bigint' &&
           m(DurationWidget, {
-            dur,
+            dur: Duration(dur),
           }),
       });
     }
@@ -730,7 +730,7 @@ function renderValue(
         right:
           typeof dur === 'bigint' &&
           m(DurationWidget, {
-            dur,
+            dur: Duration(dur),
           }),
       });
     }

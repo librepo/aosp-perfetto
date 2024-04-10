@@ -17,7 +17,7 @@ import {v4 as uuidv4} from 'uuid';
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {searchEq, searchRange} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
-import {duration, time, Time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
@@ -30,6 +30,7 @@ import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
 import {EngineProxy, Track} from '../../public';
 import {LONG, NUM, QueryResult} from '../../trace_processor/query_result';
+import {TimeScale} from '../../base/time_scale';
 
 export const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
 
@@ -65,11 +66,12 @@ export class ProcessSchedulingTrack implements Track {
   private engine: EngineProxy;
   private uuid = uuidv4();
   private config: Config;
+  private map?: TimeScale;
 
   constructor(
     engine: EngineProxy,
     config: Config,
-    maxDur: duration,
+    maxDur: Duration,
     eventCount: number,
   ) {
     this.engine = engine;
@@ -115,8 +117,8 @@ export class ProcessSchedulingTrack implements Track {
     this.cachedBucketSize = bucketSize;
   }
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: PanelSize): Promise<void> {
+    await this.fetcher.requestDataForCurrentViewport(size.width);
   }
 
   async onDestroy(): Promise<void> {
@@ -124,9 +126,9 @@ export class ProcessSchedulingTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     assertTrue(this.config.upid !== null);
 
@@ -157,9 +159,9 @@ export class ProcessSchedulingTrack implements Track {
     });
 
     for (let row = 0; it.valid(); it.next(), row++) {
-      const startQ = Time.fromRaw(it.tsq);
-      const start = Time.fromRaw(it.ts);
-      const dur = it.dur;
+      const startQ = Time(it.tsq);
+      const start = Time(it.ts);
+      const dur = Duration(it.dur);
       const end = Time.add(start, dur);
       const minEnd = Time.add(startQ, resolution);
       const endQ = Time.max(Time.quant(end, resolution), minEnd);
@@ -174,9 +176,9 @@ export class ProcessSchedulingTrack implements Track {
   }
 
   private queryData(
-    start: time,
-    end: time,
-    bucketSize: duration,
+    start: Time,
+    end: Time,
+    bucketSize: Duration,
   ): Promise<QueryResult> {
     const isCached = this.cachedBucketSize <= bucketSize;
     const tsq = isCached
@@ -219,10 +221,11 @@ export class ProcessSchedulingTrack implements Track {
     return TRACK_HEIGHT;
   }
 
-  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  render(ctx: CanvasRenderingContext2D, size: PanelSize, map: TimeScale): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
-    const {visibleTimeScale, visibleTimeSpan} = globals.timeline;
+    const {viewport} = globals.timeline;
     const data = this.fetcher.data;
+    this.map = map;
 
     if (data === undefined) return; // Can't possibly draw anything.
 
@@ -233,8 +236,8 @@ export class ProcessSchedulingTrack implements Track {
       this.getHeight(),
       0,
       size.width,
-      visibleTimeScale.timeToPx(data.start),
-      visibleTimeScale.timeToPx(data.end),
+      map.timeToPx(data.start),
+      map.timeToPx(data.end),
     );
 
     assertTrue(data.starts.length === data.ends.length);
@@ -243,17 +246,17 @@ export class ProcessSchedulingTrack implements Track {
     const cpuTrackHeight = Math.floor(RECT_HEIGHT / data.maxCpu);
 
     for (let i = 0; i < data.ends.length; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      const tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      const tEnd = Time(data.ends[i]);
 
       // Cull slices that lie completely outside the visible window
-      if (!visibleTimeSpan.intersects(tStart, tEnd)) continue;
+      if (!viewport.overlaps(tStart, tEnd)) continue;
 
       const utid = data.utids[i];
       const cpu = data.cpus[i];
 
-      const rectStart = visibleTimeScale.timeToPx(tStart);
-      const rectEnd = visibleTimeScale.timeToPx(tEnd);
+      const rectStart = map.timeToPx(tStart);
+      const rectEnd = map.timeToPx(tEnd);
       const rectWidth = rectEnd - rectStart;
       if (rectWidth < 0.3) continue;
 
@@ -281,15 +284,14 @@ export class ProcessSchedulingTrack implements Track {
     }
 
     const hoveredThread = globals.threads.get(this.utidHoveredInThisTrack);
-    const height = this.getHeight();
     if (hoveredThread !== undefined && this.mousePos !== undefined) {
       const tidText = `T: ${hoveredThread.threadName} [${hoveredThread.tid}]`;
       // eslint-disable-next-line @typescript-eslint/strict-boolean-expressions
       if (hoveredThread.pid) {
         const pidText = `P: ${hoveredThread.procName} [${hoveredThread.pid}]`;
-        drawTrackHoverTooltip(ctx, this.mousePos, height, pidText, tidText);
+        drawTrackHoverTooltip(ctx, this.mousePos, size, pidText, tidText);
       } else {
-        drawTrackHoverTooltip(ctx, this.mousePos, height, tidText);
+        drawTrackHoverTooltip(ctx, this.mousePos, size, tidText);
       }
     }
   }
@@ -298,6 +300,7 @@ export class ProcessSchedulingTrack implements Track {
     const data = this.fetcher.data;
     this.mousePos = pos;
     if (data === undefined) return;
+    if (!this.map) return;
     if (pos.y < MARGIN_TOP || pos.y > MARGIN_TOP + RECT_HEIGHT) {
       this.utidHoveredInThisTrack = -1;
       globals.dispatch(Actions.setHoveredUtidAndPid({utid: -1, pid: -1}));
@@ -306,8 +309,7 @@ export class ProcessSchedulingTrack implements Track {
 
     const cpuTrackHeight = Math.floor(RECT_HEIGHT / data.maxCpu);
     const cpu = Math.floor((pos.y - MARGIN_TOP) / (cpuTrackHeight + 1));
-    const {visibleTimeScale} = globals.timeline;
-    const t = visibleTimeScale.pxToHpTime(pos.x).toTime('floor');
+    const t = this.map.pxToHpTime(pos.x).floor();
 
     const [i, j] = searchRange(data.starts, t, searchEq(data.cpus, cpu));
     if (i === j || i >= data.starts.length || t > data.ends[i]) {

@@ -12,11 +12,12 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
+import {TimeInterval} from '../base/time_interval';
+import {TimeScale} from '../base/time_scale';
 import {Actions} from '../common/actions';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
 import {getColorForSlice} from '../core/colorizer';
-import {HighPrecisionTime} from '../common/high_precision_time';
 import {TrackData} from '../common/track_data';
 import {TimelineFetcher} from '../common/track_helper';
 import {SliceRect, Track} from '../public';
@@ -58,6 +59,8 @@ export interface SliceData extends TrackData {
 // |BaseSliceTrack| instead.
 export abstract class SliceTrackLEGACY implements Track {
   private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
+  private map?: TimeScale;
+  private size?: PanelSize;
 
   constructor(
     private maxDepth: number,
@@ -66,8 +69,8 @@ export abstract class SliceTrackLEGACY implements Track {
     private namespace?: string,
   ) {}
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: PanelSize): Promise<void> {
+    await this.fetcher.requestDataForCurrentViewport(size.width);
   }
 
   async onDestroy(): Promise<void> {
@@ -75,9 +78,9 @@ export abstract class SliceTrackLEGACY implements Track {
   }
 
   abstract onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<SliceData>;
 
   protected namespaceTable(tableName: string = this.tableName): string {
@@ -95,12 +98,15 @@ export abstract class SliceTrackLEGACY implements Track {
     return '12px Roboto Condensed';
   }
 
-  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  render(ctx: CanvasRenderingContext2D, size: PanelSize, map: TimeScale): void {
     // TODO: fonts and colors should come from the CSS and not hardcoded here.
     const data = this.fetcher.data;
+    this.map = map;
+    this.size = size;
+
     if (data === undefined) return; // Can't possibly draw anything.
 
-    const {visibleTimeSpan, visibleTimeScale} = globals.timeline;
+    const {viewport} = globals.timeline;
 
     // If the cached trace slices don't fully cover the visible time range,
     // show a gray rectangle with a "Loading..." label.
@@ -109,8 +115,8 @@ export abstract class SliceTrackLEGACY implements Track {
       this.getHeight(),
       0,
       size.width,
-      visibleTimeScale.timeToPx(data.start),
-      visibleTimeScale.timeToPx(data.end),
+      map.timeToPx(data.start),
+      map.timeToPx(data.end),
     );
 
     ctx.textAlign = 'center';
@@ -123,8 +129,8 @@ export abstract class SliceTrackLEGACY implements Track {
     let drawRectOnSelected = () => {};
 
     for (let i = 0; i < data.starts.length; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      let tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      let tEnd = Time(data.ends[i]);
       const depth = data.depths[i];
       const titleId = data.titles[i];
       const sliceId = data.sliceIds[i];
@@ -136,16 +142,16 @@ export abstract class SliceTrackLEGACY implements Track {
         // incomplete slice
         // TODO(stevegolton): This isn't exactly equivalent, ideally we should
         // choose tEnd once we've converted to screen space coords.
-        tEnd = this.getEndTimeIfInComplete(tStart);
+        tEnd = this.getEndTimeIfInComplete(tStart, map);
       }
 
-      if (!visibleTimeSpan.intersects(tStart, tEnd)) {
+      if (!viewport.overlaps(tStart, tEnd)) {
         continue;
       }
 
       const pxEnd = size.width;
-      const left = Math.max(visibleTimeScale.timeToPx(tStart), 0);
-      const right = Math.min(visibleTimeScale.timeToPx(tEnd), pxEnd);
+      const left = Math.max(map.timeToPx(tStart), 0);
+      const right = Math.min(map.timeToPx(tEnd), pxEnd);
 
       const rect = {
         left,
@@ -291,57 +297,63 @@ export abstract class SliceTrackLEGACY implements Track {
     ctx.fill();
   }
 
-  getSliceIndex({x, y}: {x: number; y: number}): number | void {
+  getSliceIndex({x, y}: {x: number; y: number}, map: TimeScale): number | void {
     const data = this.fetcher.data;
     if (data === undefined) return;
-    const {visibleTimeScale: timeScale} = globals.timeline;
     if (y < TRACK_PADDING) return;
-    const instantWidthTime = timeScale.pxDeltaToDuration(HALF_CHEVRON_WIDTH_PX);
-    const t = timeScale.pxToHpTime(x);
+    if (!this.map) return;
+
+    const instantWidthTime = this.map.pxDeltaToDuration(HALF_CHEVRON_WIDTH_PX);
+    const mouseTime = this.map.pxToHpTime(x);
     const depth = Math.floor((y - TRACK_PADDING) / SLICE_HEIGHT);
 
     for (let i = 0; i < data.starts.length; i++) {
       if (depth !== data.depths[i]) {
         continue;
       }
-      const start = Time.fromRaw(data.starts[i]);
-      const tStart = HighPrecisionTime.fromTime(start);
+      const start = Time(data.starts[i]);
       if (data.isInstant[i]) {
-        if (tStart.sub(t).abs().lt(instantWidthTime)) {
+        const delta = mouseTime.diffTime(start);
+        if (Math.abs(delta) < instantWidthTime) {
           return i;
         }
       } else {
-        const end = Time.fromRaw(data.ends[i]);
-        let tEnd = HighPrecisionTime.fromTime(end);
+        const end = Time(data.ends[i]);
+        let tEnd = end;
         if (data.isIncomplete[i]) {
-          const endTime = this.getEndTimeIfInComplete(start);
-          tEnd = HighPrecisionTime.fromTime(endTime);
+          tEnd = this.getEndTimeIfInComplete(start, map);
         }
-        if (tStart.lte(t) && t.lte(tEnd)) {
+        const sliceSpan = TimeInterval.fromEndpoints(start, tEnd);
+        if (sliceSpan.contains(mouseTime.floor())) {
           return i;
         }
       }
     }
   }
 
-  getEndTimeIfInComplete(start: time): time {
-    const {visibleTimeScale, visibleWindowTime} = globals.timeline;
+  // Return the time that represents the end of the incomplete slice.
+  //
+  // TODO(stevegolton): This is the wrong way to do it, all incomplete slices
+  // widths are specified in pixels, so there is no need to convert them to
+  // time. We should do this after converting to the pixel domain.
+  getEndTimeIfInComplete(start: Time, map: TimeScale): Time {
+    const {viewport} = globals.timeline;
 
-    let end = visibleWindowTime.end.toTime('ceil');
     if (CROP_INCOMPLETE_SLICE_FLAG.get()) {
-      const widthTime = visibleTimeScale
-        .pxDeltaToDuration(INCOMPLETE_SLICE_WIDTH_PX)
-        .toTime();
-      end = Time.add(start, widthTime);
+      // Equivalent of |INCOMPLETE_SLICE_WIDTH_PX| pixels in time
+      const widthTime = map.pxDeltaToDuration(INCOMPLETE_SLICE_WIDTH_PX);
+      return Time.add(start, Duration.fromNumber(widthTime));
+    } else {
+      // End of the viewport
+      return viewport.end.ceil();
     }
-
-    return end;
   }
 
   onMouseMove({x, y}: {x: number; y: number}) {
+    if (!this.map) return;
     this.hoveredTitleId = -1;
     globals.dispatch(Actions.setHighlightedSliceId({sliceId: -1}));
-    const sliceIndex = this.getSliceIndex({x, y});
+    const sliceIndex = this.getSliceIndex({x, y}, this.map);
     if (sliceIndex === undefined) return;
     const data = this.fetcher.data;
     if (data === undefined) return;
@@ -356,7 +368,8 @@ export abstract class SliceTrackLEGACY implements Track {
   }
 
   onMouseClick({x, y}: {x: number; y: number}): boolean {
-    const sliceIndex = this.getSliceIndex({x, y});
+    if (!this.map) return false;
+    const sliceIndex = this.getSliceIndex({x, y}, this.map);
     if (sliceIndex === undefined) return false;
     const data = this.fetcher.data;
     if (data === undefined) return false;
@@ -384,14 +397,13 @@ export abstract class SliceTrackLEGACY implements Track {
     return SLICE_HEIGHT * (this.maxDepth + 1) + 2 * TRACK_PADDING;
   }
 
-  getSliceRect(tStart: time, tEnd: time, depth: number): SliceRect | undefined {
-    const {windowSpan, visibleTimeScale, visibleTimeSpan} = globals.timeline;
+  getSliceRect(tStart: Time, tEnd: Time, depth: number): SliceRect | undefined {
+    if (!this.map) return undefined;
+    if (!this.size) return undefined;
 
-    const pxEnd = windowSpan.end;
-    const left = Math.max(visibleTimeScale.timeToPx(tStart), 0);
-    const right = Math.min(visibleTimeScale.timeToPx(tEnd), pxEnd);
-
-    const visible = visibleTimeSpan.intersects(tStart, tEnd);
+    const left = Math.max(this.map.timeToPx(tStart), 0);
+    const right = Math.min(this.map.timeToPx(tEnd), this.size.width);
+    const visible = globals.timeline.viewport.overlaps(tStart, tEnd);
 
     return {
       left,

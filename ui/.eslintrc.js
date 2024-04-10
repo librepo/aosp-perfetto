@@ -21,11 +21,7 @@ module.exports = {
     'require-jsdoc': 'off',
 
     // Relax jsdoc requirements
-    'valid-jsdoc': ['error', {
-      'requireParamType': false,
-      'requireReturnType': false,
-      'requireReturn': false,
-    }],
+    'valid-jsdoc': 'off',
 
     // Formatting handled by prettier
     "indent": "off",

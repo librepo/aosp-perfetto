@@ -17,7 +17,7 @@ import m from 'mithril';
 import {searchSegment} from '../base/binary_search';
 import {Disposable, NullDisposable} from '../base/disposable';
 import {assertTrue, assertUnreachable} from '../base/logging';
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {drawTrackHoverTooltip} from '../common/canvas_utils';
 import {raf} from '../core/raf_scheduler';
 import {EngineProxy, LONG, NUM, Track} from '../public';
@@ -142,15 +142,15 @@ const MARGIN_TOP = 3.5;
 interface CounterLimits {
   maxDisplayValue: number;
   minDisplayValue: number;
-  maxDurNs: duration;
+  maxDur: Duration;
 }
 
 interface CounterTooltipState {
   lastDisplayValue: number;
   avgValue: number;
   count: number;
-  ts: time;
-  tsEnd?: time;
+  ts: Time;
+  tsEnd?: Time;
 }
 
 export interface CounterOptions {
@@ -465,12 +465,11 @@ export abstract class BaseCounterTrack implements Track {
   }
 
   async onUpdate(): Promise<void> {
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
+    const {visibleTimeScale: timeScale, viewport: vizTime} = globals.timeline;
 
-    const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
-    const rawStartNs = vizTime.start.toTime();
-    const rawEndNs = vizTime.end.toTime();
+    const windowSizePx = Math.max(1, timeScale.pxSpan.width);
+    const rawStartNs = vizTime.start.floor();
+    const rawEndNs = vizTime.end.ceil();
     const rawCountersKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
 
     // If the visible time range is outside the cached area, requests
@@ -535,7 +534,7 @@ export abstract class BaseCounterTrack implements Track {
     ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
     ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
-    const calculateX = (ts: time) => {
+    const calculateX = (ts: Time) => {
       return Math.floor(timeScale.timeToPx(ts));
     };
     const calculateY = (value: number) => {
@@ -547,11 +546,11 @@ export abstract class BaseCounterTrack implements Track {
     };
 
     ctx.beginPath();
-    const timestamp = Time.fromRaw(timestamps[0]);
+    const timestamp = Time(timestamps[0]);
     ctx.moveTo(calculateX(timestamp), zeroY);
     let lastDrawnY = zeroY;
     for (let i = 0; i < timestamps.length; i++) {
-      const timestamp = Time.fromRaw(timestamps[i]);
+      const timestamp = Time(timestamps[i]);
       const x = calculateX(timestamp);
       const minY = calculateY(minValues[i]);
       const maxY = calculateY(maxValues[i]);
@@ -647,7 +646,7 @@ export abstract class BaseCounterTrack implements Track {
       ctx.stroke();
 
       // Draw the tooltip.
-      drawTrackHoverTooltip(ctx, this.mousePos, this.getHeight(), text);
+      drawTrackHoverTooltip(ctx, this.mousePos, size, text);
     }
 
     // Write the Y scale on the top left corner.
@@ -664,7 +663,7 @@ export abstract class BaseCounterTrack implements Track {
       // Grey out RHS.
       if (counterEndPx < endPx) {
         ctx.fillStyle = '#0000001f';
-        ctx.fillRect(counterEndPx, 0, endPx - counterEndPx, this.getHeight());
+        ctx.fillRect(counterEndPx, 0, endPx - counterEndPx, size.height);
       }
     }
 
@@ -672,7 +671,7 @@ export abstract class BaseCounterTrack implements Track {
     // show a gray rectangle with a "Loading..." label.
     checkerboardExcept(
       ctx,
-      this.getHeight(),
+      size.height,
       0,
       size.width,
       timeScale.timeToPx(this.countersKey.start),
@@ -685,18 +684,17 @@ export abstract class BaseCounterTrack implements Track {
     if (data === undefined) return;
     this.mousePos = pos;
     const {visibleTimeScale} = globals.timeline;
-    const time = visibleTimeScale.pxToHpTime(pos.x);
+    const mouseTime = visibleTimeScale.pxToHpTime(pos.x).floor();
 
-    const [left, right] = searchSegment(data.timestamps, time.toTime());
+    const [left, right] = searchSegment(data.timestamps, mouseTime);
 
     if (left === -1) {
       this.hover = undefined;
       return;
     }
 
-    const ts = Time.fromRaw(data.timestamps[left]);
-    const tsEnd =
-      right === -1 ? undefined : Time.fromRaw(data.timestamps[right]);
+    const ts = Time(data.timestamps[left]);
+    const tsEnd = right === -1 ? undefined : Time(data.timestamps[right]);
     const lastDisplayValue = data.lastDisplayValues[left];
     const count = data.counts[left];
     const avgValue = data.avgValues[left];
@@ -861,7 +859,7 @@ export abstract class BaseCounterTrack implements Track {
       const maxDurRow = maxDurQuery.firstRow({
         maxDur: LONG,
       });
-      const maxDurNs = maxDurRow.maxDur;
+      const maxDur = Duration(maxDurRow.maxDur);
 
       const displayValueQuery = await this.engine.query(`
         ${this.getSqlPreamble()}
@@ -880,7 +878,7 @@ export abstract class BaseCounterTrack implements Track {
       limits = this.limits = {
         minDisplayValue,
         maxDisplayValue,
-        maxDurNs,
+        maxDur,
       };
     }
 
@@ -905,7 +903,7 @@ export abstract class BaseCounterTrack implements Track {
 
     const constraint = constraintsToQuerySuffix({
       filters: [
-        `ts >= ${countersKey.start} - ${limits.maxDurNs}`,
+        `ts >= ${countersKey.start} - ${limits.maxDur}`,
         `ts <= ${countersKey.end}`,
         `value is not null`,
       ],
@@ -949,7 +947,7 @@ export abstract class BaseCounterTrack implements Track {
     let min = 0;
     let max = 0;
     for (let row = 0; it.valid(); it.next(), row++) {
-      const ts = Time.fromRaw(it.tsq);
+      const ts = Time(it.tsq);
       data.timestamps[row] = ts;
       data.counts[row] = it.count;
       data.avgValues[row] = it.avgValue;

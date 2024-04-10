@@ -12,8 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BigintMath} from '../base/bigint_math';
-import {duration, Time, time} from '../base/time';
+import {Time} from '../base/time';
 import {RecordConfig} from '../controller/record_config_types';
 import {
   Aggregation,
@@ -72,20 +71,16 @@ export interface OmniboxState {
   force?: boolean;
 }
 
-// This is simply an arbitrarily large number to default to.
-export const RESOLUTION_DEFAULT = BigintMath.bitFloor(1_000_000_000_000n);
-
 export interface VisibleState extends Timestamped {
-  start: time;
-  end: time;
-  resolution: duration;
+  start: Time;
+  end: Time;
 }
 
 export type AreaById = Area & {id: string};
 
 export interface Area {
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
   tracks: string[];
 }
 
@@ -148,7 +143,8 @@ export const MAX_TIME = 180;
 // 49. Remove currentTab, which is only relevant to TabsV1.
 // 50. Remove ftrace filter state.
 // 51. Changed structure of FlamegraphState.expandedCallsiteByViewingOption.
-export const STATE_VERSION = 51;
+// 52. Remove resolution from frontend local state.
+export const STATE_VERSION = 52;
 
 export const SCROLLING_TRACK_GROUP = 'ScrollingTracks';
 
@@ -213,8 +209,8 @@ export function isHeapGraphDominatorTreeViewingOption(
 export interface FlamegraphState {
   kind: 'FLAMEGRAPH_STATE';
   upids: number[];
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
   type: ProfileType;
   viewingOption: FlamegraphStateViewingOption;
   focusRegex: string;
@@ -313,8 +309,8 @@ export interface PermalinkConfig {
 }
 
 export interface TraceTime {
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
 }
 
 export interface FrontendLocalState {
@@ -329,7 +325,7 @@ export interface Status {
 export interface Note {
   noteType: 'DEFAULT';
   id: string;
-  timestamp: time;
+  timestamp: Time;
   color: string;
   text: string;
 }
@@ -523,8 +519,8 @@ export interface State {
   // Hovered and focused events
   hoveredUtid: number;
   hoveredPid: number;
-  hoverCursorTimestamp: time;
-  hoveredNoteTimestamp: time;
+  hoverCursorTimestamp: Time;
+  hoveredNoteTimestamp: Time;
   highlightedSliceId: number;
   focusedFlowIdLeft: number;
   focusedFlowIdRight: number;

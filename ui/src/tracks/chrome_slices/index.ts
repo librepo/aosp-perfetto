@@ -14,7 +14,7 @@
 
 import {BigintMath as BIMath} from '../../base/bigint_math';
 import {clamp} from '../../base/math_utils';
-import {Duration, duration, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {uuidv4} from '../../base/uuid';
 import {ChromeSliceDetailsTab} from '../../frontend/chrome_slice_details_tab';
 import {
@@ -46,7 +46,7 @@ import {
 export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
 
 export class ChromeSliceTrack extends SliceTrackLEGACY {
-  private maxDurNs: duration = 0n;
+  private maxDur = Duration.ZERO;
 
   constructor(
     protected engine: EngineProxy,
@@ -59,18 +59,19 @@ export class ChromeSliceTrack extends SliceTrackLEGACY {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<SliceData> {
     const tableName = this.namespaceTable('slice');
 
-    if (this.maxDurNs === Duration.ZERO) {
+    if (this.maxDur === Duration.ZERO) {
       const query = `
           SELECT max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur))
           AS maxDur FROM ${tableName} WHERE track_id = ${this.trackId}`;
       const queryRes = await this.engine.query(query);
-      this.maxDurNs = queryRes.firstRow({maxDur: LONG_NULL}).maxDur ?? 0n;
+      const row = queryRes.firstRow({maxDur: LONG_NULL});
+      this.maxDur = Duration(row.maxDur ?? 0n);
     }
 
     const query = `
@@ -86,7 +87,7 @@ export class ChromeSliceTrack extends SliceTrackLEGACY {
         thread_dur as threadDur
       FROM ${tableName}
       WHERE track_id = ${this.trackId} AND
-        ts >= (${start - this.maxDurNs}) AND
+        ts >= (${start - this.maxDur}) AND
         ts <= ${end}
       GROUP BY depth, tsq`;
     const queryRes = await this.engine.query(query);

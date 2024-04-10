@@ -30,6 +30,7 @@ import {DurationWidget} from './widgets/duration';
 import {EmptyState} from '../widgets/empty_state';
 import {Anchor} from '../widgets/anchor';
 import {Icons} from '../base/semantic_icons';
+import {Time} from '../base/time';
 
 export interface AggregationPanelAttrs {
   data?: AggregateData;
@@ -160,7 +161,7 @@ export class AggregationPanel
     const selection = getLegacySelection(globals.state);
     if (selection === null || selection.kind !== 'AREA') return undefined;
     const selectedArea = globals.state.areas[selection.areaId];
-    const duration = selectedArea.end - selectedArea.start;
+    const duration = Time.diff(selectedArea.start, selectedArea.end);
     return m(
       '.time-range',
       'Selected range: ',

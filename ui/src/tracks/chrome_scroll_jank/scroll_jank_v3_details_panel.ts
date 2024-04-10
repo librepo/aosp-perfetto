@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {raf} from '../../core/raf_scheduler';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
@@ -45,10 +45,10 @@ interface Data {
   name: string;
   // Jank ID.
   id: number;
-  // Timestamp of the beginning of this slice in nanoseconds.
-  ts: time;
-  // Duration of this slice in nanoseconds.
-  dur: duration;
+  // Timestamp of the beginning of this slice.
+  ts: Time;
+  // Duration of this slice.
+  dur: Duration;
   // The number of frames that were delayed due to the jank.
   delayedVsyncCount: number;
   // Slice ID of the corresponding EventLatency slice.
@@ -135,8 +135,8 @@ export class ScrollJankV3DetailsPanel extends BottomTab<GenericSliceDetailsTabCo
     this.data = {
       name: iter.name,
       id: iter.id,
-      ts: Time.fromRaw(iter.ts),
-      dur: iter.dur,
+      ts: Time(iter.ts),
+      dur: Duration(iter.dur),
       delayedVsyncCount: iter.delayedVsyncCount,
       eventLatencyId: iter.eventLatencyId,
       jankCause: iter.causeOfJank,

@@ -12,8 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {BigintMath} from '../base/bigint_math';
 import {sqliteString} from '../base/string_utils';
-import {Duration, duration, Span, time, Time, TimeSpan} from '../base/time';
+import {Duration, Time} from '../base/time';
+import {TimeInterval} from '../base/time_interval';
 import {exists} from '../base/utils';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {OmniboxState} from '../common/state';
@@ -32,8 +34,8 @@ export interface SearchControllerArgs {
 
 export class SearchController extends Controller<'main'> {
   private engine: Engine;
-  private previousSpan: Span<time, duration>;
-  private previousResolution: duration;
+  private previousSpan: TimeInterval;
+  private previousResolution: Duration;
   private previousOmniboxState?: OmniboxState;
   private updateInProgress: boolean;
   private setupInProgress: boolean;
@@ -41,10 +43,10 @@ export class SearchController extends Controller<'main'> {
   constructor(args: SearchControllerArgs) {
     super('main');
     this.engine = args.engine;
-    this.previousSpan = new TimeSpan(Time.fromRaw(0n), Time.fromRaw(1n));
+    this.previousSpan = TimeInterval.EMPTY;
     this.updateInProgress = false;
     this.setupInProgress = true;
-    this.previousResolution = 1n;
+    this.previousResolution = Duration(1n);
     this.setup().finally(() => {
       this.setupInProgress = false;
       this.run();
@@ -76,9 +78,12 @@ export class SearchController extends Controller<'main'> {
     }
     const newSpan = globals.stateVisibleTime();
     const newOmniboxState = omniboxState;
-    const newResolution = visibleState.resolution;
+    const viewport = globals.timeline.viewport;
+    // TODO(stevegolton): This is completely arbitrary, is it what we want?
+    const resolutionRaw = BigInt(Math.floor(viewport.duration / 1000));
+    const newResolution = BigintMath.bitFloor(BigInt(resolutionRaw));
     if (
-      this.previousSpan.contains(newSpan) &&
+      this.previousSpan.envelopes(newSpan.start, newSpan.end) &&
       this.previousResolution === newResolution &&
       this.previousOmniboxState === newOmniboxState
     ) {
@@ -88,9 +93,9 @@ export class SearchController extends Controller<'main'> {
     // TODO(hjd): We should restrict this to the start of the trace but
     // that is not easily available here.
     // N.B. Timestamps can be negative.
-    const {start, end} = newSpan.pad(newSpan.duration);
-    this.previousSpan = new TimeSpan(start, end);
-    this.previousResolution = newResolution;
+    const {start, end} = newSpan.expand(newSpan.duration);
+    this.previousSpan = TimeInterval.fromEndpoints(start, end);
+    this.previousResolution = Duration(newResolution);
     this.previousOmniboxState = newOmniboxState;
     const search = newOmniboxState.omnibox;
     if (search === '' || (search.length < 4 && !newOmniboxState.force)) {
@@ -115,7 +120,7 @@ export class SearchController extends Controller<'main'> {
       search,
       newSpan.start,
       newSpan.end,
-      newResolution,
+      Duration(newResolution),
     ).then((summary) => {
       publishSearch(summary);
     });
@@ -134,16 +139,16 @@ export class SearchController extends Controller<'main'> {
 
   private async update(
     search: string,
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<SearchSummary> {
     const searchLiteral = escapeSearchQuery(search);
 
-    const quantum = resolution * 10n;
+    const quantum = Duration(resolution * 10n);
     start = Time.quantFloor(start, quantum);
 
-    const windowDur = Duration.max(Time.diff(end, start), 1n);
+    const windowDur = Duration.max(Time.diff(start, end), Duration(1n));
     await this.query(`update search_summary_window set
       window_start=${start},
       window_dur=${windowDur},

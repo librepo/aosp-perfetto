@@ -26,12 +26,13 @@ import {
 } from '../public';
 
 import {ObjectByKey, State, TrackState} from './state';
+import {TimeScale} from '../base/time_scale';
 
 export interface TrackCacheEntry {
   track: Track;
   desc: TrackDescriptor;
-  update(): void;
-  render(ctx: CanvasRenderingContext2D, size: PanelSize): void;
+  update(size: PanelSize): void;
+  render(ctx: CanvasRenderingContext2D, size: PanelSize, map: TimeScale): void;
   destroy(): void;
   getError(): Error | undefined;
 }
@@ -196,6 +197,7 @@ enum TrackFSMState {
 class TrackFSM implements TrackCacheEntry {
   private state: TrackFSMState;
   private error?: Error;
+  private size?: PanelSize;
 
   constructor(
     public track: Track,
@@ -212,14 +214,15 @@ class TrackFSM implements TrackCacheEntry {
       });
   }
 
-  update(): void {
+  update(size: PanelSize): void {
+    this.size = size;
     switch (this.state) {
       case TrackFSMState.Creating:
       case TrackFSMState.Updating:
         this.state = TrackFSMState.UpdatePending;
         break;
       case TrackFSMState.Ready:
-        const result = this.track.onUpdate?.();
+        const result = this.track.onUpdate?.(size);
         Promise.resolve(result)
           .then(() => this.onTrackUpdated())
           .catch((e) => {
@@ -268,7 +271,7 @@ class TrackFSM implements TrackCacheEntry {
         this.state = TrackFSMState.Destroyed;
         break;
       case TrackFSMState.UpdatePending:
-        const result = this.track.onUpdate?.();
+        const result = this.track.onUpdate?.(this.size!);
         Promise.resolve(result)
           .then(() => this.onTrackUpdated())
           .catch((e) => {
@@ -295,7 +298,7 @@ class TrackFSM implements TrackCacheEntry {
         this.state = TrackFSMState.Destroyed;
         break;
       case TrackFSMState.UpdatePending:
-        const result = this.track.onUpdate?.();
+        const result = this.track.onUpdate?.(this.size!);
         Promise.resolve(result)
           .then(() => this.onTrackUpdated())
           .catch((e) => {
@@ -314,9 +317,9 @@ class TrackFSM implements TrackCacheEntry {
     }
   }
 
-  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  render(ctx: CanvasRenderingContext2D, size: PanelSize, map: TimeScale): void {
     try {
-      this.track.render(ctx, size);
+      this.track.render(ctx, size, map);
     } catch {
       this.state = TrackFSMState.Error;
     }

@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {Duration, duration, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
@@ -95,11 +95,11 @@ function findSliceInTreeByPath(
   return result;
 }
 
-function durationDelta(value: duration, base?: duration): string {
+function durationDelta(value: Duration, base?: Duration): string {
   if (base === undefined) {
     return 'NULL';
   }
-  const delta = value - base;
+  const delta = Duration.sub(value, base);
   return `${delta > 0 ? '+' : ''}${Duration.humanise(delta)}`;
 }
 
@@ -317,8 +317,8 @@ export class EventLatencySliceDetailsPanel extends BottomTab<GenericSliceDetails
     interface RelevantThreadRow {
       description: string;
       tracks: EventLatencyCauseThreadTracks;
-      ts: time;
-      dur: duration;
+      ts: Time;
+      dur: Duration;
     }
 
     const columns: ColumnDescriptor<RelevantThreadRow>[] = [

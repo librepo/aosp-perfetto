@@ -12,7 +12,8 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {duration, Span, time, Time, TimeSpan} from '../base/time';
+import {Time} from '../base/time';
+import {TimeInterval} from '../base/time_interval';
 import {
   LogBounds,
   LogBoundsKey,
@@ -31,7 +32,7 @@ import {Controller} from './controller';
 
 async function updateLogBounds(
   engine: Engine,
-  span: Span<time, duration>,
+  span: TimeInterval,
 ): Promise<LogBounds> {
   const vizStartNs = span.start;
   const vizEndNs = span.end;
@@ -54,14 +55,14 @@ async function updateLogBounds(
     countTs: NUM,
   });
 
-  const firstLogTs = Time.fromRaw(data.minTs ?? 0n);
-  const lastLogTs = Time.fromRaw(data.maxTs ?? Time.MAX);
+  const firstLogTs = Time(data.minTs ?? 0n);
+  const lastLogTs = Time(data.maxTs ?? Time.MAX);
 
   const bounds: LogBounds = {
     firstLogTs,
     lastLogTs,
-    firstVisibleLogTs: Time.fromRaw(data.minVizTs ?? firstLogTs),
-    lastVisibleLogTs: Time.fromRaw(data.maxVizTs ?? lastLogTs),
+    firstVisibleLogTs: Time(data.minVizTs ?? firstLogTs),
+    lastVisibleLogTs: Time(data.maxVizTs ?? lastLogTs),
     totalVisibleLogs: data.countTs,
   };
 
@@ -70,7 +71,7 @@ async function updateLogBounds(
 
 async function updateLogEntries(
   engine: Engine,
-  span: Span<time, duration>,
+  span: TimeInterval,
   pagination: Pagination,
 ): Promise<LogEntries> {
   const vizStartNs = span.start;
@@ -92,7 +93,7 @@ async function updateLogEntries(
         limit ${pagination.start}, ${pagination.count}
     `);
 
-  const timestamps: time[] = [];
+  const timestamps: Time[] = [];
   const priorities = [];
   const tags = [];
   const messages = [];
@@ -109,7 +110,7 @@ async function updateLogEntries(
     processName: STR,
   });
   for (; it.valid(); it.next()) {
-    timestamps.push(Time.fromRaw(it.ts));
+    timestamps.push(Time(it.ts));
     priorities.push(it.prio);
     tags.push(it.tag);
     messages.push(it.msg);
@@ -179,7 +180,7 @@ export interface LogsControllerArgs {
  */
 export class LogsController extends Controller<'main'> {
   private engine: Engine;
-  private span: Span<time, duration>;
+  private span: TimeInterval;
   private pagination: Pagination;
   private hasLogs = false;
   private logFilteringCriteria?: LogFilteringCriteria;
@@ -189,7 +190,7 @@ export class LogsController extends Controller<'main'> {
   constructor(args: LogsControllerArgs) {
     super('main');
     this.engine = args.engine;
-    this.span = new TimeSpan(Time.ZERO, Time.fromSeconds(10));
+    this.span = TimeInterval.EMPTY;
     this.pagination = new Pagination(0, 0);
     this.hasAnyLogs().then((exists) => {
       this.hasLogs = exists;

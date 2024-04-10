@@ -13,11 +13,12 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {duration, Span, time, Time} from '../base/time';
+import {Duration, Time} from '../base/time';
+import {TimeInterval} from '../base/time_interval';
+import {TimeScale} from '../base/time_scale';
 
 import {TRACK_BORDER_COLOR, TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
-import {TimeScale} from './time_scale';
 
 const micros = 1000n;
 const millis = 1000n * micros;
@@ -89,10 +90,10 @@ const patterns: [bigint, string][] = [
 ];
 
 // Returns the optimal step size and pattern of ticks within the step.
-export function getPattern(minPatternSize: bigint): [duration, string] {
+export function getPattern(minPatternSize: Duration): [Duration, string] {
   for (const [size, pattern] of patterns) {
     if (size >= minPatternSize) {
-      return [size, pattern];
+      return [Duration(size), pattern];
     }
   }
 
@@ -124,7 +125,7 @@ export enum TickType {
 
 export interface Tick {
   type: TickType;
-  time: time;
+  time: Time;
 }
 
 export const MIN_PX_PER_STEP = 120;
@@ -135,23 +136,22 @@ export function getMaxMajorTicks(width: number) {
 // An iterable which generates a series of ticks for a given timescale.
 export class TickGenerator implements Iterable<Tick> {
   private _tickPattern: TickType[];
-  private _patternSize: duration;
-  private _timeSpan: Span<time, duration>;
-  private _offset: time;
+  private _patternSize: Duration;
+  private _timeSpan: TimeInterval;
+  private _offset: Time;
 
   constructor(
-    timeSpan: Span<time, duration>,
+    timeSpan: TimeInterval,
     maxMajorTicks: number,
-    offset: time = Time.ZERO,
+    offset: Time = Time.ZERO,
   ) {
     assertTrue(timeSpan.duration > 0n, 'timeSpan.duration cannot be lte 0');
     assertTrue(maxMajorTicks > 0, 'maxMajorTicks cannot be lte 0');
 
-    this._timeSpan = timeSpan.add(-offset);
+    this._timeSpan = timeSpan.translate(Duration.negate(offset));
     this._offset = offset;
-    const minStepSize = BigInt(
-      Math.floor(Number(timeSpan.duration) / maxMajorTicks),
-    );
+    const durAsNum = Duration.toNumber(timeSpan.duration);
+    const minStepSize = Duration.fromNumber(durAsNum / maxMajorTicks);
     const [size, pattern] = getPattern(minStepSize);
     this._patternSize = size;
     this._tickPattern = tickPatternToArray(pattern);
@@ -170,7 +170,7 @@ export class TickGenerator implements Iterable<Tick> {
     for (
       let time = start;
       time < end;
-      time = Time.add(time, stepSize), patternIndex++
+      time = Time.add(time, Duration(stepSize)), patternIndex++
     ) {
       if (time >= this._timeSpan.start) {
         patternIndex = patternIndex % this._tickPattern.length;
@@ -181,14 +181,6 @@ export class TickGenerator implements Iterable<Tick> {
   }
 }
 
-// Gets the timescale associated with the current visible window.
-export function timeScaleForVisibleWindow(
-  startPx: number,
-  endPx: number,
-): TimeScale {
-  return globals.timeline.getTimeScale(startPx, endPx);
-}
-
 export function drawGridLines(
   ctx: CanvasRenderingContext2D,
   width: number,
@@ -197,10 +189,10 @@ export function drawGridLines(
   ctx.strokeStyle = TRACK_BORDER_COLOR;
   ctx.lineWidth = 1;
 
-  const span = globals.timeline.visibleTimeSpan;
+  const map = new TimeScale(globals.timeline.viewport, 0, width);
+  const span = globals.timeline.viewport.timeInterval;
   if (width > TRACK_SHELL_WIDTH && span.duration > 0n) {
     const maxMajorTicks = getMaxMajorTicks(width - TRACK_SHELL_WIDTH);
-    const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, width);
     const offset = globals.timestampOffset();
     for (const {type, time} of new TickGenerator(span, maxMajorTicks, offset)) {
       const px = Math.floor(map.timeToPx(time));

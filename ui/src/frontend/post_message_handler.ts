@@ -21,7 +21,6 @@ import {showModal} from '../widgets/modal';
 import {initCssConstants} from './css_constants';
 import {globals} from './globals';
 import {toggleHelp} from './help_modal';
-import {focusHorizontalRange} from './scroll_helper';
 
 const TRUSTED_ORIGINS_KEY = 'trustedOrigins';
 
@@ -261,7 +260,15 @@ async function scrollToTimeRange(
   } else {
     const start = Time.fromSeconds(postedScrollToRange.timeStart);
     const end = Time.fromSeconds(postedScrollToRange.timeEnd);
-    focusHorizontalRange(start, end, postedScrollToRange.viewPercentage);
+    if (postedScrollToRange.viewPercentage !== undefined) {
+      globals.timeline.fitViewportToSpan(
+        start,
+        end,
+        postedScrollToRange.viewPercentage,
+      );
+    } else {
+      globals.timeline.focusViewportOnSpan(start, end);
+    }
   }
 }
 

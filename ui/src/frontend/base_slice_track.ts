@@ -15,7 +15,7 @@
 import {Disposable, NullDisposable} from '../base/disposable';
 import {assertExists} from '../base/logging';
 import {clamp, floatEqual} from '../base/math_utils';
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {exists} from '../base/utils';
 import {Actions} from '../common/actions';
 import {
@@ -46,6 +46,7 @@ import {
   CacheKey,
   TimelineCache,
 } from '../core/timeline_cache';
+import {TimeScale} from '../base/time_scale';
 
 // The common class that underpins all tracks drawing slices.
 
@@ -79,8 +80,8 @@ export const FADE_THIN_SLICES_FLAG = featureFlags.register({
 // visible to subclasses.
 function filterVisibleSlices<S extends Slice>(
   slices: S[],
-  start: time,
-  end: time,
+  start: Time,
+  end: Time,
 ): S[] {
   // Here we aim to reduce the number of slices we have to draw
   // by ignoring those that are not visible. A slice is visible iff:
@@ -202,7 +203,7 @@ export abstract class BaseSliceTrack<
   // then unconditionally render them. This should be efficient since
   // there are at most |depth| slices.
   private incomplete = new Array<CastInternal<T['slice']>>();
-  private maxDurNs: duration = 0n;
+  private maxDur = Duration.ZERO;
 
   // The currently selected slice.
   // TODO(hjd): We should fetch this from the underlying data rather
@@ -221,6 +222,8 @@ export abstract class BaseSliceTrack<
   private computedTrackHeight = 0;
   private computedSliceHeight = 0;
   private computedRowSpacing = 0;
+  private map?: TimeScale;
+  private size?: PanelSize;
 
   // Cleanup hook for onInit.
   private initState?: Disposable;
@@ -328,25 +331,25 @@ export abstract class BaseSliceTrack<
     this.initState = await this.onInit();
   }
 
-  async onUpdate(): Promise<void> {
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
-
-    const windowSizePx = Math.max(1, timeScale.pxSpan.delta);
-    const rawStartNs = vizTime.start.toTime();
-    const rawEndNs = vizTime.end.toTime();
-    const rawSlicesKey = CacheKey.create(rawStartNs, rawEndNs, windowSizePx);
+  async onUpdate(size: PanelSize): Promise<void> {
+    const timeInterval = globals.timeline.viewport.timeInterval;
+    const rawSlicesKey = CacheKey.create(
+      timeInterval.start,
+      timeInterval.end,
+      size.width,
+    );
 
     // If the visible time range is outside the cached area, requests
     // asynchronously new data from the SQL engine.
     await this.maybeRequestData(rawSlicesKey);
   }
 
-  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
+  render(ctx: CanvasRenderingContext2D, size: PanelSize, map: TimeScale): void {
     // TODO(hjd): fonts and colors should come from the CSS and not hardcoded
     // here.
-    const {visibleTimeScale: timeScale, visibleWindowTime: vizTime} =
-      globals.timeline;
+    const viewport = globals.timeline.viewport;
+    this.map = map;
+    this.size = size;
 
     // In any case, draw whatever we have (which might be stale/incomplete).
     let charWidth = this.charWidth;
@@ -359,9 +362,10 @@ export abstract class BaseSliceTrack<
     // Filter only the visible slices. |this.slices| will have more slices than
     // needed because maybeRequestData() over-fetches to handle small pan/zooms.
     // We don't want to waste time drawing slices that are off screen.
+    const timeSpan = viewport.timeInterval;
     const vizSlices = this.getVisibleSlicesInternal(
-      vizTime.start.toTime('floor'),
-      vizTime.end.toTime('ceil'),
+      timeSpan.start,
+      timeSpan.end,
     );
 
     let selection = getLegacySelection(globals.state);
@@ -387,15 +391,15 @@ export abstract class BaseSliceTrack<
     // pxEnd is the last visible pixel in the visible viewport. Drawing
     // anything < 0 or > pxEnd doesn't produce any visible effect as it goes
     // beyond the visible portion of the canvas.
-    const pxEnd = Math.floor(timeScale.hpTimeToPx(vizTime.end));
+    const pxEnd = Math.floor(map.hpTimeToPx(viewport.end));
 
     for (const slice of vizSlices) {
       // Compute the basic geometry for any visible slice, even if only
       // partially visible. This might end up with a negative x if the
       // slice starts before the visible time or with a width that overflows
       // pxEnd.
-      slice.x = timeScale.timeToPx(slice.startNsQ);
-      slice.w = timeScale.durationToPx(slice.durNsQ);
+      slice.x = map.timeToPx(slice.startNsQ);
+      slice.w = map.durationToPx(slice.durNsQ);
 
       if (slice.flags & SLICE_FLAGS_INSTANT) {
         // In the case of an instant slice, set the slice geometry on the
@@ -579,8 +583,8 @@ export abstract class BaseSliceTrack<
       this.getHeight(),
       0,
       size.width,
-      timeScale.timeToPx(this.slicesKey.start),
-      timeScale.timeToPx(this.slicesKey.end),
+      map.timeToPx(this.slicesKey.start),
+      map.timeToPx(this.slicesKey.end),
     );
 
     // TODO(hjd): Remove this.
@@ -591,22 +595,15 @@ export abstract class BaseSliceTrack<
 
     // If a slice is hovered, draw the tooltip.
     const tooltip = this.hoverTooltip;
-    const height = this.getHeight();
     if (
       this.hoveredSlice !== undefined &&
       tooltip.length > 0 &&
       this.hoverPos !== undefined
     ) {
       if (tooltip.length === 1) {
-        drawTrackHoverTooltip(ctx, this.hoverPos, height, tooltip[0]);
+        drawTrackHoverTooltip(ctx, this.hoverPos, size, tooltip[0]);
       } else {
-        drawTrackHoverTooltip(
-          ctx,
-          this.hoverPos,
-          height,
-          tooltip[0],
-          tooltip[1],
-        );
+        drawTrackHoverTooltip(ctx, this.hoverPos, size, tooltip[0], tooltip[1]);
       }
     } // if (hoveredSlice)
   }
@@ -628,7 +625,7 @@ export abstract class BaseSliceTrack<
           ifnull(max(dur), 0) as maxDur, count(1) as rowCount
           from (${this.getSqlSource()})`);
       const row = queryRes.firstRow({maxDur: LONG, rowCount: NUM});
-      this.maxDurNs = row.maxDur;
+      this.maxDur = Duration(row.maxDur);
 
       {
         // TODO(hjd): Consider case below:
@@ -726,7 +723,7 @@ export abstract class BaseSliceTrack<
 
     const constraint = constraintsToQuerySuffix({
       filters: [
-        `ts >= ${slicesKey.start - this.maxDurNs}`,
+        `ts >= ${slicesKey.start - this.maxDur}`,
         `ts <= ${slicesKey.end}`,
       ],
       groupBy: [maybeDepth, 'tsq'],
@@ -789,10 +786,10 @@ export abstract class BaseSliceTrack<
   }
 
   rowToSlice(row: T['row']): T['slice'] {
-    const startNsQ = Time.fromRaw(row.tsq);
-    const endNsQ = Time.fromRaw(row.tsqEnd);
-    const ts = Time.fromRaw(row.ts);
-    const dur: duration = row.dur;
+    const startNsQ = Time(row.tsq);
+    const endNsQ = Time(row.tsqEnd);
+    const ts = Time(row.ts);
+    const dur = Duration(row.dur);
 
     let flags = 0;
     if (row.dur === -1n) {
@@ -805,7 +802,7 @@ export abstract class BaseSliceTrack<
       id: row.id,
       startNsQ,
       endNsQ,
-      durNsQ: endNsQ - startNsQ,
+      durNsQ: Time.diff(startNsQ, endNsQ),
       ts,
       dur,
       flags,
@@ -829,7 +826,7 @@ export abstract class BaseSliceTrack<
     const rowSpacing = this.computedRowSpacing;
 
     // Need at least a draw pass to resolve the slice layout.
-    if (sliceHeight === 0) {
+    if (sliceHeight === 0 || this.map === undefined) {
       return undefined;
     }
 
@@ -844,9 +841,8 @@ export abstract class BaseSliceTrack<
     }
 
     for (const slice of this.incomplete) {
-      const visibleTimeScale = globals.timeline.visibleTimeScale;
       const startPx = CROP_INCOMPLETE_SLICE_FLAG.get()
-        ? visibleTimeScale.timeToPx(slice.startNsQ)
+        ? this.map.timeToPx(slice.startNsQ)
         : slice.x;
       const cropUnfinishedSlicesCondition = CROP_INCOMPLETE_SLICE_FLAG.get()
         ? startPx + INCOMPLETE_SLICE_WIDTH_PX >= x
@@ -914,8 +910,8 @@ export abstract class BaseSliceTrack<
   }
 
   private getVisibleSlicesInternal(
-    start: time,
-    end: time,
+    start: Time,
+    end: Time,
   ): Array<CastInternal<T['slice']>> {
     // Slice visibility is computed using tsq / endTsq. The means an
     // event at ts=100n can end up with tsq=90n depending on the bucket
@@ -1015,16 +1011,15 @@ export abstract class BaseSliceTrack<
     return this.computedTrackHeight;
   }
 
-  getSliceRect(tStart: time, tEnd: time, depth: number): SliceRect | undefined {
+  getSliceRect(tStart: Time, tEnd: Time, depth: number): SliceRect | undefined {
     this.updateSliceAndTrackHeight();
+    if (!this.map) return undefined;
+    if (!this.size) return undefined;
 
-    const {windowSpan, visibleTimeScale, visibleTimeSpan} = globals.timeline;
+    const left = Math.max(this.map.timeToPx(tStart), 0);
+    const right = Math.min(this.map.timeToPx(tEnd), this.size.width);
 
-    const pxEnd = windowSpan.end;
-    const left = Math.max(visibleTimeScale.timeToPx(tStart), 0);
-    const right = Math.min(visibleTimeScale.timeToPx(tEnd), pxEnd);
-
-    const visible = visibleTimeSpan.intersects(tStart, tEnd);
+    const visible = globals.timeline.viewport.overlaps(tStart, tEnd);
 
     const totalSliceHeight = this.computedRowSpacing + this.computedSliceHeight;
 

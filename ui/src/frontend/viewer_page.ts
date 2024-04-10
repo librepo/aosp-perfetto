@@ -102,7 +102,7 @@ class TraceViewer implements m.ClassComponent {
 
         this.keepCurrentSelection = true;
         const tDelta = visibleTimeScale.pxDeltaToDuration(pannedPx);
-        timeline.panVisibleWindow(tDelta);
+        timeline.panViewport(tDelta);
 
         // If the user has panned they no longer need the hint.
         localStorage.setItem(DISMISSED_PANNING_HINT_KEY, 'true');
@@ -114,7 +114,7 @@ class TraceViewer implements m.ClassComponent {
         const zoomPx = zoomedPositionPx - TRACK_SHELL_WIDTH;
         const rect = vnode.dom.getBoundingClientRect();
         const centerPoint = zoomPx / (rect.width - TRACK_SHELL_WIDTH);
-        timeline.zoomVisibleWindow(1 - zoomRatio, centerPoint);
+        timeline.zoomViewport(1 - zoomRatio, centerPoint);
         raf.scheduleRedraw();
       },
       editSelection: (currentPx: number) => {
@@ -139,22 +139,16 @@ class TraceViewer implements m.ClassComponent {
               : globals.state.areas[selection.areaId];
             let newTime = visibleTimeScale
               .pxToHpTime(currentX - TRACK_SHELL_WIDTH)
-              .toTime();
+              .round();
             // Have to check again for when one boundary crosses over the other.
             const curBoundary = onTimeRangeBoundary(prevX);
             if (curBoundary == null) return;
             const keepTime = curBoundary === 'START' ? area.end : area.start;
             // Don't drag selection outside of current screen.
             if (newTime < keepTime) {
-              newTime = Time.max(
-                newTime,
-                visibleTimeScale.timeSpan.start.toTime(),
-              );
+              newTime = Time.max(newTime, timeline.viewport.start.round());
             } else {
-              newTime = Time.min(
-                newTime,
-                visibleTimeScale.timeSpan.end.toTime(),
-              );
+              newTime = Time.min(newTime, timeline.viewport.end.round());
             }
             // When editing the time range we always use the saved tracks,
             // since these will not change.
@@ -172,8 +166,8 @@ class TraceViewer implements m.ClassComponent {
           startPx = clamp(startPx, pxSpan.start, pxSpan.end);
           endPx = clamp(endPx, pxSpan.start, pxSpan.end);
           timeline.selectArea(
-            visibleTimeScale.pxToHpTime(startPx).toTime('floor'),
-            visibleTimeScale.pxToHpTime(endPx).toTime('ceil'),
+            visibleTimeScale.pxToHpTime(startPx).floor(),
+            visibleTimeScale.pxToHpTime(endPx).ceil(),
           );
           timeline.areaY.start = dragStartY;
           timeline.areaY.end = currentY;
@@ -318,7 +312,7 @@ class TraceViewer implements m.ClassComponent {
           panels: scrollingPanels,
           onPanelStackResize: (width) => {
             const timelineWidth = width - TRACK_SHELL_WIDTH;
-            globals.timeline.updateLocalLimits(0, timelineWidth);
+            globals.timeline.updateWindowSpan(0, timelineWidth);
           },
         }),
       ),

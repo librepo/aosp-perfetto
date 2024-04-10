@@ -16,7 +16,7 @@ import {Actions} from '../common/actions';
 import {Area, getLegacySelection} from '../common/state';
 
 import {Flow, globals} from './globals';
-import {focusHorizontalRange, verticalScrollToTrack} from './scroll_helper';
+import {verticalScrollToTrack} from './scroll_helper';
 
 type Direction = 'Forward' | 'Backward';
 
@@ -132,7 +132,7 @@ export function findCurrentSelection() {
 
   const range = globals.findTimeRangeOfSelection();
   if (range.start !== -1n && range.end !== -1n) {
-    focusHorizontalRange(range.start, range.end);
+    globals.timeline.focusViewportOnSpan(range.start, range.end);
   }
 
   if (selection.trackKey) {

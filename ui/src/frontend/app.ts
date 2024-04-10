@@ -20,7 +20,7 @@ import {findRef} from '../base/dom_utils';
 import {FuzzyFinder} from '../base/fuzzy';
 import {assertExists} from '../base/logging';
 import {undoCommonChatAppReplacements} from '../base/string_utils';
-import {duration, Span, Time, time, TimeSpan} from '../base/time';
+import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {getLegacySelection} from '../common/state';
 import {runQuery} from '../common/queries';
@@ -62,6 +62,7 @@ import {
   lockSliceSpan,
   moveByFocusedFlow,
 } from './keyboard_event_handler';
+import {TimeInterval} from '../base/time_interval';
 
 function renderPermalink(): m.Children {
   const permalink = globals.state.permalink;
@@ -525,7 +526,7 @@ export class App implements m.ClassComponent {
           if (firstTrack) {
             console.log(firstTrack);
             verticalScrollToTrack(firstTrack.key, true);
-            const traceTime = globals.stateTraceTimeTP();
+            const traceTime = globals.traceTimeInterval();
             globals.makeSelection(
               Actions.selectArea({
                 area: {
@@ -1000,10 +1001,10 @@ export class App implements m.ClassComponent {
 
 // Returns the time span of the current selection, or the visible window if
 // there is no current selection.
-function getTimeSpanOfSelectionOrVisibleWindow(): Span<time, duration> {
+function getTimeSpanOfSelectionOrVisibleWindow(): TimeInterval {
   const range = globals.findTimeRangeOfSelection();
   if (range.end !== Time.INVALID && range.start !== Time.INVALID) {
-    return new TimeSpan(range.start, range.end);
+    return TimeInterval.fromEndpoints(range.start, range.end);
   } else {
     return globals.stateVisibleTime();
   }

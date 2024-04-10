@@ -14,11 +14,10 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
-import {globals} from '../../frontend/globals';
 import {LogPanel} from '../../frontend/logs_panel';
 import {PanelSize} from '../../frontend/panel';
 import {
@@ -30,6 +29,7 @@ import {
   Track,
 } from '../../public';
 import {LONG, NUM} from '../../trace_processor/query_result';
+import {TimeScale} from '../../base/time_scale';
 
 export const ANDROID_LOGS_TRACK_KIND = 'AndroidLogTrack';
 
@@ -69,8 +69,8 @@ class AndroidLogTrack implements Track {
 
   constructor(private engine: EngineProxy) {}
 
-  async onUpdate(): Promise<void> {
-    await this.fetcher.requestDataForCurrentTime();
+  async onUpdate(size: PanelSize): Promise<void> {
+    await this.fetcher.requestDataForCurrentViewport(size.width);
   }
 
   async onDestroy(): Promise<void> {
@@ -82,9 +82,9 @@ class AndroidLogTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     const queryRes = await this.engine.query(`
       select
@@ -117,15 +117,13 @@ class AndroidLogTrack implements Track {
     return result;
   }
 
-  render(ctx: CanvasRenderingContext2D, size: PanelSize): void {
-    const {visibleTimeScale} = globals.timeline;
-
+  render(ctx: CanvasRenderingContext2D, size: PanelSize, map: TimeScale): void {
     const data = this.fetcher.data;
 
     if (data === undefined) return; // Can't possibly draw anything.
 
-    const dataStartPx = visibleTimeScale.timeToPx(data.start);
-    const dataEndPx = visibleTimeScale.timeToPx(data.end);
+    const dataStartPx = map.timeToPx(data.start);
+    const dataEndPx = map.timeToPx(data.end);
 
     checkerboardExcept(
       ctx,
@@ -136,10 +134,7 @@ class AndroidLogTrack implements Track {
       dataEndPx,
     );
 
-    const quantWidth = Math.max(
-      EVT_PX,
-      visibleTimeScale.durationToPx(data.resolution),
-    );
+    const quantWidth = Math.max(EVT_PX, map.durationToPx(data.resolution));
     const blockH = RECT_HEIGHT / LEVELS.length;
     for (let i = 0; i < data.timestamps.length; i++) {
       for (let lev = 0; lev < LEVELS.length; lev++) {
@@ -149,8 +144,8 @@ class AndroidLogTrack implements Track {
         }
         if (!hasEventsForCurColor) continue;
         ctx.fillStyle = LEVELS[lev].color;
-        const timestamp = Time.fromRaw(data.timestamps[i]);
-        const px = Math.floor(visibleTimeScale.timeToPx(timestamp));
+        const timestamp = Time(data.timestamps[i]);
+        const px = Math.floor(map.timeToPx(timestamp));
         ctx.fillRect(px, MARGIN_TOP + blockH * lev, quantWidth, blockH);
       } // for(lev)
     } // for (timestamps)

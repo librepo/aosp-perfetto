@@ -55,7 +55,7 @@ beforeEach(() => {
 describe('TrackCache', () => {
   it('calls track lifecycle hooks', async () => {
     const entry = trackCache.resolveTrack('foo', td);
-    entry.update();
+    entry.update({height: 10, width: 10});
     await settle();
     expect(track.onUpdate).toHaveBeenCalledTimes(1);
   });
@@ -88,7 +88,7 @@ describe('TrackCache', () => {
 describe('TrackCacheEntry', () => {
   it('updates', async () => {
     const entry = trackCache.resolveTrack('foo', td);
-    entry.update();
+    entry.update({height: 10, width: 10});
     await settle();
     expect(track.onUpdate).toHaveBeenCalledTimes(1);
   });
@@ -102,6 +102,6 @@ describe('TrackCacheEntry', () => {
 
     await settle();
 
-    expect(() => entry.update()).toThrow();
+    expect(() => entry.update({height: 10, width: 10})).toThrow();
   });
 });

@@ -14,8 +14,8 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
+import {Duration, Time} from '../../base/time';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
 import {DurationWidget} from '../../frontend/widgets/duration';
 import {Timestamp} from '../../frontend/widgets/timestamp';
@@ -30,8 +30,8 @@ import {asUpid, Upid} from '../../frontend/sql_types';
 interface Data {
   startupId: number;
   eventName: string;
-  startupBeginTs: time;
-  durToFirstVisibleContent: duration;
+  startupBeginTs: Time;
+  durToFirstVisibleContent: Duration;
   launchCause?: string;
   upid: Upid;
 }
@@ -80,8 +80,8 @@ export class StartupDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig>
     this.data = {
       startupId: iter.startupId,
       eventName: iter.name,
-      startupBeginTs: Time.fromRaw(iter.startupBeginTs),
-      durToFirstVisibleContent: iter.durTofirstVisibleContent,
+      startupBeginTs: Time(iter.startupBeginTs),
+      durToFirstVisibleContent: Duration(iter.durTofirstVisibleContent),
       upid: asUpid(iter.upid),
     };
 

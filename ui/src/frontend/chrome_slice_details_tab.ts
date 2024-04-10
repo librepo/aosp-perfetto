@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Icons} from '../base/semantic_icons';
-import {duration, Time, TimeSpan} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {exists} from '../base/utils';
 import {runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
@@ -41,6 +41,7 @@ import {asSliceSqlId} from './sql_types';
 import {DurationWidget} from './widgets/duration';
 import {addDebugSliceTrack} from './debug_tracks';
 import {addQueryResultsTab} from './query_result_tab';
+import {TimeInterval} from '../base/time_interval';
 
 interface ContextMenuItem {
   name: string;
@@ -207,11 +208,11 @@ async function getAnnotationSlice(
   return {
     id: asSliceSqlId(it.id),
     name: it.name ?? 'null',
-    ts: Time.fromRaw(it.ts),
-    dur: it.dur,
+    ts: Time(it.ts),
+    dur: Duration(it.dur),
     depth: 0,
     trackId: it.trackId,
-    threadDur: it.threadDur ?? undefined,
+    threadDur: it.threadDur === null ? undefined : Duration(it.threadDur),
     category: it.cat ?? undefined,
     absTime: it.absTime ?? undefined,
   };
@@ -263,7 +264,7 @@ export class ChromeSliceDetailsTab extends BottomTab<ChromeSliceDetailsTabConfig
     ) {
       this.breakdownByThreadState = await breakDownIntervalByThreadState(
         this.engine,
-        TimeSpan.fromTimeAndDuration(details.ts, details.dur),
+        TimeInterval.after(details.ts, details.dur),
         details.thread.utid,
       );
     }
@@ -366,7 +367,7 @@ export class ChromeSliceDetailsTab extends BottomTab<ChromeSliceDetailsTabConfig
 
   private renderFlow(
     flow: FlowPoint,
-    dur: duration,
+    dur: Duration,
     includeProcessName: boolean,
   ): m.Children {
     const description =
@@ -386,7 +387,7 @@ export class ChromeSliceDetailsTab extends BottomTab<ChromeSliceDetailsTabConfig
           id: asSliceSqlId(flow.sliceId),
           name: description,
           ts: flow.sliceStartTs,
-          dur: flow.sliceEndTs - flow.sliceStartTs,
+          dur: Time.diff(flow.sliceStartTs, flow.sliceEndTs),
           sqlTrackId: flow.trackId,
         }),
       }),

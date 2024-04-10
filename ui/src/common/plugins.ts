@@ -16,7 +16,7 @@ import {v4 as uuidv4} from 'uuid';
 
 import {Disposable, Trash} from '../base/disposable';
 import {Registry} from '../base/registry';
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {globals} from '../frontend/globals';
 import {
   Command,
@@ -308,8 +308,8 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
       });
     },
 
-    panToTimestamp(ts: time): void {
-      globals.panToTimestamp(ts);
+    panToTimestamp(ts: Time): void {
+      globals.timeline.horizontalScrollToTs(ts);
     },
   };
 

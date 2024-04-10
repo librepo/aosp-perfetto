@@ -17,7 +17,7 @@ import m from 'mithril';
 
 import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
-import {time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {TrackCacheEntry} from '../common/track_cache';
 import {raf} from '../core/raf_scheduler';
@@ -35,9 +35,9 @@ import {classNames} from '../base/classnames';
 import {Button} from '../widgets/button';
 import {Popup} from '../widgets/popup';
 import {canvasClip} from '../common/canvas_utils';
-import {TimeScale} from './time_scale';
 import {getLegacySelection} from '../common/state';
 import {CloseTrackButton} from './close_track_button';
+import {TimeScale} from '../base/time_scale';
 
 function getTitleSize(title: string): string | undefined {
   const length = title.length;
@@ -480,7 +480,10 @@ export class TrackPanel implements Panel {
     }
   }
 
-  highlightIfTrackSelected(ctx: CanvasRenderingContext2D, size: PanelSize) {
+  private highlightIfTrackSelected(
+    ctx: CanvasRenderingContext2D,
+    size: PanelSize,
+  ) {
     const {visibleTimeScale} = globals.timeline;
     const selection = getLegacySelection(globals.state);
     if (!selection || selection.kind !== 'AREA') {
@@ -493,52 +496,53 @@ export class TrackPanel implements Panel {
       ctx.fillRect(
         visibleTimeScale.timeToPx(selectedArea.start) + TRACK_SHELL_WIDTH,
         0,
-        visibleTimeScale.durationToPx(selectedAreaDuration),
+        visibleTimeScale.durationToPx(Duration(selectedAreaDuration)),
         size.height,
       );
     }
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    ctx.save();
-    canvasClip(
-      ctx,
-      TRACK_SHELL_WIDTH,
-      0,
-      size.width - TRACK_SHELL_WIDTH,
-      size.height,
-    );
-
-    drawGridLines(ctx, size.width, size.height);
+    const trackSize = {
+      width: size.width - TRACK_SHELL_WIDTH,
+      height: size.height,
+    };
 
     const track = this.attrs.trackFSM;
 
     ctx.save();
     ctx.translate(TRACK_SHELL_WIDTH, 0);
-    if (track !== undefined) {
-      const trackSize = {...size, width: size.width - TRACK_SHELL_WIDTH};
-      if (!track.getError()) {
-        track.update();
-        track.track.render(ctx, trackSize);
-      }
-    } else {
-      checkerboard(ctx, size.height, 0, size.width - TRACK_SHELL_WIDTH);
-    }
-    ctx.restore();
-
-    this.highlightIfTrackSelected(ctx, size);
-
-    const {visibleTimeScale} = globals.timeline;
-    // Draw vertical line when hovering on the notes panel.
-    renderHoveredNoteVertical(ctx, visibleTimeScale, size);
-    renderHoveredCursorVertical(ctx, visibleTimeScale, size);
-    renderWakeupVertical(ctx, visibleTimeScale, size);
-    renderNoteVerticals(ctx, visibleTimeScale, size);
-
+    canvasClip(ctx, 0, 0, trackSize.width, trackSize.height);
+    this.renderTrack(ctx, trackSize, track);
     ctx.restore();
   }
 
-  getSliceRect(tStart: time, tDur: time, depth: number): SliceRect | undefined {
+  private renderTrack(
+    ctx: CanvasRenderingContext2D,
+    trackSize: PanelSize,
+    track: TrackCacheEntry | undefined,
+  ) {
+    const map = new TimeScale(globals.timeline.viewport, 0, trackSize.width);
+
+    drawGridLines(ctx, trackSize.width, trackSize.height);
+
+    if (track !== undefined) {
+      if (!track.getError()) {
+        track.update(trackSize);
+        track.render(ctx, trackSize, map);
+      }
+    } else {
+      checkerboard(ctx, trackSize.height, 0, trackSize.width);
+    }
+
+    this.highlightIfTrackSelected(ctx, trackSize);
+    renderHoveredNoteVertical(ctx, map, trackSize);
+    renderHoveredCursorVertical(ctx, map, trackSize);
+    renderWakeupVertical(ctx, map, trackSize);
+    renderNoteVerticals(ctx, map, trackSize);
+  }
+
+  getSliceRect(tStart: Time, tDur: Time, depth: number): SliceRect | undefined {
     if (this.attrs.trackFSM === undefined) {
       return undefined;
     }
@@ -548,13 +552,13 @@ export class TrackPanel implements Panel {
 
 export function renderHoveredCursorVertical(
   ctx: CanvasRenderingContext2D,
-  visibleTimeScale: TimeScale,
+  map: TimeScale,
   size: PanelSize,
 ) {
   if (globals.state.hoverCursorTimestamp !== -1n) {
     drawVerticalLineAtTime(
       ctx,
-      visibleTimeScale,
+      map,
       globals.state.hoverCursorTimestamp,
       size.height,
       `#344596`,
@@ -564,13 +568,13 @@ export function renderHoveredCursorVertical(
 
 export function renderHoveredNoteVertical(
   ctx: CanvasRenderingContext2D,
-  visibleTimeScale: TimeScale,
+  map: TimeScale,
   size: PanelSize,
 ) {
   if (globals.state.hoveredNoteTimestamp !== -1n) {
     drawVerticalLineAtTime(
       ctx,
-      visibleTimeScale,
+      map,
       globals.state.hoveredNoteTimestamp,
       size.height,
       `#aaa`,
@@ -580,7 +584,7 @@ export function renderHoveredNoteVertical(
 
 export function renderWakeupVertical(
   ctx: CanvasRenderingContext2D,
-  visibleTimeScale: TimeScale,
+  map: TimeScale,
   size: PanelSize,
 ) {
   const currentSelection = getLegacySelection(globals.state);
@@ -591,7 +595,7 @@ export function renderWakeupVertical(
     ) {
       drawVerticalLineAtTime(
         ctx,
-        visibleTimeScale,
+        map,
         globals.sliceDetails.wakeupTs,
         size.height,
         `black`,
@@ -602,7 +606,7 @@ export function renderWakeupVertical(
 
 export function renderNoteVerticals(
   ctx: CanvasRenderingContext2D,
-  visibleTimeScale: TimeScale,
+  map: TimeScale,
   size: PanelSize,
 ) {
   // All marked areas should have semi-transparent vertical lines
@@ -613,7 +617,7 @@ export function renderNoteVerticals(
         'rgba(' + hex.rgb(note.color.substr(1)).toString() + ', 0.65)';
       drawVerticalLineAtTime(
         ctx,
-        visibleTimeScale,
+        map,
         globals.state.areas[note.areaId].start,
         size.height,
         transparentNoteColor,
@@ -621,20 +625,14 @@ export function renderNoteVerticals(
       );
       drawVerticalLineAtTime(
         ctx,
-        visibleTimeScale,
+        map,
         globals.state.areas[note.areaId].end,
         size.height,
         transparentNoteColor,
         1,
       );
     } else if (note.noteType === 'DEFAULT') {
-      drawVerticalLineAtTime(
-        ctx,
-        visibleTimeScale,
-        note.timestamp,
-        size.height,
-        note.color,
-      );
+      drawVerticalLineAtTime(ctx, map, note.timestamp, size.height, note.color);
     }
   }
 }

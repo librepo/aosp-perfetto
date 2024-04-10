@@ -18,14 +18,11 @@ import {Time} from '../base/time';
 
 import {TRACK_SHELL_WIDTH} from './css_constants';
 import {globals} from './globals';
-import {
-  getMaxMajorTicks,
-  TickGenerator,
-  TickType,
-  timeScaleForVisibleWindow,
-} from './gridline_helper';
+import {getMaxMajorTicks, TickGenerator, TickType} from './gridline_helper';
 import {PanelSize} from './panel';
 import {Panel} from './panel_container';
+import {TimeScale} from '../base/time_scale';
+import {canvasClip} from '../common/canvas_utils';
 
 // This is used to display the summary of search results.
 export class TickmarkPanel implements Panel {
@@ -40,21 +37,22 @@ export class TickmarkPanel implements Panel {
   }
 
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize) {
-    const {visibleTimeScale} = globals.timeline;
-
     ctx.fillStyle = '#999';
     ctx.fillRect(TRACK_SHELL_WIDTH - 2, 0, 2, size.height);
 
-    ctx.save();
-    ctx.beginPath();
-    ctx.rect(TRACK_SHELL_WIDTH, 0, size.width - TRACK_SHELL_WIDTH, size.height);
-    ctx.clip();
+    const trackSize = {
+      width: size.width - TRACK_SHELL_WIDTH,
+      height: size.height,
+    };
 
-    const visibleSpan = globals.timeline.visibleTimeSpan;
+    ctx.save();
+    ctx.translate(TRACK_SHELL_WIDTH, 0);
+    canvasClip(ctx, 0, 0, trackSize.width, trackSize.height);
+    const map = new TimeScale(globals.timeline.viewport, 0, trackSize.width);
+
+    const visibleSpan = globals.timeline.viewport.timeInterval;
     if (size.width > TRACK_SHELL_WIDTH && visibleSpan.duration > 0n) {
       const maxMajorTicks = getMaxMajorTicks(size.width - TRACK_SHELL_WIDTH);
-      const map = timeScaleForVisibleWindow(TRACK_SHELL_WIDTH, size.width);
-
       const offset = globals.timestampOffset();
       const tickGen = new TickGenerator(visibleSpan, maxMajorTicks, offset);
       for (const {type, time} of tickGen) {
@@ -67,14 +65,13 @@ export class TickmarkPanel implements Panel {
 
     const data = globals.searchSummary;
     for (let i = 0; i < data.tsStarts.length; i++) {
-      const tStart = Time.fromRaw(data.tsStarts[i]);
-      const tEnd = Time.fromRaw(data.tsEnds[i]);
-      if (!visibleSpan.intersects(tStart, tEnd)) {
+      const tStart = Time(data.tsStarts[i]);
+      const tEnd = Time(data.tsEnds[i]);
+      if (!visibleSpan.overlaps(tStart, tEnd)) {
         continue;
       }
-      const rectStart =
-        Math.max(visibleTimeScale.timeToPx(tStart), 0) + TRACK_SHELL_WIDTH;
-      const rectEnd = visibleTimeScale.timeToPx(tEnd) + TRACK_SHELL_WIDTH;
+      const rectStart = Math.max(map.timeToPx(tStart), 0) + TRACK_SHELL_WIDTH;
+      const rectEnd = map.timeToPx(tEnd) + TRACK_SHELL_WIDTH;
       ctx.fillStyle = '#ffe263';
       ctx.fillRect(
         Math.floor(rectStart),
@@ -87,8 +84,7 @@ export class TickmarkPanel implements Panel {
     if (index !== -1 && index < globals.currentSearchResults.tsStarts.length) {
       const start = globals.currentSearchResults.tsStarts[index];
       const triangleStart =
-        Math.max(visibleTimeScale.timeToPx(Time.fromRaw(start)), 0) +
-        TRACK_SHELL_WIDTH;
+        Math.max(map.timeToPx(Time(start)), 0) + TRACK_SHELL_WIDTH;
       ctx.fillStyle = '#000';
       ctx.beginPath();
       ctx.moveTo(triangleStart, size.height);

@@ -15,7 +15,7 @@
 import {defer, Deferred} from '../base/deferred';
 import {Disposable} from '../base/disposable';
 import {assertExists, assertTrue} from '../base/logging';
-import {duration, Span, Time, time, TimeSpan} from '../base/time';
+import {Time} from '../base/time';
 import {
   ComputeMetricArgs,
   ComputeMetricResult,
@@ -42,6 +42,7 @@ import {
 } from './query_result';
 
 import TPM = TraceProcessorRpc.TraceProcessorMethod;
+import {TimeInterval} from '../base/time_interval';
 
 export interface LoadingTracker {
   beginLoading(): void;
@@ -459,7 +460,7 @@ export abstract class Engine {
     return result.firstRow({cnt: NUM}).cnt;
   }
 
-  async getTraceTimeBounds(): Promise<Span<time, duration>> {
+  async getTraceTimeBounds(): Promise<TimeInterval> {
     const result = await this.query(
       `select start_ts as startTs, end_ts as endTs from trace_bounds`,
     );
@@ -467,13 +468,10 @@ export abstract class Engine {
       startTs: LONG,
       endTs: LONG,
     });
-    return new TimeSpan(
-      Time.fromRaw(bounds.startTs),
-      Time.fromRaw(bounds.endTs),
-    );
+    return TimeInterval.fromEndpoints(Time(bounds.startTs), Time(bounds.endTs));
   }
 
-  async getTracingMetadataTimeBounds(): Promise<Span<time, duration>> {
+  async getTracingMetadataTimeBounds(): Promise<TimeInterval> {
     const queryRes = await this.query(`select
          name,
          int_value as intValue
@@ -488,13 +486,13 @@ export abstract class Engine {
       const timestamp = it.intValue;
       if (timestamp === null) continue;
       if (columnName === 'tracing_disabled_ns') {
-        endBound = Time.min(endBound, Time.fromRaw(timestamp));
+        endBound = Time.min(endBound, Time(timestamp));
       } else {
-        startBound = Time.max(startBound, Time.fromRaw(timestamp));
+        startBound = Time.max(startBound, Time(timestamp));
       }
     }
 
-    return new TimeSpan(startBound, endBound);
+    return TimeInterval.fromEndpoints(startBound, endBound);
   }
 
   getProxy(tag: string): EngineProxy {

@@ -50,6 +50,7 @@ import {addSqlTableTab} from './sql_table/tab';
 import {SqlTables} from './sql_table/well_known_tables';
 import {AttributeModalHolder} from './tables/attribute_modal_holder';
 import {DurationWidget} from './widgets/duration';
+import {Duration} from '../base/time';
 
 interface PathItem {
   tree: PivotTree;
@@ -204,7 +205,7 @@ export class PivotTable implements m.ClassComponent<PivotTableAttrs> {
       (column.column === 'dur' || column.column === 'thread_dur')
     ) {
       if (typeof value === 'bigint') {
-        return m(DurationWidget, {dur: value});
+        return m(DurationWidget, {dur: Duration(value)});
       }
     }
     return `${value}`;

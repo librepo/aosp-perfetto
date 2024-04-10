@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Duration} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {ColumnDef} from '../../common/aggregation_data';
 import {Area, Sorting} from '../../common/state';
 import {globals} from '../../frontend/globals';
@@ -36,7 +36,7 @@ export class CounterAggregationController extends AggregationController {
       }
     }
     if (trackIds.length === 0) return false;
-    const duration = area.end - area.start;
+    const duration = Time.diff(area.start, area.end);
     const durationSec = Duration.toSeconds(duration);
 
     const query = `create view ${this.kind} as select

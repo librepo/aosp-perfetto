@@ -14,9 +14,8 @@
 
 import m from 'mithril';
 
-import {time, Time} from '../base/time';
+import {Time} from '../base/time';
 import {Actions} from '../common/actions';
-import {HighPrecisionTimeSpan} from '../common/high_precision_time';
 import {
   LogBounds,
   LogBoundsKey,
@@ -79,7 +78,7 @@ export class LogPanel implements m.ClassComponent {
     raf.scheduleFullRedraw();
   };
 
-  onRowOver(ts: time) {
+  onRowOver(ts: Time) {
     globals.dispatch(Actions.setHoverCursorTimestamp({ts}));
   }
 
@@ -97,13 +96,9 @@ export class LogPanel implements m.ClassComponent {
       return {isStale: false, total: 0, offset: 0, count: 0};
     }
     const {totalVisibleLogs, firstVisibleLogTs, lastVisibleLogTs} = this.bounds;
-    const vis = globals.timeline.visibleWindowTime;
+    const vis = globals.timeline.viewport.timeInterval;
 
-    const visibleLogSpan = new HighPrecisionTimeSpan(
-      firstVisibleLogTs,
-      lastVisibleLogTs,
-    );
-    const isStale = !vis.contains(visibleLogSpan);
+    const isStale = !vis.envelopes(firstVisibleLogTs, lastVisibleLogTs);
     const offset = Math.min(this.visibleRowOffset, totalVisibleLogs);
     const visCount = Math.min(totalVisibleLogs - offset, this.visibleRowCount);
     return {isStale, total: totalVisibleLogs, count: visCount, offset};

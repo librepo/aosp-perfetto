@@ -28,7 +28,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
 import {asUpid, Upid} from '../../frontend/sql_types';
@@ -42,10 +42,10 @@ import {SqlRef} from '../../widgets/sql_ref';
 import {dictToTreeNodes, Tree} from '../../widgets/tree';
 
 interface Data {
-  ts: time;
-  dur: duration;
+  ts: Time;
+  dur: Duration;
   interactionType: string;
-  totalDurationMs: duration;
+  totalDuration: Duration;
   upid: Upid;
 }
 
@@ -86,10 +86,10 @@ export class WebContentInteractionPanel extends BottomTab<GenericSliceDetailsTab
     });
 
     this.data = {
-      ts: Time.fromRaw(iter.ts),
-      dur: iter.ts,
+      ts: Time(iter.ts),
+      dur: Duration(iter.ts),
       interactionType: iter.interactionType,
-      totalDurationMs: iter.totalDurationMs,
+      totalDuration: Duration(iter.totalDurationMs),
       upid: asUpid(iter.upid),
     };
 
@@ -104,7 +104,7 @@ export class WebContentInteractionPanel extends BottomTab<GenericSliceDetailsTab
     details['Duration'] = m(DurationWidget, {dur: this.data.dur});
     details['Renderer Upid'] = this.data.upid;
     details['Total duration of all events'] = m(DurationWidget, {
-      dur: this.data.totalDurationMs,
+      dur: this.data.totalDuration,
     });
     details['SQL ID'] = m(SqlRef, {
       table: 'chrome_web_content_interactions',
