@@ -181,22 +181,29 @@ class TestResolver(unittest.TestCase):
     type_hints = {'key': Constraint[str]}
     self.assertEqual(
         _args_dict_from_uri('foo:key=v1', type_hints),
-        {'key': ConstraintClass('v1', ConstraintClass.Op.EQ)})
+        {'key': [ConstraintClass('v1', ConstraintClass.Op.EQ)]})
     self.assertEqual(
         _args_dict_from_uri('foo:key!=v1', type_hints),
-        {'key': ConstraintClass('v1', ConstraintClass.Op.NE)})
+        {'key': [ConstraintClass('v1', ConstraintClass.Op.NE)]})
     self.assertEqual(
         _args_dict_from_uri('foo:key<=v1', type_hints),
-        {'key': ConstraintClass('v1', ConstraintClass.Op.LE)})
+        {'key': [ConstraintClass('v1', ConstraintClass.Op.LE)]})
     self.assertEqual(
         _args_dict_from_uri('foo:key>=v1', type_hints),
-        {'key': ConstraintClass('v1', ConstraintClass.Op.GE)})
+        {'key': [ConstraintClass('v1', ConstraintClass.Op.GE)]})
     self.assertEqual(
         _args_dict_from_uri('foo:key>v1', type_hints),
-        {'key': ConstraintClass('v1', ConstraintClass.Op.GT)})
+        {'key': [ConstraintClass('v1', ConstraintClass.Op.GT)]})
     self.assertEqual(
         _args_dict_from_uri('foo:key<v1', type_hints),
-        {'key': ConstraintClass('v1', ConstraintClass.Op.LT)})
+        {'key': [ConstraintClass('v1', ConstraintClass.Op.LT)]})
+    self.assertEqual(
+        _args_dict_from_uri('foo:key>v1;key<=v2', type_hints), {
+            'key': [
+                ConstraintClass('v1', ConstraintClass.Op.GT),
+                ConstraintClass('v2', ConstraintClass.Op.LE)
+            ]
+        })
 
   def _check_resolver_result(self,
                              foo_res,
