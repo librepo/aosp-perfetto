@@ -58,6 +58,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9daca9f_884bb7dd",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-10T12:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f94d0c61_708fcc97",
+      "range": {
+        "startLine": 654,
+        "startChar": 37,
+        "endLine": 654,
+        "endChar": 71
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18e829ef_a01bd189",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-04-09T15:38:10Z",
       "side": 1,
       "message": "nit: just kernelFlags is fine, kernelFlagsAr is a bit opaque",
+      "range": {
+        "startLine": 772,
+        "startChar": 21,
+        "endLine": 772,
+        "endChar": 23
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea19288_01a8a858",
+        "filename": "ui/src/common/recordingV2/recording_config_utils.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 772,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-10T12:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18e829ef_a01bd189",
       "range": {
         "startLine": 772,
         "startChar": 21,
@@ -104,6 +152,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e386dc6_ea03c9ac",
+        "filename": "ui/src/frontend/record_page.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-10T12:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b6c4fa_0029b53d",
+      "range": {
+        "startLine": 819,
+        "startChar": 45,
+        "endLine": 819,
+        "endChar": 47
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0bb3ce6_e01db8ac",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-04-09T15:38:10Z",
       "side": 1,
       "message": "Is this accurate?",
+      "range": {
+        "startLine": 497,
+        "startChar": 0,
+        "endLine": 498,
+        "endChar": 45
+      },
+      "revId": "5fdb8b011497b6410d7e16b3c0afebf3f32c5f2c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5c86bf_e2e602c5",
+        "filename": "ui/src/frontend/record_page_v2.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-10T12:53:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0bb3ce6_e01db8ac",
       "range": {
         "startLine": 497,
         "startChar": 0,
