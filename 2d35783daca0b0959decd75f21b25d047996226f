@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe42871_fd433710",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-11T17:02:04Z",
+      "side": 1,
+      "message": "Niice. LGTM with few minor comments",
+      "revId": "2d35783daca0b0959decd75f21b25d047996226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a62dd69_1430827b",
+        "filename": "ui/src/assets/track_panel.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-11T17:02:04Z",
+      "side": 1,
+      "message": "can you move this up, after the grid-template-rows? It\u0027s hard to spot here and almost feels part of ::After",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "2d35783daca0b0959decd75f21b25d047996226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4349caf5_a26479d6",
+        "filename": "ui/src/assets/track_panel.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-11T17:02:04Z",
+      "side": 1,
+      "message": "move down?\nI usually find the following pattern easier to read: \n\n```\n.parent {\n  property-1-of-parent: ...\n  property-2-of-parent: ...\n  property-3-of-parent: ...\n  \n  \n  .child-1 {...}\n  \n  .child-2 {...}\n}\n\n```",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "2d35783daca0b0959decd75f21b25d047996226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd70430_adc1c218",
+        "filename": "ui/src/assets/track_panel.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-11T17:02:04Z",
+      "side": 1,
+      "message": "MDN suggests `@container (height \u003c 26px)` not sure if it\u0027s the same or there is a different semantic here.",
+      "range": {
+        "startLine": 247,
+        "startChar": 12,
+        "endLine": 247,
+        "endChar": 28
+      },
+      "revId": "2d35783daca0b0959decd75f21b25d047996226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
