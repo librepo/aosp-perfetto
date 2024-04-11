@@ -85,6 +85,10 @@ base::Status TraceRedactor::Collect(
 
   const Trace::Decoder trace_decoder(view.data(), view.length());
 
+  for (const auto& collector : collectors_) {
+    collector.get()->Before(context);
+  }
+
   for (auto packet_it = trace_decoder.packet(); packet_it; ++packet_it) {
     const TracePacket::Decoder packet(packet_it->as_bytes());
 
@@ -110,6 +114,10 @@ base::Status TraceRedactor::Collect(
     if (collectors.empty()) {
       break;
     }
+  }
+
+  for (const auto& collector : collectors_) {
+    collector.get()->End(context);
   }
 
   return base::OkStatus();
