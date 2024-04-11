@@ -118,7 +118,7 @@ class BuildTimelineTest : public testing::Test,
 
     process_tree->set_collection_end_timestamp(timestamp);
 
-    std::string packet_str = packet.SerializeAsString();
+    auto packet_str = packet.SerializeAsString();
     return build_.Collect(protos::pbzero::TracePacket::Decoder(packet_str),
                           &context_);
   }
@@ -142,11 +142,18 @@ class BuildTimelineTest : public testing::Test,
     process_free->set_pid(kUnityTid);
     process_free->set_prio(120);
 
-    std::string packet_str = packet.SerializeAsString();
+    auto packet_str = packet.SerializeAsString();
     return build_.Collect(protos::pbzero::TracePacket::Decoder(packet_str),
                           &context_);
   }
 
+  base::Status Before() { return build_.Begin(&context_); }
+
+  base::Status After() { return build_.End(&context_); }
+
+  const ProcessThreadTimeline& timeline() const { return *context_.timeline; }
+
+ private:
   BuildTimeline build_;
   Context context_;
 };
@@ -156,12 +163,16 @@ class BuildTimelineWithProcessTree : public BuildTimelineTest {};
 TEST_P(BuildTimelineWithProcessTree, FindsOpenSpans) {
   auto params = GetParam();
 
-  auto result = PushProcessTreePacket(kProcessTreeTimestamp);
-  ASSERT_OK(result) << result.message();
+  auto before = Before();
+  ASSERT_OK(before) << before.c_message();
 
-  context_.timeline->Sort();
+  auto push_tree = PushProcessTreePacket(kProcessTreeTimestamp);
+  ASSERT_OK(push_tree) << push_tree.c_message();
 
-  auto slice = context_.timeline->Search(params.ts(), params.pid());
+  auto after = After();
+  ASSERT_OK(after) << after.c_message();
+
+  auto slice = timeline().Search(params.ts(), params.pid());
   ASSERT_EQ(slice.pid, params.pid());
   ASSERT_EQ(slice.uid, params.uid());
 }
@@ -191,15 +202,19 @@ class BuildTimelineWithFreeProcess : public BuildTimelineTest {};
 TEST_P(BuildTimelineWithFreeProcess, FindsClosedSpans) {
   auto params = GetParam();
 
-  auto result = PushProcessTreePacket(kProcessTreeTimestamp);
-  ASSERT_OK(result) << result.message();
+  auto before = Before();
+  ASSERT_OK(before) << before.c_message();
 
-  result = PushSchedProcessFreePacket(kThreadFreeTimestamp);
-  ASSERT_OK(result) << result.message();
+  auto push_tree = PushProcessTreePacket(kProcessTreeTimestamp);
+  ASSERT_OK(push_tree) << push_tree.c_message();
 
-  context_.timeline->Sort();
+  auto push_free = PushSchedProcessFreePacket(kThreadFreeTimestamp);
+  ASSERT_OK(push_free) << push_free.c_message();
 
-  auto slice = context_.timeline->Search(params.ts(), params.pid());
+  auto after = After();
+  ASSERT_OK(after) << after.c_message();
+
+  auto slice = timeline().Search(params.ts(), params.pid());
   ASSERT_EQ(slice.pid, params.pid());
   ASSERT_EQ(slice.uid, params.uid());
 }

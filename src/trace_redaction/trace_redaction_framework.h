@@ -25,8 +25,9 @@
 #include "perfetto/base/flat_set.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
-#include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "src/trace_redaction/process_thread_timeline.h"
+
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto::trace_redaction {
 
@@ -167,13 +168,6 @@ class Context {
   //    2. read-only
   //
   // Attempting to use the timeline incorrectly results in undefined behaviour.
-  //
-  // To use a timeline, the primitive needs to be "built" (add events) and then
-  // "sealed" (transition to read-only).
-  //
-  // A timeline must have Sort() called to change from write-only to read-only.
-  // After Sort(), Flatten() and Reduce() can be called (optional) to improve
-  // the practical look-up times (compared to theoretical look-up times).
   std::unique_ptr<ProcessThreadTimeline> timeline;
 };
 

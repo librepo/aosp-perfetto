@@ -23,29 +23,20 @@ namespace perfetto::trace_redaction {
 
 base::Status OptimizeTimeline::Build(Context* context) const {
   if (!context->timeline) {
-    return base::ErrStatus(
-        "Cannot optimize a null timeline. Are you missing BuildTimeline or an "
-        "alternative?");
+    return base::ErrStatus("OptimizeTimeline: missing timeline.");
   }
 
   if (!context->package_uid.has_value()) {
-    return base::ErrStatus(
-        "Missing package uid. Are you missing FindPackageUid or an "
-        "alternative?");
+    return base::ErrStatus("OptimizeTimeline: missing package uid.");
   }
-
-  auto* timeline = context->timeline.get();
-
-  // Change the timeline from read-only to write only mode.
-  timeline->Sort();
 
   // Goes over the whole timeline, reducing the distance between a pid and its
   // uid.
-  timeline->Flatten();
+  context->timeline->Flatten();
 
   // Reduce the number of events. This makes the timeline specific to the
   // package uid (i.e. either 0 or package_uid will be returned).
-  timeline->Reduce(*context->package_uid);
+  context->timeline->Reduce(*context->package_uid);
 
   return base::OkStatus();
 }
