@@ -43,6 +43,7 @@ export class OverviewTimelinePanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly height = 70;
 
   private width = 0;
   private gesture?: DragGestureHandler;
