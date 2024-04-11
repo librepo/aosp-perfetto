@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17d8b76_ff4517a9",
+        "filename": "src/trace_processor/importers/common/process_tracker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-11T14:56:56Z",
+      "side": 1,
+      "message": "The need for per-cpu swapper thread is seen when collect a boot trace using the \u0027preserve_ftrace_buffer: true\u0027 option. Will fix this separately.",
+      "parentUuid": "9106b0b6_0fa0e00b",
+      "range": {
+        "startLine": 36,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 0
+      },
+      "revId": "01692d2e37ee5a52c9589ab87a71bd0c891c553d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da2cfa5e_9c5a179a",
