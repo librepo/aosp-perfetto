@@ -19,7 +19,7 @@ import {
   ErrorDetails,
   reportError,
 } from '../base/logging';
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {
   ConversionJobName,
   ConversionJobStatus,
@@ -193,7 +193,7 @@ interface ConvertTraceToPprofArgs {
   kind: 'ConvertTraceToPprof';
   trace: Blob;
   pid: number;
-  ts: time;
+  ts: Time;
 }
 
 function isConvertTraceToPprof(msg: Args): msg is ConvertTraceToPprofArgs {
@@ -203,7 +203,7 @@ function isConvertTraceToPprof(msg: Args): msg is ConvertTraceToPprofArgs {
   return true;
 }
 
-async function ConvertTraceToPprof(trace: Blob, pid: number, ts: time) {
+async function ConvertTraceToPprof(trace: Blob, pid: number, ts: Time) {
   const jobName = 'convert_pprof';
   updateJobStatus(jobName, ConversionJobStatus.InProgress);
   const args = [

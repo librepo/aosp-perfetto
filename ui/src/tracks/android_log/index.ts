@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
@@ -82,9 +82,9 @@ class AndroidLogTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     const queryRes = await this.engine.query(`
       select
@@ -149,7 +149,7 @@ class AndroidLogTrack implements Track {
         }
         if (!hasEventsForCurColor) continue;
         ctx.fillStyle = LEVELS[lev].color;
-        const timestamp = Time.fromRaw(data.timestamps[i]);
+        const timestamp = Time(data.timestamps[i]);
         const px = Math.floor(visibleTimeScale.timeToPx(timestamp));
         ctx.fillRect(px, MARGIN_TOP + blockH * lev, quantWidth, blockH);
       } // for(lev)

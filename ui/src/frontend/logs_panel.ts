@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {time, Time} from '../base/time';
+import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {HighPrecisionTimeSpan} from '../common/high_precision_time';
 import {
@@ -79,7 +79,7 @@ export class LogPanel implements m.ClassComponent {
     raf.scheduleFullRedraw();
   };
 
-  onRowOver(ts: time) {
+  onRowOver(ts: Time) {
     globals.dispatch(Actions.setHoverCursorTimestamp({ts}));
   }
 

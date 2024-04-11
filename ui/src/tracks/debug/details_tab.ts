@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {raf} from '../../core/raf_scheduler';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
@@ -77,8 +77,8 @@ export class DebugSliceDetailsTab extends BottomTab<GenericSliceDetailsTabConfig
 
   data?: {
     name: string;
-    ts: time;
-    dur: duration;
+    ts: Time;
+    dur: Duration;
     args: {[key: string]: ColumnType};
   };
   // We will try to interpret the arguments as references into well-known
@@ -96,8 +96,8 @@ export class DebugSliceDetailsTab extends BottomTab<GenericSliceDetailsTabConfig
 
   private async maybeLoadThreadState(
     id: number | undefined,
-    ts: time,
-    dur: duration,
+    ts: Time,
+    dur: Duration,
     table: string | undefined,
     utid?: Utid,
   ): Promise<ThreadState | undefined> {
@@ -136,8 +136,8 @@ export class DebugSliceDetailsTab extends BottomTab<GenericSliceDetailsTabConfig
 
   private async maybeLoadSlice(
     id: number | undefined,
-    ts: time,
-    dur: duration,
+    ts: Time,
+    dur: Duration,
     table: string | undefined,
     trackId?: number,
   ): Promise<SliceDetails | undefined> {
@@ -198,8 +198,8 @@ export class DebugSliceDetailsTab extends BottomTab<GenericSliceDetailsTabConfig
     });
     this.data = {
       name: row.name,
-      ts: Time.fromRaw(row.ts),
-      dur: row.dur,
+      ts: Time(row.ts),
+      dur: Duration(row.dur),
       args: {},
     };
 

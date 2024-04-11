@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {EngineProxy} from '../../trace_processor/engine';
 import {LONG, NUM, STR} from '../../trace_processor/query_result';
 import {VegaView} from '../../widgets/vega_view';
@@ -33,7 +33,7 @@ interface ScrollDeltaPlotDatum {
 }
 
 export interface ScrollDeltaDetails {
-  ts: time;
+  ts: Time;
   scrollUpdateIds: string;
   scrollDelta: number;
   scrollOffset: number;
@@ -46,8 +46,8 @@ export interface JankIntervalPlotDetails {
 
 export async function getUserScrollDeltas(
   engine: EngineProxy,
-  startTs: time,
-  dur: duration,
+  startTs: Time,
+  dur: Duration,
 ): Promise<ScrollDeltaDetails[]> {
   const queryResult = await engine.query(`
     INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_offsets;
@@ -71,7 +71,7 @@ export async function getUserScrollDeltas(
 
   for (; it.valid(); it.next()) {
     deltas.push({
-      ts: Time.fromRaw(it.ts),
+      ts: Time(it.ts),
       scrollUpdateIds: it.scrollUpdateId.toString(),
       scrollOffset: it.offsetY,
       scrollDelta: it.deltaY,
@@ -83,8 +83,8 @@ export async function getUserScrollDeltas(
 
 export async function getAppliedScrollDeltas(
   engine: EngineProxy,
-  startTs: time,
-  dur: duration,
+  startTs: Time,
+  dur: Duration,
 ): Promise<ScrollDeltaDetails[]> {
   const queryResult = await engine.query(`
     INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_offsets;
@@ -121,7 +121,7 @@ export async function getAppliedScrollDeltas(
     offset = it.offsetY;
 
     deltas.push({
-      ts: Time.fromRaw(it.ts),
+      ts: Time(it.ts),
       scrollUpdateIds: it.scrollUpdateIds,
       scrollOffset: offset,
       scrollDelta: it.deltaY,
@@ -133,8 +133,8 @@ export async function getAppliedScrollDeltas(
 
 export async function getJankIntervals(
   engine: EngineProxy,
-  startTs: time,
-  dur: duration,
+  startTs: Time,
+  dur: Duration,
 ): Promise<JankIntervalPlotDetails[]> {
   const queryResult = await engine.query(`
     INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_jank_intervals;

@@ -17,7 +17,7 @@ import m from 'mithril';
 
 import {currentTargetOffset} from '../base/dom_utils';
 import {Icons} from '../base/semantic_icons';
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {TrackCacheEntry} from '../common/track_cache';
 import {raf} from '../core/raf_scheduler';
@@ -487,7 +487,10 @@ export class TrackPanel implements Panel {
       return;
     }
     const selectedArea = globals.state.areas[selection.areaId];
-    const selectedAreaDuration = selectedArea.end - selectedArea.start;
+    const selectedAreaDuration = Time.diff(
+      selectedArea.end,
+      selectedArea.start,
+    );
     if (selectedArea.tracks.includes(this.attrs.trackKey)) {
       ctx.fillStyle = SELECTION_FILL_COLOR;
       ctx.fillRect(
@@ -538,7 +541,7 @@ export class TrackPanel implements Panel {
     ctx.restore();
   }
 
-  getSliceRect(tStart: time, tDur: time, depth: number): SliceRect | undefined {
+  getSliceRect(tStart: Time, tDur: Time, depth: number): SliceRect | undefined {
     if (this.attrs.trackFSM === undefined) {
       return undefined;
     }

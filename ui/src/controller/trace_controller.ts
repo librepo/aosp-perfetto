@@ -14,7 +14,7 @@
 
 import {BigintMath} from '../base/bigint_math';
 import {assertExists, assertTrue} from '../base/logging';
-import {Duration, duration, Span, time, Time, TimeSpan} from '../base/time';
+import {Duration, Span, Time, TimeSpan} from '../base/time';
 import {Actions, DeferredAction} from '../common/actions';
 import {cacheTrace} from '../common/cache_manager';
 import {
@@ -510,13 +510,13 @@ export class TraceController extends Controller<States> {
     );
     // We don't know the resolution at this point. However this will be
     // replaced in 50ms so a guess is fine.
-    const resolution = visibleTimeSpan.duration.divide(1000).toTime();
+    const resolution: Duration = visibleTimeSpan.duration.divide(1000).toTime();
     actions.push(
       Actions.setVisibleTraceTime({
         start: visibleTimeSpan.start.toTime(),
         end: visibleTimeSpan.end.toTime(),
         lastUpdate: Date.now() / 1000,
-        resolution: BigintMath.max(resolution, 1n),
+        resolution: Duration.max(resolution, Duration(1n)),
       }),
     );
 
@@ -587,16 +587,16 @@ export class TraceController extends Controller<States> {
         if (it.clockName === 'REALTIME') {
           snapshot = {
             clockName: it.clockName,
-            ts: Time.fromRaw(it.ts),
-            clockValue: Time.fromRaw(it.clockValue),
+            ts: Time(it.ts),
+            clockValue: Time(it.clockValue),
           };
           break;
         } else if (it.clockName === 'REALTIME_COARSE') {
           if (snapshot.clockName !== 'REALTIME') {
             snapshot = {
               clockName: it.clockName,
-              ts: Time.fromRaw(it.ts),
-              clockValue: Time.fromRaw(it.clockValue),
+              ts: Time(it.ts),
+              clockValue: Time(it.clockValue),
             };
           }
         }
@@ -714,7 +714,7 @@ export class TraceController extends Controller<States> {
     const profile = await assertExists(this.engine).query(query);
     if (profile.numRows() !== 1) return;
     const row = profile.firstRow({ts: LONG, type: STR, upid: NUM});
-    const ts = Time.fromRaw(row.ts);
+    const ts = Time(row.ts);
     let profType = row.type;
     if (profType == 'heap_profile:libc.malloc,com.android.art') {
       profType = 'heap_profile:com.android.art,libc.malloc';
@@ -827,10 +827,10 @@ export class TraceController extends Controller<States> {
     publishThreads(threads);
   }
 
-  private async loadTimelineOverview(trace: Span<time, duration>) {
+  private async loadTimelineOverview(trace: Span<Time, Duration>) {
     clearOverviewData();
     const engine = assertExists<Engine>(this.engine);
-    const stepSize = Duration.max(1n, trace.duration / 100n);
+    const stepSize = Duration(BigintMath.max(1n, trace.duration / 100n));
     const hasSchedSql = 'select ts from sched limit 1';
     const hasSchedOverview = (await engine.query(hasSchedSql)).numRows() > 0;
     if (hasSchedOverview) {
@@ -895,7 +895,7 @@ export class TraceController extends Controller<States> {
       const upid = it.upid;
       const load = it.load;
 
-      const start = Time.add(trace.start, stepSize * bucket);
+      const start = Time.add(trace.start, Duration(stepSize * bucket));
       const end = Time.add(start, stepSize);
 
       const upidStr = upid.toString();
@@ -1115,8 +1115,8 @@ export class TraceController extends Controller<States> {
   }
 
   private zoomPendingDeeplink(visStart: string, visEnd: string) {
-    const visualStart = Time.fromRaw(BigInt(visStart));
-    const visualEnd = Time.fromRaw(BigInt(visEnd));
+    const visualStart = Time(BigInt(visStart));
+    const visualEnd = Time(BigInt(visEnd));
     const traceTime = globals.stateTraceTimeTP();
 
     if (
@@ -1129,13 +1129,13 @@ export class TraceController extends Controller<States> {
       return;
     }
 
-    const res = (visualEnd - visualStart) / 1000n;
+    const res = Duration((visualEnd - visualStart) / 1000n);
 
     globals.dispatch(
       Actions.setVisibleTraceTime({
         start: visualStart,
         end: visualEnd,
-        resolution: BigintMath.max(res, 1n),
+        resolution: Duration.max(res, Duration(1n)),
         lastUpdate: Date.now() / 1000,
       }),
     );
@@ -1148,22 +1148,22 @@ async function computeFtraceBounds(engine: Engine): Promise<TimeSpan | null> {
   `);
   const {start, end} = result.firstRow({start: LONG_NULL, end: LONG_NULL});
   if (start !== null && end !== null) {
-    return new TimeSpan(Time.fromRaw(start), Time.fromRaw(end));
+    return new TimeSpan(Time(start), Time(end));
   }
   return null;
 }
 
-async function computeTraceReliableRangeStart(engine: Engine): Promise<time> {
+async function computeTraceReliableRangeStart(engine: Engine): Promise<Time> {
   const result =
     await engine.query(`SELECT RUN_METRIC('chrome/chrome_reliable_range.sql');
        SELECT start FROM chrome_reliable_range`);
   const bounds = result.firstRow({start: LONG});
-  return Time.fromRaw(bounds.start);
+  return Time(bounds.start);
 }
 
 async function computeVisibleTime(
-  traceStart: time,
-  traceEnd: time,
+  traceStart: Time,
+  traceEnd: Time,
   isJsonTrace: boolean,
   engine: Engine,
 ): Promise<Span<HighPrecisionTime>> {

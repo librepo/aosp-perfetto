@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Icons} from '../../base/semantic_icons';
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {Actions} from '../../common/actions';
 import {globals} from '../../frontend/globals';
@@ -40,8 +40,8 @@ export interface EventLatencyStage {
   name: string;
   // Slice id of the top level EventLatency slice (not a stage).
   eventLatencyId: SliceSqlId;
-  ts: time;
-  dur: duration;
+  ts: Time;
+  dur: Duration;
 }
 
 export interface EventLatencyCauseThreadTracks {
@@ -84,8 +84,8 @@ export async function getScrollJankCauseStage(
     const stageDetails: EventLatencyStage = {
       name: cause,
       eventLatencyId: eventLatencyId,
-      ts: Time.fromRaw(causeIt.ts),
-      dur: causeIt.dur,
+      ts: Time(causeIt.ts),
+      dur: Duration(causeIt.dur),
     };
 
     return stageDetails;
@@ -179,8 +179,8 @@ async function getChromeCauseTracks(
 
 export function getCauseLink(
   threadTracks: EventLatencyCauseThreadTracks,
-  ts: time | undefined,
-  dur: duration | undefined,
+  ts: Time | undefined,
+  dur: Duration | undefined,
 ): m.Child {
   const trackKeys: string[] = [];
   for (const trackId of threadTracks.trackIds) {
@@ -206,14 +206,14 @@ export function getCauseLink(
         onclick: () => {
           verticalScrollToTrack(trackKeys[0], true);
           if (exists(ts) && exists(dur)) {
-            focusHorizontalRange(ts, Time.fromRaw(ts + dur), 0.3);
-            globals.timeline.selectArea(ts, Time.fromRaw(ts + dur), trackKeys);
+            focusHorizontalRange(ts, Time(ts + dur), 0.3);
+            globals.timeline.selectArea(ts, Time(ts + dur), trackKeys);
 
             globals.dispatch(
               Actions.selectArea({
                 area: {
                   start: ts,
-                  end: Time.fromRaw(ts + dur),
+                  end: Time(ts + dur),
                   tracks: trackKeys,
                 },
               }),
