@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6704a433_7778e63d",
+        "filename": "src/trace_redaction/redact_ftrace_event.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-11T14:47:35Z",
+      "side": 1,
+      "message": "nit: this is just protozero::ProtoDecoder",
+      "range": {
+        "startLine": 83,
+        "startChar": 49,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "495e4b7b31045730ba12eaf79cb8bdc48b8df9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
