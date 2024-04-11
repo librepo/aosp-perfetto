@@ -46,6 +46,30 @@
       },
       "revId": "495e4b7b31045730ba12eaf79cb8bdc48b8df9a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef95fe07_da61a5ec",
+        "filename": "src/trace_redaction/redact_ftrace_event.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-11T14:57:44Z",
+      "side": 1,
+      "message": "Yes I would argue it is but then you can just instantiate FtraceEvent::Decoder in the if() branch: it\u0027s got ~the same performance cost as what you\u0027re doing here.",
+      "parentUuid": "40b48e16_17ab70ca",
+      "range": {
+        "startLine": 83,
+        "startChar": 49,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "495e4b7b31045730ba12eaf79cb8bdc48b8df9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
