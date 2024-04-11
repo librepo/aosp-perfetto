@@ -67,8 +67,8 @@ export class TickmarkPanel implements Panel {
 
     const data = globals.searchSummary;
     for (let i = 0; i < data.tsStarts.length; i++) {
-      const tStart = Time.fromRaw(data.tsStarts[i]);
-      const tEnd = Time.fromRaw(data.tsEnds[i]);
+      const tStart = Time(data.tsStarts[i]);
+      const tEnd = Time(data.tsEnds[i]);
       if (!visibleSpan.intersects(tStart, tEnd)) {
         continue;
       }
@@ -87,8 +87,7 @@ export class TickmarkPanel implements Panel {
     if (index !== -1 && index < globals.currentSearchResults.tsStarts.length) {
       const start = globals.currentSearchResults.tsStarts[index];
       const triangleStart =
-        Math.max(visibleTimeScale.timeToPx(Time.fromRaw(start)), 0) +
-        TRACK_SHELL_WIDTH;
+        Math.max(visibleTimeScale.timeToPx(Time(start)), 0) + TRACK_SHELL_WIDTH;
       ctx.fillStyle = '#000';
       ctx.beginPath();
       ctx.moveTo(triangleStart, size.height);

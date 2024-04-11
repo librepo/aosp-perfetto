@@ -15,7 +15,7 @@
 import {Draft} from 'immer';
 
 import {assertExists, assertTrue} from '../base/logging';
-import {duration, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {RecordConfig} from '../controller/record_config_types';
 import {
   GenericSliceDetailsTabConfig,
@@ -529,7 +529,7 @@ export const StateActions = {
 
   addAutomaticNote(
     state: StateDraft,
-    args: {timestamp: time; color: string; text: string},
+    args: {timestamp: Time; color: string; text: string},
   ): void {
     const id = generateNextId(state);
     state.notes[id] = {
@@ -541,7 +541,7 @@ export const StateActions = {
     };
   },
 
-  addNote(state: StateDraft, args: {timestamp: time; color: string}): void {
+  addNote(state: StateDraft, args: {timestamp: Time; color: string}): void {
     const id = generateNextId(state);
     state.notes[id] = {
       noteType: 'DEFAULT',
@@ -644,7 +644,7 @@ export const StateActions = {
 
   selectCounter(
     state: StateDraft,
-    args: {leftTs: time; rightTs: time; id: number; trackKey: string},
+    args: {leftTs: Time; rightTs: Time; id: number; trackKey: string},
   ): void {
     state.selection = {
       kind: 'legacy',
@@ -660,7 +660,7 @@ export const StateActions = {
 
   selectHeapProfile(
     state: StateDraft,
-    args: {id: number; upid: number; ts: time; type: ProfileType},
+    args: {id: number; upid: number; ts: Time; type: ProfileType},
   ): void {
     state.selection = {
       kind: 'legacy',
@@ -674,7 +674,7 @@ export const StateActions = {
     };
     this.openFlamegraph(state, {
       type: args.type,
-      start: state.traceTime.start as time, // TODO(stevegolton): Avoid type assertion here.
+      start: state.traceTime.start as Time, // TODO(stevegolton): Avoid type assertion here.
       end: args.ts,
       upids: [args.upid],
       viewingOption: defaultViewingOption(args.type),
@@ -686,8 +686,8 @@ export const StateActions = {
     args: {
       id: number;
       upid: number;
-      leftTs: time;
-      rightTs: time;
+      leftTs: Time;
+      rightTs: Time;
       type: ProfileType;
     },
   ): void {
@@ -715,8 +715,8 @@ export const StateActions = {
     state: StateDraft,
     args: {
       upids: number[];
-      start: time;
-      end: time;
+      start: Time;
+      end: Time;
       type: ProfileType;
       viewingOption: FlamegraphStateViewingOption;
     },
@@ -735,7 +735,7 @@ export const StateActions = {
 
   selectCpuProfileSample(
     state: StateDraft,
-    args: {id: number; utid: number; ts: time},
+    args: {id: number; utid: number; ts: Time},
   ): void {
     state.selection = {
       kind: 'legacy',
@@ -798,8 +798,8 @@ export const StateActions = {
     args: {
       id: number;
       sqlTableName: string;
-      start: time;
-      duration: duration;
+      start: Time;
+      duration: Duration;
       trackKey: string;
       detailsPanelConfig: {
         kind: string;
@@ -1017,11 +1017,11 @@ export const StateActions = {
     state.searchIndex = args.index;
   },
 
-  setHoverCursorTimestamp(state: StateDraft, args: {ts: time}) {
+  setHoverCursorTimestamp(state: StateDraft, args: {ts: Time}) {
     state.hoverCursorTimestamp = args.ts;
   },
 
-  setHoveredNoteTimestamp(state: StateDraft, args: {ts: time}) {
+  setHoveredNoteTimestamp(state: StateDraft, args: {ts: Time}) {
     state.hoveredNoteTimestamp = args.ts;
   },
 

@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {sqliteString} from '../base/string_utils';
-import {Duration, duration, Span, time, Time, TimeSpan} from '../base/time';
+import {Duration, Span, Time, TimeSpan} from '../base/time';
 import {exists} from '../base/utils';
 import {CurrentSearchResults, SearchSummary} from '../common/search_data';
 import {OmniboxState} from '../common/state';
@@ -32,8 +32,8 @@ export interface SearchControllerArgs {
 
 export class SearchController extends Controller<'main'> {
   private engine: Engine;
-  private previousSpan: Span<time, duration>;
-  private previousResolution: duration;
+  private previousSpan: Span<Time, Duration>;
+  private previousResolution: Duration;
   private previousOmniboxState?: OmniboxState;
   private updateInProgress: boolean;
   private setupInProgress: boolean;
@@ -41,10 +41,10 @@ export class SearchController extends Controller<'main'> {
   constructor(args: SearchControllerArgs) {
     super('main');
     this.engine = args.engine;
-    this.previousSpan = new TimeSpan(Time.fromRaw(0n), Time.fromRaw(1n));
+    this.previousSpan = new TimeSpan(Time(0n), Time(1n));
     this.updateInProgress = false;
     this.setupInProgress = true;
-    this.previousResolution = 1n;
+    this.previousResolution = Duration(1n);
     this.setup().finally(() => {
       this.setupInProgress = false;
       this.run();
@@ -134,16 +134,16 @@ export class SearchController extends Controller<'main'> {
 
   private async update(
     search: string,
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<SearchSummary> {
     const searchLiteral = escapeSearchQuery(search);
 
-    const quantum = resolution * 10n;
+    const quantum = Duration(resolution * 10n);
     start = Time.quantFloor(start, quantum);
 
-    const windowDur = Duration.max(Time.diff(end, start), 1n);
+    const windowDur = Duration.max(Time.diff(end, start), Duration(1n));
     await this.query(`update search_summary_window set
       window_start=${start},
       window_dur=${windowDur},

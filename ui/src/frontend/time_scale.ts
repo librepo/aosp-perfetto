@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {duration, Span, time} from '../base/time';
+import {Duration, Span, Time} from '../base/time';
 import {
   HighPrecisionTime,
   HighPrecisionTimeSpan,
@@ -45,7 +45,7 @@ export class TimeScale {
     return new HighPrecisionTimeSpan(this._start, end);
   }
 
-  timeToPx(ts: time): number {
+  timeToPx(ts: Time): number {
     // WARNING: Number(bigint) can be surprisingly slow. Avoid in hotpath.
     const timeOffsetNanos = Number(ts - this._start.base) - this._start.offset;
     return this.pxSpan.start + timeOffsetNanos / this._nanosPerPx;
@@ -63,7 +63,7 @@ export class TimeScale {
     return this._start.addNanos(offsetNanos);
   }
 
-  durationToPx(dur: duration): number {
+  durationToPx(dur: Duration): number {
     // WARNING: Number(bigint) can be surprisingly slow. Avoid in hotpath.
     return Number(dur) / this._nanosPerPx;
   }

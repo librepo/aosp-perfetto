@@ -16,7 +16,7 @@ import {v4 as uuidv4} from 'uuid';
 
 import {BigintMath} from '../../base/bigint_math';
 import {assertFalse} from '../../base/logging';
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {colorForTid} from '../../core/colorizer';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {EngineProxy, TimelineFetcher} from '../../common/track_helper';
@@ -30,7 +30,7 @@ export const PROCESS_SUMMARY_TRACK = 'ProcessSummaryTrack';
 
 // TODO(dproy): Consider deduping with CPU summary data.
 interface Data extends TrackData {
-  bucketSize: duration;
+  bucketSize: Duration;
   utilizations: Float64Array;
 }
 
@@ -109,15 +109,15 @@ export class ProcessSummaryTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     assertFalse(resolution === 0n, 'Resolution cannot be 0');
 
     // |resolution| is in ns/px we want # ns for 10px window:
     // Max value with 1 so we don't end up with resolution 0.
-    const bucketSize = resolution * 10n;
+    const bucketSize = Duration(resolution * 10n);
     const windowStart = Time.quant(start, bucketSize);
     const windowDur = BigintMath.max(1n, end - windowStart);
 
@@ -131,10 +131,10 @@ export class ProcessSummaryTrack implements Track {
   }
 
   private async computeSummary(
-    start: time,
-    end: time,
-    resolution: duration,
-    bucketSize: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
+    bucketSize: Duration,
   ): Promise<Data> {
     const duration = end - start;
     const numBuckets = Math.min(Number(duration / bucketSize), LIMIT);
@@ -217,7 +217,7 @@ export class ProcessSummaryTrack implements Track {
     for (let i = 0; i < data.utilizations.length; i++) {
       // TODO(dproy): Investigate why utilization is > 1 sometimes.
       const utilization = Math.min(data.utilizations[i], 1);
-      const startTime = Time.fromRaw(BigInt(i) * data.bucketSize + data.start);
+      const startTime = Time(BigInt(i) * data.bucketSize + data.start);
 
       lastX = Math.floor(visibleTimeScale.timeToPx(startTime));
 

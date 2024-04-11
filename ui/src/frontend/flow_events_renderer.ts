@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {exists} from '../base/utils';
 import {TrackState} from '../common/state';
 import {SliceRect} from '../public';
@@ -136,7 +136,7 @@ export class FlowEventsRenderer {
     };
   }
 
-  private getXCoordinate(ts: time): number {
+  private getXCoordinate(ts: Time): number {
     return globals.timeline.visibleTimeScale.timeToPx(ts);
   }
 

@@ -13,83 +13,74 @@
 // limitations under the License.
 
 import {BigintMath} from './bigint_math';
-import {Brand} from './brand';
 import {assertTrue} from './logging';
 
-// The |time| type represents trace time in the same units and domain as trace
-// processor (i.e. typically boot time in nanoseconds, but most of the UI should
-// be completely agnostic to this).
-export type time = Brand<bigint, 'time'>;
+/**
+ * Represents time in the same format as trace processor.
+ *
+ * This type uses a form of type branding, which means we don't have to include
+ * the unit and offset values in the type, we can just use raw bigints, but
+ * Typescript considers this a distinctly different type to a bigint, and will
+ * not implicitly cast from bigints.
+ */
+export type Time = bigint & {__unit: 'ns'; __offset: 'bootTime'};
 
-// The |duration| type is used to represent the duration of time between two
-// |time|s. The domain is irrelevant because a duration is relative.
-export type duration = bigint;
+/**
+ * Duration type which uses the same unit as trace processor, but it's offset is left purposely undefined.
+ * Time values can decay to a Duration but not vice versa.
+ */
+export type Duration = bigint & {__unit: 'ns'};
 
 // The conversion factor for converting between different time units.
 const TIME_UNITS_PER_SEC = 1e9;
 const TIME_UNITS_PER_MILLISEC = 1e6;
 
-export class Time {
-  // Negative time is never found in a trace - so -1 is commonly used as a flag
-  // to represent a value is undefined or unset, without having to use a
-  // nullable or union type.
-  static readonly INVALID = Time.fromRaw(-1n);
+/**
+ * Assert that this bigint is a Time value.
+ *
+ * This function is effectively a no-op, but just tells typescript this value is
+ * a Time value, without having to write a manual type assert which can lead to
+ * errors.
+ *
+ * @param x The raw bigint.
+ * @returns The same value as a Time value.
+ */
+export function Time(x: bigint): Time {
+  return x as Time;
+}
 
-  // The min and max possible values, considering times cannot be negative.
-  static readonly MIN = Time.fromRaw(0n);
-  static readonly MAX = Time.fromRaw(BigintMath.INT64_MAX);
-
-  static readonly ZERO = Time.fromRaw(0n);
-
-  // Cast a bigint to a |time|. Supports potentially |undefined| values.
-  // I.e. it performs the following conversions:
-  // - `bigint` -> `time`
-  // - `bigint|undefined` -> `time|undefined`
-  //
-  // Use this function with caution. The function is effectively a no-op in JS,
-  // but using it tells TypeScript that "this value is a time value". It's up to
-  // the caller to ensure the value is in the correct units and time domain.
-  //
-  // If you're reaching for this function after doing some maths on a |time|
-  // value and it's decayed to a |bigint| consider using the static math methods
-  // in |Time| instead, as they will do the appropriate casting for you.
-  static fromRaw(v: bigint): time;
-  static fromRaw(v?: bigint): time | undefined;
-  static fromRaw(v?: bigint): time | undefined {
-    return v as time | undefined;
-  }
-
+export namespace Time {
   // Convert seconds (number) to a time value.
   // Note: number -> BigInt conversion is relatively slow.
-  static fromSeconds(seconds: number): time {
-    return Time.fromRaw(BigInt(Math.floor(seconds * TIME_UNITS_PER_SEC)));
+  export function fromSeconds(seconds: number): Time {
+    return Time(BigInt(Math.floor(seconds * TIME_UNITS_PER_SEC)));
   }
 
   // Convert time value to seconds and return as a number (i.e. float).
   // Warning: This function is lossy, i.e. precision is lost when converting
   // BigInt -> number.
   // Note: BigInt -> number conversion is relatively slow.
-  static toSeconds(t: time): number {
+  export function toSeconds(t: Time): number {
     return Number(t) / TIME_UNITS_PER_SEC;
   }
 
   // Convert milliseconds (number) to a time value.
   // Note: number -> BigInt conversion is relatively slow.
-  static fromMillis(millis: number): time {
-    return Time.fromRaw(BigInt(Math.floor(millis * TIME_UNITS_PER_MILLISEC)));
+  export function fromMillis(millis: number): Time {
+    return Time(BigInt(Math.floor(millis * TIME_UNITS_PER_MILLISEC)));
   }
 
   // Convert time value to milliseconds and return as a number (i.e. float).
   // Warning: This function is lossy, i.e. precision is lost when converting
   // BigInt -> number.
   // Note: BigInt -> number conversion is relatively slow.
-  static toMillis(t: time): number {
+  export function toMillis(t: Time): number {
     return Number(t) / TIME_UNITS_PER_MILLISEC;
   }
 
   // Convert a Date object to a time value, given an offset from the unix epoch.
   // Note: number -> BigInt conversion is relatively slow.
-  static fromDate(d: Date, offset: duration): time {
+  export function fromDate(d: Date, offset: Duration): Time {
     const millis = d.getTime();
     const t = Time.fromMillis(millis);
     return Time.add(t, offset);
@@ -99,14 +90,14 @@ export class Time {
   // Warning: This function is lossy, i.e. precision is lost when converting
   // BigInt -> number.
   // Note: BigInt -> number conversion is relatively slow.
-  static toDate(t: time, offset: duration): Date {
+  export function toDate(t: Time, offset: Duration): Date {
     const timeSinceEpoch = Time.sub(t, offset);
     const millis = Time.toMillis(timeSinceEpoch);
     return new Date(millis);
   }
 
   // Find the closest previous midnight for a given time value.
-  static getLatestMidnight(time: time, offset: duration): time {
+  export function getLatestMidnight(time: Time, offset: Duration): Time {
     const date = Time.toDate(time, offset);
     const floorDay = new Date(
       Date.UTC(date.getUTCFullYear(), date.getUTCMonth(), date.getUTCDate()),
@@ -115,88 +106,98 @@ export class Time {
     return Time.fromDate(floorDay, offset);
   }
 
-  static add(t: time, d: duration): time {
-    return Time.fromRaw(t + d);
+  export function add(t: Time, d: Duration): Time {
+    return Time(t + d);
   }
 
-  static sub(t: time, d: duration): time {
-    return Time.fromRaw(t - d);
+  export function sub(t: Time, d: Duration): Time {
+    return Time(t - d);
   }
 
-  static diff(a: time, b: time): duration {
-    return a - b;
+  export function diff(a: Time, b: Time): Duration {
+    return Duration(a - b);
   }
 
-  static min(a: time, b: time): time {
-    return Time.fromRaw(BigintMath.min(a, b));
+  export function min(a: Time, b: Time): Time {
+    return Time(BigintMath.min(a, b));
   }
 
-  static max(a: time, b: time): time {
-    return Time.fromRaw(BigintMath.max(a, b));
+  export function max(a: Time, b: Time): Time {
+    return Time(BigintMath.max(a, b));
   }
 
-  static quantFloor(a: time, b: duration): time {
-    return Time.fromRaw(BigintMath.quantFloor(a, b));
+  export function quantFloor(a: Time, b: Duration): Time {
+    return Time(BigintMath.quantFloor(a, b));
   }
 
-  static quantCeil(a: time, b: duration): time {
-    return Time.fromRaw(BigintMath.quantCeil(a, b));
+  export function quantCeil(a: Time, b: Duration): Time {
+    return Time(BigintMath.quantCeil(a, b));
   }
 
-  static quant(a: time, b: duration): time {
-    return Time.fromRaw(BigintMath.quant(a, b));
+  export function quant(a: Time, b: Duration): Time {
+    return Time(BigintMath.quant(a, b));
   }
 
   // Format time as seconds.
-  static formatSeconds(time: time): string {
+  export function formatSeconds(time: Time): string {
     return Time.toSeconds(time).toString() + ' s';
   }
 
-  static toTimecode(time: time): Timecode {
+  export function toTimecode(time: Time): Timecode {
     return new Timecode(time);
   }
+
+  // Negative time is never found in a trace - so -1 is commonly used as a flag
+  // to represent a value is undefined or unset, without having to use a
+  // nullable or union type.
+  export const INVALID = Time(-1n);
+
+  // The min and max possible values, considering times cannot be negative.
+  export const MIN = Time(0n);
+  export const MAX = Time(BigintMath.INT64_MAX);
+
+  export const ZERO = Time(0n);
 }
 
-export class Duration {
-  // The min and max possible duration values - durations can be negative.
-  static MIN = BigintMath.INT64_MIN;
-  static MAX = BigintMath.INT64_MAX;
-  static ZERO = 0n;
+/**
+ * Assert that this bigint is a Duration value.
+ *
+ * This function is effectively a no-op, but just tells typescript this value is
+ * a Duration value, without having to write a manual type assert which can lead
+ * to errors.
+ *
+ * @param x The raw bigint.
+ * @returns The same value as a Duration value.
+ */
+export function Duration(x: bigint): Duration {
+  return x as Duration;
+}
 
-  // Cast a bigint to a |duration|. Supports potentially |undefined| values.
-  // I.e. it performs the following conversions:
-  // - `bigint` -> `duration`
-  // - `bigint|undefined` -> `duration|undefined`
-  //
-  // Use this function with caution. The function is effectively a no-op in JS,
-  // but using it tells TypeScript that "this value is a duration value". It's
-  // up to the caller to ensure the value is in the correct units.
-  //
-  // If you're reaching for this function after doing some maths on a |duration|
-  // value and it's decayed to a |bigint| consider using the static math methods
-  // in |duration| instead, as they will do the appropriate casting for you.
-  static fromRaw(v: bigint): duration;
-  static fromRaw(v?: bigint): duration | undefined;
-  static fromRaw(v?: bigint): duration | undefined {
-    return v as duration | undefined;
+export namespace Duration {
+  export function min(a: Duration, b: Duration): Duration {
+    return Duration(BigintMath.min(a, b));
   }
 
-  static min(a: duration, b: duration): duration {
-    return BigintMath.min(a, b);
+  export function max(a: Duration, b: Duration): Duration {
+    return Duration(BigintMath.max(a, b));
   }
 
-  static max(a: duration, b: duration): duration {
-    return BigintMath.max(a, b);
-  }
-
-  static fromMillis(millis: number) {
+  export function fromMillis(millis: number) {
     return BigInt(Math.floor((millis / 1e3) * TIME_UNITS_PER_SEC));
   }
 
   // Convert time to seconds as a number.
   // Use this function with caution. It loses precision and is slow.
-  static toSeconds(d: duration) {
+  export function toSeconds(d: Duration) {
     return Number(d) / TIME_UNITS_PER_SEC;
+  }
+
+  export function add(a: Duration, b: Duration): Duration {
+    return Duration(a + b);
+  }
+
+  export function sub(a: Duration, b: Duration): Duration {
+    return Duration(a - b);
   }
 
   // Print duration as as human readable string - i.e. to only a handful of
@@ -207,7 +208,7 @@ export class Duration {
   //           123,123,123,123,123 -> 34h 12m
   //           1,000,000,023 -> 1 s
   //           1,230,000,023 -> 1.2 s
-  static humanise(dur: duration): string {
+  export function humanise(dur: Duration): string {
     const sec = Duration.toSeconds(dur);
     const units = ['s', 'ms', 'us', 'ns'];
     const sign = Math.sign(sec);
@@ -221,7 +222,7 @@ export class Duration {
   }
 
   // Print duration with absolute precision.
-  static format(duration: duration): string {
+  export function format(duration: Duration): string {
     let result = '';
     if (duration < 1) return '0s';
     const unitAndValue: [string, bigint][] = [
@@ -236,15 +237,20 @@ export class Duration {
       if (duration >= unitSize) {
         const unitCount = duration / unitSize;
         result += unitCount.toLocaleString() + unit + ' ';
-        duration = duration % unitSize;
+        duration = Duration(duration % unitSize);
       }
     });
     return result.slice(0, -1);
   }
 
-  static formatSeconds(dur: duration): string {
+  export function formatSeconds(dur: Duration): string {
     return Duration.toSeconds(dur).toString() + ' s';
   }
+
+  // The min and max possible duration values - durations can be negative.
+  export const MIN = Duration(BigintMath.INT64_MIN);
+  export const MAX = Duration(BigintMath.INT64_MAX);
+  export const ZERO = Duration(0n);
 }
 
 // This class takes a time and converts it to a set of strings representing a
@@ -260,7 +266,7 @@ export class Timecode {
   public readonly micros: string;
   public readonly nanos: string;
 
-  constructor(time: time) {
+  constructor(time: Time) {
     this.sign = time < 0 ? '-' : '';
 
     const absTime = BigintMath.abs(time);
@@ -321,15 +327,16 @@ export interface Span<TimeT, DurationT = TimeT> {
   intersects(a: TimeT, b: TimeT): boolean;
   equals(span: Span<TimeT, DurationT>): boolean;
   add(offset: DurationT): Span<TimeT, DurationT>;
+  sub(offset: DurationT): Span<TimeT, DurationT>;
   pad(padding: DurationT): Span<TimeT, DurationT>;
 }
 
-export class TimeSpan implements Span<time, duration> {
+export class TimeSpan implements Span<Time, Duration> {
   static readonly ZERO = new TimeSpan(Time.ZERO, Time.ZERO);
-  readonly start: time;
-  readonly end: time;
+  readonly start: Time;
+  readonly end: Time;
 
-  constructor(start: time, end: time) {
+  constructor(start: Time, end: Time) {
     assertTrue(
       start <= end,
       `Span start [${start}] cannot be greater than end [${end}]`,
@@ -338,19 +345,19 @@ export class TimeSpan implements Span<time, duration> {
     this.end = end;
   }
 
-  static fromTimeAndDuration(start: time, duration: duration): TimeSpan {
+  static fromTimeAndDuration(start: Time, duration: Duration): TimeSpan {
     return new TimeSpan(start, Time.add(start, duration));
   }
 
-  get duration(): duration {
-    return this.end - this.start;
+  get duration(): Duration {
+    return Duration(this.end - this.start);
   }
 
-  get midpoint(): time {
-    return Time.fromRaw((this.start + this.end) / 2n);
+  get midpoint(): Time {
+    return Time((this.start + this.end) / 2n);
   }
 
-  contains(x: time | Span<time, duration>): boolean {
+  contains(x: Time | Span<Time, Duration>): boolean {
     if (typeof x === 'bigint') {
       return this.start <= x && x < this.end;
     } else {
@@ -358,23 +365,27 @@ export class TimeSpan implements Span<time, duration> {
     }
   }
 
-  intersectsInterval(span: Span<time, duration>): boolean {
+  intersectsInterval(span: Span<Time, Duration>): boolean {
     return !(span.end <= this.start || span.start >= this.end);
   }
 
-  intersects(start: time, end: time): boolean {
+  intersects(start: Time, end: Time): boolean {
     return !(end <= this.start || start >= this.end);
   }
 
-  equals(span: Span<time, duration>): boolean {
+  equals(span: Span<Time, Duration>): boolean {
     return this.start === span.start && this.end === span.end;
   }
 
-  add(x: duration): Span<time, duration> {
+  add(x: Duration): Span<Time, Duration> {
     return new TimeSpan(Time.add(this.start, x), Time.add(this.end, x));
   }
 
-  pad(padding: duration): Span<time, duration> {
+  sub(x: Duration): Span<Time, Duration> {
+    return new TimeSpan(Time.sub(this.start, x), Time.sub(this.end, x));
+  }
+
+  pad(padding: Duration): Span<Time, Duration> {
     return new TimeSpan(
       Time.sub(this.start, padding),
       Time.add(this.end, padding),

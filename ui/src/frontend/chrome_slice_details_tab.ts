@@ -15,7 +15,7 @@
 import m from 'mithril';
 
 import {Icons} from '../base/semantic_icons';
-import {duration, Time, TimeSpan} from '../base/time';
+import {Duration, Time, TimeSpan} from '../base/time';
 import {exists} from '../base/utils';
 import {runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
@@ -207,11 +207,11 @@ async function getAnnotationSlice(
   return {
     id: asSliceSqlId(it.id),
     name: it.name ?? 'null',
-    ts: Time.fromRaw(it.ts),
-    dur: it.dur,
+    ts: Time(it.ts),
+    dur: Duration(it.dur),
     depth: 0,
     trackId: it.trackId,
-    threadDur: it.threadDur ?? undefined,
+    threadDur: exists(it.threadDur) ? Duration(it.threadDur) : undefined,
     category: it.cat ?? undefined,
     absTime: it.absTime ?? undefined,
   };
@@ -366,7 +366,7 @@ export class ChromeSliceDetailsTab extends BottomTab<ChromeSliceDetailsTabConfig
 
   private renderFlow(
     flow: FlowPoint,
-    dur: duration,
+    dur: Duration,
     includeProcessName: boolean,
   ): m.Children {
     const description =
@@ -386,7 +386,7 @@ export class ChromeSliceDetailsTab extends BottomTab<ChromeSliceDetailsTabConfig
           id: asSliceSqlId(flow.sliceId),
           name: description,
           ts: flow.sliceStartTs,
-          dur: flow.sliceEndTs - flow.sliceStartTs,
+          dur: Time.diff(flow.sliceEndTs, flow.sliceStartTs),
           sqlTrackId: flow.trackId,
         }),
       }),

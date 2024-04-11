@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {Time, time} from '../base/time';
+import {Time} from '../base/time';
 import {runQuery} from '../common/queries';
 import {raf} from '../core/raf_scheduler';
 import {Anchor} from '../widgets/anchor';
@@ -208,7 +208,7 @@ export class ThreadStateTab extends BottomTab<ThreadStateTabConfig> {
     state: string,
     cpu: number | undefined,
     id: SchedSqlId | undefined,
-    ts: time,
+    ts: Time,
   ): m.Children {
     if (!state) {
       return null;

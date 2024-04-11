@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {colorForFtrace} from '../../core/colorizer';
 import {LIMIT} from '../../common/track_data';
 import {TimelineFetcher} from '../../common/track_helper';
@@ -63,9 +63,9 @@ export class FtraceRawTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     const excludeList = Array.from(this.store.state.excludeList);
     const excludeListSql = excludeList.map((s) => `'${s}'`).join(',');
@@ -125,7 +125,7 @@ export class FtraceRawTrack implements Track {
     for (let i = 0; i < data.timestamps.length; i++) {
       const name = data.names[i];
       ctx.fillStyle = colorForFtrace(name).base.cssString;
-      const timestamp = Time.fromRaw(data.timestamps[i]);
+      const timestamp = Time(data.timestamps[i]);
       const xPos = Math.floor(visibleTimeScale.timeToPx(timestamp));
 
       // Draw a diamond over the event

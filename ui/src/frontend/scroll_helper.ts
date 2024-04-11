@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {
   HighPrecisionTime,
@@ -24,7 +24,7 @@ import {globals} from './globals';
 
 // Given a timestamp, if |ts| is not currently in view move the view to
 // center |ts|, keeping the same zoom level.
-export function horizontalScrollToTs(ts: time) {
+export function horizontalScrollToTs(ts: Time) {
   const time = HighPrecisionTime.fromTime(ts);
   const visibleWindow = globals.timeline.visibleWindowTime;
   if (!visibleWindow.contains(time)) {
@@ -52,8 +52,8 @@ export function horizontalScrollToTs(ts: time) {
 //   to cover 1/5 of the viewport.
 // - Otherwise, preserve the zoom range.
 export function focusHorizontalRange(
-  start: time,
-  end: time,
+  start: Time,
+  end: Time,
   viewPercentage?: number,
 ) {
   const visible = globals.timeline.visibleWindowTime;
@@ -152,7 +152,7 @@ export function verticalScrollToTrack(
 // Scroll vertically and horizontally to reach track (|trackKey|) at |ts|.
 export function scrollToTrackAndTs(
   trackKey: string | number | undefined,
-  ts: time,
+  ts: Time,
   openGroup = false,
 ) {
   if (trackKey !== undefined) {
@@ -164,8 +164,8 @@ export function scrollToTrackAndTs(
 // Scroll vertically and horizontally to a track and time range
 export function reveal(
   trackKey: string | number,
-  start: time,
-  end: time,
+  start: Time,
+  end: Time,
   openGroup = false,
 ) {
   verticalScrollToTrack(trackKey, openGroup);

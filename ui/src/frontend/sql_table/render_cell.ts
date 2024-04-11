@@ -170,7 +170,7 @@ function renderTimestampColumn(
   }
 
   return m(Timestamp, {
-    ts: Time.fromRaw(value),
+    ts: Time(value),
     extraMenuItems: getContextMenuItems(column, row, state),
   });
 }
@@ -186,7 +186,7 @@ function renderDurationColumn(
   }
 
   return m(DurationWidget, {
-    dur: Duration.fromRaw(value),
+    dur: Duration(value),
     extraMenuItems: getContextMenuItems(column, row, state),
   });
 }
@@ -223,8 +223,8 @@ function renderSliceIdColumn(
   return m(SliceRef, {
     id: asSliceSqlId(Number(id)),
     name: `${id}`,
-    ts: Time.fromRaw(ts),
-    dur: dur,
+    ts: Time(ts),
+    dur: Duration(dur),
     sqlTrackId: Number(trackId),
     switchToCurrentSelectionTab: false,
   });
