@@ -16,6 +16,52 @@
       "message": "PTAL, thanks!",
       "revId": "a23bc86de10b6839539d4ed642c705ee0c04090a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afa96a0a_acf6c51e",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-11T18:46:53Z",
+      "side": 1,
+      "message": "i\u0027d make the name more specific, and also call it set, setViewportTime.\n\nViewport could be also vertical (the Y offset) but we are not touching it here.",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 18
+      },
+      "revId": "a23bc86de10b6839539d4ed642c705ee0c04090a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b9bfb8_53bba174",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-11T18:46:53Z",
+      "side": 1,
+      "message": "do we need to do some quantization here? I think there are assumptions in the UI somewhere that the viztime is always quantized",
+      "range": {
+        "startLine": 318,
+        "startChar": 23,
+        "endLine": 318,
+        "endChar": 40
+      },
+      "revId": "a23bc86de10b6839539d4ed642c705ee0c04090a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
