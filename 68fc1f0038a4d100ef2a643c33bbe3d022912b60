@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75a091be_c46ebd9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-11T14:14:14Z",
+      "side": 1,
+      "message": "This fixes gn check failure on Perfetto CI.",
+      "revId": "68fc1f0038a4d100ef2a643c33bbe3d022912b60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e9cb65b_7e7602dd",
+        "filename": "src/trace_processor/types/BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-11T14:14:14Z",
+      "side": 1,
+      "message": "We need this if we want to use tables::MachineTable::Id as the data type of MachineId. Or we\u0027ll move the definition of MachineId out of trace_processor_context.h.",
+      "revId": "68fc1f0038a4d100ef2a643c33bbe3d022912b60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
