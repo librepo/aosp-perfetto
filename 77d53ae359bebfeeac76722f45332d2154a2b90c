@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b384d1_747e0a54",
+        "filename": "src/trace_redaction/redact_task_newtask.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-11T14:46:11Z",
+      "side": 1,
+      "message": "Can we leave a TODO to remove this once we have super-redaction?",
+      "range": {
+        "startLine": 87,
+        "startChar": 14,
+        "endLine": 91,
+        "endChar": 39
+      },
+      "revId": "77d53ae359bebfeeac76722f45332d2154a2b90c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
