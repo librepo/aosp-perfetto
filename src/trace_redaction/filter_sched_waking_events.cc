@@ -29,7 +29,7 @@ base::Status FilterSchedWakingEvents::VerifyContext(
     return base::ErrStatus("FilterSchedWakingEvents: missing packet uid.");
   }
 
-  if (!context.timeline) {
+  if (!context.optimized_timeline) {
     return base::ErrStatus("FilterSchedWakingEvents: missing timeline.");
   }
 
@@ -39,7 +39,7 @@ base::Status FilterSchedWakingEvents::VerifyContext(
 bool FilterSchedWakingEvents::KeepEvent(const Context& context,
                                         protozero::ConstBytes bytes) const {
   PERFETTO_DCHECK(context.package_uid.has_value());
-  PERFETTO_DCHECK(context.timeline);
+  PERFETTO_DCHECK(context.optimized_timeline);
 
   protozero::ProtoDecoder event_decoder(bytes);
 
@@ -64,7 +64,7 @@ bool FilterSchedWakingEvents::KeepEvent(const Context& context,
     return false;  // Remove
   }
 
-  auto outer_slice = context.timeline->Search(
+  auto outer_slice = context.optimized_timeline->Search(
       timestamp.as_uint64(), static_cast<int32_t>(outer_pid.as_uint32()));
 
   if (outer_slice.uid != context.package_uid.value()) {
@@ -80,8 +80,8 @@ bool FilterSchedWakingEvents::KeepEvent(const Context& context,
     return false;  // Remove
   }
 
-  auto inner_slice =
-      context.timeline->Search(timestamp.as_uint64(), inner_pid.as_int32());
+  auto inner_slice = context.optimized_timeline->Search(timestamp.as_uint64(),
+                                                        inner_pid.as_int32());
   return inner_slice.uid == context.package_uid.value();
 }
 

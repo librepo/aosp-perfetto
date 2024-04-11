@@ -80,6 +80,8 @@ base::Status TraceRedactor::Collect(
   collectors.reserve(collectors_.size());
 
   for (const auto& collector : collectors_) {
+    collector.get()->SetUp(context);
+
     collectors.push_back(collector.get());
   }
 

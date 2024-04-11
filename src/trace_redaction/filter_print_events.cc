@@ -29,7 +29,7 @@ base::Status FilterPrintEvents::VerifyContext(const Context& context) const {
     return base::ErrStatus("FilterPrintEvents: missing packet uid.");
   }
 
-  if (!context.timeline) {
+  if (!context.optimized_timeline) {
     return base::ErrStatus("FilterPrintEvents: missing timeline.");
   }
 
@@ -38,10 +38,10 @@ base::Status FilterPrintEvents::VerifyContext(const Context& context) const {
 
 bool FilterPrintEvents::KeepEvent(const Context& context,
                                   protozero::ConstBytes bytes) const {
-  PERFETTO_DCHECK(context.timeline);
+  PERFETTO_DCHECK(context.optimized_timeline);
   PERFETTO_DCHECK(context.package_uid.has_value());
 
-  const auto* timeline = context.timeline.get();
+  const auto* timeline = context.optimized_timeline.get();
   auto package_uid = context.package_uid;
 
   protozero::ProtoDecoder event(bytes);

@@ -20,6 +20,10 @@ namespace perfetto::trace_redaction {
 
 CollectPrimitive::~CollectPrimitive() = default;
 
+base::Status CollectPrimitive::SetUp(Context*) const {
+  return base::OkStatus();
+}
+
 BuildPrimitive::~BuildPrimitive() = default;
 
 TransformPrimitive::~TransformPrimitive() = default;

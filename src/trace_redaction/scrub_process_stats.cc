@@ -21,9 +21,10 @@
 #include "perfetto/base/status.h"
 #include "perfetto/protozero/field.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
-#include "protos/perfetto/trace/ps/process_stats.pbzero.h"
 #include "src/trace_redaction/proto_util.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
+
+#include "protos/perfetto/trace/ps/process_stats.pbzero.h"
 
 namespace perfetto::trace_redaction {
 
@@ -33,7 +34,7 @@ base::Status ScrubProcessStats::Transform(const Context& context,
     return base::ErrStatus("FilterProcessStats: missing package uid.");
   }
 
-  if (!context.timeline) {
+  if (!context.optimized_timeline) {
     return base::ErrStatus("FilterProcessStats: missing timeline.");
   }
 
@@ -56,7 +57,7 @@ base::Status ScrubProcessStats::Transform(const Context& context,
   PERFETTO_DCHECK(time_field.valid());
   auto time = time_field.as_uint64();
 
-  auto* timeline = context.timeline.get();
+  auto* timeline = context.optimized_timeline.get();
   auto uid = context.package_uid.value();
 
   for (auto packet_field = packet_decoder.ReadField(); packet_field.valid();

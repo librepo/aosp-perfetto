@@ -109,15 +109,26 @@ void AppendEvents(FtraceEventBundle::Decoder ftrace_events,
 
 }  // namespace
 
+base::Status BuildTimeline::SetUp(Context* context) const {
+  if (context->raw_timeline) {
+    return base::ErrStatus("BuildTimeline: timeline already initialized.");
+  }
+
+  if (context->optimized_timeline) {
+    return base::ErrStatus(
+        "BuildTimeline: optimized timeline already initialized.");
+  }
+
+  context->raw_timeline = std::make_unique<ProcessThreadTimeline>();
+
+  return base::OkStatus();
+}
+
 base::StatusOr<CollectPrimitive::ContinueCollection> BuildTimeline::Collect(
     const TracePacket::Decoder& packet,
     Context* context) const {
-  // TODO(vaage): This should only be true on the first call. However, that
-  // means a branch is called N times when N-1 times it will be false. This may
-  // be common across Collect primitives. Having a "begin" and "end" end-points.
-  if (!context->timeline) {
-    context->timeline = std::make_unique<ProcessThreadTimeline>();
-  }
+  PERFETTO_DCHECK(context->raw_timeline);
+  PERFETTO_DCHECK(!context->optimized_timeline);
 
   // Unlike ftrace events, process trees do not provide per-process or
   // per-thread timing information. The packet has timestamp and the process
@@ -128,13 +139,13 @@ base::StatusOr<CollectPrimitive::ContinueCollection> BuildTimeline::Collect(
   if (packet.has_process_tree()) {
     AppendEvents(packet.timestamp(),
                  ProcessTree::Decoder(packet.process_tree()),
-                 context->timeline.get());
+                 context->raw_timeline.get());
     return ContinueCollection::kNextPacket;
   }
 
   if (packet.has_ftrace_events()) {
     AppendEvents(FtraceEventBundle::Decoder(packet.ftrace_events()),
-                 context->timeline.get());
+                 context->raw_timeline.get());
     return ContinueCollection::kNextPacket;
   }
 

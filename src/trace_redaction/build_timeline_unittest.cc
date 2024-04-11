@@ -90,6 +90,11 @@ class TestParams {
 class BuildTimelineTest : public testing::Test,
                           public testing::WithParamInterface<TestParams> {
  protected:
+  void SetUp() {
+    // This will initialize the raw timeline.
+    build_.SetUp(&context_);
+  }
+
   base::StatusOr<CollectPrimitive::ContinueCollection> PushProcessTreePacket(
       uint64_t timestamp) {
     protos::gen::TracePacket packet;
@@ -161,9 +166,10 @@ TEST_P(BuildTimelineWithProcessTree, FindsOpenSpans) {
   auto result = PushProcessTreePacket(kProcessTreeTimestamp);
   ASSERT_OK(result) << result.status().message();
 
-  context_.timeline->Sort();
+  // Must be called in order to search the timeline.
+  context_.raw_timeline->Sort();
 
-  auto slice = context_.timeline->Search(params.ts(), params.pid());
+  auto slice = context_.raw_timeline->Search(params.ts(), params.pid());
   ASSERT_EQ(slice.pid, params.pid());
   ASSERT_EQ(slice.uid, params.uid());
 }
@@ -199,9 +205,10 @@ TEST_P(BuildTimelineWithFreeProcess, FindsClosedSpans) {
   result = PushSchedProcessFreePacket(kThreadFreeTimestamp);
   ASSERT_OK(result) << result.status().message();
 
-  context_.timeline->Sort();
+  // Must be called in order to search the timeline.
+  context_.raw_timeline->Sort();
 
-  auto slice = context_.timeline->Search(params.ts(), params.pid());
+  auto slice = context_.raw_timeline->Search(params.ts(), params.pid());
   ASSERT_EQ(slice.pid, params.pid());
   ASSERT_EQ(slice.uid, params.uid());
 }

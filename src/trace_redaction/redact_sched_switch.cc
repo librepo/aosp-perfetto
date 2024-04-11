@@ -19,11 +19,12 @@
 #include <string>
 
 #include "perfetto/protozero/scattered_heap_buffer.h"
+#include "src/trace_redaction/proto_util.h"
+
 #include "protos/perfetto/trace/ftrace/ftrace_event.pbzero.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.pbzero.h"
 #include "protos/perfetto/trace/ftrace/sched.pbzero.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
-#include "src/trace_redaction/proto_util.h"
 
 namespace perfetto::trace_redaction {
 
@@ -55,7 +56,7 @@ void RedactSwitchEvent(
     const Context& context,
     protos::pbzero::FtraceEvent::Decoder event,
     protos::pbzero::FtraceEventBundle* ftrace_event_bundle_message) {
-  PERFETTO_DCHECK(context.timeline);
+  PERFETTO_DCHECK(context.optimized_timeline);
   PERFETTO_DCHECK(context.package_uid.has_value());
   PERFETTO_DCHECK(event.has_sched_switch());
   PERFETTO_DCHECK(ftrace_event_bundle_message);
@@ -77,10 +78,10 @@ void RedactSwitchEvent(
 
   auto uid = context.package_uid.value();
 
-  auto prev_slice =
-      context.timeline->Search(event.timestamp(), sched_switch.prev_pid());
-  auto next_slice =
-      context.timeline->Search(event.timestamp(), sched_switch.next_pid());
+  auto prev_slice = context.optimized_timeline->Search(event.timestamp(),
+                                                       sched_switch.prev_pid());
+  auto next_slice = context.optimized_timeline->Search(event.timestamp(),
+                                                       sched_switch.next_pid());
 
   // Build a new event, clearing the comm values when needed.
   auto* event_message = ftrace_event_bundle_message->add_event();
@@ -138,7 +139,7 @@ base::Status RedactSchedSwitch::Transform(const Context& context,
     return base::ErrStatus("RedactSchedSwitch: missing packet uid.");
   }
 
-  if (!context.timeline) {
+  if (!context.optimized_timeline) {
     return base::ErrStatus("RedactSchedSwitch: missing timeline.");
   }
 

@@ -110,11 +110,11 @@ void ScrubThread(protozero::Field field,
 base::Status ScrubProcessTrees::Transform(const Context& context,
                                           std::string* packet) const {
   if (!context.package_uid.has_value()) {
-    return base::ErrStatus("Missing package uid.");
+    return base::ErrStatus("ScrubProcessTrees: missing package uid.");
   }
 
-  if (context.timeline == nullptr) {
-    return base::ErrStatus("Missing timeline.");
+  if (context.optimized_timeline == nullptr) {
+    return base::ErrStatus("ScrubProcessTrees: missing timeline.");
   }
 
   protozero::ProtoDecoder decoder(*packet);
@@ -133,7 +133,7 @@ base::Status ScrubProcessTrees::Transform(const Context& context,
 
   auto uid = context.package_uid.value();
 
-  const auto& timeline = *context.timeline.get();
+  const auto& timeline = *context.optimized_timeline;
 
   protozero::HeapBuffered<protos::pbzero::TracePacket> message;
 

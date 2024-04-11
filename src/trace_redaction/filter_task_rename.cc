@@ -29,7 +29,7 @@ base::Status FilterTaskRename::VerifyContext(const Context& context) const {
     return base::ErrStatus("FilterTaskRename: missing package uid.");
   }
 
-  if (!context.timeline) {
+  if (!context.optimized_timeline) {
     return base::ErrStatus("FilterTaskRename: missing timeline.");
   }
 
@@ -39,7 +39,7 @@ base::Status FilterTaskRename::VerifyContext(const Context& context) const {
 bool FilterTaskRename::KeepEvent(const Context& context,
                                  protozero::ConstBytes bytes) const {
   PERFETTO_DCHECK(context.package_uid.has_value());
-  PERFETTO_DCHECK(context.timeline);
+  PERFETTO_DCHECK(context.optimized_timeline);
 
   protozero::ProtoDecoder event_decoder(bytes);
 
@@ -67,7 +67,8 @@ bool FilterTaskRename::KeepEvent(const Context& context,
     return false;
   }
 
-  auto slice = context.timeline->Search(timestamp.as_uint64(), pid.as_int32());
+  auto slice =
+      context.optimized_timeline->Search(timestamp.as_uint64(), pid.as_int32());
   return slice.uid == context.package_uid.value();
 }
 

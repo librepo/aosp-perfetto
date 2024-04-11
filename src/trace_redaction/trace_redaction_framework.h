@@ -25,8 +25,9 @@
 #include "perfetto/base/flat_set.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/status_or.h"
-#include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "src/trace_redaction/process_thread_timeline.h"
+
+#include "protos/perfetto/trace/trace_packet.pbzero.h"
 
 namespace perfetto::trace_redaction {
 
@@ -163,18 +164,22 @@ class Context {
   //
   // A timeline has two modes:
   //
-  //    1. write-only
-  //    2. read-only
+  //    1. raw_timeline (write-only)
+  //    2. optimized_timeline (read-only)
   //
   // Attempting to use the timeline incorrectly results in undefined behaviour.
   //
-  // To use a timeline, the primitive needs to be "built" (add events) and then
-  // "sealed" (transition to read-only).
+  // When building the timeline, raw_timeline should be non-null and
+  // optimized_timeline will be null. When the timeline is converted to
+  // read-only mode, raw_timeline will become null and optimized_timeline will
+  // become null.
   //
   // A timeline must have Sort() called to change from write-only to read-only.
   // After Sort(), Flatten() and Reduce() can be called (optional) to improve
   // the practical look-up times (compared to theoretical look-up times).
-  std::unique_ptr<ProcessThreadTimeline> timeline;
+  std::unique_ptr<ProcessThreadTimeline> raw_timeline;
+
+  std::unique_ptr<const ProcessThreadTimeline> optimized_timeline;
 };
 
 // Responsible for extracting low-level data from the trace and storing it in
@@ -190,6 +195,10 @@ class CollectPrimitive {
   enum class ContinueCollection : bool { kRetire = false, kNextPacket = true };
 
   virtual ~CollectPrimitive();
+
+  // Called before the first call to Collect(). This should be used to
+  // initialize structures used by Collect().
+  virtual base::Status SetUp(Context* context) const;
 
   // Processes a packet and writes low-level data to the context. Returns
   // kContinue if the primitive wants more data (i.e. next packet).

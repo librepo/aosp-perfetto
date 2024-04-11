@@ -15,13 +15,15 @@
  */
 
 #include "src/trace_redaction/redact_sched_switch.h"
-#include "protos/perfetto/trace/ftrace/power.gen.h"
-#include "protos/perfetto/trace/ftrace/sched.gen.h"
-#include "protos/perfetto/trace/trace.gen.h"
+#include "src/base/test/status_matchers.h"
+#include "src/trace_redaction/optimize_timeline.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
 #include "protos/perfetto/trace/ftrace/ftrace_event_bundle.gen.h"
+#include "protos/perfetto/trace/ftrace/power.gen.h"
+#include "protos/perfetto/trace/ftrace/sched.gen.h"
+#include "protos/perfetto/trace/trace.gen.h"
 #include "protos/perfetto/trace/trace_packet.gen.h"
 
 namespace perfetto::trace_redaction {
@@ -49,111 +51,88 @@ constexpr uint64_t kTimeC = 300;
 // Tests which nested messages and fields are removed.
 class RedactSchedSwitchTest : public testing::Test {
  protected:
-  void SetUp() override {
-    context_.timeline = std::make_unique<ProcessThreadTimeline>();
-
-    // Three concurrent processes. No parent. All in different packages.
-    context_.timeline->Append(
-        ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
-    context_.timeline->Append(
-        ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
-    context_.timeline->Append(
-        ProcessThreadTimeline::Event::Open(0, kPidC, kNoParent, kUidC));
-
-    context_.timeline->Sort();
-  }
-
-  void BeginBundle() { ftrace_bundle_ = trace_packet_.mutable_ftrace_events(); }
-
-  void AddSwitch(uint64_t ts,
-                 int32_t prev_pid,
-                 std::string_view prev_comm,
-                 int32_t next_pid,
-                 std::string_view next_comm) {
-    ASSERT_NE(ftrace_bundle_, nullptr);
-
-    auto* event = ftrace_bundle_->add_event();
-    event->set_timestamp(ts);
-
-    auto* sched_switch = event->mutable_sched_switch();
-    sched_switch->set_prev_pid(prev_pid);
-    sched_switch->set_prev_comm(std::string(prev_comm));
-    sched_switch->set_next_pid(next_pid);
-    sched_switch->set_next_comm(std::string(next_comm));
-  }
-
-  base::StatusOr<protos::gen::TracePacket> Transform() {
-    auto packet = trace_packet_.SerializeAsString();
-    auto result = transform_.Transform(context_, &packet);
+  base::StatusOr<protos::gen::TracePacket> Transform(std::string* packet) {
+    // auto packet = trace_packet_.SerializeAsString();
+    auto result = transform_.Transform(context_, packet);
 
     if (!result.ok()) {
       return result;
     }
 
     protos::gen::TracePacket redacted_packet;
-    redacted_packet.ParseFromString(packet);
+    redacted_packet.ParseFromString(*packet);
 
     return redacted_packet;
   }
 
-  Context context_;
+  Context* context() { return &context_; }
 
-  const RedactSchedSwitch& transform() const { return transform_; }
+  void CreateTimeline() {
+    context_.raw_timeline = std::make_unique<ProcessThreadTimeline>();
+  }
+
+  void AppendTimelineEvent(ProcessThreadTimeline::Event event) {
+    context_.raw_timeline->Append(event);
+  }
+
+  void RunOptimizeTimeline() {
+    // This will convert the raw timeline to an optimized timeline.
+    OptimizeTimeline optimize;
+    optimize.Build(&context_);
+  }
 
  private:
-  protos::gen::TracePacket trace_packet_;
-  protos::gen::FtraceEventBundle* ftrace_bundle_;
+  Context context_;
 
   RedactSchedSwitch transform_;
 };
 
 TEST_F(RedactSchedSwitchTest, ReturnsErrorForNullPacket) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.package_uid = kUidA;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  context()->package_uid = kUidA;
+  CreateTimeline();
 
-  ASSERT_FALSE(transform().Transform(context, nullptr).ok());
+  ASSERT_FALSE(Transform(nullptr).ok());
 }
 
 TEST_F(RedactSchedSwitchTest, ReturnsErrorForEmptyPacket) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.package_uid = kUidA;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  context()->package_uid = kUidA;
+  CreateTimeline();
 
   std::string packet_str = "";
 
-  ASSERT_FALSE(transform().Transform(context, &packet_str).ok());
+  ASSERT_FALSE(Transform(&packet_str).ok());
 }
 
 TEST_F(RedactSchedSwitchTest, ReturnsErrorForNoTimeline) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.package_uid = kUidA;
+  context()->package_uid = kUidA;
 
   protos::gen::TracePacket packet;
   std::string packet_str = packet.SerializeAsString();
 
-  ASSERT_FALSE(transform().Transform(context, &packet_str).ok());
+  ASSERT_FALSE(Transform(&packet_str).ok());
 }
 
 TEST_F(RedactSchedSwitchTest, ReturnsErrorForNoPackage) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  CreateTimeline();
 
   protos::gen::TracePacket packet;
   std::string packet_str = packet.SerializeAsString();
 
-  ASSERT_FALSE(transform().Transform(context, &packet_str).ok());
+  ASSERT_FALSE(Transform(&packet_str).ok());
 }
 
 TEST_F(RedactSchedSwitchTest, BundleWithNonEventChild) {
   // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
-  context.package_uid = 0;
+  context()->package_uid = 0;
+
+  CreateTimeline();
+  AppendTimelineEvent(
+      ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
+  AppendTimelineEvent(
+      ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
+  AppendTimelineEvent(
+      ProcessThreadTimeline::Event::Open(0, kPidC, kNoParent, kUidC));
+  RunOptimizeTimeline();
 
   // packet {
   //   ftrace_events {
@@ -194,7 +173,7 @@ TEST_F(RedactSchedSwitchTest, BundleWithNonEventChild) {
 
   std::string packet_str = packet.SerializeAsString();
 
-  ASSERT_TRUE(transform().Transform(context, &packet_str).ok());
+  ASSERT_OK(Transform(&packet_str));
 
   protos::gen::TracePacket redacted;
   redacted.ParseFromString(packet_str);
@@ -210,13 +189,12 @@ TEST_F(RedactSchedSwitchTest, BundleWithNonEventChild) {
 // retained while redacting the sched_switch.
 TEST_F(RedactSchedSwitchTest, KeepsNonSwitchEvents) {
   // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.package_uid = 2;
+  context()->package_uid = 2;
 
   // Keep the previous PID and remove the next PID.
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
-  context.timeline->Append(ProcessThreadTimeline::Event::Open(0, 0, 1, 2));
-  context.timeline->Sort();
+  CreateTimeline();
+  AppendTimelineEvent(ProcessThreadTimeline::Event::Open(0, 0, 1, 2));
+  RunOptimizeTimeline();
 
   // packet {
   //   ftrace_events {
@@ -302,7 +280,7 @@ TEST_F(RedactSchedSwitchTest, KeepsNonSwitchEvents) {
 
   auto packet_str = source_packet.SerializeAsString();
 
-  ASSERT_TRUE(transform().Transform(context, &packet_str).ok());
+  ASSERT_OK(Transform(&packet_str));
 
   protos::gen::TracePacket packet;
   source_packet.ParseFromString(packet_str);
@@ -370,16 +348,46 @@ class RedactSchedSwitchTestRemoveComm
 TEST_P(RedactSchedSwitchTestRemoveComm, AllEvents) {
   auto params = GetParam();
 
-  context_.package_uid = kUidA;
+  context()->package_uid = kUidA;
 
-  BeginBundle();
+  CreateTimeline();
+  AppendTimelineEvent(
+      ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
+  AppendTimelineEvent(
+      ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
+  AppendTimelineEvent(
+      ProcessThreadTimeline::Event::Open(0, kPidC, kNoParent, kUidC));
+  RunOptimizeTimeline();
 
   // Cycle through all the processes: Pid A -> Pid B -> Pid C -> Pid A
-  AddSwitch(kTimeA, kPidA, kCommA, kPidB, kCommB);
-  AddSwitch(kTimeB, kPidB, kCommB, kPidC, kCommC);
-  AddSwitch(kTimeC, kPidC, kCommC, kPidA, kCommA);
+  protos::gen::TracePacket trace_packet;
+  auto* ftrace_bundle = trace_packet.mutable_ftrace_events();
 
-  auto packet = Transform();
+  auto sched_switches = {
+      std::make_tuple(kTimeA, kPidA, kCommA, kPidB, kCommB),
+      std::make_tuple(kTimeB, kPidB, kCommB, kPidC, kCommC),
+      std::make_tuple(kTimeC, kPidC, kCommC, kPidA, kCommA),
+  };
+
+  for (auto data : sched_switches) {
+    auto ts = std::get<0>(data);
+    auto prev_pid = std::get<1>(data);
+    auto prev_comm = std::string(std::get<2>(data));
+    auto next_pid = std::get<3>(data);
+    auto next_comm = std::string(std::get<4>(data));
+
+    auto* event = ftrace_bundle->add_event();
+    event->set_timestamp(ts);
+
+    auto* sched_switch = event->mutable_sched_switch();
+    sched_switch->set_prev_pid(prev_pid);
+    sched_switch->set_prev_comm(prev_comm);
+    sched_switch->set_next_pid(next_pid);
+    sched_switch->set_next_comm(next_comm);
+  }
+
+  auto trace_packet_str = trace_packet.SerializeAsString();
+  auto packet = Transform(&trace_packet_str);
 
   ASSERT_TRUE(packet->has_ftrace_events());
 
