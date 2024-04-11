@@ -56,6 +56,30 @@
       },
       "revId": "febb05b38b9d25e6f6ce5bd7bbfce0cdad0ba0b8",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "370dedd5_0b871859",
+        "filename": "ui/src/base/bigint_math.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-11T14:52:23Z",
+      "side": 1,
+      "message": "I think the main issue with using top level functions is that most of the functions in `BigintMath`, and more importantly `Time` and `Duration`, would be confusing if used standalone without their namespace.\n\nConsider the following...\n\n```\nconst t \u003d fromRaw(10n);\nconst d \u003d fromSeconds(1);\nconst x \u003d add(t, d);\n```\n\n...compared to...\n\n```\nconst t \u003d Time.fromRaw(10n);\nconst d \u003d Duration.fromSeconds(1);\nconst x \u003d Time.add(t, d);\n```\n\nI know you suggested naming the functions at import time i.e. `import * as Time from \u0027./time\u0027;`, but I don\u0027t think folks are going to necessarily do that, they\u0027ll just import the functions directly, especially as vscode will default to importing this way automatically.\n\nWe could also just prepend `time` and `duration` to the function names, (e.g. timeFromRaw(), durationFromSeconds()), but this just feels like a poor man\u0027s namespace.\n\nOne other reason for converting to a namespace in the first place is I would like to merge a function (and maybe even a type) with the namespaces `Duration` and `Time`, so we can have `Time()` and `Duration()` as constructor functions which work in a similar way to `BigInt()` and `Number()`. We\u0027d need to use a namespace for this as you cannot merge a function and a class in Typescript.\n\nE.g.\n\n```\nconst t \u003d Time(1n);\nconst x \u003d Time.add(t, Duration(1n));\n```\n\nWe could also create the object manually rather than use a namespace - e.g.\n```\n// time.ts\nfunction Time(x: bigint) {...}\nTime.fromRaw \u003d function(x: bigint) {...}\nTime.fromSeconds \u003d function(s: number) {...}\n```\n\n.. but this feels like more overhead (repeating `Time` every line) compared to using a namespace and letting TS do the work for us.",
+      "parentUuid": "665da90b_2462ff6e",
+      "range": {
+        "startLine": 15,
+        "startChar": 7,
+        "endLine": 15,
+        "endChar": 17
+      },
+      "revId": "febb05b38b9d25e6f6ce5bd7bbfce0cdad0ba0b8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

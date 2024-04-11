@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf05d6b8_9aefd5a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-11T14:52:23Z",
+      "side": 1,
+      "message": "The scope of this CL has expanded somewhat. Please see the change log. Thanks!",
+      "revId": "11c23d96e34383355f89d51c3dfa7bb7edf93423",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
