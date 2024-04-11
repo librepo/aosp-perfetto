@@ -33,6 +33,29 @@
       "message": "We need this if we want to use tables::MachineTable::Id as the data type of MachineId. Or we\u0027ll move the definition of MachineId out of trace_processor_context.h.",
       "revId": "68fc1f0038a4d100ef2a643c33bbe3d022912b60",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49e1636e_49170eaa",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-11T14:16:14Z",
+      "side": 1,
+      "message": "Please use MachineId \u003d tables::MachineTable::Id and use std::optional where appropriate. It\u0027s not a good idea to hide optional as it makes for very confusing code.",
+      "range": {
+        "startLine": 74,
+        "startChar": 21,
+        "endLine": 76,
+        "endChar": 58
+      },
+      "revId": "68fc1f0038a4d100ef2a643c33bbe3d022912b60",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
