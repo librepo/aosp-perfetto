@@ -97,6 +97,7 @@ class MockAtraceWrapper : public AtraceWrapper {
  public:
   MOCK_METHOD(bool, RunAtrace, (const std::vector<std::string>&, std::string*));
   MOCK_METHOD(bool, SupportsUserspaceOnly, ());
+  MOCK_METHOD(bool, SupportsTrackEventDepreferred, ());
 };
 
 class MockProtoTranslationTable : public ProtoTranslationTable {
@@ -174,6 +175,8 @@ class FtraceConfigMuxerTest : public ::testing::Test {
   FtraceConfigMuxerTest() {
     ON_CALL(atrace_wrapper_, RunAtrace).WillByDefault(Return(true));
     ON_CALL(atrace_wrapper_, SupportsUserspaceOnly).WillByDefault(Return(true));
+    ON_CALL(atrace_wrapper_, SupportsTrackEventDepreferred)
+        .WillByDefault(Return(true));
   }
 
   std::unique_ptr<MockProtoTranslationTable> GetMockTable() {
@@ -527,6 +530,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, Atrace) {
                                           "--only_userspace", "sched"}),
                         _))
       .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "sched"}),
+                _))
+      .WillOnce(Return(true));
 
   FtraceConfigId id = 57;
   ASSERT_TRUE(model_.SetupConfig(id, config));
@@ -550,6 +558,10 @@ TEST_F(FtraceConfigMuxerFakeTableTest, Atrace) {
       RunAtrace(
           ElementsAreArray({"atrace", "--async_stop", "--only_userspace"}), _))
       .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer"}), _))
+      .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id));
 }
 
@@ -569,6 +581,10 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceTwoApps) {
               {"atrace", "--async_start", "--only_userspace", "-a",
                "com.google.android.gms,com.google.android.gms.persistent"}),
           _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer"}), _))
       .WillOnce(Return(true));
 
   FtraceConfigId id = 97;
@@ -610,6 +626,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceMultipleConfigs) {
                                   "cat_a", "-a", "app_a"}),
                 _))
       .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "cat_a"}),
+                _))
+      .WillOnce(Return(true));
   FtraceConfigId id_a = 3;
   ASSERT_TRUE(model_.SetupConfig(id_a, config_a));
 
@@ -619,6 +640,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceMultipleConfigs) {
                                   "cat_a", "cat_b", "-a", "app_a,app_b"}),
                 _))
       .WillOnce(Return(true));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_a", "cat_b"}),
+                        _))
+      .WillOnce(Return(true));
   FtraceConfigId id_b = 13;
   ASSERT_TRUE(model_.SetupConfig(id_b, config_b));
 
@@ -626,6 +652,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceMultipleConfigs) {
               RunAtrace(ElementsAreArray({"atrace", "--async_start",
                                           "--only_userspace", "cat_a", "cat_b",
                                           "cat_c", "-a", "app_a,app_b,app_c"}),
+                        _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_a", "cat_b", "cat_c"}),
                         _))
       .WillOnce(Return(true));
   FtraceConfigId id_c = 23;
@@ -637,6 +668,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceMultipleConfigs) {
                                   "cat_a", "cat_c", "-a", "app_a,app_c"}),
                 _))
       .WillOnce(Return(true));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_a", "cat_c"}),
+                        _))
+      .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_b));
 
   EXPECT_CALL(
@@ -645,12 +681,21 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceMultipleConfigs) {
                                   "cat_c", "-a", "app_c"}),
                 _))
       .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "cat_c"}),
+                _))
+      .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_a));
 
   EXPECT_CALL(
       atrace_wrapper_,
       RunAtrace(
           ElementsAreArray({"atrace", "--async_stop", "--only_userspace"}), _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer"}), _))
       .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_c));
 }
@@ -682,6 +727,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceFailedConfig) {
                                   "cat_1", "cat_2", "-a", "app_1,app_2"}),
                 _))
       .WillOnce(Return(true));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_1", "cat_2"}),
+                        _))
+      .WillOnce(Return(true));
   FtraceConfigId id_a = 7;
   ASSERT_TRUE(model_.SetupConfig(id_a, config_a));
 
@@ -692,6 +742,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceFailedConfig) {
                                   "app_1,app_2,app_fail"}),
                 _))
       .WillOnce(Return(false));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_1", "cat_2", "cat_fail"}),
+                        _))
+      .WillOnce(Return(false));
   FtraceConfigId id_b = 17;
   ASSERT_TRUE(model_.SetupConfig(id_b, config_b));
 
@@ -699,6 +754,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceFailedConfig) {
               RunAtrace(ElementsAreArray({"atrace", "--async_start",
                                           "--only_userspace", "cat_1", "cat_2",
                                           "cat_3", "-a", "app_1,app_2,app_3"}),
+                        _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_1", "cat_2", "cat_3"}),
                         _))
       .WillOnce(Return(true));
   FtraceConfigId id_c = 47;
@@ -710,6 +770,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceFailedConfig) {
                                   "cat_1", "cat_2", "-a", "app_1,app_2"}),
                 _))
       .WillOnce(Return(true));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_1", "cat_2"}),
+                        _))
+      .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_c));
 
   // Removing the config we failed to enable doesn't change the atrace state
@@ -720,6 +785,10 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceFailedConfig) {
       atrace_wrapper_,
       RunAtrace(
           ElementsAreArray({"atrace", "--async_stop", "--only_userspace"}), _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer"}), _))
       .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_a));
 }
@@ -743,6 +812,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceDuplicateConfigs) {
                                   "cat_1", "-a", "app_1"}),
                 _))
       .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "cat_1"}),
+                _))
+      .WillOnce(Return(true));
   FtraceConfigId id_a = 19;
   ASSERT_TRUE(model_.SetupConfig(id_a, config_a));
 
@@ -755,6 +829,10 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceDuplicateConfigs) {
       atrace_wrapper_,
       RunAtrace(
           ElementsAreArray({"atrace", "--async_stop", "--only_userspace"}), _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer"}), _))
       .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_b));
 }
@@ -782,6 +860,10 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceAndFtraceConfigs) {
                                           "--only_userspace", "b"}),
                         _))
       .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "b"}), _))
+      .WillOnce(Return(true));
   FtraceConfigId id_b = 239;
   ASSERT_TRUE(model_.SetupConfig(id_b, config_b));
 
@@ -793,6 +875,11 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceAndFtraceConfigs) {
                                           "--only_userspace", "b", "d"}),
                         _))
       .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(
+          ElementsAreArray({"atrace", "--track_event_deprefer", "b", "d"}), _))
+      .WillOnce(Return(true));
   FtraceConfigId id_d = 47;
   ASSERT_TRUE(model_.SetupConfig(id_d, config_d));
 
@@ -800,6 +887,10 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceAndFtraceConfigs) {
               RunAtrace(ElementsAreArray({"atrace", "--async_start",
                                           "--only_userspace", "b"}),
                         _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "b"}), _))
       .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_d));
 
@@ -809,6 +900,10 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceAndFtraceConfigs) {
       atrace_wrapper_,
       RunAtrace(
           ElementsAreArray({"atrace", "--async_stop", "--only_userspace"}), _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer"}), _))
       .WillOnce(Return(true));
   ASSERT_TRUE(model_.RemoveConfig(id_b));
 
@@ -836,11 +931,82 @@ TEST_F(FtraceConfigMuxerFakeTableTest, AtraceErrorsPropagated) {
           err->append("foo\nbar\n");
         return true;
       }));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_1", "cat_2"}),
+                        _))
+      .WillOnce(Return(true));
 
   FtraceSetupErrors errors{};
   FtraceConfigId id_a = 23;
   ASSERT_TRUE(model_.SetupConfig(id_a, config, &errors));
   EXPECT_EQ(errors.atrace_errors, "foo\nbar\n");
+}
+
+TEST_F(FtraceConfigMuxerFakeTableTest, AtracePreferTrackEvent) {
+  FtraceConfig config_a = CreateFtraceConfig({});
+  *config_a.add_atrace_categories() = "cat_1";
+  *config_a.add_atrace_categories() = "cat_2";
+  *config_a.add_atrace_categories() = "cat_3";
+  *config_a.add_atrace_categories_prefer_track_event() = "cat_1";
+  *config_a.add_atrace_categories_prefer_track_event() = "cat_2";
+
+  FtraceConfig config_b = CreateFtraceConfig({});
+  *config_b.add_atrace_categories() = "cat_1";
+  *config_b.add_atrace_categories() = "cat_2";
+  *config_b.add_atrace_categories() = "cat_3";
+  *config_b.add_atrace_categories_prefer_track_event() = "cat_2";
+  *config_b.add_atrace_categories_prefer_track_event() = "cat_3";
+
+  ON_CALL(ftrace_, ReadFileIntoString("/root/current_tracer"))
+      .WillByDefault(Return("nop"));
+  ON_CALL(ftrace_, ReadFileIntoString("/root/events/enable"))
+      .WillByDefault(Return("0"));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--async_start", "--only_userspace",
+                                  "cat_1", "cat_2", "cat_3"}),
+                _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "cat_3"}),
+                _))
+      .WillOnce(Return(true));
+  FtraceConfigId id_a = 3;
+  ASSERT_TRUE(model_.SetupConfig(id_a, config_a));
+
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--async_start", "--only_userspace",
+                                  "cat_1", "cat_2", "cat_3"}),
+                _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(atrace_wrapper_,
+              RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer",
+                                          "cat_1", "cat_3"}),
+                        _))
+      .WillOnce(Return(true));
+  FtraceConfigId id_b = 13;
+  ASSERT_TRUE(model_.SetupConfig(id_b, config_b));
+
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer", "cat_3"}),
+                _))
+      .WillOnce(Return(true));
+  ASSERT_TRUE(model_.RemoveConfig(id_b));
+
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(
+          ElementsAreArray({"atrace", "--async_stop", "--only_userspace"}), _))
+      .WillOnce(Return(true));
+  EXPECT_CALL(
+      atrace_wrapper_,
+      RunAtrace(ElementsAreArray({"atrace", "--track_event_deprefer"}), _))
+      .WillOnce(Return(true));
+  ASSERT_TRUE(model_.RemoveConfig(id_a));
 }
 
 TEST_F(FtraceConfigMuxerFakeTableTest, SetupClockForTesting) {
