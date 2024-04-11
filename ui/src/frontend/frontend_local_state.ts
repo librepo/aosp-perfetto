@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {duration, Span, Time, time, TimeSpan} from '../base/time';
+import {Duration, Span, Time, TimeSpan} from '../base/time';
 import {Actions} from '../common/actions';
 import {
   HighPrecisionTime,
@@ -131,11 +131,11 @@ export class TimeWindow {
     );
   }
 
-  get earliest(): time {
+  get earliest(): Time {
     return this.timeSpan.start;
   }
 
-  get latest(): time {
+  get latest(): Time {
     return this.timeSpan.end;
   }
 }
@@ -156,7 +156,7 @@ export class Timeline {
     lastUpdate: 0,
     start: Time.ZERO,
     end: Time.fromSeconds(10),
-    resolution: 1n,
+    resolution: Duration(1n),
   };
 
   private _selectedArea?: Area;
@@ -206,8 +206,8 @@ export class Timeline {
 
   // Set the highlight box to draw
   selectArea(
-    start: time,
-    end: time,
+    start: Time,
+    end: Time,
     tracks = this._selectedArea ? this._selectedArea.tracks : [],
   ) {
     assertTrue(
@@ -298,7 +298,7 @@ export class Timeline {
   }
 
   // Get the bounds of the visible window as a time span
-  get visibleTimeSpan(): Span<time, duration> {
+  get visibleTimeSpan(): Span<Time, Duration> {
     return this.visibleWindow.timeSpan;
   }
 }

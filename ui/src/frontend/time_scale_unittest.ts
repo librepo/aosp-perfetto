@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {HighPrecisionTime} from '../common/high_precision_time';
 
 import {PxSpan, TimeScale} from './time_scale';
@@ -25,12 +25,12 @@ describe('TimeScale', () => {
   );
 
   it('converts timescales to pixels', () => {
-    expect(ts.timeToPx(Time.fromRaw(40n))).toEqual(200);
-    expect(ts.timeToPx(Time.fromRaw(140n))).toEqual(1000);
-    expect(ts.timeToPx(Time.fromRaw(90n))).toEqual(600);
+    expect(ts.timeToPx(Time(40n))).toEqual(200);
+    expect(ts.timeToPx(Time(140n))).toEqual(1000);
+    expect(ts.timeToPx(Time(90n))).toEqual(600);
 
-    expect(ts.timeToPx(Time.fromRaw(240n))).toEqual(1800);
-    expect(ts.timeToPx(Time.fromRaw(-60n))).toEqual(-600);
+    expect(ts.timeToPx(Time(240n))).toEqual(1800);
+    expect(ts.timeToPx(Time(-60n))).toEqual(-600);
   });
 
   it('converts pixels to HPTime objects', () => {
@@ -56,9 +56,9 @@ describe('TimeScale', () => {
   });
 
   it('converts durations to pixels', () => {
-    expect(ts.durationToPx(0n)).toEqual(0);
-    expect(ts.durationToPx(1n)).toEqual(8);
-    expect(ts.durationToPx(1000n)).toEqual(8000);
+    expect(ts.durationToPx(Duration(0n))).toEqual(0);
+    expect(ts.durationToPx(Duration(1n))).toEqual(8);
+    expect(ts.durationToPx(Duration(1000n))).toEqual(8000);
   });
 
   it('converts pxDeltaToDurations to HPTime durations', () => {

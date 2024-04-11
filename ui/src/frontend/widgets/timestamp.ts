@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {copyToClipboard} from '../../base/clipboard';
 import {Icons} from '../../base/semantic_icons';
-import {time, Time} from '../../base/time';
+import {Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {
   setTimestampFormat,
@@ -33,7 +33,7 @@ import {globals} from '../globals';
 interface TimestampAttrs {
   // The timestamp to print, this should be the absolute, raw timestamp as
   // found in trace processor.
-  ts: time;
+  ts: Time;
   // Custom text value to show instead of the default HH:MM:SS.mmm uuu nnn
   // formatting.
   display?: m.Children;
@@ -102,7 +102,7 @@ export function menuItemForFormat(
   });
 }
 
-function renderTimestamp(time: time): m.Children {
+function renderTimestamp(time: Time): m.Children {
   const fmt = timestampFormat();
   const domainTime = globals.toDomainTime(time);
   switch (fmt) {
@@ -122,7 +122,7 @@ function renderTimestamp(time: time): m.Children {
   }
 }
 
-export function renderTimecode(time: time): m.Children {
+export function renderTimecode(time: Time): m.Children {
   const {dhhmmss, millis, micros, nanos} = Time.toTimecode(time);
   return m(
     'span.pf-timecode',

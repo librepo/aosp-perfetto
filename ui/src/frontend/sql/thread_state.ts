@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, TimeSpan} from '../../base/time';
+import {Duration, TimeSpan} from '../../base/time';
 import {EngineProxy} from '../../public';
 import {
   LONG,
@@ -30,13 +30,13 @@ import {DurationWidget} from '../widgets/duration';
 class Node {
   parent?: Node;
   children: Map<string, Node>;
-  dur: duration;
+  dur: Duration;
   startsCollapsed: boolean = true;
 
   constructor(parent?: Node) {
     this.parent = parent;
     this.children = new Map();
-    this.dur = 0n;
+    this.dur = Duration.ZERO;
   }
 
   getOrCreateChild(name: string) {
@@ -48,10 +48,10 @@ class Node {
     return child;
   }
 
-  addDuration(dur: duration) {
+  addDuration(dur: Duration) {
     let node: Node | undefined = this;
     while (node !== undefined) {
-      node.dur += dur;
+      node.dur = Duration.add(this.dur, dur);
       node = node.parent;
     }
   }
@@ -109,21 +109,21 @@ export async function breakDownIntervalByThreadState(
     if (it.blockedFunction !== null) {
       currentNode = currentNode.getOrCreateChild(`${it.blockedFunction}`);
     }
-    currentNode.addDuration(it.dur);
+    currentNode.addDuration(Duration(it.dur));
   }
   return {
     root,
   };
 }
 
-function renderChildren(node: Node, totalDur: duration): m.Child[] {
+function renderChildren(node: Node, totalDur: Duration): m.Child[] {
   const res = Array.from(node.children.entries()).map(([name, child]) =>
     renderNode(child, name, totalDur),
   );
   return res;
 }
 
-function renderNode(node: Node, name: string, totalDur: duration): m.Child {
+function renderNode(node: Node, name: string, totalDur: Duration): m.Child {
   const durPercent = (100 * Number(node.dur)) / Number(totalDur);
   return m(
     TreeNode,
@@ -140,7 +140,7 @@ function renderNode(node: Node, name: string, totalDur: duration): m.Child {
 }
 
 interface BreakdownByThreadStateTreeNodeAttrs {
-  dur: duration;
+  dur: Duration;
   data: BreakdownByThreadState;
 }
 

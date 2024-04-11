@@ -36,7 +36,7 @@ export class CounterAggregationController extends AggregationController {
       }
     }
     if (trackIds.length === 0) return false;
-    const duration = area.end - area.start;
+    const duration = Duration.sub(area.end, area.start);
     const durationSec = Duration.toSeconds(duration);
 
     const query = `create view ${this.kind} as select

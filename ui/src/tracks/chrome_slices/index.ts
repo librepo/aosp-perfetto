@@ -12,9 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {BigintMath as BIMath} from '../../base/bigint_math';
+import {BigintMath} from '../../base/bigint_math';
 import {clamp} from '../../base/math_utils';
-import {Duration, duration, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {uuidv4} from '../../base/uuid';
 import {ChromeSliceDetailsTab} from '../../frontend/chrome_slice_details_tab';
 import {
@@ -46,7 +46,7 @@ import {
 export const SLICE_TRACK_KIND = 'ChromeSliceTrack';
 
 export class ChromeSliceTrack extends SliceTrackLEGACY {
-  private maxDurNs: duration = 0n;
+  private maxDur = Duration.ZERO;
 
   constructor(
     protected engine: EngineProxy,
@@ -59,18 +59,20 @@ export class ChromeSliceTrack extends SliceTrackLEGACY {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<SliceData> {
     const tableName = this.namespaceTable('slice');
 
-    if (this.maxDurNs === Duration.ZERO) {
+    if (this.maxDur === Duration.ZERO) {
       const query = `
           SELECT max(iif(dur = -1, (SELECT end_ts FROM trace_bounds) - ts, dur))
           AS maxDur FROM ${tableName} WHERE track_id = ${this.trackId}`;
       const queryRes = await this.engine.query(query);
-      this.maxDurNs = queryRes.firstRow({maxDur: LONG_NULL}).maxDur ?? 0n;
+      this.maxDur = Duration(
+        queryRes.firstRow({maxDur: LONG_NULL}).maxDur ?? 0n,
+      );
     }
 
     const query = `
@@ -86,7 +88,7 @@ export class ChromeSliceTrack extends SliceTrackLEGACY {
         thread_dur as threadDur
       FROM ${tableName}
       WHERE track_id = ${this.trackId} AND
-        ts >= (${start - this.maxDurNs}) AND
+        ts >= (${start - this.maxDur}) AND
         ts <= ${end}
       GROUP BY depth, tsq`;
     const queryRes = await this.engine.query(query);
@@ -135,7 +137,7 @@ export class ChromeSliceTrack extends SliceTrackLEGACY {
       const dur = it.dur;
       const end = start + dur;
       const minEnd = startQ + resolution;
-      const endQ = BIMath.max(BIMath.quant(end, resolution), minEnd);
+      const endQ = BigintMath.max(BigintMath.quant(end, resolution), minEnd);
 
       slices.starts[row] = startQ;
       slices.ends[row] = endQ;
@@ -151,7 +153,7 @@ export class ChromeSliceTrack extends SliceTrackLEGACY {
         // it is less than or equal to one, incase the thread duration exceeds
         // the total duration.
         cpuTimeRatio = Math.min(
-          Math.round(BIMath.ratio(it.threadDur, it.dur) * 100) / 100,
+          Math.round(BigintMath.ratio(it.threadDur, it.dur) * 100) / 100,
           1,
         );
       }
@@ -207,7 +209,7 @@ export class ChromeSliceTrackV2 extends NamedSliceTrack<ChromeSliceTrackTypes> {
     const namedSlice = super.rowToSlice(row);
 
     if (row.dur > 0n && row.threadDur !== null) {
-      const fillRatio = clamp(BIMath.ratio(row.threadDur, row.dur), 0, 1);
+      const fillRatio = clamp(BigintMath.ratio(row.threadDur, row.dur), 0, 1);
       return {...namedSlice, fillRatio};
     } else {
       return namedSlice;

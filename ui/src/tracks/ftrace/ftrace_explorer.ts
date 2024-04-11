@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {time, Time} from '../../base/time';
+import {Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {colorForFtrace} from '../../core/colorizer';
 import {DetailsShell} from '../../widgets/details_shell';
@@ -54,7 +54,7 @@ interface FtraceExplorerAttrs {
 
 interface FtraceEvent {
   id: number;
-  ts: time;
+  ts: Time;
   name: string;
   cpu: number;
   thread: string | null;
@@ -185,7 +185,7 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
     }
   }
 
-  onRowOver(ts: time) {
+  onRowOver(ts: Time) {
     globals.dispatch(Actions.setHoverCursorTimestamp({ts}));
   }
 
@@ -350,7 +350,7 @@ async function lookupFtraceEvents(
   for (let row = 0; it.valid(); it.next(), row++) {
     events.push({
       id: it.id,
-      ts: Time.fromRaw(it.ts),
+      ts: Time(it.ts),
       name: it.name,
       cpu: it.cpu,
       thread: it.thread,

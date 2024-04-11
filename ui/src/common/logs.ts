@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {time} from '../base/time';
+import {Time} from '../base/time';
 
 export const LogExistsKey = 'log-exists';
 export const LogBoundsKey = 'log-bounds';
@@ -23,16 +23,16 @@ export interface LogExists {
 }
 
 export interface LogBounds {
-  firstLogTs: time;
-  lastLogTs: time;
-  firstVisibleLogTs: time;
-  lastVisibleLogTs: time;
+  firstLogTs: Time;
+  lastLogTs: Time;
+  firstVisibleLogTs: Time;
+  lastVisibleLogTs: Time;
   totalVisibleLogs: number;
 }
 
 export interface LogEntries {
   offset: number;
-  timestamps: time[];
+  timestamps: Time[];
   priorities: number[];
   tags: string[];
   messages: string[];
