@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45eb54dd_27b2622c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-11T22:19:11Z",
+      "side": 1,
+      "message": "The two failures:\n\n```\nhttps://ci.perfetto.dev/#!/logs/20240411155123--cls-3037515-7--linux-clang-x86_64-debug (FAILED)\nhttps://ci.perfetto.dev/#!/logs/20240411155123--cls-3037515-7--linux-clang-x86_64-msan (FAILED)\n\n```\n\nAre for the same test:\n\n`LegacyTraceEventsAndClockSnapshots`\n\nThe changes presented in this CL do not touch any of that code. The failure has to do with \n\n```\nuint64_t ts \u003d clock.timestamp();\nuint64_t id \u003d clock.clock_id();\nEXPECT_LE(last_clock_ts[id], ts);\n```\n\nBecause of this, I\u0027m assuming that it is safe to submit even through Perfetto CL has -1 this CL.",
+      "revId": "717ad031c680c00753f728d2dc208d5f38f6cf6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
