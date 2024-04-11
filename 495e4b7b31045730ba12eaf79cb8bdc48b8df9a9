@@ -22,6 +22,30 @@
       },
       "revId": "495e4b7b31045730ba12eaf79cb8bdc48b8df9a9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40b48e16_17ab70ca",
+        "filename": "src/trace_redaction/redact_ftrace_event.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-11T14:54:44Z",
+      "side": 1,
+      "message": "I have `mod-\u003eRedact` accept a `FtraceEvent::Decoder` (mostly for readability). The number of modifications I expect to be few (in the immediate future its only two or three). Is the readability of `FtraceEvent::Decoder` worth it?",
+      "parentUuid": "6704a433_7778e63d",
+      "range": {
+        "startLine": 83,
+        "startChar": 49,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "495e4b7b31045730ba12eaf79cb8bdc48b8df9a9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
