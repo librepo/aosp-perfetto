@@ -18,6 +18,7 @@ import {Actions} from '../common/actions';
 import {Button} from '../widgets/button';
 import {Select} from '../widgets/select';
 import {TextInput} from '../widgets/text_input';
+import {Intent} from '../widgets/common';
 
 import {globals} from './globals';
 
@@ -81,6 +82,7 @@ class LogTagChip implements m.ClassComponent<LogTagChipAttrs> {
       label: attrs.name,
       rightIcon: 'close',
       onclick: () => attrs.removeTag(attrs.name),
+      intent: Intent.Primary,
     });
   }
 }
@@ -159,7 +161,6 @@ class FilterByTextWidget implements m.ClassComponent<FilterByTextWidgetAttrs> {
       icon,
       title: tooltip,
       disabled: globals.state.logFilteringCriteria.textEntry === '',
-      minimal: true,
       onclick: () => globals.dispatch(Actions.toggleCollapseByTextEntry({})),
     });
   }
