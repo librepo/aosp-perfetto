@@ -87,6 +87,30 @@
       },
       "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e04dfea9_79795ad3",
+        "filename": "ui/src/frontend/sidebar.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-11T21:02:52Z",
+      "side": 1,
+      "message": "aaaaah sorry didnt\u0027 realize. ack",
+      "parentUuid": "5a8593eb_2da24e8b",
+      "range": {
+        "startLine": 266,
+        "startChar": 13,
+        "endLine": 266,
+        "endChar": 28
+      },
+      "revId": "aff51bab4026c015e2c7c380a0faa498f4916f9b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
