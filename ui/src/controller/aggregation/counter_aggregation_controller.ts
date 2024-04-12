@@ -39,33 +39,65 @@ export class CounterAggregationController extends AggregationController {
     const duration = area.end - area.start;
     const durationSec = Duration.toSeconds(duration);
 
-    const query = `create view ${this.kind} as select
-    name,
-    count(1) as count,
-    round(sum(weighted_value)/${duration}, 2) as avg_value,
-    last as last_value,
-    first as first_value,
-    max(last) - min(first) as delta_value,
-    round((max(last) - min(first))/${durationSec}, 2) as rate,
-    min(value) as min_value,
-    max(value) as max_value
-    from
-        (select *,
-        (min(ts + dur, ${area.end}) - max(ts,${area.start}))
-        * value as weighted_value,
-        first_value(value) over
-        (partition by track_id order by ts) as first,
-        last_value(value) over
-        (partition by track_id order by ts
-            range between unbounded preceding and unbounded following) as last
-        from experimental_counter_dur
-        where track_id in (${trackIds})
+    let query;
+    if (trackIds.length === 1) {
+      // Optimized query for the special case where there is only 1 track id.
+      query = `create view ${this.kind} as
+      with aggregated as (select
+        count(1) as count,
+        round(sum(
+          (min(ts + dur, ${area.end}) - max(ts,${area.start}))*value)/${duration},
+          2
+        ) as avg_value,
+        (select value from experimental_counter_dur where track_id = ${trackIds[0]}
+          and ts + dur >= ${area.start}
+          and ts <= ${area.end} order by ts desc limit 1)
+          as last_value,
+        (select value from experimental_counter_dur where track_id = ${trackIds[0]}
+          and ts + dur >= ${area.start}
+          and ts <= ${area.end} order by ts asc limit 1)
+          as first_value,
+        min(value) as min_value,
+        max(value) as max_value
+      from experimental_counter_dur
+        where track_id = ${trackIds[0]}
         and ts + dur >= ${area.start} and
         ts <= ${area.end})
-    join counter_track
-    on track_id = counter_track.id
-    group by track_id`;
-
+      select
+        (select name from counter_track where id = ${trackIds[0]}) as name,
+        *,
+        max(last_value) - min(first_value) as delta_value,
+        round((max(last_value) - min(first_value))/${durationSec}, 2) as rate
+      from aggregated`;
+    } else {
+      // Slower, but general purspose query that can aggregate multiple tracks
+      query = `create view ${this.kind} as select
+      name,
+      count(1) as count,
+      round(sum(weighted_value)/${duration}, 2) as avg_value,
+      last as last_value,
+      first as first_value,
+      max(last) - min(first) as delta_value,
+      round((max(last) - min(first))/${durationSec}, 2) as rate,
+      min(value) as min_value,
+      max(value) as max_value
+      from
+          (select *,
+          (min(ts + dur, ${area.end}) - max(ts,${area.start}))
+          * value as weighted_value,
+          first_value(value) over
+          (partition by track_id order by ts) as first,
+          last_value(value) over
+          (partition by track_id order by ts
+              range between unbounded preceding and unbounded following) as last
+          from experimental_counter_dur
+          where track_id in (${trackIds})
+          and ts + dur >= ${area.start} and
+          ts <= ${area.end})
+      join counter_track
+      on track_id = counter_track.id
+      group by track_id`;
+    }
     await engine.query(query);
     return true;
   }
