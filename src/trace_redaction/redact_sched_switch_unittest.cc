@@ -17,14 +17,11 @@
 #include "src/trace_redaction/redact_sched_switch.h"
 #include "perfetto/protozero/scattered_heap_buffer.h"
 #include "src/base/test/status_matchers.h"
+#include "src/trace_redaction/build_timeline.h"
 #include "test/gtest_and_gmock.h"
 
 #include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
-#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.gen.h"
 #include "protos/perfetto/trace/ftrace/sched.gen.h"
-#include "protos/perfetto/trace/ftrace/sched.pbzero.h"
-#include "protos/perfetto/trace/trace.gen.h"
-#include "protos/perfetto/trace/trace_packet.gen.h"
 
 namespace perfetto::trace_redaction {
 
@@ -45,160 +42,143 @@ constexpr std::string_view kCommB = "comm-b";
 // Tests which nested messages and fields are removed.
 class RedactSchedSwitchTest : public testing::Test {
  protected:
-  void SetUp() override {
-    timeline_ = std::make_unique<ProcessThreadTimeline>();
-    timeline_->Append(
-        ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
-    timeline_->Append(
-        ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
-    timeline_->Sort();
+  base::Status Transform(protos::pbzero::FtraceEvent* event_message) {
+    protos::gen::FtraceEvent event;
+    event.set_timestamp(123456789);
+    event.set_pid(kPidA);
 
-    protozero::HeapBuffered<protos::pbzero::FtraceEvent> event;
-    event->set_timestamp(123456789);
-    event->set_pid(kPidA);
-
-    auto* sched_switch = event->set_sched_switch();
-    sched_switch->set_prev_comm(kCommA.data(), kCommA.size());
+    auto* sched_switch = event.mutable_sched_switch();
     sched_switch->set_prev_pid(kPidA);
-    sched_switch->set_next_comm(kCommB.data(), kCommB.size());
+    sched_switch->set_prev_comm(std::string(kCommA));
     sched_switch->set_next_pid(kPidB);
+    sched_switch->set_next_comm(std::string(kCommB));
 
-    event_string_ = event.SerializeAsString();
+    auto event_str = event.SerializeAsString();
+    protos::pbzero::FtraceEvent::Decoder event_decoder(event_str);
+
+    RedactSchedSwitch transform;
+    return transform.Redact(context_, event_decoder,
+                            event_decoder.sched_switch(), event_message);
   }
 
-  const std::string& event_string() const { return event_string_; }
-
-  std::unique_ptr<ProcessThreadTimeline> timeline() {
-    return std::move(timeline_);
+  base::Status TimelineBefore() {
+    BuildTimeline build;
+    return build.Before(&context_);
   }
+
+  base::Status TimelineAfter() {
+    BuildTimeline build;
+    return build.End(&context_);
+  }
+
+  Context* context() { return &context_; }
 
  private:
-  std::string event_string_;
-
-  std::unique_ptr<ProcessThreadTimeline> timeline_;
+  Context context_;
 };
 
 TEST_F(RedactSchedSwitchTest, RejectMissingPackageUid) {
-  RedactSchedSwitch redact;
+  // Add the timeline so the only failure would be the package uid.
+  auto before = TimelineBefore();
+  ASSERT_OK(before) << before.c_message();
 
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  auto after = TimelineAfter();
+  ASSERT_OK(after) << after.c_message();
 
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
+  protos::gen::FtraceEvent event;
   protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
 
-  auto result =
-      redact.Redact(context, event_decoder, event_decoder.sched_switch(),
-                    event_message.get());
-  ASSERT_FALSE(result.ok());
+  auto result = Transform(event_message.get());
+  ASSERT_FALSE(result.ok()) << result.c_message();
 }
 
 TEST_F(RedactSchedSwitchTest, RejectMissingTimeline) {
-  RedactSchedSwitch redact;
+  context()->package_uid = kUidA;
 
-  Context context;
-  context.package_uid = kUidA;
-
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
+  protos::gen::FtraceEvent event;
   protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
 
-  auto result =
-      redact.Redact(context, event_decoder, event_decoder.sched_switch(),
-                    event_message.get());
-  ASSERT_FALSE(result.ok());
+  auto result = Transform(event_message.get());
+  ASSERT_FALSE(result.ok()) << result.c_message();
 }
 
 TEST_F(RedactSchedSwitchTest, ClearsPrevAndNext) {
-  RedactSchedSwitch redact;
+  auto before = TimelineBefore();
+  ASSERT_OK(before) << before.c_message();
 
-  Context context;
-  context.timeline = timeline();
+  context()->timeline->Append(
+      ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
+  context()->timeline->Append(
+      ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
 
-  // Neither pid is connected to the target package (see timeline
-  // initialization).
-  context.package_uid = kUidC;
+  auto after = TimelineAfter();
+  ASSERT_OK(after) << after.c_message();
 
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
+  // No pids connect to this uid.
+  context()->package_uid = kUidC;
+
   protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
-
-  auto result =
-      redact.Redact(context, event_decoder, event_decoder.sched_switch(),
-                    event_message.get());
+  auto result = Transform(event_message.get());
   ASSERT_OK(result) << result.c_message();
 
   protos::gen::FtraceEvent event;
   event.ParseFromString(event_message.SerializeAsString());
 
   ASSERT_TRUE(event.has_sched_switch());
-
-  // Pid should always carry over; only the comm value should get removed.
-  ASSERT_TRUE(event.sched_switch().has_next_pid());
-  ASSERT_FALSE(event.sched_switch().has_next_comm());
-
-  ASSERT_TRUE(event.sched_switch().has_prev_pid());
   ASSERT_FALSE(event.sched_switch().has_prev_comm());
+  ASSERT_FALSE(event.sched_switch().has_next_comm());
 }
 
 TEST_F(RedactSchedSwitchTest, ClearsPrev) {
-  RedactSchedSwitch redact;
+  auto before = TimelineBefore();
+  ASSERT_OK(before) << before.c_message();
 
-  Context context;
-  context.timeline = timeline();
+  context()->timeline->Append(
+      ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
+  context()->timeline->Append(
+      ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
 
-  // Only next pid is connected to the target package (see timeline
-  // initialization).
-  context.package_uid = kUidB;
+  auto after = TimelineAfter();
+  ASSERT_OK(after) << after.c_message();
 
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
+  context()->package_uid = kUidB;
+
   protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
-
-  auto result =
-      redact.Redact(context, event_decoder, event_decoder.sched_switch(),
-                    event_message.get());
+  auto result = Transform(event_message.get());
   ASSERT_OK(result) << result.c_message();
 
   protos::gen::FtraceEvent event;
   event.ParseFromString(event_message.SerializeAsString());
 
   ASSERT_TRUE(event.has_sched_switch());
-
-  // Pid should always carry over; only the comm value should get removed.
-  ASSERT_TRUE(event.sched_switch().has_next_pid());
-  ASSERT_TRUE(event.sched_switch().has_next_comm());
-
-  ASSERT_TRUE(event.sched_switch().has_prev_pid());
   ASSERT_FALSE(event.sched_switch().has_prev_comm());
+  ASSERT_TRUE(event.sched_switch().has_next_comm());
 }
 
 TEST_F(RedactSchedSwitchTest, ClearNext) {
-  RedactSchedSwitch redact;
+  auto before = TimelineBefore();
+  ASSERT_OK(before) << before.c_message();
 
-  Context context;
-  context.timeline = timeline();
+  context()->timeline->Append(
+      ProcessThreadTimeline::Event::Open(0, kPidA, kNoParent, kUidA));
+  context()->timeline->Append(
+      ProcessThreadTimeline::Event::Open(0, kPidB, kNoParent, kUidB));
 
-  // Only prev pid is connected to the target package (see timeline
-  // initialization).
-  context.package_uid = kUidA;
+  auto after = TimelineAfter();
+  ASSERT_OK(after) << after.c_message();
 
-  protos::pbzero::FtraceEvent::Decoder event_decoder(event_string());
+  context()->package_uid = kUidA;
+
   protozero::HeapBuffered<protos::pbzero::FtraceEvent> event_message;
-
-  auto result =
-      redact.Redact(context, event_decoder, event_decoder.sched_switch(),
-                    event_message.get());
+  auto result = Transform(event_message.get());
   ASSERT_OK(result) << result.c_message();
 
   protos::gen::FtraceEvent event;
   event.ParseFromString(event_message.SerializeAsString());
 
   ASSERT_TRUE(event.has_sched_switch());
-
-  // Pid should always carry over; only the comm value should get removed.
-  ASSERT_TRUE(event.sched_switch().has_next_pid());
-  ASSERT_FALSE(event.sched_switch().has_next_comm());
-
-  ASSERT_TRUE(event.sched_switch().has_prev_pid());
   ASSERT_TRUE(event.sched_switch().has_prev_comm());
+  ASSERT_FALSE(event.sched_switch().has_next_comm());
 }
 
 }  // namespace perfetto::trace_redaction

@@ -16,7 +16,10 @@
 
 #include <string>
 
+#include "src/base/test/status_matchers.h"
+#include "src/trace_redaction/build_timeline.h"
 #include "src/trace_redaction/filter_task_rename.h"
+#include "src/trace_redaction/optimize_timeline.h"
 #include "src/trace_redaction/process_thread_timeline.h"
 #include "test/gtest_and_gmock.h"
 
@@ -99,13 +102,26 @@ class ScrubRenameTaskTest : public testing::Test {
 
   Context* context() { return &context_; }
 
+  base::Status TimelineBefore() {
+    BuildTimeline build;
+    return build.Before(&context_);
+  }
+
+  base::Status TimelineAfter() {
+    BuildTimeline build;
+    return build.End(&context_);
+  }
+
+  ProcessThreadTimeline* timeline() { return context_.timeline.get(); }
+
  private:
   Context context_;
   FilterTaskRename filter_;
 };
 
 TEST_F(ScrubRenameTaskTest, ReturnErrorForNoPackage) {
-  context()->timeline.reset(new ProcessThreadTimeline());
+  ASSERT_OK(TimelineBefore());
+  ASSERT_OK(TimelineAfter());
 
   ASSERT_FALSE(filter().VerifyContext(*context()).ok());
 }
@@ -121,7 +137,8 @@ TEST_F(ScrubRenameTaskTest, KeepsNonRenameEvent) {
   context()->package_name = "package name";
   context()->package_uid = kUid;
 
-  context()->timeline.reset(new ProcessThreadTimeline());
+  ASSERT_OK(TimelineBefore());
+  ASSERT_OK(TimelineAfter());
 
   auto event = CreateSomeEvent(kJustSomeTime, kPid).SerializeAsArray();
   ASSERT_TRUE(filter().KeepEvent(*context(), {event.data(), event.size()}));
@@ -133,7 +150,8 @@ TEST_F(ScrubRenameTaskTest, RejectsRenameEventOutsidePackage) {
 
   // There's no connection between kPid and kUid. This means the rename packet
   // should be dropped.
-  context()->timeline.reset(new ProcessThreadTimeline());
+  ASSERT_OK(TimelineBefore());
+  ASSERT_OK(TimelineAfter());
 
   auto event = CreateRenameEvent(kJustSomeTime, kPid).SerializeAsArray();
   ASSERT_FALSE(filter().KeepEvent(*context(), {event.data(), event.size()}));
@@ -143,10 +161,9 @@ TEST_F(ScrubRenameTaskTest, AcceptsRenameEventInPackage) {
   context()->package_name = "package name";
   context()->package_uid = kUid;
 
-  context()->timeline.reset(new ProcessThreadTimeline());
-  context()->timeline->Append(
-      ProcessThreadTimeline::Event::Open(0, kPid, 0, kUid));
-  context()->timeline->Sort();
+  ASSERT_OK(TimelineBefore());
+  timeline()->Append(ProcessThreadTimeline::Event::Open(0, kPid, 0, kUid));
+  ASSERT_OK(TimelineAfter());
 
   auto bytes = CreateRenameEvent(kJustSomeTime, kPid).SerializeAsArray();
   ASSERT_TRUE(filter().KeepEvent(*context(), {bytes.data(), bytes.size()}));

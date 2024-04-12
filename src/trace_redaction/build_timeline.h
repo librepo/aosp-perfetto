@@ -28,9 +28,13 @@ namespace perfetto::trace_redaction {
 // packets and stores them in a timeline.
 class BuildTimeline : public CollectPrimitive {
  public:
+  base::Status Before(Context* context) const override;
+
   base::StatusOr<ContinueCollection> Collect(
       const protos::pbzero::TracePacket::Decoder& packet,
       Context* context) const override;
+
+  base::Status End(Context* context) const override;
 };
 
 }  // namespace perfetto::trace_redaction
