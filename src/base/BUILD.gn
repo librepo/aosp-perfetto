@@ -33,6 +33,7 @@ perfetto_component("base") {
     "../../include/perfetto/ext/base",
   ]
   sources = [
+    "async.cc",
     "android_utils.cc",
     "base64.cc",
     "crash_keys.cc",
@@ -191,6 +192,7 @@ perfetto_unittest_source_set("unittests") {
   }
 
   sources = [
+    "async_unittest.cc",
     "base64_unittest.cc",
     "circular_queue_unittest.cc",
     "flat_hash_map_unittest.cc",

@@ -16,6 +16,7 @@ import("../../../../gn/perfetto.gni")
 
 source_set("base") {
   sources = [
+    "async.h",
     "android_utils.h",
     "base64.h",
     "circular_queue.h",
