@@ -192,7 +192,8 @@ PerfDataTokenizer::ParseAttrs() {
   if (!attr_reader.ok()) {
     return attr_reader.status();
   }
-  PerfSession::Builder builder;
+  PerfSession::Builder builder(
+      context_, context_->perf_sample_tracker->CreatePerfSession());
   while (attr_reader->HasMore()) {
     PerfFile::AttrsEntry entry;
     RETURN_IF_ERROR(attr_reader->ReadNext(entry));
@@ -215,10 +216,7 @@ PerfDataTokenizer::ParseAttrs() {
     builder.AddAttrAndIds(entry.attr, std::move(ids));
   }
 
-  auto session = builder
-                     .set_perf_session_id(
-                         context_->perf_sample_tracker->CreatePerfSession())
-                     .Build();
+  auto session = builder.Build();
   if (!session.ok()) {
     return session.status();
   }

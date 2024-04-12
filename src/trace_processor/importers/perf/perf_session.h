@@ -31,6 +31,7 @@
 
 namespace perfetto {
 namespace trace_processor {
+class TraceProcessorContext;
 namespace perf_importer {
 
 // Helper to deal with perf_event_attr instances in a perf file.
@@ -38,13 +39,11 @@ class PerfSession : public RefCounted {
  public:
   class Builder {
    public:
+    Builder(TraceProcessorContext* context, uint32_t perf_session_id)
+        : context_(context), perf_session_id_(perf_session_id) {}
     base::StatusOr<RefPtr<PerfSession>> Build();
     Builder& AddAttrAndIds(perf_event_attr attr, std::vector<uint64_t> ids) {
       attr_with_ids_.push_back({std::move(attr), std::move(ids)});
-      return *this;
-    }
-    Builder& set_perf_session_id(uint32_t id) {
-      perf_session_id_ = id;
       return *this;
     }
 
@@ -54,7 +53,8 @@ class PerfSession : public RefCounted {
       std::vector<uint64_t> ids;
     };
 
-    std::optional<uint32_t> perf_session_id_;
+    TraceProcessorContext* const context_;
+    uint32_t perf_session_id_;
     std::vector<PerfEventAttrWithIds> attr_with_ids_;
   };
 
