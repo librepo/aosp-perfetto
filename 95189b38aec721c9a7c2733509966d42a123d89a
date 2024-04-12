@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "447d9bfa_45496dbc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T09:50:20Z",
+      "side": 1,
+      "message": "Sorry, had to rebase, PTAnL, thanks!",
+      "revId": "95189b38aec721c9a7c2733509966d42a123d89a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
