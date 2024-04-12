@@ -14,14 +14,18 @@
  * limitations under the License.
  */
 
-#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.gen.h"
-#include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
-#include "protos/perfetto/trace/ftrace/sched.gen.h"
-#include "protos/perfetto/trace/trace_packet.gen.h"
-#include "protos/perfetto/trace/trace.gen.h"
 #include "src/trace_redaction/filter_sched_waking_events.h"
+#include "src/base/test/status_matchers.h"
+#include "src/trace_redaction/build_timeline.h"
+#include "src/trace_redaction/optimize_timeline.h"
 #include "src/trace_redaction/scrub_ftrace_events.h"
 #include "test/gtest_and_gmock.h"
+
+#include "protos/perfetto/trace/ftrace/ftrace_event.gen.h"
+#include "protos/perfetto/trace/ftrace/ftrace_event_bundle.gen.h"
+#include "protos/perfetto/trace/ftrace/sched.gen.h"
+#include "protos/perfetto/trace/trace.gen.h"
+#include "protos/perfetto/trace/trace_packet.gen.h"
 
 namespace perfetto::trace_redaction {
 namespace {
@@ -45,7 +49,9 @@ class FilterSchedWakingEventsTest : public testing::Test {
     sched_waking->set_comm(std::string(comm));
   }
 
-  const ScrubFtraceEvents& transform() const { return transform_; }
+  const base::Status transform(std::string* packet) const {
+    return transform_.Transform(context_, packet);
+  }
 
   // event {
   //   timestamp: 6702093757720043
@@ -103,7 +109,23 @@ class FilterSchedWakingEventsTest : public testing::Test {
     return event;
   }
 
+  base::Status TimelineBefore() {
+    BuildTimeline build;
+    return build.Before(&context_);
+  }
+
+  base::Status TimelineAfter() {
+    BuildTimeline build;
+    return build.End(&context_);
+  }
+
+  ProcessThreadTimeline* timeline() { return context_.timeline.get(); }
+
+  Context* context() { return &context_; }
+
  private:
+  Context context_;
+
   protos::gen::TracePacket trace_packet_;
   protos::gen::FtraceEventBundle* ftrace_bundle_;
 
@@ -111,45 +133,42 @@ class FilterSchedWakingEventsTest : public testing::Test {
 };
 
 TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForNullPacket) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.package_uid = kPackageUid;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  context()->package_uid = kPackageUid;
 
-  ASSERT_FALSE(transform().Transform(context, nullptr).ok());
+  ASSERT_OK(TimelineBefore());
+  ASSERT_OK(TimelineAfter());
+
+  ASSERT_FALSE(transform(nullptr).ok());
 }
 
 TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForEmptyPacket) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.package_uid = kPackageUid;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  context()->package_uid = kPackageUid;
+
+  ASSERT_OK(TimelineBefore());
+  ASSERT_OK(TimelineAfter());
 
   std::string packet_str = "";
 
-  ASSERT_FALSE(transform().Transform(context, &packet_str).ok());
+  ASSERT_FALSE(transform(&packet_str).ok());
 }
 
 TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForNoTimeline) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.package_uid = kPackageUid;
+  context()->package_uid = kPackageUid;
 
   protos::gen::TracePacket packet;
   std::string packet_str = packet.SerializeAsString();
 
-  ASSERT_FALSE(transform().Transform(context, &packet_str).ok());
+  ASSERT_FALSE(transform(&packet_str).ok());
 }
 
 TEST_F(FilterSchedWakingEventsTest, ReturnsErrorForMissingPackage) {
-  // Don't use context_. These tests will use invalid contexts.
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
+  ASSERT_OK(TimelineBefore());
+  ASSERT_OK(TimelineAfter());
 
   protos::gen::TracePacket packet;
   std::string packet_str = packet.SerializeAsString();
 
-  ASSERT_FALSE(transform().Transform(context, &packet_str).ok());
+  ASSERT_FALSE(transform(&packet_str).ok());
 }
 
 // Assume that the traces has a series of events like the events below. All
@@ -200,16 +219,18 @@ TEST_F(FilterSchedWakingEventsTest, RetainsNonWakingEvents) {
 
   // Create a timeline where the wake-target (7147 & 7148) is connected to the
   // target package.
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
-  context.package_uid = kPackageUid;
-  context.timeline->Append(ProcessThreadTimeline::Event::Open(
-      6702093757720043, 7147, 0, kPackageUid));
-  context.timeline->Append(ProcessThreadTimeline::Event::Open(
-      6702093757720043, 7148, 0, kPackageUid));
-  context.timeline->Sort();
+  context()->package_uid = kPackageUid;
 
-  ASSERT_TRUE(transform().Transform(context, &packet_str).ok());
+  ASSERT_OK(TimelineBefore());
+
+  timeline()->Append(ProcessThreadTimeline::Event::Open(6702093757720043, 7147,
+                                                        0, kPackageUid));
+  timeline()->Append(ProcessThreadTimeline::Event::Open(6702093757720043, 7148,
+                                                        0, kPackageUid));
+
+  ASSERT_OK(TimelineAfter());
+
+  ASSERT_OK(transform(&packet_str));
 
   {
     protos::gen::TracePacket packet;
@@ -272,16 +293,16 @@ TEST_F(FilterSchedWakingEventsTest, KeepsWhenBothPidsConnectToPackage) {
 
   // Create a timeline where the wake-target (7147 & 7148) is connected to the
   // target package.
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
-  context.package_uid = kPackageUid;
-  context.timeline->Append(ProcessThreadTimeline::Event::Open(
-      6702093757720043, 7147, 0, kPackageUid));
-  context.timeline->Append(ProcessThreadTimeline::Event::Open(
-      6702093757720043, 7148, 0, kPackageUid));
-  context.timeline->Sort();
+  context()->package_uid = kPackageUid;
 
-  ASSERT_TRUE(transform().Transform(context, &packet_str).ok());
+  ASSERT_OK(TimelineBefore());
+  timeline()->Append(ProcessThreadTimeline::Event::Open(6702093757720043, 7147,
+                                                        0, kPackageUid));
+  timeline()->Append(ProcessThreadTimeline::Event::Open(6702093757720043, 7148,
+                                                        0, kPackageUid));
+  ASSERT_OK(TimelineAfter());
+
+  ASSERT_OK(transform(&packet_str));
 
   {
     protos::gen::TracePacket packet;
@@ -342,14 +363,14 @@ TEST_F(FilterSchedWakingEventsTest, DropWhenOnlyWakerConnectsToPackage) {
 
   // Because 7147 is not added to the timeline, the waking event should not be
   // retained.
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
-  context.package_uid = kPackageUid;
-  context.timeline->Append(ProcessThreadTimeline::Event::Open(
-      6702093757720043, 7148, 0, kPackageUid));
-  context.timeline->Sort();
+  context()->package_uid = kPackageUid;
 
-  ASSERT_TRUE(transform().Transform(context, &packet_str).ok());
+  ASSERT_OK(TimelineBefore());
+  timeline()->Append(ProcessThreadTimeline::Event::Open(6702093757720043, 7148,
+                                                        0, kPackageUid));
+  ASSERT_OK(TimelineAfter());
+
+  ASSERT_OK(transform(&packet_str));
 
   {
     protos::gen::TracePacket packet;
@@ -402,14 +423,14 @@ TEST_F(FilterSchedWakingEventsTest, DropWhenOnlyTargetConnectsToPackage) {
 
   // Because 7147 is not added to the timeline, the waking event should not be
   // retained.
-  Context context;
-  context.timeline = std::make_unique<ProcessThreadTimeline>();
-  context.package_uid = kPackageUid;
-  context.timeline->Append(ProcessThreadTimeline::Event::Open(
-      6702093757720043, 7147, 0, kPackageUid));
-  context.timeline->Sort();
+  context()->package_uid = kPackageUid;
 
-  ASSERT_TRUE(transform().Transform(context, &packet_str).ok());
+  ASSERT_OK(TimelineBefore());
+  timeline()->Append(ProcessThreadTimeline::Event::Open(6702093757720043, 7147,
+                                                        0, kPackageUid));
+  ASSERT_OK(TimelineAfter());
+
+  ASSERT_OK(transform(&packet_str));
 
   {
     protos::gen::TracePacket packet;
