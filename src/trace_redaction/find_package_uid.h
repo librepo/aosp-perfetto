@@ -33,9 +33,8 @@ class FindPackageUid final : public CollectPrimitive {
   FindPackageUid();
   ~FindPackageUid() override;
 
-  base::StatusOr<ContinueCollection> Collect(
-      const protos::pbzero::TracePacket::Decoder& packet,
-      Context* context) const override;
+  base::Status Collect(const protos::pbzero::TracePacket::Decoder& packet,
+                       Context* context) const override;
 };
 
 }  // namespace perfetto::trace_redaction
