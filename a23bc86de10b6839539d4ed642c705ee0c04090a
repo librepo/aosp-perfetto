@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b27cf9_c1edc3ed",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T08:47:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afa96a0a_acf6c51e",
+      "range": {
+        "startLine": 316,
+        "startChar": 4,
+        "endLine": 316,
+        "endChar": 18
+      },
+      "revId": "a23bc86de10b6839539d4ed642c705ee0c04090a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10b9bfb8_53bba174",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-11T18:46:53Z",
       "side": 1,
       "message": "do we need to do some quantization here? I think there are assumptions in the UI somewhere that the viztime is always quantized",
+      "range": {
+        "startLine": 318,
+        "startChar": 23,
+        "endLine": 318,
+        "endChar": 40
+      },
+      "revId": "a23bc86de10b6839539d4ed642c705ee0c04090a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8752b654_304c9dcb",
+        "filename": "ui/src/common/plugins.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T08:47:42Z",
+      "side": 1,
+      "message": "Not that I\u0027m aware of. We should be able to control the viewport very precisely to allow smooth scrolling.\n\nThe resolution is quantized, but this is handled by `updateVisibleTime()`.",
+      "parentUuid": "10b9bfb8_53bba174",
       "range": {
         "startLine": 318,
         "startChar": 23,
