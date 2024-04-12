@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c3ebfe8_7e0ebc14",
+        "filename": "ui/src/assets/track_panel.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T08:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a62dd69_1430827b",
+      "range": {
+        "startLine": 56,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "2d35783daca0b0959decd75f21b25d047996226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4349caf5_a26479d6",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e730af6_787663f8",
+        "filename": "ui/src/assets/track_panel.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T08:32:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4349caf5_a26479d6",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 68,
+        "endChar": 5
+      },
+      "revId": "2d35783daca0b0959decd75f21b25d047996226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9dd70430_adc1c218",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-04-11T17:02:04Z",
       "side": 1,
       "message": "MDN suggests `@container (height \u003c 26px)` not sure if it\u0027s the same or there is a different semantic here.",
+      "range": {
+        "startLine": 247,
+        "startChar": 12,
+        "endLine": 247,
+        "endChar": 28
+      },
+      "revId": "2d35783daca0b0959decd75f21b25d047996226f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91bf6a9_9c35fca6",
+        "filename": "ui/src/assets/track_panel.scss",
+        "patchSetId": 7
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T08:32:26Z",
+      "side": 1,
+      "message": "I think it has the same effect, but `(height \u003c 26px)` is a bit clearer IMO so I\u0027ll switch to that.",
+      "parentUuid": "9dd70430_adc1c218",
       "range": {
         "startLine": 247,
         "startChar": 12,
