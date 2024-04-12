@@ -156,8 +156,8 @@ export class TraceProcessorCounterTrack extends BaseCounterTrack {
       }
       const trackKey = this.trackKey;
       const id = it.id;
-      const leftTs = Time.fromRaw(it.leftTs);
-      const rightTs = Time.fromRaw(it.rightTs);
+      const leftTs = Time(it.leftTs);
+      const rightTs = Time(it.rightTs);
 
       globals.makeSelection(
         Actions.selectCounter({

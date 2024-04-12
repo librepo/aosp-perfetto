@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Time, time} from '../../base/time';
+import {Time} from '../../base/time';
 import {exists} from '../../base/utils';
 import {
   Plugin,
@@ -210,12 +210,12 @@ class CoreCommandsPlugin implements Plugin {
           if (typeof tsRaw !== 'bigint') {
             throw Error(`${tsRaw} is not a bigint`);
           }
-          ctx.timeline.panToTimestamp(Time.fromRaw(tsRaw));
+          ctx.timeline.panToTimestamp(Time(tsRaw));
         } else {
           // No args passed, probably run from the command palette.
           const ts = promptForTimestamp('Enter a timestamp');
           if (exists(ts)) {
-            ctx.timeline.panToTimestamp(Time.fromRaw(ts));
+            ctx.timeline.panToTimestamp(Time(ts));
           }
         }
       },
@@ -252,11 +252,11 @@ class CoreCommandsPlugin implements Plugin {
   }
 }
 
-function promptForTimestamp(message: string): time | undefined {
+function promptForTimestamp(message: string): Time | undefined {
   const tsStr = window.prompt(message);
   if (tsStr !== null) {
     try {
-      return Time.fromRaw(BigInt(tsStr));
+      return Time(BigInt(tsStr));
     } catch {
       window.alert(`${tsStr} is not an integer`);
     }

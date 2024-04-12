@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {BigintMath} from '../base/bigint_math';
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {RecordConfig} from '../controller/record_config_types';
 import {
   Aggregation,
@@ -73,19 +73,21 @@ export interface OmniboxState {
 }
 
 // This is simply an arbitrarily large number to default to.
-export const RESOLUTION_DEFAULT = BigintMath.bitFloor(1_000_000_000_000n);
+export const RESOLUTION_DEFAULT = Duration(
+  BigintMath.bitFloor(1_000_000_000_000n),
+);
 
 export interface VisibleState extends Timestamped {
-  start: time;
-  end: time;
-  resolution: duration;
+  start: Time;
+  end: Time;
+  resolution: Duration;
 }
 
 export type AreaById = Area & {id: string};
 
 export interface Area {
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
   tracks: string[];
 }
 
@@ -215,8 +217,8 @@ export function isHeapGraphDominatorTreeViewingOption(
 export interface FlamegraphState {
   kind: 'FLAMEGRAPH_STATE';
   upids: number[];
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
   type: ProfileType;
   viewingOption: FlamegraphStateViewingOption;
   focusRegex: string;
@@ -316,8 +318,8 @@ export interface PermalinkConfig {
 }
 
 export interface TraceTime {
-  start: time;
-  end: time;
+  start: Time;
+  end: Time;
 }
 
 export interface FrontendLocalState {
@@ -332,7 +334,7 @@ export interface Status {
 export interface Note {
   noteType: 'DEFAULT';
   id: string;
-  timestamp: time;
+  timestamp: Time;
   color: string;
   text: string;
 }
@@ -518,8 +520,8 @@ export interface State {
   // Hovered and focused events
   hoveredUtid: number;
   hoveredPid: number;
-  hoverCursorTimestamp: time;
-  hoveredNoteTimestamp: time;
+  hoverCursorTimestamp: Time;
+  hoveredNoteTimestamp: Time;
   highlightedSliceId: number;
   focusedFlowIdLeft: number;
   focusedFlowIdRight: number;

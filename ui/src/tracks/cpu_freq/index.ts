@@ -14,10 +14,9 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {BigintMath as BIMath} from '../../base/bigint_math';
 import {searchSegment} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
-import {duration, time, Time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
 import {colorForCpu} from '../../core/colorizer';
@@ -40,12 +39,13 @@ import {
   NUM_NULL,
   QueryResult,
 } from '../../trace_processor/query_result';
+import {BigintMath} from '../../base/bigint_math';
 
 export const CPU_FREQ_TRACK_KIND = 'CpuFreqTrack';
 
 export interface Data extends TrackData {
   maximumValue: number;
-  maxTsEnd: time;
+  maxTsEnd: Time;
 
   timestamps: BigInt64Array;
   minFreqKHz: Uint32Array;
@@ -69,15 +69,15 @@ const RECT_HEIGHT = 20;
 class CpuFreqTrack implements Track {
   private mousePos = {x: 0, y: 0};
   private hoveredValue: number | undefined = undefined;
-  private hoveredTs: time | undefined = undefined;
-  private hoveredTsEnd: time | undefined = undefined;
+  private hoveredTs: Time | undefined = undefined;
+  private hoveredTsEnd: Time | undefined = undefined;
   private hoveredIdle: number | undefined = undefined;
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
 
-  private maxDur: duration = 0n;
-  private maxTsEnd: time = Time.ZERO;
+  private maxDur = Duration.ZERO;
+  private maxTsEnd: Time = Time.ZERO;
   private maximumValueSeen = 0;
-  private cachedBucketSize = BIMath.INT64_MAX;
+  private cachedBucketSize = BigintMath.INT64_MAX;
 
   // This unique ID is just used to create the table names.
   // In the future we should probably use the track instance ID, but for now we
@@ -119,7 +119,7 @@ class CpuFreqTrack implements Track {
       // if only one cpu has no cpufreq data.
       return;
     }
-    this.maxTsEnd = Time.add(Time.fromRaw(iter.maxTs), iter.dur);
+    this.maxTsEnd = Time.add(Time(iter.maxTs), Duration(iter.dur));
 
     const rowCount = iter.rowCount;
     const bucketSize = calcCachedBucketSize(rowCount);
@@ -148,13 +148,16 @@ class CpuFreqTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     // The resolution should always be a power of two for the logic of this
     // function to make sense.
-    assertTrue(BIMath.popcount(resolution) === 1, `${resolution} not pow of 2`);
+    assertTrue(
+      BigintMath.popcount(resolution) === 1,
+      `${resolution} not pow of 2`,
+    );
 
     const freqResult = await this.queryData(start, end, resolution);
     assertTrue(freqResult.isComplete());
@@ -193,9 +196,9 @@ class CpuFreqTrack implements Track {
   }
 
   private async queryData(
-    start: time,
-    end: time,
-    bucketSize: duration,
+    start: Time,
+    end: Time,
+    bucketSize: Duration,
   ): Promise<QueryResult> {
     const isCached = this.cachedBucketSize <= bucketSize;
 
@@ -257,11 +260,11 @@ class CpuFreqTrack implements Track {
     return result.firstRow({maxFreq: NUM_NULL}).maxFreq ?? 0;
   }
 
-  private async queryMaxSourceDur(): Promise<duration> {
+  private async queryMaxSourceDur(): Promise<Duration> {
     const maxDurFreqResult = await this.engine.query(
       `select ifnull(max(dur), 0) as maxDur from ${this.tableName('freq')}`,
     );
-    const maxDur = maxDurFreqResult.firstRow({maxDur: LONG}).maxDur;
+    const maxDur = Duration(maxDurFreqResult.firstRow({maxDur: LONG}).maxDur);
     if (this.config.idleTrackId === undefined) {
       return maxDur;
     }
@@ -269,7 +272,10 @@ class CpuFreqTrack implements Track {
     const maxDurIdleResult = await this.engine.query(
       `select ifnull(max(dur), 0) as maxDur from ${this.tableName('idle')}`,
     );
-    return BIMath.max(maxDur, maxDurIdleResult.firstRow({maxDur: LONG}).maxDur);
+    const maxDurIdle = Duration(
+      maxDurIdleResult.firstRow({maxDur: LONG}).maxDur,
+    );
+    return Duration.max(maxDur, maxDurIdle);
   }
 
   private async createFreqIdleViews() {
@@ -357,7 +363,7 @@ class CpuFreqTrack implements Track {
     ctx.fillStyle = color.setHSL({s: saturation, l: 70}).cssString;
     ctx.strokeStyle = color.setHSL({s: saturation, l: 55}).cssString;
 
-    const calculateX = (timestamp: time) => {
+    const calculateX = (timestamp: Time) => {
       return Math.floor(visibleTimeScale.timeToPx(timestamp));
     };
     const calculateY = (value: number) => {
@@ -373,12 +379,12 @@ class CpuFreqTrack implements Track {
     const endIdx = rawEndIdx === -1 ? data.timestamps.length : rawEndIdx;
 
     ctx.beginPath();
-    const timestamp = Time.fromRaw(data.timestamps[startIdx]);
+    const timestamp = Time(data.timestamps[startIdx]);
     ctx.moveTo(Math.max(calculateX(timestamp), 0), zeroY);
 
     let lastDrawnY = zeroY;
     for (let i = startIdx; i < endIdx; i++) {
-      const timestamp = Time.fromRaw(data.timestamps[i]);
+      const timestamp = Time(data.timestamps[i]);
       const x = calculateX(timestamp);
 
       const minY = calculateY(data.minFreqKHz[i]);
@@ -418,12 +424,12 @@ class CpuFreqTrack implements Track {
       // coordinates. Instead we use floating point which prevents flickering as
       // we pan and zoom; this relies on the browser anti-aliasing pixels
       // correctly.
-      const timestamp = Time.fromRaw(data.timestamps[i]);
+      const timestamp = Time(data.timestamps[i]);
       const x = visibleTimeScale.timeToPx(timestamp);
       const xEnd =
         i === data.lastIdleValues.length - 1
           ? finalX
-          : visibleTimeScale.timeToPx(Time.fromRaw(data.timestamps[i + 1]));
+          : visibleTimeScale.timeToPx(Time(data.timestamps[i + 1]));
 
       const width = xEnd - x;
       const height = calculateY(data.lastFreqKHz[i]) - zeroY;
@@ -504,10 +510,8 @@ class CpuFreqTrack implements Track {
     const time = visibleTimeScale.pxToHpTime(pos.x);
 
     const [left, right] = searchSegment(data.timestamps, time.toTime());
-    this.hoveredTs =
-      left === -1 ? undefined : Time.fromRaw(data.timestamps[left]);
-    this.hoveredTsEnd =
-      right === -1 ? undefined : Time.fromRaw(data.timestamps[right]);
+    this.hoveredTs = left === -1 ? undefined : Time(data.timestamps[left]);
+    this.hoveredTsEnd = right === -1 ? undefined : Time(data.timestamps[right]);
     this.hoveredValue = left === -1 ? undefined : data.lastFreqKHz[left];
     this.hoveredIdle = left === -1 ? undefined : data.lastIdleValues[left];
   }

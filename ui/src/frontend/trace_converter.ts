@@ -14,7 +14,7 @@
 
 import {download} from '../base/clipboard';
 import {ErrorDetails} from '../base/logging';
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {
   ConversionJobName,
@@ -115,7 +115,7 @@ export function convertToJson(trace: Blob, truncate?: 'start' | 'end') {
 export function convertTraceToPprofAndDownload(
   trace: Blob,
   pid: number,
-  ts: time,
+  ts: Time,
 ) {
   makeWorkerAndPost({
     kind: 'ConvertTraceToPprof',

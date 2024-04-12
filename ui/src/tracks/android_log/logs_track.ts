@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {Time, duration, time} from '../../base/time';
+import {Time, Duration} from '../../base/time';
 import {LIMIT, TrackData} from '../../common/track_data';
 import {LONG, NUM, TimelineFetcher} from '../../common/track_helper';
 import {checkerboardExcept} from '../../frontend/checkerboard';
@@ -67,9 +67,9 @@ export class AndroidLogTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     const queryRes = await this.engine.query(`
       select
@@ -134,7 +134,7 @@ export class AndroidLogTrack implements Track {
         }
         if (!hasEventsForCurColor) continue;
         ctx.fillStyle = LEVELS[lev].color;
-        const timestamp = Time.fromRaw(data.timestamps[i]);
+        const timestamp = Time(data.timestamps[i]);
         const px = Math.floor(visibleTimeScale.timeToPx(timestamp));
         ctx.fillRect(px, MARGIN_TOP + blockH * lev, quantWidth, blockH);
       } // for(lev)

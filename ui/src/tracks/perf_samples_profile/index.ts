@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {searchSegment} from '../../base/binary_search';
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {ProfileType, getLegacySelection} from '../../common/state';
 import {TrackData} from '../../common/track_data';
@@ -47,7 +47,7 @@ const RECT_HEIGHT = 30.5;
 class PerfSamplesProfileTrack implements Track {
   private centerY = this.getHeight() / 2;
   private markerWidth = (this.getHeight() - MARGIN_TOP) / 2;
-  private hoveredTs: time | undefined = undefined;
+  private hoveredTs: Time | undefined = undefined;
   private fetcher = new TimelineFetcher(this.onBoundsChange.bind(this));
   private upid: number;
   private engine: EngineProxy;
@@ -66,9 +66,9 @@ class PerfSamplesProfileTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     if (this.upid === undefined) {
       return {
@@ -112,7 +112,7 @@ class PerfSamplesProfileTrack implements Track {
     if (data === undefined) return;
 
     for (let i = 0; i < data.tsStarts.length; i++) {
-      const centerX = Time.fromRaw(data.tsStarts[i]);
+      const centerX = Time(data.tsStarts[i]);
       const selection = getLegacySelection(globals.state);
       const isHovered = this.hoveredTs === centerX;
       const isSelected =
@@ -168,8 +168,7 @@ class PerfSamplesProfileTrack implements Track {
       y,
       right,
     );
-    this.hoveredTs =
-      index === -1 ? undefined : Time.fromRaw(data.tsStarts[index]);
+    this.hoveredTs = index === -1 ? undefined : Time(data.tsStarts[index]);
   }
 
   onMouseOut() {
@@ -194,7 +193,7 @@ class PerfSamplesProfileTrack implements Track {
     );
 
     if (index !== -1) {
-      const ts = Time.fromRaw(data.tsStarts[index]);
+      const ts = Time(data.tsStarts[index]);
       globals.makeSelection(
         Actions.selectPerfSamples({
           id: index,
@@ -220,14 +219,14 @@ class PerfSamplesProfileTrack implements Track {
   ): number {
     let index = -1;
     if (left !== -1) {
-      const start = Time.fromRaw(data.tsStarts[left]);
+      const start = Time(data.tsStarts[left]);
       const centerX = timeScale.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = left;
       }
     }
     if (right !== -1) {
-      const start = Time.fromRaw(data.tsStarts[right]);
+      const start = Time(data.tsStarts[right]);
       const centerX = timeScale.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = right;

@@ -16,7 +16,7 @@ import {v4 as uuidv4} from 'uuid';
 
 import {Disposable, Trash} from '../base/disposable';
 import {Registry} from '../base/registry';
-import {Span, duration, time} from '../base/time';
+import {Duration, Span, Time} from '../base/time';
 import {globals} from '../frontend/globals';
 import {
   Command,
@@ -308,16 +308,16 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
       });
     },
 
-    panToTimestamp(ts: time): void {
+    panToTimestamp(ts: Time): void {
       globals.panToTimestamp(ts);
     },
 
-    setViewportTime(start: time, end: time): void {
+    setViewportTime(start: Time, end: Time): void {
       const interval = HighPrecisionTimeSpan.fromTime(start, end);
       globals.timeline.updateVisibleTime(interval);
     },
 
-    get viewport(): Span<time, duration> {
+    get viewport(): Span<Time, Duration> {
       return globals.timeline.visibleTimeSpan;
     },
   };
@@ -332,7 +332,7 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
   }
 
   readonly trace = {
-    get span(): Span<time, duration> {
+    get span(): Span<Time, Duration> {
       return globals.stateTraceTimeTP();
     },
   };

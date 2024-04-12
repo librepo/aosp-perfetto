@@ -14,10 +14,9 @@
 
 import {v4 as uuidv4} from 'uuid';
 
-import {BigintMath as BIMath} from '../../base/bigint_math';
 import {searchEq, searchRange} from '../../base/binary_search';
 import {assertTrue} from '../../base/logging';
-import {duration, time, Time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {calcCachedBucketSize} from '../../common/cache_utils';
 import {drawTrackHoverTooltip} from '../../common/canvas_utils';
@@ -30,6 +29,7 @@ import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
 import {EngineProxy, Track} from '../../public';
 import {LONG, NUM, QueryResult} from '../../trace_processor/query_result';
+import {BigintMath as BIMath, BigintMath} from '../../base/bigint_math';
 
 export const PROCESS_SCHEDULING_TRACK_KIND = 'ProcessSchedulingTrack';
 
@@ -61,7 +61,7 @@ export class ProcessSchedulingTrack implements Track {
   private maxCpu = 0;
   private maxDur;
   private eventCount;
-  private cachedBucketSize = BIMath.INT64_MAX;
+  private cachedBucketSize = BigintMath.INT64_MAX;
   private engine: EngineProxy;
   private uuid = uuidv4();
   private config: Config;
@@ -69,7 +69,7 @@ export class ProcessSchedulingTrack implements Track {
   constructor(
     engine: EngineProxy,
     config: Config,
-    maxDur: duration,
+    maxDur: Duration,
     eventCount: number,
   ) {
     this.engine = engine;
@@ -124,9 +124,9 @@ export class ProcessSchedulingTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     assertTrue(this.config.upid !== null);
 
@@ -157,9 +157,9 @@ export class ProcessSchedulingTrack implements Track {
     });
 
     for (let row = 0; it.valid(); it.next(), row++) {
-      const startQ = Time.fromRaw(it.tsq);
-      const start = Time.fromRaw(it.ts);
-      const dur = it.dur;
+      const startQ = Time(it.tsq);
+      const start = Time(it.ts);
+      const dur = Duration(it.dur);
       const end = Time.add(start, dur);
       const minEnd = Time.add(startQ, resolution);
       const endQ = Time.max(Time.quant(end, resolution), minEnd);
@@ -174,9 +174,9 @@ export class ProcessSchedulingTrack implements Track {
   }
 
   private queryData(
-    start: time,
-    end: time,
-    bucketSize: duration,
+    start: Time,
+    end: Time,
+    bucketSize: Duration,
   ): Promise<QueryResult> {
     const isCached = this.cachedBucketSize <= bucketSize;
     const tsq = isCached
@@ -243,8 +243,8 @@ export class ProcessSchedulingTrack implements Track {
     const cpuTrackHeight = Math.floor(RECT_HEIGHT / data.maxCpu);
 
     for (let i = 0; i < data.ends.length; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      const tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      const tEnd = Time(data.ends[i]);
 
       // Cull slices that lie completely outside the visible window
       if (!visibleTimeSpan.intersects(tStart, tEnd)) continue;

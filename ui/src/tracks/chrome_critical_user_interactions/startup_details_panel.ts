@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {BottomTab, NewBottomTabArgs} from '../../frontend/bottom_tab';
 import {GenericSliceDetailsTabConfig} from '../../frontend/generic_slice_details_tab';
 import {DurationWidget} from '../../frontend/widgets/duration';
@@ -30,8 +30,8 @@ import {asUpid, Upid} from '../../frontend/sql_types';
 interface Data {
   startupId: number;
   eventName: string;
-  startupBeginTs: time;
-  durToFirstVisibleContent: duration;
+  startupBeginTs: Time;
+  durToFirstVisibleContent: Duration;
   launchCause?: string;
   upid: Upid;
 }
@@ -61,7 +61,7 @@ export class StartupDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig>
         CASE
           WHEN first_visible_content_ts IS NULL THEN 0
           ELSE first_visible_content_ts - startup_begin_ts
-        END AS durTofirstVisibleContent,
+        END AS durToFirstVisibleContent,
         launch_cause AS launchCause,
         browser_upid AS upid
       FROM chrome_startups
@@ -72,7 +72,7 @@ export class StartupDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig>
       startupId: NUM,
       name: STR,
       startupBeginTs: LONG,
-      durTofirstVisibleContent: LONG,
+      durToFirstVisibleContent: LONG,
       launchCause: STR_NULL,
       upid: NUM,
     });
@@ -80,8 +80,8 @@ export class StartupDetailsPanel extends BottomTab<GenericSliceDetailsTabConfig>
     this.data = {
       startupId: iter.startupId,
       eventName: iter.name,
-      startupBeginTs: Time.fromRaw(iter.startupBeginTs),
-      durToFirstVisibleContent: iter.durTofirstVisibleContent,
+      startupBeginTs: Time(iter.startupBeginTs),
+      durToFirstVisibleContent: Duration(iter.durToFirstVisibleContent),
       upid: asUpid(iter.upid),
     };
 
