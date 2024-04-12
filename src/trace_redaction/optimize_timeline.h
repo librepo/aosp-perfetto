@@ -22,7 +22,8 @@
 
 namespace perfetto::trace_redaction {
 
-// Converts a timeline from a write-only structure to a read-only structure.
+// Performs optional optimizations on the timeline, making queries faster in
+// practice.
 class OptimizeTimeline : public BuildPrimitive {
  public:
   base::Status Build(Context* context) const override;
