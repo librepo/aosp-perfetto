@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7eedaa80_1f203de7",
+        "filename": "ui/src/tracks/android_log/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T08:16:08Z",
+      "side": 1,
+      "message": "Yep, good plan!\n\nThe only thing I\u0027d be wary of is the line...\n\n```\nconst maybeState \u003d init as {} as AndroidLogPluginState\n```\n\n... leaves `maybeState` as an `AndroidLogPluginState` so TS won\u0027t warn us if someone comes along later and does something like `maybeState.filter.xyz`.\n\nPerhaps a more conservative type assert would be:\n\n```\nconst maybeState \u003d init as (null | undefined | {version: unknown});\nreturn maybeState?.version \u003d\u003d\u003d VERSION\n  ? maybeState as AndroidLogPluginState\n  : DEFAULT_STATE;\n```\n\n... or, shorter but perhaps less clear ...\n\n```\nreturn init \u0026\u0026 (init as {version: unknown}).version \u003d\u003d\u003d VERSION\n  ? init as AndroidLogPluginState\n  : DEFAULT_STATE;\n```",
+      "parentUuid": "ab2b6020_606a8714",
+      "range": {
+        "startLine": 53,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 32
+      },
+      "revId": "81fee080b822b20df51d11ea605a080b47f00bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6f8e2152_6f1df6f7",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-11T17:23:22Z",
       "side": 1,
       "message": "what\u0027s the diff between registerStaticTrack and registerTrack?",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 29
+      },
+      "revId": "81fee080b822b20df51d11ea605a080b47f00bf7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d11da46_f03b945e",
+        "filename": "ui/src/tracks/android_log/index.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-12T08:16:08Z",
+      "side": 1,
+      "message": "`registerStaticTrack` will register the track and also add it to the track list, whereas `registerTrack` will only register it.\n\n`registerTrack` is used by plugins whose tracks are still added by `TrackDecider`, so they are not added twice, and for dynamic tracks like debug tracks.\n\n`registerStaticTrack` is a good choice for plugins right now that don\u0027t particularly care about track order or grouping.",
+      "parentUuid": "6f8e2152_6f1df6f7",
       "range": {
         "startLine": 69,
         "startChar": 10,
