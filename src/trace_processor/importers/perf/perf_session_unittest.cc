@@ -43,12 +43,12 @@ MATCHER_P(IsOkAndHolds, matcher, "") {
 }
 
 TEST(PerfSessionTest, NoAttrBuildFails) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   EXPECT_FALSE(builder.Build().ok());
 }
 
 TEST(PerfSessionTest, OneAttrAndNoIdBuildSucceeds) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = false;
   attr.sample_type = PERF_SAMPLE_CALLCHAIN | PERF_SAMPLE_CPU | PERF_SAMPLE_TIME;
@@ -63,7 +63,7 @@ TEST(PerfSessionTest, OneAttrAndNoIdBuildSucceeds) {
 }
 
 TEST(PerfSessionTest, MultiplesessionAndNoIdBuildFails) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_CALLCHAIN | PERF_SAMPLE_CPU | PERF_SAMPLE_TIME;
@@ -73,7 +73,7 @@ TEST(PerfSessionTest, MultiplesessionAndNoIdBuildFails) {
 }
 
 TEST(PerfSessionTest, NoCommonSampleIdAllBuildFails) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IDENTIFIER;
@@ -89,7 +89,7 @@ TEST(PerfSessionTest, NoCommonSampleIdAllBuildFails) {
 }
 
 TEST(PerfSessionTest, NoCommonOffsetForSampleBuildFails) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_ID;
@@ -100,7 +100,7 @@ TEST(PerfSessionTest, NoCommonOffsetForSampleBuildFails) {
 }
 
 TEST(PerfSessionTest, NoCommonOffsetForNonSampleBuildFails) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_ID | PERF_SAMPLE_TID;
@@ -116,7 +116,7 @@ TEST(PerfSessionTest, NoCommonOffsetForNonSampleBuildFails) {
 }
 
 TEST(PerfSessionTest, NoCommonOffsetForNonSampleAndNoSampleIdAllBuildSucceeds) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = false;
   attr.sample_type = PERF_SAMPLE_IDENTIFIER | PERF_SAMPLE_TID;
@@ -127,7 +127,7 @@ TEST(PerfSessionTest, NoCommonOffsetForNonSampleAndNoSampleIdAllBuildSucceeds) {
 }
 
 TEST(PerfSessionTest, MultiplesessionBuildSucceeds) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_ID;
@@ -137,7 +137,7 @@ TEST(PerfSessionTest, MultiplesessionBuildSucceeds) {
 }
 
 TEST(PerfSessionTest, FindAttrInRecordWithId) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IP | PERF_SAMPLE_ID;
@@ -172,7 +172,7 @@ TEST(PerfSessionTest, FindAttrInRecordWithId) {
 }
 
 TEST(PerfSessionTest, FindAttrInRecordWithIdentifier) {
-  PerfSession::Builder builder(0);
+  PerfSession::Builder builder(nullptr, 0);
   perf_event_attr attr;
   attr.sample_id_all = true;
   attr.sample_type = PERF_SAMPLE_IDENTIFIER | PERF_SAMPLE_IP;
