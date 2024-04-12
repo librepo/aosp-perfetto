@@ -15,7 +15,6 @@
  */
 
 #include "src/trace_redaction/find_package_uid.h"
-#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 
@@ -24,41 +23,61 @@
 
 namespace perfetto::trace_redaction {
 
-base::StatusOr<CollectPrimitive::ContinueCollection> FindPackageUid::Collect(
-    const protos::pbzero::TracePacket::Decoder& packet,
-    Context* context) const {
+base::Status FindPackageUid::Begin(Context* context) const {
   if (context->package_name.empty()) {
     return base::ErrStatus("FindPackageUid: missing package name.");
   }
 
-  // Skip package and move onto the next packet.
-  if (!packet.has_packages_list()) {
-    return ContinueCollection::kNextPacket;
+  if (context->package_uid.has_value()) {
+    return base::ErrStatus("FindPackageUid: package uid already found.");
   }
 
-  const protos::pbzero::PackagesList::Decoder pkg_list_decoder(
+  return base::OkStatus();
+}
+
+base::Status FindPackageUid::Collect(
+    const protos::pbzero::TracePacket::Decoder& packet,
+    Context* context) const {
+  // If a package has been found in a pervious iteration, stop.
+  if (context->package_uid.has_value()) {
+    return base::OkStatus();
+  }
+
+  // Skip package and move onto the next packet.
+  if (!packet.has_packages_list()) {
+    return base::OkStatus();
+  }
+
+  protos::pbzero::PackagesList::Decoder package_list_decoder(
       packet.packages_list());
 
-  for (auto pkg_it = pkg_list_decoder.packages(); pkg_it; ++pkg_it) {
-    protozero::ProtoDecoder package_info(*pkg_it);
+  for (auto info_it = package_list_decoder.packages(); info_it; ++info_it) {
+    protozero::ProtoDecoder package_info_decoder(info_it->as_bytes());
 
-    auto name = package_info.FindField(
+    auto name = package_info_decoder.FindField(
         protos::pbzero::PackagesList::PackageInfo::kNameFieldNumber);
-    auto uid = package_info.FindField(
+    auto uid = package_info_decoder.FindField(
         protos::pbzero::PackagesList::PackageInfo::kUidFieldNumber);
 
-    if (name.valid() && uid.valid()) {
-      // Package names should be lowercase, but this check is meant to be more
-      // forgiving.
-      if (base::StringView(context->package_name)
-              .CaseInsensitiveEq(name.as_string())) {
-        context->package_uid = NormalizeUid(uid.as_uint64());
-        return ContinueCollection::kRetire;
-      }
+    // Package names should be lowercase, but this check is meant to be more
+    // forgiving.
+    if (name.valid() && uid.valid() &&
+        base::StringView(context->package_name)
+            .CaseInsensitiveEq(name.as_string())) {
+      context->package_uid = NormalizeUid(uid.as_uint64());
+      break;
     }
   }
 
-  return ContinueCollection::kNextPacket;
+  return base::OkStatus();
+}
+
+base::Status FindPackageUid::End(Context* context) const {
+  if (!context->package_uid.has_value()) {
+    return base::ErrStatus("FindPackageUid: did not find package uid.");
+  }
+
+  return base::OkStatus();
 }
 
 }  // namespace perfetto::trace_redaction
