@@ -1277,3 +1277,20 @@ class AndroidStdlib(TestSuite):
         "android.content.pm.action.SESSION_COMMITTED","com.android.launcher3",3219,0,91360380556725,15221753
         "android.intent.action.PACKAGE_ADDED","system",2519,0,91360396877398,107502
         """))
+
+  def test_android_startup_time_to_display(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_startup_real.perfetto_trace'),
+        query="""
+        INCLUDE PERFETTO MODULE android.startup.frames;
+        SELECT * FROM android_startup_time_to_display;
+      """,
+        out=Csv("""
+        "startup_id","time_to_inital_display","time_to_full_display"
+        68,377638672,380723349
+        69,28953573,"[NULL]"
+        70,165868286,246530477
+        71,33248088,"[NULL]"
+        72,284906006,"[NULL]"
+        74,75487264,"[NULL]"
+        """))
