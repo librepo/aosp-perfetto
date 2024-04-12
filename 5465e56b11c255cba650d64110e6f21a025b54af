@@ -16,6 +16,24 @@
       "message": "Hi Lalit, it looks like the change require another vote from Google. It says \"Review-Enforcement: Unsatisfied\". Adding you back to reviewers. Pls let me know if I misunderstand how this works and feel free to remove yourself from reviewers.",
       "revId": "5465e56b11c255cba650d64110e6f21a025b54af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e5ca10d_6a16b0f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-12T00:10:50Z",
+      "side": 1,
+      "message": "Yup your analysis was right, LGTM as well - thanks for the contribution!",
+      "parentUuid": "5c908608_0bb5d146",
+      "revId": "5465e56b11c255cba650d64110e6f21a025b54af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
