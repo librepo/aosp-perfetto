@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f2cf363b_b21fcead",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-12T10:25:42Z",
+      "side": 1,
+      "message": "Inlining is all about readability, so please add the machine_id to make the test easier to understand.",
+      "parentUuid": "f8c15b0a_3f715c48",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 63
+      },
+      "revId": "072967f04c2f6b0bea59eb5d440181429485d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be0de85d_2598066f",
         "filename": "test/trace_processor/diff_tests/parser/graphics/tests.py",
         "patchSetId": 1
