@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "435ff3af_07afac03",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-12T10:09:12Z",
+      "side": 1,
+      "message": "I moved this out as a standalone function `modify_trace` and modify the trace data:\n\n* If trace file is generated: read from `gen_trace_file` and overwrite it.\n* If trace file is downloaded: read from the trace file and, modify the trace data, and then create gen`gen_trace_file` to write the modified trace",
+      "parentUuid": "fe180075_6c881404",
+      "range": {
+        "startLine": 340,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 48
+      },
+      "revId": "828dc2291f442179dabf551f36e1c62cc545b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1016abeb_525c2a9f",
         "filename": "python/generators/diff_tests/testing.py",
         "patchSetId": 3
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-02T13:44:49Z",
       "side": 1,
       "message": "TraceModifier: Union[TraceInjector, None] might be better, to avoid different modifiers in the future.",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 16
+      },
+      "revId": "828dc2291f442179dabf551f36e1c62cc545b17a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3b9bce_26563861",
+        "filename": "python/generators/diff_tests/testing.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-12T10:09:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1016abeb_525c2a9f",
       "range": {
         "startLine": 124,
         "startChar": 2,
