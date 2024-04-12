@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {AggregateData} from '../common/aggregation_data';
 import {ConversionJobStatusUpdate} from '../common/conversion_jobs';
@@ -97,9 +97,9 @@ export function publishHasFtrace(value: boolean): void {
 }
 
 export function publishRealtimeOffset(
-  offset: time,
-  utcOffset: time,
-  traceTzOffset: time,
+  offset: Time,
+  utcOffset: Time,
+  traceTzOffset: Time,
 ) {
   globals.realtimeOffset = offset;
   globals.utcOffset = utcOffset;

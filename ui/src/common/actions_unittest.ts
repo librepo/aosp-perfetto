@@ -465,8 +465,8 @@ test('perf samples open flamegraph', () => {
     StateActions.selectPerfSamples(draft, {
       id: 0,
       upid: 0,
-      leftTs: Time.fromRaw(0n),
-      rightTs: Time.fromRaw(0n),
+      leftTs: Time(0n),
+      rightTs: Time(0n),
       type: ProfileType.PERF_SAMPLE,
     });
   });
@@ -483,7 +483,7 @@ test('heap profile opens flamegraph', () => {
     StateActions.selectHeapProfile(draft, {
       id: 0,
       upid: 0,
-      ts: Time.fromRaw(0n),
+      ts: Time(0n),
       type: ProfileType.JAVA_HEAP_GRAPH,
     });
   });

@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {searchSegment} from '../../base/binary_search';
-import {duration, Time, time} from '../../base/time';
+import {Duration, Time} from '../../base/time';
 import {getLegacySelection} from '../../common/state';
 import {Actions} from '../../common/actions';
 import {colorForSample} from '../../core/colorizer';
@@ -52,7 +52,7 @@ interface Data extends TrackData {
 class CpuProfileTrack implements Track {
   private centerY = this.getHeight() / 2 + BAR_HEIGHT;
   private markerWidth = (this.getHeight() - MARGIN_TOP - BAR_HEIGHT) / 2;
-  private hoveredTs: time | undefined = undefined;
+  private hoveredTs: Time | undefined = undefined;
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
   private engine: EngineProxy;
   private utid: number;
@@ -67,9 +67,9 @@ class CpuProfileTrack implements Track {
   }
 
   async onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<Data> {
     const query = `select
         id,
@@ -116,7 +116,7 @@ class CpuProfileTrack implements Track {
     if (data === undefined) return;
 
     for (let i = 0; i < data.tsStarts.length; i++) {
-      const centerX = Time.fromRaw(data.tsStarts[i]);
+      const centerX = Time(data.tsStarts[i]);
       const selection = getLegacySelection(globals.state);
       const isHovered = this.hoveredTs === centerX;
       const isSelected =
@@ -153,8 +153,8 @@ class CpuProfileTrack implements Track {
 
       // If there are multiple CPU samples in the cluster, draw a line.
       if (clusterStartIndex !== clusterEndIndex) {
-        const startX = Time.fromRaw(data.tsStarts[clusterStartIndex]);
-        const endX = Time.fromRaw(data.tsStarts[clusterEndIndex]);
+        const startX = Time(data.tsStarts[clusterStartIndex]);
+        const endX = Time(data.tsStarts[clusterEndIndex]);
         const leftPx = timeScale.timeToPx(startX) - this.markerWidth;
         const rightPx = timeScale.timeToPx(endX) + this.markerWidth;
         const width = rightPx - leftPx;
@@ -197,8 +197,7 @@ class CpuProfileTrack implements Track {
     const time = timeScale.pxToHpTime(x);
     const [left, right] = searchSegment(data.tsStarts, time.toTime());
     const index = this.findTimestampIndex(left, timeScale, data, x, y, right);
-    this.hoveredTs =
-      index === -1 ? undefined : Time.fromRaw(data.tsStarts[index]);
+    this.hoveredTs = index === -1 ? undefined : Time(data.tsStarts[index]);
   }
 
   onMouseOut() {
@@ -217,7 +216,7 @@ class CpuProfileTrack implements Track {
 
     if (index !== -1) {
       const id = data.ids[index];
-      const ts = Time.fromRaw(data.tsStarts[index]);
+      const ts = Time(data.tsStarts[index]);
 
       globals.makeSelection(
         Actions.selectCpuProfileSample({id, utid: this.utid, ts}),
@@ -238,14 +237,14 @@ class CpuProfileTrack implements Track {
   ): number {
     let index = -1;
     if (left !== -1) {
-      const start = Time.fromRaw(data.tsStarts[left]);
+      const start = Time(data.tsStarts[left]);
       const centerX = timeScale.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = left;
       }
     }
     if (right !== -1) {
-      const start = Time.fromRaw(data.tsStarts[right]);
+      const start = Time(data.tsStarts[right]);
       const centerX = timeScale.timeToPx(start);
       if (this.isInMarker(x, y, centerX)) {
         index = right;

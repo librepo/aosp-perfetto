@@ -36,6 +36,7 @@ import {
 } from './track_panel';
 import {canvasClip} from '../common/canvas_utils';
 import {Button} from '../widgets/button';
+import {Time} from '../base/time';
 
 interface Attrs {
   trackGroupId: string;
@@ -180,7 +181,10 @@ export class TrackGroupPanel implements Panel {
     const selection = getLegacySelection(globals.state);
     if (!selection || selection.kind !== 'AREA') return;
     const selectedArea = globals.state.areas[selection.areaId];
-    const selectedAreaDuration = selectedArea.end - selectedArea.start;
+    const selectedAreaDuration = Time.diff(
+      selectedArea.end,
+      selectedArea.start,
+    );
     if (selectedArea.tracks.includes(this.trackGroupId)) {
       ctx.fillStyle = 'rgba(131, 152, 230, 0.3)';
       ctx.fillRect(

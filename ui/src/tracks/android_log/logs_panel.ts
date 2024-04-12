@@ -14,7 +14,7 @@
 
 import m from 'mithril';
 
-import {duration, Span, time, Time, TimeSpan} from '../../base/time';
+import {Duration, Span, Time, TimeSpan} from '../../base/time';
 import {Actions} from '../../common/actions';
 import {raf} from '../../core/raf_scheduler';
 import {DetailsShell} from '../../widgets/details_shell';
@@ -52,7 +52,7 @@ interface Pagination {
 
 interface LogEntries {
   offset: number;
-  timestamps: time[];
+  timestamps: Time[];
   priorities: number[];
   tags: string[];
   messages: string[];
@@ -429,7 +429,7 @@ export class LogsFilters implements m.ClassComponent<LogsFiltersAttrs> {
 
 async function updateLogEntries(
   engine: EngineProxy,
-  span: Span<time, duration>,
+  span: Span<Time, Duration>,
   pagination: Pagination,
 ): Promise<LogEntries> {
   const rowsResult = await engine.query(`
@@ -447,7 +447,7 @@ async function updateLogEntries(
         limit ${pagination.offset}, ${pagination.count}
     `);
 
-  const timestamps: time[] = [];
+  const timestamps: Time[] = [];
   const priorities = [];
   const tags = [];
   const messages = [];
@@ -464,7 +464,7 @@ async function updateLogEntries(
     processName: STR,
   });
   for (; it.valid(); it.next()) {
-    timestamps.push(Time.fromRaw(it.ts));
+    timestamps.push(Time(it.ts));
     priorities.push(it.prio);
     tags.push(it.tag);
     messages.push(it.msg);

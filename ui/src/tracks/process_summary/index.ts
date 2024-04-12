@@ -34,6 +34,7 @@ import {
   PROCESS_SUMMARY_TRACK,
   ProcessSummaryTrack,
 } from './process_summary_track';
+import {Duration} from '../../base/time';
 
 // This plugin now manages both process "scheduling" and "summary" tracks.
 class ProcessSummaryPlugin implements Plugin {
@@ -236,7 +237,7 @@ class ProcessSummaryPlugin implements Plugin {
               new ProcessSchedulingTrack(
                 ctx.engine,
                 config,
-                assertExists(schedMaxDur),
+                Duration(assertExists(schedMaxDur)),
                 assertExists(schedEventCount),
               ),
           });

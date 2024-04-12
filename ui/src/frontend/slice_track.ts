@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {Actions} from '../common/actions';
 import {cropText, drawIncompleteSlice} from '../common/canvas_utils';
 import {getColorForSlice} from '../core/colorizer';
@@ -75,9 +75,9 @@ export abstract class SliceTrackLEGACY implements Track {
   }
 
   abstract onBoundsChange(
-    start: time,
-    end: time,
-    resolution: duration,
+    start: Time,
+    end: Time,
+    resolution: Duration,
   ): Promise<SliceData>;
 
   protected namespaceTable(tableName: string = this.tableName): string {
@@ -123,8 +123,8 @@ export abstract class SliceTrackLEGACY implements Track {
     let drawRectOnSelected = () => {};
 
     for (let i = 0; i < data.starts.length; i++) {
-      const tStart = Time.fromRaw(data.starts[i]);
-      let tEnd = Time.fromRaw(data.ends[i]);
+      const tStart = Time(data.starts[i]);
+      let tEnd = Time(data.ends[i]);
       const depth = data.depths[i];
       const titleId = data.titles[i];
       const sliceId = data.sliceIds[i];
@@ -304,14 +304,14 @@ export abstract class SliceTrackLEGACY implements Track {
       if (depth !== data.depths[i]) {
         continue;
       }
-      const start = Time.fromRaw(data.starts[i]);
+      const start = Time(data.starts[i]);
       const tStart = HighPrecisionTime.fromTime(start);
       if (data.isInstant[i]) {
         if (tStart.sub(t).abs().lt(instantWidthTime)) {
           return i;
         }
       } else {
-        const end = Time.fromRaw(data.ends[i]);
+        const end = Time(data.ends[i]);
         let tEnd = HighPrecisionTime.fromTime(end);
         if (data.isIncomplete[i]) {
           const endTime = this.getEndTimeIfInComplete(start);
@@ -324,7 +324,7 @@ export abstract class SliceTrackLEGACY implements Track {
     }
   }
 
-  getEndTimeIfInComplete(start: time): time {
+  getEndTimeIfInComplete(start: Time): Time {
     const {visibleTimeScale, visibleWindowTime} = globals.timeline;
 
     let end = visibleWindowTime.end.toTime('ceil');
@@ -384,7 +384,7 @@ export abstract class SliceTrackLEGACY implements Track {
     return SLICE_HEIGHT * (this.maxDepth + 1) + 2 * TRACK_PADDING;
   }
 
-  getSliceRect(tStart: time, tEnd: time, depth: number): SliceRect | undefined {
+  getSliceRect(tStart: Time, tEnd: Time, depth: number): SliceRect | undefined {
     const {windowSpan, visibleTimeScale, visibleTimeSpan} = globals.timeline;
 
     const pxEnd = windowSpan.end;

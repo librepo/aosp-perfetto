@@ -17,7 +17,7 @@ import m from 'mithril';
 import {searchSegment} from '../base/binary_search';
 import {Disposable, NullDisposable} from '../base/disposable';
 import {assertTrue, assertUnreachable} from '../base/logging';
-import {duration, Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {drawTrackHoverTooltip} from '../common/canvas_utils';
 import {raf} from '../core/raf_scheduler';
 import {EngineProxy, LONG, NUM, Track} from '../public';
@@ -142,15 +142,15 @@ const MARGIN_TOP = 3.5;
 interface CounterLimits {
   maxDisplayValue: number;
   minDisplayValue: number;
-  maxDurNs: duration;
+  maxDurNs: Duration;
 }
 
 interface CounterTooltipState {
   lastDisplayValue: number;
   avgValue: number;
   count: number;
-  ts: time;
-  tsEnd?: time;
+  ts: Time;
+  tsEnd?: Time;
 }
 
 export interface CounterOptions {
@@ -535,7 +535,7 @@ export abstract class BaseCounterTrack implements Track {
     ctx.fillStyle = `hsl(${hue}, 45%, 75%)`;
     ctx.strokeStyle = `hsl(${hue}, 45%, 45%)`;
 
-    const calculateX = (ts: time) => {
+    const calculateX = (ts: Time) => {
       return Math.floor(timeScale.timeToPx(ts));
     };
     const calculateY = (value: number) => {
@@ -547,11 +547,11 @@ export abstract class BaseCounterTrack implements Track {
     };
 
     ctx.beginPath();
-    const timestamp = Time.fromRaw(timestamps[0]);
+    const timestamp = Time(timestamps[0]);
     ctx.moveTo(calculateX(timestamp), zeroY);
     let lastDrawnY = zeroY;
     for (let i = 0; i < timestamps.length; i++) {
-      const timestamp = Time.fromRaw(timestamps[i]);
+      const timestamp = Time(timestamps[i]);
       const x = calculateX(timestamp);
       const minY = calculateY(minValues[i]);
       const maxY = calculateY(maxValues[i]);
@@ -694,9 +694,8 @@ export abstract class BaseCounterTrack implements Track {
       return;
     }
 
-    const ts = Time.fromRaw(data.timestamps[left]);
-    const tsEnd =
-      right === -1 ? undefined : Time.fromRaw(data.timestamps[right]);
+    const ts = Time(data.timestamps[left]);
+    const tsEnd = right === -1 ? undefined : Time(data.timestamps[right]);
     const lastDisplayValue = data.lastDisplayValues[left];
     const count = data.counts[left];
     const avgValue = data.avgValues[left];
@@ -861,7 +860,7 @@ export abstract class BaseCounterTrack implements Track {
       const maxDurRow = maxDurQuery.firstRow({
         maxDur: LONG,
       });
-      const maxDurNs = maxDurRow.maxDur;
+      const maxDur = Duration(maxDurRow.maxDur);
 
       const displayValueQuery = await this.engine.query(`
         ${this.getSqlPreamble()}
@@ -880,7 +879,7 @@ export abstract class BaseCounterTrack implements Track {
       limits = this.limits = {
         minDisplayValue,
         maxDisplayValue,
-        maxDurNs,
+        maxDurNs: maxDur,
       };
     }
 
@@ -949,7 +948,7 @@ export abstract class BaseCounterTrack implements Track {
     let min = 0;
     let max = 0;
     for (let row = 0; it.valid(); it.next(), row++) {
-      const ts = Time.fromRaw(it.tsq);
+      const ts = Time(it.tsq);
       data.timestamps[row] = ts;
       data.counts[row] = it.count;
       data.avgValues[row] = it.avgValue;

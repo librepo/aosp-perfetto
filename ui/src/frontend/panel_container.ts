@@ -17,7 +17,7 @@ import m from 'mithril';
 import {Trash} from '../base/disposable';
 import {findRef, toHTMLElement} from '../base/dom_utils';
 import {assertExists, assertFalse} from '../base/logging';
-import {time} from '../base/time';
+import {Time} from '../base/time';
 import {
   PerfStatsSource,
   RunningStatistics,
@@ -54,7 +54,7 @@ export interface Panel {
   trackKey?: string;
   trackGroupId?: string;
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void;
-  getSliceRect?(tStart: time, tDur: time, depth: number): SliceRect | undefined;
+  getSliceRect?(tStart: Time, tDur: Time, depth: number): SliceRect | undefined;
 }
 
 export interface PanelGroup {

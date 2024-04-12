@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {Time, time} from '../base/time';
+import {Duration, Time} from '../base/time';
 import {Args, ArgValue} from '../common/arg_types';
 import {ChromeSliceSelection, getLegacySelection} from '../common/state';
 import {
@@ -359,8 +359,8 @@ export class SelectionController extends Controller<'main'> {
         dur: LONG,
       });
       const selected: ThreadStateDetails = {
-        ts: Time.fromRaw(row.ts),
-        dur: row.dur,
+        ts: Time(row.ts),
+        dur: Duration(row.dur),
       };
       publishThreadStateDetails(selected);
     }
@@ -390,8 +390,8 @@ export class SelectionController extends Controller<'main'> {
         cpu: NUM,
         threadStateId: NUM_NULL,
       });
-      const ts = Time.fromRaw(row.ts);
-      const dur = row.dur;
+      const ts = Time(row.ts);
+      const dur = Duration(row.dur);
       const priority = row.priority;
       const endState = row.endState;
       const utid = row.utid;
@@ -421,8 +421,8 @@ export class SelectionController extends Controller<'main'> {
   }
 
   async counterDetails(
-    ts: time,
-    rightTs: time,
+    ts: Time,
+    rightTs: Time,
     id: number,
   ): Promise<CounterDetails> {
     const counter = await this.args.engine.query(
@@ -443,13 +443,13 @@ export class SelectionController extends Controller<'main'> {
     const previousValue = previous.firstRow({value: NUM}).value;
     const endTs = rightTs !== -1n ? rightTs : globals.state.traceTime.end;
     const delta = value - previousValue;
-    const duration = endTs - ts;
+    const duration = Time.diff(endTs, ts);
     const trackKey = globals.trackManager.trackKeyByTrackId.get(trackId);
     const name = trackKey ? globals.state.tracks[trackKey].name : undefined;
     return {startTime: ts, value, delta, duration, name};
   }
 
-  async schedulingDetails(ts: time, utid: number) {
+  async schedulingDetails(ts: Time, utid: number) {
     // Find the ts of the first wakeup before the current slice.
     const wakeResult = await this.args.engine.query(`
       select ts, waker_utid as wakerUtid

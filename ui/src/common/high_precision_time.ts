@@ -13,10 +13,10 @@
 // limitations under the License.
 
 import {assertTrue} from '../base/logging';
-import {Span, Time, time} from '../base/time';
+import {Span, Time} from '../base/time';
 
 export type RoundMode = 'round' | 'floor' | 'ceil';
-export type Timeish = HighPrecisionTime | time;
+export type Timeish = HighPrecisionTime | Time;
 
 // Stores a time as a bigint and an offset which is capable of:
 // - Storing and reproducing "Time"s without losing precision.
@@ -39,7 +39,7 @@ export class HighPrecisionTime {
     this.offset = offset - offsetFloor;
   }
 
-  static fromTime(timestamp: time): HighPrecisionTime {
+  static fromTime(timestamp: Time): HighPrecisionTime {
     return new HighPrecisionTime(timestamp, 0);
   }
 
@@ -68,14 +68,14 @@ export class HighPrecisionTime {
     return a.lt(b) ? a : b;
   }
 
-  toTime(roundMode: RoundMode = 'floor'): time {
+  toTime(roundMode: RoundMode = 'floor'): Time {
     switch (roundMode) {
       case 'round':
-        return Time.fromRaw(this.base + BigInt(Math.round(this.offset)));
+        return Time(this.base + BigInt(Math.round(this.offset)));
       case 'floor':
-        return Time.fromRaw(this.base);
+        return Time(this.base);
       case 'ceil':
-        return Time.fromRaw(this.base + BigInt(Math.ceil(this.offset)));
+        return Time(this.base + BigInt(Math.ceil(this.offset)));
       default:
         const exhaustiveCheck: never = roundMode;
         throw new Error(`Unhandled roundMode case: ${exhaustiveCheck}`);
@@ -109,7 +109,7 @@ export class HighPrecisionTime {
     return new HighPrecisionTime(this.base, this.offset + seconds * 1e9);
   }
 
-  addTime(ts: time): HighPrecisionTime {
+  addTime(ts: Time): HighPrecisionTime {
     return new HighPrecisionTime(this.base + ts, this.offset);
   }
 
@@ -120,7 +120,7 @@ export class HighPrecisionTime {
     );
   }
 
-  subTime(ts: time): HighPrecisionTime {
+  subTime(ts: Time): HighPrecisionTime {
     return new HighPrecisionTime(this.base - ts, this.offset);
   }
 
@@ -147,7 +147,7 @@ export class HighPrecisionTime {
   }
 
   private static fromHPTimeOrTime(
-    x: HighPrecisionTime | time,
+    x: HighPrecisionTime | Time,
   ): HighPrecisionTime {
     if (x instanceof HighPrecisionTime) {
       return x;
@@ -224,7 +224,7 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
     HighPrecisionTime.ZERO,
   );
 
-  constructor(start: time | HighPrecisionTime, end: time | HighPrecisionTime) {
+  constructor(start: Time | HighPrecisionTime, end: Time | HighPrecisionTime) {
     this.start =
       start instanceof HighPrecisionTime
         ? start
@@ -237,7 +237,7 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
     );
   }
 
-  static fromTime(start: time, end: time): HighPrecisionTimeSpan {
+  static fromTime(start: Time, end: Time): HighPrecisionTimeSpan {
     return new HighPrecisionTimeSpan(
       HighPrecisionTime.fromTime(start),
       HighPrecisionTime.fromTime(end),
@@ -274,6 +274,10 @@ export class HighPrecisionTimeSpan implements Span<HighPrecisionTime> {
 
   add(time: HighPrecisionTime): Span<HighPrecisionTime> {
     return new HighPrecisionTimeSpan(this.start.add(time), this.end.add(time));
+  }
+
+  sub(time: HighPrecisionTime): Span<HighPrecisionTime> {
+    return new HighPrecisionTimeSpan(this.start.sub(time), this.end.sub(time));
   }
 
   // Move the start and end away from each other a certain amount
