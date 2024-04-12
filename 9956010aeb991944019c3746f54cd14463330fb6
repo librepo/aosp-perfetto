@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d3da44_e55a81ee",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/frames.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-04-12T21:46:17Z",
+      "side": 1,
+      "message": "after or containing",
+      "range": {
+        "startLine": 45,
+        "startChar": 73,
+        "endLine": 45,
+        "endChar": 78
+      },
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599be8b0_caae6080",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/frames.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-04-12T21:46:17Z",
+      "side": 1,
+      "message": "I think `ts \u003e report_fully_drawn_end` won\u0027t account for report fully drawn happening within a frame.",
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd74cad3_87ec0508",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-04-12T21:46:17Z",
+      "side": 1,
+      "message": "if you\u0027re copying our definition of TTID / TTFD, can you reuse some of our tests to verify we\u0027re matching implementations?\n\nhttps://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:benchmark/benchmark-macro/src/androidTest/java/androidx/benchmark/macro/perfetto/StartupTimingQueryTest.kt\n\nTest trace files available here:\n\nhttps://android.googlesource.com/platform/prebuilts/androidx/traceprocessor/+/refs/heads/androidx-main/testdata/",
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
