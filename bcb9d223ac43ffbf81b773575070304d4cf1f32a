@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef7359e8_a17ca0b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-12T10:32:47Z",
+      "side": 1,
+      "message": "Hi folks, this is the second attempt to submit this after https://r.android.com/3009278.\n\nI fixed compilation problems in some code that makes use of this.",
+      "revId": "bcb9d223ac43ffbf81b773575070304d4cf1f32a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
