@@ -41,14 +41,14 @@ source_set("perf") {
     "attrs_section_reader.h",
     "chunked_trace_blob_view.cc",
     "chunked_trace_blob_view.h",
-    "perf_data_parser.cc",
-    "perf_data_parser.h",
     "perf_data_tokenizer.cc",
     "perf_data_tokenizer.h",
     "perf_data_tracker.cc",
     "perf_data_tracker.h",
     "perf_file.h",
     "perf_file_buffer.h",
+    "record_parser.cc",
+    "record_parser.h",
   ]
   public_deps = [ ":record" ]
   deps = [
