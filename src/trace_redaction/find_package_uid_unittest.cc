@@ -187,8 +187,8 @@ TEST(FindPackageUidTest, FindsUidInPackageList) {
 
   const auto decoder = protos::pbzero::TracePacket::Decoder(packet);
 
-  ASSERT_OK_AND_ASSIGN(auto status, find.Collect(decoder, &context));
-  ASSERT_EQ(status, CollectPrimitive::ContinueCollection::kRetire);
+  auto status = find.Collect(decoder, &context);
+  ASSERT_OK(status) << status.c_message();
 
   ASSERT_TRUE(context.package_uid.has_value());
   ASSERT_EQ(NormalizeUid(context.package_uid.value()), NormalizeUid(10205));
@@ -204,8 +204,8 @@ TEST(FindPackageUidTest, ContinuesOverNonPackageList) {
 
   const auto decoder = protos::pbzero::TracePacket::Decoder(packet);
 
-  ASSERT_OK_AND_ASSIGN(auto status, find.Collect(decoder, &context));
-  ASSERT_EQ(status, CollectPrimitive::ContinueCollection::kNextPacket);
+  auto status = find.Collect(decoder, &context);
+  ASSERT_OK(status) << status.c_message();
 
   ASSERT_FALSE(context.package_uid.has_value());
 }
@@ -220,8 +220,8 @@ TEST(FindPackageUidTest, ContinuesOverPackageListWithOutPackageName) {
 
   const auto decoder = protos::pbzero::TracePacket::Decoder(packet);
 
-  ASSERT_OK_AND_ASSIGN(auto status, find.Collect(decoder, &context));
-  ASSERT_EQ(status, CollectPrimitive::ContinueCollection::kNextPacket);
+  auto status = find.Collect(decoder, &context);
+  ASSERT_OK(status) << status.c_message();
 
   ASSERT_FALSE(context.package_uid.has_value());
 }

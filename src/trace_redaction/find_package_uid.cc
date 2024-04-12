@@ -16,7 +16,6 @@
 
 #include "src/trace_redaction/find_package_uid.h"
 
-#include "perfetto/ext/base/status_or.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_redaction/trace_redaction_framework.h"
 
@@ -35,16 +34,20 @@ FindPackageUid::FindPackageUid() = default;
 
 FindPackageUid::~FindPackageUid() = default;
 
-base::StatusOr<CollectPrimitive::ContinueCollection> FindPackageUid::Collect(
+base::Status FindPackageUid::Collect(
     const protos::pbzero::TracePacket_Decoder& packet,
     Context* context) const {
   if (context->package_name.empty()) {
     return base::ErrStatus("FindPackageUid: missing package name.");
   }
 
+  if (context->package_uid.has_value()) {
+    return base::OkStatus();
+  }
+
   // Skip package and move onto the next packet.
   if (!packet.has_packages_list()) {
-    return ContinueCollection::kNextPacket;
+    return base::OkStatus();
   }
 
   const PackagesList::Decoder pkg_list_decoder(packet.packages_list());
@@ -58,12 +61,12 @@ base::StatusOr<CollectPrimitive::ContinueCollection> FindPackageUid::Collect(
       if (base::StringView(context->package_name)
               .CaseInsensitiveEq(pkg_info.name())) {
         context->package_uid = NormalizeUid(pkg_info.uid());
-        return ContinueCollection::kRetire;
+        return base::OkStatus();
       }
     }
   }
 
-  return ContinueCollection::kNextPacket;
+  return base::OkStatus();
 }
 
 }  // namespace perfetto::trace_redaction
