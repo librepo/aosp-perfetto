@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f8c15b0a_3f715c48",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-12T10:12:05Z",
+      "side": 1,
+      "message": "inline text proto trace is written to `gen_trace_file` and can also be modified with `trace_modifier`. Should we still inline the machine_id?",
+      "parentUuid": "13f2e295_d9bfdd99",
+      "range": {
+        "startLine": 244,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 63
+      },
+      "revId": "072967f04c2f6b0bea59eb5d440181429485d288",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be0de85d_2598066f",
         "filename": "test/trace_processor/diff_tests/parser/graphics/tests.py",
         "patchSetId": 1
