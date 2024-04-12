@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f24b1ad7_1007db80",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-12T15:22:31Z",
+      "side": 1,
+      "message": "Should we distinguish which ID this is or is the canonical timetamp of the frame.",
+      "range": {
+        "startLine": 100,
+        "startChar": 17,
+        "endLine": 101,
+        "endChar": 78
+      },
+      "revId": "6cf24e83743f5fea297c8ba7ab352828fb7a8198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df08bfe4_01fb703f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-12T15:22:31Z",
+      "side": 1,
+      "message": "Please comment explaining where the endpoint is.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "6cf24e83743f5fea297c8ba7ab352828fb7a8198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
