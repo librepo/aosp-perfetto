@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afd0fcb7_dc4769de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-12T10:36:48Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "70d1e05bd9aab7c0bc70c38fa52dd3343a7857f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0daf7c36_76c7f1e3",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-12T10:36:48Z",
+      "side": 1,
+      "message": "I believe this structure would make it cleaner:\n```\nif self.test.blueprint.trace_modifier is not None:\n  if gen_trace_file:\n    # edit the gen_trace_file\n  else:\n    # create new gen_trace_file\n\n\ntrace_path \u003d os.path.realpath(gen_trace_file.name) if gen_trace_file else self.test.trace_path;\n```",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 22
+      },
+      "revId": "70d1e05bd9aab7c0bc70c38fa52dd3343a7857f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "924d49d9_d7b14f4e",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-12T10:36:48Z",
+      "side": 1,
+      "message": "This should error out - the test where modifying the trace failed should is noop.",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 51
+      },
+      "revId": "70d1e05bd9aab7c0bc70c38fa52dd3343a7857f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
