@@ -64,7 +64,7 @@ base::StatusOr<RefPtr<PerfSession>> PerfSession::Builder::Build() {
     }
 
     for (uint64_t id : entry.ids) {
-      if (!attrs_by_id.Insert(id, std::move(attr)).second) {
+      if (!attrs_by_id.Insert(id, attr).second) {
         return base::ErrStatus(
             "Same id maps to multiple perf_event_attr: %" PRIu64, id);
       }
@@ -87,13 +87,13 @@ base::StatusOr<RefPtr<PerfSession>> PerfSession::Builder::Build() {
 base::StatusOr<RefPtr<const PerfEventAttr>> PerfSession::FindAttrForRecord(
     const perf_event_header& header,
     const TraceBlobView& payload) const {
-  const PerfEventAttr& first = *attrs_by_id_.GetIterator().value();
+  RefPtr<const PerfEventAttr> first(attrs_by_id_.GetIterator().value().get());
   if (attrs_by_id_.size() == 1) {
-    return RefPtr<const PerfEventAttr>(&first);
+    return first;
   }
 
   if (header.type >= PERF_RECORD_USER_TYPE_START ||
-      (header.type != PERF_RECORD_SAMPLE && !first.sample_id_all())) {
+      (header.type != PERF_RECORD_SAMPLE && !first->sample_id_all())) {
     return RefPtr<const PerfEventAttr>();
   }
 

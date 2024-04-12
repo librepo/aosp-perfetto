@@ -22,6 +22,9 @@
 
 namespace perfetto {
 namespace trace_processor {
+namespace perf_importer {
+struct Record;
+}
 
 class PacketSequenceStateGeneration;
 class TraceBlobView;
@@ -36,7 +39,7 @@ class TraceParser {
  public:
   virtual ~TraceParser();
 
-  virtual void ParseTraceBlobView(int64_t, TraceBlobView);
+  virtual void ParsePerfRecord(int64_t, perf_importer::Record);
   virtual void ParseTracePacket(int64_t, TracePacketData);
   virtual void ParseJsonPacket(int64_t, std::string);
   virtual void ParseFuchsiaRecord(int64_t, FuchsiaRecord);
