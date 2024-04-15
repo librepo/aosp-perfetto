@@ -13,6 +13,8 @@
 -- See the License for the specific language governing permissions and
 -- limitations under the License.
 
+INCLUDE PERFETTO MODULE slices.with_context;
+
 -- Parses the slice name to fetch `frame_id` from `slice` table.
 -- Use with caution. Slice names are a flaky source of ids and the resulting
 -- table might require some further operations.
@@ -23,13 +25,16 @@ CREATE PERFETTO FUNCTION _get_frame_table_with_id(
     -- `slice.id` of the frame slice.
     id INT,
     -- Parsed frame id.
-    frame_id INT
+    frame_id INT,
+    -- Utid.
+    utid INT
 ) AS
 WITH all_found AS (
     SELECT
         id,
-        cast_int!(STR_SPLIT(name, ' ', 1)) AS frame_id
-    FROM slice
+        cast_int!(STR_SPLIT(name, ' ', 1)) AS frame_id,
+        utid
+    FROM thread_slice
     WHERE name GLOB $glob_str
 )
 SELECT *
@@ -47,11 +52,10 @@ CREATE PERFETTO TABLE android_frames_choreographer_do_frame(
     ui_thread_utid INT
 ) AS
 SELECT
-    c.*,
-    thread_track.utid AS ui_thread_utid
-FROM _get_frame_table_with_id('Choreographer#doFrame*') c
-JOIN slice USING (id)
-JOIN thread_track ON (thread_track.id = slice.track_id);
+    id,
+    frame_id,
+    utid AS ui_thread_utid
+FROM _get_frame_table_with_id('Choreographer#doFrame*');
 
 -- All of the `DrawFrame` slices with their frame id and render thread.
 -- There might be multiple DrawFrames slices for a single vsync (frame id).
@@ -66,11 +70,10 @@ CREATE PERFETTO TABLE android_frames_draw_frame(
     render_thread_utid INT
 ) AS
 SELECT
-    d.*,
-    thread_track.utid AS render_thread_utid
-FROM _get_frame_table_with_id('DrawFrame*') d
-JOIN slice USING (id)
-JOIN thread_track ON (thread_track.id = slice.track_id);
+    id,
+    frame_id,
+    utid AS render_thread_utid
+FROM _get_frame_table_with_id('DrawFrame*');
 
 -- `actual_frame_timeline_slice` returns the same slice on different tracks.
 -- We are getting the first slice with one frame id.
