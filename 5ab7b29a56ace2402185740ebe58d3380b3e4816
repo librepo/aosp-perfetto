@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "534e7db2_6d971e93",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline_maxsdk28.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-15T12:22:11Z",
+      "side": 1,
+      "message": "Those values are not important? What should people under 29 SDK search for in terms of frames?",
+      "parentUuid": "6a6af8be_804ea403",
+      "range": {
+        "startLine": 22,
+        "startChar": 22,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "5ab7b29a56ace2402185740ebe58d3380b3e4816",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e7a86fa3_f17b9bf0",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline_maxsdk28.sql",
         "patchSetId": 7
