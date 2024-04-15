@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "413bb3bb_81c6c6ed",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-15T21:38:51Z",
+      "side": 1,
+      "message": "Wait aren\u0027t there RETURN_IF_ERRORs missing here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "9970ee302bc385f1f97400848bef0b484837eab1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
