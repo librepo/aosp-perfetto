@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c88d3d5_586d8d32",
+        "filename": "src/traced/probes/ftrace/atrace_wrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-15T21:43:56Z",
+      "side": 1,
+      "message": "not actionable: it\u0027s slightly odd for the optionality check to be reversed, but I can see that you\u0027ve tried to fully reverse the prior check. Do we care enough to add a comment here? The pattern might be a bit surprising to the next person reading the code.",
+      "range": {
+        "startLine": 198,
+        "startChar": 9,
+        "endLine": 198,
+        "endChar": 31
+      },
+      "revId": "10e7662e7dde44aff3188d1ef0ad7db3cbe379b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
