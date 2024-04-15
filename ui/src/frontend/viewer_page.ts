@@ -48,6 +48,15 @@ const OVERVIEW_PANEL_FLAG = featureFlags.register({
   defaultValue: true,
 });
 
+const VIRTUAL_SCROLLING_FLAG = featureFlags.register({
+  id: 'virtualScrolling',
+  name: 'Experimental Virtual Scrolling',
+  description: `Only draw DOM elements for tracks that are actually present on 
+    screen. Can improve UI responsiveness in traces with large track counts,
+    especially when all track groups are expanded.`,
+  defaultValue: false,
+});
+
 // Checks if the mousePos is within 3px of the start or end of the
 // current selected time range.
 function onTimeRangeBoundary(mousePos: number): 'START' | 'END' | null {
@@ -327,6 +336,7 @@ class TraceViewer implements m.ClassComponent {
             const timelineWidth = width - TRACK_SHELL_WIDTH;
             globals.timeline.updateLocalLimits(0, timelineWidth);
           },
+          enableVirtualScrolling: VIRTUAL_SCROLLING_FLAG.get(),
         }),
       ),
       this.renderTabPanel(),
