@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Trash} from '../base/disposable';
 import {findRef, toHTMLElement} from '../base/dom_utils';
-import {assertExists, assertFalse} from '../base/logging';
+import {assertExists, assertFalse, assertUnreachable} from '../base/logging';
 import {time} from '../base/time';
 import {
   PerfStatsSource,
@@ -109,6 +109,8 @@ export class PanelContainer
 
   private readonly OVERLAY_REF = 'overlay';
   private readonly PANEL_STACK_REF = 'panel-stack';
+
+  private virtualCanvas?: VirtualCanvas;
 
   getPanelsInRegion(
     startX: number,
@@ -206,7 +208,75 @@ export class PanelContainer
     });
   }
 
-  private virtualCanvas?: VirtualCanvas;
+  view({attrs}: m.CVnode<PanelContainerAttrs>) {
+    this.panelByKey.clear();
+
+    return m(
+      '.pf-panel-container',
+      {className: attrs.className},
+      m(
+        '.pf-panel-stack',
+        {ref: this.PANEL_STACK_REF},
+        m('.pf-overlay', {ref: this.OVERLAY_REF}),
+        this.renderTree(attrs, attrs.panels),
+      ),
+    );
+  }
+
+  // Render a tree of panels into one vnode. Argument `path` is used to build
+  // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
+  // will complain about keyed and non-keyed vnodes mixed together.
+  private renderTree(
+    attrs: PanelContainerAttrs,
+    panels: PanelOrGroup[],
+  ): m.Child[] {
+    return panels.map((panel, index) => {
+      return this.renderNode(attrs, panel, `track-tree-${index}`);
+    });
+  }
+
+  private renderNode(
+    attrs: PanelContainerAttrs,
+    node: PanelOrGroup,
+    path: string,
+  ): m.Child {
+    const kind = node.kind;
+    switch (kind) {
+      case 'group':
+        return this.renderPanelGroup(attrs, node, path);
+      case 'panel':
+        return this.renderPanel(node, node.key);
+      default:
+        return assertUnreachable(kind);
+    }
+  }
+
+  private renderPanel(node: Panel, key: string, className?: string): m.Vnode {
+    assertFalse(this.panelByKey.has(key));
+    this.panelByKey.set(key, node);
+
+    return m(
+      '.pf-panel',
+      {
+        key,
+        className,
+        'data-key': key,
+      },
+      node.render(),
+    );
+  }
+
+  private renderPanelGroup(
+    attrs: PanelContainerAttrs,
+    node: PanelGroup,
+    path: string,
+  ): m.Vnode {
+    const cls = node.collapsed ? undefined : 'pf-sticky';
+    const headerPanel = this.renderPanel(node.header, `${path}-header`, cls);
+    const childPanels = this.renderTree(attrs, node.childPanels);
+    childPanels.unshift(headerPanel);
+    return m('.pf-panel-group', {key: path}, childPanels);
+  }
 
   oncreate(vnode: m.CVnodeDOM<PanelContainerAttrs>) {
     const {dom, attrs} = vnode;
@@ -237,8 +307,6 @@ export class PanelContainer
       this.renderCanvas();
     });
 
-    this.onupdate(vnode);
-
     const panelStackElement = toHTMLElement(
       assertExists(findRef(dom, this.PANEL_STACK_REF)),
     );
@@ -252,59 +320,16 @@ export class PanelContainer
         );
       }),
     );
-  }
 
-  onremove() {
-    this.trash.dispose();
-  }
-
-  renderPanel(node: Panel, key: string, extraClass = ''): m.Vnode {
-    assertFalse(this.panelByKey.has(key));
-    this.panelByKey.set(key, node);
-    return m(`.pf-panel${extraClass}`, {key, 'data-key': key}, node.render());
-  }
-
-  // Render a tree of panels into one vnode. Argument `path` is used to build
-  // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
-  // will complain about keyed and non-keyed vnodes mixed together.
-  renderTree(node: PanelOrGroup, path: string): m.Vnode {
-    if (node.kind === 'group') {
-      return m(
-        'div.pf-panel-group',
-        {key: path},
-        this.renderPanel(
-          node.header,
-          `${path}-header`,
-          node.collapsed ? '' : '.pf-sticky',
-        ),
-        ...node.childPanels.map((child, index) =>
-          this.renderTree(child, `${path}-${index}`),
-        ),
-      );
-    }
-    return this.renderPanel(node, assertExists(node.key));
-  }
-
-  view({attrs}: m.CVnode<PanelContainerAttrs>) {
-    this.panelByKey.clear();
-    const children = attrs.panels.map((panel, index) =>
-      this.renderTree(panel, `track-tree-${index}`),
-    );
-
-    return m(
-      '.pf-panel-container',
-      {className: attrs.className},
-      m(
-        '.pf-panel-stack',
-        {ref: this.PANEL_STACK_REF},
-        m('.pf-overlay', {ref: this.OVERLAY_REF}),
-        children,
-      ),
-    );
+    this.onupdate(vnode);
   }
 
   onupdate({dom}: m.CVnodeDOM<PanelContainerAttrs>) {
     this.readPanelRectsFromDom(dom);
+  }
+
+  onremove() {
+    this.trash.dispose();
   }
 
   private readPanelRectsFromDom(dom: Element): void {
