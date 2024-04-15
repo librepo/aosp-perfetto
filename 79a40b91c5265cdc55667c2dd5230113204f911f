@@ -46,6 +46,30 @@
       },
       "revId": "79a40b91c5265cdc55667c2dd5230113204f911f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f943a4f_a0c8f3d5",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-15T14:39:29Z",
+      "side": 0,
+      "message": "I don\u0027t think that the comment needs to be detailed (it\u0027s indeed often easier to get this from the code itself), but having a brief comment describing the high-level goal (e.g. `Use hue to differentiate the scale of the counter value`).",
+      "parentUuid": "a73d39f7_13d299e7",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "79a40b91c5265cdc55667c2dd5230113204f911f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
