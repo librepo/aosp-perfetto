@@ -16,6 +16,24 @@
       "message": "This introduces another dep on another trace processor module. Is there any risk in this bloating the binary?",
       "revId": "b64683e68bd9d45c4a2ef46f908a0ba492593c78",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d87e482c_8681c0bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-15T22:56:59Z",
+      "side": 1,
+      "message": "Android.bp does not look like it changed so it doesn\u0027t seem like there is any additional bloat.",
+      "parentUuid": "1e207c0d_45c9097a",
+      "revId": "b64683e68bd9d45c4a2ef46f908a0ba492593c78",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
