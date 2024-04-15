@@ -16,6 +16,41 @@
       "message": "@altimin: I fixed the hue calculation so it matches exactly what the comment says. However, I\u0027m not sure if this is how you intended it to work, or whether you tweaked the calculation after writing the comment, so please let me know what the correct behavior should be.",
       "revId": "64f96a852b417dc18c2fbf3edfbd2a83bf9b8cc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55460141_a9267c4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-15T11:23:51Z",
+      "side": 1,
+      "message": "I just copied this logic from the old implementation of counter tracks without any further changes.",
+      "parentUuid": "f97658ec_8b0e0c46",
+      "revId": "64f96a852b417dc18c2fbf3edfbd2a83bf9b8cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39a87a32_7c28f5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-15T11:23:51Z",
+      "side": 1,
+      "message": "Hm, it seems that your changes caused all counters to have the same green colour: https://screenshot.googleplex.com/8djjiSi6MbU3wvX",
+      "revId": "64f96a852b417dc18c2fbf3edfbd2a83bf9b8cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
