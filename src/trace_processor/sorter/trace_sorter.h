@@ -385,9 +385,9 @@ class TraceSorter {
     append_max_ts_ = std::max(append_max_ts_, queue->max_ts_);
   }
 
-  void ParseTracePacket(TraceParser*, const TimestampedEvent&);
-  void ParseFtracePacket(TraceParser*, uint32_t cpu, const TimestampedEvent&);
-  void ParseEtwPacket(TraceParser*, uint32_t cpu, const TimestampedEvent&);
+  void ParseTracePacket(const TimestampedEvent&);
+  void ParseEtwPacket(uint32_t cpu, const TimestampedEvent&);
+  void ParseFtracePacket(uint32_t cpu, const TimestampedEvent&);
 
   void MaybeExtractEvent(size_t machine_idx,
                          size_t queue_idx,
