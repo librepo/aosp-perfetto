@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ab21dcf_fd9ec76d",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-15T13:45:41Z",
+      "side": 0,
+      "message": "Could we retain some comment here about what\u0027s happening here, as it\u0027s a bit cryptic otherwise.",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "79a40b91c5265cdc55667c2dd5230113204f911f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
