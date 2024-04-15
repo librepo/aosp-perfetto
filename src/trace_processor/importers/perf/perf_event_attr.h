@@ -23,7 +23,6 @@
 #include <optional>
 #include <unordered_map>
 
-#include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "src/trace_processor/importers/perf/perf_counter.h"
 #include "src/trace_processor/importers/perf/perf_event.h"
@@ -41,6 +40,8 @@ class PerfEventAttr : public RefCounted {
                 uint32_t perf_session_id_,
                 perf_event_attr attr);
   ~PerfEventAttr();
+  uint32_t type() const { return attr_.type; }
+  uint64_t config() const { return attr_.config; }
   uint64_t sample_type() const { return attr_.sample_type; }
   uint64_t read_format() const { return attr_.read_format; }
   bool sample_id_all() const { return !!attr_.sample_id_all; }
@@ -79,9 +80,9 @@ class PerfEventAttr : public RefCounted {
     return id_offset_from_payload_end_;
   }
 
-  base::StringView GetEventName() const { return base::StringView(); }
-  base::StringView GetEventUnits() const { return base::StringView(); }
-  base::StringView GetEventDescription() const { return base::StringView(); }
+  void set_event_name(std::string event_name) {
+    event_name_ = std::move(event_name);
+  }
 
   PerfCounter& GetOrCreateCounter(uint32_t cpu) const;
 
@@ -102,6 +103,9 @@ class PerfEventAttr : public RefCounted {
   std::optional<size_t> id_offset_from_payload_start_;
   std::optional<size_t> id_offset_from_payload_end_;
   mutable std::unordered_map<uint32_t, PerfCounter> counters_;
+  std::string event_name_;
+  std::string event_units_;
+  std::string event_description_;
 };
 
 }  // namespace perf_importer
