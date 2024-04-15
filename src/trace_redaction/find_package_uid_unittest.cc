@@ -106,133 +106,154 @@ namespace {
 //   trusted_pid: 1085
 // }
 
-void AddPackage(const std::string& name,
-                uint64_t uid,
-                int version_code,
-                protos::gen::PackagesList* list) {
-  auto* pkg = list->add_packages();
-  pkg->set_name(name);
-  pkg->set_uid(uid);
-  pkg->set_version_code(version_code);
-}
+class FindPackageUidTest : public testing::Test {
+ protected:
+  protos::gen::TracePacket CreatePackageListPacket() const {
+    protos::gen::TracePacket packet;
+    packet.set_trusted_uid(9999);
+    packet.set_trusted_packet_sequence_id(2);
+    packet.set_previous_packet_dropped(true);
+    packet.set_trusted_pid(1085);
+    packet.set_first_packet_on_sequence(true);
 
-void AddProcess(protos::gen::ProcessTree* process_tree) {
-  auto* p0 = process_tree->add_processes();
-  p0->set_pid(23022);
-  p0->set_ppid(1);
-  p0->add_cmdline("/vendor/bin/hw/wpa_supplicant");
-  p0->add_cmdline("-O/data/vendor/wifi/wpa/sockets");
-  p0->add_cmdline("-dd");
-  p0->add_cmdline("-g@android:wpa_wlan0");
-  p0->set_uid(1010);
-}
+    auto* package_list = packet.mutable_packages_list();
 
-void AddThread(int32_t tid,
-               int32_t ttid,
-               protos::gen::ProcessTree* process_tree) {
-  auto* thread = process_tree->add_threads();
-  thread->set_tid(tid);
-  thread->set_tgid(ttid);
-}
+    AddPackage("com.shannon.qualifiednetworksservice", 10201, 131,
+               package_list->add_packages());
+    AddPackage("com.google.android.uvexposurereporter", 10205, 34,
+               package_list->add_packages());
+    AddPackage("com.android.internal.display.cutout.emulation.noCutout", 10007,
+               1, package_list->add_packages());
+    AddPackage("com.google.android.networkstack.tethering", 1073, 34,
+               package_list->add_packages());
+    AddPackage("com.amazon.mShop.android.shopping", 10303, 1241261011,
+               package_list->add_packages());
 
-std::string CreatePackageListPacket() {
-  protos::gen::TracePacket packet;
-  packet.set_trusted_uid(9999);
-  packet.set_trusted_packet_sequence_id(2);
-  packet.set_previous_packet_dropped(true);
-  packet.set_trusted_pid(1085);
-  packet.set_first_packet_on_sequence(true);
+    return packet;
+  }
 
-  auto* package_list = packet.mutable_packages_list();
+  protos::gen::TracePacket CreateProcessTreePacket() const {
+    protos::gen::TracePacket packet;
+    packet.set_trusted_uid(9999);
+    packet.set_timestamp(333724396714922);
+    packet.set_trusted_packet_sequence_id(3);
+    packet.set_trusted_pid(1085);
 
-  AddPackage("com.shannon.qualifiednetworksservice", 10201, 131, package_list);
-  AddPackage("com.google.android.uvexposurereporter", 10205, 34, package_list);
-  AddPackage("com.android.internal.display.cutout.emulation.noCutout", 10007, 1,
-             package_list);
-  AddPackage("com.google.android.networkstack.tethering", 1073, 34,
-             package_list);
-  AddPackage("com.amazon.mShop.android.shopping", 10303, 1241261011,
-             package_list);
+    auto* tree = packet.mutable_process_tree();
+    tree->set_collection_end_timestamp(333724398314653);
 
-  return packet.SerializeAsString();
-}
+    AddProcess(tree->add_processes());
+    AddThread(6382, 18176, tree->add_threads());
+    AddThread(18419, 18176, tree->add_threads());
+    AddThread(18434, 18176, tree->add_threads());
 
-std::string CreateProcessTreePacket() {
-  protos::gen::TracePacket packet;
-  packet.set_trusted_uid(9999);
-  packet.set_timestamp(333724396714922);
-  packet.set_trusted_packet_sequence_id(3);
-  packet.set_trusted_pid(1085);
+    return packet;
+  }
 
-  auto* tree = packet.mutable_process_tree();
-  tree->set_collection_end_timestamp(333724398314653);
+  base::Status Begin() {
+    FindPackageUid find;
+    return find.Begin(&context_);
+  }
 
-  AddProcess(tree);
-  AddThread(6382, 18176, tree);
-  AddThread(18419, 18176, tree);
-  AddThread(18434, 18176, tree);
+  base::Status Collect(const protos::gen::TracePacket& packet) {
+    auto packet_str = packet.SerializeAsString();
 
-  return packet.SerializeAsString();
-}
+    protos::pbzero::TracePacket::Decoder decoder(packet_str);
+
+    FindPackageUid find;
+    return find.Collect(decoder, &context_);
+  }
+
+  base::Status End() {
+    FindPackageUid find;
+    return find.End(&context_);
+  }
+
+  Context* context() { return &context_; }
+
+ private:
+  void AddPackage(const std::string& name,
+                  uint64_t uid,
+                  int version_code,
+                  protos::gen::PackagesList::PackageInfo* pkg) const {
+    pkg->set_name(name);
+    pkg->set_uid(uid);
+    pkg->set_version_code(version_code);
+  }
+
+  void AddProcess(protos::gen::ProcessTree::Process* process) const {
+    process->set_pid(23022);
+    process->set_ppid(1);
+    process->add_cmdline("/vendor/bin/hw/wpa_supplicant");
+    process->add_cmdline("-O/data/vendor/wifi/wpa/sockets");
+    process->add_cmdline("-dd");
+    process->add_cmdline("-g@android:wpa_wlan0");
+    process->set_uid(1010);
+  }
+
+  void AddThread(int32_t tid,
+                 int32_t ttid,
+                 protos::gen::ProcessTree::Thread* thread) const {
+    thread->set_tid(tid);
+    thread->set_tgid(ttid);
+  }
+
+  Context context_;
+};
+
 }  // namespace
 
-TEST(FindPackageUidTest, FindsUidInPackageList) {
-  const auto packet = CreatePackageListPacket();
+TEST_F(FindPackageUidTest, FindsUidInPackageList) {
+  context()->package_name = "com.google.android.uvexposurereporter";
 
-  Context context;
-  context.package_name = "com.google.android.uvexposurereporter";
+  base::Status status = Begin();
+  ASSERT_OK(status) << status.message();
 
-  const FindPackageUid find;
+  status = Collect(CreatePackageListPacket());
+  ASSERT_OK(status) << status.message();
 
-  const auto decoder = protos::pbzero::TracePacket::Decoder(packet);
+  status = End();
+  ASSERT_OK(status) << status.message();
 
-  ASSERT_OK_AND_ASSIGN(auto status, find.Collect(decoder, &context));
-  ASSERT_EQ(status, CollectPrimitive::ContinueCollection::kRetire);
-
-  ASSERT_TRUE(context.package_uid.has_value());
-  ASSERT_EQ(NormalizeUid(context.package_uid.value()), NormalizeUid(10205));
+  ASSERT_TRUE(context()->package_uid.has_value());
+  ASSERT_EQ(NormalizeUid(context()->package_uid.value()), NormalizeUid(10205));
 }
 
-TEST(FindPackageUidTest, ContinuesOverNonPackageList) {
-  const auto packet = CreateProcessTreePacket();
+TEST_F(FindPackageUidTest, ContinuesOverNonPackageList) {
+  context()->package_name = "com.google.android.uvexposurereporter";
 
-  Context context;
-  context.package_name = "com.google.android.uvexposurereporter";
+  base::Status status = Begin();
+  ASSERT_OK(status) << status.message();
 
-  const FindPackageUid find;
+  status = Collect(CreateProcessTreePacket());
+  ASSERT_OK(status) << status.message();
 
-  const auto decoder = protos::pbzero::TracePacket::Decoder(packet);
-
-  ASSERT_OK_AND_ASSIGN(auto status, find.Collect(decoder, &context));
-  ASSERT_EQ(status, CollectPrimitive::ContinueCollection::kNextPacket);
-
-  ASSERT_FALSE(context.package_uid.has_value());
+  ASSERT_FALSE(context()->package_uid.has_value());
 }
 
-TEST(FindPackageUidTest, ContinuesOverPackageListWithOutPackageName) {
-  const auto packet = CreatePackageListPacket();
+TEST_F(FindPackageUidTest, ContinuesOverPackageListWithOutPackageName) {
+  context()->package_name = "com.not.a.packagename";
 
-  Context context;
-  context.package_name = "com.not.a.packagename";
+  base::Status status = Begin();
+  ASSERT_OK(status) << status.message();
 
-  const FindPackageUid find;
+  status = Collect(CreatePackageListPacket());
+  ASSERT_OK(status) << status.message();
 
-  const auto decoder = protos::pbzero::TracePacket::Decoder(packet);
-
-  ASSERT_OK_AND_ASSIGN(auto status, find.Collect(decoder, &context));
-  ASSERT_EQ(status, CollectPrimitive::ContinueCollection::kNextPacket);
-
-  ASSERT_FALSE(context.package_uid.has_value());
+  ASSERT_FALSE(context()->package_uid.has_value());
 }
 
-TEST(FindPackageUidTest, MissingPackageNameReturnsError) {
-  const auto packet = CreatePackageListPacket();
+TEST_F(FindPackageUidTest, MissingPackageNameReturnsError) {
+  base::Status status = Begin();
+  ASSERT_FALSE(status.ok()) << status.message();
+}
 
-  Context context;
-  const FindPackageUid find;
+TEST_F(FindPackageUidTest, PreInitializedUidReturnsError) {
+  context()->package_name = "com.not.a.packagename";
+  context()->package_uid = 1234;
 
-  const auto decoder = protos::pbzero::TracePacket::Decoder(packet);
-  ASSERT_FALSE(find.Collect(decoder, &context).ok());
+  base::Status status = Begin();
+  ASSERT_FALSE(status.ok()) << status.message();
 }
 
 }  // namespace perfetto::trace_redaction
