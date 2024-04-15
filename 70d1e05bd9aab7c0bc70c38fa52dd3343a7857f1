@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c96b97_2e89e201",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-15T07:38:59Z",
+      "side": 1,
+      "message": "Thanks for the suggestion.",
+      "parentUuid": "0daf7c36_76c7f1e3",
+      "range": {
+        "startLine": 331,
+        "startChar": 4,
+        "endLine": 331,
+        "endChar": 22
+      },
+      "revId": "70d1e05bd9aab7c0bc70c38fa52dd3343a7857f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "924d49d9_d7b14f4e",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-12T10:36:48Z",
       "side": 1,
       "message": "This should error out - the test where modifying the trace failed should is noop.",
+      "range": {
+        "startLine": 349,
+        "startChar": 8,
+        "endLine": 349,
+        "endChar": 51
+      },
+      "revId": "70d1e05bd9aab7c0bc70c38fa52dd3343a7857f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "27926bef_db59ec41",
+        "filename": "python/generators/diff_tests/runner.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-15T07:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "924d49d9_d7b14f4e",
       "range": {
         "startLine": 349,
         "startChar": 8,
