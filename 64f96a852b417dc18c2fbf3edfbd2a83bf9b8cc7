@@ -51,6 +51,42 @@
       "message": "Hm, it seems that your changes caused all counters to have the same green colour: https://screenshot.googleplex.com/8djjiSi6MbU3wvX",
       "revId": "64f96a852b417dc18c2fbf3edfbd2a83bf9b8cc7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba65a0ad_3c38fdb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-15T12:02:40Z",
+      "side": 1,
+      "message": "Ahh I see. Hector recently removed the original implementation so I thought you had written it.\n\nIn that case, I guess the original impl was correct and the comment is wrong. I\u0027ll just fix or just remove the comment.",
+      "parentUuid": "55460141_a9267c4e",
+      "revId": "64f96a852b417dc18c2fbf3edfbd2a83bf9b8cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c7241f3_293e45ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-15T12:02:40Z",
+      "side": 1,
+      "message": "Those counters just happen to have max values of \u003e 1e9 or \u003c 1e3, which both resolve to the same green/blue color. This is WAI according to the comment.",
+      "parentUuid": "39a87a32_7c28f5c2",
+      "revId": "64f96a852b417dc18c2fbf3edfbd2a83bf9b8cc7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
