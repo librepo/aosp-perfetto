@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6e76d67_5f30e21f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-15T10:08:13Z",
+      "side": 1,
+      "message": "Revision note: fixes a bug found on Perfetto CI.",
+      "revId": "2f9eef1f6eb8eef7761ee40145e8616461b2cdbb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
