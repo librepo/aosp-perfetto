@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50bd6cd_cbb1ce02",
+        "filename": "src/trace_processor/importers/perf/perf_session.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-15T15:13:07Z",
+      "side": 1,
+      "message": "This is wrong. we can have just one attr with multiple ids. we should haev a check similar to the attr_with_ids_.size() \u003e 1 in the builder. Add a test to catch this.",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 33
+      },
+      "revId": "0a3054a09a01217b91910dfd1ee9fe262c4bfca9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
