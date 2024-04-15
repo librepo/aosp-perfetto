@@ -94,3 +94,20 @@ class Startups(TestSuite):
         "startup_id","ts","ts_end","dur","package","startup_type"
         1,791231114368,791501060868,269946500,"androidx.benchmark.integration.macrobenchmark.target","[NULL]"
         """))
+  
+  def test_android_startup_time_to_display(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_startup_real.perfetto_trace'),
+        query="""
+        INCLUDE PERFETTO MODULE android.startup.frames;
+        SELECT * FROM android_startup_time_to_display;
+      """,
+        out=Csv("""
+        "startup_id","time_to_inital_display","time_to_full_display"
+        68,377638672,380723349
+        69,28953573,"[NULL]"
+        70,165868286,246530477
+        71,33248088,"[NULL]"
+        72,284906006,"[NULL]"
+        74,75487264,"[NULL]"
+        """))
