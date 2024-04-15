@@ -85,6 +85,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbf342f1_8dbc5b1f",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/frames.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-04-15T21:57:57Z",
+      "side": 1,
+      "message": "reportFullyDrawn means that either the next or current frame is the fully drawn frame.\n\nWe are looking for the first `DrawFrame` that was started by the first `Choreographer#DoFrame` on UI thread after **or containing** reportFullyDrawn.\n\nIn Android UIs, it\u0027s common to have UI code happen either before a frame, or during it, and generally non-trivial amounts of \"update UI model\" code doesn\u0027t try to differentiate these.\n\nThis is why macrobench accounts for both of these by looking for the first uiSlice (in ts order) that ends after the reportFullyDrawnSlice begins: https://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:benchmark/benchmark-macro/src/main/java/androidx/benchmark/macro/perfetto/StartupTimingQuery.kt;l\u003d222;drc\u003dd55b483632c5662ae95d19479ebbc14f8b23b0ff",
+      "parentUuid": "dbbe2370_d8ad2e03",
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dd74cad3_87ec0508",
         "filename": "test/trace_processor/diff_tests/stdlib/android/tests.py",
         "patchSetId": 7
