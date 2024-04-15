@@ -11637,6 +11637,7 @@ filegroup {
     srcs: [
         "src/trace_processor/importers/perf/attrs_section_reader.cc",
         "src/trace_processor/importers/perf/chunked_trace_blob_view.cc",
+        "src/trace_processor/importers/perf/features.cc",
         "src/trace_processor/importers/perf/mmap_record.cc",
         "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
         "src/trace_processor/importers/perf/record_parser.cc",
