@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52146a66_73da4475",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/frames.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-15T14:31:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4d3da44_e55a81ee",
+      "range": {
+        "startLine": 45,
+        "startChar": 73,
+        "endLine": 45,
+        "endChar": 78
+      },
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599be8b0_caae6080",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-04-12T21:46:17Z",
       "side": 1,
       "message": "I think `ts \u003e report_fully_drawn_end` won\u0027t account for report fully drawn happening within a frame.",
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbbe2370_d8ad2e03",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/frames.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-15T14:31:22Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand. I thought we are looking for the first `DrawFrame` that was started by the first `Choreographer#DoFrame` on UI thread after `reportFullyDrawn`. Should I look for the first `DrawFrame` on the UI thread of the app that finishes after `reportFullyDrawn`?",
+      "parentUuid": "599be8b0_caae6080",
       "revId": "9956010aeb991944019c3746f54cd14463330fb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
