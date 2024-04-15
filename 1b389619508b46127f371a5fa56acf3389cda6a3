@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d91fdc02_0dd425cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-15T22:18:31Z",
+      "side": 1,
+      "message": "I\u0027ve fixed my squash mistake. It should be ready to review now.",
+      "revId": "1b389619508b46127f371a5fa56acf3389cda6a3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
