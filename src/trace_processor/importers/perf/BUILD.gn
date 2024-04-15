@@ -16,6 +16,8 @@ import("../../../../gn/test.gni")
 
 source_set("record") {
   sources = [
+    "perf_counter.cc",
+    "perf_counter.h",
     "perf_event.h",
     "perf_event_attr.cc",
     "perf_event_attr.h",
@@ -27,7 +29,6 @@ source_set("record") {
   deps = [
     "../../../../gn:default_deps",
     "../../../../include/perfetto/ext/base:base",
-    "../../../../include/perfetto/trace_processor:storage",
     "../../../../include/perfetto/trace_processor:trace_processor",
     "../../../../protos/perfetto/trace/profiling:zero",
     "../../storage",
@@ -42,14 +43,16 @@ source_set("perf") {
     "attrs_section_reader.h",
     "chunked_trace_blob_view.cc",
     "chunked_trace_blob_view.h",
+    "mmap_record.cc",
+    "mmap_record.h",
     "perf_data_tokenizer.cc",
     "perf_data_tokenizer.h",
-    "perf_data_tracker.cc",
-    "perf_data_tracker.h",
     "perf_file.h",
     "perf_file_buffer.h",
     "record_parser.cc",
     "record_parser.h",
+    "sample.cc",
+    "sample.h",
   ]
   public_deps = [ ":record" ]
   deps = [
@@ -60,8 +63,9 @@ source_set("perf") {
     "../../storage",
     "../../tables:tables_python",
     "../../types",
-    "../common",
-    "../common:parser_types",
+    "../../util:build_id",
+    "../../util:util",
+    "../common:common",
     "../proto:minimal",
   ]
 }
@@ -70,7 +74,6 @@ perfetto_unittest_source_set("unittests") {
   testonly = true
   sources = [
     "chunked_trace_blob_view_unittest.cc",
-    "perf_data_tracker_unittest.cc",
     "perf_session_unittest.cc",
     "reader_unittest.cc",
   ]
