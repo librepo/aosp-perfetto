@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d294216_493e9323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-15T22:14:43Z",
+      "side": 1,
+      "message": "Accidentally squashed the changes. Undid that. This CL should be back to a good state.",
+      "revId": "eac75b2fe98ab6e491266a382d8b8d6792e79ed0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
