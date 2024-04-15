@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a921afb3_0db907d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-15T09:02:22Z",
+      "side": 1,
+      "message": "I\u0027m definitely the wrong person to review this. Steve want to take a look because it is optimizing a UI query? Or perhaps this is more a Lalit CL since it is SQL optimizations.",
+      "revId": "a31fd79c9d1bf30054756ba0cf18f17cafe43bac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
