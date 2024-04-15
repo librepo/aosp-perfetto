@@ -22,6 +22,30 @@
       },
       "revId": "9970ee302bc385f1f97400848bef0b484837eab1",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa9a3965_e745eb32",
+        "filename": "src/trace_redaction/trace_redactor.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-15T21:43:24Z",
+      "side": 1,
+      "message": "You are right, thank you for catching that.",
+      "parentUuid": "413bb3bb_81c6c6ed",
+      "range": {
+        "startLine": 75,
+        "startChar": 21,
+        "endLine": 93,
+        "endChar": 3
+      },
+      "revId": "9970ee302bc385f1f97400848bef0b484837eab1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
