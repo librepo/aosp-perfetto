@@ -58,6 +58,7 @@ export class NotesPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly height = 20;
 
   hoveredX: null | number = null;
 
@@ -80,7 +81,7 @@ export class NotesPanel implements Panel {
           this.hoveredX = currentTargetOffset(e).x - TRACK_SHELL_WIDTH;
           raf.scheduleRedraw();
         },
-        onmouseenter: (e: MouseEvent) => {
+        mouseenter: (e: MouseEvent) => {
           this.hoveredX = currentTargetOffset(e).x - TRACK_SHELL_WIDTH;
           raf.scheduleRedraw();
         },
