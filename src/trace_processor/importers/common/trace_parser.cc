@@ -19,12 +19,13 @@
 #include "perfetto/trace_processor/trace_blob_view.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/perf/record.h"
 #include "src/trace_processor/importers/systrace/systrace_line.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-void TraceParser::ParseTraceBlobView(int64_t, TraceBlobView) {
+void TraceParser::ParsePerfRecord(int64_t, perf_importer::Record) {
   PERFETTO_FATAL("Wrong parser type");
 }
 void TraceParser::ParseTracePacket(int64_t, TracePacketData) {
