@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "979f9dba_f9294633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-15T18:07:03Z",
+      "side": 1,
+      "message": "I\u0027m going to defer to Primiano/Daniele on this, I don\u0027t feel like I know enough about our Windows integration to make a judgement on this either way.",
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
