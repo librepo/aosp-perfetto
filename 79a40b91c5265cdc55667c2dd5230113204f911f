@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d0b784f_f34ba775",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1716432
+      },
+      "writtenOn": "2024-04-15T08:35:23Z",
+      "side": 1,
+      "message": "Unrelated PerfettoApiTest/PerfettoApiTest.LegacyTraceEventsAndClockSnapshots/System test flake.",
+      "revId": "79a40b91c5265cdc55667c2dd5230113204f911f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
