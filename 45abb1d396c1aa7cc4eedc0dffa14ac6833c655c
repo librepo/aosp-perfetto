@@ -256,6 +256,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "db2fe954_ec91c643",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T13:31:17Z",
+      "side": 1,
+      "message": "Please use circular queue, not deque - it is generating significant amounts of binary code",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "431f8797_b289572f",
+        "filename": "src/trace_processor/importers/perf/perf_file_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T13:31:17Z",
+      "side": 1,
+      "message": "Why does this wrapper exist? Are there any other usecases of ChunkedTraceBlobView?",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "828fe669_e4806d45",
         "filename": "src/trace_processor/importers/perf/perf_file_buffer.h",
         "patchSetId": 6
