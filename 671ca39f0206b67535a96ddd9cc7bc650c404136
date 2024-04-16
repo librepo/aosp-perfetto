@@ -16,6 +16,69 @@
       "message": "I\u0027m going to defer to Primiano/Daniele on this, I don\u0027t feel like I know enough about our Windows integration to make a judgement on this either way.",
       "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e55b2d87_791e296e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-16T00:28:43Z",
+      "side": 1,
+      "message": "Some comments. also the bazel bot doesn\u0027t seem to like this much  (see CI results)",
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fe7e808_14f83b60",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-16T00:28:43Z",
+      "side": 1,
+      "message": "rather than copy-paste-ing can we do something like:\n\n```\ngn_args_base \u003d {\n  \u0027host_os\u0027: \u0027\"linux\"\u0027,\n  \u0027is_debug\u0027: \u0027false\u0027,\n  ...\n}\n\ngn_args \u003d \u0027 \u0027.join((map(lambda x:\u0027\u003d\u0027.join(x), gn_args_base.items())))\n\ngn_args_win \u003d gn_args_base.copy()\ngn_args_win.update({\n  \u0027host_cpu\u0027: \u0027\"x86\"\u0027,\n   ...\n});\n```",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4556aaf3_3250441c",
+        "filename": "tools/gen_bazel",
+        "patchSetId": 8
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-16T00:28:43Z",
+      "side": 1,
+      "message": "isn\u0027t it more readable to keep win_srcs here and compute the non-win as a list-intersection at rendering time below?",
+      "range": {
+        "startLine": 362,
+        "startChar": 9,
+        "endLine": 362,
+        "endChar": 21
+      },
+      "revId": "671ca39f0206b67535a96ddd9cc7bc650c404136",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
