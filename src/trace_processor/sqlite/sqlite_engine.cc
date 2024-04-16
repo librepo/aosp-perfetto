@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/sqlite/sqlite_engine.h"
 
+#include <sqlite3.h>
 #include <cstdint>
 #include <optional>
 #include <string>
@@ -47,7 +48,10 @@ void EnsureSqliteInitialized() {
   // sqlite3_initialize isn't actually thread-safe in standalone builds because
   // we build with SQLITE_THREADSAFE=0. Ensure it's only called from a single
   // thread.
-  static bool init_once = [] { return sqlite3_initialize() == SQLITE_OK; }();
+  static bool init_once = [] {
+    PERFETTO_CHECK(sqlite3_config(SQLITE_CONFIG_MEMSTATUS, 0) == SQLITE_OK);
+    return sqlite3_initialize() == SQLITE_OK;
+  }();
   PERFETTO_CHECK(init_once);
 }
 
