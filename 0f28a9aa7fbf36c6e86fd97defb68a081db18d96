@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c52c877_a496afb4",
+        "filename": "src/trace_processor/importers/perf/features_tracker.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:49:35Z",
+      "side": 1,
+      "message": "here and others: combine",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "0f28a9aa7fbf36c6e86fd97defb68a081db18d96",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
