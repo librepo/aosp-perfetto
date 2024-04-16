@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e63ab00_5855da60",
+        "filename": "src/trace_processor/importers/perf/mmap_record.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:48:40Z",
+      "side": 1,
+      "message": "here and others: combine",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "cad75507a9d66abadad029d41d53b0c73c3bb2b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
