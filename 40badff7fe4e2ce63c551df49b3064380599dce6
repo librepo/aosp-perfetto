@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6948eeab_9222d77b",
+        "filename": "src/trace_processor/importers/perf/attrs_section_reader.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:48:14Z",
+      "side": 1,
+      "message": "combine",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "40badff7fe4e2ce63c551df49b3064380599dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35409438_c1ef895d",
+        "filename": "src/trace_processor/importers/perf/attrs_section_reader.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:48:14Z",
+      "side": 1,
+      "message": "Combine",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 25
+      },
+      "revId": "40badff7fe4e2ce63c551df49b3064380599dce6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
