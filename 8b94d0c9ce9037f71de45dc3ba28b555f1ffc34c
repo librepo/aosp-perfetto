@@ -122,6 +122,30 @@
       },
       "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a668f1a_146f11bb",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-16T18:42:58Z",
+      "side": 1,
+      "message": "I got it confused you are right and as Ryan mentioned it is redundant. Removing this line and using the `ts` passed directly.",
+      "parentUuid": "83fd519d_e9076941",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 80
+      },
+      "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
