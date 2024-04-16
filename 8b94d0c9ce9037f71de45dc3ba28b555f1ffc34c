@@ -98,6 +98,30 @@
       },
       "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83fd519d_e9076941",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-04-16T18:07:16Z",
+      "side": 1,
+      "message": "ts is obtained in the tokenizer (which is eventually needed by the trace_sorter). Essentially the same thing as decoder.has_timestamp(), but I think we should only use one. I don\u0027t really have an opinion on which to use, but ftrace seems to be using ts passed from the trace_sorter.",
+      "parentUuid": "5f883573_2eee1641",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 80
+      },
+      "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
