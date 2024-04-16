@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ccced3ed_0de6437e",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907211d4_7b9da630",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "Can you create a constant of 8 and use it where needed? For readability",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c80165f4_0e445ffd",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "Can you please export this into inlined function (anonymous namespace) and add a comment explaining what it does (taking sample_type and all of PERF_SAMPLE_{type})",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56d6b413_0c6bad12",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "size_t?",
+      "range": {
+        "startLine": 62,
+        "startChar": 23,
+        "endLine": 62,
+        "endChar": 31
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c12f6407_877200e1",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "size_t?",
+      "range": {
+        "startLine": 78,
+        "startChar": 23,
+        "endLine": 78,
+        "endChar": 31
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "857ed109_59afe9cb",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "namespace perfetto::trace_processor_perf_importer, here and below",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 25
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c75eb3e0_88949fe8",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "Can you please why we check attr_.freq?",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 79
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e7b2b35_f637b564",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "PERF_RECORD_SAMPLE?",
+      "range": {
+        "startLine": 55,
+        "startChar": 26,
+        "endLine": 55,
+        "endChar": 37
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b923542f_db3eb6fd",
+        "filename": "src/trace_processor/importers/perf/perf_event_attr.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-16T12:58:31Z",
+      "side": 1,
+      "message": "Can you add a comment to explain why those functions exist?",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 77
+      },
+      "revId": "84a15e19f8d799cc4b02f3ab21579e5b73fff1f2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
