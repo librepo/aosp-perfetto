@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5b20e91_a604bcfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T17:59:21Z",
+      "side": 1,
+      "message": "\u003e Here\u0027s the trace:\n\nI\u0027ll double check performance on this trace, and will try to minimize any negative impact to performance loading that trace.\n\n\u003e Do you have a trace you could share that demonstrates improved performance?\n\nI can\u0027t share the trace i referenced in the commit message, but this should be reproducible with any trace that has multiple large \"rate\" type counter tracks. (eg. power rails). Also of note i also tested on M1 pro.\n\nlet me see if i can create a synthetic trace to share. I asked a question on discord on how to do this, but if you have any pointers, that would be appreciated.",
+      "parentUuid": "0c64726c_dd36c68f",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "101eeebf_c787e931",
         "filename": "ui/src/frontend/base_counter_track.ts",
         "patchSetId": 1
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4348cb04_166ccb98",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T17:59:21Z",
+      "side": 1,
+      "message": "Yes this is correct, removing this should improve query perf.\n\nI only tested initially with \"rate\" type tracks where there was a major perf improvement even if this was still left in. It is possible this may have a larger impact \"value\" or \"delta\" type tracks more, that could cause an overall regression here, so while i was going to potentially optimize this further in a later CL, perhaps it makes sense to do here instead to mitigate any regressions to non-rate tracks.",
+      "parentUuid": "101eeebf_c787e931",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51f5182e_86b0f0bc",
         "filename": "ui/src/frontend/base_counter_track.ts",
         "patchSetId": 1
@@ -48,6 +84,30 @@
       "writtenOn": "2024-04-16T10:06:14Z",
       "side": 1,
       "message": "Nit: const",
+      "range": {
+        "startLine": 861,
+        "startChar": 8,
+        "endLine": 861,
+        "endChar": 17
+      },
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b972056_aa25a868",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T17:59:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "51f5182e_86b0f0bc",
       "range": {
         "startLine": 861,
         "startChar": 8,
@@ -81,6 +141,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9d5530b_41ad46fb",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T17:59:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5097991e_c1eef27a",
+      "range": {
+        "startLine": 863,
+        "startChar": 8,
+        "endLine": 863,
+        "endChar": 14
+      },
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "537dbdc8_4e62b1f5",
@@ -94,6 +178,24 @@
       "writtenOn": "2024-04-16T10:06:14Z",
       "side": 1,
       "message": "Formatting: Please run `ui/prettier-all`.",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51fdc48_c77eddb9",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T17:59:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "537dbdc8_4e62b1f5",
       "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
