@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04e55cae_175783de",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d212bca_24b815ba",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 3
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10a3d2f7_e787a116",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-16T12:35:37Z",
       "side": 1,
       "message": "Is it crucial here? It\u0027s very costly",
+      "range": {
+        "startLine": 88,
+        "startChar": 4,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9068efff_666ab1ba",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Not really needed, it is more of a \"comment\" to the reader. Otherwise you might wonder why we do not check this in the loop condition. This basically tells you becasue we expect it to never be end.\n\nIt is a DCHECK, so if costly it would only be so in debug builds. But I am catually not convinced that this is that costly, is it?",
+      "parentUuid": "10a3d2f7_e787a116",
       "range": {
         "startLine": 88,
         "startChar": 4,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb36b950_46f44122",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a7cfb90_1e8eb4b2",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a433b84_a39e0b10",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-04-16T12:35:37Z",
       "side": 1,
       "message": "Can you also explain why does it have to exist?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a060c489_fe289b3c",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a433b84_a39e0b10",
       "range": {
         "startLine": 30,
         "startChar": 0,
@@ -118,6 +214,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6a4d514_f15aecf4",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "TraceBlobViewQueue\nTraceBlobViewSpan\nTraceBlobViewBuffer\n\nDo you have any preference?",
+      "parentUuid": "ef9e47b3_ea4b69b2",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38addf58_8f749752",
         "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
         "patchSetId": 6
@@ -129,6 +249,30 @@
       "writtenOn": "2024-04-16T12:35:37Z",
       "side": 1,
       "message": "Why do we have those two getters? TraceBlobView does it, but it\u0027s a legacy code and there is no reason to propagate it further.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 51,
+        "endChar": 43
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e5cd9ed_b8378c47",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "I just kept what was there. Removed size as it might mislead you to think it returns the number of chunks.\n\nRemoved empty for the same reason.",
+      "parentUuid": "38addf58_8f749752",
       "range": {
         "startLine": 49,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce98347c_6f5f41db",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1378dd42_13db0208",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 31
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c259a93_53fda7f1",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-04-16T12:35:37Z",
       "side": 1,
       "message": "NIT: offset",
+      "range": {
+        "startLine": 66,
+        "startChar": 36,
+        "endLine": 66,
+        "endChar": 39
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eba4cb2a_1b8b1cea",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c259a93_53fda7f1",
       "range": {
         "startLine": 66,
         "startChar": 36,
@@ -210,6 +402,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "01ee7b26_6fa0187b",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "It is not really the front. \n\nWDYT of FirstSliceAtOffset?",
+      "parentUuid": "b622431d_fd0e285f",
+      "range": {
+        "startLine": 69,
+        "startChar": 9,
+        "endLine": 69,
+        "endChar": 19
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1dc97662_ea548357",
         "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
         "patchSetId": 6
@@ -221,6 +437,30 @@
       "writtenOn": "2024-04-16T12:35:37Z",
       "side": 1,
       "message": "NIT: It",
+      "range": {
+        "startLine": 74,
+        "startChar": 58,
+        "endLine": 74,
+        "endChar": 60
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6993f00_3dce468b",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1dc97662_ea548357",
       "range": {
         "startLine": 74,
         "startChar": 58,
@@ -254,6 +494,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adea4dd1_c1961d16",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78cc1999_554e4288",
+      "range": {
+        "startLine": 76,
+        "startChar": 13,
+        "endLine": 76,
+        "endChar": 23
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "db2fe954_ec91c643",
@@ -267,6 +531,30 @@
       "writtenOn": "2024-04-16T13:31:17Z",
       "side": 1,
       "message": "Please use circular queue, not deque - it is generating significant amounts of binary code",
+      "range": {
+        "startLine": 83,
+        "startChar": 7,
+        "endLine": 83,
+        "endChar": 12
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ec79b4_6e7c5568",
+        "filename": "src/trace_processor/importers/perf/chunked_trace_blob_view.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db2fe954_ec91c643",
       "range": {
         "startLine": 83,
         "startChar": 7,
@@ -300,6 +588,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f06947b9_e886d9df",
+        "filename": "src/trace_processor/importers/perf/perf_file_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "There are no other uses, but I could see this being moved to a more common location and reused. \n\nBut the main reason I split this is because the classes deal with different concepts and to keep the code simple.\n\nChunkedTraceBlobView already deals with offsets and merging them would mean we need to deal with another one, making it hard to keep them apart.",
+      "parentUuid": "431f8797_b289572f",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "828fe669_e4806d45",
@@ -313,6 +625,30 @@
       "writtenOn": "2024-04-16T12:35:37Z",
       "side": 1,
       "message": "Maybe PushBack to make it consistent? Feel free to ignore",
+      "range": {
+        "startLine": 45,
+        "startChar": 7,
+        "endLine": 45,
+        "endChar": 13
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c65caf4f_52f7be22",
+        "filename": "src/trace_processor/importers/perf/perf_file_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Don\u0027t have a preference. I feel Append is more suited for buffers but PushBack goes better with PopFrontBytes, so changed.",
+      "parentUuid": "828fe669_e4806d45",
       "range": {
         "startLine": 45,
         "startChar": 7,
@@ -346,6 +682,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "979ab0f8_2cec2b31",
+        "filename": "src/trace_processor/importers/perf/perf_file_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3d14b72_c4cfada6",
+      "range": {
+        "startLine": 54,
+        "startChar": 2,
+        "endLine": 54,
+        "endChar": 4
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af0d649d_bb17b03e",
@@ -359,6 +719,30 @@
       "writtenOn": "2024-04-16T12:35:37Z",
       "side": 1,
       "message": "As in ChunkedTraceBlobView comment about symmetry.",
+      "range": {
+        "startLine": 62,
+        "startChar": 7,
+        "endLine": 62,
+        "endChar": 15
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aefd1c35_d6e69ca2",
+        "filename": "src/trace_processor/importers/perf/perf_file_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-16T14:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af0d649d_bb17b03e",
       "range": {
         "startLine": 62,
         "startChar": 7,
