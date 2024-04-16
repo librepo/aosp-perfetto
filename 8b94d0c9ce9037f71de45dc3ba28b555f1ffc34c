@@ -35,6 +35,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f172d6_0fa947ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-16T18:01:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e167011f_44aa01a9",
+      "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccef7a7a_cf7fd3f8",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-04-16T14:26:54Z",
       "side": 1,
       "message": "I don\u0027t understand this part, and it\u0027s either redundant or a problem. The packets flow in the following order: tokenizer -\u003e sorter -\u003e parser.\n\nHere you\u0027re already given the in-sorted-order timestamp as an argument `ts`, so you must use that timestamp. If you\u0027re trying to override it, that means something is wrong?",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 80
+      },
+      "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f883573_2eee1641",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-16T18:01:10Z",
+      "side": 1,
+      "message": "Here the `ts` that we pass from the sorter is the timestamp for the whole packet yet the events inside may have different timestamps. I think we can simply get that timestamp from the EtwTraceEvent and not pass the timestamp to the parser WDYT?",
+      "parentUuid": "ccef7a7a_cf7fd3f8",
       "range": {
         "startLine": 46,
         "startChar": 1,
