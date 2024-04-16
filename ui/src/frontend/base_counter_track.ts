@@ -830,6 +830,7 @@ export abstract class BaseCounterTrack implements Track {
       WITH data AS (
         SELECT
           ts,
+          (lead(ts, 1, 100) over (order by ts) - ts) as dur,
           ${valueExpr} as value,
           ${displayValueExpr} as displayValue
         FROM (${this.getSqlSource()})
@@ -838,44 +839,6 @@ export abstract class BaseCounterTrack implements Track {
   }
 
   private async maybeRequestData(rawCountersKey: CacheKey) {
-    let limits = this.limits;
-    if (limits === undefined) {
-      const maxDurQuery = await this.engine.query(`
-        ${this.getSqlPreamble()}
-        SELECT
-          max(dur) as maxDur
-        FROM (
-          SELECT
-            lead(ts, 1, ts) over (order by ts) - ts as dur
-          FROM data
-        )
-      `);
-      const maxDurRow = maxDurQuery.firstRow({
-        maxDur: LONG,
-      });
-      const maxDurNs = maxDurRow.maxDur;
-
-      const displayValueQuery = await this.engine.query(`
-        ${this.getSqlPreamble()}
-        SELECT
-          max(displayValue) as maxDisplayValue,
-          min(displayValue) as minDisplayValue
-        FROM data
-      `);
-      const displayValueRow = displayValueQuery.firstRow({
-        minDisplayValue: NUM,
-        maxDisplayValue: NUM,
-      });
-
-      const minDisplayValue = displayValueRow.minDisplayValue;
-      const maxDisplayValue = displayValueRow.maxDisplayValue;
-      limits = this.limits = {
-        minDisplayValue,
-        maxDisplayValue,
-        maxDurNs,
-      };
-    }
-
     if (rawCountersKey.isCoveredBy(this.countersKey)) {
       return; // We have the data already, no need to re-query.
     }
@@ -895,10 +858,34 @@ export abstract class BaseCounterTrack implements Track {
     }
 
     const bucketNs = countersKey.bucketSize;
+    let preambles = [this.getSqlPreamble()];
+
+    let limits = this.limits;
+    let limitMaxDurExpr = '';
+    let limitMinDisplayValueExpr = '';
+    let limitMaxDisplayValueExpr = '';
+    if (limits === undefined) {
+      limitMaxDurExpr = '(select maxDurNs from limits)';
+      limitMinDisplayValueExpr = '(select minDisplayValue from limits)';
+      limitMaxDisplayValueExpr = '(select maxDisplayValue from limits)';
+      preambles.push(`
+        limits AS (
+          SELECT
+            max(dur) AS maxDurNs,
+            min(displayValue) as minDisplayValue,
+            max(displayValue) as maxDisplayValue
+          FROM data
+        )`
+      );
+    } else {
+      limitMaxDurExpr = `${limits.maxDurNs}`;
+      limitMinDisplayValueExpr = `${limits.minDisplayValue}`;
+      limitMaxDisplayValueExpr = `${limits.maxDisplayValue}`;
+    }
 
     const constraint = constraintsToQuerySuffix({
       filters: [
-        `ts >= ${countersKey.start} - ${limits.maxDurNs}`,
+        `ts >= ${countersKey.start} - ${limitMaxDurExpr}`,
         `ts <= ${countersKey.end}`,
         `value is not null`,
       ],
@@ -907,14 +894,17 @@ export abstract class BaseCounterTrack implements Track {
     });
 
     const queryRes = await this.engine.query(`
-      ${this.getSqlPreamble()}
+      ${preambles.join(',')}
       SELECT
         (ts + ${bucketNs / 2n}) / ${bucketNs} * ${bucketNs} as tsq,
         count(value) as count,
         avg(value) as avgValue,
         min(displayValue) as minDisplayValue,
         max(displayValue) as maxDisplayValue,
-        value_at_max_ts(ts, displayValue) as lastDisplayValue
+        value_at_max_ts(ts, displayValue) as lastDisplayValue,
+        ${limitMaxDurExpr} as limitMaxDurNs,
+        ${limitMinDisplayValueExpr} as limitMinDisplayValue,
+        ${limitMaxDisplayValueExpr} as limitMaxDisplayValue
       FROM data
       ${constraint}
     `);
@@ -926,6 +916,9 @@ export abstract class BaseCounterTrack implements Track {
       minDisplayValue: NUM,
       maxDisplayValue: NUM,
       lastDisplayValue: NUM,
+      limitMaxDurNs: LONG,
+      limitMinDisplayValue: NUM,
+      limitMaxDisplayValue: NUM,
     });
 
     const numRows = queryRes.numRows();
@@ -941,6 +934,9 @@ export abstract class BaseCounterTrack implements Track {
 
     let min = 0;
     let max = 0;
+    let limitMaxDurNs = 0n;
+    let limitMinDisplayValue = 0;
+    let limitMaxDisplayValue = 0;
     for (let row = 0; it.valid(); it.next(), row++) {
       const ts = Time.fromRaw(it.tsq);
       data.timestamps[row] = ts;
@@ -951,6 +947,9 @@ export abstract class BaseCounterTrack implements Track {
       data.lastDisplayValues[row] = it.lastDisplayValue;
       min = Math.min(min, it.minDisplayValue);
       max = Math.max(max, it.maxDisplayValue);
+      limitMaxDurNs = it.limitMaxDurNs;
+      limitMinDisplayValue = it.limitMinDisplayValue;
+      limitMaxDisplayValue = it.limitMaxDisplayValue;
     }
 
     data.displayValueRange = [min, max];
@@ -958,6 +957,12 @@ export abstract class BaseCounterTrack implements Track {
     this.cache.insert(countersKey, data);
     this.countersKey = countersKey;
     this.counters = data;
+
+    this.limits = {
+      minDisplayValue: limitMinDisplayValue,
+      maxDisplayValue: limitMaxDisplayValue,
+      maxDurNs: limitMaxDurNs,
+    };
 
     raf.scheduleRedraw();
   }
