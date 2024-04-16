@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6acc9a0d_dc1cec58",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T21:21:23Z",
+      "side": 1,
+      "message": "I think i\u0027ve managed to bring down the time for subsequent loads to a very similar time before vs after\n\nWith your trace, the \"after\" time is still a little slower than the \"before\" time, but i have been unable to determine why. Let me know if you have ideas. We could minimize the impact here by having separate code paths for rate-based tracks vs standard counter tracks like in your trace, but this comes with the downside of extra code.",
+      "parentUuid": "e803010a_a822bcef",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "101eeebf_c787e931",
         "filename": "ui/src/frontend/base_counter_track.ts",
         "patchSetId": 1
@@ -85,6 +103,24 @@
       "side": 1,
       "message": "Yes this is correct, removing this should improve query perf.\n\nI only tested initially with \"rate\" type tracks where there was a major perf improvement even if this was still left in. It is possible this may have a larger impact \"value\" or \"delta\" type tracks more, that could cause an overall regression here, so while i was going to potentially optimize this further in a later CL, perhaps it makes sense to do here instead to mitigate any regressions to non-rate tracks.",
       "parentUuid": "101eeebf_c787e931",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "92bc30d5_1ea8619c",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T21:21:23Z",
+      "side": 1,
+      "message": "updated to remove this from the query on subsequent loads, which should improve performance in that case.",
+      "parentUuid": "4348cb04_166ccb98",
       "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
