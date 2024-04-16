@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e803010a_a822bcef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-16T18:05:08Z",
+      "side": 1,
+      "message": "\u003e let me see if i can create a synthetic trace to share.\n\nI managed to create a synthetic trace, but could not find a good way to share it.\n\ni created https://github.com/google/perfetto/issues/767 and uploaded the trace there.",
+      "parentUuid": "d5b20e91_a604bcfe",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "101eeebf_c787e931",
         "filename": "ui/src/frontend/base_counter_track.ts",
         "patchSetId": 1
