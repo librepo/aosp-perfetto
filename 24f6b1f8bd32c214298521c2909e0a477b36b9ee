@@ -16,6 +16,24 @@
       "message": "I see the presubmit-verified is failing with -1. Should I do something to correct this?",
       "revId": "24f6b1f8bd32c214298521c2909e0a477b36b9ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a155394_1d4a5e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-16T13:58:59Z",
+      "side": 1,
+      "message": "This is a flake, you can safely ignore.",
+      "parentUuid": "b6ec197e_16a8a954",
+      "revId": "24f6b1f8bd32c214298521c2909e0a477b36b9ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
