@@ -146,6 +146,30 @@
       },
       "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c61ea32_e5eb2f15",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-16T19:01:30Z",
+      "side": 1,
+      "message": "Right, some background on why it\u0027s this way for ftrace parsing: bundles are per-cpu, a globally sorted order might have pieces of separate bundles interleaved. Which is why a bundle of events is broken apart into individually timestamped events, and those are sorted.",
+      "parentUuid": "83fd519d_e9076941",
+      "range": {
+        "startLine": 46,
+        "startChar": 1,
+        "endLine": 46,
+        "endChar": 80
+      },
+      "revId": "8b94d0c9ce9037f71de45dc3ba28b555f1ffc34c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
