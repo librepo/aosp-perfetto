@@ -52,6 +52,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "648e6106_3540501d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-16T13:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5f80f3e_00deffab",
+      "revId": "c7ceb5b962ea36914704100e692fa54012bd9464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e39a313_13c3844f",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-04-11T11:18:43Z",
       "side": 1,
       "message": "The args don\u0027t quite look right given the signature (2nd should be a utid of the woken thread):\n```\n  void PushWakingEvent(int64_t event_ts,\n                       UniqueTid utid,\n                       UniqueTid waker_utid,\n                       std::optional\u003cuint16_t\u003e common_flags \u003d std::nullopt);\n```",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 68,
+        "endChar": 39
+      },
+      "revId": "c7ceb5b962ea36914704100e692fa54012bd9464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13bd8b8e_8aeef799",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-16T13:58:01Z",
+      "side": 1,
+      "message": "Thanks,\nDone",
+      "parentUuid": "8e39a313_13c3844f",
       "range": {
         "startLine": 68,
         "startChar": 6,
@@ -98,6 +140,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59e8e1de_70204231",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-16T13:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a3216dc_0a471d40",
+      "range": {
+        "startLine": 79,
+        "startChar": 15,
+        "endLine": 79,
+        "endChar": 27
+      },
+      "revId": "c7ceb5b962ea36914704100e692fa54012bd9464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59884aeb_8efad5ad",
@@ -111,6 +177,30 @@
       "writtenOn": "2024-04-11T11:18:43Z",
       "side": 1,
       "message": "the comment is obsolete",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 79
+      },
+      "revId": "c7ceb5b962ea36914704100e692fa54012bd9464",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc546251_1b2c3066",
+        "filename": "src/trace_processor/importers/etw/etw_parser.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-16T13:58:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59884aeb_8efad5ad",
       "range": {
         "startLine": 104,
         "startChar": 0,
