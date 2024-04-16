@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c64726c_dd36c68f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-16T10:06:14Z",
+      "side": 1,
+      "message": "I\u0027m afraid I\u0027m not seeing the same performance improvements as you\u0027re seeing in testing.\n\nI\u0027m actually getting slower initial loads and significantly slower subsequent loads, after the initial limits have loaded.\n\nI\u0027m not sure I can explain the slower initial loads, but the slower subsequent loads seems to make sense as we include a lot more in the query.\n\nI\u0027m testing using a synthetic trace with a counter containing 10M events - testing on an M1 Pro in Chrome.\n\nHere\u0027s the trace:\nhttps://ui.perfetto.dev/#!/?s\u003ddf4abb7164a3bf1469fb0cb5f5e4964357be8edb307dfb8b8ebbae6274528a08\n\nBefore\nInitial: ~12s\nSubsequent: ~4s\n\nAfter\nInitial: ~13s\nSubsequent: ~11s\n\nDo you have a trace you could share that demonstrates improved performance?",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "101eeebf_c787e931",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-16T10:06:14Z",
+      "side": 1,
+      "message": "This is only required the first time to calculate the limits, right? Have you tested the performance impact on subsequent loads?",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51f5182e_86b0f0bc",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 861,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-16T10:06:14Z",
+      "side": 1,
+      "message": "Nit: const",
+      "range": {
+        "startLine": 861,
+        "startChar": 8,
+        "endLine": 861,
+        "endChar": 17
+      },
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5097991e_c1eef27a",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 863,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-16T10:06:14Z",
+      "side": 1,
+      "message": "Nit: const",
+      "range": {
+        "startLine": 863,
+        "startChar": 8,
+        "endLine": 863,
+        "endChar": 14
+      },
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "537dbdc8_4e62b1f5",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 878,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-16T10:06:14Z",
+      "side": 1,
+      "message": "Formatting: Please run `ui/prettier-all`.",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
