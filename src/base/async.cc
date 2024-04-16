@@ -1,0 +1,125 @@
+/*
+ * Copyright (C) 2023 The Android Open Source Project
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+#include "perfetto/ext/base/async.h"
+
+namespace perfetto::base {
+
+AsyncTask_ControlBlock::~AsyncTask_ControlBlock() {
+  result_.reset();
+#if PERFETTO_DCHECK_IS_ON()
+  std::lock_guard<std::mutex> lock_(mutex_);
+  PERFETTO_DCHECK(state_ == kDetached || state_ == kTerminated);
+  PERFETTO_DCHECK(!task_);
+#endif
+}
+
+void AsyncTask_ControlBlock::Attach(std::unique_ptr<AsyncTaskBase> task,
+                                    TaskRunner* task_runner) {
+  PERFETTO_DCHECK(task && task_runner);
+  PERFETTO_DCHECK(!task_ && !task_runner_);
+  PERFETTO_DCHECK(task_runner->RunsTasksOnCurrentThread());
+
+  std::lock_guard<std::mutex> lock_(mutex_);
+  task_runner_ = task_runner;
+  task_ = std::move(task);
+  state_ = kAttached;
+  // If messages were queued up before the Attach call, deliver them now.
+  while (!task_queue_detached_.empty()) {
+    task_runner_->PostTask(std::move(task_queue_detached_.front()));
+    task_queue_detached_.pop_front();
+  }
+}
+
+// Can be called from any thread.
+void AsyncTask_ControlBlock::RegisterContinuation(
+    std::function<void(AsyncMessageBase*)> continuation) {
+  std::unique_lock<std::mutex> lock(mutex_);
+  // We can register at most one continuation. Doing otherwise requires the
+  // result to be a copy-able type, which is inconvenient for the caller.
+  PERFETTO_DCHECK(continuation_ == nullptr);
+  continuation_ = std::move(continuation);
+  MaybeDispatchResult(std::move(lock));
+}
+
+void AsyncTask_ControlBlock::Terminate(
+    std::shared_ptr<AsyncMessageBase> result) {
+  PERFETTO_DCHECK(task_runner_->RunsTasksOnCurrentThread());
+  PERFETTO_DCHECK(result && !result_);
+  std::unique_lock<std::mutex> lock(mutex_);
+  result_ = std::move(result);
+  state_ = kTerminated;
+  AsyncTaskBase* async_task = task_.release();
+  task_runner_->PostTask([async_task] {
+    // The dtor of asynctask will deref the control block. If there are no
+    // outstanding AsyncHandle<> around, that will in turn cause the
+    // destruction of the control block. Otherwise it will be destroyed when
+    // the last AsyncHandle goes away.
+    delete async_task;
+  });
+  MaybeDispatchResult(std::move(lock));
+}
+
+// `f` is guaranteed to run only when the ControlBlock is attached to a
+// valid AsyncTask. However, the passed `f` needs to check that the task has
+// not terminated in the meanwhile.
+// Can be called from any thread.
+void AsyncTask_ControlBlock::EnqueueTask(std::function<void()> f) {
+  std::lock_guard<std::mutex> lock_(mutex_);
+  switch (state_) {
+    case kDetached:
+      task_queue_detached_.emplace_back(std::move(f));
+      break;
+    case kAttached:
+      task_runner_->PostTask(std::move(f));
+      break;
+    case kTerminated:
+      // Drop the message silently if terminated.
+      break;
+  }
+}
+
+// The caller must hold `mutex_'.
+// Can be called from any thread:
+// - From our `task_runner_` when this is invoked by Terminate() and a
+//   continuation was previously registered.
+// - From a random thread that calls Then() after the task is terminated.
+void AsyncTask_ControlBlock::MaybeDispatchResult(std::unique_lock<std::mutex>) {
+  if (!result_ || !continuation_)
+    return;
+  task_runner_->PostTask(
+      [continuation = std::move(continuation_), result = std::move(result_)] {
+        continuation(result.get());
+      });
+  continuation_ = nullptr;
+}
+
+AsyncTaskBase::AsyncTaskBase() = default;
+
+AsyncTaskBase::~AsyncTaskBase() {
+  // ControlBlock must be destroyed always after the AsyncTask. If this check
+  // fails, something is going wrong (e.g., the AsyncTask has been deleted by
+  // something else other than a Terminate() call)
+  PERFETTO_DCHECK(control_block_);
+}
+
+TaskRunner* AsyncTaskBase::task_runner() const {
+  return control_block_->task_runner();
+}
+
+AsyncMessageBase::~AsyncMessageBase() = default;
+
+}  // namespace perfetto::base
