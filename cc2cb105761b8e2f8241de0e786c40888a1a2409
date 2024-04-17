@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "cc2cb105761b8e2f8241de0e786c40888a1a2409",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f23ed19_3eb603a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-17T15:39:15Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure how I feel about this change — I have a feeling that it makes the situation worse for the `Graphics.Pipeline`, where the stages might overlap a bit (e.g. a small bit of the previous stage exists after PostTask to the next stage), but overall the relationship is \"happens after\".\n\nI would argue that the problem in the screenshot is with how we emit the trace events for jobs (the flows should connect the source with all the destinations), rather than how we display the data.",
+      "revId": "cc2cb105761b8e2f8241de0e786c40888a1a2409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
