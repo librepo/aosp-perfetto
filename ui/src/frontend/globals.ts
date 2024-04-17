@@ -269,7 +269,6 @@ class Globals {
 
   scrollToTrackKey?: string | number;
   httpRpcState: HttpRpcState = {connected: false};
-  newVersionAvailable = false;
   showPanningHint = false;
 
   // TODO(hjd): Remove once we no longer need to update UUID on redraw.
