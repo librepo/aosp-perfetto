@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e980d17a_980a9ef7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-17T01:24:33Z",
+      "side": 1,
+      "message": "WDYT? I\u0027ll rebaseline the diff tests if you agree with the approach.",
+      "revId": "375ab96c5644e9ea7b34801f55d23a1beca14a55",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
