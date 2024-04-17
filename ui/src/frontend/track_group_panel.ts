@@ -53,6 +53,10 @@ export class TrackGroupPanel implements Panel {
   readonly key: string;
   readonly trackGroupId: string;
 
+  get height() {
+    return Math.max(this.attrs.trackFSM?.track.getHeight() ?? 0, 40);
+  }
+
   constructor(private attrs: Attrs) {
     this.trackGroupId = attrs.trackGroupId;
     this.key = attrs.key;
