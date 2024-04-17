@@ -16,6 +16,24 @@
       "message": "Hmm, UI difftest failure is surprising to me. I wouldn\u0027t have expected \u0027x\u0027 to be a thing in any of our test traces. Maybe I\u0027m again under-estimating the age of older android kernels. I\u0027ll investigate later today.",
       "revId": "9fb9c37b3b946af713ccfc2bece5dfedb6a0940c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f49b089_aa3334b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-17T00:56:58Z",
+      "side": 1,
+      "message": "PTAL, removed the UI change.",
+      "parentUuid": "85db8c3e_4be09960",
+      "revId": "9fb9c37b3b946af713ccfc2bece5dfedb6a0940c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
