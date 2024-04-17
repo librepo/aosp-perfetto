@@ -70,6 +70,24 @@
       "parentUuid": "abf36980_6da7407f",
       "revId": "24f6b1f8bd32c214298521c2909e0a477b36b9ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2691d0b6_90d9468f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-17T06:41:20Z",
+      "side": 1,
+      "message": "Sorry, I thought I discarded the message. I submitted the CL for you.",
+      "parentUuid": "778c8413_892f2f63",
+      "revId": "24f6b1f8bd32c214298521c2909e0a477b36b9ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
