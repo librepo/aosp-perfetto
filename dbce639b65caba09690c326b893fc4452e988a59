@@ -1,0 +1,291 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18a388ba_fdab8c43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "Thanks for fixing the style. It looks much better. My primary question in this iteration is about the semantics of `TraceSlicesAndThreads`. Looking forward to the discussion. Thanks!",
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d7e7542_9f55d280",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "Move this line after the definition of `ReasonId`.",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 36
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fab4bf9_23791286",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "Please add `REASON_ID_UNSPECIFIED \u003d 0;`.\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/style.md?cl\u003dhead#enums\n```suggestion\n      REASON_ID_UNSPECIFIED \u003d 0;\n      NO_BASELINE_OR_CLOUD_PROFILES \u003d 1;\n```",
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "899e9034_a7b3be54",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "Add \"Can be used to decide severity level.\"\n\n```suggestion\n    // Actual value. Can be used to decide severity level.\n```",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 13
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06316fbd_7ecd0129",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "If `actual_value` is compared with the threshold, should it be \"optional\"?\n```suggestion\n    optional ActualValue actual_value \u003d 4;\n```",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 12
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "113a3f30_3b832341",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "It seems `trace_slices_and_threads` is a subset of the slices or thread states we want the developers to focus on. If that\u0027s true, `actual_value` indicates the severity level of the problem, while `duration_ns` shows the importance of `trace_slices_and_threads` in solving the problem.\n\nFor example, MAIN_THREAD_TIME_SPENT_IN_RUNNABLE\u0027s threshold is 15%. If `launch_dur_ns` is 1,000,000,000, `actual_dur_ns` is 260,000,000. Let\u0027s say `trace_slices_and_threads` contains the longest 5 scheduling events of runnable state. If the sum of the 5, `duration_ns`, is 240,000,000, the developer should obviously focus on the 5. However, if `duration_ns` is 40,000,000 because there are a huge number of tiny runnable scheduling events, there\u0027s little value to focus on these 5.\n\nIs my understanding correct? If so, please update the comment to clarify.",
+      "range": {
+        "startLine": 282,
+        "startChar": 7,
+        "endLine": 282,
+        "endChar": 44
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "053bcf57_062b1334",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 283,
+        "startChar": 19,
+        "endLine": 283,
+        "endChar": 20
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4843a6e_6bff7343",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "repeated? See my comment in `TraceSlicesAndThreads`.",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 12
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e06905d4_d0b19c46",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "Please add THRESHOLD_UNIT \u003d 0;.\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/style.md?cl\u003dhead#enums\n```suggestion\n    enum ThresholdUnit {\n      THRESHOLD_UNIT_UNSPECIFIED \u003d 0;\n```",
+      "range": {
+        "startLine": 298,
+        "startChar": 9,
+        "endLine": 298,
+        "endChar": 22
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fc81513_4e4a3d86",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "Does one instance of `TraceSlicesAndThreads` represent a slice or many? I think it may be easier to make it represent one. If so, there should be no repeated fields in this struture, and there\u0027s no concept of \"max\" and \"min\".\n\nThe two timestamps are probably designed to let the tool and developers focus on a subrange of the timeline, **without having to run SQL queries**. If `TraceSlicesAndThreads` represents many slices, one slice is near the beginning of the trace, and another near the end, this [min-start, max\u003dend] subrange will be almost as long as the entire trace, defeating the purpose of the two timestamps.",
+      "range": {
+        "startLine": 319,
+        "startChar": 10,
+        "endLine": 319,
+        "endChar": 31
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "deaf51e7_63c7753c",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "\"in the trace\" seems unnecessary. It makes me think the timestamps are relative to the start of the trace, which is probably wrong.",
+      "range": {
+        "startLine": 320,
+        "startChar": 31,
+        "endLine": 320,
+        "endChar": 43
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a82ffeaf_932cbc5d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "Change the two `repeated` to `optional`, or even better `oneof`.\n\n```suggestion\n    oneof union {\n      int64 slice_id \u003d 3;\n      int64 thread_utid \u003d 4;\n    }\n```",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 328,
+        "endChar": 12
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f496c3f2_42184359",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-04-17T23:58:58Z",
+      "side": 1,
+      "message": "extra space",
+      "range": {
+        "startLine": 328,
+        "startChar": 19,
+        "endLine": 328,
+        "endChar": 20
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
