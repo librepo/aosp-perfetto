@@ -44,7 +44,7 @@ import {Monitor} from '../../base/monitor';
 import {Button} from '../../widgets/button';
 
 const ROW_H = 20;
-const PAGE_SIZE = 250;
+const PAGE_SIZE = 20;
 
 interface FtraceExplorerAttrs {
   cache: FtraceExplorerCache;
