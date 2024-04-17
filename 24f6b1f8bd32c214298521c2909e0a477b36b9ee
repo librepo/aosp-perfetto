@@ -52,6 +52,24 @@
       "parentUuid": "1a155394_1d4a5e7f",
       "revId": "24f6b1f8bd32c214298521c2909e0a477b36b9ee",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "778c8413_892f2f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-17T06:40:27Z",
+      "side": 1,
+      "message": "You need to submit the CL and it should be soon available in the autopush. To ignore the -1",
+      "parentUuid": "abf36980_6da7407f",
+      "revId": "24f6b1f8bd32c214298521c2909e0a477b36b9ee",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
