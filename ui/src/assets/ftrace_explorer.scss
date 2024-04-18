@@ -1,0 +1,120 @@
+// Copyright (C) 2024 The Android Open Source Project
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+
+@use "sass:math";
+
+.pf-ftrace-explorer {
+  overflow: auto;
+  height: 100%;
+  position: relative; // Position puck relative to this
+
+  .pf-row {
+    width: fit-content;
+    height: 20px;
+    line-height: 20px;
+    background-color: hsl(214, 22%, 100%);
+    white-space: nowrap;
+    font-family: var(--monospace-font);
+
+    &.pf-header {
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .cell {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-right: 8px;
+      display: inline-block;
+
+      .colour {
+        display: inline-block;
+        height: 10px;
+        width: 10px;
+        margin-right: 4px;
+      }
+
+      &:first-child {
+        margin-left: 8px;
+      }
+
+      &:last-child {
+        margin-right: 8px;
+      }
+
+      &:only-child {
+        width: 100%;
+      }
+
+      // ID
+      &:nth-child(1) {
+        width: 5em;
+      }
+
+      // Timestamp
+      &:nth-child(2) {
+        width: 13em;
+      }
+
+      // Name
+      &:nth-child(3) {
+        width: 24em;
+      }
+
+      // CPU
+      &:nth-child(4) {
+        width: 3em;
+      }
+
+      // Process
+      &:nth-child(5) {
+        width: 24em;
+      }
+
+      // Args
+      &:nth-child(6) {
+        width: 200em;
+      }
+    }
+  }
+
+  .pf-slider {
+    // Necessary trig because we have a 45deg stripes
+    $pattern-density: 1px * math.sqrt(2);
+    $pattern-col: #ddd;
+
+    background: repeating-linear-gradient(
+      -45deg,
+      $pattern-col,
+      $pattern-col $pattern-density,
+      white $pattern-density,
+      white $pattern-density * 2
+    );
+
+    .pf-puck {
+      .pf-row {
+        &:nth-child(even) {
+          background-color: hsl(214, 22%, 95%);
+        }
+
+        &:hover {
+          background-color: $table-hover-color;
+        }
+      }
+    }
+  }
+}

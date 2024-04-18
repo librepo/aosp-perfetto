@@ -24,7 +24,7 @@ import {
   PopupMultiSelect,
 } from '../../widgets/multiselect';
 import {PopupPosition} from '../../widgets/popup';
-import {VirtualScrollContainer} from '../../widgets/virtual_scroll_container';
+import {VirtualScrollHelper} from '../../widgets/virtual_scroll_container';
 
 import {globals} from '../../frontend/globals';
 import {Timestamp} from '../../frontend/widgets/timestamp';
@@ -42,9 +42,11 @@ import {raf} from '../../core/raf_scheduler';
 import {AsyncLimiter} from '../../base/async_limiter';
 import {Monitor} from '../../base/monitor';
 import {Button} from '../../widgets/button';
+import {assertExists} from '../../base/logging';
+import {findRef, toHTMLElement} from '../../base/dom_utils';
+import {Trash} from '../../base/disposable';
 
 const ROW_H = 20;
-const PAGE_SIZE = 250;
 
 interface FtraceExplorerAttrs {
   cache: FtraceExplorerCache;
@@ -69,8 +71,8 @@ interface FtracePanelData {
 }
 
 interface Pagination {
-  page: number;
-  pageCount: number;
+  offset: number;
+  count: number;
 }
 
 export interface FtraceExplorerCache {
@@ -105,11 +107,12 @@ async function getFtraceCounters(engine: EngineProxy): Promise<FtraceStat[]> {
 
 export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
   private readonly paginationStore = createStore<Pagination>({
-    page: 0,
-    pageCount: 0,
+    offset: 0,
+    count: 0,
   });
   private readonly monitor: Monitor;
   private readonly queryLimiter = new AsyncLimiter();
+  private readonly trash = new Trash();
 
   // A cache of the data we have most recently loaded from our store
   private data?: FtracePanelData;
@@ -140,49 +143,65 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
       this.queryLimiter.schedule(async () => {
         this.data = await lookupFtraceEvents(
           attrs.engine,
-          this.paginationStore.state.page * PAGE_SIZE,
-          this.paginationStore.state.pageCount * PAGE_SIZE,
+          this.paginationStore.state.offset,
+          this.paginationStore.state.count,
           attrs.filterStore.state,
         );
         raf.scheduleFullRedraw();
       }),
     );
 
+    const height = (this.data?.numEvents ?? 0) * ROW_H;
+    const offset = (this.data?.offset ?? 0) * ROW_H;
+
     return m(
       DetailsShell,
       {
         title: this.renderTitle(),
         buttons: this.renderFilterPanel(attrs),
+        fillParent: true,
       },
       m(
-        VirtualScrollContainer,
-        {
-          onScroll: this.onScroll.bind(this),
-        },
-        m('.ftrace-panel', this.renderRows()),
+        '.pf-ftrace-explorer',
+        {ref: 'CONTAINER'},
+        this.renderHeader(),
+        m(
+          '.pf-slider',
+          {
+            ref: 'SLIDER',
+            style: {height: `${height}px`},
+          },
+          m(
+            '.pf-puck',
+            {style: {transform: `translateY(${offset}px)`}},
+            this.renderRows(),
+          ),
+        ),
       ),
     );
   }
 
-  onScroll(scrollContainer: HTMLElement) {
-    const paginationState = this.paginationStore.state;
-    const prevPage = paginationState.page;
-    const prevPageCount = paginationState.pageCount;
-
-    const visibleRowOffset = Math.floor(scrollContainer.scrollTop / ROW_H);
-    const visibleRowCount = Math.ceil(scrollContainer.clientHeight / ROW_H);
-
-    // Work out which "page" we're on
-    const page = Math.max(0, Math.floor(visibleRowOffset / PAGE_SIZE) - 1);
-    const pageCount = Math.ceil(visibleRowCount / PAGE_SIZE) + 2;
-
-    if (page !== prevPage || pageCount !== prevPageCount) {
+  oncreate({dom}: m.VnodeDOM<FtraceExplorerAttrs>): void {
+    const tall = toHTMLElement(assertExists(findRef(dom, 'SLIDER')));
+    const container = assertExists(findRef(dom, 'CONTAINER'));
+    const scrollHelper = new VirtualScrollHelper(tall, container, {
+      overdrawPx: 600,
+      tolerancePx: 300,
+    });
+    scrollHelper.setRedrawListener((rect) => {
+      const from = Math.floor(rect.top / ROW_H / 2) * 2;
+      const to = Math.ceil(rect.bottom / ROW_H);
       this.paginationStore.edit((draft) => {
-        draft.page = page;
-        draft.pageCount = pageCount;
+        draft.offset = from;
+        draft.count = to - from;
       });
       raf.scheduleFullRedraw();
-    }
+    });
+    this.trash.add(scrollHelper);
+  }
+
+  onremove(_vnode: m.VnodeDOM<FtraceExplorerAttrs>) {
+    this.trash.dispose();
   }
 
   onRowOver(ts: time) {
@@ -243,41 +262,38 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
     });
   }
 
-  // Render all the rows including the first title row
-  private renderRows() {
-    const data = this.data;
-    const rows: m.Children = [];
-
-    rows.push(
-      m(
-        `.row`,
-        m('.cell.row-header', 'Timestamp'),
-        m('.cell.row-header', 'Name'),
-        m('.cell.row-header', 'CPU'),
-        m('.cell.row-header', 'Process'),
-        m('.cell.row-header', 'Args'),
-      ),
+  private renderHeader(): m.Children {
+    return m(
+      `.pf-row.pf-header`,
+      m('.cell', 'ID'),
+      m('.cell', 'Timestamp'),
+      m('.cell', 'Name'),
+      m('.cell', 'CPU'),
+      m('.cell', 'Process'),
+      m('.cell', 'Args'),
     );
+  }
+
+  private renderRows(): m.Children {
+    const data = this.data;
+    const rows: m.ChildArray = [];
 
     if (data) {
-      const {events, offset, numEvents} = data;
+      const {events} = data;
       for (let i = 0; i < events.length; i++) {
-        const {ts, name, cpu, process, args} = events[i];
-
+        const {ts, name, cpu, process, args, id} = events[i];
         const timestamp = m(Timestamp, {ts});
-
-        const rank = i + offset;
-
         const color = colorForFtrace(name).base.cssString;
 
         rows.push(
           m(
-            `.row`,
+            `.pf-row`,
             {
-              style: {top: `${(rank + 1.0) * ROW_H}px`},
+              key: id,
               onmouseover: this.onRowOver.bind(this, ts),
               onmouseout: this.onRowOut.bind(this),
             },
+            m('.cell', id),
             m('.cell', timestamp),
             m('.cell', m('span.colour', {style: {background: color}}), name),
             m('.cell', cpu),
@@ -286,9 +302,9 @@ export class FtraceExplorer implements m.ClassComponent<FtraceExplorerAttrs> {
           ),
         );
       }
-      return m('.rows', {style: {height: `${numEvents * ROW_H}px`}}, rows);
+      return rows;
     } else {
-      return m('.rows', rows);
+      return undefined;
     }
   }
 }
