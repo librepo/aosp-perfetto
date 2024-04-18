@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc22c6bd_b48bc5fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "No problem, thank you for the review!\n\nYeah, I have been trying to fix the failing tests: btw do you have any pointers on how to run these checks locally? e.g. I see that there are [test failures](https://ci.perfetto.dev/#!/logs/20240415114828--cls-3034272-7--android-clang-arm-release) because test file not found but I can\u0027t reproduce it locally when I run it on macOS, so maybe something specific to the CI environment/preconditions",
+      "parentUuid": "2c583e92_25510ac5",
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c88909e_e2cd1770",
@@ -31,6 +49,30 @@
       "writtenOn": "2024-04-17T14:36:55Z",
       "side": 1,
       "message": "this can be just:\n```\nstd::string CompleteProfile(trace_processor::TraceProcessor* tp,\n                              bool write_mappings \u003d true) {\n```",
+      "range": {
+        "startLine": 459,
+        "startChar": 0,
+        "endLine": 464,
+        "endChar": 52
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "480034f1_0f7be4fb",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "ah, nice, updated!",
+      "parentUuid": "6c88909e_e2cd1770",
       "range": {
         "startLine": 459,
         "startChar": 0,
@@ -64,6 +106,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1769958a_53cbbdd9",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 848,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "Updated to use the join function but kept the rest, thanks!",
+      "parentUuid": "2d5656b2_9131bb52",
+      "range": {
+        "startLine": 848,
+        "startChar": 14,
+        "endLine": 848,
+        "endChar": 19
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df952c5f_6ff720c6",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-04-17T14:36:55Z",
       "side": 1,
       "message": "nit: typo",
+      "range": {
+        "startLine": 891,
+        "startChar": 48,
+        "endLine": 891,
+        "endChar": 55
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295229b6_1b305003",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 891,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df952c5f_6ff720c6",
       "range": {
         "startLine": 891,
         "startChar": 48,
@@ -110,6 +200,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bdc9163_2107447c",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 896,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6648dbe4_4e7558a4",
+      "range": {
+        "startLine": 896,
+        "startChar": 36,
+        "endLine": 896,
+        "endChar": 47
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c43b858c_f268ab3b",
@@ -123,6 +237,30 @@
       "writtenOn": "2024-04-17T14:36:55Z",
       "side": 1,
       "message": "optional: maybe call this `view_values_out`, to clarify that it\u0027s an output param.",
+      "range": {
+        "startLine": 903,
+        "startChar": 55,
+        "endLine": 903,
+        "endChar": 66
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73b3889a_dd38afde",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 903,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c43b858c_f268ab3b",
       "range": {
         "startLine": 903,
         "startChar": 55,
@@ -156,6 +294,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67608a27_8b71987d",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcc09cae_d9c1924a",
+      "range": {
+        "startLine": 939,
+        "startChar": 44,
+        "endLine": 939,
+        "endChar": 56
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06414bb9_b289ccd2",
@@ -169,6 +331,30 @@
       "writtenOn": "2024-04-17T14:36:55Z",
       "side": 1,
       "message": "optional: this looks a bit clumsy, would it be simpler if we put the value columns at the start of the query?",
+      "range": {
+        "startLine": 941,
+        "startChar": 13,
+        "endLine": 941,
+        "endChar": 32
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78a64e85_4a444d86",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "yeah, good idea, this looks better, thanks!",
+      "parentUuid": "06414bb9_b289ccd2",
       "range": {
         "startLine": 941,
         "startChar": 13,
@@ -202,6 +388,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8506f0ef_bec08582",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1012,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d11f29b1_3325bed1",
+      "range": {
+        "startLine": 1012,
+        "startChar": 33,
+        "endLine": 1012,
+        "endChar": 34
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9fc22d76_807860ae",
@@ -215,6 +425,30 @@
       "writtenOn": "2024-04-17T14:36:55Z",
       "side": 1,
       "message": "This should be just `std::vector\u003cstd::pair\u003cstd::string, std::string\u003e\u003e sample_types;`\n\nYou\u0027re currently creating two empty views and then pushing back extra values, so the output pprof proto has 4 sample dimensions (and each sample has 4 values as well).",
+      "range": {
+        "startLine": 1039,
+        "startChar": 4,
+        "endLine": 1039,
+        "endChar": 65
+      },
+      "revId": "fc8ceea49eaa7c92fda57d4ba8f6f28bc13a1736",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd072309_45e36a21",
+        "filename": "src/traceconv/pprof_builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1039,
+      "author": {
+        "id": 1877210
+      },
+      "writtenOn": "2024-04-18T11:30:58Z",
+      "side": 1,
+      "message": "oops, confused with java behavior where the constructor of ArrayList just \u0027reserves\u0027 this space by allocating internal array with specified size (doesn\u0027t create actual elements). good catch!\n\nI guess on such small sizes it doesn\u0027t change anything, so removed the constructor parameters. thanks!",
+      "parentUuid": "9fc22d76_807860ae",
       "range": {
         "startLine": 1039,
         "startChar": 4,
