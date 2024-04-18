@@ -109,6 +109,8 @@ source_set("storage_minimal") {
     "trace_processor_storage.cc",
     "trace_processor_storage_impl.cc",
     "trace_processor_storage_impl.h",
+    "trace_reader_registry.cc",
+    "trace_reader_registry.h",
     "virtual_destructors.cc",
   ]
   deps = [

@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_COMMON_TRACE_PARSER_H_
 
 #include <stdint.h>
+#include <memory>
 #include <string>
 
 namespace perfetto {
@@ -32,20 +33,33 @@ struct InlineSchedWaking;
 struct TracePacketData;
 struct TrackEventData;
 
-class TraceParser {
+class ProtoTraceParser {
  public:
-  virtual ~TraceParser();
-
-  virtual void ParseTraceBlobView(int64_t, TraceBlobView);
+  virtual ~ProtoTraceParser();
   virtual void ParseTracePacket(int64_t, TracePacketData);
-  virtual void ParseJsonPacket(int64_t, std::string);
-  virtual void ParseFuchsiaRecord(int64_t, FuchsiaRecord);
   virtual void ParseTrackEvent(int64_t, TrackEventData);
-  virtual void ParseSystraceLine(int64_t, SystraceLine);
-
   virtual void ParseFtraceEvent(uint32_t, int64_t, TracePacketData);
   virtual void ParseInlineSchedSwitch(uint32_t, int64_t, InlineSchedSwitch);
   virtual void ParseInlineSchedWaking(uint32_t, int64_t, InlineSchedWaking);
+};
+
+class JsonTraceParser {
+ public:
+  virtual ~JsonTraceParser();
+  virtual void ParseJsonPacket(int64_t, std::string);
+  virtual void ParseSystraceLine(int64_t, SystraceLine);
+};
+
+class FuchsiaRecordParser {
+ public:
+  virtual ~FuchsiaRecordParser();
+  virtual void ParseFuchsiaRecord(int64_t, FuchsiaRecord);
+};
+
+class PerfRecordParser {
+ public:
+  virtual ~PerfRecordParser();
+  virtual void ParsePerfRecord(int64_t, TraceBlobView);
 };
 
 }  // namespace trace_processor

@@ -31,6 +31,7 @@ namespace trace_processor {
 
 class SystraceTraceParser : public ChunkedTraceReader {
  public:
+  static constexpr TraceType kTraceType = TraceType::kSystraceTraceType;
   explicit SystraceTraceParser(TraceProcessorContext*);
   ~SystraceTraceParser() override;
 

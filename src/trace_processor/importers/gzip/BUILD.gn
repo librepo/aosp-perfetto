@@ -21,6 +21,7 @@ source_set("full") {
     "../..:storage_minimal",
     "../../../../gn:default_deps",
     "../../../base",
+    "../../types",
     "../../util",
     "../../util:gzip",
     "../common",

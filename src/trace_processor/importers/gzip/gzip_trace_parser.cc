@@ -117,5 +117,7 @@ void GzipTraceParser::NotifyEndOfFile() {
     inner_->NotifyEndOfFile();
 }
 
+CTraceParser::~CTraceParser() = default;
+
 }  // namespace trace_processor
 }  // namespace perfetto

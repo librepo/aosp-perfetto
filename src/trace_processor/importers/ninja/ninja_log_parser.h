@@ -25,6 +25,7 @@
 
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/common/trace_parser.h"
+#include "src/trace_processor/types/trace_type.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -44,6 +45,7 @@ class TraceProcessorContext;
 // the most recent timestamp and rewrites the log).
 class NinjaLogParser : public ChunkedTraceReader {
  public:
+  static constexpr TraceType kTraceType = TraceType::kNinjaLogTraceType;
   explicit NinjaLogParser(TraceProcessorContext*);
   ~NinjaLogParser() override;
   NinjaLogParser(const NinjaLogParser&) = delete;

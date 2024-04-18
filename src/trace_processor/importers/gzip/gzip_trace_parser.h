@@ -18,6 +18,7 @@
 #define SRC_TRACE_PROCESSOR_IMPORTERS_GZIP_GZIP_TRACE_PARSER_H_
 
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
+#include "src/trace_processor/types/trace_type.h"
 #include "src/trace_processor/util/gzip_utils.h"
 
 namespace perfetto {
@@ -27,6 +28,7 @@ class TraceProcessorContext;
 
 class GzipTraceParser : public ChunkedTraceReader {
  public:
+  static constexpr TraceType kTraceType = TraceType::kGzipTraceType;
   explicit GzipTraceParser(TraceProcessorContext*);
   explicit GzipTraceParser(std::unique_ptr<ChunkedTraceReader>);
   ~GzipTraceParser() override;
@@ -49,6 +51,14 @@ class GzipTraceParser : public ChunkedTraceReader {
 
   bool first_chunk_parsed_ = false;
   bool needs_more_input_ = false;
+};
+
+class CTraceParser : public GzipTraceParser {
+ public:
+  static constexpr TraceType kTraceType = TraceType::kCtraceTraceType;
+  explicit CTraceParser(TraceProcessorContext* context)
+      : GzipTraceParser(context) {}
+  ~CTraceParser() override;
 };
 
 }  // namespace trace_processor

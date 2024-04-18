@@ -19,6 +19,7 @@
 
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/trace_type.h"
 
 namespace perfetto {
 namespace trace_processor {
@@ -33,6 +34,7 @@ class TraceProcessorContext;
 // Trace importer for Android bugreport.zip archives.
 class AndroidBugreportParser : public ChunkedTraceReader {
  public:
+  static constexpr TraceType kTraceType = TraceType::kAndroidBugreportTraceType;
   explicit AndroidBugreportParser(TraceProcessorContext*);
   ~AndroidBugreportParser() override;
 

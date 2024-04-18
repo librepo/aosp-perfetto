@@ -22,6 +22,7 @@
 #include "src/trace_processor/importers/common/chunked_trace_reader.h"
 #include "src/trace_processor/importers/systrace/systrace_line_tokenizer.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/trace_type.h"
 
 namespace Json {
 class Value;
@@ -96,6 +97,7 @@ ReadSystemLineRes ReadOneSystemTraceLine(const char* start,
 // Reads a JSON trace in chunks and extracts top level json objects.
 class JsonTraceTokenizer : public ChunkedTraceReader {
  public:
+  static constexpr TraceType kTraceType = TraceType::kJsonTraceType;
   explicit JsonTraceTokenizer(TraceProcessorContext*);
   ~JsonTraceTokenizer() override;
 

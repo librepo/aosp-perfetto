@@ -539,8 +539,15 @@ void ProcessTracker::SetPidZeroIsUpidZeroIdleProcess() {
   auto swapper_id = context_->storage->InternString("swapper");
 
   // Create a mapping from (t|p)id 0 -> u(t|p)id for the idle process.
-  tids_.Insert(0, std::vector<UniqueTid>{swapper_utid_});
-  pids_.Insert(0, swapper_upid_);
+  if (auto [it, success] =
+          tids_.Insert(0, std::vector<UniqueTid>{swapper_utid_});
+      !success) {
+    PERFETTO_CHECK(it->size() == 1 && (*it)[0] == swapper_utid_);
+  }
+
+  if (auto [it, success] = pids_.Insert(0, swapper_upid_); !success) {
+    PERFETTO_CHECK(*it == swapper_upid_);
+  }
 
   // Set the hardcoded, constant "swapper" thread name to the thread.
   UpdateThreadName(0, swapper_id, ThreadNamePriority::kTraceProcessorConstant);

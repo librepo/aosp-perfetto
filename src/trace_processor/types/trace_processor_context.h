@@ -23,22 +23,10 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/types/destructible.h"
+#include "src/trace_processor/types/trace_type.h"
 
 namespace perfetto {
 namespace trace_processor {
-
-enum TraceType {
-  kUnknownTraceType,
-  kProtoTraceType,
-  kJsonTraceType,
-  kFuchsiaTraceType,
-  kSystraceTraceType,
-  kGzipTraceType,
-  kCtraceTraceType,
-  kNinjaLogTraceType,
-  kAndroidBugreportTraceType,
-  kPerfDataTraceType,
-};
 
 class ArgsTracker;
 class ArgsTranslationTable;
@@ -62,13 +50,14 @@ class MetadataTracker;
 class MultiMachineTraceManager;
 class PacketAnalyzer;
 class ProtoImporterModule;
+class TraceParser;
+class TraceReaderRegistry;
 class TrackEventModule;
 class ProcessTracker;
 class SchedEventTracker;
 class SliceTracker;
 class SliceTranslationTable;
 class FlowTracker;
-class TraceParser;
 class TraceSorter;
 class TraceStorage;
 class TrackTracker;
@@ -95,6 +84,8 @@ class TraceProcessorContext {
 
   // |storage| is shared among multiple contexts in multi-machine tracing.
   std::shared_ptr<TraceStorage> storage;
+
+  std::unique_ptr<TraceReaderRegistry> reader_registry;
 
   std::unique_ptr<ChunkedTraceReader> chunk_reader;
 
@@ -149,23 +140,10 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> jit_tracker;             // JitTracker
   // clang-format on
 
-  // These fields are trace readers which will be called by |forwarding_parser|
-  // once the format of the trace is discovered. They are placed here as they
-  // are only available in the lib target.
-  std::unique_ptr<ChunkedTraceReader> json_trace_tokenizer;
-  std::unique_ptr<ChunkedTraceReader> fuchsia_trace_tokenizer;
-  std::unique_ptr<ChunkedTraceReader> ninja_log_parser;
-  std::unique_ptr<ChunkedTraceReader> android_bugreport_parser;
-  std::unique_ptr<ChunkedTraceReader> systrace_trace_parser;
-  std::unique_ptr<ChunkedTraceReader> gzip_trace_parser;
-  std::unique_ptr<ChunkedTraceReader> perf_data_trace_tokenizer;
-
-  // These fields are trace parsers which will be called by |forwarding_parser|
-  // once the format of the trace is discovered. They are placed here as they
-  // are only available in the lib target.
-  std::unique_ptr<TraceParser> json_trace_parser;
-  std::unique_ptr<TraceParser> fuchsia_trace_parser;
-  std::unique_ptr<TraceParser> perf_data_parser;
+  std::unique_ptr<ProtoTraceParser> proto_trace_parser;
+  std::unique_ptr<JsonTraceParser> json_trace_parser;
+  std::unique_ptr<FuchsiaRecordParser> fuchsia_record_parser;
+  std::unique_ptr<PerfRecordParser> perf_record_parser;
 
   // This field contains the list of proto descriptors that can be used by
   // reflection-based parsers.

@@ -41,6 +41,7 @@ using Section = PerfDataTracker::PerfFileSection;
 
 class PerfDataTokenizer : public ChunkedTraceReader {
  public:
+  static constexpr TraceType kTraceType = TraceType::kPerfDataTraceType;
   struct PerfHeader {
     static constexpr char PERF_MAGIC[] = "PERFILE2";
 

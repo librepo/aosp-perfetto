@@ -26,6 +26,7 @@
 #include "src/trace_processor/importers/proto/proto_incremental_state.h"
 #include "src/trace_processor/importers/proto/proto_trace_tokenizer.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/trace_type.h"
 
 namespace protozero {
 struct ConstBytes;
@@ -53,6 +54,7 @@ class TraceStorage;
 // into timestamp order.
 class ProtoTraceReader : public ChunkedTraceReader {
  public:
+  static constexpr TraceType kTraceType = TraceType::kProtoTraceType;
   // |reader| is the abstract method of getting chunks of size |chunk_size_b|
   // from a trace file with these chunks parsed into |trace|.
   explicit ProtoTraceReader(TraceProcessorContext*);
