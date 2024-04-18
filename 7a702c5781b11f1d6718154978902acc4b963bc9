@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c90de38e_6020ef62",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-18T16:04:18Z",
+      "side": 1,
+      "message": "LGTM, thanks!\n\nI have mostly suggestions for future improvements, maybe we can make changes later as this takes a more defined shape?",
+      "revId": "7a702c5781b11f1d6718154978902acc4b963bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae6989d_2c3dd995",
+        "filename": "protos/perfetto/config/android/pixel_modem_config.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-18T16:04:18Z",
+      "side": 1,
+      "message": "Maybe we should also have an option to control whether we want to emit:\n* just events\n* events + tokendb\n* just tokendb\n\nso that we can redirect the tokendb to a DISCARD buffer if we\u0027re using RING_BUFFER?\n\nNot necessarily in this CL, but in the future, maybe?",
+      "revId": "7a702c5781b11f1d6718154978902acc4b963bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2d2cbd_e6c9257e",
+        "filename": "protos/perfetto/trace/android/pixel_modem_events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-18T16:04:18Z",
+      "side": 1,
+      "message": "Maybe a comment that explains that the n-th `events` corresponds to the n-th `event_time_nanos` (am I reading this right)?",
+      "range": {
+        "startLine": 21,
+        "startChar": 25,
+        "endLine": 21,
+        "endChar": 26
+      },
+      "revId": "7a702c5781b11f1d6718154978902acc4b963bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ae5144_f6efb8e1",
+        "filename": "protos/perfetto/trace/android/pixel_modem_events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-18T16:04:18Z",
+      "side": 1,
+      "message": "Should we have stronger types (here and below) instead of bytes? I guess to make an informed decision about this we would need to understand what\u0027s going to happen in trace processor and in the data source, so I\u0027m fine with merging it as it is for now.",
+      "range": {
+        "startLine": 23,
+        "startChar": 11,
+        "endLine": 23,
+        "endChar": 16
+      },
+      "revId": "7a702c5781b11f1d6718154978902acc4b963bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c11b3dd_e1124482",
+        "filename": "protos/perfetto/trace/android/pixel_modem_events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-18T16:04:18Z",
+      "side": 1,
+      "message": "To save on trace size (smaller varints take less bytes) we could think about encoding just the deltas between various timestamps.\n\n(The ML generated suggestion is exactly what I had in mind!)\n\nWDYT?\n\n```suggestion\n  // Timestamps of the events, converted to CLOCK_BOOTTIME. The first timestamp\n  // is the absolute timestamp of the first event. Subsequent timestamps are\n  // deltas from the previous timestamp.\n  repeated int64 event_time_nanos \u003d 2 [packed \u003d true];\n```",
+      "range": {
+        "startLine": 26,
+        "startChar": 17,
+        "endLine": 26,
+        "endChar": 33
+      },
+      "revId": "7a702c5781b11f1d6718154978902acc4b963bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71966417_1b39bb56",
+        "filename": "protos/perfetto/trace/android/pixel_modem_events.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-18T16:04:18Z",
+      "side": 1,
+      "message": "We use uint64 for timestamps elsewhere. Is there any reason to diverge? Otherwise I\u0027d prefer uint64",
+      "range": {
+        "startLine": 26,
+        "startChar": 11,
+        "endLine": 26,
+        "endChar": 16
+      },
+      "revId": "7a702c5781b11f1d6718154978902acc4b963bc9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
