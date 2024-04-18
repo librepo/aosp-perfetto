@@ -81,6 +81,23 @@
       "parentUuid": "0ded8cf6_3096d5c1",
       "revId": "adc100828efba9e6655f935632fad906ee3706ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0e07243_5ad200db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-18T14:00:30Z",
+      "side": 1,
+      "message": "To be merged internal first",
+      "revId": "adc100828efba9e6655f935632fad906ee3706ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
