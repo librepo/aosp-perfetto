@@ -12938,6 +12938,8 @@ filegroup {
 filegroup {
     name: "perfetto_src_traceconv_unittests",
     srcs: [
+        "src/traceconv/pprof_reader.cc",
+        "src/traceconv/trace_to_pprof_unittest.cc",
         "src/traceconv/trace_to_text_unittest.cc",
     ],
 }
