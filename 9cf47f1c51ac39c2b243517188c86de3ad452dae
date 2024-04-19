@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6a310c7_78e2a039",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-19T11:41:41Z",
+      "side": 1,
+      "message": "Can you leave a TODO for me to rewrite this query entirely? I\u0027m reasonably certain there are much better ways to write this which would be both faster and simpler but I don\u0027t have the bandwidth atm to look into ths.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "9cf47f1c51ac39c2b243517188c86de3ad452dae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
