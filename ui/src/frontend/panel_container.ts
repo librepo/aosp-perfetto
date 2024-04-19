@@ -16,7 +16,7 @@ import m from 'mithril';
 
 import {Trash} from '../base/disposable';
 import {findRef, toHTMLElement} from '../base/dom_utils';
-import {assertExists, assertFalse} from '../base/logging';
+import {assertExists, assertFalse, assertUnreachable} from '../base/logging';
 import {time} from '../base/time';
 import {
   PerfStatsSource,
@@ -43,26 +43,61 @@ import {
 import {globals} from './globals';
 import {PanelSize} from './panel';
 import {VirtualCanvas} from './virtual_canvas';
+import * as Geometry from '../base/geom';
 
 const CANVAS_OVERDRAW_PX = 100;
 
 export interface Panel {
-  kind: 'panel';
+  // Required kind field - used to determine type within a discriminated union
+  readonly kind: 'panel';
+
+  // Height of this panel in pixels
+  readonly height: number;
+
+  // Key passed to Mithril - must be unique amongst all tracks on this level
+  readonly key: string;
+
+  // Whether this panel can be selected or not.
+  // TODO(stevegolton): Remove this - we should be agnostic to selections
+  readonly selectable: boolean;
+
+  // If this panel represents a track, put the track key in here
+  // TODO(stevegolton): Remove this - we should be agnostic to tracks
+  readonly trackKey?: string;
+
+  // If the panel represents a group header, place the group ID in here
+  // TODO(stevegolton): Remove this - we should be agnostic to tracks
+  readonly trackGroupId?: string;
+
+  // Render the DOM component of this panel
   render(): m.Children;
-  selectable: boolean;
-  key: string;
-  trackKey?: string;
-  trackGroupId?: string;
+
+  // Render the canvas component of this panel
   renderCanvas(ctx: CanvasRenderingContext2D, size: PanelSize): void;
+
+  // If this panel represents a track, get the location of a hypothetical slice
+  // drawn at a given time, duration, and depth.
+  // TODO(stevegolton): Remove this - we should be agnostic to tracks
   getSliceRect?(tStart: time, tDur: time, depth: number): SliceRect | undefined;
 }
 
 export interface PanelGroup {
-  kind: 'group';
-  collapsed: boolean;
-  header: Panel;
-  childPanels: Panel[];
-  trackGroupId: string;
+  // Required kind field - used to determine type within a discriminated union
+  readonly kind: 'group';
+
+  // If this group represents a track group, put the group id in here
+  // TODO(stevegolton): Remove this - we should be agnostic to track groups
+  readonly trackGroupId: string;
+
+  // Whether this group is collapsed or not - used to style the group
+  // TODO(stevegolton): Remove this - we should be agnostic to group styling
+  readonly collapsed: boolean;
+
+  // A panel to render in the header of this group.
+  readonly header: Panel;
+
+  // Panels to render within this group.
+  readonly childPanels: Panel[];
 }
 
 export type PanelOrGroup = Panel | PanelGroup;
@@ -71,15 +106,14 @@ export interface PanelContainerAttrs {
   panels: PanelOrGroup[];
   className?: string;
   onPanelStackResize?: (width: number, height: number) => void;
+  enableVirtualScrolling?: boolean;
 }
 
-interface PanelInfo {
-  id: string; // Can be == '' for singleton panels.
+interface PanelGeometry {
+  trackKeyOrGroupId: string; // Can be == '' for singleton panels.
   panel: Panel;
   height: number;
-  width: number;
-  clientX: number;
-  clientY: number;
+  offsetY: number;
 }
 
 export class PanelContainer
@@ -87,14 +121,13 @@ export class PanelContainer
 {
   // These values are updated with proper values in oncreate.
   // Y position of the panel container w.r.t. the client
-  private panelContainerTop = 0;
-  private panelContainerHeight = 0;
+  private panelStackClientRect?: Geometry.Rect;
 
   // Updated every render cycle in the view() hook
   private panelByKey = new Map<string, Panel>();
 
   // Updated every render cycle in the oncreate/onupdate hook
-  private panelInfos: PanelInfo[] = [];
+  private panelGeometry: PanelGeometry[] = [];
 
   private panelPerfStats = new WeakMap<Panel, RunningStatistics>();
   private perfStats = {
@@ -110,28 +143,38 @@ export class PanelContainer
   private readonly OVERLAY_REF = 'overlay';
   private readonly PANEL_STACK_REF = 'panel-stack';
 
+  private virtualCanvas?: VirtualCanvas;
+
   getPanelsInRegion(
     startX: number,
     endX: number,
     startY: number,
     endY: number,
   ): Panel[] {
+    const panelStackClientRect = this.panelStackClientRect;
+    if (panelStackClientRect === undefined) {
+      return [];
+    }
+
     const minX = Math.min(startX, endX);
     const maxX = Math.max(startX, endX);
     const minY = Math.min(startY, endY);
     const maxY = Math.max(startY, endY);
     const panels: Panel[] = [];
-    for (let i = 0; i < this.panelInfos.length; i++) {
-      const pos = this.panelInfos[i];
-      const realPosX = pos.clientX - TRACK_SHELL_WIDTH;
+    for (let i = 0; i < this.panelGeometry.length; i++) {
+      const panelGeom = this.panelGeometry[i];
+      const panelClientX = panelStackClientRect.left;
+      const panelClientY = panelStackClientRect.top + panelGeom.offsetY;
+      const panelStackSize = Geometry.rectSize(panelStackClientRect);
+      const realPosX = panelClientX - TRACK_SHELL_WIDTH;
       if (
-        realPosX + pos.width >= minX &&
+        realPosX + panelStackSize.width >= minX &&
         realPosX <= maxX &&
-        pos.clientY + pos.height >= minY &&
-        pos.clientY <= maxY &&
-        pos.panel.selectable
+        panelClientY + panelGeom.height >= minY &&
+        panelClientY <= maxY &&
+        panelGeom.panel.selectable
       ) {
-        panels.push(pos.panel);
+        panels.push(panelGeom.panel);
       }
     }
     return panels;
@@ -141,20 +184,24 @@ export class PanelContainer
   // editing areaY is not set, so this will not be used.
   handleAreaSelection() {
     const area = globals.timeline.selectedArea;
+    const panelStackClientRect = this.panelStackClientRect;
     if (
       area === undefined ||
       globals.timeline.areaY.start === undefined ||
       globals.timeline.areaY.end === undefined ||
-      this.panelInfos.length === 0
+      this.panelGeometry.length === 0 ||
+      panelStackClientRect === undefined
     ) {
       return;
     }
     // Only get panels from the current panel container if the selection began
     // in this container.
-    const panelContainerTop = this.panelInfos[0].clientY;
+    const panelContainerTop =
+      this.panelGeometry[0].offsetY + panelStackClientRect.top;
     const panelContainerBottom =
-      this.panelInfos[this.panelInfos.length - 1].clientY +
-      this.panelInfos[this.panelInfos.length - 1].height;
+      panelStackClientRect.top +
+      this.panelGeometry[this.panelGeometry.length - 1].offsetY +
+      this.panelGeometry[this.panelGeometry.length - 1].height;
     if (
       globals.timeline.areaY.start + TOPBAR_HEIGHT < panelContainerTop ||
       globals.timeline.areaY.start + TOPBAR_HEIGHT > panelContainerBottom
@@ -206,7 +253,175 @@ export class PanelContainer
     });
   }
 
-  private virtualCanvas?: VirtualCanvas;
+  view({attrs}: m.CVnode<PanelContainerAttrs>) {
+    this.panelGeometry = [];
+    this.panelByKey.clear();
+
+    return m(
+      '.pf-panel-container',
+      {className: attrs.className},
+      m(
+        '.pf-panel-stack',
+        {ref: this.PANEL_STACK_REF},
+        m('.pf-overlay', {ref: this.OVERLAY_REF}),
+        this.renderTree(attrs, attrs.panels),
+      ),
+    );
+  }
+
+  // Render a tree of panels into one vnode. Argument `path` is used to build
+  // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
+  // will complain about keyed and non-keyed vnodes mixed together.
+  private renderTree(
+    attrs: PanelContainerAttrs,
+    panels: PanelOrGroup[],
+    startY: number = 0,
+  ): m.Child[] {
+    let offsetY = startY;
+    const children: [m.Child, number][] = panels.map((panel, index) => {
+      const [child, height] = this.renderNode(
+        attrs,
+        panel,
+        `track-tree-${index}`,
+        offsetY,
+      );
+      offsetY += height;
+      return [child, height];
+    });
+
+    let padding = 0;
+    let spacerIdx = 0;
+    const nodes: m.Child[] = [];
+    for (const [child, height] of children) {
+      if (child === null) {
+        padding += height;
+      } else {
+        if (padding > 0) {
+          // Push a spacing div in
+          nodes.push(
+            m('', {
+              key: `spacer${spacerIdx++}`,
+              style: {height: `${padding}px`},
+            }),
+          );
+          padding = 0;
+        }
+        nodes.push(child);
+      }
+    }
+    if (padding > 0) {
+      // Push a spacing div in at the end
+      nodes.push(
+        m('', {key: `spacer${spacerIdx++}`, style: {height: `${padding}px`}}),
+      );
+    }
+    return nodes;
+  }
+
+  private addPanelGeom(panel: Panel, offsetY: number): void {
+    this.panelGeometry.push({
+      height: panel.height,
+      trackKeyOrGroupId: panel.trackKey ?? panel.trackGroupId ?? '',
+      offsetY,
+      panel,
+    });
+  }
+
+  private renderNode(
+    attrs: PanelContainerAttrs,
+    node: PanelOrGroup,
+    path: string,
+    offsetY: number,
+  ): [m.Child, number] {
+    const kind = node.kind;
+    switch (kind) {
+      case 'group':
+        const allPanels = [node.header].concat(node.childPanels);
+        const overallGroupHeight = allPanels.reduce(
+          (cumulativeHeight, panel) => {
+            this.addPanelGeom(panel, offsetY + cumulativeHeight);
+            return cumulativeHeight + panel.height;
+          },
+          0,
+        );
+
+        if (this.overlapsViewport(attrs, offsetY, overallGroupHeight)) {
+          return [
+            this.renderPanelGroup(attrs, node, path, offsetY),
+            overallGroupHeight,
+          ];
+        } else {
+          return [null, overallGroupHeight];
+        }
+      case 'panel':
+        this.addPanelGeom(node, offsetY);
+        if (this.overlapsViewport(attrs, offsetY, node.height)) {
+          return [this.renderPanel(node, node.key), node.height];
+        } else {
+          return [null, node.height];
+        }
+      default:
+        return assertUnreachable(kind);
+    }
+  }
+
+  private overlapsViewport(
+    attrs: PanelContainerAttrs,
+    offsetY: number,
+    height: number,
+  ): boolean {
+    if (!attrs.enableVirtualScrolling) {
+      return true;
+    }
+
+    if (!this.virtualCanvas) {
+      return false;
+    }
+
+    // In our world the canvas does a pretty good job of defining the bounds of
+    // where we want to render and where we don't
+    return this.virtualCanvas.overlapsCanvas({
+      top: offsetY,
+      bottom: offsetY + height,
+      left: 0,
+      right: 0,
+    });
+  }
+
+  private renderPanel(panel: Panel, key: string, className?: string): m.Vnode {
+    assertFalse(this.panelByKey.has(key));
+    this.panelByKey.set(key, panel);
+
+    return m(
+      '.pf-panel',
+      {
+        key,
+        className,
+        panelKey: key,
+        style: {
+          height: `${panel.height}px`,
+        },
+      },
+      panel.render(),
+    );
+  }
+
+  private renderPanelGroup(
+    attrs: PanelContainerAttrs,
+    node: PanelGroup,
+    path: string,
+    offsetY: number,
+  ): m.Vnode {
+    const cls = node.collapsed ? undefined : 'pf-sticky';
+    const headerPanel = this.renderPanel(node.header, `${path}-header`, cls);
+    const childPanels = this.renderTree(
+      attrs,
+      node.childPanels,
+      offsetY + node.header.height,
+    );
+    childPanels.unshift(headerPanel);
+    return m('.pf-panel-group', {key: path}, childPanels);
+  }
 
   oncreate(vnode: m.CVnodeDOM<PanelContainerAttrs>) {
     const {dom, attrs} = vnode;
@@ -233,12 +448,6 @@ export class PanelContainer
       canvas.height = height * dpr;
     });
 
-    virtualCanvas.setLayoutShiftListener(() => {
-      this.renderCanvas();
-    });
-
-    this.onupdate(vnode);
-
     const panelStackElement = toHTMLElement(
       assertExists(findRef(dom, this.PANEL_STACK_REF)),
     );
@@ -252,88 +461,52 @@ export class PanelContainer
         );
       }),
     );
+
+    this.onupdate(vnode);
+  }
+
+  onupdate({dom, attrs}: m.CVnodeDOM<PanelContainerAttrs>) {
+    this.readPanelRectsFromDom(dom);
+
+    this.virtualCanvas?.setLayoutShiftListener(() => {
+      this.renderCanvas();
+      if (attrs.enableVirtualScrolling) {
+        raf.scheduleFullRedraw();
+      }
+    });
   }
 
   onremove() {
     this.trash.dispose();
   }
 
-  renderPanel(node: Panel, key: string, extraClass = ''): m.Vnode {
-    assertFalse(this.panelByKey.has(key));
-    this.panelByKey.set(key, node);
-    return m(`.pf-panel${extraClass}`, {key, 'data-key': key}, node.render());
-  }
-
-  // Render a tree of panels into one vnode. Argument `path` is used to build
-  // `key` attribute for intermediate tree vnodes: otherwise Mithril internals
-  // will complain about keyed and non-keyed vnodes mixed together.
-  renderTree(node: PanelOrGroup, path: string): m.Vnode {
-    if (node.kind === 'group') {
-      return m(
-        'div.pf-panel-group',
-        {key: path},
-        this.renderPanel(
-          node.header,
-          `${path}-header`,
-          node.collapsed ? '' : '.pf-sticky',
-        ),
-        ...node.childPanels.map((child, index) =>
-          this.renderTree(child, `${path}-${index}`),
-        ),
-      );
-    }
-    return this.renderPanel(node, assertExists(node.key));
-  }
-
-  view({attrs}: m.CVnode<PanelContainerAttrs>) {
-    this.panelByKey.clear();
-    const children = attrs.panels.map((panel, index) =>
-      this.renderTree(panel, `track-tree-${index}`),
-    );
-
-    return m(
-      '.pf-panel-container',
-      {className: attrs.className},
-      m(
-        '.pf-panel-stack',
-        {ref: this.PANEL_STACK_REF},
-        m('.pf-overlay', {ref: this.OVERLAY_REF}),
-        children,
-      ),
-    );
-  }
-
-  onupdate({dom}: m.CVnodeDOM<PanelContainerAttrs>) {
-    this.readPanelRectsFromDom(dom);
-  }
-
   private readPanelRectsFromDom(dom: Element): void {
-    this.panelInfos = [];
+    // this.panelInfos = [];
 
-    const panels = assertExists(findRef(dom, this.PANEL_STACK_REF));
-    const domRect = panels.getBoundingClientRect();
-    this.panelContainerTop = domRect.y;
-    this.panelContainerHeight = domRect.height;
+    const panelStackElement = assertExists(findRef(dom, this.PANEL_STACK_REF));
+    this.panelStackClientRect = panelStackElement.getBoundingClientRect();
 
-    dom.querySelectorAll('.pf-panel').forEach((panelElement) => {
-      const key = assertExists(panelElement.getAttribute('data-key'));
-      const panel = assertExists(this.panelByKey.get(key));
+    // dom.querySelectorAll('.pf-panel').forEach((panelElement) => {
+    // const key = assertExists(panelElement.getAttribute('panelkey'));
+    // const panel = assertExists(this.panelByKey.get(key));
+    // const panelHTMLElement = toHTMLElement(panelElement);
 
-      // NOTE: the id can be undefined for singletons like overview timeline.
-      const id = panel.trackKey || panel.trackGroupId || '';
-      const rect = panelElement.getBoundingClientRect();
-      this.panelInfos.push({
-        id,
-        height: rect.height,
-        width: rect.width,
-        clientX: rect.x,
-        clientY: rect.y,
-        panel,
-      });
-    });
+    // NOTE: the id can be undefined for singletons like overview timeline.
+    // const id = panel.trackKey || panel.trackGroupId || '';
+    // const rect = panelElement.getBoundingClientRect();
+    // this.panelInfos.push({
+    //   id,
+    //   height: rect.height,
+    //   width: rect.width,
+    //   clientX: rect.x,
+    //   clientY: rect.y,
+    //   offsetTop: panelHTMLElement.offsetTop,
+    //   panel,
+    // });
+    // });
   }
 
-  private renderCanvas() {
+  private renderCanvas(): void {
     if (!this.ctx) return;
     if (!this.virtualCanvas) return;
 
@@ -358,7 +531,7 @@ export class PanelContainer
     const redrawDur = debugNow() - redrawStart;
     this.updatePerfStats(
       redrawDur,
-      this.panelInfos.length,
+      this.panelGeometry.length,
       totalRenderedPanels,
     );
   }
@@ -367,41 +540,36 @@ export class PanelContainer
     ctx: CanvasRenderingContext2D,
     vc: VirtualCanvas,
   ): number {
-    let panelTop = 0;
     let totalOnCanvas = 0;
 
-    const flowEventsRendererArgs = new FlowEventsRendererArgs(
-      vc.size.width,
-      vc.size.height,
-    );
+    const panelStackClientRect = this.panelStackClientRect;
+    if (panelStackClientRect === undefined) {
+      return 0;
+    }
 
-    for (let i = 0; i < this.panelInfos.length; i++) {
-      const {
-        panel,
-        width: panelWidth,
-        height: panelHeight,
-      } = this.panelInfos[i];
+    const panelStackSize = Geometry.rectSize(panelStackClientRect);
+
+    this.panelGeometry.forEach((panelInfo, index) => {
+      const {panel, height: panelHeight, offsetY: panelOffsetTop} = panelInfo;
 
       const panelRect = {
         left: 0,
-        top: panelTop,
-        bottom: panelTop + panelHeight,
-        right: panelWidth,
+        top: panelOffsetTop,
+        bottom: panelOffsetTop + panelHeight,
+        right: panelStackSize.width,
       };
-      const panelSize = {width: panelWidth, height: panelHeight};
-
-      flowEventsRendererArgs.registerPanel(panel, panelTop, panelHeight);
+      const panelSize = {width: panelStackSize.width, height: panelHeight};
 
       if (vc.overlapsCanvas(panelRect)) {
         totalOnCanvas++;
 
         ctx.save();
-        ctx.translate(0, panelTop);
-        canvasClip(ctx, 0, 0, panelWidth, panelHeight);
+        ctx.translate(0, panelOffsetTop);
+        canvasClip(ctx, 0, 0, panelStackSize.width, panelHeight);
         const beforeRender = debugNow();
         panel.renderCanvas(ctx, panelSize);
         this.updatePanelStats(
-          i,
+          index,
           panel,
           debugNow() - beforeRender,
           ctx,
@@ -409,12 +577,16 @@ export class PanelContainer
         );
         ctx.restore();
       }
+    });
 
-      panelTop += panelHeight;
-    }
+    const args = new FlowEventsRendererArgs(vc.size.width, vc.size.height);
+
+    this.panelGeometry.forEach(({panel, offsetY, height}) => {
+      args.registerPanel(panel, offsetY, height);
+    });
 
     const flowEventsRenderer = new FlowEventsRenderer();
-    flowEventsRenderer.render(ctx, flowEventsRendererArgs);
+    flowEventsRenderer.render(ctx, args);
 
     return totalOnCanvas;
   }
@@ -426,29 +598,30 @@ export class PanelContainer
     vc: VirtualCanvas,
   ): void {
     const area = globals.timeline.selectedArea;
+    const panelStackClientRect = this.panelStackClientRect;
     if (
       area === undefined ||
       globals.timeline.areaY.start === undefined ||
-      globals.timeline.areaY.end === undefined
+      globals.timeline.areaY.end === undefined ||
+      panelStackClientRect === undefined
     ) {
       return;
     }
-    if (this.panelInfos.length === 0 || area.tracks.length === 0) return;
+    if (this.panelGeometry.length === 0 || area.tracks.length === 0) return;
 
     // Find the minY and maxY of the selected tracks in this panel container.
-    let selectedTracksMinY = this.panelContainerHeight + this.panelContainerTop;
-    let selectedTracksMaxY = this.panelContainerTop;
+    let selectedTracksMinY = panelStackClientRect.bottom;
+    let selectedTracksMaxY = panelStackClientRect.top;
     let trackFromCurrentContainerSelected = false;
-    for (let i = 0; i < this.panelInfos.length; i++) {
-      if (area.tracks.includes(this.panelInfos[i].id)) {
+    for (let i = 0; i < this.panelGeometry.length; i++) {
+      if (area.tracks.includes(this.panelGeometry[i].trackKeyOrGroupId)) {
+        const panelClientY =
+          panelStackClientRect.top + this.panelGeometry[i].offsetY;
         trackFromCurrentContainerSelected = true;
-        selectedTracksMinY = Math.min(
-          selectedTracksMinY,
-          this.panelInfos[i].clientY,
-        );
+        selectedTracksMinY = Math.min(selectedTracksMinY, panelClientY);
         selectedTracksMaxY = Math.max(
           selectedTracksMaxY,
-          this.panelInfos[i].clientY + this.panelInfos[i].height,
+          panelClientY + this.panelGeometry[i].height,
         );
       }
     }
@@ -463,8 +636,8 @@ export class PanelContainer
     const startX = visibleTimeScale.timeToPx(area.start);
     const endX = visibleTimeScale.timeToPx(area.end);
     // To align with where to draw on the canvas subtract the first panel Y.
-    selectedTracksMinY -= this.panelContainerTop;
-    selectedTracksMaxY -= this.panelContainerTop;
+    selectedTracksMinY -= panelStackClientRect.top;
+    selectedTracksMaxY -= panelStackClientRect.top;
     ctx.save();
     ctx.strokeStyle = SELECTION_STROKE_COLOR;
     ctx.lineWidth = 1;
