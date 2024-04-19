@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "523d9007_772d9a7a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-19T16:49:08Z",
+      "side": 1,
+      "message": "This hasn\u0027t gone away. We still only load a subset of rows from trace processor, but we render every row that we load to the DOM.\n\nBecause it\u0027s more efficient to load more rows in fewer queries, we query ~100s of rows at a time to avoid thrashing, but rendering that many DOM nodes can be slow.\n\nIdeally we want to load ~1000s of rows at a time and cache them, but only render a small subset of these rows - just enough to fill the viewport (usually a few 10s of rows), which is exactly what this CL does. This keeps DOM redraw cycles cheap and avoids thrashing TP.",
+      "parentUuid": "11b30a9e_5dfc98c3",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "3d354a466c51b6a032b337a4f1cb782179143839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a09dd3d_9dae4a39",
         "filename": "/COMMIT_MSG",
         "patchSetId": 13
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-19T14:45:39Z",
       "side": 1,
       "message": "well this is WAI though. You want a scrolling container like that in its own layer. Layerization is generally a good thing because you avoid repainting everything. maybe we should first figure out what\u0027s goin on? Maybe Ryan\u0027s machine has a weird GPU config (ask him for his chrome://gpu). We shouldn\u0027t optimize against layerization because that\u0027s often what you want for better scrolling perf.",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "3d354a466c51b6a032b337a4f1cb782179143839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eec596e5_c019a042",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-19T16:49:08Z",
+      "side": 1,
+      "message": "I\u0027m aware of the perf benefits of layerization to move overlays around. This hasn\u0027t gone away.\n\nThough, after doing some poking around, I realise this comment is actually false. For a start, we don\u0027t use `translateY` to position each row, we use `absolute` and `top` instead. Either way, I was under the impression this would create a new layer for each row, but instead it looks like it puts them all in a new single layer judging by the chrome dev tools. I\u0027ll remove this comment.\n\nIn which case, nothing has changed here in terms of layering. I\u0027m still using layering to move the block of rows around.\n\nRyan\u0027s `chrome://gpu` looked identical to his laptop setup, which didn\u0027t present the same issue. I don\u0027t have a workstation to test on but I could repro on my CloudTop machine (which has no GPU acceleration at all in Chrome it would seem). This CL fixes the issue on my CloudTop. It\u0027s still slow but that\u0027s mainly due to the non-GPU accelerated canvas rendering rather than the ridiculously long `layerization` slices we were seeing before.",
+      "parentUuid": "1a09dd3d_9dae4a39",
       "range": {
         "startLine": 12,
         "startChar": 19,
