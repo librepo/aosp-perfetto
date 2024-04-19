@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11b30a9e_5dfc98c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-19T14:45:39Z",
+      "side": 1,
+      "message": "wait didn\u0027t we skirt and render only rows for viewport +- X? I remember implementing that when doing the android log panel, I rememeber code that set the height of the container to numrows*Height to do the trick. Did that go away?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "3d354a466c51b6a032b337a4f1cb782179143839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a09dd3d_9dae4a39",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-19T14:45:39Z",
+      "side": 1,
+      "message": "well this is WAI though. You want a scrolling container like that in its own layer. Layerization is generally a good thing because you avoid repainting everything. maybe we should first figure out what\u0027s goin on? Maybe Ryan\u0027s machine has a weird GPU config (ask him for his chrome://gpu). We shouldn\u0027t optimize against layerization because that\u0027s often what you want for better scrolling perf.",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "3d354a466c51b6a032b337a4f1cb782179143839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
