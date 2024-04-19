@@ -420,6 +420,10 @@ export class TrackPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = true;
 
+  get height() {
+    return this.attrs.trackFSM?.track.getHeight() ?? 40;
+  }
+
   constructor(private readonly attrs: TrackPanelAttrs) {}
 
   get key(): string {
