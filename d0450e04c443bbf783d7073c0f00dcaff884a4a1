@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc56ced_5b578f9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-19T17:05:18Z",
+      "side": 1,
+      "message": "Fixed broken ftrace colour squares (oops) and amended the commit message. PTAnL, thanks!",
+      "revId": "d0450e04c443bbf783d7073c0f00dcaff884a4a1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
