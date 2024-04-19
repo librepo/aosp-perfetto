@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c91ce72_7a41a4f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-19T17:19:43Z",
+      "side": 1,
+      "message": "rebased + addressed Lalit\u0027s comment",
+      "revId": "9d7ab6975595c747f1b5682c99a6f32492556378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

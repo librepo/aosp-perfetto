@@ -63,6 +63,30 @@
       },
       "revId": "9cf47f1c51ac39c2b243517188c86de3ad452dae",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b931474b_df148695",
+        "filename": "ui/src/controller/aggregation/counter_aggregation_controller.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-19T17:19:43Z",
+      "side": 1,
+      "message": "Added a todo based the format of other TODOs i found in the codebase like: \n\nhttps://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/protos/perfetto/trace/perfetto_trace.proto;l\u003d3540-3541?q\u003dpath:external%2Fperfetto%20todo\n\nLet me know if you prefer something different.",
+      "parentUuid": "98321807_f609f3ad",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 32
+      },
+      "revId": "9cf47f1c51ac39c2b243517188c86de3ad452dae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
