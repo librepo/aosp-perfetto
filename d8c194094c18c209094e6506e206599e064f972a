@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d664f223_f359cd96",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-19T13:55:59Z",
+      "side": 1,
+      "message": "Could you please explain why are you duplicating the metric from android_oom_adjuster? Wouldn\u0027t it be cleaner to just call this one separately?",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 6
+      },
+      "revId": "d8c194094c18c209094e6506e206599e064f972a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c840a608_8dbf0385",
+        "filename": "src/trace_processor/metrics/sql/android/android_oom_adjuster.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-19T13:55:59Z",
+      "side": 1,
+      "message": "Can you please make formatting easier to read?\n```suggestion\n        WITH cte AS (\n          SELECT\n            LAG(bucket) OVER (PARTITION BY upid ORDER BY ts) AS prev_bucket,\n            ts,\n            bucket,\n            process_name\n          FROM android_oom_adj_intervals\n        )\n        SELECT prev_bucket, bucket, count(ts) as count, process_name\n        FROM cte\n        GROUP BY process_name, bucket, prev_bucket\n```",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 120
+      },
+      "revId": "d8c194094c18c209094e6506e206599e064f972a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9777aa90_d3ddf8f2",
+        "filename": "src/trace_processor/metrics/sql/android/android_oom_adjuster.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-19T13:55:59Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 5
+      },
+      "revId": "d8c194094c18c209094e6506e206599e064f972a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39839f18_e56d4f83",
+        "filename": "src/trace_processor/metrics/sql/android/android_oom_adjuster.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-19T13:55:59Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 60,
+        "endChar": 5
+      },
+      "revId": "d8c194094c18c209094e6506e206599e064f972a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df430ee8_5f8d6746",
+        "filename": "src/trace_processor/metrics/sql/android/android_oom_adjuster.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-19T13:55:59Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 79,
+        "endChar": 2
+      },
+      "revId": "d8c194094c18c209094e6506e206599e064f972a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
