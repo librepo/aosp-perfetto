@@ -101,6 +101,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99a65a5_0c9a7436",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/startup/frames.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-19T09:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbf342f1_8dbc5b1f",
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd74cad3_87ec0508",
@@ -114,6 +132,24 @@
       "writtenOn": "2024-04-12T21:46:17Z",
       "side": 1,
       "message": "if you\u0027re copying our definition of TTID / TTFD, can you reuse some of our tests to verify we\u0027re matching implementations?\n\nhttps://cs.android.com/androidx/platform/frameworks/support/+/androidx-main:benchmark/benchmark-macro/src/androidTest/java/androidx/benchmark/macro/perfetto/StartupTimingQueryTest.kt\n\nTest trace files available here:\n\nhttps://android.googlesource.com/platform/prebuilts/androidx/traceprocessor/+/refs/heads/androidx-main/testdata/",
+      "revId": "9956010aeb991944019c3746f54cd14463330fb6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1faa22d8_e5cb5ac0",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 1281,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-19T09:58:48Z",
+      "side": 1,
+      "message": "All of the startup_tests for ttid and ttfd are based on macro benchmark values, so it seems like it matches.",
+      "parentUuid": "dd74cad3_87ec0508",
       "revId": "9956010aeb991944019c3746f54cd14463330fb6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
