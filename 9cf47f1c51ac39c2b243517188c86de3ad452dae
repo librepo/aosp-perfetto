@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd50b87a_fc2d316b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-19T14:36:10Z",
+      "side": 1,
+      "message": "LGTM % Lalit\u0027s comment.",
+      "revId": "9cf47f1c51ac39c2b243517188c86de3ad452dae",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f6a310c7_78e2a039",
