@@ -22,6 +22,30 @@
       },
       "revId": "d312999dd8934c07e50fde162a3360d43364107b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7da78b9a_cf585972",
+        "filename": "protos/perfetto/metrics/android/android_oom_adjuster_metric.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1975865
+      },
+      "writtenOn": "2024-04-19T12:34:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c85127fb_fc43c01e",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 83
+      },
+      "revId": "d312999dd8934c07e50fde162a3360d43364107b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
