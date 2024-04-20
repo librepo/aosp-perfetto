@@ -2612,6 +2612,17 @@ perfetto_filegroup(
     ],
 )
 
+# GN target: //src/trace_processor/perfetto_sql/stdlib/ui/summary:summary
+perfetto_filegroup(
+    name = "src_trace_processor_perfetto_sql_stdlib_ui_summary_summary",
+    srcs = [
+        "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "src/trace_processor/perfetto_sql/stdlib/ui/summary/slices.sql",
+        "src/trace_processor/perfetto_sql/stdlib/ui/summary/threads.sql",
+        "src/trace_processor/perfetto_sql/stdlib/ui/summary/tracks.sql",
+    ],
+)
+
 # GN target: //src/trace_processor/perfetto_sql/stdlib/v8:v8
 perfetto_filegroup(
     name = "src_trace_processor_perfetto_sql_stdlib_v8_v8",
@@ -2654,6 +2665,7 @@ perfetto_cc_amalgamated_sql(
         ":src_trace_processor_perfetto_sql_stdlib_slices_slices",
         ":src_trace_processor_perfetto_sql_stdlib_stack_trace_stack_trace",
         ":src_trace_processor_perfetto_sql_stdlib_time_time",
+        ":src_trace_processor_perfetto_sql_stdlib_ui_summary_summary",
         ":src_trace_processor_perfetto_sql_stdlib_v8_v8",
         ":src_trace_processor_perfetto_sql_stdlib_wattson_wattson",
     ],
