@@ -299,7 +299,12 @@ class AndroidMetrics(TestSuite):
        out=TextProto(r"""
        android_auto_multiuser {
          user_switch {
-           duration_ms: 3878
+            user_id: 11
+            start_event: "UserController.startUser-11-fg-start-mode-1"
+            end_event: "com.android.car.carlauncher"
+            duration_ms: 3878
+            previous_user_info {
+            }
          }
        }
        """))
