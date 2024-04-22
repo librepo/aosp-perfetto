@@ -4710,6 +4710,7 @@ perfetto_proto_library(
         "protos/perfetto/trace/android/inputmethodservice/inputmethodservice.proto",
         "protos/perfetto/trace/android/inputmethodservice/softinputwindow.proto",
         "protos/perfetto/trace/android/server/inputmethod/inputmethodmanagerservice.proto",
+        "protos/perfetto/trace/android/typedef.proto",
         "protos/perfetto/trace/android/view/display.proto",
         "protos/perfetto/trace/android/view/displaycutout.proto",
         "protos/perfetto/trace/android/view/imefocuscontroller.proto",

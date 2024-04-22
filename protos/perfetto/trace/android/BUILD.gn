@@ -35,6 +35,7 @@ winscope_extension_protos = [
   "inputmethodservice/inputmethodservice.proto",
   "inputmethodservice/softinputwindow.proto",
   "server/inputmethod/inputmethodmanagerservice.proto",
+  "typedef.proto",
   "view/inputmethod/editorinfo.proto",
   "view/inputmethod/inputconnection.proto",
   "view/inputmethod/inputmethodmanager.proto",
@@ -98,8 +99,7 @@ perfetto_proto_library("winscope_descriptor_deps") {
   sources =
     winscope_common_protos +
     winscope_regular_protos +
-    winscope_extension_protos +
-    ["typedef.proto"]
+    winscope_extension_protos
   import_dirs = [ "${perfetto_protobuf_src_dir}" ]
 }
 
