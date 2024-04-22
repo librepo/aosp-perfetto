@@ -26,6 +26,11 @@ def _proto_gen_impl(ctx):
         for dep in ctx.attr.deps
         for f in dep[ProtoInfo].transitive_imports.to_list()
     ]
+    proto_paths = [
+        f
+        for dep in ctx.attr.deps
+        for f in dep[ProtoInfo].transitive_proto_path.to_list()
+    ]
 
     proto_path = "."
 
@@ -59,6 +64,8 @@ def _proto_gen_impl(ctx):
 
     arguments = [
         "--proto_path=" + proto_path,
+        "--proto_path=" + proto_path
+        for proto_path in proto_paths
     ]
     plugin_deps = []
     if ctx.attr.plugin:
