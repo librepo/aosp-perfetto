@@ -148,6 +148,7 @@ def main():
   result = merge_protos(CONFIG_PROTO_ROOTS, MERGED_CONFIG_PROTO)
   result &= merge_protos(TRACE_PROTO_ROOTS, MERGED_TRACE_PROTO)
   result &= merge_protos(METRICS_PROTOS_ROOTS, MERGED_METRICS_PROTO)
+  print(result)
   return 0 if result else 1
 
 
