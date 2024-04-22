@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8fcec0_75330eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-22T09:35:41Z",
+      "side": 1,
+      "message": "I\u0027ll let you decide when to submit",
+      "revId": "d3f7a9f5d61d0d82589506b6c793f5db1978f8d0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
