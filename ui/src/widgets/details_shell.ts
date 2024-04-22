@@ -20,7 +20,8 @@ interface DetailsShellAttrs {
   title: m.Children;
   description?: m.Children;
   buttons?: m.Children;
-  // Stretch/shrink the content to fill the parent vertically.
+
+  // Vertically fill parent container vertically and disable scrolling
   fillParent?: boolean;
 }
 
