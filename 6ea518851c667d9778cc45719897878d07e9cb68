@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ca2978c_69b26b34",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1987965
+      },
+      "writtenOn": "2024-04-22T11:42:54Z",
+      "side": 1,
+      "message": "This is so chromium developers can approve copybara CLs in subdirectories like `stdlib/chrome/scroll_jank/` e.g. https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3048899",
+      "revId": "6ea518851c667d9778cc45719897878d07e9cb68",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
