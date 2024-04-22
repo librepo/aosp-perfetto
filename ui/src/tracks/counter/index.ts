@@ -136,16 +136,24 @@ export class TraceProcessorCounterTrack extends BaseCounterTrack {
     const time = visibleTimeScale.pxToHpTime(x).toTime('floor');
 
     const query = `
-      SELECT
+      select
         id,
         ts as leftTs,
-        min(ts) OVER (ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) as rightTs
-      FROM ${this.rootTable}
-      WHERE
-        track_id = ${this.trackId} AND
-        ts < ${time}
-      ORDER BY ts DESC
-      LIMIT 1
+        ifnull((
+          select ts
+          from ${this.rootTable}
+          where
+            track_id = ${this.trackId}
+            and ts >= ${time}
+          order by ts
+          limit 1
+        ), trace_end()) as rightTs
+      from ${this.rootTable}
+      where
+        track_id = ${this.trackId}
+        and ts < ${time}
+      order by ts DESC
+      limit 1
     `;
 
     this.engine.query(query).then((result) => {
