@@ -35,8 +35,10 @@ def call(cmd, *args):
   command = ['python3', path] + list(args)
   print('Running', ' '.join(command))
   try:
-    subprocess.check_call(command, cwd=ROOT_DIR)
+    out = subprocess.check_output(command, cwd=ROOT_DIR)
+    # p =subprocess.run(command, capture_output=True, text=True)
   except subprocess.CalledProcessError as e:
+    print(e.output)
     assert False, 'Command: {} failed'.format(' '.join(command))
 
 
