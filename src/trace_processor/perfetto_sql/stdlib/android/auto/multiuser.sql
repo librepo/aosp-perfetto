@@ -1,0 +1,171 @@
+INCLUDE PERFETTO MODULE android.startup.startups;
+INCLUDE PERFETTO MODULE time.conversion;
+
+
+DROP TABLE IF EXISTS android_auto_multiuser_timing;
+-- The metric represents time elapsed between
+-- the latest user start and specific end event
+-- like package startup(ex carlauncher) or previous user stop.
+CREATE PERFETTO TABLE android_auto_multiuser_timing(
+    -- Start user id
+    event_start_user_id STRING,
+    -- Start event time
+    event_start_time_ns INT,
+    -- End event time
+    event_end_time_ns INT,
+    -- End event name
+    event_end_name STRING,
+    -- Start event name
+    event_start_name STRING,
+    -- User switch duration from start event
+    -- to end event
+    duration_ms INT
+) AS
+-- The last ts for user switch event.
+WITH auto_multiuser_user_start AS (
+    SELECT
+      slice.name as event_start_name,
+      slice.ts AS user_start_time_ns,
+      -- Ex.: UserController.startUser-11-fg-start-mode-1
+      -- User is enclosed in dashes and will be at most 2 characters(10, 11, etc.)
+      SUBSTR(name, INSTR(name, '-') + 1, 2) as started_user_id
+    FROM slice
+    WHERE (
+        slice.name GLOB "UserController.startUser*"
+        AND slice.name NOT GLOB "UserController.startUser-10*"
+    )
+    ORDER BY ts DESC
+    LIMIT 1
+)
+SELECT
+  started_user_id AS event_start_user_id,
+  user_start_time_ns AS event_start_time_ns,
+  event_end_time_ns,
+  event_end_name,
+  event_start_name,
+  time_to_ms(event_end_time_ns - user_start_time_ns) as duration_ms
+FROM (
+  SELECT
+    ts_end AS event_end_time_ns,
+    package as event_end_name
+  FROM android_startups
+  UNION
+  SELECT
+    slice.ts as event_end_time_ns,
+    slice.name as event_end_name
+  FROM slice
+  WHERE slice.name GLOB "finishUserStopped-10*"
+) as a
+JOIN auto_multiuser_user_start as b
+ON a.event_end_time_ns > b.user_start_time_ns;
+
+DROP VIEW IF EXISTS android_auto_process_user_id;
+-- Add user id to process table
+CREATE VIEW android_auto_process_user_id AS
+SELECT
+  *, (uid - android_appid) / 100000 as user_id
+FROM process;
+
+DROP VIEW IF EXISTS android_auto_user_10_total_cpu_time;
+CREATE VIEW android_auto_user_10_total_cpu_time AS
+SELECT
+  time_to_ms(SUM(dur)) as total_cpu_time_ms,
+  user_id,
+  event_end_name
+FROM sched_slice
+  JOIN thread USING (utid)
+  JOIN android_auto_process_user_id USING (upid),
+  android_auto_multiuser_timing
+WHERE
+  user_id = 10
+  AND ts >= android_auto_multiuser_timing.event_start_time_ns
+  AND ts <= android_auto_multiuser_timing.event_end_time_ns
+GROUP BY event_end_name;
+
+--
+-- Previous user(user 10) total memory usage
+--
+DROP VIEW IF EXISTS android_auto_user_10_total_memory;
+CREATE VIEW android_auto_user_10_total_memory AS
+WITH filtered_process AS (
+    SELECT
+      c.ts,
+      c.value,
+      p.name AS proc_name,
+      p.user_id,
+      event_end_name
+    FROM counter AS c
+      LEFT JOIN process_counter_track AS t
+        ON c.track_id = t.id
+      LEFT JOIN android_auto_process_user_id AS p USING (upid),
+      android_auto_multiuser_timing
+    WHERE
+      t.name GLOB "mem.rss"
+      AND user_id = 10
+      AND c.ts >= android_auto_multiuser_timing.event_start_time_ns
+      AND c.ts <= android_auto_multiuser_timing.event_end_time_ns
+),
+process_rss AS (
+    SELECT
+      *,
+      ifnull(
+        lag(value) OVER (PARTITION BY proc_name, event_end_name ORDER BY ts), value
+      ) AS prev_value
+    FROM filtered_process
+),
+per_process_allocations AS (
+    SELECT
+      proc_name,
+      SUM(value - prev_value) / 1e3 AS alloc_value_kb,
+      user_id,
+      event_end_name
+    FROM process_rss
+    WHERE value - prev_value > 0
+    GROUP BY proc_name, event_end_name
+    ORDER BY alloc_value_kb DESC
+)
+SELECT
+  SUM(alloc_value_kb) AS total_memory_usage_kb,
+  user_id,
+  event_end_name
+FROM per_process_allocations
+GROUP BY event_end_name;
+
+DROP VIEW IF EXISTS android_auto_multiuser_timing_with_previous_user_resource_usage;
+-- The table extends multiuser_timing with previous user resource usage.
+CREATE PERFETTO VIEW android_auto_multiuser_timing_with_previous_user_resource_usage(
+    -- Start user id
+    event_start_user_id STRING,
+    -- Start event time
+    event_start_time_ns INT,
+    -- End event time
+    event_end_time_ns INT,
+    -- End event name
+    event_end_name STRING,
+    -- Start event name
+    event_start_name STRING,
+    -- User switch duration from start event
+    -- to end event
+    duration_ms INT,
+    -- User id
+    user_id INT,
+    -- Total CPU time for a user
+    total_cpu_time_ms INT,
+    -- Total memory user for a user
+    total_memory_usage_kb INT
+) AS
+SELECT
+    a.event_start_user_id,
+    a.event_start_time_ns,
+    a.event_end_time_ns,
+    a.event_end_name,
+    a.event_start_name,
+    a.duration_ms,
+    b.user_id,
+    b.total_cpu_time_ms,
+    c.total_memory_usage_kb
+FROM android_auto_multiuser_timing as a
+LEFT JOIN android_auto_user_10_total_cpu_time as b
+    ON a.event_end_name = b.event_end_name
+LEFT JOIN android_auto_user_10_total_memory as c
+    ON a.event_end_name = c.event_end_name;
