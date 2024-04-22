@@ -19,7 +19,6 @@ from python.generators.diff_tests.testing import DiffTestBlueprint
 from python.generators.diff_tests.testing import TestSuite
 from python.generators.diff_tests.testing import PrintProfileProto
 
-
 class AndroidMetrics(TestSuite):
 
   def test_android_network_activity(self):
@@ -299,7 +298,12 @@ class AndroidMetrics(TestSuite):
        out=TextProto(r"""
        android_auto_multiuser {
          user_switch {
-           duration_ms: 3878
+            user_id: 11
+            start_event: "UserController.startUser-11-fg-start-mode-1"
+            end_event: "com.android.car.carlauncher"
+            duration_ms: 3878
+            previous_user_info {
+            }
          }
        }
        """))
