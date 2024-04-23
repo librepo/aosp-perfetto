@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fab8d161_9c3df47a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T23:34:47Z",
+      "side": 1,
+      "message": "Really? The CI has passed and I was able to search fine locally. Can you confirm you\u0027re still hitting with PS7?",
+      "parentUuid": "d893f275_26ee6d36",
+      "revId": "6242cc124bdd8485fb96321b3a5f72e7b00bf685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "778fdb82_f7947d83",
         "filename": "ui/src/frontend/search_handler.ts",
         "patchSetId": 7
@@ -31,6 +49,30 @@
       "writtenOn": "2024-04-23T23:00:22Z",
       "side": 1,
       "message": "What happened to CPU slices?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "6242cc124bdd8485fb96321b3a5f72e7b00bf685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37597cdc_7741baac",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T23:34:47Z",
+      "side": 1,
+      "message": "Discussed offline: CPU slices not useful, they overwhelm everything and now with track search implemented, it\u0027s not as important.",
+      "parentUuid": "778fdb82_f7947d83",
       "range": {
         "startLine": 93,
         "startChar": 4,
