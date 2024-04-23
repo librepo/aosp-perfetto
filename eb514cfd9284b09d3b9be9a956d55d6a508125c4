@@ -16,6 +16,24 @@
       "message": "This does not seem right. There is a lot of stuff going here which does not make sense if you are following the development workflow indicated by https://perfetto.dev/docs/contributing/getting-started",
       "revId": "eb514cfd9284b09d3b9be9a956d55d6a508125c4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3ad52d_eb7e9153",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-04-23T23:35:17Z",
+      "side": 1,
+      "message": "Removed the perfetto-proto formatting (I was using `clang-format` instead of `git cl format`), but the other changes are still valid due to issues in https://r.android.com/3031416 as discussed",
+      "parentUuid": "7d1013eb_71c5f2ba",
+      "revId": "eb514cfd9284b09d3b9be9a956d55d6a508125c4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
