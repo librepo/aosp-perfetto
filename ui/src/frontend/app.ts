@@ -62,6 +62,8 @@ import {
   lockSliceSpan,
   moveByFocusedFlow,
 } from './keyboard_event_handler';
+import {debounce} from './rate_limiters';
+import {SEARCH_LIMIT} from '../common/search_data';
 
 function renderPermalink(): m.Children {
   const permalink = globals.state.permalink;
@@ -148,6 +150,15 @@ export class App implements m.ClassComponent {
   static readonly OMNIBOX_INPUT_REF = 'omnibox';
   private omniboxInputEl?: HTMLInputElement;
   private recentCommands: string[] = [];
+  private omniboxExecuteSearch = debounce(() => {
+    globals.dispatch(
+      Actions.setOmnibox({
+        omnibox: globals.state.omniboxState.omnibox,
+        mode: 'SEARCH',
+        execute: true,
+      }),
+    );
+  }, 200);
 
   constructor() {
     this.trash.add(new Notes());
@@ -855,7 +866,7 @@ export class App implements m.ClassComponent {
   renderSearchOmnibox(): m.Children {
     const omniboxState = globals.state.omniboxState;
     const displayStepThrough =
-      omniboxState.omnibox.length >= 4 || omniboxState.force;
+      omniboxState.omnibox !== '' && omniboxState.execute;
 
     return m(Omnibox, {
       value: globals.state.omniboxState.omnibox,
@@ -871,7 +882,14 @@ export class App implements m.ClassComponent {
             return;
           }
         }
-        globals.dispatch(Actions.setOmnibox({omnibox: value, mode: 'SEARCH'}));
+        globals.dispatch(
+          Actions.setOmnibox({
+            omnibox: value,
+            mode: 'SEARCH',
+            execute: false,
+          }),
+        );
+        this.omniboxExecuteSearch();
       },
       onClose: () => {
         if (this.omniboxInputEl) {
@@ -881,7 +899,7 @@ export class App implements m.ClassComponent {
       onSubmit: (value, _mod, shift) => {
         executeSearch(shift);
         globals.dispatch(
-          Actions.setOmnibox({omnibox: value, mode: 'SEARCH', force: true}),
+          Actions.setOmnibox({omnibox: value, mode: 'SEARCH', execute: true}),
         );
         if (this.omniboxInputEl) {
           this.omniboxInputEl.blur();
@@ -900,7 +918,9 @@ export class App implements m.ClassComponent {
           globals.currentSearchResults.totalResults === 0
             ? '0 / 0'
             : `${globals.state.searchIndex + 1} / ${
-                globals.currentSearchResults.totalResults
+                globals.currentSearchResults.totalResults === SEARCH_LIMIT
+                  ? '?'
+                  : globals.currentSearchResults.totalResults
               }`
         }`,
       ),
