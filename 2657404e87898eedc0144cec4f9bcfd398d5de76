@@ -3,6 +3,98 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "95ab5b19_53585430",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:47:59Z",
+      "side": 1,
+      "message": "I thought we decided to call it `vis` at the end, as UI might be used more supporting any UI (android/chrome/linux?) related queries.",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de6cd991_2b0085b1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:47:59Z",
+      "side": 1,
+      "message": "Most likely you thought about it, but maybe it would be cool to add processes to stdlib? What you are doing here is not UI specific.",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61851cd8_676ac28b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:47:59Z",
+      "side": 1,
+      "message": "Maybe it would be more efficient to add this view without those wheres and then filter it with ANDs later?",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b02d0c_dfb3d4b7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:47:59Z",
+      "side": 1,
+      "message": "As above",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 53
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f4373645_8398ec2a",
         "filename": "ui/src/tracks/process_summary/index.ts",
         "patchSetId": 2
