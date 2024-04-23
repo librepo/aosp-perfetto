@@ -146,6 +146,12 @@ perfetto_unittest_source_set("unittests") {
     "../../gn:gtest_and_gmock",
     "../../include/perfetto/base",
     "../../include/perfetto/ext/base:base",
+    "../../protos/third_party/pprof:zero",
   ]
-  sources = [ "trace_to_text_unittest.cc" ]
+  sources = [
+    "pprof_reader.cc",
+    "pprof_reader.h",
+    "trace_to_pprof_unittest.cc",
+    "trace_to_text_unittest.cc",
+  ]
 }
