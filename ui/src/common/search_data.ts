@@ -12,17 +12,14 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-export interface SearchSummary {
-  tsStarts: BigInt64Array;
-  tsEnds: BigInt64Array;
-  count: Uint8Array;
-}
+export type SearchSource = 'slice' | 'android_log' | 'track';
 
 export interface CurrentSearchResults {
-  sliceIds: Float64Array;
+  eventIds: Float64Array;
   tsStarts: BigInt64Array;
-  utids: Float64Array;
   trackKeys: string[];
-  sources: string[];
+  sources: SearchSource[];
   totalResults: number;
 }
+
+export const SEARCH_LIMIT = 10000;
