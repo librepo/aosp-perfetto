@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21286fb2_3092838f",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T04:20:02Z",
+      "side": 1,
+      "message": "Chris: can you please try out aosp/3053123? I\u0027ve been rethinking how we want to handle very large traces in general and I\u0027ve settled on a segment tree data structure for \"mipmapping\" traces when very zoomed out. At the cost of some memory, we get O(logn) performance for min/max aggregation: after the initial load, the tracks should be essentially instant loading at any zoom level.\n\nPlease try it out and feel free to leave feedback there: I\u0027m going to be implementing something very similar for slices too.",
+      "parentUuid": "92bc30d5_1ea8619c",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "51f5182e_86b0f0bc",
         "filename": "ui/src/frontend/base_counter_track.ts",
         "patchSetId": 1
