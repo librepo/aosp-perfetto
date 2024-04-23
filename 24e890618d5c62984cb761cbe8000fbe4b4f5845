@@ -22,6 +22,30 @@
       },
       "revId": "24e890618d5c62984cb761cbe8000fbe4b4f5845",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf6aec8c_313368e6",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-23T13:25:13Z",
+      "side": 0,
+      "message": "Right.\n\nCurrently protozero only supports extensions nested in messages, by using inheritance. In this case we cannot use inheritance.\n\nI think the only thing we could do for these types of extensions is just emitting the field numbers in C++.\n\nAlthough, you don\u0027t actually need this.\n\nSo how about filing a bug and adding a TODO(b/) instead of the Abort()?",
+      "parentUuid": "6168070f_abab88dc",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 60
+      },
+      "revId": "24e890618d5c62984cb761cbe8000fbe4b4f5845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
