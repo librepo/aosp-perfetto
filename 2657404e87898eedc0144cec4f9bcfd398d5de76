@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f374d13_c2be53f6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T14:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "95ab5b19_53585430",
+      "range": {
+        "startLine": 38,
+        "startChar": 5,
+        "endLine": 38,
+        "endChar": 7
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de6cd991_2b0085b1",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-23T13:47:59Z",
       "side": 1,
       "message": "Most likely you thought about it, but maybe it would be cool to add processes to stdlib? What you are doing here is not UI specific.",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50d61d9c_a5ce4077",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T14:40:40Z",
+      "side": 1,
+      "message": "I\u0027d be in favour but this needs more thought and design on the shape of the tables. What I\u0027m doing here is very very specific to exactly what the UI needs at the moment, nothing more, nothing less which is why I put it here.\n\nI\u0027m happy if we create a follow-up bug for adding more generic tables though in the future and migrate the UI to using those",
+      "parentUuid": "de6cd991_2b0085b1",
       "range": {
         "startLine": 47,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53c39ffe_d8f40a9c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T14:40:40Z",
+      "side": 1,
+      "message": "No the UI would also need to use OR, it directly queries this table (this is what I meant by this is very specific to UI needs).",
+      "parentUuid": "61851cd8_676ac28b",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c8b02d0c_dfb3d4b7",
@@ -93,6 +165,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4f7000c_8ad177b7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/threads.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T14:40:40Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "c8b02d0c_dfb3d4b7",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 53
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4373645_8398ec2a",
@@ -106,6 +202,24 @@
       "writtenOn": "2024-04-23T11:25:38Z",
       "side": 1,
       "message": "I\u0027m seeing a bug here in a specific trace (I\u0027ll send you the trace internally). Seems that `utid` is null for multiple results with the same `upid`, causing multiple tracks to be registered with the same URI.",
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "092a7213_3a3e031d",
+        "filename": "ui/src/tracks/process_summary/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T14:40:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4373645_8398ec2a",
       "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
