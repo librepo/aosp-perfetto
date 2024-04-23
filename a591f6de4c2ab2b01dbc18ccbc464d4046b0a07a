@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8de6845c_0ce86bbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-23T19:25:18Z",
+      "side": 1,
+      "message": "Lalit provided me with a trace that allowed me to confirm in package events. We cannot include this trace in the repo. For now, the unit tests are serving as a good proxy.",
+      "parentUuid": "97a88fa2_93ae94ee",
+      "revId": "a591f6de4c2ab2b01dbc18ccbc464d4046b0a07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b884016_31b7c858",
