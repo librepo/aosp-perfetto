@@ -618,5 +618,7 @@ message FtraceEvent {
     FastrpcDmaAllocFtraceEvent fastrpc_dma_alloc = 499;
     FastrpcDmaUnmapFtraceEvent fastrpc_dma_unmap = 500;
     FastrpcDmaMapFtraceEvent fastrpc_dma_map = 501;
+    DevicePmCallbackStartFtraceEvent device_pm_callback_start = 502;
+    DevicePmCallbackEndFtraceEvent device_pm_callback_end = 503;
   }
 }
