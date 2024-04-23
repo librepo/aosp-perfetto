@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4373645_8398ec2a",
+        "filename": "ui/src/tracks/process_summary/index.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-23T11:25:38Z",
+      "side": 1,
+      "message": "I\u0027m seeing a bug here in a specific trace (I\u0027ll send you the trace internally). Seems that `utid` is null for multiple results with the same `upid`, causing multiple tracks to be registered with the same URI.",
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
