@@ -30,7 +30,7 @@ import {
   HighPrecisionTimeSpan,
 } from '../common/high_precision_time';
 import {MetricResult} from '../common/metric_data';
-import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+import {CurrentSearchResults} from '../common/search_data';
 import {
   CallsiteInfo,
   EngineConfig,
@@ -276,17 +276,11 @@ class Globals {
   private _publishRedraw?: () => void = undefined;
 
   private _currentSearchResults: CurrentSearchResults = {
-    sliceIds: new Float64Array(0),
+    eventIds: new Float64Array(0),
     tsStarts: new BigInt64Array(0),
-    utids: new Float64Array(0),
     trackKeys: [],
     sources: [],
     totalResults: 0,
-  };
-  searchSummary: SearchSummary = {
-    tsStarts: new BigInt64Array(0),
-    tsEnds: new BigInt64Array(0),
-    count: new Uint8Array(0),
   };
 
   engines = new Map<string, Engine>();
@@ -648,9 +642,8 @@ class Globals {
     this._numQueriesQueued = 0;
     this._metricResult = undefined;
     this._currentSearchResults = {
-      sliceIds: new Float64Array(0),
+      eventIds: new Float64Array(0),
       tsStarts: new BigInt64Array(0),
-      utids: new Float64Array(0),
       trackKeys: [],
       sources: [],
       totalResults: 0,
