@@ -145,6 +145,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d8ea90a3_ea2e53b0",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T16:00:57Z",
+      "side": 1,
+      "message": "SliceTrackMipmapOperator? It\u0027s very much related to slice tracks, not just slice in general. But yeah, if you believe mipmap is not going to add another (maybe not needed) layer of difficulty to this class, feel free. For me it is more difficult with it, but I\u0027m not experienced.",
+      "parentUuid": "3722f62c_feb53354",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "36468f6f45d71d28cb54e45d148634deadc5b912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "52f9e51c_4ecf84a2",
         "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.h",
         "patchSetId": 7
