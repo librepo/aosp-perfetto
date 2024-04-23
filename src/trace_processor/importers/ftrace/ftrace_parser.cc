@@ -233,6 +233,7 @@ enum RpmStatus {
 };
 
 const int64_t kRpmTrackCookie = 0;
+const int64_t kDpmTrackCookie = 1;
 }  // namespace
 
 FtraceParser::FtraceParser(TraceProcessorContext* context)
@@ -1149,6 +1150,14 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       case FtraceEvent::kPanelWriteGenericFieldNumber: {
         ParsePanelWriteGeneric(ts, pid, fld_bytes);
         break;
+      }
+      case FtraceEvent::kDevicePmCallbackStartFieldNumber: {
+        ParseDevicePmCallbackStart(ts, fld_bytes);
+	break;
+      }
+      case FtraceEvent::kDevicePmCallbackEndFieldNumber: {
+        ParseDevicePmCallbackEnd(ts, fld_bytes);
+	break;
       }
       default:
         break;
@@ -3364,6 +3373,41 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
                                  /*raw_name=*/GetRpmStatusStringId(rpm_status));
   devices_with_active_rpm_slice_.insert(device_name);
 }
+
+void FtraceParser::ParseDevicePmCallbackStart(int64_t ts, protozero::ConstBytes blob) {
+  protos::pbzero::DevicePmCallbackStartFtraceEvent::Decoder dpm_event(blob.data, blob.size);
+
+  // Device here refers to anything managed by a Linux kernel driver.
+  std::string device_name = dpm_event.device().ToStdString();
+  StringId device_name_string_id =
+      context_->storage->InternString(device_name.c_str());
+  StringId device_callback_name =
+      context_->storage->InternString(dpm_event.pm_ops().ToStdString().c_str());
+  context_->track_tracker->InternLinuxDeviceTrack(device_name_string_id);
+
+  auto device_track_set =
+      context_->async_track_set_tracker->InternGlobalTrackSet(device_name_string_id);
+  TrackId track_id =
+      context_->async_track_set_tracker->Begin(device_track_set, kDpmTrackCookie);
+  context_->slice_tracker->Begin(ts, track_id, /*category=*/kNullStringId,
+                                 /*raw_name=*/device_callback_name);
+}
+
+void FtraceParser::ParseDevicePmCallbackEnd(int64_t ts, protozero::ConstBytes blob) {
+  protos::pbzero::DevicePmCallbackStartFtraceEvent::Decoder dpm_event(blob.data, blob.size);
+
+  // Device here refers to anything managed by a Linux kernel driver.
+  std::string device_name = dpm_event.device().ToStdString();
+  StringId device_name_string_id =
+      context_->storage->InternString(device_name.c_str());
+
+  auto device_track_set =
+      context_->async_track_set_tracker->InternGlobalTrackSet(device_name_string_id);
+  TrackId track_id =
+      context_->async_track_set_tracker->End(device_track_set, kDpmTrackCookie);
+  context_->slice_tracker->End(ts, track_id);
+}
+
 
 void FtraceParser::ParsePanelWriteGeneric(int64_t timestamp,
                                           uint32_t pid,
