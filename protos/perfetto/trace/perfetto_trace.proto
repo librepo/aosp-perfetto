@@ -347,7 +347,8 @@ enum BuiltinClock {
 
 // End of protos/perfetto/common/builtin_clock.proto
 
-// Begin of protos/perfetto/config/android/android_game_intervention_list_config.proto
+// Begin of
+// protos/perfetto/config/android/android_game_intervention_list_config.proto
 
 // Data source that lists game modes and game interventions of games
 // on an Android device.
@@ -357,7 +358,8 @@ message AndroidGameInterventionListConfig {
   repeated string package_name_filter = 1;
 }
 
-// End of protos/perfetto/config/android/android_game_intervention_list_config.proto
+// End of
+// protos/perfetto/config/android/android_game_intervention_list_config.proto
 
 // Begin of protos/perfetto/config/android/android_input_event_config.proto
 
@@ -367,99 +369,113 @@ message AndroidGameInterventionListConfig {
 //
 // Next ID: 5
 message AndroidInputEventConfig {
+  // Trace modes are tracing presets that are included in the system.
+  enum TraceMode {
+    // Preset mode for maximal tracing.
+    // WARNING: This will bypass all privacy measures on debuggable builds, and
+    // will record all
+    //          input events processed by the system, regardless of the context
+    //          in which they were processed. It should only be used for tracing
+    //          on a local device or for tests. It should NEVER be used for
+    //          field tracing.
+    TRACE_MODE_TRACE_ALL = 0;
+    // Use the tracing rules defined in this config to specify what events to
+    // trace.
+    TRACE_MODE_USE_RULES = 1;
+  }
 
-    // Trace modes are tracing presets that are included in the system.
-    enum TraceMode {
-        // Preset mode for maximal tracing.
-        // WARNING: This will bypass all privacy measures on debuggable builds, and will record all
-        //          input events processed by the system, regardless of the context in which they
-        //          were processed. It should only be used for tracing on a local device or for
-        //          tests. It should NEVER be used for field tracing.
-        TRACE_MODE_TRACE_ALL = 0;
-        // Use the tracing rules defined in this config to specify what events to trace.
-        TRACE_MODE_USE_RULES = 1;
-    }
+  // The tracing mode to use. If unspecified, it will default to
+  // TRACE_MODE_USE_RULES.
+  optional TraceMode mode = 1;
 
-    // The tracing mode to use. If unspecified, it will default to TRACE_MODE_USE_RULES.
-    optional TraceMode mode = 1;
+  // The level of tracing that should be applied to an event.
+  enum TraceLevel {
+    // Do not trace the input event.
+    TRACE_LEVEL_NONE = 0;
+    // Trace the event as a redacted event, where certain sensitive fields are
+    // omitted from the trace, including the coordinates of pointer events and
+    // the key/scan codes of key events.
+    TRACE_LEVEL_REDACTED = 1;
+    // Trace the complete event.
+    TRACE_LEVEL_COMPLETE = 2;
+  }
 
-    // The level of tracing that should be applied to an event.
-    enum TraceLevel {
-        // Do not trace the input event.
-        TRACE_LEVEL_NONE = 0;
-        // Trace the event as a redacted event, where certain sensitive fields are omitted from
-        // the trace, including the coordinates of pointer events and the key/scan codes of key
-        // events.
-        TRACE_LEVEL_REDACTED = 1;
-        // Trace the complete event.
-        TRACE_LEVEL_COMPLETE = 2;
-    }
+  // A rule that specifies the TraceLevel for an event based on matching
+  // conditions. All matchers in the rule are optional. To trigger this rule, an
+  // event must match all of its specified matchers (i.e. the matchers function
+  // like a series of conditions connected by a logical 'AND' operator). A rule
+  // with no specified matchers will match all events. Next ID: 6
+  message TraceRule {
+    // The trace level to be used for events that trigger this rule.
+    // If unspecified, TRACE_LEVEL_NONE will be used by default.
+    optional TraceLevel trace_level = 1;
 
-    // A rule that specifies the TraceLevel for an event based on matching conditions.
-    // All matchers in the rule are optional. To trigger this rule, an event must match all
-    // of its specified matchers (i.e. the matchers function like a series of conditions connected
-    // by a logical 'AND' operator). A rule with no specified matchers will match all events.
-    // Next ID: 6
-    message TraceRule {
-        // The trace level to be used for events that trigger this rule.
-        // If unspecified, TRACE_LEVEL_NONE will be used by default.
-        optional TraceLevel trace_level = 1;
+    // --- Optional Matchers ---
 
-        // --- Optional Matchers ---
+    // Package matchers
+    //
+    // Respectively matches if all or any of the target apps for this event are
+    // contained in the specified list of package names.
+    //
+    // Intended usage:
+    //   - Use match_all_packages to selectively allow tracing for the listed
+    //   packages.
+    //   - Use match_any_packages to selectively deny tracing for certain
+    //   packages.
+    //
+    // WARNING: Great care must be taken when designing rules for field tracing!
+    //          This is because each event is almost always sent to more than
+    //          one app.
+    //              For example, when allowing tracing for a package that has a
+    //              spy window
+    //          over the display (e.g. SystemUI) using match_any_packages,
+    //          essentially all input will be recorded on that display. This is
+    //          because the events will be sent to the spy as well as the
+    //          foreground app, and regardless of what the foreground app is,
+    //          the event will end up being traced.
+    //              Alternatively, when attempting to block tracing for specific
+    //              packages using
+    //          match_all_packages, no events will likely be blocked. This is
+    //          because the event will also be sent to other apps (such as, but
+    //          not limited to, ones with spy windows), so the matcher will not
+    //          match unless all other targets are also listed under the
+    //          match_all_packages list.
+    repeated string match_all_packages = 2;
+    repeated string match_any_packages = 3;
 
-        // Package matchers
-        //
-        // Respectively matches if all or any of the target apps for this event are contained in
-        // the specified list of package names.
-        //
-        // Intended usage:
-        //   - Use match_all_packages to selectively allow tracing for the listed packages.
-        //   - Use match_any_packages to selectively deny tracing for certain packages.
-        //
-        // WARNING: Great care must be taken when designing rules for field tracing!
-        //          This is because each event is almost always sent to more than one app.
-        //              For example, when allowing tracing for a package that has a spy window
-        //          over the display (e.g. SystemUI) using match_any_packages, essentially all
-        //          input will be recorded on that display. This is because the events will be sent
-        //          to the spy as well as the foreground app, and regardless of what the foreground
-        //          app is, the event will end up being traced.
-        //              Alternatively, when attempting to block tracing for specific packages using
-        //          match_all_packages, no events will likely be blocked. This is because the event
-        //          will also be sent to other apps (such as, but not limited to, ones with spy
-        //          windows), so the matcher will not match unless all other targets are also
-        //          listed under the match_all_packages list.
-        repeated string match_all_packages = 2;
-        repeated string match_any_packages = 3;
+    // Matches if the event is secure, which means that at least one of the
+    // targets of this event is using the window flag FLAG_SECURE.
+    optional bool match_secure = 4;
 
-        // Matches if the event is secure, which means that at least one of the targets of
-        // this event is using the window flag FLAG_SECURE.
-        optional bool match_secure = 4;
+    // Matches if there was an active IME connection while this event was being
+    // processed.
+    optional bool match_ime_connection_active = 5;
+  }
 
-        // Matches if there was an active IME connection while this event was being processed.
-        optional bool match_ime_connection_active = 5;
-    }
+  // The list of rules to use to determine the trace level of events.
+  // Each event will be traced using the TraceLevel of the first rule that it
+  // triggers from this list. The rules are evaluated in the order in which they
+  // are specified. If an event does not match any of the rules,
+  // TRACE_LEVEL_NONE will be used by default.
+  repeated TraceRule rules = 2;
 
-    // The list of rules to use to determine the trace level of events.
-    // Each event will be traced using the TraceLevel of the first rule that it triggers
-    // from this list. The rules are evaluated in the order in which they are specified.
-    // If an event does not match any of the rules, TRACE_LEVEL_NONE will be used by default.
-    repeated TraceRule rules = 2;
+  // --- Control flags ---
 
-    // --- Control flags ---
+  // Trace input events processed by the system as they are being dispatched
+  // to application windows. All trace rules will apply.
+  //   - If this flag is used without enabling trace_dispatcher_window_dispatch,
+  //   it will
+  //     trace InputDispatcher's inbound events (which does not include events
+  //     synthesized within InputDispatcher) that match the rules.
+  //   - If used with trace_dispatcher_window_dispatch, all inbound and outbound
+  //   events
+  //     matching the rules, including all events synthesized within
+  //     InputDispatcher, will be traced.
+  optional bool trace_dispatcher_input_events = 3;
 
-    // Trace input events processed by the system as they are being dispatched
-    // to application windows. All trace rules will apply.
-    //   - If this flag is used without enabling trace_dispatcher_window_dispatch, it will
-    //     trace InputDispatcher's inbound events (which does not include events synthesized
-    //     within InputDispatcher) that match the rules.
-    //   - If used with trace_dispatcher_window_dispatch, all inbound and outbound events
-    //     matching the rules, including all events synthesized within InputDispatcher,
-    //     will be traced.
-    optional bool trace_dispatcher_input_events = 3;
-
-    // Trace details about which windows the system is sending each input event to.
-    // All trace rules will apply.
-    optional bool trace_dispatcher_window_dispatch = 4;
+  // Trace details about which windows the system is sending each input event
+  // to. All trace rules will apply.
+  optional bool trace_dispatcher_window_dispatch = 4;
 }
 
 // End of protos/perfetto/config/android/android_input_event_config.proto
@@ -527,7 +543,8 @@ message AndroidPolledStateConfig {
 
 // End of protos/perfetto/config/android/android_polled_state_config.proto
 
-// Begin of protos/perfetto/config/android/android_sdk_sysprop_guard_config.proto
+// Begin of
+// protos/perfetto/config/android/android_sdk_sysprop_guard_config.proto
 
 // Data source that controls the system properties used to guard initialization
 // of track_event producers (i.e. Skia) in apps using HWUI, and certain
@@ -755,8 +772,8 @@ message SurfaceFlingerLayersConfig {
     MODE_DUMP = 3;
 
     // Default mode (applied by SurfaceFlinger if no mode is specified).
-    // Same as MODE_GENERATED, but triggers the layers snapshots generation only when a bugreport
-    // is taken.
+    // Same as MODE_GENERATED, but triggers the layers snapshots generation only
+    // when a bugreport is taken.
     MODE_GENERATED_BUGREPORT_ONLY = 4;
   }
   optional Mode mode = 1;
@@ -778,7 +795,8 @@ message SurfaceFlingerLayersConfig {
 
 // End of protos/perfetto/config/android/surfaceflinger_layers_config.proto
 
-// Begin of protos/perfetto/config/android/surfaceflinger_transactions_config.proto
+// Begin of
+// protos/perfetto/config/android/surfaceflinger_transactions_config.proto
 
 // Custom configuration for the "android.surfaceflinger.transactions" data
 // source.
@@ -799,7 +817,8 @@ message SurfaceFlingerTransactionsConfig {
   optional Mode mode = 1;
 }
 
-// End of protos/perfetto/config/android/surfaceflinger_transactions_config.proto
+// End of
+// protos/perfetto/config/android/surfaceflinger_transactions_config.proto
 
 // Begin of protos/perfetto/config/chrome/chrome_config.proto
 
@@ -3403,7 +3422,8 @@ message DataSourceConfig {
   optional ProtoLogConfig protolog_config = 126 [lazy = true];
 
   // Data source name: android.input.inputevent
-  optional AndroidInputEventConfig android_input_event_config = 128 [lazy = true];
+  optional AndroidInputEventConfig android_input_event_config = 128
+      [lazy = true];
 
   // Data source name: android.pixel.modem
   optional PixelModemConfig pixel_modem_config = 129 [lazy = true];
@@ -4352,7 +4372,7 @@ message AndroidMotionEvent {
   // Each Pointer contains the values present in its corresponding
   // MotionEvent.PointerCoords and MotionEvent.PointerProperties.
   message Pointer {
-     message AxisValue {
+    message AxisValue {
       optional int32 axis = 1;
       optional float value = 2;
     }
@@ -4368,7 +4388,8 @@ message AndroidMotionEvent {
   optional uint32 source = 3;
   optional int32 action = 4;
   optional int32 device_id = 5;
-  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common value.
+  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common
+  // value.
   optional sint32 display_id = 6;
   optional int32 classification = 7;
   optional uint32 flags = 8;
@@ -4377,10 +4398,10 @@ message AndroidMotionEvent {
   // Field numbers 10-15 are reserved for commonly used fields.
 
   // If this event was synthesized as a result of one or more different
-  // event, original_event_ids are the event_ids associated with the original events.
-  // For example, if this is an ACTION_HOVER_ENTER event that is synthesized
-  // due to an ACTION_HOVER_MOVE event entering the bounds of a window, the
-  // id of the original hover move event will be listed here.
+  // event, original_event_ids are the event_ids associated with the original
+  // events. For example, if this is an ACTION_HOVER_ENTER event that is
+  // synthesized due to an ACTION_HOVER_MOVE event entering the bounds of a
+  // window, the id of the original hover move event will be listed here.
   repeated fixed32 original_event_id = 16 [packed = true];
   // The timestamp of the ACTION_DOWN event associated with this gesture.
   optional int64 down_time_nanos = 17;
@@ -4406,7 +4427,8 @@ message AndroidKeyEvent {
   optional uint32 source = 4;
   optional int32 action = 5;
   optional int32 device_id = 6;
-  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common value.
+  // Use a signed int for display_id, because -1 (DISPLAY_IS_NONE) is a common
+  // value.
   optional sint32 display_id = 7;
   optional int32 key_code = 8;
   optional uint32 scan_code = 9;
@@ -4416,33 +4438,38 @@ message AndroidKeyEvent {
   optional uint32 policy_flags = 13;
 }
 
-// An event that traces an input event being dispatched by the system to one window.
+// An event that traces an input event being dispatched by the system to one
+// window.
 message AndroidWindowInputDispatchEvent {
   // Stores x/y values for each pointer sent to the window for events
-  // that are dispatched to a certain location on the screen. This is not relevant
-  // for KeyEvents and MotionEvents that are dispatched to focused windows.
+  // that are dispatched to a certain location on the screen. This is not
+  // relevant for KeyEvents and MotionEvents that are dispatched to focused
+  // windows.
   message DispatchedPointer {
     optional int32 pointer_id = 1;
-    // The coordinates of the pointer in the logical display space, AKA "raw coordinates".
+    // The coordinates of the pointer in the logical display space, AKA "raw
+    // coordinates".
     optional float x_in_display = 2;
     optional float y_in_display = 3;
-    // The axis values for this pointer that were modified by the window transform.
+    // The axis values for this pointer that were modified by the window
+    // transform.
     repeated AndroidMotionEvent.Pointer.AxisValue axis_value_in_window = 4;
   }
 
   // The event_id of the event that was dispatched to the window.
   optional fixed32 event_id = 1;
-  // The vsync_id of the frame in which the decision was made to dispatch the event to
-  // the window.
+  // The vsync_id of the frame in which the decision was made to dispatch the
+  // event to the window.
   optional int64 vsync_id = 2;
   // The id of the window to which the event was dispatched.
   optional int32 window_id = 3;
   // Only relevant for MotionEvents that are dispatched to a screen location.
-  // Each DispatchedPointer has a 1:1 correspondence with the Pointers in the AndroidMotionEvent.
+  // Each DispatchedPointer has a 1:1 correspondence with the Pointers in the
+  // AndroidMotionEvent.
   repeated DispatchedPointer dispatched_pointer = 4;
   // The event flags that were used when dispatching the event to this window.
-  // If the same event is dispatched to more than one window, it is possible that they
-  // were dispatched using different flag values for each window.
+  // If the same event is dispatched to more than one window, it is possible
+  // that they were dispatched using different flag values for each window.
   optional uint32 resolved_flags = 5;
 }
 
@@ -4456,7 +4483,8 @@ message AndroidInputEvent {
 
     // Traces an event being dispatched to a window.
     AndroidWindowInputDispatchEvent dispatcher_window_dispatch_event = 5;
-    AndroidWindowInputDispatchEvent dispatcher_window_dispatch_event_redacted = 6;
+    AndroidWindowInputDispatchEvent dispatcher_window_dispatch_event_redacted =
+        6;
   }
 }
 
@@ -4605,18 +4633,17 @@ message AndroidCameraFrameEvent {
   // The number of streams in the capture request.
   optional int32 num_streams = 13;
 
-  // A profiling event corresponding to a single node processing within the camera
-  // pipeline. Intuitively this corresponds to a single stage of processing to
-  // produce a camera frame.
-  // Next ID: 6
+  // A profiling event corresponding to a single node processing within the
+  // camera pipeline. Intuitively this corresponds to a single stage of
+  // processing to produce a camera frame. Next ID: 6
   message CameraNodeProcessingDetails {
     optional int64 node_id = 1;
     // The timestamp at which node processing begins to run.
     optional int64 start_processing_ns = 2;
     // The timestamp at which node processing finishes running.
     optional int64 end_processing_ns = 3;
-    // The delay between inputs becoming ready and the node actually beginning to
-    // run.
+    // The delay between inputs becoming ready and the node actually beginning
+    // to run.
     optional int64 scheduling_latency_ns = 4;
   }
   repeated CameraNodeProcessingDetails node_processing_details = 14;
@@ -4648,10 +4675,10 @@ message AndroidCameraSessionStats {
       // A list of outputs produced by this node.
       repeated int64 output_ids = 3;
 
-      // These fields capture vendor-specific additions to this proto message. In
-      // practice `vendor_data` typically contains a serialized message of the
-      // vendor's design, and `vendor_data_version` is incremented each time there
-      // is a backwards incompatible change made to the message.
+      // These fields capture vendor-specific additions to this proto message.
+      // In practice `vendor_data` typically contains a serialized message of
+      // the vendor's design, and `vendor_data_version` is incremented each time
+      // there is a backwards incompatible change made to the message.
       optional int32 vendor_data_version = 4;
       optional bytes vendor_data = 5;
     }
@@ -4668,10 +4695,10 @@ message AndroidCameraSessionStats {
       optional int64 input_node_id = 3;
       optional int64 input_id = 4;
 
-      // These fields capture vendor-specific additions to this proto message. In
-      // practice `vendor_data` typically contains a serialized message of the
-      // vendor's design, and `vendor_data_version` is incremented each time there
-      // is a backwards incompatible change made to the message.
+      // These fields capture vendor-specific additions to this proto message.
+      // In practice `vendor_data` typically contains a serialized message of
+      // the vendor's design, and `vendor_data_version` is incremented each time
+      // there is a backwards incompatible change made to the message.
       optional int32 vendor_data_version = 5;
       optional bytes vendor_data = 6;
     }
@@ -4847,7 +4874,9 @@ message FrameTimelineEvent {
 
   // FrameEnd just sends the cookie to indicate that the corresponding
   // <display/surface>frame slice's end.
-  message FrameEnd { optional int64 cookie = 1; };
+  message FrameEnd {
+    optional int64 cookie = 1;
+  };
 
   oneof event {
     ExpectedDisplayFrameStart expected_display_frame_start = 1;
@@ -5356,7 +5385,7 @@ enum HwcCompositionType {
   HWC_TYPE_CURSOR = 4;
   // Layer was composited by the device via a sideband stream
   HWC_TYPE_SIDEBAND = 5;
-   // Layer was composited by hardware optimized for display decoration
+  // Layer was composited by hardware optimized for display decoration
   HWC_TYPE_DISPLAY_DECORATION = 6;
 }
 
@@ -11661,8 +11690,8 @@ message ChromeActiveProcesses {
 }
 // End of protos/perfetto/trace/track_event/chrome_active_processes.proto
 
-// Begin of protos/perfetto/trace/track_event/chrome_application_state_info.proto
-
+// Begin of
+// protos/perfetto/trace/track_event/chrome_application_state_info.proto
 
 // Trace event arguments for application state changes.
 message ChromeApplicationStateInfo {
@@ -11680,7 +11709,8 @@ message ChromeApplicationStateInfo {
 
 // End of protos/perfetto/trace/track_event/chrome_application_state_info.proto
 
-// Begin of protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto
+// Begin of
+// protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto
 
 // Describes Chrome's Compositor scheduler's current state and associated
 // variables.
@@ -11931,9 +11961,11 @@ message CompositorTimingHistory {
   optional int64 draw_estimate_delta_us = 7;
 }
 
-// End of protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto
+// End of
+// protos/perfetto/trace/track_event/chrome_compositor_scheduler_state.proto
 
-// Begin of protos/perfetto/trace/track_event/chrome_content_settings_event_info.proto
+// Begin of
+// protos/perfetto/trace/track_event/chrome_content_settings_event_info.proto
 
 // Details about ContentSettings trace events.
 message ChromeContentSettingsEventInfo {
@@ -11942,7 +11974,8 @@ message ChromeContentSettingsEventInfo {
   // 'ContentSettings.NumberOfExceptions'.
   optional uint32 number_of_exceptions = 1;
 }
-// End of protos/perfetto/trace/track_event/chrome_content_settings_event_info.proto
+// End of
+// protos/perfetto/trace/track_event/chrome_content_settings_event_info.proto
 
 // Begin of protos/perfetto/trace/track_event/chrome_frame_reporter.proto
 
@@ -12237,7 +12270,8 @@ message ChromeMojoEventInfo {
 
 // End of protos/perfetto/trace/track_event/chrome_mojo_event_info.proto
 
-// Begin of protos/perfetto/trace/track_event/chrome_renderer_scheduler_state.proto
+// Begin of
+// protos/perfetto/trace/track_event/chrome_renderer_scheduler_state.proto
 
 // Describes the state of the RendererScheduler for a given Renderer Process.
 
@@ -12259,7 +12293,8 @@ message ChromeRendererSchedulerState {
   optional bool is_hidden = 3;
 }
 
-// End of protos/perfetto/trace/track_event/chrome_renderer_scheduler_state.proto
+// End of
+// protos/perfetto/trace/track_event/chrome_renderer_scheduler_state.proto
 
 // Begin of protos/perfetto/trace/track_event/chrome_user_event.proto
 
@@ -12277,7 +12312,8 @@ message ChromeUserEvent {
 
 // End of protos/perfetto/trace/track_event/chrome_user_event.proto
 
-// Begin of protos/perfetto/trace/track_event/chrome_window_handle_event_info.proto
+// Begin of
+// protos/perfetto/trace/track_event/chrome_window_handle_event_info.proto
 
 // Details about HWNDMessageHandler trace events.
 message ChromeWindowHandleEventInfo {
@@ -12286,7 +12322,8 @@ message ChromeWindowHandleEventInfo {
   optional fixed64 hwnd_ptr = 3;
 }
 
-// End of protos/perfetto/trace/track_event/chrome_window_handle_event_info.proto
+// End of
+// protos/perfetto/trace/track_event/chrome_window_handle_event_info.proto
 
 // Begin of protos/perfetto/trace/track_event/pixel_modem.proto
 
@@ -13071,7 +13108,8 @@ message AndroidEnergyConsumerDescriptor {
 
 // End of protos/perfetto/common/android_energy_consumer_descriptor.proto
 
-// Begin of protos/perfetto/trace/power/android_energy_estimation_breakdown.proto
+// Begin of
+// protos/perfetto/trace/power/android_energy_estimation_breakdown.proto
 
 // Energy data retrieve using the ODPM(On Device Power Monitor) API.
 // This proto represents the aidl class:
@@ -13185,7 +13223,6 @@ message BatteryCounters {
 // Begin of protos/perfetto/trace/power/power_rails.proto
 
 message PowerRails {
-
   message RailDescriptor {
     // Index corresponding to the rail
     optional uint32 index = 1;
@@ -13664,7 +13701,9 @@ message PerfSample {
 
   // If set, stack unwinding was incomplete due to an error.
   // Unset values should be treated as UNWIND_ERROR_NONE.
-  oneof optional_unwind_error { Profiling.StackUnwindError unwind_error = 16; };
+  oneof optional_unwind_error {
+    Profiling.StackUnwindError unwind_error = 16;
+  };
 
   // If set, indicates that this message is not a sample, but rather an
   // indication of data loss in the ring buffer allocated for |cpu|. Such data
@@ -14928,7 +14967,9 @@ message TracePacket {
   //
   // TODO(eseckler): Emit this field in a PacketSequenceDescriptor message
   // instead.
-  oneof optional_trusted_uid { int32 trusted_uid = 3; };
+  oneof optional_trusted_uid {
+    int32 trusted_uid = 3;
+  };
 
   // Service-assigned identifier of the packet sequence this packet belongs to.
   // Uniquely identifies a producer + writer pair within the tracing session. A
