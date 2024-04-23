@@ -12,18 +12,18 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {sqliteString} from '../base/string_utils';
-import {Duration, duration, Span, time, Time, TimeSpan} from '../base/time';
 import {exists} from '../base/utils';
-import {CurrentSearchResults, SearchSummary} from '../common/search_data';
+import {
+  CurrentSearchResults,
+  SEARCH_LIMIT,
+  SearchSource,
+} from '../common/search_data';
 import {OmniboxState} from '../common/state';
 import {globals} from '../frontend/globals';
-import {publishSearch, publishSearchResult} from '../frontend/publish';
+import {publishSearchResult} from '../frontend/publish';
 import {Engine} from '../trace_processor/engine';
 import {LONG, NUM, STR} from '../trace_processor/query_result';
 import {escapeSearchQuery} from '../trace_processor/query_utils';
-import {CPU_SLICE_TRACK_KIND} from '../tracks/cpu_slices';
-
 import {Controller} from './controller';
 
 export interface SearchControllerArgs {
@@ -32,36 +32,17 @@ export interface SearchControllerArgs {
 
 export class SearchController extends Controller<'main'> {
   private engine: Engine;
-  private previousSpan: Span<time, duration>;
-  private previousResolution: duration;
   private previousOmniboxState?: OmniboxState;
   private updateInProgress: boolean;
-  private setupInProgress: boolean;
 
   constructor(args: SearchControllerArgs) {
     super('main');
     this.engine = args.engine;
-    this.previousSpan = new TimeSpan(Time.fromRaw(0n), Time.fromRaw(1n));
     this.updateInProgress = false;
-    this.setupInProgress = true;
-    this.previousResolution = 1n;
-    this.setup().finally(() => {
-      this.setupInProgress = false;
-      this.run();
-    });
-  }
-
-  private async setup() {
-    await this.query(`create virtual table search_summary_window
-      using window;`);
-    await this.query(`create virtual table search_summary_sched_span using
-      span_join(sched PARTITIONED cpu, search_summary_window);`);
-    await this.query(`create virtual table search_summary_slice_span using
-      span_join(slice PARTITIONED track_id, search_summary_window);`);
   }
 
   run() {
-    if (this.setupInProgress || this.updateInProgress) {
+    if (this.updateInProgress) {
       return;
     }
 
@@ -70,221 +51,128 @@ export class SearchController extends Controller<'main'> {
     if (
       visibleState === undefined ||
       omniboxState === undefined ||
-      omniboxState.mode === 'COMMAND'
-    ) {
-      return;
-    }
-    const newSpan = globals.stateVisibleTime();
-    const newOmniboxState = omniboxState;
-    const newResolution = visibleState.resolution;
-    if (
-      this.previousSpan.contains(newSpan) &&
-      this.previousResolution === newResolution &&
-      this.previousOmniboxState === newOmniboxState
+      omniboxState.mode !== 'SEARCH'
     ) {
       return;
     }
 
-    // TODO(hjd): We should restrict this to the start of the trace but
-    // that is not easily available here.
-    // N.B. Timestamps can be negative.
-    const {start, end} = newSpan.pad(newSpan.duration);
-    this.previousSpan = new TimeSpan(start, end);
-    this.previousResolution = newResolution;
+    const newOmniboxState = omniboxState;
+    if (this.previousOmniboxState === newOmniboxState) {
+      return;
+    }
+
     this.previousOmniboxState = newOmniboxState;
     const search = newOmniboxState.omnibox;
-    if (search === '' || (search.length < 4 && !newOmniboxState.force)) {
-      publishSearch({
-        tsStarts: new BigInt64Array(0),
-        tsEnds: new BigInt64Array(0),
-        count: new Uint8Array(0),
-      });
+    if (search === '' || !newOmniboxState.execute) {
       publishSearchResult({
-        sliceIds: new Float64Array(0),
+        eventIds: new Float64Array(0),
         tsStarts: new BigInt64Array(0),
-        utids: new Float64Array(0),
-        sources: [],
         trackKeys: [],
+        sources: [],
         totalResults: 0,
       });
       return;
     }
 
     this.updateInProgress = true;
-    const computeSummary = this.update(
-      search,
-      newSpan.start,
-      newSpan.end,
-      newResolution,
-    ).then((summary) => {
-      publishSearch(summary);
-    });
-
-    const computeResults = this.specificSearch(search).then((searchResults) => {
-      publishSearchResult(searchResults);
-    });
-
-    Promise.all([computeSummary, computeResults]).finally(() => {
-      this.updateInProgress = false;
-      this.run();
-    });
+    this.specificSearch(search)
+      .then((searchResults) => {
+        publishSearchResult(searchResults);
+      })
+      .finally(() => {
+        this.updateInProgress = false;
+        this.run();
+      });
   }
 
   onDestroy() {}
 
-  private async update(
-    search: string,
-    start: time,
-    end: time,
-    resolution: duration,
-  ): Promise<SearchSummary> {
-    const searchLiteral = escapeSearchQuery(search);
-
-    const quantum = resolution * 10n;
-    start = Time.quantFloor(start, quantum);
-
-    const windowDur = Duration.max(Time.diff(end, start), 1n);
-    await this.query(`update search_summary_window set
-      window_start=${start},
-      window_dur=${windowDur},
-      quantum=${quantum}
-      where rowid = 0;`);
-
-    const utidRes = await this.query(`select utid from thread join process
-      using(upid) where thread.name glob ${searchLiteral}
-      or process.name glob ${searchLiteral}`);
-
-    const utids = [];
-    for (const it = utidRes.iter({utid: NUM}); it.valid(); it.next()) {
-      utids.push(it.utid);
-    }
-
-    const cpus = await this.engine.getCpus();
-    const maxCpu = Math.max(...cpus, -1);
-
-    const res = await this.query(`
-        select
-          (quantum_ts * ${quantum} + ${start}) as tsStart,
-          ((quantum_ts+1) * ${quantum} + ${start}) as tsEnd,
-          min(count(*), 255) as count
-          from (
-              select
-              quantum_ts
-              from search_summary_sched_span
-              where utid in (${utids.join(',')}) and cpu <= ${maxCpu}
-            union all
-              select
-              quantum_ts
-              from search_summary_slice_span
-              where name glob ${searchLiteral}
-          )
-          group by quantum_ts
-          order by quantum_ts;`);
-
-    const numRows = res.numRows();
-    const summary: SearchSummary = {
-      tsStarts: new BigInt64Array(numRows),
-      tsEnds: new BigInt64Array(numRows),
-      count: new Uint8Array(numRows),
-    };
-
-    const it = res.iter({tsStart: LONG, tsEnd: LONG, count: NUM});
-    for (let row = 0; it.valid(); it.next(), ++row) {
-      summary.tsStarts[row] = it.tsStart;
-      summary.tsEnds[row] = it.tsEnd;
-      summary.count[row] = it.count;
-    }
-    return summary;
-  }
-
   private async specificSearch(search: string) {
     const searchLiteral = escapeSearchQuery(search);
-    // TODO(hjd): we should avoid recomputing this every time. This will be
-    // easier once the track table has entries for all the tracks.
-    const cpuToTrackId = new Map();
-    for (const track of Object.values(globals.state.tracks)) {
-      if (exists(track?.uri)) {
-        const trackInfo = globals.trackManager.resolveTrackInfo(track.uri);
-        if (trackInfo?.kind === CPU_SLICE_TRACK_KIND) {
-          exists(trackInfo.cpu) && cpuToTrackId.set(trackInfo.cpu, track.key);
-        }
-      }
+    const searchNum = parseFloat(searchLiteral);
+    let idSearch = '';
+    if (!isNaN(searchNum) && isFinite(searchNum)) {
+      idSearch = `or slice_id = ${searchNum}`;
     }
 
-    const utidRes = await this.query(`select utid from thread join process
-    using(upid) where
-      thread.name glob ${searchLiteral} or
-      process.name glob ${searchLiteral}`);
-    const utids = [];
-    for (const it = utidRes.iter({utid: NUM}); it.valid(); it.next()) {
-      utids.push(it.utid);
-    }
-
-    const queryRes = await this.query(`
-    select
-      id as sliceId,
-      ts,
-      'cpu' as source,
-      cpu as sourceId,
-      utid
-    from sched where utid in (${utids.join(',')})
-    union
-    select
-      slice_id as sliceId,
-      ts,
-      'track' as source,
-      track_id as sourceId,
-      0 as utid
-      from slice
-      where slice.name glob ${searchLiteral}
-        or (
-          0 != CAST(${sqliteString(search)} AS INT) and
-          sliceId = CAST(${sqliteString(search)} AS INT)
-        )
-    union
-    select
-      slice_id as sliceId,
-      ts,
-      'track' as source,
-      track_id as sourceId,
-      0 as utid
-      from slice
-      join args using(arg_set_id)
-      where string_value glob ${searchLiteral} or key glob ${searchLiteral}
-    union
-    select
-      id as sliceId,
-      ts,
-      'log' as source,
-      0 as sourceId,
-      utid
-    from android_logs where msg glob ${searchLiteral}
-    order by ts
-
+    const res = await this.engine.query(`
+      select *
+      from (
+        select
+          id as eventId,
+          ts,
+          'slice' as source,
+          track_id as sourceId
+        from slice
+        where slice.name glob ${searchLiteral} ${idSearch}
+        -- Intentional union to remove duplicate slices which have both an arg
+        -- and name matching.
+        union
+        select
+          slice.id as eventId,
+          slice.ts,
+          'slice' as source,
+          slice.track_id as sourceId
+        from args
+        join slice using (arg_set_id)
+        where
+          args.string_value glob ${searchLiteral}
+          or args.key glob ${searchLiteral}
+      )
+      union all
+      select
+        id as eventId,
+        ts,
+        'android_log' as source,
+        null as sourceId
+      from android_logs
+      where msg glob ${searchLiteral}
+      order by ts
+      limit ${SEARCH_LIMIT}
     `);
 
-    const rows = queryRes.numRows();
     const searchResults: CurrentSearchResults = {
-      sliceIds: new Float64Array(rows),
-      tsStarts: new BigInt64Array(rows),
-      utids: new Float64Array(rows),
-      trackKeys: [],
+      eventIds: new Float64Array(0),
+      tsStarts: new BigInt64Array(0),
       sources: [],
+      trackKeys: [],
       totalResults: 0,
     };
 
-    const it = queryRes.iter({
-      sliceId: NUM,
+    const lowerSearch = search.toLowerCase();
+    for (const track of Object.values(globals.state.tracks)) {
+      if (!exists(track?.uri)) {
+        continue;
+      }
+      if (track.name.toLowerCase().indexOf(lowerSearch) === -1) {
+        continue;
+      }
+      searchResults.totalResults++;
+      searchResults.sources.push('track');
+      searchResults.trackKeys.push(track.key);
+    }
+
+    const rows = res.numRows();
+    searchResults.eventIds = new Float64Array(
+      searchResults.totalResults + rows,
+    );
+    searchResults.tsStarts = new BigInt64Array(
+      searchResults.totalResults + rows,
+    );
+    for (let i = 0; i < searchResults.totalResults; ++i) {
+      searchResults.eventIds[i] = -1;
+      searchResults.tsStarts[i] = -1n;
+    }
+
+    const it = res.iter({
+      eventId: NUM,
       ts: LONG,
       source: STR,
       sourceId: NUM,
-      utid: NUM,
     });
     for (; it.valid(); it.next()) {
-      let trackId = undefined;
-      if (it.source === 'cpu') {
-        trackId = cpuToTrackId.get(it.sourceId);
-      } else if (it.source === 'track') {
+      let trackId;
+      if (it.source === 'slice') {
         trackId = globals.trackManager.trackKeyByTrackId.get(it.sourceId);
       } else if (it.source === 'log') {
         const logTracks = Object.values(globals.state.tracks).filter(
@@ -296,25 +184,19 @@ export class SearchController extends Controller<'main'> {
         if (logTracks.length > 0) {
           trackId = logTracks[0].key;
         }
+      } else {
+        throw new Error('Unknown source type');
       }
-
-      // The .get() calls above could return undefined, this isn't just an else.
       if (trackId === undefined) {
         continue;
       }
 
       const i = searchResults.totalResults++;
-      searchResults.trackKeys.push(trackId);
-      searchResults.sources.push(it.source);
-      searchResults.sliceIds[i] = it.sliceId;
+      searchResults.eventIds[i] = it.eventId;
       searchResults.tsStarts[i] = it.ts;
-      searchResults.utids[i] = it.utid;
+      searchResults.sources.push(it.source as SearchSource);
+      searchResults.trackKeys.push(trackId);
     }
     return searchResults;
-  }
-
-  private async query(query: string) {
-    const result = await this.engine.query(query);
-    return result;
   }
 }

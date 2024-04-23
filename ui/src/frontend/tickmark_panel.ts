@@ -65,16 +65,15 @@ export class TickmarkPanel implements Panel {
       }
     }
 
-    const data = globals.searchSummary;
+    const data = globals.currentSearchResults;
     for (let i = 0; i < data.tsStarts.length; i++) {
       const tStart = Time.fromRaw(data.tsStarts[i]);
-      const tEnd = Time.fromRaw(data.tsEnds[i]);
-      if (!visibleSpan.intersects(tStart, tEnd)) {
+      if (!visibleSpan.contains(tStart)) {
         continue;
       }
       const rectStart =
         Math.max(visibleTimeScale.timeToPx(tStart), 0) + TRACK_SHELL_WIDTH;
-      const rectEnd = visibleTimeScale.timeToPx(tEnd) + TRACK_SHELL_WIDTH;
+      const rectEnd = rectStart + 4;
       ctx.fillStyle = '#ffe263';
       ctx.fillRect(
         Math.floor(rectStart),

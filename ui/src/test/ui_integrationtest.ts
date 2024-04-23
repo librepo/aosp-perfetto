@@ -124,6 +124,7 @@ describe('chrome_rendering_desktop', () => {
     const searchInput = '.omnibox input';
     await page.focus(searchInput);
     await page.keyboard.type('GenerateRenderPass');
+    await page.keyboard.press('Enter');
     await waitForPerfettoIdle(page);
     for (let i = 0; i < 3; i++) {
       await page.keyboard.type('\n');
