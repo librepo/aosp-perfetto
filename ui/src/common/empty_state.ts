@@ -121,6 +121,7 @@ export function createEmptyState(): State {
     omniboxState: {
       omnibox: '',
       mode: 'SEARCH',
+      execute: true,
     },
 
     status: {msg: '', timestamp: 0},
