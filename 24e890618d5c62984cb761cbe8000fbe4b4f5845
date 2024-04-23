@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6168070f_abab88dc",
+        "filename": "src/protozero/protoc_plugin/protozero_plugin.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-23T09:19:29Z",
+      "side": 0,
+      "message": "@ddiproietto@google.com I removed this `Abort()` to allow building protos like this:\n```\n$ cat typedef.proto\nimport \"google/protobuf/descriptor.proto\";\n\nextend google.protobuf.FieldOptions {\n  optional string typedef \u003d 60001;\n}\n```\n\nNot sure if you want to do some different handling instead.\n\nWith this CL the proto above gets built as an empty pbzero:\n```\n$ cat typedef.pbzero.h\nnamespace perfetto {\nnamespace protos {\nnamespace pbzero {\n\n} // Namespace.\n} // Namespace.\n} // Namespace.\n```",
+      "range": {
+        "startLine": 396,
+        "startChar": 0,
+        "endLine": 397,
+        "endChar": 60
+      },
+      "revId": "24e890618d5c62984cb761cbe8000fbe4b4f5845",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
