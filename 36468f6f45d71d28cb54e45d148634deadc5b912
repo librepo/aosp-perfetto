@@ -167,6 +167,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30774ab5_4917a095",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T16:13:51Z",
+      "side": 1,
+      "message": "IMO it makes the name longer without actually communicating any useful info. And technically you do not need to include slices from the same track (although not sure if there\u0027s actually a use for this otherwise).\n\nMipmap is fundamental to the operation we are doing here: we are trying to reduce the amount of information we send to the UI but still preserving the \"spirit\" of each pixel. The term for this is literally mipmapping.",
+      "parentUuid": "d8ea90a3_ea2e53b0",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "36468f6f45d71d28cb54e45d148634deadc5b912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f9e51c_4ecf84a2",
