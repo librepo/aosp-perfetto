@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42b2ca32_83332967",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-23T23:52:20Z",
+      "side": 1,
+      "message": "I don\u0027t think that adding proto definition is too complicated — it\u0027s just a new TrackEvent field (we have plenty). I don\u0027t think that we would need to change the UI for this — we can just handle this in TP by emitting the appropriate flows for the event latencies.\n\nRe: `uncommon situations` — my main concern here is that this patch changes the fundamental mental model for the flows: flow represents `A causes B` relationship and making it take timings of `A` and `B` into account makes the whole mental model substantially more complicated and therefore less useful in the generic cost.",
+      "parentUuid": "eaefe7db_e90d1b72",
+      "revId": "cc2cb105761b8e2f8241de0e786c40888a1a2409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4993ee78_8d2f84c9",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 3
