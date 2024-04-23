@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2680f180_cef49b23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T15:33:21Z",
+      "side": 1,
+      "message": "I\u0027m reviewing the SQL part of this CL but Steve should look at the UI part.",
+      "revId": "2a5486c4c597842375e85fa6bb463a022cd4c2b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
