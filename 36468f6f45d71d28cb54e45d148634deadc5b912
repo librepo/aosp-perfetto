@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3696cb29_45a0b659",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T15:31:31Z",
+      "side": 1,
+      "message": "Not necessary, they should be guaranteed by SQLite (also if you are using this without knowing what you are doing, you are asking for trouble).",
+      "parentUuid": "abd05f78_345f1637",
+      "range": {
+        "startLine": 83,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 15
+      },
+      "revId": "36468f6f45d71d28cb54e45d148634deadc5b912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e12bed44_ec969575",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f863cc_b5c44a81",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T15:31:31Z",
+      "side": 1,
+      "message": "Because that\u0027s too generic a name which does not describe enough what exactly we are doing here. The fact that we are mipmapping tracks is what matters here, the fact it\u0027s used by the UI for zooming is nice but not the focus.",
+      "parentUuid": "e12bed44_ec969575",
+      "range": {
+        "startLine": 84,
+        "startChar": 29,
+        "endLine": 84,
+        "endChar": 48
+      },
+      "revId": "36468f6f45d71d28cb54e45d148634deadc5b912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52f9e51c_4ecf84a2",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-04-23T14:22:15Z",
       "side": 1,
       "message": "Can you explain/link to the algorithm?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 76
+      },
+      "revId": "36468f6f45d71d28cb54e45d148634deadc5b912",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8460c698_c44a824c",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/counter_mipmap_operator.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T15:31:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52f9e51c_4ecf84a2",
       "range": {
         "startLine": 32,
         "startChar": 0,
