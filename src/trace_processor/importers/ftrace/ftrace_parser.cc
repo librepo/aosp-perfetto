@@ -231,6 +231,8 @@ enum RpmStatus {
   RPM_SUSPENDED,
   RPM_SUSPENDING,
 };
+
+const int64_t kRpmTrackCookie = 0;
 }  // namespace
 
 FtraceParser::FtraceParser(TraceProcessorContext* context)
@@ -3334,13 +3336,17 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
   int32_t rpm_status = rpm_event.status();
   StringId device_name_string_id =
       context_->storage->InternString(device_name.c_str());
-  TrackId track_id =
-      context_->track_tracker->InternLinuxDeviceTrack(device_name_string_id);
+
+  context_->track_tracker->InternLinuxDeviceTrack(device_name_string_id);
+  auto device_track_set =
+      context_->async_track_set_tracker->InternGlobalTrackSet(device_name_string_id);
 
   // A `runtime_status` event implies a potential change in state. Hence, if an
   // active slice exists for this device, end that slice.
   if (devices_with_active_rpm_slice_.find(device_name) !=
       devices_with_active_rpm_slice_.end()) {
+    TrackId track_id =
+	context_->async_track_set_tracker->End(device_track_set, kRpmTrackCookie);
     context_->slice_tracker->End(ts, track_id);
   }
 
@@ -3352,6 +3358,8 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
     return;
   }
 
+  TrackId track_id =
+      context_->async_track_set_tracker->Begin(device_track_set, kRpmTrackCookie);
   context_->slice_tracker->Begin(ts, track_id, /*category=*/kNullStringId,
                                  /*raw_name=*/GetRpmStatusStringId(rpm_status));
   devices_with_active_rpm_slice_.insert(device_name);
