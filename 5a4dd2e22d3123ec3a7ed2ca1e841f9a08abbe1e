@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c94360d7_4d392bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T16:03:31Z",
+      "side": 1,
+      "message": "Leaving UI part to Steve. Plus naming discussion from SliceMipmap CL",
+      "revId": "5a4dd2e22d3123ec3a7ed2ca1e841f9a08abbe1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
