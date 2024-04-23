@@ -119,6 +119,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc8b6bc6_cc2e7ef1",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T15:47:51Z",
+      "side": 1,
+      "message": "b/336532508\n\nFine with adding a new hotlist: I\u0027ll let you do it 😊",
+      "parentUuid": "307003e2_71529982",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61851cd8_676ac28b",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "I mean,\n```\nSELECT\n  upid,\n  IFNULL(max_running_dur, 0) AS max_running_dur,\n  IFNULL(sum_running_dur, 0) AS sum_running_dur,\n  IFNULL(running_count, 0) AS running_count,\n  IFNULL(thread_slice_count, 0) AS thread_slice_count,\n  IFNULL(perf_sample_count, 0) AS perf_sample_count,\n  IFNULL(process_slice_count, 0) AS process_slice_count,\n  IFNULL(allocation_count, 0) AS allocation_count,\n  IFNULL(graph_object_count, 0) AS graph_object_count\nFROM r\nWHERE NOT(\n  r.summary_upid IS NULL\n  AND process_slice_count IS NULL\n  AND allocation_count IS NULL\n  AND graph_object_count IS NULL\n  AND upid IN (select upid FROM process_counter_track)\n```",
       "parentUuid": "53c39ffe_d8f40a9c",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20987e5a_148e3205",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T15:47:51Z",
+      "side": 1,
+      "message": "Very smart, I like it! Switched.",
+      "parentUuid": "3d5f4747_5cce7be6",
       "range": {
         "startLine": 86,
         "startChar": 0,
