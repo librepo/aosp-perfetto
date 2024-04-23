@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2278de_0172b7cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:34:05Z",
+      "side": 1,
+      "message": "I looked at it in terms of SQL, but someone else should validate if those metrics are properly created.",
+      "revId": "0acacd9def05e95c71155e67da930293706ab0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a787757f_cc1841ba",
