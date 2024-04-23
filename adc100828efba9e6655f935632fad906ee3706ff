@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ea97291_79233dbd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-23T08:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99b29b6d_e59565f0",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 52
+      },
+      "revId": "adc100828efba9e6655f935632fad906ee3706ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ded8cf6_3096d5c1",
@@ -96,6 +120,24 @@
       "writtenOn": "2024-04-18T14:00:30Z",
       "side": 1,
       "message": "To be merged internal first",
+      "revId": "adc100828efba9e6655f935632fad906ee3706ff",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b233fece_ee0a788c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-23T08:21:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27e74f25_4e34d9ea",
       "revId": "adc100828efba9e6655f935632fad906ee3706ff",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
