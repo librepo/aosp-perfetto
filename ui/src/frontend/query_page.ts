@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import {EditorView} from 'codemirror';
 import m from 'mithril';
 
 import {Disposable} from '../base/disposable';
@@ -80,6 +81,50 @@ function getEngine(): EngineProxy | undefined {
   return engine;
 }
 
+const endpointUrl = 'https://perfetto-sql-helper.corp.google.com/generate_sql';
+
+function generateQuery(text: string, view: EditorView) {
+  const engine = getEngine();
+  if (engine) {
+    const xhr = new XMLHttpRequest();
+    xhr.open('POST', endpointUrl);
+    xhr.withCredentials = true;
+    xhr.ontimeout = () => {
+      view.dispatch({
+        changes: {from: view.state.doc.length, insert: '\nRequest timed out'},
+      });
+    };
+    xhr.onerror = () => {
+      console.log('error', xhr.getAllResponseHeaders());
+      view.dispatch({
+        changes: {from: view.state.doc.length, insert: '\nRequest failed'},
+      });
+    };
+    xhr.onload = () => {
+      if (xhr.readyState == 4 && xhr.status == 200) {
+        const response = JSON.parse(xhr.responseText);
+        const sql = response.result;
+        view.dispatch({
+          changes: {from: 0, to: view.state.doc.length, insert: sql},
+        });
+      } else {
+        view.dispatch({
+          changes: {from: view.state.doc.length, insert: '\nServer error'},
+        });
+      }
+    };
+    xhr.timeout = 30000; // 30 seconds
+
+    const formData = new FormData();
+    formData.append('prompt', text);
+    xhr.send(formData);
+  } else {
+    view.dispatch({
+      changes: {from: view.state.doc.length, insert: '\nTrace processor error'},
+    });
+  }
+}
+
 class QueryInput implements m.ClassComponent {
   private resize?: Disposable;
 
@@ -110,6 +155,15 @@ class QueryInput implements m.ClassComponent {
         runManualQuery(text);
       },
 
+      onGenerate: (text: string, view: EditorView) => {
+        if (globals.isInternalUser) {
+          view.dispatch({
+            changes: {from: text.length, insert: '\nGenerating SQL query...'},
+          });
+          generateQuery(text, view);
+        }
+      },
+
       onUpdate: (text: string) => {
         state.enteredText = text;
       },
@@ -121,7 +175,14 @@ export const QueryPage = createPage({
   view() {
     return m(
       '.query-page',
-      m(Callout, 'Enter query and press Cmd/Ctrl + Enter'),
+      m(
+        Callout,
+        'Enter query and press Cmd/Ctrl + Enter' +
+          (globals.isInternalUser
+            ? ' or generate query from plaintext description' +
+              ' with Cmd/Ctrl + B'
+            : ''),
+      ),
       m(QueryInput),
       state.executedQuery === undefined
         ? null

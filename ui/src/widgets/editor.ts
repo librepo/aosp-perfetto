@@ -30,6 +30,9 @@ export interface EditorAttrs {
   // Callback for the Ctrl/Cmd + Enter key binding.
   onExecute?: (text: string) => void;
 
+  // Callback for the Ctrl/Cmd + B.
+  onGenerate?: (text: string, view: EditorView) => void;
+
   // Callback for every change to the text.
   onUpdate?: (text: string) => void;
 }
@@ -41,6 +44,7 @@ export class Editor implements m.ClassComponent<EditorAttrs> {
   oncreate({dom, attrs}: m.CVnodeDOM<EditorAttrs>) {
     const keymaps = [indentWithTab];
     const onExecute = attrs.onExecute;
+    const onGenerate = attrs.onGenerate;
     const onUpdate = attrs.onUpdate;
 
     if (onExecute) {
@@ -60,6 +64,17 @@ export class Editor implements m.ClassComponent<EditorAttrs> {
             text = selectedText;
           }
           onExecute(text);
+          return true;
+        },
+      });
+    }
+
+    if (onGenerate) {
+      keymaps.push({
+        key: 'Mod-b',
+        run: (view: EditorView) => {
+          const text = view.state.doc.toString();
+          onGenerate(text, view);
           return true;
         },
       });
