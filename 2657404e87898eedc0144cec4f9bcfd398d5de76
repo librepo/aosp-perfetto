@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "307003e2_71529982",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T15:32:36Z",
+      "side": 1,
+      "message": "It would be great, thank you. WDYT about creating a new hotlist for stdlib? Maybe it can be kinda decoupled from trace_processor",
+      "parentUuid": "50d61d9c_a5ce4077",
+      "range": {
+        "startLine": 47,
+        "startChar": 22,
+        "endLine": 47,
+        "endChar": 53
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61851cd8_676ac28b",
         "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
         "patchSetId": 2
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "No the UI would also need to use OR, it directly queries this table (this is what I meant by this is very specific to UI needs).",
       "parentUuid": "61851cd8_676ac28b",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 54
+      },
+      "revId": "2657404e87898eedc0144cec4f9bcfd398d5de76",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5f4747_5cce7be6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/ui/summary/processes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T15:32:36Z",
+      "side": 1,
+      "message": "I mean,\n```\nSELECT\n  upid,\n  IFNULL(max_running_dur, 0) AS max_running_dur,\n  IFNULL(sum_running_dur, 0) AS sum_running_dur,\n  IFNULL(running_count, 0) AS running_count,\n  IFNULL(thread_slice_count, 0) AS thread_slice_count,\n  IFNULL(perf_sample_count, 0) AS perf_sample_count,\n  IFNULL(process_slice_count, 0) AS process_slice_count,\n  IFNULL(allocation_count, 0) AS allocation_count,\n  IFNULL(graph_object_count, 0) AS graph_object_count\nFROM r\nWHERE NOT(\n  r.summary_upid IS NULL\n  AND process_slice_count IS NULL\n  AND allocation_count IS NULL\n  AND graph_object_count IS NULL\n  AND upid IN (select upid FROM process_counter_track)\n```",
+      "parentUuid": "53c39ffe_d8f40a9c",
       "range": {
         "startLine": 86,
         "startChar": 0,
