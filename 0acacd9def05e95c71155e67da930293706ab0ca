@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a787757f_cc1841ba",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:32:55Z",
+      "side": 1,
+      "message": "Maybe you can create a table with this + everything else needed for other views? This way it should be cleaner and faster",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 1
+      },
+      "revId": "0acacd9def05e95c71155e67da930293706ab0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7e3b754_59a9f704",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 15
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:32:55Z",
+      "side": 1,
+      "message": "recommended SQL formatting would be \n```\n\u0027total_start_sum\u0027, \n(\n  SELECT SUM(total_dur)\n  FROM android_app_process_starts\n  WHERE proc_start_ts \u003e first_user_unlocked()\n),\n```\nPlease change here and below to increase readability.",
+      "range": {
+        "startLine": 126,
+        "startChar": 32,
+        "endLine": 127,
+        "endChar": 57
+      },
+      "revId": "0acacd9def05e95c71155e67da930293706ab0ca",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
