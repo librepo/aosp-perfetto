@@ -13,53 +13,62 @@
 // limitations under the License.
 
 import {
-  NUM,
   Plugin,
   PluginContextTrace,
   PluginDescriptor,
-  STR_NULL,
+  STR,
 } from '../../public';
 import {ASYNC_SLICE_TRACK_KIND} from '../../tracks/async_slices';
 import {AsyncSliceTrackV2} from '../../tracks/async_slices/async_slice_track_v2';
+
+function splitCsvString(csvString: string): number[] {
+  // Handle empty or undefined input
+  if (!csvString) {
+    return []; // Return an empty array if the input is empty
+  }
+
+  const numberStrings = csvString.split(',');
+
+  // Convert each string to a number and handle potential errors
+  const numbers: number[] = numberStrings.map(str => {
+    const num = parseFloat(str.trim()); // Trim whitespace before parsing
+    if (isNaN(num)) {
+      throw new Error(`Invalid number format in CSV string: ${str}`);
+    }
+    return num;
+  });
+
+  return numbers;
+}
 
 // This plugin renders visualizations of runtime power state transitions for
 // Linux kernel devices (devices managed by Linux drivers).
 class LinuxKernelDevices implements Plugin {
   async onTraceLoad(ctx: PluginContextTrace): Promise<void> {
     const result = await ctx.engine.query(`
-      with
-        slices_tracks as materialized (
-          select distinct track_id
-          from slice
-        ),
-        tracks as (
-          select
-            linux_device_track.id as track_id,
-            linux_device_track.name
-          from linux_device_track
-          join slices_tracks on
-          slices_tracks.track_id = linux_device_track.id
-        )
       select
         t.name,
-        t.track_id as trackId
-      from tracks as t
+        group_concat(t.id) as trackIds
+      from track as t
+      join linux_device_track as l on
+      t.name = l.name
+      group by t.name
       order by t.name;
     `);
 
     const it = result.iter({
-      name: STR_NULL,
-      trackId: NUM,
+      name: STR,
+      trackIds: STR,
     });
 
     for (; it.valid(); it.next()) {
-      const trackId = it.trackId;
-      const displayName = it.name ?? `${trackId}`;
+      const trackIds = it.trackIds;
+      const displayName = it.name;
 
       ctx.registerStaticTrack({
         uri: `org.kernel.LinuxKernelDevices#${displayName}`,
         displayName,
-        trackIds: [trackId],
+        trackIds: splitCsvString(trackIds),
         kind: ASYNC_SLICE_TRACK_KIND,
         trackFactory: ({trackKey}) => {
           return new AsyncSliceTrackV2(
@@ -67,8 +76,8 @@ class LinuxKernelDevices implements Plugin {
               engine: ctx.engine,
               trackKey,
             },
-            0,
-            [trackId],
+            1,
+            splitCsvString(trackIds),
           );
         },
         groupName: `Linux Kernel Devices`,
