@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd1e32a_93418571",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:11:55Z",
+      "side": 1,
+      "message": "\"An implementation of a segment tree data structure [1] with:\n- implicit parent-child relationships\n- requirement for the number of values being a power of two which turns the tree into a forest.\" or something like that. Current sentence structure is difficult to parse.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 63
+      },
+      "revId": "595e500060d4566262aafd63e7a5ed3bdf6a009a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed227b53_3798c37e",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:11:55Z",
+      "side": 1,
+      "message": "\"operation AggOp (such as X)\", because not everyone finished maths",
+      "range": {
+        "startLine": 34,
+        "startChar": 3,
+        "endLine": 34,
+        "endChar": 8
+      },
+      "revId": "595e500060d4566262aafd63e7a5ed3bdf6a009a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f247360_962e757e",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:11:55Z",
+      "side": 1,
+      "message": "I didn\u0027t know what mipmap is, and do you think it\u0027s obv to standard software dev? If yes leave, if not, simplify the lingo",
+      "range": {
+        "startLine": 51,
+        "startChar": 22,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "595e500060d4566262aafd63e7a5ed3bdf6a009a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "251cc5b4_e67d2d57",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:11:55Z",
+      "side": 1,
+      "message": "Maybe it would be better to return the index?",
+      "range": {
+        "startLine": 94,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 6
+      },
+      "revId": "595e500060d4566262aafd63e7a5ed3bdf6a009a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
