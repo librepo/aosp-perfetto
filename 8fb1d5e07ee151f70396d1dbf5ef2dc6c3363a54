@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fae0eb6_6f0f270a",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:19:15Z",
+      "side": 1,
+      "message": "I don\u0027t understand this order by. You want to get the start of \"*android.intent.action.USER_UNLOCKED*\", so why do you order by one result. This MIN(ts) would already aggregate everything. Same with LIMIT 1. \nChange here and below (and other file). Maybe you can also export it to a function to make it more readable? \n```\nCREATE PERFETTO FUNCTION first_user_unlocked() RETURNS INT AS \nSELECT COALESCE(MIN(ts), 0) FROM thread_slice\nWHERE name GLOB \"*android.intent.action.USER_UNLOCKED*\";\n```",
+      "range": {
+        "startLine": 210,
+        "startChar": 70,
+        "endLine": 211,
+        "endChar": 17
+      },
+      "revId": "8fb1d5e07ee151f70396d1dbf5ef2dc6c3363a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c37016_1002dc2e",
+        "filename": "src/trace_processor/metrics/sql/android/android_boot.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:19:15Z",
+      "side": 1,
+      "message": "Maybe you can make perfetto view out of it to increase readability?",
+      "range": {
+        "startLine": 226,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 9
+      },
+      "revId": "8fb1d5e07ee151f70396d1dbf5ef2dc6c3363a54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
