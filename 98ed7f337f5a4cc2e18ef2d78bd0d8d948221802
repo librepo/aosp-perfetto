@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b0ccfae_da6c700d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-23T11:46:12Z",
+      "side": 1,
+      "message": "nit: formatting",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 0
+      },
+      "revId": "98ed7f337f5a4cc2e18ef2d78bd0d8d948221802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b68aedf2_effd3fce",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1630,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-23T11:46:12Z",
+      "side": 1,
+      "message": "Are these not interconnect events? Does it make sense to put them on the same track as the scheduled thread and not a separate track altogether?",
+      "range": {
+        "startLine": 1630,
+        "startChar": 46,
+        "endLine": 1630,
+        "endChar": 63
+      },
+      "revId": "98ed7f337f5a4cc2e18ef2d78bd0d8d948221802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e889ff5c_f9bbbbb7",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1633,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-23T11:46:12Z",
+      "side": 1,
+      "message": "you already have a c string, you can turn it directly into a base::StringView",
+      "range": {
+        "startLine": 1631,
+        "startChar": 0,
+        "endLine": 1633,
+        "endChar": 78
+      },
+      "revId": "98ed7f337f5a4cc2e18ef2d78bd0d8d948221802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09fb601_9924ac80",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/google_icc_trace/google_icc_event/format",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-23T11:46:12Z",
+      "side": 1,
+      "message": "since the actual tracepoint definition isn\u0027t finalised, driveby suggestions:\n* look into __string fields instead of strscpy.\n* should this even be based on strings? Check which data is expected to be recorded through these events.\n* timestamp is likely redundant unless it\u0027s in a different time domain to ftrace events.\n* fmt string doesn\u0027t need \"\\n\" at the end.",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "98ed7f337f5a4cc2e18ef2d78bd0d8d948221802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "891c88fc_f19dab19",
+        "filename": "src/traced/probes/ftrace/test/data/synthetic/events/google_irm_trace/google_irm_event/format",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-23T11:46:12Z",
+      "side": 1,
+      "message": "copypaste error",
+      "range": {
+        "startLine": 1,
+        "startChar": 6,
+        "endLine": 1,
+        "endChar": 22
+      },
+      "revId": "98ed7f337f5a4cc2e18ef2d78bd0d8d948221802",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
