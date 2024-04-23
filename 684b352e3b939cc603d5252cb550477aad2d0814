@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1468f237_e078ab8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-23T10:16:34Z",
+      "side": 1,
+      "message": "It seems like a bit of a shame just to lose this feature entirely. It might make more sense to defer the expensive query until the the first time the args panel is shown maybe? But I understand this might be a bit of a pain for this niche feature.\n\nOn the other hand, I\u0027m a big fan of removing this sort of cached data from the global state, so, thanks!",
+      "revId": "684b352e3b939cc603d5252cb550477aad2d0814",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
