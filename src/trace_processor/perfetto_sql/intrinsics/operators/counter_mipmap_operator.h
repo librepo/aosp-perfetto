@@ -19,7 +19,6 @@
 
 #include <sqlite3.h>
 #include <cstdint>
-#include <optional>
 #include <vector>
 
 #include "src/trace_processor/containers/implicit_segment_forest.h"
