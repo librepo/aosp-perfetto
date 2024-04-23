@@ -16,6 +16,75 @@
       "message": "PTAL thanks!",
       "revId": "960005a09f1068b95d2d596db65984f32f85b269",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49621d2_3d7c6105",
+        "filename": "src/trace_processor/db/column/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:29:16Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 40,
+        "startChar": 66,
+        "endLine": 40,
+        "endChar": 78
+      },
+      "revId": "960005a09f1068b95d2d596db65984f32f85b269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1ac7dd_f8b89849",
+        "filename": "src/trace_processor/db/column/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:29:16Z",
+      "side": 1,
+      "message": "I think it\u0027s more readable without it",
+      "range": {
+        "startLine": 47,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "960005a09f1068b95d2d596db65984f32f85b269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8928c488_119e6b49",
+        "filename": "src/trace_processor/db/column/utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T13:29:16Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 51,
+        "startChar": 66,
+        "endLine": 51,
+        "endChar": 78
+      },
+      "revId": "960005a09f1068b95d2d596db65984f32f85b269",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
