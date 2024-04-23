@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ed3198_db46837a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-23T21:17:03Z",
+      "side": 1,
+      "message": "As an external contribution, I don\u0027t believe i can submit this CL on my own. Can you help submit when you get a chance? Thanks!",
+      "revId": "33ca81a460ecfae7e3ed6be75f0c72c1b11deffb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
