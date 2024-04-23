@@ -16,6 +16,9 @@
 
 #include "src/trace_processor/importers/ftrace/ftrace_parser.h"
 
+#include <iterator>
+#include <sstream>
+
 #include "perfetto/base/logging.h"
 #include "perfetto/base/status.h"
 #include "perfetto/ext/base/string_utils.h"
@@ -224,6 +227,72 @@ std::string GetUfsCmdString(uint32_t ufsopcode, uint32_t gid) {
     buffer = buffer + gid_str.c_str();
   }
   return buffer;
+}
+
+std::string GetPmEventString(int64_t event) {
+  switch (event) {
+    case 0x2:
+      return "suspend";
+    case 0x10:
+      return "resume";
+    case 0x1:
+      return "freeze";
+    case 0x8:
+      return "quiesce";
+    case 0x4:
+      return "hibernate";
+    case 0x20:
+      return "thaw";
+    case 0x40:
+      return "restore";
+    case 0x80:
+      return "recover";
+    default:
+      return "(unknown PM event)";
+  }
+}
+
+struct CallbackInfo {
+  std::string callback_phase;
+  std::string callback_type;
+};
+
+CallbackInfo ExtractCallbackInfo(std::string pm_ops,
+                                 const std::string& event_type) {
+  if (pm_ops == "") {
+    if (event_type == "suspend")
+      pm_ops = "prepare";
+    else if (event_type == "resume")
+      pm_ops = "complete";
+  }
+  std::string callback_phase, callback_type;
+
+  std::istringstream iss(pm_ops);
+  std::vector<std::string> pm_ops_tokens(
+      (std::istream_iterator<std::string>(iss)),
+      std::istream_iterator<std::string>());
+
+  const std::vector<std::string> valid_phases = {"prepare", "complete", "early",
+                                                 "late", "noirq"};
+  auto it_phase = std::find_first_of(pm_ops_tokens.begin(), pm_ops_tokens.end(),
+                                     valid_phases.begin(), valid_phases.end());
+  if (it_phase != pm_ops_tokens.end()) {
+    callback_phase = *it_phase;
+  }
+
+  const std::vector<std::string> valid_types = {"bus",    "class", "power",
+                                                "legacy", "type",  "domain"};
+  for (const std::string& pm_ops_token : pm_ops_tokens) {
+    if (std::find(valid_types.begin(), valid_types.end(), pm_ops_token) !=
+        valid_types.end()) {
+      callback_type += pm_ops_token + " ";
+    }
+  }
+  if (!callback_type.empty()) {
+    callback_type.pop_back();
+  }
+
+  return CallbackInfo{callback_phase, callback_type};
 }
 
 enum RpmStatus {
@@ -1158,6 +1227,14 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       }
       case FtraceEvent::kGoogleIrmEventFieldNumber: {
         ParseGoogleIrmEvent(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kDevicePmCallbackStartFieldNumber: {
+        ParseDevicePmCallbackStart(ts, fld_bytes);
+        break;
+      }
+      case FtraceEvent::kDevicePmCallbackEndFieldNumber: {
+        ParseDevicePmCallbackEnd(ts, fld_bytes);
         break;
       }
       default:
@@ -3390,6 +3467,57 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
   context_->slice_tracker->Begin(ts, track_id, /*category=*/kNullStringId,
                                  /*raw_name=*/GetRpmStatusStringId(rpm_status));
   devices_with_active_rpm_slice_.insert(device_name);
+}
+
+void FtraceParser::ParseDevicePmCallbackStart(int64_t ts,
+                                              protozero::ConstBytes blob) {
+  protos::pbzero::DevicePmCallbackStartFtraceEvent::Decoder dpm_event(
+      blob.data, blob.size);
+
+  // Device here refers to anything managed by a Linux kernel driver.
+  std::string device_name = dpm_event.device().ToStdString();
+  if (suspend_resume_cookie_map_.find(device_name) ==
+      suspend_resume_cookie_map_.end()) {
+    suspend_resume_cookie_map_[device_name] = suspend_resume_cookie_map_.size();
+  }
+
+  std::string event = GetPmEventString(dpm_event.event());
+  std::string pm_ops = dpm_event.pm_ops().ToStdString();
+  auto pm_ops_pair = ExtractCallbackInfo(pm_ops, event);
+
+  std::string display_name =
+      dpm_event.driver().ToStdString() + " " + device_name + " " + event;
+  if (pm_ops_pair.callback_phase != "")
+    display_name += ":" + pm_ops_pair.callback_phase;
+
+  StringId display_name_id =
+      context_->storage->InternString(display_name.c_str());
+  StringId callback_type_string_id =
+      context_->storage->InternString(pm_ops_pair.callback_type.c_str());
+
+  auto device_track_set =
+      context_->async_track_set_tracker->InternGlobalTrackSet(
+          suspend_resume_name_id_);
+  TrackId track_id = context_->async_track_set_tracker->Begin(
+      device_track_set, suspend_resume_cookie_map_[device_name]);
+  context_->slice_tracker->Begin(ts, track_id, callback_type_string_id,
+                                 display_name_id);
+}
+
+void FtraceParser::ParseDevicePmCallbackEnd(int64_t ts,
+                                            protozero::ConstBytes blob) {
+  protos::pbzero::DevicePmCallbackEndFtraceEvent::Decoder dpm_event(blob.data,
+                                                                    blob.size);
+
+  // Device here refers to anything managed by a Linux kernel driver.
+  std::string device_name = dpm_event.device().ToStdString();
+
+  auto device_track_set =
+      context_->async_track_set_tracker->InternGlobalTrackSet(
+          suspend_resume_name_id_);
+  TrackId track_id = context_->async_track_set_tracker->End(
+      device_track_set, suspend_resume_cookie_map_[device_name]);
+  context_->slice_tracker->End(ts, track_id);
 }
 
 void FtraceParser::ParsePanelWriteGeneric(int64_t timestamp,
