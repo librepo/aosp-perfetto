@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8814f6a_d59dea65",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-23T10:16:37Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 11,
+        "startChar": 26,
+        "endLine": 11,
+        "endChar": 69
+      },
+      "revId": "da9f96dc4124201c4f375c220319c5201791b467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2d8b51_67dd73a7",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/OWNERS",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-23T10:16:37Z",
+      "side": 1,
+      "message": "nit spelling: because",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "da9f96dc4124201c4f375c220319c5201791b467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b80247_2825ce77",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/OWNERS",
+        "patchSetId": 5
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-23T10:16:37Z",
+      "side": 1,
+      "message": "does this mean every sub-folder needs the owners as well?\n\nCan we add a comment to this effect at the top to make it clear?",
+      "range": {
+        "startLine": 4,
+        "startChar": 16,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "da9f96dc4124201c4f375c220319c5201791b467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ea51930_2ee10e10",
+        "filename": "test/trace_processor/diff_tests/stdlib/OWNERS",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-23T10:16:37Z",
+      "side": 1,
+      "message": "nit spelling: because",
+      "range": {
+        "startLine": 1,
+        "startChar": 38,
+        "endLine": 1,
+        "endChar": 45
+      },
+      "revId": "da9f96dc4124201c4f375c220319c5201791b467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
