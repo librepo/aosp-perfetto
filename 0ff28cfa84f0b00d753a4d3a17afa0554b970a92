@@ -45,6 +45,30 @@
       },
       "revId": "0ff28cfa84f0b00d753a4d3a17afa0554b970a92",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b31de9_4c22e6d1",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T15:52:33Z",
+      "side": 1,
+      "message": "As discussed on counter patch.",
+      "parentUuid": "87b5a123_5e63f998",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "0ff28cfa84f0b00d753a4d3a17afa0554b970a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
