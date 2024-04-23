@@ -21,6 +21,9 @@
 #include "perfetto/ext/base/string_utils.h"
 #include "perfetto/protozero/proto_decoder.h"
 
+#include <sstream>
+#include <iterator>
+
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/importers/common/args_tracker.h"
 #include "src/trace_processor/importers/common/async_track_set_tracker.h"
@@ -1147,6 +1150,14 @@ base::Status FtraceParser::ParseFtraceEvent(uint32_t cpu,
       case FtraceEvent::kPanelWriteGenericFieldNumber: {
         ParsePanelWriteGeneric(ts, pid, fld_bytes);
         break;
+      }
+      case FtraceEvent::kDevicePmCallbackStartFieldNumber: {
+        ParseDevicePmCallbackStart(ts, fld_bytes);
+	break;
+      }
+      case FtraceEvent::kDevicePmCallbackEndFieldNumber: {
+        ParseDevicePmCallbackEnd(ts, fld_bytes);
+	break;
       }
       default:
         break;
@@ -3117,12 +3128,14 @@ void FtraceParser::ParseSuspendResume(int64_t timestamp,
 
   base::StackString<64> str("%s(%" PRIu32 ")", action_name.c_str(), val);
   std::string current_action = str.ToStdString();
-
+  if (device_cookie_map_.find(current_action) == device_cookie_map_.end()) {
+      device_cookie_map_[current_action] = suspend_resume_cookie_count_++;	
+  }
   StringId slice_name_id = context_->storage->InternString(str.string_view());
 
   if (!evt.start()) {
     TrackId end_id = context_->async_track_set_tracker->End(
-        async_track, static_cast<int64_t>(val));
+        async_track, device_cookie_map_[current_action]);
     context_->slice_tracker->End(timestamp, end_id);
     ongoing_suspend_resume_actions[current_action] = false;
     return;
@@ -3131,7 +3144,7 @@ void FtraceParser::ParseSuspendResume(int64_t timestamp,
   // Complete the previous action before starting a new one.
   if (ongoing_suspend_resume_actions[current_action]) {
     TrackId end_id = context_->async_track_set_tracker->End(
-        async_track, static_cast<int64_t>(val));
+        async_track, device_cookie_map_[current_action]);
     auto args_inserter = [this](ArgsTracker::BoundInserter* inserter) {
       inserter->AddArg(replica_slice_id_, Variadic::Boolean(true));
     };
@@ -3140,7 +3153,7 @@ void FtraceParser::ParseSuspendResume(int64_t timestamp,
   }
 
   TrackId start_id = context_->async_track_set_tracker->Begin(
-      async_track, static_cast<int64_t>(val));
+      async_track,  device_cookie_map_[current_action]);
   context_->slice_tracker->Begin(timestamp, start_id, suspend_resume_name_id_,
                                  slice_name_id);
   ongoing_suspend_resume_actions[current_action] = true;
@@ -3356,6 +3369,86 @@ void FtraceParser::ParseRpmStatus(int64_t ts, protozero::ConstBytes blob) {
                                  /*raw_name=*/GetRpmStatusStringId(rpm_status));
   devices_with_active_rpm_slice_.insert(device_name);
 }
+
+std::string GetPmEventString(int64_t event) {
+   switch (event) {
+     case 2: return "suspend";
+     case 16: return "resume";
+   }
+   return "UNDEFINED";
+}
+
+std::pair<std::string, std::string> extractCallbackInfo(const std::string& input) {
+    std::string callback_phase, callback_type;
+
+    std::istringstream iss(input);
+    std::vector<std::string> words((std::istream_iterator<std::string>(iss)),
+                                     std::istream_iterator<std::string>());
+
+    const std::vector<std::string> valid_phases = {"prepare", "complete", "early", "late", "noirq"};
+    auto it_phase = std::find_first_of(words.begin(), words.end(), valid_phases.begin(), valid_phases.end());
+    if (it_phase != words.end()) {
+        callback_phase = *it_phase;
+    }
+
+    const std::vector<std::string> valid_types = {"bus", "class", "power", "legacy", "type", "domain"};
+    for (const std::string& word : words) {
+        if (std::find(valid_types.begin(), valid_types.end(), word) != valid_types.end()) {
+            callback_type += word + " ";
+        }
+    }
+    if (!callback_type.empty()) {
+        callback_type.pop_back(); 
+    }
+
+    return std::make_pair(callback_phase, callback_type);
+}
+
+void FtraceParser::ParseDevicePmCallbackStart(int64_t ts, protozero::ConstBytes blob) {
+  protos::pbzero::DevicePmCallbackStartFtraceEvent::Decoder dpm_event(blob.data, blob.size);
+
+  // Device here refers to anything managed by a Linux kernel driver.
+  std::string device_name = dpm_event.device().ToStdString();
+  if (device_cookie_map_.find(device_name) == device_cookie_map_.end()) {
+  	device_cookie_map_[device_name] = suspend_resume_cookie_count_++;
+  }
+  
+  std::string event = GetPmEventString(dpm_event.event());
+  std::string pm_ops = dpm_event.pm_ops().ToStdString();
+  if (pm_ops == "") {
+	if (event == "suspend") pm_ops = "prepare";
+	else pm_ops = "complete";
+  } 
+  auto pm_ops_pair = extractCallbackInfo(pm_ops);
+  
+  std::string display_name = dpm_event.driver().ToStdString() + " " + device_name + " " + event;
+  if (pm_ops_pair.first != "")
+    display_name += ":" + pm_ops_pair.first;
+
+  StringId display_name_id = context_->storage->InternString(display_name.c_str());
+  StringId callback_type_string_id =
+	  context_->storage->InternString(pm_ops_pair.second.c_str());
+
+  auto device_track_set =
+      context_->async_track_set_tracker->InternGlobalTrackSet(suspend_resume_name_id_);
+  TrackId track_id =
+      context_->async_track_set_tracker->Begin(device_track_set, device_cookie_map_[device_name]);
+  context_->slice_tracker->Begin(ts, track_id, callback_type_string_id, display_name_id);
+}
+
+void FtraceParser::ParseDevicePmCallbackEnd(int64_t ts, protozero::ConstBytes blob) {
+  protos::pbzero::DevicePmCallbackEndFtraceEvent::Decoder dpm_event(blob.data, blob.size);
+
+  // Device here refers to anything managed by a Linux kernel driver.
+  std::string device_name = dpm_event.device().ToStdString();
+
+  auto device_track_set =
+      context_->async_track_set_tracker->InternGlobalTrackSet(suspend_resume_name_id_);
+  TrackId track_id =
+      context_->async_track_set_tracker->End(device_track_set, device_cookie_map_[device_name]);
+  context_->slice_tracker->End(ts, track_id);
+}
+
 
 void FtraceParser::ParsePanelWriteGeneric(int64_t timestamp,
                                           uint32_t pid,
