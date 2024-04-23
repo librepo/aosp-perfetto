@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "83b4f598_33a6682b",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/startups_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-23T13:54:23Z",
+      "side": 1,
+      "message": "I also would not say this is the \"preferred\" way in all contexts, just from the app perspective. From the system perspective, the current ts_end is still what people want.\n\n+1 on adding a comment saying that for apps to prefer the other table instead.",
+      "parentUuid": "8114c379_947e6374",
+      "revId": "636d7cad343c236fe94b25e255da55d8758db470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "acbba2e9_61d8580d",
         "filename": "test/trace_processor/diff_tests/stdlib/android/startups_tests.py",
         "patchSetId": 13
