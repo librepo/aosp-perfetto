@@ -40,11 +40,7 @@ import {globals} from './globals';
 import {PanelSize} from './panel';
 import {DEFAULT_SLICE_LAYOUT, SliceLayout} from './slice_layout';
 import {NewTrackArgs} from './track';
-import {
-  BUCKETS_PER_PIXEL,
-  CacheKey,
-  TimelineCache,
-} from '../core/timeline_cache';
+import {BUCKETS_PER_PIXEL, CacheKey} from '../core/timeline_cache';
 
 // The common class that underpins all tracks drawing slices.
 
@@ -678,9 +674,6 @@ export abstract class BaseSliceTrack<
     }
 
     const extraCols = this.extraSqlColumns.join(',');
-
-    // TODO(hjd): Count and expose the number of slices summarized in
-    // each bucket?
     const queryRes = await this.engine.query(`
       SELECT
         z.ts,
