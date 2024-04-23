@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2461fc8_71b878bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/frames/timeline.sql",
+        "patchSetId": 13
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T07:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a680eb8_bcbc9932",
+      "revId": "636d7cad343c236fe94b25e255da55d8758db470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b11aed59_62b1a52e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-04-19T18:50:43Z",
       "side": 1,
       "message": "doesn\u0027t need to be this CL, but now that we have a better metric for startup time which accounts for renderthread, is there a path to deprecating ts_end and dur in the existing android_startups view?",
+      "revId": "636d7cad343c236fe94b25e255da55d8758db470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8114c379_947e6374",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/startups_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T07:35:24Z",
+      "side": 1,
+      "message": "I think we would just add in a comment that this is now a preferred way of getting startups. We can\u0027t really deprecate parts of android_startups, it\u0027s an API.\n\nAfter macrobenchmark migrates I will add a CL which would add this disclaimer to the documentation",
+      "parentUuid": "b11aed59_62b1a52e",
       "revId": "636d7cad343c236fe94b25e255da55d8758db470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -65,6 +101,24 @@
       "writtenOn": "2024-04-19T18:50:43Z",
       "side": 1,
       "message": "looking at the trace, I assume the reason for these two is two separate processes - can you add process/package name to the table, so android_startup_time_to_display is easier to filter?\n\nor is that up to joins with this sort of select statement to do?\n\nI\u0027m not clear where\u0027s the conventional place to mix process name in - in the android_startup_time_to_display view, or in the metric\n\neither way, I think the test would benefit from showing package like the above tests",
+      "revId": "636d7cad343c236fe94b25e255da55d8758db470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "560cebbc_ee6ad3d2",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/startups_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T07:35:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "014a25cc_fe298615",
       "revId": "636d7cad343c236fe94b25e255da55d8758db470",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
