@@ -19,39 +19,82 @@
 #include <cstdint>
 #include <optional>
 
+#include "perfetto/base/logging.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
+#include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
 namespace trace_processor {
+
+using RowReference = tables::ThreadStateTable::RowReference;
+using RowNumber = tables::ThreadStateTable::RowNumber;
+
 ThreadStateTracker::ThreadStateTracker(TraceProcessorContext* context)
     : storage_(context->storage.get()),
       context_(context),
       running_string_id_(storage_->InternString("Running")),
-      runnable_string_id_(storage_->InternString("R")) {}
+      runnable_string_id_(storage_->InternString("R")),
+      runnable_preempted_string_id_(storage_->InternString("R+")) {}
+
 ThreadStateTracker::~ThreadStateTracker() = default;
 
+// TODO: make a note of b/186509316 for concurrent sched?
+// Looks like a kernel bug or data loss though.
+// TODO: removed the "data_loss_cond" codepath that was mostly there for early
+// trace events, where a speculatively opened runnable slice disagreed with the
+// first switch-out seen on a cpu. dur=-1 is hacky anyway, can we do better
+// while still keeping the row inserted? Note that we can't wait for stable
+// sched across all cpus since that's too pessimistic.
 void ThreadStateTracker::PushSchedSwitchEvent(int64_t event_ts,
                                               uint32_t cpu,
                                               UniqueTid prev_utid,
                                               StringId prev_state,
                                               UniqueTid next_utid) {
-  // Code related to previous utid. If the thread wasn't running before we know
-  // we lost data and should close the slice accordingly.
-  bool data_loss_cond =
-      HasPreviousRowNumbersForUtid(prev_utid) &&
-      !IsRunning(RowNumToRef(prev_row_numbers_for_thread_[prev_utid]->last_row)
-                     .state());
-  ClosePendingState(event_ts, prev_utid, data_loss_cond);
+  // Switch out:
+
+  // Special case: remember the switch-out state for a to-be-resolved wakeup.
+  // Some kernels will record a blocked prev_state, some will instead observe
+  // that the thread is already runnable, but it's not important to us here.
+  // TODO: in fact, we never use the state, it could be a bool for "have seen
+  // switch-out".
+  auto* prev_unresolved_wakeup = unresolved_wakeups_.Find(prev_utid);
+  if (prev_unresolved_wakeup) {
+    PERFETTO_DCHECK(!prev_unresolved_wakeup->next_switch_out_state.has_value());
+    prev_unresolved_wakeup->next_switch_out_state = prev_state;
+  }
+
+  ClosePendingState(event_ts, prev_utid);
   AddOpenState(event_ts, prev_utid, prev_state);
 
-  // Code related to next utid.
-  // Due to forced migration, it is possible for the same thread to be
-  // scheduled on different CPUs at the same time.
-  // We work around this problem by truncating the previous state to the start
-  // of this state and starting the next state normally. This is why we don't
-  // check whether previous state is running/runnable. See b/186509316 for
-  // details and an example on when this happens.
-  ClosePendingState(event_ts, next_utid, false);
+  // Switch in:
+
+  // Special case: disambiguating the case where the last wakeup raced against
+  // the last time "next_utid" descheduled.
+  auto* next_unresolved_wakeup = unresolved_wakeups_.Find(next_utid);
+  if (next_unresolved_wakeup) {
+    // retroactively modify the state since the last switch-out to runnable
+    RowReference pending_row =
+        RowNumToRef(pending_states_[next_utid]->pending_row);
+    pending_row.set_state(runnable_string_id_);
+
+    // These columns might be unset depending on which events are being
+    // recorded, and various edge cases:
+    const UnresolvedWakeup& uw = *next_unresolved_wakeup;
+    if (uw.waker_utid.has_value())
+      pending_row.set_waker_utid(*uw.waker_utid);
+    if (uw.waker_id.has_value())
+      pending_row.set_waker_id(*uw.waker_id);
+    if (uw.waker_irq_context.has_value())
+      pending_row.set_irq_context(*uw.waker_irq_context);
+    if (uw.io_wait.has_value())
+      pending_row.set_io_wait(*uw.io_wait);
+    if (uw.blocked_function.has_value())
+      pending_row.set_blocked_function(*uw.blocked_function);
+
+    unresolved_wakeups_.Erase(next_utid);
+  }
+
+  ClosePendingState(event_ts, next_utid);
   AddOpenState(event_ts, next_utid, running_string_id_, cpu);
 }
 
@@ -59,78 +102,107 @@ void ThreadStateTracker::PushWakingEvent(int64_t event_ts,
                                          UniqueTid utid,
                                          UniqueTid waker_utid,
                                          std::optional<uint16_t> common_flags) {
-  // If thread has not had a sched switch event, just open a runnable state.
-  // There's no pending state to close.
-  if (!HasPreviousRowNumbersForUtid(utid)) {
+  // No pending state -> just open a runnable slice.
+  if (!HasPendingThreadState(utid)) {
     AddOpenState(event_ts, utid, runnable_string_id_, std::nullopt, waker_utid,
                  common_flags);
     return;
   }
 
-  auto last_row_ref = RowNumToRef(prev_row_numbers_for_thread_[utid]->last_row);
+  RowReference pending_row = RowNumToRef(pending_states_[utid]->pending_row);
+  auto* unresolved_wakeup = unresolved_wakeups_.Find(utid);
 
-  // Occasionally, it is possible to get a waking event for a thread
-  // which is already in a runnable state. When this happens (or if the thread
-  // is running), we just ignore the waking event. See b/186509316 for details
-  // and an example on when this happens. Only blocked events can be waken up.
-  if (!IsBlocked(last_row_ref.state())) {
-    // If we receive a waking event while we are not blocked, we ignore this
-    // in the |thread_state| table but we track in the |sched_wakeup| table.
-    // The |thread_state_id| in |sched_wakeup| is the current running/runnable
-    // event.
-    std::optional<uint32_t> irq_context =
-        common_flags
-            ? std::make_optional(CommonFlagsToIrqContext(*common_flags))
+  // common case
+  if (IsBlocked(pending_row.state()) && !unresolved_wakeup) {
+    ClosePendingState(event_ts, utid);
+    AddOpenState(event_ts, utid, runnable_string_id_, /*cpu=*/std::nullopt,
+                 waker_utid, common_flags);
+    return;
+  } else if (!unresolved_wakeup) {
+    // Wakeup against a running thread (TODO: be more specific on IsRunning vs
+    // IsBlocked).
+    // TODO: dedupe code
+    UnresolvedWakeup uw = {};
+    uw.waker_utid = waker_utid;
+    uw.waker_id = PendingRowId(waker_utid);
+    uw.waker_irq_context =
+        common_flags.has_value()
+            ? std::make_optional(bool(CommonFlagsToIrqContext(*common_flags)))
             : std::nullopt;
-    storage_->mutable_spurious_sched_wakeup_table()->Insert(
-        {event_ts, prev_row_numbers_for_thread_[utid]->last_row.row_number(),
-         irq_context, utid, waker_utid});
+
+    unresolved_wakeups_.Insert(utid, uw);
+    return;
+  } else {  // unresolved wakeup
+    if (!unresolved_wakeup->next_switch_out_state.has_value()) {
+      // We're still inside the running span. keep unresolved_wakeup, previous
+      // waking was against a running thread that didn't deschedule, and this
+      // wakeup is racing against a deschedule (or also spurious).
+
+      // This event is now the cause of the unresolved wakeup.
+      UnresolvedWakeup uw = {};
+      uw.waker_utid = waker_utid;
+      uw.waker_id = PendingRowId(waker_utid);
+      uw.waker_irq_context =
+          common_flags.has_value()
+              ? std::make_optional(bool(CommonFlagsToIrqContext(*common_flags)))
+              : std::nullopt;
+
+      *unresolved_wakeup = uw;
+      return;
+    }
+    // unresolved -> waking, so the unresolved wakeup was spurious and can be
+    // thrown away (keeping switch-out state)
+    unresolved_wakeups_.Erase(utid);
+
+    ClosePendingState(event_ts, utid);
+    AddOpenState(event_ts, utid, runnable_string_id_, /*cpu=*/std::nullopt,
+                 waker_utid, common_flags);
     return;
   }
-
-  // Close the sleeping state and open runnable state.
-  ClosePendingState(event_ts, utid, false);
-  AddOpenState(event_ts, utid, runnable_string_id_, std::nullopt, waker_utid,
-               common_flags);
 }
 
 void ThreadStateTracker::PushNewTaskEvent(int64_t event_ts,
                                           UniqueTid utid,
                                           UniqueTid waker_utid) {
-  AddOpenState(event_ts, utid, runnable_string_id_, std::nullopt, waker_utid);
+  AddOpenState(event_ts, utid, runnable_string_id_, /*cpu=*/std::nullopt,
+               waker_utid);
 }
 
+// TODO: (!) check against unresolved_wakeups_ and fill in blocked_reason there
+// (not bothering for prototype).
 void ThreadStateTracker::PushBlockedReason(
     UniqueTid utid,
-    std::optional<bool> io_wait,
+    bool io_wait,
     std::optional<StringId> blocked_function) {
-  // Return if there is no state, as there is are no previous rows available.
-  if (!HasPreviousRowNumbersForUtid(utid))
+  if (!HasPendingThreadState(utid))
     return;
 
-  // Return if no previous bocked row exists.
-  auto blocked_row_number =
-      prev_row_numbers_for_thread_[utid]->last_blocked_row;
+  // sched_blocked_reason is emitted right after sched_waking (in
+  // |try_to_wake_up|), so we have already transitioned the thread_state into
+  // "Running", and instead need to modify the blocked slice before that.
+  auto blocked_row_number = pending_states_[utid]->last_blocked_row;
   if (!blocked_row_number.has_value())
     return;
 
-  auto row_reference = RowNumToRef(blocked_row_number.value());
-  if (io_wait.has_value()) {
-    row_reference.set_io_wait(*io_wait);
-  }
+  RowReference blocked_row = RowNumToRef(blocked_row_number.value());
+  blocked_row.set_io_wait(io_wait);
   if (blocked_function.has_value()) {
-    row_reference.set_blocked_function(*blocked_function);
+    blocked_row.set_blocked_function(*blocked_function);
   }
 }
 
+// TODO: consider merging ClosePendingState with this, and maybe writing
+// separate specialised functions for different types of transitions, e.g.
+// blocked->{woken/running}, woken->running, running->{blocked/runnable}. Right
+// now this is doing some work that belongs more to PushWakingEvent.
 void ThreadStateTracker::AddOpenState(int64_t ts,
                                       UniqueTid utid,
                                       StringId state,
                                       std::optional<uint16_t> cpu,
                                       std::optional<UniqueTid> waker_utid,
                                       std::optional<uint16_t> common_flags) {
-  // Ignore the swapper utid because it corresponds to the swapper thread which
-  // doesn't make sense to insert.
+  // The idle (swapper) thread is implicit and might be "running" on multiple
+  // cpus at once, there is no reasonable thread state representation for it.
   if (utid == context_->process_tracker->swapper_utid())
     return;
 
@@ -147,9 +219,9 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
     row.irq_context = CommonFlagsToIrqContext(*common_flags);
   }
 
-  if (waker_utid.has_value() && HasPreviousRowNumbersForUtid(*waker_utid)) {
-    auto waker_row =
-        RowNumToRef(prev_row_numbers_for_thread_[*waker_utid]->last_row);
+  if (waker_utid.has_value() && HasPendingThreadState(*waker_utid)) {
+    RowReference waker_row =
+        RowNumToRef(pending_states_[*waker_utid]->pending_row);
 
     // We expect all wakers to be Running. But there are 2 cases where this
     // might not be true:
@@ -161,29 +233,29 @@ void ThreadStateTracker::AddOpenState(int64_t ts,
     }
   }
 
-  auto row_num = storage_->mutable_thread_state_table()->Insert(row).row_number;
+  RowNumber row_num =
+      storage_->mutable_thread_state_table()->Insert(row).row_number;
 
-  if (utid >= prev_row_numbers_for_thread_.size()) {
-    prev_row_numbers_for_thread_.resize(utid + 1);
+  if (utid >= pending_states_.size()) {
+    pending_states_.resize(utid + 1);
   }
 
-  if (!prev_row_numbers_for_thread_[utid].has_value()) {
-    prev_row_numbers_for_thread_[utid] = RelatedRows{std::nullopt, row_num};
+  if (!pending_states_[utid].has_value()) {
+    pending_states_[utid] = RelatedRows{std::nullopt, row_num};
   }
 
   if (IsRunning(state)) {
-    prev_row_numbers_for_thread_[utid] = RelatedRows{std::nullopt, row_num};
+    pending_states_[utid] = RelatedRows{std::nullopt, row_num};
   } else if (IsBlocked(state)) {
-    prev_row_numbers_for_thread_[utid] = RelatedRows{row_num, row_num};
+    pending_states_[utid] = RelatedRows{row_num, row_num};
   } else /* if (IsRunnable(state)) */ {
-    prev_row_numbers_for_thread_[utid]->last_row = row_num;
+    pending_states_[utid]->pending_row = row_num;
   }
 }
 
 uint32_t ThreadStateTracker::CommonFlagsToIrqContext(uint32_t common_flags) {
   // If common_flags contains TRACE_FLAG_HARDIRQ | TRACE_FLAG_SOFTIRQ, wakeup
-  // was emitted in interrupt context.
-  // See:
+  // was emitted in interrupt context. See:
   // https://cs.android.com/android/kernel/superproject/+/common-android-mainline:common/include/linux/trace_events.h
   // TODO(rsavitski): we could also include TRACE_FLAG_NMI for a complete
   // "interrupt context" meaning. But at the moment it's not necessary as this
@@ -191,19 +263,11 @@ uint32_t ThreadStateTracker::CommonFlagsToIrqContext(uint32_t common_flags) {
   return common_flags & (0x08 | 0x10) ? 1 : 0;
 }
 
-void ThreadStateTracker::ClosePendingState(int64_t end_ts,
-                                           UniqueTid utid,
-                                           bool data_loss) {
-  // Discard close if there is no open state to close.
-  if (!HasPreviousRowNumbersForUtid(utid))
+void ThreadStateTracker::ClosePendingState(int64_t end_ts, UniqueTid utid) {
+  if (!HasPendingThreadState(utid))
     return;
-
-  auto row_ref = RowNumToRef(prev_row_numbers_for_thread_[utid]->last_row);
-
-  // Update the duration only for states without data loss.
-  if (!data_loss) {
-    row_ref.set_dur(end_ts - row_ref.ts());
-  }
+  RowReference pending_row = RowNumToRef(pending_states_[utid]->pending_row);
+  pending_row.set_dur(end_ts - pending_row.ts());
 }
 
 bool ThreadStateTracker::IsRunning(StringId state) {
@@ -211,7 +275,7 @@ bool ThreadStateTracker::IsRunning(StringId state) {
 }
 
 bool ThreadStateTracker::IsRunnable(StringId state) {
-  return state == runnable_string_id_;
+  return state == runnable_string_id_ || state == runnable_preempted_string_id_;
 }
 
 bool ThreadStateTracker::IsBlocked(StringId state) {
