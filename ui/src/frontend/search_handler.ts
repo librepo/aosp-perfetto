@@ -12,9 +12,10 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {searchSegment} from '../base/binary_search';
+import {assertUnreachable} from '../base/logging';
 import {Actions} from '../common/actions';
 import {globals} from './globals';
+import {verticalScrollToTrack} from './scroll_helper';
 
 function setToPrevious(current: number) {
   let index = current - 1;
@@ -31,10 +32,6 @@ function setToNext(current: number) {
 
 export function executeSearch(reverse = false) {
   const index = globals.state.searchIndex;
-  const vizWindow = globals.stateVisibleTime();
-  const startNs = vizWindow.start;
-  const endNs = vizWindow.end;
-  const currentTs = globals.currentSearchResults.tsStarts[index];
 
   // If the value of |globals.currentSearchResults.totalResults| is 0,
   // it means that the query is in progress or no results are found.
@@ -42,39 +39,10 @@ export function executeSearch(reverse = false) {
     return;
   }
 
-  // If this is a new search or the currentTs is not in the viewport,
-  // select the first/last item in the viewport.
-  if (index === -1 || currentTs < startNs || currentTs > endNs) {
-    if (reverse) {
-      const [smaller] = searchSegment(
-        globals.currentSearchResults.tsStarts,
-        endNs,
-      );
-      // If there is no item in the viewport just go to the previous.
-      if (smaller === -1) {
-        setToPrevious(index);
-      } else {
-        globals.dispatch(Actions.setSearchIndex({index: smaller}));
-      }
-    } else {
-      const [, larger] = searchSegment(
-        globals.currentSearchResults.tsStarts,
-        startNs,
-      );
-      // If there is no item in the viewport just go to the next.
-      if (larger === -1) {
-        setToNext(index);
-      } else {
-        globals.dispatch(Actions.setSearchIndex({index: larger}));
-      }
-    }
+  if (reverse) {
+    setToPrevious(index);
   } else {
-    // If the currentTs is in the viewport, increment the index.
-    if (reverse) {
-      setToPrevious(index);
-    } else {
-      setToNext(index);
-    }
+    setToNext(index);
   }
   selectCurrentSearchResult();
 }
@@ -82,52 +50,47 @@ export function executeSearch(reverse = false) {
 function selectCurrentSearchResult() {
   const searchIndex = globals.state.searchIndex;
   const source = globals.currentSearchResults.sources[searchIndex];
-  const currentId = globals.currentSearchResults.sliceIds[searchIndex];
+  const eventId = globals.currentSearchResults.eventIds[searchIndex];
   const trackKey = globals.currentSearchResults.trackKeys[searchIndex];
 
-  if (currentId === undefined) return;
+  if (eventId === undefined) return;
 
-  if (source === 'cpu') {
-    globals.setLegacySelection(
-      {
-        kind: 'SLICE',
-        id: currentId,
-        trackKey,
-      },
-      {
-        clearSearch: false,
-        pendingScrollId: currentId,
-        switchToCurrentSelectionTab: true,
-      },
-    );
-  } else if (source === 'log') {
-    globals.setLegacySelection(
-      {
-        kind: 'LOG',
-        id: currentId,
-        trackKey,
-      },
-      {
-        clearSearch: false,
-        pendingScrollId: currentId,
-        switchToCurrentSelectionTab: true,
-      },
-    );
-  } else {
-    // Search results only include slices from the slice table for now.
-    // When we include annotations we need to pass the correct table.
-    globals.setLegacySelection(
-      {
-        kind: 'CHROME_SLICE',
-        id: currentId,
-        trackKey,
-        table: 'slice',
-      },
-      {
-        clearSearch: false,
-        pendingScrollId: currentId,
-        switchToCurrentSelectionTab: true,
-      },
-    );
+  switch (source) {
+    case 'track':
+      verticalScrollToTrack(trackKey, true);
+      break;
+    case 'android_log':
+      globals.setLegacySelection(
+        {
+          kind: 'LOG',
+          id: eventId,
+          trackKey,
+        },
+        {
+          clearSearch: false,
+          pendingScrollId: eventId,
+          switchToCurrentSelectionTab: true,
+        },
+      );
+      break;
+    case 'slice':
+      // Search results only include slices from the slice table for now.
+      // When we include annotations we need to pass the correct table.
+      globals.setLegacySelection(
+        {
+          kind: 'CHROME_SLICE',
+          id: eventId,
+          trackKey,
+          table: 'slice',
+        },
+        {
+          clearSearch: false,
+          pendingScrollId: eventId,
+          switchToCurrentSelectionTab: true,
+        },
+      );
+      break;
+    default:
+      assertUnreachable(source);
   }
 }
