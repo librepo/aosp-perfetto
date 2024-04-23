@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "23674d47_4e31744e",
+        "filename": "src/trace_redaction/collect_frame_cookies.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-23T17:34:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b884016_31b7c858",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 71
+      },
+      "revId": "a591f6de4c2ab2b01dbc18ccbc464d4046b0a07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "670a4270_aa48b0e7",
@@ -64,6 +88,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e079b2c_0c52629c",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-23T17:34:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "670a4270_aa48b0e7",
+      "range": {
+        "startLine": 212,
+        "startChar": 7,
+        "endLine": 212,
+        "endChar": 11
+      },
+      "revId": "a591f6de4c2ab2b01dbc18ccbc464d4046b0a07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "caab141a_ebef6ca1",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-04-23T16:05:17Z",
       "side": 1,
       "message": "There can be a lot of rows here potentially so I would use std::unordered_set instead of flatset",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 15
+      },
+      "revId": "a591f6de4c2ab2b01dbc18ccbc464d4046b0a07a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "55959049_b0e17165",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-04-23T17:34:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caab141a_ebef6ca1",
       "range": {
         "startLine": 217,
         "startChar": 2,
