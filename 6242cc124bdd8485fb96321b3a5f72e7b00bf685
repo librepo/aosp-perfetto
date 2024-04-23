@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d893f275_26ee6d36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-23T23:00:22Z",
+      "side": 1,
+      "message": "Looks good, but I\u0027m getting a crash on search. I can repro on two traces, so I hope it\u0027ll repro easily. I think it\u0027s just a slightly malformed query.",
+      "revId": "6242cc124bdd8485fb96321b3a5f72e7b00bf685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "778fdb82_f7947d83",
+        "filename": "ui/src/frontend/search_handler.ts",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-23T23:00:22Z",
+      "side": 1,
+      "message": "What happened to CPU slices?",
+      "range": {
+        "startLine": 93,
+        "startChar": 4,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "6242cc124bdd8485fb96321b3a5f72e7b00bf685",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
