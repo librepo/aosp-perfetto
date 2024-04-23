@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27f3a6d3_ea597aba",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:24:38Z",
+      "side": 1,
+      "message": "Check type, as before?",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 17
+      },
+      "revId": "0ff28cfa84f0b00d753a4d3a17afa0554b970a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87b5a123_5e63f998",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/operators/slice_mipmap_operator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-23T14:24:38Z",
+      "side": 1,
+      "message": "Maybe SliceZoomOperator? To make it easier to connect it with it\u0027s purpose and with UI ideas?",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 26
+      },
+      "revId": "0ff28cfa84f0b00d753a4d3a17afa0554b970a92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
