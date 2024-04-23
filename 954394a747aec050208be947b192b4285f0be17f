@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "074a2a77_855f0e23",
+        "filename": "ui/src/frontend/notes_panel.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-23T11:24:24Z",
+      "side": 1,
+      "message": "Good catch, looks like a merge conflict bug.",
+      "parentUuid": "a230e60f_c0d2dbf7",
+      "range": {
+        "startLine": 84,
+        "startChar": 8,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "954394a747aec050208be947b192b4285f0be17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "683621d0_d7d01b7d",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-22T22:15:27Z",
       "side": 1,
       "message": "nit: remove commented code?",
+      "range": {
+        "startLine": 484,
+        "startChar": 0,
+        "endLine": 506,
+        "endChar": 10
+      },
+      "revId": "954394a747aec050208be947b192b4285f0be17f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e2cf648_961afe96",
+        "filename": "ui/src/frontend/panel_container.ts",
+        "patchSetId": 9
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-23T11:24:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683621d0_d7d01b7d",
       "range": {
         "startLine": 484,
         "startChar": 0,
