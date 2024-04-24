@@ -63,6 +63,7 @@ import {showModal} from '../widgets/modal';
 
 import {CounterAggregationController} from './aggregation/counter_aggregation_controller';
 import {CpuAggregationController} from './aggregation/cpu_aggregation_controller';
+import {CpuPowerAggregationController} from './aggregation/cpu_power_aggregation_controller';
 import {CpuByProcessAggregationController} from './aggregation/cpu_by_process_aggregation_controller';
 import {FrameAggregationController} from './aggregation/frame_aggregation_controller';
 import {SliceAggregationController} from './aggregation/slice_aggregation_controller';
@@ -295,6 +296,12 @@ export class TraceController extends Controller<States> {
           Child('cpu_aggregation', CpuAggregationController, {
             engine,
             kind: 'cpu_aggregation',
+          }),
+        );
+        childControllers.push(
+          Child('cpu_power_aggregation', CpuPowerAggregationController, {
+            engine,
+            kind: 'cpu_power_aggregation',
           }),
         );
         childControllers.push(
