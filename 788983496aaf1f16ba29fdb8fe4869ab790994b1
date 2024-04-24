@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a0509d_f8183972",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-24T08:40:27Z",
+      "side": 1,
+      "message": "Anna, is there anything you are waiting on from my side?",
+      "revId": "788983496aaf1f16ba29fdb8fe4869ab790994b1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
