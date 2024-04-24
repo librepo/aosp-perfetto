@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b136f49c_e316f7bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-24T06:15:59Z",
+      "side": 1,
+      "message": "+1 on TP and SQL side, leaving UI to Steve",
+      "revId": "29d2bc0c71c974004b579df7d34a48ab516e6a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
