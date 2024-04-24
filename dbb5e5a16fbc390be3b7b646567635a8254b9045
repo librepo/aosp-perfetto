@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36ce9f18_ec0bcf2d",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-24T10:10:14Z",
+      "side": 1,
+      "message": "Essentially, just because `onReload` returns doesn\u0027t necessarily mean we need to re-render. For example if the callback just kicks off a query it doesn\u0027t immediately have new data to render.\n\nWe discussed offline allowing this callback to return a Promise and schedule a full redraw when it completes, though I\u0027m still not convinced...\n\nI see at as an encapsulation issue. I think it makes more sense to schedule a redraw in the same place that you change the state which necessities a redraw. `VirtualTable` doesn\u0027t change any of its internal state when it calls `onRedraw()`, thus we leave it up to the caller to schedule a redraw if and only if it changes some internal state. In this example, we update `virtualTableData` and thus we know we need to redraw.",
+      "parentUuid": "f304cd01_94b74be9",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 39
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dabbc129_b323ca9c",
         "filename": "ui/src/tracks/android_log/logs_panel.ts",
         "patchSetId": 17
@@ -54,6 +78,30 @@
       "writtenOn": "2024-04-24T08:19:10Z",
       "side": 1,
       "message": "missing something here?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 5
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbaad441_e6c12c51",
+        "filename": "ui/src/tracks/android_log/logs_panel.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-24T10:10:14Z",
+      "side": 1,
+      "message": "Good catch.",
+      "parentUuid": "dabbc129_b323ca9c",
       "range": {
         "startLine": 129,
         "startChar": 0,
@@ -87,6 +135,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fff962c7_dde8caad",
+        "filename": "ui/src/widgets/virtual_scroll_helper.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-24T10:10:14Z",
+      "side": 1,
+      "message": "The VirtualTable widget calls it in it\u0027s `onremove()` lifecycle hook.\n\nIt\u0027s to unbind the resize observers and scroll event listeners and avoid leaks.",
+      "parentUuid": "97a0a3a7_18e71284",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9cbce81_e6903a48",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-04-24T08:19:10Z",
       "side": 1,
       "message": "discussed offline, not sure about this, avoids dom recycling on scroll",
+      "range": {
+        "startLine": 208,
+        "startChar": 10,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23db223f_5ce00151",
+        "filename": "ui/src/widgets/virtual_table.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-24T10:10:14Z",
+      "side": 1,
+      "message": "Good point, will remove.",
+      "parentUuid": "d9cbce81_e6903a48",
       "range": {
         "startLine": 208,
         "startChar": 10,
