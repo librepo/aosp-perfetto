@@ -91,6 +91,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5b7e6141_aba04c60",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-24T14:40:28Z",
+      "side": 1,
+      "message": "\u003e I think a better design would be for the onReload to return the data in a promise (rather than void), rather than storing it itself in the lambda body. So you know at that point that\u0027s the right time to schedule a redraw and is unambiguous.\n\nSo you\u0027re saying return the data back to the widget - the widget presumably then caches it internally for rendering?\n\nI considered this, but it doesn\u0027t work if we want to change the content outside of an `onReload` callback - e.g. when we change filter values in ftrace/logs tabs. We would have to have some way to invalidate `VirtualTable`s internal state when the filter is changed, which is tricky with Mithril components.",
+      "parentUuid": "96a450ec_055e861d",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 39
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dabbc129_b323ca9c",
         "filename": "ui/src/tracks/android_log/logs_panel.ts",
         "patchSetId": 17
