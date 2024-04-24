@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "98a45464_767e41a8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T08:19:10Z",
+      "side": 1,
+      "message": "\u003e This hasn\u0027t gone away. We still only load a subset of rows from trace processor, but we render every row that we load to the DOM.\n\u003e \n\u003e Because it\u0027s more efficient to load more rows in fewer queries, we query ~100s of rows at a time to avoid thrashing, but rendering that many DOM nodes can be slow.\n\u003e \n\u003e Ideally we want to load ~1000s of rows at a time and cache them, but only render a small subset of these rows - just enough to fill the viewport (usually a few 10s of rows), which is exactly what this CL does. This keeps DOM redraw cycles cheap and avoids thrashing TP.",
+      "parentUuid": "523d9007_772d9a7a",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 30
+      },
+      "revId": "3d354a466c51b6a032b337a4f1cb782179143839",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1a09dd3d_9dae4a39",
         "filename": "/COMMIT_MSG",
         "patchSetId": 13

@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95b35b2e_6600819a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T08:19:10Z",
+      "side": 1,
+      "message": "I really like this. Minor comments but the rest LG",
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f304cd01_94b74be9",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T08:19:10Z",
+      "side": 1,
+      "message": "why is not the table itsef scheduling the raf rather than having to remember here?",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 39
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dabbc129_b323ca9c",
+        "filename": "ui/src/tracks/android_log/logs_panel.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T08:19:10Z",
+      "side": 1,
+      "message": "missing something here?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 131,
+        "endChar": 5
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a0a3a7_18e71284",
+        "filename": "ui/src/widgets/virtual_scroll_helper.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T08:19:10Z",
+      "side": 1,
+      "message": "out of curiosity why do we need all this? Who calls dispose?",
+      "range": {
+        "startLine": 70,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 3
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cbce81_e6903a48",
+        "filename": "ui/src/widgets/virtual_table.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T08:19:10Z",
+      "side": 1,
+      "message": "discussed offline, not sure about this, avoids dom recycling on scroll",
+      "range": {
+        "startLine": 208,
+        "startChar": 10,
+        "endLine": 208,
+        "endChar": 17
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
