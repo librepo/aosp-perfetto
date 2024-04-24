@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70f41f1_1d392ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T11:53:34Z",
+      "side": 1,
+      "message": "For the sake of pragmatism, this is okay to land, but I\u0027d like to have a side discusison on the logs panel design, and how the onReload should work.\nFeels like there are too many layers there.\nI have no concerns on the vtable widget itself (maybe % few logistics of its api around onReload)",
+      "revId": "716d45d2d3f7f3bde4b14a909050dcf7a8cbcf63",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3704a386_5bdd7711",
