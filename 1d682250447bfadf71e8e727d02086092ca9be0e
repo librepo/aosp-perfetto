@@ -16,6 +16,52 @@
       "message": "Hello Stephen,\n\nCould you please take a look?\n\nThanks!",
       "revId": "1d682250447bfadf71e8e727d02086092ca9be0e",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97d91518_895056be",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_inputs_per_frame.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-24T14:20:04Z",
+      "side": 1,
+      "message": "This feels very generic should it be in the stdlib?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "1d682250447bfadf71e8e727d02086092ca9be0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7cbb8c3_fdaa3177",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_inputs_per_frame.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-24T14:20:04Z",
+      "side": 1,
+      "message": "+hbolaria, does the UI use this field at all? I.E. will this be safe or should we update the UI to refer to the new field.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "1d682250447bfadf71e8e727d02086092ca9be0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
