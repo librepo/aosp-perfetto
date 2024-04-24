@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "300f8dce_63d84d8a",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:08:31Z",
+      "side": 0,
+      "message": "Please remove this comment.",
+      "range": {
+        "startLine": 313,
+        "startChar": 59,
+        "endLine": 314,
+        "endChar": 66
+      },
+      "revId": "dd89b44653b16450215d36feafe809bd51f3f371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
