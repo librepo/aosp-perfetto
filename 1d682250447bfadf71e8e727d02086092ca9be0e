@@ -65,6 +65,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "980f0206_3f1ca3a5",
+        "filename": "src/trace_processor/metrics/sql/chrome/chrome_scroll_inputs_per_frame.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1664730
+      },
+      "writtenOn": "2024-04-24T15:14:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3df68c98_fde51038",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 2
+      },
+      "revId": "1d682250447bfadf71e8e727d02086092ca9be0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7cbb8c3_fdaa3177",
