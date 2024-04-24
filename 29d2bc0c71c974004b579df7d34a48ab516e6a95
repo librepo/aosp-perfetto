@@ -16,6 +16,40 @@
       "message": "+1 on TP and SQL side, leaving UI to Steve",
       "revId": "29d2bc0c71c974004b579df7d34a48ab516e6a95",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b982e327_678cb2a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-24T20:32:27Z",
+      "side": 1,
+      "message": "Leaving feedback as suggested by Lalit in aosp/3053123\n\nThe approach here both looks sensible and produces significant speed up on all my large traces compared to my own attempt on the other CL. \n\nThat said, I can spot at least one opportunity for further potential optimization which I left a comment on, but that may make more sense logically to perform that in a separate CL that cleans up `getSqlPreamble()` which is now only used in one place instead of the previous 3 places. Steve/Lalit may be the best judge here.",
+      "revId": "29d2bc0c71c974004b579df7d34a48ab516e6a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b27d4e41_0bbe7b70",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 815,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-24T20:32:27Z",
+      "side": 1,
+      "message": "Looking at the rest of the CL i think \"value\" is no longer used. \n\nremoving this line may produce a measurable performance improvement particularly for rate-based counters where this expression is relatively expensive due to multiple calls to \"lead()\"\n\nIn my previous local testing despite the expression being duplicate for value and displayValue, SQLite did not optimize this and computed the same expression twice.",
+      "revId": "29d2bc0c71c974004b579df7d34a48ab516e6a95",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
