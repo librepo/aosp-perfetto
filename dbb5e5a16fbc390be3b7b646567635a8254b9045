@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "96a450ec_055e861d",
+        "filename": "ui/src/frontend/widgets_page.ts",
+        "patchSetId": 17
+      },
+      "lineNbr": 1189,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T11:45:57Z",
+      "side": 1,
+      "message": "Channeling my inner Hector: I think the design mistake here is that there is a decoupling between (1) kicking off the onReload (2) the reload continuation independently setting the virtualTableData.\n\nI think a better design would be for the onReload to return the data in a promise (rather than void), rather than storing it itself in the lambda body. So you know at that point that\u0027s the right time to schedule a redraw and is unambiguous.",
+      "parentUuid": "36ce9f18_ec0bcf2d",
+      "range": {
+        "startLine": 1189,
+        "startChar": 0,
+        "endLine": 1189,
+        "endChar": 39
+      },
+      "revId": "dbb5e5a16fbc390be3b7b646567635a8254b9045",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dabbc129_b323ca9c",
         "filename": "ui/src/tracks/android_log/logs_panel.ts",
         "patchSetId": 17
