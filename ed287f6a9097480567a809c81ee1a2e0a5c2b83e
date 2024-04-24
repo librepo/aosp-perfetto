@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8385fda9_9d89c447",
+        "filename": "python/generators/trace_processor_table/serialize.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:15:21Z",
+      "side": 1,
+      "message": "It might be worth making these functions also take Query\u0026 and push this up to the caller. There might be potential for optimization (similar to DbSqliteTable) when passing the same struct many times and here you are making a copy of it.",
+      "range": {
+        "startLine": 676,
+        "startChar": 0,
+        "endLine": 690,
+        "endChar": 4
+      },
+      "revId": "ed287f6a9097480567a809c81ee1a2e0a5c2b83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96adb53f_8fa0f9fc",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:15:21Z",
+      "side": 1,
+      "message": "`const auto\u0026` otherwise you are making copies here.",
+      "range": {
+        "startLine": 90,
+        "startChar": 51,
+        "endLine": 92,
+        "endChar": 21
+      },
+      "revId": "ed287f6a9097480567a809c81ee1a2e0a5c2b83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d6193eb_c7f48a54",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:15:21Z",
+      "side": 1,
+      "message": "This is going to make a copy, that might be ok or might be bad: probably OK because sort is an expensive function in general.",
+      "range": {
+        "startLine": 137,
+        "startChar": 37,
+        "endLine": 140,
+        "endChar": 31
+      },
+      "revId": "ed287f6a9097480567a809c81ee1a2e0a5c2b83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b208e829_120c726a",
+        "filename": "src/trace_processor/storage/trace_storage.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 890,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:15:21Z",
+      "side": 1,
+      "message": "Can we switch this to use FilterToIterator instead?",
+      "range": {
+        "startLine": 887,
+        "startChar": 35,
+        "endLine": 890,
+        "endChar": 44
+      },
+      "revId": "ed287f6a9097480567a809c81ee1a2e0a5c2b83e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
