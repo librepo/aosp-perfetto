@@ -676,13 +676,17 @@ class {self.table_name} : public macros_internal::MacroTable {{
 
   ConstIterator FilterToIterator(
       const std::vector<Constraint>& cs) const {{
+    Query q;
+    q.cs = cs;
     return ConstIterator(
-      this, ApplyAndIterateRows(QueryToRowMap(cs, {{}})));
+      this, ApplyAndIterateRows(QueryToRowMap(q)));
   }}
 
   Iterator FilterToIterator(
       const std::vector<Constraint>& cs) {{
-    return Iterator(this, ApplyAndIterateRows(QueryToRowMap(cs, {{}})));
+    Query q;
+    q.cs = cs;
+    return Iterator(this, ApplyAndIterateRows(QueryToRowMap(q)));
   }}
 
   void ShrinkToFit() {{

@@ -96,6 +96,11 @@ struct Order {
   bool desc;
 };
 
+struct Query {
+  std::vector<Constraint> cs;
+  std::vector<Order> obs;
+};
+
 // The enum type of the column.
 // Public only to stop GCC complaining about templates being defined in a
 // non-namespace scope (see ColumnTypeHelper below).

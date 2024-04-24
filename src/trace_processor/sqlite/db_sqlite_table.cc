@@ -623,7 +623,8 @@ int DbSqliteModule::Filter(sqlite3_vtab_cursor* cursor,
 
   const auto* source_table =
       c->sorted_cache_table ? &*c->sorted_cache_table : c->upstream_table;
-  RowMap filter_map = source_table->QueryToRowMap(c->constraints, c->orders);
+  Query q{c->constraints, c->orders};
+  RowMap filter_map = source_table->QueryToRowMap(q);
   if (filter_map.IsRange() && filter_map.size() <= 1) {
     // Currently, our criteria where we have a special fast path is if it's
     // a single ranged row. We have this fast path for joins on id columns
