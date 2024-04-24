@@ -50,6 +50,7 @@
 #include "src/trace_processor/util/regex.h"
 
 #include "protos/perfetto/trace_processor/metatrace_categories.pbzero.h"
+#include "src/trace_processor/util/status_macros.h"
 
 namespace perfetto::trace_processor {
 namespace {
@@ -154,30 +155,26 @@ base::StatusOr<SqlValue> SqliteValueToSqlValueChecked(sqlite3_value* value,
   return v;
 }
 
-int UpdateConstraintsAndOrderByFromIndex(DbSqliteModule::Cursor* c,
-                                         const char* idx_str,
-                                         sqlite3_value** argv) {
+base::StatusOr<Query> QueryFromIdxStr(const char* idx_str,
+                                      sqlite3_value** argv) {
   base::StringSplitter splitter(idx_str, ',');
   PERFETTO_CHECK(splitter.Next());
   PERFETTO_DCHECK(splitter.cur_token_size() >= 2);
   PERFETTO_DCHECK(splitter.cur_token()[0] == 'C');
 
+  Query q;
   uint32_t cs_count = *base::CStringToUInt32(splitter.cur_token() + 1);
 
-  // We reuse this vector to reduce memory allocations on nested subqueries.
   uint32_t c_offset = 0;
-  c->query.constraints.resize(cs_count);
-  for (auto& cs : c->query.constraints) {
+  q.constraints.resize(cs_count);
+  for (auto& cs : q.constraints) {
     PERFETTO_CHECK(splitter.Next());
     cs.col_idx = *base::CStringToUInt32(splitter.cur_token());
     PERFETTO_CHECK(splitter.Next());
     cs.op = static_cast<FilterOp>(*base::CStringToUInt32(splitter.cur_token()));
 
-    auto value_or = SqliteValueToSqlValueChecked(argv[c_offset++], cs);
-    if (!value_or.ok()) {
-      return sqlite::utils::SetError(c->pVtab, value_or.status().c_message());
-    }
-    cs.value = *value_or;
+    ASSIGN_OR_RETURN(cs.value,
+                     SqliteValueToSqlValueChecked(argv[c_offset++], cs));
   }
 
   PERFETTO_CHECK(splitter.Next());
@@ -186,15 +183,46 @@ int UpdateConstraintsAndOrderByFromIndex(DbSqliteModule::Cursor* c,
 
   uint32_t ob_count = *base::CStringToUInt32(splitter.cur_token() + 1);
 
-  // We reuse this vector to reduce memory allocations on nested subqueries.
-  c->query.orders.resize(ob_count);
-  for (auto& ob : c->query.orders) {
+  q.orders.resize(ob_count);
+  for (auto& ob : q.orders) {
     PERFETTO_CHECK(splitter.Next());
     ob.col_idx = *base::CStringToUInt32(splitter.cur_token());
     PERFETTO_CHECK(splitter.Next());
     ob.desc = *base::CStringToUInt32(splitter.cur_token());
   }
-  return SQLITE_OK;
+  return q;
+}
+
+std::string WriteToIdxStr(const std::vector<int>& cs_idxes,
+                          const std::vector<int>& ob_idxes,
+                          sqlite3_index_info* info,
+                          int argv_index) {
+  std::string constraints = "";
+  for (int i : cs_idxes) {
+    const auto& c = info->aConstraint[i];
+    auto& o = info->aConstraintUsage[i];
+    o.omit = true;
+    o.argvIndex = argv_index++;
+
+    auto op = SqliteOpToFilterOp(c.op);
+    PERFETTO_DCHECK(op);
+
+    constraints +=
+        base::StackString<64>(",%d,%u", c.iColumn, static_cast<uint32_t>(*op))
+            .ToStdString();
+  }
+
+  std::string order_bys = "";
+  for (int i : ob_idxes) {
+    order_bys += base::StackString<64>(",%d,%d", info->aOrderBy[i].iColumn,
+                                       info->aOrderBy[i].desc)
+                     .ToStdString();
+  }
+
+  return base::StackString<1024>("C%zu%s,O%zu%s", cs_idxes.size(),
+                                 constraints.c_str(), ob_idxes.size(),
+                                 order_bys.c_str())
+      .ToStdString();
 }
 
 PERFETTO_ALWAYS_INLINE void TryCacheCreateSortedTable(
@@ -486,37 +514,9 @@ int DbSqliteModule::BestIndex(sqlite3_vtab* vtab, sqlite3_index_info* info) {
     ob_idxes.resize(ob_idxes.size() - static_cast<uint32_t>(pop_count));
   }
 
-  std::string cs_idx_str;
-  for (int i : cs_idxes) {
-    const auto& c = info->aConstraint[i];
-    auto& o = info->aConstraintUsage[i];
-    o.omit = true;
-    o.argvIndex = argv_index++;
-
-    auto op = SqliteOpToFilterOp(c.op);
-    PERFETTO_DCHECK(op);
-
-    cs_idx_str += ',';
-    cs_idx_str += std::to_string(c.iColumn);
-    cs_idx_str += ',';
-    cs_idx_str += std::to_string(static_cast<uint32_t>(*op));
-  }
-
-  std::string idx_str = "C";
-  idx_str += std::to_string(cs_idxes.size());
-  idx_str += cs_idx_str;
-  idx_str += ",";
-  idx_str += "O";
-  idx_str += std::to_string(ob_idxes.size());
-  for (int i : ob_idxes) {
-    idx_str += ',';
-    idx_str += std::to_string(info->aOrderBy[i].iColumn);
-    idx_str += ',';
-    idx_str += std::to_string(info->aOrderBy[i].desc);
-  }
-
   info->idxNum = t->best_index_num++;
-  info->idxStr = sqlite3_mprintf("%s", idx_str.c_str());
+  info->idxStr = sqlite3_mprintf(
+      "%s", WriteToIdxStr(cs_idxes, ob_idxes, info, argv_index).c_str());
   info->needToFreeIdxStr = true;
 
   // We can sort on any column correctly.
@@ -579,10 +579,11 @@ int DbSqliteModule::Filter(sqlite3_vtab_cursor* cursor,
       cs.value = *value_or;
     }
   } else {
-    if (int r = UpdateConstraintsAndOrderByFromIndex(c, idx_str, argv + offset);
-        r != SQLITE_OK) {
-      return r;
+    auto query_or = QueryFromIdxStr(idx_str, argv + offset);
+    if (!query_or.ok()) {
+      return sqlite::utils::SetError(c->pVtab, query_or.status().c_message());
     }
+    c->query = std::move(*query_or);
     c->last_idx_num = idx_num;
   }
 
