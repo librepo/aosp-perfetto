@@ -143,6 +143,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d06a1f82_97e7b8d8",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1947675
+      },
+      "writtenOn": "2024-04-24T20:40:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "21286fb2_3092838f",
+      "revId": "637bb40091fd7453225649f8be07cde9b49c38cf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51f5182e_86b0f0bc",
