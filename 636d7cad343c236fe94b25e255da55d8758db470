@@ -91,6 +91,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "06d1d2a6_2e68bb1e",
+        "filename": "test/trace_processor/diff_tests/stdlib/android/startups_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1010334
+      },
+      "writtenOn": "2024-04-24T14:18:25Z",
+      "side": 1,
+      "message": "\u003e can\u0027t really deprecate parts of android_startups, it\u0027s an API.\n\n\u003e I also would not say this is the \"preferred\" way in all contexts, just from the app perspective.\n\nSorry, I wasn\u0027t being clear -\n\nI agree that having a platform definition of startup makes sense, and the beginning of the current metric is reasonable, but using the end of the system \u0027launching\u0027 event doesn\u0027t make as much sense - it doesn\u0027t align with the end of renderthread or gpu rendering, or any event in surfaceflinger. It\u0027s just the time that system server observes the app saying it\u0027s ready. But that\u0027s not really a deprecation issue.\n\nThe part that may make more sense to deprecate is `report_fully_drawn` since while the ts beginning of the event is not accurate for app, more importantly the dur/ts_end dont make sense as top level metrics for anyone, as they dont account for frames at all. Maybe again could be fixed by just adjusting the ts_end of that metric, and calling it a system metric.\n\nBut I\u0027m fine with both of these being out of scope of this CL.",
+      "parentUuid": "83b4f598_33a6682b",
+      "revId": "636d7cad343c236fe94b25e255da55d8758db470",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "acbba2e9_61d8580d",
         "filename": "test/trace_processor/diff_tests/stdlib/android/startups_tests.py",
         "patchSetId": 13
