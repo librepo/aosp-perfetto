@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d48b4a15_0f8ae99f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-24T07:58:08Z",
+      "side": 1,
+      "message": "one question here (i\u0027ve not looked into the code yet):\ndo we limit the 10K to the visible viewport time?\n\nI\u0027m fine with the 10K limit, but if you have a long trace, and you are very zoomed in, I\u0027d expect the search results for the currently visible viewport time to be visible.\n\nTBH I\u0027d even be tempted to say we should probably only search within the viewport time (or give an option)?",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 32
+      },
+      "revId": "dedd84704d7d0b8a2b64690a9203b5503b215806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
