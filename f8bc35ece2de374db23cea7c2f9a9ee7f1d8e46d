@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a0571a0_4fcaf14e",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:34:46Z",
+      "side": 1,
+      "message": "Please PERFETTO_ALWAYS_INLINE this function.",
+      "range": {
+        "startLine": 158,
+        "startChar": 22,
+        "endLine": 158,
+        "endChar": 37
+      },
+      "revId": "f8bc35ece2de374db23cea7c2f9a9ee7f1d8e46d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da570dfb_89cf04d1",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:34:46Z",
+      "side": 1,
+      "message": "This code is called on critical path so things like base::Status are a very bad idea here. Please reutnr ints and call the SetError function directly.",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 158,
+        "endChar": 21
+      },
+      "revId": "f8bc35ece2de374db23cea7c2f9a9ee7f1d8e46d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34e2be10_072596ee",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:34:46Z",
+      "side": 1,
+      "message": "This is going to cause moves to be inserted when you return this. Please instead pass in Query as a pointer and modify that directly.",
+      "range": {
+        "startLine": 164,
+        "startChar": 0,
+        "endLine": 165,
+        "endChar": 10
+      },
+      "revId": "f8bc35ece2de374db23cea7c2f9a9ee7f1d8e46d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2e5801b_991af87c",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-24T14:34:46Z",
+      "side": 1,
+      "message": "I intentionally did not use base::StackString: to avoid the heaps of copies and memory allocations this would have. Please switch back to what I had before.",
+      "range": {
+        "startLine": 203,
+        "startChar": 40,
+        "endLine": 225,
+        "endChar": 21
+      },
+      "revId": "f8bc35ece2de374db23cea7c2f9a9ee7f1d8e46d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
