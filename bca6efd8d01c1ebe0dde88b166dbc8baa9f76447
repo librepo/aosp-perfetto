@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7626cab_8e5165de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1128769
+      },
+      "writtenOn": "2024-04-24T14:12:25Z",
+      "side": 1,
+      "message": "Thanks for the patch, I\u0027ll take a closer look within a couple of days. We never explicitly supported 32bit kernel symbolisation in perfetto, so there might be some hidden assumptions in the /proc/kallsyms parsing code. I\u0027ll need to double-check that.",
+      "revId": "bca6efd8d01c1ebe0dde88b166dbc8baa9f76447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
