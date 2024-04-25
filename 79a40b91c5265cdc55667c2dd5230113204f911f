@@ -70,6 +70,30 @@
       },
       "revId": "79a40b91c5265cdc55667c2dd5230113204f911f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3953b590_46266969",
+        "filename": "ui/src/frontend/base_counter_track.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-25T13:13:49Z",
+      "side": 0,
+      "message": "See aosp/3061743",
+      "parentUuid": "8f943a4f_a0c8f3d5",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 0
+      },
+      "revId": "79a40b91c5265cdc55667c2dd5230113204f911f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
