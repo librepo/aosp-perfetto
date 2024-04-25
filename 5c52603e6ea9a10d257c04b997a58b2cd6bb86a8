@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ebbc5d35_bbf29f10",
+        "filename": "src/trace_processor/importers/proto/winscope/protolog_parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-25T15:47:59Z",
+      "side": 1,
+      "message": "I don\u0027t follow the logic:\n```\nelse { // i.e. protolog_message.has_str_param_iids() \u003d\u003d false\n   iterate through protolog_message.str_param_iids()\n}\n```",
+      "revId": "5c52603e6ea9a10d257c04b997a58b2cd6bb86a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c7cfc9f3_a3a0fc94",
         "filename": "test/trace_processor/diff_tests/parser/android/tests_protolog.py",
         "patchSetId": 5
