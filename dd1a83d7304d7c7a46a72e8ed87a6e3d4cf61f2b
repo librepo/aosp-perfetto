@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d221bf0b_cf43a924",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T23:19:13Z",
+      "side": 1,
+      "message": "a SQL helper view that can be queried from the UI sounds good to me. Honestly I\u0027ve forgotten how this code integrates with the UI, but my intention was to make it easier for Chrome developers to load a trace into perfetto and list out the mojo message information. Whatever you think best accomplishes this SGTM",
+      "parentUuid": "31270024_fc714001",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4248f7f_65fc38c2",
         "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
         "patchSetId": 3
@@ -65,6 +83,24 @@
       "writtenOn": "2024-04-25T21:43:49Z",
       "side": 1,
       "message": "It\u0027s suprising to me to output the delta here rather than \"ts\" and \"dur\" as is the default practice elsewhere (which would also make it easy to use this as a debug track view).",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6d242fd_b5020efe",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T23:19:13Z",
+      "side": 1,
+      "message": "switching to match what\u0027s done elsewhere SGTM - I will change this",
+      "parentUuid": "b4248f7f_65fc38c2",
       "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
