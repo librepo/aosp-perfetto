@@ -48,6 +48,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a213b082_7313a4cb",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-04-25T14:23:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad5ea2f7_305d9c68",
+      "range": {
+        "startLine": 239,
+        "startChar": 38,
+        "endLine": 239,
+        "endChar": 39
+      },
+      "revId": "516ae20bd76ad4359928525eadeae99d87f2e303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cfa4c746_7122f6b6",
@@ -84,6 +108,30 @@
       "writtenOn": "2024-04-25T14:23:36Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "cfa4c746_7122f6b6",
+      "range": {
+        "startLine": 240,
+        "startChar": 35,
+        "endLine": 240,
+        "endChar": 36
+      },
+      "revId": "516ae20bd76ad4359928525eadeae99d87f2e303",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3daa19e1_6759b392",
+        "filename": "ui/src/tracks/chrome_scroll_jank/scroll_delta_graph.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-04-25T14:23:43Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "cfa4c746_7122f6b6",
       "range": {
         "startLine": 240,
