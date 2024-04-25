@@ -16,6 +16,24 @@
       "message": "Just so I understand, aside from not using rootTable, what was wrong with this query?",
       "revId": "21134199577eb4d68a991aca9c136ec7b5763674",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf0a923_ab5544fc",
+        "filename": "ui/src/tracks/counter/index.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-25T18:32:09Z",
+      "side": 0,
+      "message": "We actually raced on this change. I think I found the same bug you had when you fixed aosp/3051204. The query is correct but removing the use of window function should still speed it up!",
+      "parentUuid": "e537e27d_aa3e10b2",
+      "revId": "21134199577eb4d68a991aca9c136ec7b5763674",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
