@@ -80,14 +80,14 @@ void ProtoLogParser::ParseProtoLogMessage(
   std::vector<std::string> string_params;
   if (protolog_message.has_str_param_iids()) {
     if (sequence_state->state()->IsIncrementalStateValid()) {
-      for (auto it = protolog_message.str_param_iids(); it; ++it) {
-        auto decoder =
-            sequence_state->state()
-                ->current_generation()
-                ->LookupInternedMessage<protos::pbzero::InternedData::
-                                            kProtologStringArgsFieldNumber,
-                                        protos::pbzero::InternedString>(
-                    it.field().as_uint32());
+    for (auto it = protolog_message.str_param_iids(); it; ++it) {
+      auto decoder =
+          sequence_state->state()
+              ->current_generation()
+              ->LookupInternedMessage<protos::pbzero::InternedData::
+                                          kProtologStringArgsFieldNumber,
+                                      protos::pbzero::InternedString>(
+                  it.field().as_uint32());
 
         if (!decoder) {
           // This shouldn't happen since we already checked the incremental
@@ -104,7 +104,9 @@ void ProtoLogParser::ParseProtoLogMessage(
       // If the incremental state is not valid we will not be able to decode
       // the interned strings correctly with 100% certainty so we will provide
       // string parameters that are not decoded.
-      string_params.emplace_back("<MISSING_STR_ARG>");
+      for (auto it = protolog_message.str_param_iids(); it; ++it) {
+        string_params.emplace_back("<MISSING_STR_ARG>");
+      }
     }
   }
 
