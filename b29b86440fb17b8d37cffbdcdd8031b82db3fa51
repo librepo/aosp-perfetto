@@ -16,6 +16,24 @@
       "message": "nit: ws",
       "revId": "b29b86440fb17b8d37cffbdcdd8031b82db3fa51",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1817565e_b60e3f32",
+        "filename": "ui/src/frontend/viewer_page.ts",
+        "patchSetId": 11
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-25T14:57:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "654639e0_2548618b",
+      "revId": "b29b86440fb17b8d37cffbdcdd8031b82db3fa51",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
