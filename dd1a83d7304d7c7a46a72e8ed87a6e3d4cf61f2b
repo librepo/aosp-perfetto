@@ -16,6 +16,57 @@
       "message": "PTAL\n\nThis is a continuation of the change from https://android-review.git.corp.google.com/c/platform/external/perfetto/+/1938157",
       "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23a441fc_dc623cbe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-04-25T21:43:49Z",
+      "side": 1,
+      "message": "I\u0027d really like Alex\u0027s take on this as well, since he added all the mojo instrumentation in the first place 😊",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31270024_fc714001",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-04-25T21:43:49Z",
+      "side": 1,
+      "message": "Do you actually need this as a \"metric\" as opposed to a SQL helper view that you can query from the UI?",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4248f7f_65fc38c2",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-04-25T21:43:49Z",
+      "side": 1,
+      "message": "It\u0027s suprising to me to output the delta here rather than \"ts\" and \"dur\" as is the default practice elsewhere (which would also make it easy to use this as a debug track view).",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
