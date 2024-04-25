@@ -50,6 +50,24 @@
       "message": "```\ncontext-\u003eftrace_module \u003d static_cast\u003cFtraceModule*\u003e(context-\u003emodules.at(context-\u003emodules.size() - 2).get())\n```\n?\n\nBecause the back() seems to point EtwModule.",
       "revId": "3d0aae71606c79650144ca355c6f6679b648a1bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "013ba57e_0e07d8d9",
+        "filename": "src/trace_processor/importers/proto/default_modules.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1976780
+      },
+      "writtenOn": "2024-04-25T14:21:29Z",
+      "side": 1,
+      "message": "Fixed in https://android-review.git.corp.google.com/c/platform/external/perfetto/+/3061762",
+      "parentUuid": "a9e1c893_9f7ec32a",
+      "revId": "3d0aae71606c79650144ca355c6f6679b648a1bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
