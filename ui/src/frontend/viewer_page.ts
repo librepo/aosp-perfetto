@@ -40,6 +40,7 @@ import {TrackGroupPanel} from './track_group_panel';
 import {TrackPanel} from './track_panel';
 import {assertExists} from '../base/logging';
 import {getLegacySelection} from '../common/state';
+import {FuzzyFinder} from '../base/fuzzy';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -211,7 +212,81 @@ class TraceViewer implements m.ClassComponent {
     if (this.zoomContent) this.zoomContent.dispose();
   }
 
-  view() {
+  private renderScrollingPanelsFiltered(filterTerm: string): PanelOrGroup[] {
+    const matcher = new FuzzyFinder(globals.state.scrollingTracks, (key) => {
+      return globals.state.tracks[key].name;
+    });
+    const filtered = matcher.find(filterTerm);
+    const scrollingPanels: PanelOrGroup[] = filtered.map(({item: key}) => {
+      const trackBundle = this.resolveTrack(key);
+      return new TrackPanel({
+        trackKey: key,
+        title: trackBundle.title,
+        tags: trackBundle.tags,
+        trackFSM: trackBundle.trackFSM,
+        closeable: trackBundle.closeable,
+      });
+    });
+
+    for (const group of Object.values(globals.state.trackGroups)) {
+      const key = group.summaryTrack;
+      let headerPanel;
+      if (key) {
+        const trackBundle = this.resolveTrack(key);
+        headerPanel = new TrackGroupPanel({
+          trackGroupId: group.id,
+          key: `trackgroup-${group.id}`,
+          trackFSM: trackBundle.trackFSM,
+          labels: trackBundle.labels,
+          tags: trackBundle.tags,
+          collapsed: false,
+          title: group.name,
+          collapsable: false,
+        });
+      } else {
+        headerPanel = new TrackGroupPanel({
+          trackGroupId: group.id,
+          key: `trackgroup-${group.id}`,
+          collapsed: false,
+          title: group.name,
+          collapsable: false,
+        });
+      }
+
+      const childPanels: Panel[] = [];
+      // The first track is the summary track, and is displayed as part of the
+      // group panel, we don't want to display it twice so we start from 1.
+      const matcher = new FuzzyFinder(group.tracks, (key) => {
+        return globals.state.tracks[key].name;
+      });
+      const filtered = matcher.find(filterTerm);
+      for (const {item: key} of filtered) {
+        const trackBundle = this.resolveTrack(key);
+        const panel = new TrackPanel({
+          trackKey: key,
+          title: trackBundle.title,
+          tags: trackBundle.tags,
+          trackFSM: trackBundle.trackFSM,
+          closeable: trackBundle.closeable,
+        });
+        childPanels.push(panel);
+      }
+
+      if (childPanels.length > 0) {
+        scrollingPanels.push({
+          kind: 'group',
+          collapsed: false,
+          childPanels,
+          header: headerPanel,
+          trackGroupId: group.id,
+        });
+      }
+    }
+
+    return scrollingPanels;
+  }
+
+  private renderScrollingPanels(): PanelOrGroup[] {
     const scrollingPanels: PanelOrGroup[] = globals.state.scrollingTracks.map(
       (key) => {
         const trackBundle = this.resolveTrack(key);
@@ -238,6 +313,7 @@ class TraceViewer implements m.ClassComponent {
           tags: trackBundle.tags,
           collapsed: group.collapsed,
           title: group.name,
+          collapsable: true,
         });
       } else {
         headerPanel = new TrackGroupPanel({
@@ -245,6 +321,7 @@ class TraceViewer implements m.ClassComponent {
           key: `trackgroup-${group.id}`,
           collapsed: group.collapsed,
           title: group.name,
+          collapsable: true,
         });
       }
 
@@ -271,6 +348,14 @@ class TraceViewer implements m.ClassComponent {
         trackGroupId: group.id,
       });
     }
+
+    return scrollingPanels;
+  }
+
+  view() {
+    const scrollingPanels = globals.state.trackFilterTerm
+      ? this.renderScrollingPanelsFiltered(globals.state.trackFilterTerm)
+      : this.renderScrollingPanels();
 
     const overviewPanel = [];
     if (OVERVIEW_PANEL_FLAG.get()) {

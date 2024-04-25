@@ -1190,6 +1190,14 @@ export const StateActions = {
         aggregations,
       );
   },
+
+  setTrackFilterTerm(state: StateDraft, args: {filterTerm: string}) {
+    state.trackFilterTerm = args.filterTerm;
+  },
+
+  clearTrackFilterTerm(state: StateDraft, _: {}) {
+    state.trackFilterTerm = '';
+  },
 };
 
 // When we are on the frontend side, we don't really want to execute the
