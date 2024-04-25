@@ -22,6 +22,30 @@
       },
       "revId": "379e36a10a634e6ee63cf1df908436d4094ef846",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5be4213_5e38f6b1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-25T14:48:45Z",
+      "side": 1,
+      "message": "Let\u0027s discuss offline.",
+      "parentUuid": "de355dbb_f634b866",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "379e36a10a634e6ee63cf1df908436d4094ef846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
