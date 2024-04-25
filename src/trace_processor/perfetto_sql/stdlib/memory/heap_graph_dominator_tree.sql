@@ -18,11 +18,13 @@ INCLUDE PERFETTO MODULE graphs.dominator_tree;
 -- Excluding following types from the graph as they share objects' ownership
 -- with their real (more interesting) owners and will mask their idom to be the
 -- "super root".
-CREATE PERFETTO TABLE _excluded_type_ids AS
+CREATE PERFETTO TABLE _reference_type_ids AS
 WITH RECURSIVE class_visitor(type_id) AS (
   SELECT id AS type_id
   FROM heap_graph_class
   WHERE name IN (
+    'java.lang.ref.WeakReference',
+    'java.lang.ref.SoftReference',
     'java.lang.ref.PhantomReference',
     'java.lang.ref.FinalizerReference'
   )
@@ -32,6 +34,17 @@ WITH RECURSIVE class_visitor(type_id) AS (
   JOIN class_visitor parent ON parent.type_id = child.superclass_id
 )
 SELECT * FROM class_visitor;
+
+CREATE PERFETTO TABLE _reference_objs AS
+SELECT o.id FROM heap_graph_object o JOIN _reference_type_ids USING (type_id);
+
+CREATE PERFETTO TABLE _excluded_refs AS
+SELECT ref.id FROM heap_graph_reference ref
+  JOIN _reference_objs robjs ON ref.owner_id = robjs.id
+WHERE
+  ref.field_name = 'java.lang.ref.Reference.referent'
+  AND ref.owned_id IS NOT NULL
+ORDER BY ref.id;
 
 -- The assigned id of the "super root".
 -- Since a Java heap graph is a "forest" structure, we need to add a imaginary
@@ -48,7 +61,7 @@ SELECT
   ref.owned_id AS dest_node_id
 FROM heap_graph_reference ref
 JOIN heap_graph_object source_node ON ref.owner_id = source_node.id
-WHERE source_node.reachable AND source_node.type_id NOT IN _excluded_type_ids
+WHERE source_node.reachable AND ref.id NOT IN _reference_type_ids
   AND ref.owned_id IS NOT NULL
 UNION ALL
 SELECT
