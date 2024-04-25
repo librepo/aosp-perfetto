@@ -16,6 +16,40 @@
       "message": "I\u0027ll take a final look tomorrow, but this looks good at a skim.",
       "revId": "3d0aae71606c79650144ca355c6f6679b648a1bc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf7e2d9_cb56a8da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1101402
+      },
+      "writtenOn": "2024-04-25T00:23:43Z",
+      "side": 1,
+      "message": "FYI\nhttps://ci.chromium.org/ui/p/chromium/builders/ci/linux-ubsan-vptr/29667/overview",
+      "revId": "3d0aae71606c79650144ca355c6f6679b648a1bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a9e1c893_9f7ec32a",
+        "filename": "src/trace_processor/importers/proto/default_modules.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1101402
+      },
+      "writtenOn": "2024-04-25T00:23:43Z",
+      "side": 1,
+      "message": "```\ncontext-\u003eftrace_module \u003d static_cast\u003cFtraceModule*\u003e(context-\u003emodules.at(context-\u003emodules.size() - 2).get())\n```\n?\n\nBecause the back() seems to point EtwModule.",
+      "revId": "3d0aae71606c79650144ca355c6f6679b648a1bc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ],
   "submitRequirementResults": [
