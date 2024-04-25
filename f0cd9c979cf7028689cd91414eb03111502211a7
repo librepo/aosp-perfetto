@@ -16,6 +16,23 @@
       "message": "Chris: can you",
       "revId": "f0cd9c979cf7028689cd91414eb03111502211a7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33598431_0d6dda27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-25T13:58:53Z",
+      "side": 1,
+      "message": "Sorry for the delay, thanks very much for your contribution @cphlipot@meta.com, but I think Lalit\u0027s change in aosp/3053123 pretty much subsumes this CL, as the preamble is only run once there too (@lalitm correct me if I\u0027m wrong).\n\nThus, I think I\u0027m going to tentatively abandon this CL. Feel free to re-open or make a new one if you have further improvements in the area.",
+      "revId": "f0cd9c979cf7028689cd91414eb03111502211a7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
