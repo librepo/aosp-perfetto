@@ -15,6 +15,7 @@
  */
 
 #include "protolog_messages_tracker.h"
+#include <optional>
 #include "perfetto/ext/base/crash_keys.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/storage/metadata.h"
