@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7784cf0f_5187f7b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-04-25T16:09:10Z",
+      "side": 1,
+      "message": "aosp/3061883 handles the issues addressed in this CL. Let\u0027s merge aosp/3061883 instead. And we can merge the added tests in a separate CL later.",
+      "revId": "a11f0ecafe7a6faeb3d893e1a7b2414bd8507677",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
