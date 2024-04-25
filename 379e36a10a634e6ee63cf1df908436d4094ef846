@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de355dbb_f634b866",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-25T11:43:41Z",
+      "side": 1,
+      "message": "I think this, combined with the 10k limit is potentially a bit of a blocker. I think we\u0027ve lost important functionality here.\n\nAs @primiano@google.com said, we lose search results when zoomed into a range *after* the end of the 10k limit slices.\n\nThat said, I don\u0027t know how many times folks have useful searches with \u003e 10k results, but it might be confusing.\n\nWe can\u0027t just remove the 10K limit without reintroducing the summaries because it\u0027ll tank performance trying to render \u003e10k results on the tickmark panel.",
+      "range": {
+        "startLine": 11,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 27
+      },
+      "revId": "379e36a10a634e6ee63cf1df908436d4094ef846",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
