@@ -636,6 +636,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680e471a_35f297eb",
+        "filename": "src/trace_processor/importers/perf/perf_file_buffer.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-04-25T00:07:08Z",
+      "side": 1,
+      "message": "I am currently looking into extending support for ZIP files. I am reusing ChunkedTraceBlobView there.",
+      "parentUuid": "f06947b9_e886d9df",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 20
+      },
+      "revId": "45abb1d396c1aa7cc4eedc0dffa14ac6833c655c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "828fe669_e4806d45",
