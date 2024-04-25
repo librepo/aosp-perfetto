@@ -52,6 +52,41 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c59d03e_63fdb8c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "134a0764_5478f1cf",
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8752f4ef_ebbb1c35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Sorry for taking so long to get back to this, but I still think this would be helpful! I believe I\u0027ve addressed all feedback, although it seems my upload made a new CL... I will abandon this one and add you all to the new one\n\nhttps://android-review.git.corp.google.com/c/platform/external/perfetto/+/3062584",
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa54e00f_a280ba6c",
@@ -65,6 +100,30 @@
       "writtenOn": "2022-01-26T19:00:09Z",
       "side": 1,
       "message": "Can we suffix this with _unagg? that\u0027s the convention we\u0027ve used in Android metrics for cases which are more \"debugging output\" more than real metrics. Also can you add a comment here about what this message contains and roughly how bit it would be?",
+      "range": {
+        "startLine": 42,
+        "startChar": 30,
+        "endLine": 42,
+        "endChar": 50
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "041b5013_cba9495f",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa54e00f_a280ba6c",
       "range": {
         "startLine": 42,
         "startChar": 30,
@@ -98,6 +157,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8fcbb8d_529ef4fc",
+        "filename": "protos/perfetto/metrics/chrome/mojo_messages.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50f7b64c_cf8854a8",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2dd28694_f3dffab6",
@@ -111,6 +194,30 @@
       "writtenOn": "2022-01-26T17:53:52Z",
       "side": 1,
       "message": "nit: add a comment that this is the timestamp of the event relative to the start of the trace, in seconds",
+      "range": {
+        "startLine": 25,
+        "startChar": 20,
+        "endLine": 25,
+        "endChar": 28
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f46497dc_2074b3ed",
+        "filename": "protos/perfetto/metrics/chrome/mojo_messages.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2dd28694_f3dffab6",
       "range": {
         "startLine": 25,
         "startChar": 20,
@@ -144,6 +251,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a5da6a2_84b02bc4",
+        "filename": "protos/perfetto/metrics/chrome/mojo_messages.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea76b82b_b30add21",
+      "range": {
+        "startLine": 29,
+        "startChar": 20,
+        "endLine": 29,
+        "endChar": 30
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad79140c_afbc3c5e",
@@ -157,6 +288,24 @@
       "writtenOn": "2022-01-26T17:53:52Z",
       "side": 1,
       "message": "in seconds",
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39e2b56f_809e509d",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad79140c_afbc3c5e",
       "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -184,6 +333,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a83c155_3bbe56f2",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb741453_651d4d1e",
+      "range": {
+        "startLine": 22,
+        "startChar": 20,
+        "endLine": 22,
+        "endChar": 24
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01038206_f440c6be",
@@ -197,6 +370,30 @@
       "writtenOn": "2022-01-26T17:53:52Z",
       "side": 1,
       "message": "hmm, you should be able to use \"JOIN thread USING(utid)\" and similar for \"process\". I don\u0027t think you need to access internal_* tables for this.",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "c46434ed065b3e00b7131f667cc8e6d04fc0be93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adaed1a0_0ea17f40",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-25T21:13:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01038206_f440c6be",
       "range": {
         "startLine": 33,
         "startChar": 9,
