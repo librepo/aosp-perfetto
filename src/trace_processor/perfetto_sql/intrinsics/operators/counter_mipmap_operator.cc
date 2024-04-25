@@ -250,7 +250,7 @@ int CounterMipmapOperator::Column(sqlite3_vtab_cursor* cursor,
     case ColumnIndex::kLastValue:
       PERFETTO_DCHECK(
           std::equal_to<>()(res.last_counter.min, res.last_counter.max));
-      sqlite::result::Double(ctx, res.last_counter.min);
+      sqlite::result::Double(ctx, static_cast<double>(res.last_counter.min));
       return SQLITE_OK;
     default:
       return sqlite::utils::SetError(t, "Bad column");
