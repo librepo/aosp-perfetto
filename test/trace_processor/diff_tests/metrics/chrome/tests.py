@@ -280,6 +280,22 @@ class ChromeMetrics(TestSuite):
         query=Path('proto_content_test.sql'),
         out=Path('proto_content.out'))
 
+  def test_mojo_messages_content(self):
+    return DiffTestBlueprint(
+        trace=DataPath('chrome_drag_and_drop.pftrace'),
+        query="""
+        SELECT RUN_METRIC('chrome/mojo_messages.sql');
+        SELECT ts_delta,
+               process_name,
+               pid,
+               thread_name,
+               event_text
+        FROM chrome_mojo_messages
+        LIMIT 100
+        OFFSET 2000;
+        """,
+        out=Path('mojo_messages.out'))
+
   # TODO(mayzner): Uncomment when it works
   # def test_proto_content_path(self):
   #   return DiffTestBlueprint(
