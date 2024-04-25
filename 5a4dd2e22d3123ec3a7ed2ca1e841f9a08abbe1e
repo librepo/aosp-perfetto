@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08cd9388_0e26b891",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-25T11:35:31Z",
+      "side": 1,
+      "message": "FYI the screenshot tests are failing.",
+      "revId": "5a4dd2e22d3123ec3a7ed2ca1e841f9a08abbe1e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c72d1f07_e0f21202",
