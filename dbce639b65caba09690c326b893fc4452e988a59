@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b047112f_d35755b6",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d7e7542_9f55d280",
+      "range": {
+        "startLine": 239,
+        "startChar": 0,
+        "endLine": 239,
+        "endChar": 36
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fab4bf9_23791286",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-04-17T23:58:58Z",
       "side": 1,
       "message": "Please add `REASON_ID_UNSPECIFIED \u003d 0;`.\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/proto/programming-guides/style.md?cl\u003dhead#enums\n```suggestion\n      REASON_ID_UNSPECIFIED \u003d 0;\n      NO_BASELINE_OR_CLOUD_PROFILES \u003d 1;\n```",
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2550b12_6eb9cfc8",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fab4bf9_23791286",
       "revId": "dbce639b65caba09690c326b893fc4452e988a59",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -81,6 +123,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "508e67b9_4a43df13",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "899e9034_a7b3be54",
+      "range": {
+        "startLine": 275,
+        "startChar": 7,
+        "endLine": 275,
+        "endChar": 13
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06316fbd_7ecd0129",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-04-17T23:58:58Z",
       "side": 1,
       "message": "If `actual_value` is compared with the threshold, should it be \"optional\"?\n```suggestion\n    optional ActualValue actual_value \u003d 4;\n```",
+      "range": {
+        "startLine": 276,
+        "startChar": 4,
+        "endLine": 276,
+        "endChar": 12
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "894d6f67_57aad80c",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06316fbd_7ecd0129",
       "range": {
         "startLine": 276,
         "startChar": 4,
@@ -150,6 +240,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98cd6df6_aef26966",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "053bcf57_062b1334",
+      "range": {
+        "startLine": 283,
+        "startChar": 19,
+        "endLine": 283,
+        "endChar": 20
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4843a6e_6bff7343",
@@ -163,6 +277,30 @@
       "writtenOn": "2024-04-17T23:58:58Z",
       "side": 1,
       "message": "repeated? See my comment in `TraceSlicesAndThreads`.",
+      "range": {
+        "startLine": 287,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 12
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b83a72fc_a349aada",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Looks like there was a misunderstanding on what the interface of start/end time for slices and threads of interest would be. Switching to adding a start/end time for each slice/thread since the start and end time for the trace section can be easily extracted from the slice/trace information given.",
+      "parentUuid": "e4843a6e_6bff7343",
       "range": {
         "startLine": 287,
         "startChar": 4,
@@ -196,6 +334,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbea4453_8736088e",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e06905d4_d0b19c46",
+      "range": {
+        "startLine": 298,
+        "startChar": 9,
+        "endLine": 298,
+        "endChar": 22
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fc81513_4e4a3d86",
@@ -219,6 +381,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8aa7a396_0d76be85",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fc81513_4e4a3d86",
+      "range": {
+        "startLine": 319,
+        "startChar": 10,
+        "endLine": 319,
+        "endChar": 31
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "deaf51e7_63c7753c",
@@ -232,6 +418,30 @@
       "writtenOn": "2024-04-17T23:58:58Z",
       "side": 1,
       "message": "\"in the trace\" seems unnecessary. It makes me think the timestamps are relative to the start of the trace, which is probably wrong.",
+      "range": {
+        "startLine": 320,
+        "startChar": 31,
+        "endLine": 320,
+        "endChar": 43
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aad526e7_577c4b5b",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "deaf51e7_63c7753c",
       "range": {
         "startLine": 320,
         "startChar": 31,
@@ -278,6 +488,54 @@
       "writtenOn": "2024-04-17T23:58:58Z",
       "side": 1,
       "message": "extra space",
+      "range": {
+        "startLine": 328,
+        "startChar": 19,
+        "endLine": 328,
+        "endChar": 20
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357de939_6b6492cf",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a82ffeaf_932cbc5d",
+      "range": {
+        "startLine": 328,
+        "startChar": 4,
+        "endLine": 328,
+        "endChar": 12
+      },
+      "revId": "dbce639b65caba09690c326b893fc4452e988a59",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "410cb29b_7bbf44d4",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 14
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-04-25T05:03:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f496c3f2_42184359",
       "range": {
         "startLine": 328,
         "startChar": 19,
