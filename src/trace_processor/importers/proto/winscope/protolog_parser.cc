@@ -104,7 +104,9 @@ void ProtoLogParser::ParseProtoLogMessage(
       // If the incremental state is not valid we will not be able to decode
       // the interned strings correctly with 100% certainty so we will provide
       // string parameters that are not decoded.
-      string_params.emplace_back("<MISSING_STR_ARG>");
+      for (auto it = protolog_message.str_param_iids(); it; ++it) {
+        string_params.emplace_back("<MISSING_STR_ARG>");
+      }
     }
   }
 
