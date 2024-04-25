@@ -58,6 +58,7 @@ export class NotesPanel implements Panel {
   readonly kind = 'panel';
   readonly selectable = false;
   readonly trackKey = undefined;
+  readonly height = 20;
 
   hoveredX: null | number = null;
 
