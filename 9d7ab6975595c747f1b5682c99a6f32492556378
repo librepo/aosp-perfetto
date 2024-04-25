@@ -16,6 +16,23 @@
       "message": "rebased + addressed Lalit\u0027s comment",
       "revId": "9d7ab6975595c747f1b5682c99a6f32492556378",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c204f24_47147606",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-25T12:53:33Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "9d7ab6975595c747f1b5682c99a6f32492556378",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
