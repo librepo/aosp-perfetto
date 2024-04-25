@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7cfc9f3_a3a0fc94",
+        "filename": "test/trace_processor/diff_tests/parser/android/tests_protolog.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1772825
+      },
+      "writtenOn": "2024-04-25T15:30:33Z",
+      "side": 1,
+      "message": "I would actually expect this to be 0,857384130,\"DEBUG\",\"MyFirstGroup\",\"Test message with two strings: MyTestString and MyTestString\",\"[NULL]\"\n\nbut it seems like `sequence_state-\u003estate()-\u003eIsIncrementalStateValid()` is `false` when processing this state...\n\n```suggestion\n        0,857384130,\"DEBUG\",\"MyFirstGroup\",\"Test message with two strings: MyTestString and MyTestString\",\"[NULL]\"\n```",
+      "range": {
+        "startLine": 41,
+        "startChar": 7,
+        "endLine": 41,
+        "endChar": 123
+      },
+      "revId": "5c52603e6ea9a10d257c04b997a58b2cd6bb86a8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
