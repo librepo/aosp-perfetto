@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e1c1926_80fe6766",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-04-25T08:24:18Z",
+      "side": 1,
+      "message": "Need https://chromium-review.googlesource.com/c/chromium/src/+/5483449 to land before this can be submitted.",
+      "revId": "db00fb25d0b2d1aea30f8da5c35edaed99263b93",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
