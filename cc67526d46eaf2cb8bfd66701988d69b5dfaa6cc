@@ -16,6 +16,213 @@
       "message": "Adding  mayzner@ as a reviewer since they are familiar with the context(aosp/3009654)\n\nDesign doc: go/aa-mu-perfetto",
       "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "703569b4_8c3ced1b",
+        "filename": "protos/perfetto/metrics/android/auto_multiuser_metric.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "Maybe `android/auto_metric.proto` to group all auto metrics?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f05d04_32742df6",
+        "filename": "protos/perfetto/metrics/android/auto_multiuser_metric.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "2024",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec1ca8c8_165fd3a9",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "It would be great if you could contribute most of this code to standard library and then only include it here. Maybe module `android.auto.multiuser`?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 2
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6836c619_187258e3",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "Typo",
+      "range": {
+        "startLine": 20,
+        "startChar": 20,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f9944f_8ad42bda",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "Table, we can materialize one value.",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9906faee_c8ab3806",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "Please add a comment describing what is the operation and how the string usually looks like.",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 58
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bddf3bc_eeea00c7",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "time_to_ms from `time.conversion` module.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 65
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bfb9bfeb_73d42b37",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "time_to_ms",
+      "range": {
+        "startLine": 74,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 16
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b6de1b5_036be52e",
+        "filename": "src/trace_processor/metrics/sql/android/android_auto_multiuser.sql",
+        "patchSetId": 10
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-04-26T07:10:09Z",
+      "side": 1,
+      "message": "You can use WITH statement with the next view, to remove some boilerplate. In general WITH statements would make some of this code more readable.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 32
+      },
+      "revId": "cc67526d46eaf2cb8bfd66701988d69b5dfaa6cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
