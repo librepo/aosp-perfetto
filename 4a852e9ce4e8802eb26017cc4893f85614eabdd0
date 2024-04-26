@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d0b151bc_dd5f0055",
+        "filename": "protos/perfetto/trace/android/typedef.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-26T10:37:48Z",
+      "side": 1,
+      "message": "Now the protozero and protogen plugins do support a different package. However, the last blocker we ran into was the merged perfetto_trace.proto. There we can have only one single package.",
+      "parentUuid": "4cab0658_18e76db6",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "4a852e9ce4e8802eb26017cc4893f85614eabdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc853d7d_ad680d9b",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 29
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-24T14:07:09Z",
       "side": 1,
       "message": "Sorry, I\u0027ve just realized now that having extensions directly in TracePacket might not be such a great idea after all.\n\nThe problem is that the generated descriptor for WinscopeTracePacket includes all the fields in TracePacket. In some tools, we might have to include both descriptor and that would be wasteful.\n\nTo solve this problem, I think we should extend only messages that don\u0027t have many other fields.\n\nSo, two options:\n* Add the three fields to the oneof above:\n  ```\n    InputMethodClientsTraceProto inputmethod_clients \u003d 112;\n    InputMethodServiceTraceProto inputmethod_service \u003d 113;\n    InputMethodManagerServiceTraceProto inputmethod_manager_service \u003d 114;\n  ```\n\n  Each of those, inside have just one extension that points to the real message\n\n* Add just one field to the oneof above:\n  ```\n    WinscopeInputExtensions winscope_input_extensions \u003d 112;\n  ```\n  \n  the WinscopeInputExtensions has the three extensions inside:\n  ```\n  message WinscopeInputExtensions {\n    extend TracePacket {\n      optional InputMethodClientsTraceProto inputmethod_clients \u003d 112;\n      optional InputMethodServiceTraceProto inputmethod_service \u003d 113;\n      optional InputMethodManagerServiceTraceProto inputmethod_manager_service \u003d 114;\n    }\n  }\n  ```\n\nWDYT?\n\nSorry again I haven\u0027t thought about this earlier",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "4a852e9ce4e8802eb26017cc4893f85614eabdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd06e5c_07db3eb8",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-26T10:37:48Z",
+      "side": 1,
+      "message": "I implemented option 2. I guess this is what you had in mind:\n\ntrace_packet.proto:\n```\nmessage TracePacket {\n  optional WinscopeExtensions winscope_extensions;\n}\n\nmessage WinscopeExtensions {\n  extensions 1 to 3;\n}\n```\n\nwinscope_extensions_impl.proto (only for TP and javastream):\n```\nmessage WinscopeExtensionsImpl {\n  extend WinscopeExtensions {\n    optional InputMethodClientsTraceProto inputmethod_clients \u003d 1;\n    optional InputMethodServiceTraceProto inputmethod_service \u003d 2;\n    optional InputMethodManagerServiceTraceProto inputmethod_manager_service \u003d\n        3;\n  }\n}\n```",
+      "parentUuid": "dc853d7d_ad680d9b",
       "range": {
         "startLine": 260,
         "startChar": 0,
