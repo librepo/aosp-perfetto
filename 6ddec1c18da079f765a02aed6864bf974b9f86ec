@@ -22,6 +22,30 @@
       },
       "revId": "6ddec1c18da079f765a02aed6864bf974b9f86ec",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03e75542_b7e244f6",
+        "filename": "ui/src/frontend/post_message_handler.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1170536
+      },
+      "writtenOn": "2024-04-26T19:25:47Z",
+      "side": 1,
+      "message": "It\u0027s a good idea. It looks like that was actually added not too long ago:  https://android-review.git.corp.google.com/c/platform/external/perfetto/+/2776946\n\nHere\u0027s what the dialog looks like: https://screenshot.googleplex.com/827ux7Fjnxom2LN\n\n\u0027No\u0027 being selected as primary button color.. It makes sense but it does throw me every time i see this.\n\nAnyway, I\u0027m OK if ya\u0027ll want to -1 this CL. (But I\u0027d also be happy to save my users the click ;)",
+      "parentUuid": "5a0349b7_443de3c7",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 25
+      },
+      "revId": "6ddec1c18da079f765a02aed6864bf974b9f86ec",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
