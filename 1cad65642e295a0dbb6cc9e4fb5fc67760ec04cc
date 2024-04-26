@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3cc13b_5136360d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-26T13:45:37Z",
+      "side": 1,
+      "message": "Great stuff!",
+      "revId": "1cad65642e295a0dbb6cc9e4fb5fc67760ec04cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12b6dcc2_7c1d7d81",
+        "filename": "ui/src/controller/search_controller.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-26T13:45:37Z",
+      "side": 1,
+      "message": "I think this condition will always evaluate to false?",
+      "range": {
+        "startLine": 283,
+        "startChar": 10,
+        "endLine": 283,
+        "endChar": 29
+      },
+      "revId": "1cad65642e295a0dbb6cc9e4fb5fc67760ec04cc",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
