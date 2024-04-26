@@ -674,9 +674,6 @@ export abstract class BaseSliceTrack<
     }
 
     const extraCols = this.extraSqlColumns.join(',');
-
-    // TODO(hjd): Count and expose the number of slices summarized in
-    // each bucket?
     const queryRes = await this.engine.query(`
       SELECT
         z.ts,
