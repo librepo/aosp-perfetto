@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f32b14c6_2a1a16fb",
+        "filename": "protos/perfetto/trace/android/typedef.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-26T10:46:43Z",
+      "side": 1,
+      "message": "Note that some of these new protos are included into trace_packet.proto, hence we can\u0027t have a different package there.\n\nIt is also true that many protos are only included into WinscopeExtensionsImpl. With those protos different packages might work.",
+      "parentUuid": "d0b151bc_dd5f0055",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "4a852e9ce4e8802eb26017cc4893f85614eabdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "dc853d7d_ad680d9b",
         "filename": "protos/perfetto/trace/trace_packet.proto",
         "patchSetId": 29
