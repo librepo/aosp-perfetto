@@ -2608,6 +2608,8 @@ perfetto_filegroup(
         "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_freq.sql",
         "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle.sql",
         "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_idle_offsets.sql",
+        "src/trace_processor/perfetto_sql/stdlib/wattson/cpu_to_policy.sql",
+        "src/trace_processor/perfetto_sql/stdlib/wattson/power_curves.sql",
         "src/trace_processor/perfetto_sql/stdlib/wattson/system_state.sql",
     ],
 )

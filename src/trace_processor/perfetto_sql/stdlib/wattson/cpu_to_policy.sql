@@ -1,0 +1,36 @@
+--
+-- Copyright 2024 The Android Open Source Project
+--
+-- Licensed under the Apache License, Version 2.0 (the "License");
+-- you may not use this file except in compliance with the License.
+-- You may obtain a copy of the License at
+--
+--     https://www.apache.org/licenses/LICENSE-2.0
+--
+-- Unless required by applicable law or agreed to in writing, software
+-- distributed under the License is distributed on an "AS IS" BASIS,
+-- WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+-- See the License for the specific language governing permissions and
+-- limitations under the License.
+
+INCLUDE PERFETTO MODULE android.device;
+
+-- Device specific mapping from CPU to policy
+CREATE PERFETTO TABLE _cpu_to_policy_map
+AS
+WITH data(device, cpu, policy) AS (
+  VALUES
+  ("eos", 0, 0),
+  ("eos", 1, 0),
+  ("eos", 2, 0),
+  ("eos", 3, 0)
+)
+select * from data;
+
+-- Convert CPU to policy based on device
+CREATE PERFETTO FUNCTION _convert_cpu_to_policy(cpu INT)
+RETURNS INT AS
+SELECT
+  c2p_map.policy
+FROM _cpu_to_policy_map as c2p_map, android_device_name as device
+WHERE c2p_map.device = device.name AND c2p_map.cpu = $cpu;

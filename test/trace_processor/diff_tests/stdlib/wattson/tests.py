@@ -230,3 +230,47 @@ class WattsonStdlib(TestSuite):
             "name"
             "eos"
             """))
+
+  # Tests that CPU is being converted to policy correctly
+  def test_wattson_cpu_to_policy_conversion(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.cpu_to_policy;
+               select _convert_cpu_to_policy(1) as policy
+            """),
+        out=Csv("""
+            "policy"
+            0
+            """))
+
+  # Tests an unknown CPU being converted to policy
+  def test_wattson_unknown_cpu_to_policy_conversion(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.cpu_to_policy;
+               select _convert_cpu_to_policy(4) as policy
+            """),
+        out=Csv("""
+            "policy"
+            "[NULL]"
+            """))
+
+  # Tests that power curve table is being looked up correctly
+  def test_wattson_power_curve_lookup(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.power_curves;
+            select
+              _get_power(1, 614400, -1) as active,
+              _get_power(1, 614400, 0) as shallow_idle,
+              _get_power(1, 614400, 1) as deep_idle,
+              _get_power(1, 614400, 255) as static_offset
+
+            """),
+        out=Csv("""
+            "active","shallow_idle","deep_idle","static_offset"
+            9.410000,0.760000,0.000000,4.800000
+            """))
