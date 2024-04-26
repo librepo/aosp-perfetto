@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bbc00c_5599e95f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-26T12:41:05Z",
+      "side": 1,
+      "message": "I see that the android build is failing. \n\nI thought we handled the descriptor.proto path https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/tools/gen_android_bp;l\u003d726;drc\u003d487a5393293a8898ad9ba986bcdc93916345c16d\n\nIt looks like that\u0027s not working in this case?",
+      "revId": "7b99f7e04f20bb4fcdf1db7cc8b1d08142101d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bdf1ee4b_d4813389",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 34
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-26T12:41:05Z",
+      "side": 1,
+      "message": "Optional: Can we put these into a separate target? Or will the build system get upset that some classes (used by both) are defined multiple times?",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 75
+      },
+      "revId": "7b99f7e04f20bb4fcdf1db7cc8b1d08142101d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

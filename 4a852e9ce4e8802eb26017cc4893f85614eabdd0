@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a3c128_841a9dbd",
+        "filename": "protos/perfetto/trace/android/typedef.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-26T12:41:05Z",
+      "side": 1,
+      "message": "Got it, thanks!",
+      "parentUuid": "f32b14c6_2a1a16fb",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 23
+      },
+      "revId": "4a852e9ce4e8802eb26017cc4893f85614eabdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc853d7d_ad680d9b",
@@ -109,6 +133,30 @@
       "side": 1,
       "message": "I implemented option 2. I guess this is what you had in mind:\n\ntrace_packet.proto:\n```\nmessage TracePacket {\n  optional WinscopeExtensions winscope_extensions;\n}\n\nmessage WinscopeExtensions {\n  extensions 1 to 3;\n}\n```\n\nwinscope_extensions_impl.proto (only for TP and javastream):\n```\nmessage WinscopeExtensionsImpl {\n  extend WinscopeExtensions {\n    optional InputMethodClientsTraceProto inputmethod_clients \u003d 1;\n    optional InputMethodServiceTraceProto inputmethod_service \u003d 2;\n    optional InputMethodManagerServiceTraceProto inputmethod_manager_service \u003d\n        3;\n  }\n}\n```",
       "parentUuid": "dc853d7d_ad680d9b",
+      "range": {
+        "startLine": 260,
+        "startChar": 0,
+        "endLine": 260,
+        "endChar": 24
+      },
+      "revId": "4a852e9ce4e8802eb26017cc4893f85614eabdd0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3265c5f9_dcf19c38",
+        "filename": "protos/perfetto/trace/trace_packet.proto",
+        "patchSetId": 29
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-04-26T12:41:05Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "1dd06e5c_07db3eb8",
       "range": {
         "startLine": 260,
         "startChar": 0,
