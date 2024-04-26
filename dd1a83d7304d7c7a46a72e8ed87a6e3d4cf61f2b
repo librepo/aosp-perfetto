@@ -72,6 +72,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "811194fa_1f15f7b8",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-26T13:18:08Z",
+      "side": 1,
+      "message": "A SQL helper would mean they can see it if they query it, as in INCLUDE MODULE chrome.mojo_messages SELECT * FROM chrome_mojo_messages sort of idea.\n\nA metric means they can find it in the SQL tab and could also potentially be used in chrome perf bots (through TBMv3).\n\nAlso have you considered chrome_tasks with task_type \u003d \"mojo\"?\n\n```\nINCLUDE PERFETTO MODULE chrome.tasks;\n\nSELECT * FROM chrome_tasks WHERE task_type \u003d \"mojo\" limit 5;\n```\n\nhttps://screenshot.googleplex.com/5abvwq2Hg796rBf",
+      "parentUuid": "d221bf0b_cf43a924",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb36278_a9faa113",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-26T13:18:08Z",
+      "side": 1,
+      "message": "I think this script might be better living inside Chrome these days? I.E. Should this script exist inside chrome\u0027s stdlib rather than in perfetto?\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:base/tracing/stdlib/chrome/?q\u003dbase%2Ftracing%2Fstdlib%2Fchrome\u0026ss\u003dchromium\n\nSo you could write tests using it, etc and change trace events as needed so the test catch breakages?\n\nUnless you plan to just use it in the UI it feels very chrome specific and I think it would be better with a unittest ensuring trace events properly get included. (see test documentation here: https://source.chromium.org/chromium/chromium/src/+/main:base/tracing/test/)",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4248f7f_65fc38c2",
         "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
         "patchSetId": 3
@@ -101,6 +142,29 @@
       "side": 1,
       "message": "switching to match what\u0027s done elsewhere SGTM - I will change this",
       "parentUuid": "b4248f7f_65fc38c2",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52841ae3_97efbf88",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-26T13:18:08Z",
+      "side": 1,
+      "message": "You probably want `ts, dur, track_id, slice_id` to be included in your output table this will allow queries of this table to have auto jump to ability in the perfetto UI (You click on a sql output row and it zooms you to the event).\n\nname is useful as Eric mentioned for debug tracks.",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 22
+      },
       "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
