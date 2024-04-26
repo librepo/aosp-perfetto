@@ -16,40 +16,9 @@
 INCLUDE PERFETTO MODULE cpu.freq;
 INCLUDE PERFETTO MODULE time.conversion;
 INCLUDE PERFETTO MODULE wattson.arm_dsu;
-INCLUDE PERFETTO MODULE wattson.cpu_idle;
+INCLUDE PERFETTO MODULE wattson.cpu_split;
 
--- Combines idle and freq tables of all CPUs to create system state.
-CREATE VIRTUAL TABLE _idle_freq
-USING
-  SPAN_OUTER_JOIN(
-    cpu_freq_counters partitioned cpu, _adjusted_deep_idle partitioned cpu
-  );
-
--- Add extra column indicating that frequency info are present before
--- SPAN_OUTER_JOIN with the DSU PMU counters.
-CREATE PERFETTO TABLE _valid_window
-AS
-WITH window_start AS (
-  SELECT ts as start_ts
-  FROM _idle_freq
-  WHERE cpu = 0 and freq GLOB '*[0-9]*'
-  ORDER BY ts ASC
-  LIMIT 1
-),
-window_end AS (
-  SELECT ts + dur as end_ts
-  FROM cpu_freq_counters
-  ORDER by ts DESC
-  LIMIT 1
-)
-SELECT
-  start_ts as ts,
-  end_ts - start_ts as dur
-FROM window_start, window_end;
-
-CREATE VIRTUAL TABLE _idle_freq_filtered
-USING
-  SPAN_JOIN(_valid_window, _idle_freq);
+-- Convert virtual table to Perfetto table, which is faster
 CREATE PERFETTO TABLE _idle_freq_materialized AS
 SELECT * from _idle_freq_filtered;
 
