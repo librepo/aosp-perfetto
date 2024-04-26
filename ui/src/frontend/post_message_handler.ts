@@ -40,6 +40,7 @@ export function isTrustedOrigin(origin: string): boolean {
     'https://chrometto.googleplex.com',
     'https://uma.googleplex.com',
     'https://android-build.googleplex.com',
+    'https://trace.cafe',
   ];
   if (origin === window.origin) return true;
   if (TRUSTED_ORIGINS.includes(origin)) return true;
