@@ -39,6 +39,30 @@
       },
       "revId": "edcdbdaa891a7a3ba757c11af189560686cc224f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3a50170_60320855",
+        "filename": "docs/case-studies/memory.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-26T14:07:55Z",
+      "side": 1,
+      "message": "Thanks! Fixed.",
+      "parentUuid": "40d80d71_54d4dea6",
+      "range": {
+        "startLine": 429,
+        "startChar": 74,
+        "endLine": 429,
+        "endChar": 78
+      },
+      "revId": "edcdbdaa891a7a3ba757c11af189560686cc224f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
