@@ -230,3 +230,116 @@ class WattsonStdlib(TestSuite):
             "name"
             "eos"
             """))
+
+  # Tests that CPU is being converted to policy correctly
+  def test_wattson_cpu_to_policy_conversion(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.cpu_to_policy;
+               select _convert_cpu_to_policy(1) as policy
+            """),
+        out=Csv("""
+            "policy"
+            0
+            """))
+
+  # Tests an unknown CPU being converted to policy
+  def test_wattson_unknown_cpu_to_policy_conversion(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.cpu_to_policy;
+               select _convert_cpu_to_policy(4) as policy
+            """),
+        out=Csv("""
+            "policy"
+            "[NULL]"
+            """))
+
+  # Tests that 1d device curve table is being looked up correctly
+  def test_wattson_device_curve_eos_lookup(self):
+    return DiffTestBlueprint(
+        trace=DataPath('android_cpu_eos.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves_utils;
+            select
+              _get_curve_1d(0, 614400,-1) as active,
+              _get_curve_1d(1, 864000, 0) as shallow,
+              _get_curve_1d(2, 1363200, 1) as deep
+            """),
+        out=Csv("""
+            "active","shallow","deep"
+            9.410000,0.830000,0
+            """))
+
+  # Tests that 2d device curve table is being looked up correctly
+  def test_wattson_device_curve_raven_lookup(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_dsu_pmu.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves_utils;
+            select
+               _get_curve_2d(1803000, 6, 2704000, -1) as active,
+               _get_curve_2d(300000, 5, 400000, 0) as shallow,
+               _get_curve_2d(300000, 5, 400000, 1) as deep
+            """),
+        out=Csv("""
+            "active","shallow","deep"
+            277.280000,0.470000,0.000000
+            """))
+
+  # Tests that l3 device curve table is being looked up correctly
+  def test_wattson_device_curve_l3_lookup(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_dsu_pmu.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves_utils;
+            select
+               _get_curve_l3(1803000, 6, 2704000, TRUE) as l3_hit,
+               _get_curve_l3(300000, 5, 400000, FALSE) as l3_miss
+            """),
+        out=Csv("""
+            "l3_hit","l3_miss"
+            2.690100,0.062900
+            """))
+
+  # Tests that l3 device curve table is being looked up correctly
+  def test_wattson_device_static_lookup(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_dsu_pmu.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves_utils;
+            select
+               _get_static_curve(300000, 4, 400000) as test0,
+               _get_static_curve(1803000, 6, 2802000) as test1,
+               _get_static_curve(614400, 0, 0) as test2,
+               _get_static_curve(1197000, 4, 1197000) as test3
+            """),
+        out=Csv("""
+            "test0","test1","test2","test3"
+            3.730000,35.120000,"[NULL]",19.000000
+            """))
+
+  # Tests that device curve table is being looked up correctly
+  def test_wattson_device_curve_table(self):
+    return DiffTestBlueprint(
+        trace=DataPath('wattson_dsu_pmu.pb'),
+        query=("""
+            INCLUDE PERFETTO MODULE wattson.curves_system_state;
+              select * from _system_state_curves
+              LIMIT 10
+            """),
+        out=Csv("""
+            "ts","dur","cpu0_curve","cpu1_curve","cpu2_curve","cpu3_curve","cpu4_curve","cpu5_curve","cpu6_curve","cpu7_curve","l3_hit","l3_miss","static_curve"
+            359085636893,23030,0.000000,"[NULL]",0.000000,0.000000,0.000000,28.510000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
+            359085659923,6664673,0.000000,"[NULL]",0.000000,0.000000,0.000000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,0.000000
+            359092324596,1399699,0.000000,"[NULL]",0.000000,21.840000,0.000000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
+            359093724295,6959391,0.000000,"[NULL]",0.000000,0.000000,0.000000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,0.000000
+            359100683686,375122,0.000000,"[NULL]",0.000000,0.000000,28.510000,0.000000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
+            359101058808,103150,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.398900,0.062900,3.730000
+            359101161958,2360,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
+            359101164318,1790,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
+            359101166108,1791,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
+            359101167899,24047,0.000000,"[NULL]",0.000000,0.000000,28.510000,28.510000,"[NULL]","[NULL]",0.781200,0.172700,9.640000
+            """))
