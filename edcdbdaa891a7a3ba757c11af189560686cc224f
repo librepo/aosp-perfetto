@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3de08be_0f72ec95",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-26T13:00:47Z",
+      "side": 1,
+      "message": "LGTM, just waiting for the CI to comment",
+      "revId": "edcdbdaa891a7a3ba757c11af189560686cc224f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40d80d71_54d4dea6",
+        "filename": "docs/case-studies/memory.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-26T13:00:47Z",
+      "side": 1,
+      "message": "Nit: its",
+      "range": {
+        "startLine": 429,
+        "startChar": 74,
+        "endLine": 429,
+        "endChar": 78
+      },
+      "revId": "edcdbdaa891a7a3ba757c11af189560686cc224f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
