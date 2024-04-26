@@ -22,6 +22,30 @@
       },
       "revId": "dd89b44653b16450215d36feafe809bd51f3f371",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a77bb08_ca514adb",
+        "filename": "src/traced/probes/ftrace/proto_translation_table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 3396043
+      },
+      "writtenOn": "2024-04-26T02:06:02Z",
+      "side": 0,
+      "message": "Hi Lalit,\nThanks for your review, I have removed the comment in patchset 3.",
+      "parentUuid": "300f8dce_63d84d8a",
+      "range": {
+        "startLine": 313,
+        "startChar": 59,
+        "endLine": 314,
+        "endChar": 66
+      },
+      "revId": "dd89b44653b16450215d36feafe809bd51f3f371",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }

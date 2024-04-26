@@ -16,6 +16,24 @@
       "message": "Thanks for the patch, I\u0027ll take a closer look within a couple of days. We never explicitly supported 32bit kernel symbolisation in perfetto, so there might be some hidden assumptions in the /proc/kallsyms parsing code. I\u0027ll need to double-check that.",
       "revId": "bca6efd8d01c1ebe0dde88b166dbc8baa9f76447",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7c85cba_e68e01da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3396043
+      },
+      "writtenOn": "2024-04-26T02:06:02Z",
+      "side": 1,
+      "message": "Hi Ryan,\nThanks for reply and futher check. Currently, there are still some low RAM Android TV products(1GB ram) use arm32 kernel for cost efficiency, so it will be helpful to add 32bit kernel symbolization support in perfetto. Looking forward to adding this support. :)\n\nBTW, thank you all to create perfetto such a great project, it\u0027s really useful to debug and check issue with timeline event on Android TV/Embedded Linux platform.",
+      "parentUuid": "b7626cab_8e5165de",
+      "revId": "bca6efd8d01c1ebe0dde88b166dbc8baa9f76447",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
