@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "417ba9f9_80e319d8",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-26T13:22:39Z",
+      "side": 1,
+      "message": "Oh to be clear adding a test is optional (depends on how much you care if the script breaks)\n\nSome scripts are quick and scrappy and don\u0027t need tests, some you want to keep working completely your usecase sort of thing.",
+      "parentUuid": "6eb36278_a9faa113",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b4248f7f_65fc38c2",
         "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
         "patchSetId": 3
