@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb252a36_1a39cb26",
+        "filename": "src/trace_processor/containers/implicit_segment_forest.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 3402225
+      },
+      "writtenOn": "2024-04-28T03:57:47Z",
+      "side": 1,
+      "message": "this result in \" error: implicit conversion loses integer precision: \u0027size_t\u0027 \" on Windows.",
+      "revId": "8ae4c8664cc1d6e3e7dc0cd20ceeb78f6bcce4e5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
