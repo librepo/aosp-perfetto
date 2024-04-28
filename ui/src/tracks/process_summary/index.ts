@@ -121,7 +121,8 @@ class ProcessSummaryPlugin implements Plugin {
           tags: {
             isDebuggable,
           },
-          trackFactory: () => new ProcessSummaryTrack(ctx.engine, config),
+          trackFactory: (c) =>
+            new ProcessSummaryTrack(ctx.engine, config, c.trackKey),
         });
       }
     }
@@ -176,7 +177,8 @@ class ProcessSummaryPlugin implements Plugin {
       uri: 'perfetto.ProcessSummary#kernel',
       displayName: `Kernel thread summary`,
       kind: PROCESS_SUMMARY_TRACK,
-      trackFactory: () => new ProcessSummaryTrack(ctx.engine, config),
+      trackFactory: (c) =>
+        new ProcessSummaryTrack(ctx.engine, config, c.trackKey),
     });
   }
 }
