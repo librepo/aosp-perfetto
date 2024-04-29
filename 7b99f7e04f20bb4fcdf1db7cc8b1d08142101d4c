@@ -39,6 +39,30 @@
       },
       "revId": "7b99f7e04f20bb4fcdf1db7cc8b1d08142101d4c",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12dcfc9f_9aea1c41",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 34
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-29T20:07:44Z",
+      "side": 1,
+      "message": "I missed this comment on Friday. Yes, I am afraid the build system might complain. But we can try... what do you have in mind exactly?",
+      "parentUuid": "bdf1ee4b_d4813389",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 75
+      },
+      "revId": "7b99f7e04f20bb4fcdf1db7cc8b1d08142101d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
