@@ -19,7 +19,7 @@ describe('FuzzyFinder', () => {
   const finder = new FuzzyFinder(items, (x) => x);
 
   it('finds all for empty search term', () => {
-    const result = finder.find('');
+    const result = finder.matchAny('');
     // Expect all results are returned in original order.
     expect(result).toEqual([
       {item: 'aaa', segments: [{matching: false, value: 'aaa'}]},
@@ -32,7 +32,7 @@ describe('FuzzyFinder', () => {
   });
 
   it('finds exact match', () => {
-    const result = finder.find('aaa');
+    const result = finder.matchAny('aaa');
     expect(result).toEqual(
       expect.arrayContaining([
         {item: 'aaa', segments: [{matching: true, value: 'aaa'}]},
@@ -41,7 +41,7 @@ describe('FuzzyFinder', () => {
   });
 
   it('finds approx matches', () => {
-    const result = finder.find('aa');
+    const result = finder.matchAny('aa');
     // Allow finding results in any order.
     expect(result).toEqual(
       expect.arrayContaining([
@@ -67,14 +67,14 @@ describe('FuzzyFinder', () => {
 
   it('does not find completely unrelated items', () => {
     // |zzz| looks nothing like |aa| and should not be returned.
-    const result = finder.find('aa');
+    const result = finder.matchAny('aa');
     expect(result).not.toEqual(
       expect.arrayContaining([expect.objectContaining({item: 'zzz'})]),
     );
   });
 
   it('finds non-consecutive matches', () => {
-    const result = finder.find('cde');
+    const result = finder.matchAny('cde');
     expect(result).toEqual(
       expect.arrayContaining([
         {
@@ -92,7 +92,7 @@ describe('FuzzyFinder', () => {
   });
 
   it('finds case insensitive match', () => {
-    const result = finder.find('foO');
+    const result = finder.matchAny('foO');
     expect(result).toEqual(
       expect.arrayContaining([
         {item: 'Foo', segments: [{matching: true, value: 'Foo'}]},
@@ -101,7 +101,7 @@ describe('FuzzyFinder', () => {
   });
 
   it('finds match with false start', () => {
-    const result = finder.find('abc');
+    const result = finder.matchAny('abc');
     expect(result).toEqual(
       expect.arrayContaining([
         {
@@ -110,6 +110,29 @@ describe('FuzzyFinder', () => {
             {matching: true, value: 'ab'},
             {matching: false, value: 'ab'},
             {matching: true, value: 'c'},
+          ],
+        },
+      ]),
+    );
+  });
+
+  it('match multiple', () => {
+    const result = finder.matchAny('abc', 'c z d');
+    expect(result).toEqual(
+      expect.arrayContaining([
+        {
+          item: 'ababc',
+          segments: [
+            {matching: true, value: 'ab'},
+            {matching: false, value: 'ab'},
+            {matching: true, value: 'c'},
+          ],
+        },
+        {
+          item: 'c z d z e',
+          segments: [
+            {matching: true, value: 'c z d'},
+            {matching: false, value: ' z e'},
           ],
         },
       ]),

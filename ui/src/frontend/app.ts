@@ -706,7 +706,7 @@ export class App implements m.ClassComponent {
         prompt.options,
         ({displayName}) => displayName,
       );
-      const result = fuzzy.find(this.omniboxText);
+      const result = fuzzy.matchAny(this.omniboxText);
       options = result.map((result) => {
         return {
           key: result.item.key,

@@ -43,7 +43,7 @@ export class CommandManager {
   // which don't.
   fuzzyFilterCommands(searchTerm: string): CommandWithMatchInfo[] {
     const finder = new FuzzyFinder(this.commands, ({name}) => name);
-    return finder.find(searchTerm).map((result) => {
+    return finder.matchAny(searchTerm).map((result) => {
       return {segments: result.segments, ...result.item};
     });
   }
