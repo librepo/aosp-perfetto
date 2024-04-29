@@ -74,23 +74,41 @@ class Slices(TestSuite):
         query="""
         INCLUDE PERFETTO MODULE slices.flat_slices;
 
+        WITH timestamps AS (
+          SELECT 
+            ts AS start_ts, 
+            ts + dur AS end_ts
+          FROM slice 
+          WHERE id = 48020
+        )
         SELECT e.name, e.ts, e.dur, e.depth
         FROM _slice_flattened e
-        JOIN thread_track ON e.track_id = thread_track.id
-        JOIN thread USING(utid)
-        WHERE thread.tid = 30944;
+          JOIN thread_track ON e.track_id = thread_track.id
+          JOIN thread USING(utid)
+          JOIN timestamps ON e.ts >= timestamps.start_ts 
+            AND e.ts + e.dur < timestamps.end_ts 
+        WHERE thread.tid;
       """,
         out=Csv("""
         "name","ts","dur","depth"
-        "ThreadControllerImpl::RunTask",174793737042797,3937000,0
-        "ThreadControllerImpl::RunTask",174793741016797,5930000,0
-        "ThreadControllerImpl::RunTask",174793747000797,47000,0
-        "Receive mojo message",174793747047797,136000,1
-        "ThreadControllerImpl::RunTask",174793747183797,17000,0
-        "Looper.dispatch: android.os.Handler(Kx3@57873a8)",174793747546797,119000,0
-        "ThreadControllerImpl::RunTask",174796099970797,186000,0
-        "Looper.dispatch: jy3(null)",174800056530797,1368000,0
-        "ThreadControllerImpl::RunTask",174800107962797,132000,0
+        "RenderWidgetHostImpl::ForwardGestureEvent",1035869186954176,46000,0
+        "LatencyInfo.Flow",1035869187000176,6000,1
+        "RenderWidgetHostImpl::ForwardGestureEvent",1035869187006176,14000,0
+        "InputRouterImpl::SendGestureEvent",1035869187020176,5000,1
+        "FlingController::ObserveAndMaybeConsumeGestureEvent",1035869187025176,4000,2
+        "FlingBooster::ObserveGestureEvent",1035869187029176,4000,3
+        "FlingController::ObserveAndMaybeConsumeGestureEvent",1035869187033176,2000,2
+        "InputRouterImpl::SendGestureEvent",1035869187035176,2000,1
+        "TouchActionFilter::FilterGestureEvent",1035869187037176,17000,2
+        "InputRouterImpl::SendGestureEvent",1035869187054176,2000,1
+        "InputRouterImpl::SendGestureEventWithoutQueueing",1035869187056176,7000,2
+        "InputRouterImpl::FilterAndSendWebInputEvent",1035869187063176,4000,3
+        "LatencyInfo.Flow",1035869187067176,14000,4
+        "TranslateAndScaleWebInputEvent",1035869187081176,5000,5
+        "LatencyInfo.Flow",1035869187086176,98000,4
+        "InputRouterImpl::FilterAndSendWebInputEvent",1035869187184176,5000,3
+        "InputRouterImpl::SendGestureEventWithoutQueueing",1035869187189176,2000,2
+        "InputRouterImpl::SendGestureEvent",1035869187191176,2000,1
       """))
 
   def test_thread_slice_cpu_time(self):
