@@ -22,6 +22,30 @@
       },
       "revId": "37c70681215f3ff1ca9c8dd7ac490f55bd88899a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85e47824_868d5ab0",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-29T20:04:41Z",
+      "side": 1,
+      "message": "I added the ability to add comma separated terms. How to advertise this to the user within the available space of the text box is another matter, but.. one step at a time.",
+      "parentUuid": "3de8581e_1ecb5c4e",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 38
+      },
+      "revId": "37c70681215f3ff1ca9c8dd7ac490f55bd88899a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
