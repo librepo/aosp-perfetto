@@ -50,8 +50,8 @@ interface Data extends TrackData {
 
 export interface Config {
   pidForColor: number;
-  upid: number | null;
-  utid: number | null;
+  upid: null | number;
+  utid: number;
 }
 
 export class ProcessSchedulingTrack implements Track {
