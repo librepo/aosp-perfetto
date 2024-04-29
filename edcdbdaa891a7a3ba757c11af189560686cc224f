@@ -41,6 +41,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab627c5c_8d0a30b8",
+        "filename": "docs/case-studies/memory.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-29T11:53:24Z",
+      "side": 1,
+      "message": "Thanks! moved the paragraphs for both focus and path aggregation to above the dominated section, and explained that the path aggregation also applies to dominator tree.",
+      "parentUuid": "e55fb9e1_d7468500",
+      "range": {
+        "startLine": 425,
+        "startChar": 0,
+        "endLine": 425,
+        "endChar": 50
+      },
+      "revId": "edcdbdaa891a7a3ba757c11af189560686cc224f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40d80d71_54d4dea6",
