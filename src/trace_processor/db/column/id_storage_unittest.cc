@@ -373,6 +373,22 @@ TEST(IdStorage, StableSort) {
               ElementsAre(4, 3, 2, 1, 0));
 }
 
+TEST(IdStorage, DistinctFromRange) {
+  IdStorage storage;
+  auto chain = storage.MakeChain();
+
+  RangeOrIndexVector r(Range(0, 3));
+  ASSERT_THAT(chain->Distinct(r), ElementsAre(0, 1, 2));
+}
+
+TEST(IdStorage, DistinctFromIndexVector) {
+  IdStorage storage;
+  auto chain = storage.MakeChain();
+
+  RangeOrIndexVector r(std::vector<uint32_t>{0, 1, 0, 1, 3});
+  ASSERT_THAT(chain->Distinct(r), ElementsAre(0, 1, 3));
+}
+
 }  // namespace
 }  // namespace column
 }  // namespace perfetto::trace_processor

@@ -503,5 +503,35 @@ TEST(StringStorage, StableSort) {
   }
 }
 
+TEST(StringStorage, DistinctFromRange) {
+  std::vector<std::string> strings{"cheese", "pasta", "cheese",
+                                   "fries",  "pasta", "fries"};
+  std::vector<StringPool::Id> ids(2, StringPool::Id::Null());
+  StringPool pool;
+  for (const auto& string : strings) {
+    ids.push_back(pool.InternString(base::StringView(string)));
+  }
+  StringStorage storage(&pool, &ids);
+  auto chain = storage.MakeChain();
+
+  RangeOrIndexVector r(Range(0, 5));
+  ASSERT_THAT(chain->Distinct(r), ElementsAre(0, 2, 3));
+}
+
+TEST(StringStorage, DistinctFromIndexVector) {
+  std::vector<std::string> strings{"cheese", "pasta", "cheese",
+                                   "fries",  "pasta", "fries"};
+  std::vector<StringPool::Id> ids(2, StringPool::Id::Null());
+  StringPool pool;
+  for (const auto& string : strings) {
+    ids.push_back(pool.InternString(base::StringView(string)));
+  }
+  StringStorage storage(&pool, &ids);
+  auto chain = storage.MakeChain();
+
+  RangeOrIndexVector r(std::vector<uint32_t>{1, 0, 6, 3});
+  ASSERT_THAT(chain->Distinct(r), ElementsAre(1, 6));
+}
+
 }  // namespace
 }  // namespace perfetto::trace_processor::column

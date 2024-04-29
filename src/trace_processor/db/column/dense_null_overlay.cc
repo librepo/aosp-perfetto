@@ -250,6 +250,53 @@ void DenseNullOverlay::ChainImpl::StableSort(SortToken* start,
   }
 }
 
+std::vector<uint32_t> DenseNullOverlay::ChainImpl::Distinct(
+    RangeOrIndexVector r_or_iv) const {
+  std::vector<uint32_t> storage_result;
+  std::optional<uint32_t> null_index;
+
+  // Algorithm for Range
+  if (r_or_iv.IsRange()) {
+    Range r = std::move(r_or_iv).TakeIfRange();
+    RangeOrIndexVector storage_r_or_iv(r);
+
+    if (non_null_->CountSetBits(r.start) !=
+        non_null_->CountSetBits(r.end) + r.size()) {
+      // There was a NULL in the range. We need only the first one.
+      for (uint32_t i = r.start; i < r.end; i++) {
+        if (!non_null_->IsSet(i)) {
+          null_index = i;
+          break;
+        }
+      }
+    }
+    storage_result = inner_->Distinct(storage_r_or_iv);
+
+  } else {
+    std::vector<uint32_t> iv = std::move(r_or_iv).TakeIfIndexVector();
+    std::vector<uint32_t> storage_iv;
+
+    // Remove NULLs.
+    for (uint32_t i : iv) {
+      if (non_null_->IsSet(i)) {
+        storage_iv.push_back(i);
+      } else if (!null_index.has_value()) {
+        null_index = i;
+      }
+    }
+
+    RangeOrIndexVector storage_r_or_iv(std::move(storage_iv));
+    storage_result = inner_->Distinct(storage_r_or_iv);
+  }
+
+  // Add the NULL index.
+  if (null_index) {
+    storage_result.push_back(*null_index);
+  }
+
+  return storage_result;
+}
+
 void DenseNullOverlay::ChainImpl::Serialize(StorageProto* storage) const {
   auto* null_overlay = storage->set_dense_null_overlay();
   non_null_->Serialize(null_overlay->set_bit_vector());

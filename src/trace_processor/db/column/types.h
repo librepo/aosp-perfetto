@@ -69,6 +69,49 @@ class RangeOrBitVector {
   std::variant<Range, BitVector> val = Range();
 };
 
+class RangeOrIndexVector {
+ public:
+  using IndexVector = std::vector<uint32_t>;
+  explicit RangeOrIndexVector(Range range) : val(range) {}
+  explicit RangeOrIndexVector(IndexVector iv) : val(std::move(iv)) {}
+
+  bool IsRange() const { return std::holds_alternative<Range>(val); }
+  bool IsIndexVector() const {
+    return std::holds_alternative<IndexVector>(val);
+  }
+
+  IndexVector TakeIfIndexVector() && {
+    PERFETTO_DCHECK(IsIndexVector());
+    return std::move(*std::get_if<IndexVector>(&val));
+  }
+
+  Range TakeIfRange() && {
+    PERFETTO_DCHECK(IsRange());
+    return *std::get_if<Range>(&val);
+  }
+
+  IndexVector AsIndexVector() && {
+    if (IsIndexVector()) {
+      return std::move(*std::get_if<IndexVector>(&val));
+    }
+
+    Range r = *std::get_if<Range>(&val);
+    IndexVector iv(r.size());
+    std::iota(iv.begin(), iv.end(), r.start);
+    return iv;
+  }
+
+  bool Empty() const {
+    if (IsRange()) {
+      return std::get_if<Range>(&val)->empty();
+    }
+    return std::get_if<IndexVector>(&val)->empty();
+  }
+
+ private:
+  std::variant<Range, IndexVector> val = Range();
+};
+
 // Represents the possible filter operations on a column.
 enum class FilterOp {
   kEq,

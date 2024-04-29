@@ -64,6 +64,8 @@ class SetIdStorage final : public DataLayer {
 
     void Serialize(StorageProto*) const override;
 
+    std::vector<uint32_t> Distinct(RangeOrIndexVector) const override;
+
     uint32_t size() const override {
       return static_cast<uint32_t>(values_->size());
     }

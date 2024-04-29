@@ -22,6 +22,7 @@
 #include <iterator>
 #include <limits>
 #include <memory>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -317,6 +318,37 @@ void SetIdStorage::ChainImpl::StableSort(SortToken* start,
                        });
       break;
   }
+}
+
+std::vector<uint32_t> SetIdStorage::ChainImpl::Distinct(
+    RangeOrIndexVector r_or_iv) const {
+  std::vector<uint32_t> indices;
+  if (r_or_iv.IsRange()) {
+    Range r = std::move(r_or_iv).TakeIfRange();
+    if (r.empty()) {
+      return {};
+    }
+
+    indices.push_back(r.start);
+    uint32_t cur_val = (*values_)[0];
+    for (uint32_t i = r.start + 1; i < r.end; ++i) {
+      if ((*values_)[i] != cur_val) {
+        indices.push_back(i);
+        cur_val = (*values_)[i];
+      }
+    }
+    return indices;
+  }
+
+  // Remove duplicates from `iv`.
+  std::vector<uint32_t> iv = std::move(r_or_iv).TakeIfIndexVector();
+  std::set<uint32_t> s;
+  iv.erase(std::remove_if(iv.begin(), iv.end(),
+                          [&s, this](uint32_t i) {
+                            return !s.insert((*values_)[i]).second;
+                          }),
+           iv.end());
+  return iv;
 }
 
 void SetIdStorage::ChainImpl::Serialize(StorageProto* msg) const {

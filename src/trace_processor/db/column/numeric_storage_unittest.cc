@@ -766,6 +766,26 @@ TEST(NumericStorage, StableSort) {
   }
 }
 
+TEST(NumericStorage, DistinctFromRange) {
+  std::vector<int64_t> data{
+      1, 100, 2, 100, 2,
+  };
+  NumericStorage<int64_t> storage(&data, ColumnType::kInt64, false);
+  auto chain = storage.MakeChain();
+  RangeOrIndexVector r(Range(0, 5));
+  ASSERT_THAT(chain->Distinct(r), ElementsAre(0, 1, 2));
+}
+
+TEST(NumericStorage, DistinctFromIndexVector) {
+  std::vector<int64_t> data{
+      1, 100, 2, 100, 2,
+  };
+  NumericStorage<int64_t> storage(&data, ColumnType::kInt64, false);
+  auto chain = storage.MakeChain();
+  RangeOrIndexVector r(std::vector<uint32_t>{2, 1, 0, 3});
+  ASSERT_THAT(chain->Distinct(r), ElementsAre(2, 1, 0));
+}
+
 }  // namespace
 }  // namespace column
 }  // namespace perfetto::trace_processor

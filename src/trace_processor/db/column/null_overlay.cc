@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -104,9 +105,9 @@ SingleSearchResult NullOverlay::ChainImpl::SingleSearch(FilterOp op,
   PERFETTO_FATAL("For GCC");
 }
 
-NullOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> innner,
+NullOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> inner,
                                   const BitVector* non_null)
-    : inner_(std::move(innner)), non_null_(non_null) {
+    : inner_(std::move(inner)), non_null_(non_null) {
   PERFETTO_DCHECK(non_null_->CountSetBits() <= inner_->size());
 }
 
@@ -289,6 +290,59 @@ void NullOverlay::ChainImpl::StableSort(SortToken* start,
   if (direction == SortDirection::kDescending) {
     std::rotate(start, middle, end);
   }
+}
+
+std::vector<uint32_t> NullOverlay::ChainImpl::Distinct(
+    RangeOrIndexVector r_or_iv) const {
+  std::vector<uint32_t> storage_result;
+  std::optional<uint32_t> null_index;
+
+  // Algorithm for Range
+  if (r_or_iv.IsRange()) {
+    Range r = std::move(r_or_iv).TakeIfRange();
+
+    Range storage_range(non_null_->CountSetBits(r.start),
+                        non_null_->CountSetBits(r.end - 1) + 1);
+    RangeOrIndexVector storage_r_or_iv(storage_range);
+
+    if (r.size() != storage_range.size()) {
+      // There was a NULL in the range. We need only the first one.
+      for (uint32_t i = r.start; i < r.end; i++) {
+        if (!non_null_->IsSet(i)) {
+          null_index = i;
+          break;
+        }
+      }
+    }
+    storage_result = inner_->Distinct(storage_r_or_iv);
+
+  } else {
+    std::vector<uint32_t> iv = std::move(r_or_iv).TakeIfIndexVector();
+    std::vector<uint32_t> storage_iv;
+
+    for (uint32_t i : iv) {
+      if (non_null_->IsSet(i)) {
+        storage_iv.push_back(non_null_->CountSetBits(i));
+      } else if (!null_index.has_value()) {
+        null_index = i;
+      }
+    }
+
+    RangeOrIndexVector storage_r_or_iv(std::move(storage_iv));
+    storage_result = inner_->Distinct(storage_r_or_iv);
+  }
+
+  // Add the NULL index.
+  std::vector<uint32_t> indices;
+  if (null_index) {
+    indices.push_back(*null_index);
+  }
+
+  // Translate storage result to outside.
+  for (uint32_t storage_i : storage_result) {
+    indices.push_back(non_null_->IndexOfNthSet(storage_i));
+  }
+  return indices;
 }
 
 void NullOverlay::ChainImpl::Serialize(StorageProto* storage) const {

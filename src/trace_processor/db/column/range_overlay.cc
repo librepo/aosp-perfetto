@@ -24,6 +24,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
@@ -141,6 +142,26 @@ void RangeOverlay::ChainImpl::StableSort(SortToken* start,
     it->index += range_->start;
   }
   inner_->StableSort(start, end, direction);
+}
+
+std::vector<uint32_t> RangeOverlay::ChainImpl::Distinct(
+    RangeOrIndexVector) const {
+  // PERFETTO_TP_TRACE(metatrace::Category::DB, "RangeOverlay::Distinct");
+  // if (rm->IsRange()) {
+  //   const Range storage_range = *rm->GetIfIRange();
+  //   PERFETTO_DCHECK(storage_range.size() <= range_->size());
+  //   RowMap storage_rm(storage_range.start + range_->start,
+  //                     storage_range.end + range_->start);
+  //   std::vector<uint32_t> inner_res = inner_->Distinct(&storage_rm);
+  //   std::vector<uint32_t> moved;
+  //   for (auto inner_i : inner_res) {
+  //     moved.push_back(inner_i - range_->start);
+  //   }
+  //   return moved;
+  // }
+  // if (rm->IsIndexVector()) {
+  // }
+  PERFETTO_FATAL("Not implemented");
 }
 
 void RangeOverlay::ChainImpl::Serialize(StorageProto*) const {

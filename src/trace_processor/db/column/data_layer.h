@@ -283,6 +283,8 @@ class DataLayerChain {
                           SortToken* end,
                           SortDirection direction) const = 0;
 
+  virtual std::vector<uint32_t> Distinct(RangeOrIndexVector) const = 0;
+
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;
 

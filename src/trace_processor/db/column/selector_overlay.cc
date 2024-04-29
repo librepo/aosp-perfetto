@@ -123,6 +123,33 @@ void SelectorOverlay::ChainImpl::StableSort(SortToken* start,
   inner_->StableSort(start, end, direction);
 }
 
+std::vector<uint32_t> SelectorOverlay::ChainImpl::Distinct(
+    RangeOrIndexVector r_or_iv) const {
+  std::vector<uint32_t> indices;
+  std::vector<uint32_t> storage_result;
+
+  if (r_or_iv.IsRange()) {
+    Range r = std::move(r_or_iv).TakeIfRange();
+    uint32_t start_idx = selector_->IndexOfNthSet(r.start);
+    uint32_t end_idx = selector_->IndexOfNthSet(r.end - 1) + 1;
+    RangeOrIndexVector storage_r_or_iv(Range(start_idx, end_idx));
+    storage_result = inner_->Distinct(storage_r_or_iv);
+  } else {
+    std::vector<uint32_t> iv = std::move(r_or_iv).TakeIfIndexVector();
+    std::vector<uint32_t> storage_iv;
+    for (uint32_t i : iv) {
+      storage_iv.push_back(selector_->IndexOfNthSet(i));
+    }
+    RangeOrIndexVector storage_r_or_iv(std::move(storage_iv));
+    storage_result = inner_->Distinct(storage_r_or_iv);
+  }
+
+  for (uint32_t storage_i : storage_result) {
+    indices.push_back(selector_->CountSetBits(storage_i));
+  }
+  return indices;
+}
+
 void SelectorOverlay::ChainImpl::Serialize(StorageProto* storage) const {
   auto* selector_overlay = storage->set_selector_overlay();
   inner_->Serialize(selector_overlay->set_storage());

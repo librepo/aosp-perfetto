@@ -21,8 +21,11 @@
 #include <functional>
 #include <iterator>
 #include <limits>
+#include <numeric>
+#include <set>
 #include <string>
 #include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
@@ -326,6 +329,25 @@ void IdStorage::ChainImpl::StableSort(SortToken* start,
       return;
   }
   PERFETTO_FATAL("For GCC");
+}
+
+std::vector<uint32_t> IdStorage::ChainImpl::Distinct(
+    RangeOrIndexVector r_or_iv) const {
+  if (r_or_iv.IsRange()) {
+    // Convert Range to std::vector<uint32_t>.
+    Range r = std::move(r_or_iv).TakeIfRange();
+    std::vector<uint32_t> indices(r.size());
+    std::iota(indices.begin(), indices.end(), r.start);
+    return indices;
+  }
+
+  // Remove duplicates from `iv`.
+  std::vector<uint32_t> iv = std::move(r_or_iv).TakeIfIndexVector();
+  std::set<uint32_t> s;
+  iv.erase(std::remove_if(iv.begin(), iv.end(),
+                          [&s](uint32_t i) { return !s.insert(i).second; }),
+           iv.end());
+  return iv;
 }
 
 void IdStorage::ChainImpl::Serialize(StorageProto* storage) const {

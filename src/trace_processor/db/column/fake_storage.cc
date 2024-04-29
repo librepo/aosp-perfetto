@@ -148,6 +148,57 @@ Range FakeStorageChain::OrderedIndexSearchValidated(
           static_cast<uint32_t>(std::distance(indices.data, first_non_set))};
 }
 
+std::vector<uint32_t> FakeStorageChain::Distinct(
+    RangeOrIndexVector r_or_iv) const {
+  switch (strategy_) {
+    case kAll:
+      // Return all indices.
+      return std::move(r_or_iv).AsIndexVector();
+
+    case kNone:
+      // Only makes sense if `r_or_iv` is empty.
+      PERFETTO_CHECK(r_or_iv.Empty());
+      return {};
+
+    case kRange: {
+      if (r_or_iv.IsRange()) {
+        Range r = std::move(r_or_iv).TakeIfRange();
+        uint32_t start = std::max(r.start, range_.start);
+        uint32_t end = std::min(r.end, range_.end);
+        std::vector<uint32_t> distinct(end - start);
+        std::iota(distinct.begin(), distinct.end(), start);
+        return distinct;
+      }
+
+      std::vector<uint32_t> iv = std::move(r_or_iv).TakeIfIndexVector();
+      iv.erase(std::remove_if(
+                   iv.begin(), iv.end(),
+                   [this](const uint32_t& i) { return !range_.Contains(i); }),
+               iv.end());
+      return iv;
+    }
+
+    case kBitVector:
+      std::vector<uint32_t> iv;
+      if (r_or_iv.IsRange()) {
+        Range r = std::move(r_or_iv).TakeIfRange();
+        uint32_t start = std::max(r.start, range_.start);
+        uint32_t end = std::min(r.end, range_.end);
+        iv.resize(end - start);
+        std::iota(iv.begin(), iv.end(), start);
+      } else {
+        iv = std::move(r_or_iv).TakeIfIndexVector();
+      }
+
+      iv.erase(std::remove_if(
+                   iv.begin(), iv.end(),
+                   [this](const uint32_t& i) { return !range_.Contains(i); }),
+               iv.end());
+      return iv;
+  }
+  PERFETTO_FATAL("For GCC");
+}
+
 void FakeStorageChain::StableSort(SortToken*, SortToken*, SortDirection) const {
   PERFETTO_FATAL("Not implemented");
 }

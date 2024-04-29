@@ -22,6 +22,7 @@
 #include <iterator>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <utility>
 #include <vector>
@@ -667,6 +668,29 @@ void StringStorage::ChainImpl::StableSort(SortToken* start,
     }
   }
   PERFETTO_FATAL("For GCC");
+}
+
+std::vector<uint32_t> StringStorage::ChainImpl::Distinct(
+    RangeOrIndexVector r_or_iv) const {
+  std::set<StringPool::Id> s;
+  std::vector<uint32_t> indices;
+  if (r_or_iv.IsRange()) {
+    auto r = std::move(r_or_iv).TakeIfRange();
+    for (uint32_t i = r.start; i < r.end; ++i) {
+      if (s.insert((*data_)[i]).second) {
+        indices.push_back(i);
+      }
+    }
+    return indices;
+  }
+
+  auto iv = std::move(r_or_iv).TakeIfIndexVector();
+  for (auto i : iv) {
+    if (s.insert((*data_)[i]).second) {
+      indices.push_back(i);
+    }
+  }
+  return indices;
 }
 
 void StringStorage::ChainImpl::Serialize(StorageProto* msg) const {

@@ -65,6 +65,8 @@ class StringStorage final : public DataLayer {
                     SortToken* end,
                     SortDirection direction) const override;
 
+    std::vector<uint32_t> Distinct(RangeOrIndexVector) const override;
+
     void Serialize(StorageProto*) const override;
 
     uint32_t size() const override {
