@@ -37,9 +37,12 @@ import {TimeAxisPanel} from './time_axis_panel';
 import {TimeSelectionPanel} from './time_selection_panel';
 import {DISMISSED_PANNING_HINT_KEY} from './topbar';
 import {TrackGroupPanel} from './track_group_panel';
-import {TrackPanel} from './track_panel';
+import {TrackPanel, getTitleFontSize} from './track_panel';
 import {assertExists} from '../base/logging';
-import {getLegacySelection} from '../common/state';
+import {TrackGroupState, getLegacySelection} from '../common/state';
+import {FuzzyFinder, FuzzySegment} from '../base/fuzzy';
+import {exists} from '../base/utils';
+import {EmptyState} from '../widgets/empty_state';
 
 const OVERVIEW_PANEL_FLAG = featureFlags.register({
   id: 'overviewVisible',
@@ -212,70 +215,12 @@ class TraceViewer implements m.ClassComponent {
   }
 
   view() {
-    const scrollingPanels: PanelOrGroup[] = globals.state.scrollingTracks.map(
-      (key) => {
-        const trackBundle = this.resolveTrack(key);
-        return new TrackPanel({
-          trackKey: key,
-          title: trackBundle.title,
-          tags: trackBundle.tags,
-          trackFSM: trackBundle.trackFSM,
-          closeable: trackBundle.closeable,
-        });
-      },
-    );
-
-    for (const group of Object.values(globals.state.trackGroups)) {
-      const key = group.summaryTrack;
-      let headerPanel;
-      if (key) {
-        const trackBundle = this.resolveTrack(key);
-        headerPanel = new TrackGroupPanel({
-          trackGroupId: group.id,
-          key: `trackgroup-${group.id}`,
-          trackFSM: trackBundle.trackFSM,
-          labels: trackBundle.labels,
-          tags: trackBundle.tags,
-          collapsed: group.collapsed,
-          title: group.name,
-        });
-      } else {
-        headerPanel = new TrackGroupPanel({
-          trackGroupId: group.id,
-          key: `trackgroup-${group.id}`,
-          collapsed: group.collapsed,
-          title: group.name,
-        });
-      }
-
-      const childTracks: Panel[] = [];
-      if (!group.collapsed) {
-        for (const key of group.tracks) {
-          const trackBundle = this.resolveTrack(key);
-          const panel = new TrackPanel({
-            trackKey: key,
-            title: trackBundle.title,
-            tags: trackBundle.tags,
-            trackFSM: trackBundle.trackFSM,
-            closeable: trackBundle.closeable,
-          });
-          childTracks.push(panel);
-        }
-      }
-
-      scrollingPanels.push({
-        kind: 'group',
-        collapsed: group.collapsed,
-        childPanels: childTracks,
-        header: headerPanel,
-        trackGroupId: group.id,
-      });
-    }
-
     const overviewPanel = [];
     if (OVERVIEW_PANEL_FLAG.get()) {
       overviewPanel.push(this.overviewTimelinePanel);
     }
+
+    const scrollingPanels = renderToplevelPanels(globals.state.trackFilterTerm);
 
     const result = m(
       '.page.viewer-page',
@@ -309,7 +254,7 @@ class TraceViewer implements m.ClassComponent {
         m(PanelContainer, {
           className: 'pinned-panel-container',
           panels: globals.state.pinnedTracks.map((key) => {
-            const trackBundle = this.resolveTrack(key);
+            const trackBundle = resolveTrack(key);
             return new TrackPanel({
               trackKey: key,
               title: trackBundle.title,
@@ -320,44 +265,27 @@ class TraceViewer implements m.ClassComponent {
             });
           }),
         }),
-        m(PanelContainer, {
-          className: 'scrolling-panel-container',
-          panels: scrollingPanels,
-          onPanelStackResize: (width) => {
-            const timelineWidth = width - TRACK_SHELL_WIDTH;
-            globals.timeline.updateLocalLimits(0, timelineWidth);
-          },
-        }),
+        scrollingPanels.length === 0 &&
+          filterTermIsValid(globals.state.trackFilterTerm)
+          ? m(
+              EmptyState,
+              {title: 'No matching tracks'},
+              `No tracks match filter term "${globals.state.trackFilterTerm}"`,
+            )
+          : m(PanelContainer, {
+              className: 'scrolling-panel-container',
+              panels: scrollingPanels,
+              onPanelStackResize: (width) => {
+                const timelineWidth = width - TRACK_SHELL_WIDTH;
+                globals.timeline.updateLocalLimits(0, timelineWidth);
+              },
+            }),
       ),
-      this.renderTabPanel(),
+      m(TabPanel),
     );
 
     globals.trackManager.flushOldTracks();
     return result;
-  }
-
-  // Resolve a track and its metadata through the track cache
-  private resolveTrack(key: string): TrackBundle {
-    const trackState = globals.state.tracks[key];
-    const {uri, params, name, labels, closeable} = trackState;
-    const trackDesc = globals.trackManager.resolveTrackInfo(uri);
-    const trackCacheEntry =
-      trackDesc && globals.trackManager.resolveTrack(key, trackDesc, params);
-    const trackFSM = trackCacheEntry;
-    const tags = trackCacheEntry?.desc.tags;
-    const trackIds = trackCacheEntry?.desc.trackIds;
-    return {
-      title: name,
-      tags,
-      trackFSM,
-      labels,
-      trackIds,
-      closeable: closeable ?? false,
-    };
-  }
-
-  private renderTabPanel() {
-    return m(TabPanel);
   }
 }
 
@@ -375,3 +303,154 @@ export const ViewerPage = createPage({
     return m(TraceViewer);
   },
 });
+
+// Given a set of fuzzy matched results, render the matching segments in bold
+function renderFuzzyMatchedTrackTitle(title: FuzzySegment[]): m.Children {
+  return title.map(({matching, value}) => {
+    return matching ? m('b', value) : value;
+  });
+}
+
+// Returns true if a given filter term should be considered & used for filtering
+function filterTermIsValid(
+  filterTerm: undefined | string,
+): filterTerm is string {
+  // Note: Boolean(filterTerm) returns the same result, but this is clearer
+  return filterTerm !== undefined && filterTerm !== '';
+}
+
+// Render the toplevel "scrolling" tracks and track groups
+function renderToplevelPanels(filterTerm: string | undefined): PanelOrGroup[] {
+  const scrollingPanels: PanelOrGroup[] = renderTrackPanels(
+    globals.state.scrollingTracks,
+    filterTerm,
+  );
+
+  for (const group of Object.values(globals.state.trackGroups)) {
+    if (filterTermIsValid(filterTerm)) {
+      // If we are filtering, render the group header only if it contains
+      // matching tracks
+      const childPanels = renderTrackPanels(group.tracks, filterTerm);
+      if (childPanels.length === 0) continue;
+      scrollingPanels.push({
+        kind: 'group',
+        collapsed: false,
+        childPanels,
+        header: renderTrackGroupPanel(group, false, false),
+        trackGroupId: group.id,
+      });
+    } else {
+      // Always render the group header, but only render child tracks if not
+      // collapsed
+      scrollingPanels.push({
+        kind: 'group',
+        collapsed: group.collapsed,
+        childPanels: group.collapsed ? [] : renderTrackPanels(group.tracks),
+        header: renderTrackGroupPanel(group, true, group.collapsed),
+        trackGroupId: group.id,
+      });
+    }
+  }
+
+  return scrollingPanels;
+}
+
+// Given a list of tracks and a filter term, return a list pf panels filtered by
+// the filter term
+function renderTrackPanels(trackKeys: string[], filterTerm?: string): Panel[] {
+  if (filterTermIsValid(filterTerm)) {
+    const matcher = new FuzzyFinder(trackKeys, (key) => {
+      return globals.state.tracks[key].name;
+    });
+    const filtered = matcher.find(filterTerm);
+    return filtered.map(({item: key, segments}) => {
+      const trackBundle = resolveTrack(key);
+      return new TrackPanel({
+        trackKey: key,
+        title: m(
+          'span',
+          {
+            style: {
+              'font-size': getTitleFontSize(trackBundle.title),
+            },
+          },
+          renderFuzzyMatchedTrackTitle(segments),
+        ),
+        tags: trackBundle.tags,
+        trackFSM: trackBundle.trackFSM,
+        closeable: trackBundle.closeable,
+      });
+    });
+  } else {
+    // No point in applying any filtering...
+    return trackKeys.map((key) => {
+      const trackBundle = resolveTrack(key);
+      return new TrackPanel({
+        trackKey: key,
+        title: m(
+          'span',
+          {
+            style: {
+              'font-size': getTitleFontSize(trackBundle.title),
+            },
+          },
+          trackBundle.title,
+        ),
+        tags: trackBundle.tags,
+        trackFSM: trackBundle.trackFSM,
+        closeable: trackBundle.closeable,
+      });
+    });
+  }
+}
+
+// Resolve a track and its metadata through the track cache
+function resolveTrack(key: string): TrackBundle {
+  const trackState = globals.state.tracks[key];
+  const {uri, params, name, labels, closeable} = trackState;
+  const trackDesc = globals.trackManager.resolveTrackInfo(uri);
+  const trackCacheEntry =
+    trackDesc && globals.trackManager.resolveTrack(key, trackDesc, params);
+  const trackFSM = trackCacheEntry;
+  const tags = trackCacheEntry?.desc.tags;
+  const trackIds = trackCacheEntry?.desc.trackIds;
+  return {
+    title: name,
+    tags,
+    trackFSM,
+    labels,
+    trackIds,
+    closeable: closeable ?? false,
+  };
+}
+
+function renderTrackGroupPanel(
+  group: TrackGroupState,
+  collapsable: boolean,
+  collapsed: boolean,
+): TrackGroupPanel {
+  const summaryTrackKey = group.summaryTrack;
+  const key = `trackgroup-${group.id}`;
+
+  if (exists(summaryTrackKey)) {
+    const trackBundle = resolveTrack(summaryTrackKey);
+    return new TrackGroupPanel({
+      trackGroupId: group.id,
+      key,
+      trackFSM: trackBundle.trackFSM,
+      labels: trackBundle.labels,
+      tags: trackBundle.tags,
+      collapsed,
+      title: group.name,
+      collapsable,
+    });
+  } else {
+    return new TrackGroupPanel({
+      trackGroupId: group.id,
+      key,
+      collapsed,
+      title: group.name,
+      collapsable,
+    });
+  }
+}
