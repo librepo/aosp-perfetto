@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de8581e_1ecb5c4e",
+        "filename": "ui/src/common/state.ts",
+        "patchSetId": 23
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-29T14:37:47Z",
+      "side": 1,
+      "message": "Is there a possibility of having multiple filters easily? That would be a killer feature.",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 560,
+        "endChar": 38
+      },
+      "revId": "37c70681215f3ff1ca9c8dd7ac490f55bd88899a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
