@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d3c2da3_134e1f4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1905288
+      },
+      "writtenOn": "2024-04-29T15:24:34Z",
+      "side": 1,
+      "message": "Let\u0027s re-enable the dominator tree views now that the performance issue is fixed aosp/3056242. Docs changes are split out aosp/3061744 and will only be submitted once the feature is generally available.",
+      "revId": "c39696b152a9c008c6e35cd8a5aee0649c68841d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
