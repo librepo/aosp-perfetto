@@ -22,6 +22,7 @@ import {randomColor} from '../core/colorizer';
 import {AreaNote, Note, getLegacySelection} from '../common/state';
 import {raf} from '../core/raf_scheduler';
 import {Button, ButtonBar} from '../widgets/button';
+import {TextInput} from '../widgets/text_input';
 
 import {BottomTab, NewBottomTabArgs} from './bottom_tab';
 import {TRACK_SHELL_WIDTH} from './css_constants';
@@ -89,37 +90,56 @@ export class NotesPanel implements Panel {
           globals.dispatch(Actions.setHoveredNoteTimestamp({ts: Time.INVALID}));
         },
       },
-      isTraceLoaded() &&
-        m(
-          ButtonBar,
-          {className: 'pf-toolbar'},
-          m(Button, {
-            onclick: (e: Event) => {
-              e.preventDefault();
-              if (allCollapsed) {
-                globals.commandManager.runCommand(
-                  'dev.perfetto.CoreCommands#ExpandAllGroups',
-                );
-              } else {
-                globals.commandManager.runCommand(
-                  'dev.perfetto.CoreCommands#CollapseAllGroups',
-                );
-              }
-            },
-            title: allCollapsed ? 'Expand all' : 'Collapse all',
-            icon: allCollapsed ? 'unfold_more' : 'unfold_less',
-            compact: true,
-          }),
-          m(Button, {
-            onclick: (e: Event) => {
-              e.preventDefault();
-              globals.dispatch(Actions.clearAllPinnedTracks({}));
-            },
-            title: 'Clear all pinned tracks',
-            icon: 'clear_all',
-            compact: true,
-          }),
-        ),
+      isTraceLoaded() && this.renderButtons(allCollapsed),
+    );
+  }
+
+  private renderButtons(allCollapsed: boolean): m.Children {
+    return m(
+      ButtonBar,
+      {className: 'pf-toolbar'},
+      m(Button, {
+        onclick: (e: Event) => {
+          e.preventDefault();
+          if (allCollapsed) {
+            globals.commandManager.runCommand(
+              'dev.perfetto.CoreCommands#ExpandAllGroups',
+            );
+          } else {
+            globals.commandManager.runCommand(
+              'dev.perfetto.CoreCommands#CollapseAllGroups',
+            );
+          }
+        },
+        title: allCollapsed ? 'Expand all' : 'Collapse all',
+        icon: allCollapsed ? 'unfold_more' : 'unfold_less',
+        compact: true,
+      }),
+      m(Button, {
+        onclick: (e: Event) => {
+          e.preventDefault();
+          globals.dispatch(Actions.clearAllPinnedTracks({}));
+        },
+        title: 'Clear all pinned tracks',
+        icon: 'clear_all',
+        compact: true,
+      }),
+      m(TextInput, {
+        placeholder: 'Filter tracks',
+        value: globals.state.trackFilterTerm,
+        oninput: (e: Event) => {
+          const filterTerm = (e.target as HTMLInputElement).value;
+          globals.dispatch(Actions.setTrackFilterTerm({filterTerm}));
+        },
+      }),
+      m(Button, {
+        type: 'reset',
+        icon: 'backspace',
+        onclick: () => {
+          globals.dispatch(Actions.clearTrackFilterTerm({}));
+        },
+        title: 'Clear track filter',
+      }),
     );
   }
 

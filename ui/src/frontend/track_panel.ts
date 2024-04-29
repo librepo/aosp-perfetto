@@ -41,7 +41,7 @@ import {CloseTrackButton} from './close_track_button';
 import {exists} from '../base/utils';
 import {Intent} from '../widgets/common';
 
-function getTitleSize(title: string): string | undefined {
+export function getTitleSize(title: string): string | undefined {
   const length = title.length;
   if (length > 55) {
     return '9px';
@@ -125,7 +125,7 @@ export class CrashButton implements m.ClassComponent<CrashButtonAttrs> {
 
 interface TrackShellAttrs {
   trackKey: string;
-  title: string;
+  title: m.Children;
   buttons: m.Children;
   tags?: TrackTags;
   button?: string;
@@ -171,9 +171,6 @@ class TrackShell implements m.ClassComponent<TrackShellAttrs> {
           'h1',
           {
             title: attrs.title,
-            style: {
-              'font-size': getTitleSize(attrs.title),
-            },
           },
           attrs.title,
           renderChips(attrs.tags),
@@ -338,7 +335,7 @@ export class TrackContent implements m.ClassComponent<TrackContentAttrs> {
 interface TrackComponentAttrs {
   trackKey: string;
   heightPx?: number;
-  title: string;
+  title: m.Children;
   buttons?: m.Children;
   tags?: TrackTags;
   track?: Track;
@@ -410,7 +407,7 @@ class TrackComponent implements m.ClassComponent<TrackComponentAttrs> {
 
 interface TrackPanelAttrs {
   trackKey: string;
-  title: string;
+  title: m.Children;
   tags?: TrackTags;
   trackFSM?: TrackCacheEntry;
   revealOnCreate?: boolean;
