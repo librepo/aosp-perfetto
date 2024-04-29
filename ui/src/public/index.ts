@@ -18,10 +18,12 @@ import {Hotkey} from '../base/hotkeys';
 import {Span, duration, time} from '../base/time';
 import {Migrate, Store} from '../base/store';
 import {ColorScheme} from '../core/colorizer';
-import {LegacySelection} from '../common/state';
+import {LegacySelection, State} from '../common/state';
 import {PanelSize} from '../frontend/panel';
 import {EngineProxy} from '../trace_processor/engine';
 import {UntypedEventSet} from '../core/event_set';
+import {TrackProvider} from '../common/track_manager';
+import {GhostTabProvider} from '../common/tab_manager';
 
 export {EngineProxy} from '../trace_processor/engine';
 export {
@@ -147,6 +149,9 @@ export interface PluginContext {
     // Returns true if the sidebar is visible.
     isVisible(): boolean;
   };
+
+  // Immutable global app state.
+  readonly state: State;
 }
 
 export interface TrackContext {
@@ -340,6 +345,11 @@ export interface DetailsPanel {
   isLoading?(): boolean;
 }
 
+export interface GhostTab {
+  uri: string;
+  title: string;
+}
+
 // Similar to PluginContext but with additional methods to operate on the
 // currently loaded trace. Passed to trace-relevant hooks on a plugin instead of
 // PluginContext.
@@ -429,6 +439,10 @@ export interface PluginContextTrace extends PluginContext {
   // Register a hook into the current selection tab rendering logic that allows
   // customization of the current selection tab content.
   registerDetailsPanel(sel: DetailsPanel): void;
+
+  registerGhostTabProvider(x: GhostTabProvider): void;
+
+  registerTrackProvider(x: TrackProvider): void;
 
   // Create a store mounted over the top of this plugin's persistent state.
   mountStore<T>(migrate: Migrate<T>): Store<T>;

@@ -39,9 +39,9 @@ import {
   State,
   getLegacySelection,
 } from '../common/state';
-import {TabManager} from '../common/tab_registry';
+import {TabManager} from '../common/tab_manager';
 import {TimestampFormat, timestampFormat} from '../core/timestamp_format';
-import {TrackManager} from '../common/track_cache';
+import {TrackManager} from '../common/track_manager';
 import {setPerfHooks} from '../core/perf';
 import {raf} from '../core/raf_scheduler';
 import {Engine} from '../trace_processor/engine';

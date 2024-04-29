@@ -20,11 +20,13 @@ import {
   Plugin,
   PluginContextTrace,
   PluginDescriptor,
+  PrimaryTrackSortKey,
 } from '../../public';
 import {NUM} from '../../trace_processor/query_result';
 import {Trash} from '../../base/disposable';
 import {FtraceFilter, FtracePluginState} from './common';
 import {FtraceRawTrack} from './ftrace_track';
+import {uuidv4} from '../../base/uuid';
 
 const VERSION = 1;
 
@@ -63,9 +65,8 @@ class FtraceRawPlugin implements Plugin {
     for (const cpuNum of cpus) {
       const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
 
-      ctx.registerStaticTrack({
+      ctx.registerTrack({
         uri,
-        groupName: 'Ftrace Events',
         displayName: `Ftrace Track for CPU ${cpuNum}`,
         cpu: cpuNum,
         trackFactory: () => {
@@ -73,6 +74,31 @@ class FtraceRawPlugin implements Plugin {
         },
       });
     }
+
+    const ftraceGroupId = 'ftrace-group';
+
+    ctx.registerTrackProvider((state) => {
+      const trackKeys: string[] = [];
+      for (const cpuNum of cpus) {
+        const uuid = uuidv4();
+        trackKeys.push(uuid);
+
+        const uri = `perfetto.FtraceRaw#cpu${cpuNum}`;
+        state.tracks[uuid] = {
+          key: uuid,
+          name: `Ftrace CPU ${cpuNum}`,
+          uri,
+          trackSortKey: PrimaryTrackSortKey.NULL_TRACK,
+        };
+      }
+
+      state.trackGroups[ftraceGroupId] = {
+        collapsed: true,
+        id: ftraceGroupId,
+        name: 'Ftrace Events',
+        tracks: trackKeys,
+      };
+    });
 
     const cache: FtraceExplorerCache = {
       state: 'blank',
@@ -101,6 +127,22 @@ class FtraceRawPlugin implements Plugin {
       callback: () => {
         ctx.tabs.showTab(ftraceTabUri);
       },
+    });
+
+    ctx.registerGhostTabProvider(() => {
+      // Show the ghost tab while out ftrace tab exists and is open. Another
+      // option might be to show the ghost tab while at least one ftrace track
+      // is visible on screen. We have access to the state object here so we can
+      // do anything we like!
+      const collapsed = ctx.state.trackGroups[ftraceGroupId]?.collapsed;
+      if (collapsed === false) {
+        return {
+          title: 'Ftrace Events',
+          uri: ftraceTabUri,
+        };
+      } else {
+        return undefined;
+      }
     });
   }
 

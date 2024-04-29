@@ -75,6 +75,23 @@ export class TabPanel implements m.ClassComponent {
       content: this.renderCSTabContentWithFading(),
     });
 
+    for (const gtp of globals.tabManager.ghostTabProviders) {
+      const ghostTab = gtp();
+      if (Array.isArray(ghostTab)) {
+        // TODO(stevegolton): Implement
+      } else if (ghostTab) {
+        const tab = globals.tabManager.resolveTab(ghostTab.uri);
+        if (tab && !tabs.find((tab) => tab.key === ghostTab.uri)) {
+          tabs.push({
+            content: undefined,
+            key: tab.uri,
+            title: tab.content.getTitle(),
+            className: 'pf-ghost-tab',
+          });
+        }
+      }
+    }
+
     const tabDropdownEntries = globals.tabManager.tabs
       .filter((tab) => tab.isEphemeral === false)
       .map(({content, uri}): TabDropdownEntry => {

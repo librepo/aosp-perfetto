@@ -13,12 +13,14 @@
 // limitations under the License.
 
 import {Disposable, DisposableCallback} from '../base/disposable';
-import {DetailsPanel, TabDescriptor} from '../public';
+import {DetailsPanel, GhostTab, TabDescriptor} from '../public';
 
 export interface ResolvedTab {
   uri: string;
   tab?: TabDescriptor;
 }
+
+export type GhostTabProvider = () => GhostTab | GhostTab[] | undefined;
 
 /**
  * Stores tab & current selection section registries.
@@ -29,6 +31,7 @@ export class TabManager implements Disposable {
   private _defaultTabs = new Set<string>();
   private _detailsPanelsRegistry = new Set<DetailsPanel>();
   private _currentTabs = new Map<string, TabDescriptor>();
+  readonly ghostTabProviders = new Set<GhostTabProvider>();
 
   dispose(): void {
     // Dispose of all tabs that are currently alive
@@ -36,6 +39,13 @@ export class TabManager implements Disposable {
       this.disposeTab(tab);
     }
     this._currentTabs.clear();
+  }
+
+  registerGhostTabProvider(x: GhostTabProvider): Disposable {
+    this.ghostTabProviders.add(x);
+    return new DisposableCallback(() => {
+      this.ghostTabProviders.delete(x);
+    });
   }
 
   registerTab(desc: TabDescriptor): Disposable {
