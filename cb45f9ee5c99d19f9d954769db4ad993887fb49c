@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ac9aebae_99c25f3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-29T15:02:09Z",
+      "side": 1,
+      "message": "So, tl;dr is that I don\u0027t like this because it makes it too similar to per-core view and the potential for confusion is very high.\n\nI\u0027m not attached to the current histogram implementation: I think it provides some utility, but it\u0027s fairly limited and there is a lot of potential for improving things.\n\nMy concern here is that per-core view is really useful and folks use it to extract high-level insights at a glance (\"was this process running on non-little cores\") — and this new view is a) very similar visually while being completely different and b) substantially less useful than per-core view. Given that, I\u0027m worried about the confusion here and think that the update view is overall worse than the histogram view.",
+      "parentUuid": "3d782298_3214fcff",
+      "revId": "cb45f9ee5c99d19f9d954769db4ad993887fb49c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0dcd1f84_365cf876",
         "filename": "ui/src/tracks/process_summary/process_summary_track.ts",
         "patchSetId": 1
