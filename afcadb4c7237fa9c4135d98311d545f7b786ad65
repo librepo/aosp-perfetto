@@ -39,6 +39,29 @@
       },
       "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30e2c9cc_54eb00e9",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:14:03Z",
+      "side": 1,
+      "message": "I don\u0027t think anything in this patch is necessary. You just need to add an `or s.dur \u003d 0` condition here\n```suggestion\n        (z.ts / ${rawSlicesKey.bucketSize}) * ${rawSlicesKey.bucketSize} as tsQ,\n        iif(s.dur \u003d -1 or s.dur \u003d 0, s.dur, max(z.dur, ${rawSlicesKey.bucketSize})) as durQ,\n```",
+      "range": {
+        "startLine": 691,
+        "startChar": 80,
+        "endLine": 692,
+        "endChar": 79
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
