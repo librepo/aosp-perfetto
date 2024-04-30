@@ -127,6 +127,53 @@
       },
       "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b935dd31_1797dc2c",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:50:09Z",
+      "side": 1,
+      "message": "\u003e However, dur is used to print the slice duration on the tooltip, so there\u0027s still the edge case where the slice we\u0027ve selected for a particular bucket is shorter than the bucket\n\nAhhh I missed this part, That makes sense.",
+      "parentUuid": "24135f8b_ab638061",
+      "range": {
+        "startLine": 691,
+        "startChar": 80,
+        "endLine": 692,
+        "endChar": 79
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "969b3c3c_d7587b3b",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:50:09Z",
+      "side": 1,
+      "message": "Seems like this is looking at the wrong value?",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 37
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
