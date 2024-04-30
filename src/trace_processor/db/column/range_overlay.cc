@@ -18,12 +18,14 @@
 
 #include <cstdint>
 #include <memory>
+#include <set>
 #include <utility>
 #include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
@@ -141,6 +143,15 @@ void RangeOverlay::ChainImpl::StableSort(SortToken* start,
     it->index += range_->start;
   }
   inner_->StableSort(start, end, direction);
+}
+
+void RangeOverlay::ChainImpl::Distinct(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB, "RangeOverlay::Distinct");
+  // We assume a layer over it removed the duplicates.
+  for (auto& token : indices.tokens) {
+    token.index += range_->start;
+  }
+  inner_->Distinct(indices);
 }
 
 void RangeOverlay::ChainImpl::Serialize(StorageProto*) const {

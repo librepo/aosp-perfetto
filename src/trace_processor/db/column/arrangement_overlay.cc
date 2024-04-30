@@ -25,6 +25,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/containers/bit_vector.h"
+#include "src/trace_processor/containers/row_map.h"
 #include "src/trace_processor/db/column/data_layer.h"
 #include "src/trace_processor/db/column/types.h"
 #include "src/trace_processor/tp_metatrace.h"
@@ -83,6 +84,7 @@ RangeOrBitVector ArrangementOverlay::ChainImpl::SearchValidated(
   auto storage_result =
       inner_->SearchValidated(op, sql_val, Range(*min_i, *max_i + 1));
   BitVector::Builder builder(in.end, in.start);
+
   if (storage_result.IsRange()) {
     Range storage_range = std::move(storage_result).TakeIfRange();
     for (uint32_t i = in.start; i < in.end; ++i) {
@@ -144,6 +146,14 @@ void ArrangementOverlay::ChainImpl::StableSort(SortToken* start,
     it->index = (*arrangement_)[it->index];
   }
   inner_->StableSort(start, end, direction);
+}
+
+void ArrangementOverlay::ChainImpl::Distinct(Indices& indices) const {
+  // TODO(mayzner): Utilize `does_arrangmeent_order_storage_`.
+  for (auto& i : indices.tokens) {
+    i.index = (*arrangement_)[i.index];
+  }
+  inner_->Distinct(indices);
 }
 
 void ArrangementOverlay::ChainImpl::Serialize(StorageProto* storage) const {

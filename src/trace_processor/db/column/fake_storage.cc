@@ -149,6 +149,10 @@ Range FakeStorageChain::OrderedIndexSearchValidated(
   PERFETTO_FATAL("For GCC");
 }
 
+void FakeStorageChain::Distinct(Indices&) const {
+  PERFETTO_FATAL("Invalid for Distinct");
+}
+
 void FakeStorageChain::StableSort(SortToken*, SortToken*, SortDirection) const {
   PERFETTO_FATAL("Not implemented");
 }

@@ -21,8 +21,12 @@
 #include <functional>
 #include <iterator>
 #include <limits>
+#include <numeric>
+#include <set>
 #include <string>
+#include <unordered_set>
 #include <utility>
+#include <vector>
 
 #include "perfetto/base/logging.h"
 #include "perfetto/public/compiler.h"
@@ -326,6 +330,17 @@ void IdStorage::ChainImpl::StableSort(SortToken* start,
       return;
   }
   PERFETTO_FATAL("For GCC");
+}
+
+void IdStorage::ChainImpl::Distinct(Indices& indices) const {
+  // Remove duplicates from `iv`.
+  std::unordered_set<uint32_t> s;
+  indices.tokens.erase(
+      std::remove_if(indices.tokens.begin(), indices.tokens.end(),
+                     [&s](const Indices::Token& idx) {
+                       return !s.insert(idx.index).second;
+                     }),
+      indices.tokens.end());
 }
 
 void IdStorage::ChainImpl::Serialize(StorageProto* storage) const {

@@ -22,7 +22,9 @@
 #include <iterator>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -667,6 +669,16 @@ void StringStorage::ChainImpl::StableSort(SortToken* start,
     }
   }
   PERFETTO_FATAL("For GCC");
+}
+
+void StringStorage::ChainImpl::Distinct(Indices& indices) const {
+  std::unordered_set<StringPool::Id> s;
+  indices.tokens.erase(
+      std::remove_if(indices.tokens.begin(), indices.tokens.end(),
+                     [&s, this](const Indices::Token& idx) {
+                       return !s.insert((*data_)[idx.index]).second;
+                     }),
+      indices.tokens.end());
 }
 
 void StringStorage::ChainImpl::Serialize(StorageProto* msg) const {

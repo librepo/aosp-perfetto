@@ -22,7 +22,9 @@
 #include <iterator>
 #include <limits>
 #include <memory>
+#include <set>
 #include <string>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -317,6 +319,16 @@ void SetIdStorage::ChainImpl::StableSort(SortToken* start,
                        });
       break;
   }
+}
+
+void SetIdStorage::ChainImpl::Distinct(Indices& indices) const {
+  std::unordered_set<uint32_t> s;
+  indices.tokens.erase(
+      std::remove_if(indices.tokens.begin(), indices.tokens.end(),
+                     [&s, this](const Indices::Token& idx) {
+                       return !s.insert((*values_)[idx.index]).second;
+                     }),
+      indices.tokens.end());
 }
 
 void SetIdStorage::ChainImpl::Serialize(StorageProto* msg) const {

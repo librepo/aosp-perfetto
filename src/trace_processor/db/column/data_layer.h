@@ -283,6 +283,8 @@ class DataLayerChain {
                           SortToken* end,
                           SortDirection direction) const = 0;
 
+  virtual void Distinct(Indices&) const = 0;
+
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;
 

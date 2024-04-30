@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -104,9 +105,9 @@ SingleSearchResult NullOverlay::ChainImpl::SingleSearch(FilterOp op,
   PERFETTO_FATAL("For GCC");
 }
 
-NullOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> innner,
+NullOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> inner,
                                   const BitVector* non_null)
-    : inner_(std::move(innner)), non_null_(non_null) {
+    : inner_(std::move(inner)), non_null_(non_null) {
   PERFETTO_DCHECK(non_null_->CountSetBits() <= inner_->size());
 }
 
@@ -288,6 +289,37 @@ void NullOverlay::ChainImpl::StableSort(SortToken* start,
   inner_->StableSort(middle, end, direction);
   if (direction == SortDirection::kDescending) {
     std::rotate(start, middle, end);
+  }
+}
+
+void NullOverlay::ChainImpl::Distinct(Indices& indices) const {
+  std::optional<Indices::Token> null_tok;
+  // Find first null and save it
+  uint32_t i = 0;
+  for (; i < indices.tokens.size(); i++) {
+    if (!non_null_->IsSet(indices.tokens[i].index)) {
+      null_tok = {indices.tokens[i].index, indices.tokens[i].payload};
+      break;
+    }
+  }
+
+  // Erase all nulls.
+  indices.tokens.erase(
+      std::remove_if(indices.tokens.begin() + i, indices.tokens.end(),
+                     [this](const Indices::Token& idx) {
+                       return !non_null_->IsSet(idx.index);
+                     }),
+      indices.tokens.end());
+
+  for (auto& token : indices.tokens) {
+    token.index = non_null_->CountSetBits(token.index);
+  }
+
+  inner_->Distinct(indices);
+
+  // Add the only null as it is distinct value.
+  if (null_tok.has_value()) {
+    indices.tokens.push_back(*null_tok);
   }
 }
 
