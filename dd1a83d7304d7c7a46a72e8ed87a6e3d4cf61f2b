@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7da5a26d_cf928187",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-30T14:32:20Z",
+      "side": 1,
+      "message": "+1, this doesn\u0027t seem like it should be a metric. \n\n\nThe UI problem should be solved separately — you can add a plugin which adds a perfetto command to run a query (e.g. [here](https://source.chromium.org/chromium/chromium/src/+/main:third_party/perfetto/ui/src/plugins/dev.perfetto.CoreCommands/index.ts;l\u003d107;drc\u003d59a0a7b11fbc7b023571e56d61872dce00f6d003)).\n\nAlso Perfetto folks are working on exporting the table / views definitions from TP to JSON, which should also help here.",
+      "parentUuid": "21a91469_18f3dabc",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb36278_a9faa113",
         "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
         "patchSetId": 3
