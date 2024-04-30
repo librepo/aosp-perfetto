@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f89b829f_61578219",
+        "filename": "test/trace_processor/diff_tests/metrics/chrome/tests_scroll_jank.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-30T09:21:26Z",
+      "side": 1,
+      "message": "Why did we lose `_` in the name here?",
+      "range": {
+        "startLine": 458,
+        "startChar": 10,
+        "endLine": 458,
+        "endChar": 40
+      },
+      "revId": "de3587367a262e85c7b9ec48e561f730cb2e7f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b951435_c6fc346f",
+        "filename": "test/trace_processor/diff_tests/stdlib/slices/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-04-30T09:21:26Z",
+      "side": 1,
+      "message": "This id is not stable, we should not hardcore this in the test, as it can change depending on the implementation (and changes) to the TP parser.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "de3587367a262e85c7b9ec48e561f730cb2e7f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
