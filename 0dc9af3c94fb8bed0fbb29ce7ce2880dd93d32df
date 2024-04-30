@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29598c4b_ba9684eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-04-30T16:13:20Z",
+      "side": 1,
+      "message": "aosp/3063567 landed, but this patch is still testing against the old code. We may need to wait for the presubmits to update.",
+      "revId": "0dc9af3c94fb8bed0fbb29ce7ce2880dd93d32df",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
