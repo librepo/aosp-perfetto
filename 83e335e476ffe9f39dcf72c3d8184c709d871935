@@ -46,6 +46,30 @@
       },
       "revId": "83e335e476ffe9f39dcf72c3d8184c709d871935",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f618b0f8_a3550210",
+        "filename": "src/trace_processor/importers/proto/winscope/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:24:10Z",
+      "side": 1,
+      "message": "Yes. Given how trivial those functions are, it is a lot of boilerplate and ceremony to have,",
+      "parentUuid": "45790eb3_4bbb6571",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "83e335e476ffe9f39dcf72c3d8184c709d871935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
