@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "722aa329_daf291f1",
+        "filename": "test/trace_processor/diff_tests/metrics/chrome/tests_scroll_jank.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-04-30T11:13:53Z",
+      "side": 1,
+      "message": "This was in reference to the code [here](https://source.chromium.org/chromiumos/chromiumos/codesearch/+/main:src/aosp/external/perfetto/src/trace_processor/perfetto_sql/stdlib/deprecated/v42/common/slices.sql?q\u003dHAS_DESCENDANT_SLICE_WITH_NAME%20deprecated) although it is to be deprecated.\n\nthe ```_``` version originally existed and was approved when removed [here](https://chromium-review.googlesource.com/c/chromium/src/+/5398838), submitted [here](https://chromium-review.googlesource.com/c/chromium/src/+/5489161) as is.\n\nTo add it back, we need to first submit the code back to Chromium (it\u0027s not used anywhere else other than this test now), and then come back and update the code here.",
+      "parentUuid": "f89b829f_61578219",
+      "range": {
+        "startLine": 458,
+        "startChar": 10,
+        "endLine": 458,
+        "endChar": 40
+      },
+      "revId": "de3587367a262e85c7b9ec48e561f730cb2e7f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b951435_c6fc346f",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-04-30T09:21:26Z",
       "side": 1,
       "message": "This id is not stable, we should not hardcore this in the test, as it can change depending on the implementation (and changes) to the TP parser.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "de3587367a262e85c7b9ec48e561f730cb2e7f31",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1cab189_1d6598c1",
+        "filename": "test/trace_processor/diff_tests/stdlib/slices/tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1952780
+      },
+      "writtenOn": "2024-04-30T11:13:53Z",
+      "side": 1,
+      "message": "Done. All threads have a large number of events, so I\u0027ve limited to testing the first 10 values on CrBrowserMain.",
+      "parentUuid": "1b951435_c6fc346f",
       "range": {
         "startLine": 82,
         "startChar": 0,
