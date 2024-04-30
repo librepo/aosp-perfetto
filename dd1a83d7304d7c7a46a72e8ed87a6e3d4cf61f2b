@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "189e9aa0_44e85a4f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-30T02:38:01Z",
+      "side": 1,
+      "message": "Thanks for the feedback!",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31270024_fc714001",
@@ -90,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4a72354_cf37552b",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-30T02:38:01Z",
+      "side": 1,
+      "message": "Thanks for the background info. Having this be selectable via the UI sounds ideal. Also, I had not taken a look at that query, but I will take a closer look. Thanks!",
+      "parentUuid": "811194fa_1f15f7b8",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb36278_a9faa113",
         "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
         "patchSetId": 3
@@ -125,6 +160,30 @@
       "side": 1,
       "message": "Oh to be clear adding a test is optional (depends on how much you care if the script breaks)\n\nSome scripts are quick and scrappy and don\u0027t need tests, some you want to keep working completely your usecase sort of thing.",
       "parentUuid": "6eb36278_a9faa113",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e464f249_6259418d",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-04-30T02:38:01Z",
+      "side": 1,
+      "message": "Ah yeah that likely makes more sense. Thanks for the suggestion!\n\nWhat\u0027s the difference between the SQL files in src/trace_processor/metrics/sql/chrome and the ones in base/tracing/stdlib/chrome/?",
+      "parentUuid": "417ba9f9_80e319d8",
       "range": {
         "startLine": 24,
         "startChar": 0,
