@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "21a91469_18f3dabc",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-30T10:41:11Z",
+      "side": 1,
+      "message": "Happy to chat over a GVC as well, don\u0027t want to make this a painful experience, in the end this should be a simple thing, but we have been changing this up recently so our docs aren\u0027t perfectly up to date.",
+      "parentUuid": "e4a72354_cf37552b",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb36278_a9faa113",
         "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
         "patchSetId": 3
@@ -184,6 +202,30 @@
       "side": 1,
       "message": "Ah yeah that likely makes more sense. Thanks for the suggestion!\n\nWhat\u0027s the difference between the SQL files in src/trace_processor/metrics/sql/chrome and the ones in base/tracing/stdlib/chrome/?",
       "parentUuid": "417ba9f9_80e319d8",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9307bff_da78e81a",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1427935
+      },
+      "writtenOn": "2024-04-30T10:41:11Z",
+      "side": 1,
+      "message": "Metrics inside base/tracing/stdlib/chrome means the source of truth lives inside chromium repo (so they can be modified at the same time you add a new trace event lets say), they then have an autoroller that rolls it from chromium -\u003e perfetto and ends up in the perfetto library here (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/chrome/) which then makes its way into the UI.\n\n\nMetrics inside src/trace_processor/metrics/sql/chrome are source of truth in the perfetto repo, so they are default built into the UI but eventually get rolled into chrome as part of the perfetto -\u003e chromium roll. Metrics can also be additional proto output things that then can be run in the metrics tab: https://screenshot.googleplex.com/5GHvvasAVpPcxwu\n\n\nBasically things related to and depending on chrome probably makes sense in the base/tracing/stdlib/chrome/ if chrome is responsible for it.\n\nsrc/trace_processor/metrics/sql/chrome is if you need the proto UI support and it is primarily just about the perfetto UI. They should really be built ontop of //base/tracing/stdlib/chrome scripts with a simple select statement that fills a proto.",
+      "parentUuid": "e464f249_6259418d",
       "range": {
         "startLine": 24,
         "startChar": 0,
