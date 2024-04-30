@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3eeee7_0ed9bd21",
+        "filename": "src/trace_processor/perfetto_sql/intrinsics/functions/structural_tree_partition.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:10:00Z",
+      "side": 1,
+      "message": "Huh. Not sure how anything worked without this line being present...",
+      "range": {
+        "startLine": 181,
+        "startChar": 0,
+        "endLine": 181,
+        "endChar": 74
+      },
+      "revId": "caca7c65c23e813c8ca1bfe20a4d824ec1510c94",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
