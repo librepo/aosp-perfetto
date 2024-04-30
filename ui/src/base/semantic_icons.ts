@@ -27,6 +27,7 @@ export class Icons {
   static readonly Close = 'close';
   static readonly Hide = 'visibility_off';
   static readonly Filter = 'filter_list';
+  static readonly FilterOff = 'filter_list_off';
   static readonly BlankCheckbox = 'check_box_outline_blank';
   static readonly Checkbox = 'check_box';
   static readonly IndeterminateCheckbox = 'indeterminate_check_box';
