@@ -3,6 +3,12 @@ Unreleased:
     *
   Trace Processor:
     *
+  SQL Standard library:
+    * Support for max SDK 28 startups in `android_startups` table.
+    * Time to initial/full display tables as `android_startup_time_to_display`
+      in `startup.time_to_display` module.
+    * Power rails counters table as `android_power_rails_counters` in
+      `android.power_rails` module.
   UI:
     *
   SDK:
@@ -449,7 +455,7 @@ v27.0 - 2022-07-01:
     * Changed sorting of process groups to take slice count and presence of
       perf profiles into account.
   SDK:
-    * 
+    *
 
 
 v26.1 - 2022-06-13:
@@ -495,7 +501,7 @@ v26.0 - 2022-06-13:
       endoint or even newer /websocket.
   UI:
     * Changed detail panel to separate slice args from generic slice properties.
-    * Automatically enabled sched_compact when generating trace configs for 
+    * Automatically enabled sched_compact when generating trace configs for
       Android S+ targets.
   SDK:
     * Added option for recording thread CPU times at the beginning and end of
