@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc94593e_ad2dc4f8",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T17:01:32Z",
+      "side": 1,
+      "message": "I think this can probably be written cleaner using std::find",
+      "range": {
+        "startLine": 255,
+        "startChar": 61,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "7bc16baf67eb172a5edead02e687c332931fef3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58a86c58_35c8f09d",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T17:01:32Z",
+      "side": 1,
+      "message": "Is there a missing `+ 1` here?",
+      "range": {
+        "startLine": 268,
+        "startChar": 46,
+        "endLine": 268,
+        "endChar": 47
+      },
+      "revId": "7bc16baf67eb172a5edead02e687c332931fef3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2d000f_088ea85b",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T17:01:32Z",
+      "side": 1,
+      "message": "As above.",
+      "range": {
+        "startLine": 295,
+        "startChar": 63,
+        "endLine": 305,
+        "endChar": 0
+      },
+      "revId": "7bc16baf67eb172a5edead02e687c332931fef3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
