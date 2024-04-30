@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f7a06c_3bd5aa68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-30T13:37:34Z",
+      "side": 1,
+      "message": "Looks great, plz add this plugin to the list of default plugins in `ui/src/core/default_plugins.ts` in order to get it to activate automatically.",
+      "revId": "465132070c248f8c4039fc6fb9b2cfe3338494f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b32794fc_958eae92",
+        "filename": "ui/src/plugins/dev.perfetto.RestorePinnedTracks/index.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-30T13:37:34Z",
+      "side": 1,
+      "message": "Can we add the plugin name as a prefix to this key?\n\nSomething like `dev.perfetto.RestorePinnedTrack#savedPerfettoTracks`?",
+      "range": {
+        "startLine": 23,
+        "startChar": 26,
+        "endLine": 23,
+        "endChar": 45
+      },
+      "revId": "465132070c248f8c4039fc6fb9b2cfe3338494f1",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
