@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3439180_e56e12b1",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:12:22Z",
+      "side": 1,
+      "message": "Improved support for querying startups on Android 9 (API level 28) and below.",
+      "range": {
+        "startLine": 6,
+        "startChar": 23,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "7b439b98190a22f0481d6d7be2ff6a7338f9f348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b3c9b3_b85c95f9",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:12:22Z",
+      "side": 1,
+      "message": "Added tables for querying \"Time To Initial Display\" and \"Time To Full Display\" metrics for app startups.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 42
+      },
+      "revId": "7b439b98190a22f0481d6d7be2ff6a7338f9f348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855ce866_456aa3e3",
+        "filename": "CHANGELOG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:12:22Z",
+      "side": 1,
+      "message": "Added table for querying hardware power rail counters.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "7b439b98190a22f0481d6d7be2ff6a7338f9f348",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
