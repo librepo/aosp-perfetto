@@ -37,6 +37,7 @@ import {PanelSize} from './panel';
 import {Panel} from './panel_container';
 import {isTraceLoaded} from './sidebar';
 import {Timestamp} from './widgets/timestamp';
+import {PopupMenu2} from '../widgets/menu';
 
 const FLAG_WIDTH = 16;
 const AREA_TRIANGLE_WIDTH = 10;
@@ -124,23 +125,39 @@ export class NotesPanel implements Panel {
         icon: 'clear_all',
         compact: true,
       }),
-      m(TextInput, {
-        placeholder: 'Filter tracks',
-        title: 'Track filter - enter one or more comma-separated search terms',
-        value: globals.state.trackFilterTerm,
-        oninput: (e: Event) => {
-          const filterTerm = (e.target as HTMLInputElement).value;
-          globals.dispatch(Actions.setTrackFilterTerm({filterTerm}));
+      m(
+        PopupMenu2,
+        {
+          trigger: m(Button, {
+            icon: globals.state.trackFilterTerm
+              ? Icons.Filter
+              : Icons.FilterOff,
+          }),
         },
-      }),
-      m(Button, {
-        type: 'reset',
-        icon: 'backspace',
-        onclick: () => {
-          globals.dispatch(Actions.setTrackFilterTerm({filterTerm: undefined}));
-        },
-        title: 'Clear track filter',
-      }),
+        m(
+          ButtonBar,
+          m(TextInput, {
+            placeholder: 'Filter tracks',
+            title:
+              'Track filter - enter one or more comma-separated search terms',
+            value: globals.state.trackFilterTerm,
+            oninput: (e: Event) => {
+              const filterTerm = (e.target as HTMLInputElement).value;
+              globals.dispatch(Actions.setTrackFilterTerm({filterTerm}));
+            },
+          }),
+          m(Button, {
+            type: 'reset',
+            icon: 'backspace',
+            onclick: () => {
+              globals.dispatch(
+                Actions.setTrackFilterTerm({filterTerm: undefined}),
+              );
+            },
+            title: 'Clear track filter',
+          }),
+        ),
+      ),
     );
   }
 
