@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17581edf_f4a2db2c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-30T16:41:40Z",
+      "side": 1,
+      "message": "I\u0027m going to re-work this a little... plz bear with.",
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e41a1b1_e34a9387",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "428bad87_37fbdbd9",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-30T16:41:40Z",
+      "side": 1,
+      "message": "`durQ` is used for rendering - which can differ from the true duration if it makes sense for rendering - i.e. clamped to be no smaller than the bucket size.\n`dur` is used to to print the duration on the tooltip.\n\nWe stored both these durations before, I\u0027m just restoring this functionality.",
+      "parentUuid": "7e41a1b1_e34a9387",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 6
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "30e2c9cc_54eb00e9",
         "filename": "ui/src/frontend/base_slice_track.ts",
         "patchSetId": 2
@@ -54,6 +95,30 @@
       "writtenOn": "2024-04-30T16:14:03Z",
       "side": 1,
       "message": "I don\u0027t think anything in this patch is necessary. You just need to add an `or s.dur \u003d 0` condition here\n```suggestion\n        (z.ts / ${rawSlicesKey.bucketSize}) * ${rawSlicesKey.bucketSize} as tsQ,\n        iif(s.dur \u003d -1 or s.dur \u003d 0, s.dur, max(z.dur, ${rawSlicesKey.bucketSize})) as durQ,\n```",
+      "range": {
+        "startLine": 691,
+        "startChar": 80,
+        "endLine": 692,
+        "endChar": 79
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24135f8b_ab638061",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-30T16:41:40Z",
+      "side": 1,
+      "message": "Ah yes, I simultaneously arrived at the same conclusion. At least, this would fix the instant event bug.\n\nHowever, `dur` is used to print the slice duration on the tooltip, so there\u0027s still the edge case where the slice we\u0027ve selected for a particular bucket is shorter than the bucket, in which case `dur` will be rounded up to `bucketSize` and will be wrong on the tooltip.",
+      "parentUuid": "30e2c9cc_54eb00e9",
       "range": {
         "startLine": 691,
         "startChar": 80,
