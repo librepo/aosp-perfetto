@@ -311,6 +311,30 @@
       },
       "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd98022b_f44684e9",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-04-30T18:28:11Z",
+      "side": 1,
+      "message": "This is no different to how it was before this change though.\n\nI could try and address this duplicate ts/startNs value in this CL but I want to keep this CL focused on the instants problem.",
+      "parentUuid": "0eaad323_dd9af770",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 37
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
