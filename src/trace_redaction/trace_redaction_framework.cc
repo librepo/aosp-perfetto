@@ -18,6 +18,18 @@
 
 namespace perfetto::trace_redaction {
 
+SyntheticThreadGroup::SyntheticThreadGroup(SystemInfo* system_info) {
+  tgid_ = system_info->ReserveTid();
+
+  auto cpu_count = system_info->cpu_count();
+
+  tids_.resize(cpu_count);
+
+  for (uint32_t cpu = 0; cpu < cpu_count; ++cpu) {
+    tids_[cpu] = system_info->ReserveTid();
+  }
+}
+
 CollectPrimitive::~CollectPrimitive() = default;
 
 base::Status CollectPrimitive::Begin(Context*) const {

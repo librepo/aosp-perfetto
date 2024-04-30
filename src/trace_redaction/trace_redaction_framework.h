@@ -40,6 +40,55 @@ constexpr uint64_t NormalizeUid(uint64_t uid) {
   return uid % 1000000;
 }
 
+// High-level trace info where:
+//
+//  - during the collect phase, write mode
+//  - during the build phase, read and/or write mode
+//  - during the transform phase, read mode
+class SystemInfo {
+ public:
+  int32_t ReserveTid() { return ++last_reserved_tid_; }
+
+  int32_t ReserveTid(int32_t tid) {
+    last_reserved_tid_ = std::max(last_reserved_tid_, tid);
+    return last_reserved_tid_;
+  }
+
+  uint32_t ReserveCpu(uint32_t cpu) {
+    cpu_count_ = std::max(cpu_count_, cpu);
+    return cpu_count_;
+  }
+
+  int32_t last_reserved_tid() const { return last_reserved_tid_; }
+
+  uint32_t cpu_count() const { return cpu_count_; }
+
+ private:
+  // This is the last allocated tid. Using a tid equal to or less than this tid
+  // risks a collision with another tid. If a tid is ever created (by a
+  // primitive) this should be advanced to the max between this value and the
+  // new tid.
+  int32_t last_reserved_tid_ = 0;
+
+  // The N pids after last_reserved_pid are reserved for thread merging.
+  uint32_t cpu_count_ = 0;
+};
+
+class SyntheticThreadGroup {
+ public:
+  // Important note, this will reserve threads, so system_info will be updated.
+  explicit SyntheticThreadGroup(SystemInfo* system_info);
+
+  int32_t tgid() const { return tgid_; }
+
+  const std::vector<int32_t>& tids() const { return tids_; }
+
+ private:
+  int32_t tgid_ = -1;
+
+  std::vector<int32_t> tids_;
+};
+
 // Primitives should be stateless. All state should be stored in the context.
 // Primitives should depend on data in the context, not the origin of the data.
 // This allows primitives to be swapped out or work together to populate data
@@ -217,6 +266,10 @@ class Context {
   // values are unique within the scope of the trace, pid and time are no longer
   // needed and a set can be used for faster queries.
   std::unordered_set<int64_t> package_frame_cookies;
+
+  std::optional<SystemInfo> system_info;
+
+  std::optional<SyntheticThreadGroup> synthetic_threads;
 };
 
 // Extracts low-level data from the trace and writes it into the context. The
