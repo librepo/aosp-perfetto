@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d620ffc_2f7c75fa",
+        "filename": "src/trace_processor/importers/proto/winscope/BUILD.gn",
+        "patchSetId": 9
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-04-30T16:16:39Z",
+      "side": 1,
+      "message": "It\u0027s not clear to me why we are creating a dedicated file per event type here given the classes basically do nothing. Why not merge them all into the WinscopeModule?",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 24,
+        "endChar": 43
+      },
+      "revId": "83e335e476ffe9f39dcf72c3d8184c709d871935",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
