@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "3d50dca2eacde40316372eee011814db8c447f56",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279d744b_45a67983",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-30T13:42:28Z",
+      "side": 1,
+      "message": "One thing I noticed while playing with this, is that we don\u0027t match track groups.\nIf you open the example trace and search for system_server, you only get the thread-track of system server.\n\nI\u0027d argue that if the search matches the group, the whole group should be filtered in, not only the track.",
+      "revId": "3d50dca2eacde40316372eee011814db8c447f56",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
