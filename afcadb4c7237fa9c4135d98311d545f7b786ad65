@@ -35,6 +35,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa68faa8_d6ab6de6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-30T16:54:28Z",
+      "side": 1,
+      "message": "LG % the typo (I think) in tsQ below",
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e41a1b1_e34a9387",
@@ -72,6 +89,30 @@
       "side": 1,
       "message": "`durQ` is used for rendering - which can differ from the true duration if it makes sense for rendering - i.e. clamped to be no smaller than the bucket size.\n`dur` is used to to print the duration on the tooltip.\n\nWe stored both these durations before, I\u0027m just restoring this functionality.",
       "parentUuid": "7e41a1b1_e34a9387",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 6
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4543db78_2161d5d2",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-30T16:54:28Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "428bad87_37fbdbd9",
       "range": {
         "startLine": 144,
         "startChar": 2,
@@ -153,6 +194,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20c59f52_f9f8117e",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-30T16:54:28Z",
+      "side": 1,
+      "message": "Aaah ack for the tooltip",
+      "parentUuid": "b935dd31_1797dc2c",
+      "range": {
+        "startLine": 691,
+        "startChar": 80,
+        "endLine": 692,
+        "endChar": 79
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "969b3c3c_d7587b3b",
@@ -166,6 +231,30 @@
       "writtenOn": "2024-04-30T16:50:09Z",
       "side": 1,
       "message": "Seems like this is looking at the wrong value?",
+      "range": {
+        "startLine": 748,
+        "startChar": 0,
+        "endLine": 748,
+        "endChar": 37
+      },
+      "revId": "afcadb4c7237fa9c4135d98311d545f7b786ad65",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d32e459_f0a247b0",
+        "filename": "ui/src/frontend/base_slice_track.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-04-30T16:54:28Z",
+      "side": 1,
+      "message": "+1, or comment why this is tsQ",
+      "parentUuid": "969b3c3c_d7587b3b",
       "range": {
         "startLine": 748,
         "startChar": 0,
