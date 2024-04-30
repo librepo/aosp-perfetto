@@ -57,11 +57,28 @@ export function reportError(err: ErrorEvent | PromiseRejectionEvent | {}) {
   let errType: ErrorType;
   const stack: ErrorStackEntry[] = [];
   const baseUrl = `${location.protocol}//${location.host}`;
+  let beutifyWasmError = false;
 
   if (err instanceof ErrorEvent) {
     errType = 'ERROR';
-    errMsg = `${err.error}`;
-    errorObj = err.error;
+    // In nominal cases the error is set in err.error{message,stack} and
+    // a toString() of the error object returns a meaningful one-line
+    // description. However, in the case of wasm errors, emscripten seems to
+    // wrap the error in an unusual way: err.error is null but err.message
+    // contains the whole one-line + stack trace.
+    if (err.error === null || err.error === undefined) {
+      // Wasm case.
+      const errLines = `${err.message}`.split('\n');
+      errMsg = errLines[0];
+      errorObj = {stack: errLines.slice(1).join('\n')};
+      if (errMsg.includes('abort(Assertion failed: undefined)')) {
+        beutifyWasmError = true; // Sets the message from the stacktrace.
+      }
+    } else {
+      // Standard JS case.
+      errMsg = `${err.error}`;
+      errorObj = err.error;
+    }
   } else if (err instanceof PromiseRejectionEvent) {
     errType = 'PROMISE_REJ';
     errMsg = `PromiseRejection: ${err.reason}`;
@@ -113,6 +130,9 @@ export function reportError(err: ErrorEvent | PromiseRejectionEvent | {}) {
         entryLocation = entryLocation.replace(`/${VERSION}/`, '');
       }
       stack.push({name: entryName, location: entryLocation});
+    } // for (line in stack)
+    if (beutifyWasmError) {
+      errMsg = `Wasm error: ${findBestWasmCrashStackLine(stack)}`;
     }
   }
   // Invoke all the handlers registered through addErrorHandler.
@@ -136,4 +156,18 @@ export function reportError(err: ErrorEvent | PromiseRejectionEvent | {}) {
 // This is useful for ensuring we exhastively check union types.
 export function assertUnreachable(value: never): never {
   throw new Error(`This code should not be reachable ${value as unknown}`);
+}
+
+// Uses some heuristics to extract the most meaningful frame out of a wasm
+// crash, so that the crash title (which is used for crash clustering) isn't
+// always "Runtime aborted".
+function findBestWasmCrashStackLine(crashStack: ErrorStackEntry[]) {
+  for (const entry of crashStack) {
+    if (entry.name == 'jsStackTrace') continue;
+    if (entry.name == 'stackTrace') continue;
+    if (entry.name == 'abort') continue;
+    if (entry.name == 'assert') continue;
+    return entry.name;
+  }
+  return '';
 }
