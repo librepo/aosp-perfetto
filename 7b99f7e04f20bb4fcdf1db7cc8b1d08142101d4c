@@ -18,6 +18,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7ddbe74_309476d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 34
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-30T15:52:07Z",
+      "side": 1,
+      "message": "Solved with\naosp/3065103\naosp/3065502",
+      "parentUuid": "d0bbc00c_5599e95f",
+      "revId": "7b99f7e04f20bb4fcdf1db7cc8b1d08142101d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bdf1ee4b_d4813389",
@@ -55,6 +73,30 @@
       "side": 1,
       "message": "I missed this comment on Friday. Yes, I am afraid the build system might complain. But we can try... what do you have in mind exactly?",
       "parentUuid": "bdf1ee4b_d4813389",
+      "range": {
+        "startLine": 135,
+        "startChar": 13,
+        "endLine": 135,
+        "endChar": 75
+      },
+      "revId": "7b99f7e04f20bb4fcdf1db7cc8b1d08142101d4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef36303b_e62070f5",
+        "filename": "tools/gen_android_bp",
+        "patchSetId": 34
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1954223
+      },
+      "writtenOn": "2024-04-30T15:52:07Z",
+      "side": 1,
+      "message": "As discussed offline, splitting into two targets breaks the build. Let\u0027s keep it as it is for now.",
+      "parentUuid": "12dcfc9f_9aea1c41",
       "range": {
         "startLine": 135,
         "startChar": 13,
