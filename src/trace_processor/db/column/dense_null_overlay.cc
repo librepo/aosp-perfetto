@@ -250,6 +250,35 @@ void DenseNullOverlay::ChainImpl::StableSort(SortToken* start,
   }
 }
 
+void DenseNullOverlay::ChainImpl::Distinct(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "DenseNullOverlay::ChainImpl::Distinct");
+  std::optional<Indices::Token> null_tok;
+  // Find first null and save it
+  uint32_t i = 0;
+  for (; i < indices.tokens.size(); i++) {
+    if (!non_null_->IsSet(indices.tokens[i].index)) {
+      null_tok = {indices.tokens[i].index, indices.tokens[i].payload};
+      break;
+    }
+  }
+
+  // Erase all nulls.
+  indices.tokens.erase(
+      std::remove_if(indices.tokens.begin() + i, indices.tokens.end(),
+                     [this](const Indices::Token& idx) {
+                       return !non_null_->IsSet(idx.index);
+                     }),
+      indices.tokens.end());
+
+  inner_->Distinct(indices);
+
+  // Add the only null as it is distinct value.
+  if (null_tok.has_value()) {
+    indices.tokens.push_back(*null_tok);
+  }
+}
+
 void DenseNullOverlay::ChainImpl::Serialize(StorageProto* storage) const {
   auto* null_overlay = storage->set_dense_null_overlay();
   non_null_->Serialize(null_overlay->set_bit_vector());
