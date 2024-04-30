@@ -29,9 +29,8 @@ import {EngineProxy} from '../../public';
 import {globals} from '../globals';
 import {assertExists} from '../../base/logging';
 import {uuidv4} from '../../base/uuid';
-import {BottomTabToTabAdapter} from '../../public/utils';
-import {Actions} from '../../common/actions';
 import {BottomTab, NewBottomTabArgs} from '../bottom_tab';
+import {addBottomTab} from '../../common/add_bottom_tab';
 
 interface SqlTableTabConfig {
   table: SqlTableDescription;
@@ -46,15 +45,7 @@ export function addSqlTableTab(config: SqlTableTabConfig): void {
     uuid: uuidv4(),
   });
 
-  const uri = 'sqlTable#' + uuidv4();
-
-  globals.tabManager.registerTab({
-    uri,
-    content: new BottomTabToTabAdapter(queryResultsTab),
-    isEphemeral: true,
-  });
-
-  globals.dispatch(Actions.showTab({uri}));
+  addBottomTab(queryResultsTab, 'sqlTable#');
 }
 
 // TODO(stevegolton): Find a way to make this more elegant.

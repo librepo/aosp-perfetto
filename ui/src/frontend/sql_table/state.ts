@@ -79,12 +79,18 @@ export class SqlTableState {
   private readonly engine_: EngineProxy;
   private readonly table_: SqlTableDescription;
   private readonly additionalImports: string[];
+  private allData_?: Data;
 
   get engine() {
     return this.engine_;
   }
   get table() {
     return this.table_;
+  }
+
+  // Returns all unpaginated data
+  get allData() {
+    return this.allData_;
   }
 
   private filters: Filter[];
@@ -259,8 +265,8 @@ export class SqlTableState {
     };
   }
 
-  private async loadData(): Promise<Data> {
-    const queryRes = await this.engine.query(this.getPaginatedSQLQuery());
+  private async loadData(query: string): Promise<Data> {
+    const queryRes = await this.engine.query(query);
     const rows: Row[] = [];
     for (const it = queryRes.iter({}); it.valid(); it.next()) {
       const row: Row = {};
@@ -284,6 +290,7 @@ export class SqlTableState {
     const newFilters = this.rowCount?.filters;
     const filtersMatch = newFilters && arrayEquals(newFilters, this.filters);
     this.data = undefined;
+    this.allData_ = undefined;
     if (!filtersMatch) {
       this.rowCount = undefined;
     }
@@ -295,7 +302,8 @@ export class SqlTableState {
     if (!filtersMatch) {
       this.rowCount = await this.loadRowCount();
     }
-    this.data = await this.loadData();
+    this.data = await this.loadData(this.getPaginatedSQLQuery());
+    this.allData_ = await this.loadData(this.getNonPaginatedSQLQuery());
 
     raf.scheduleFullRedraw();
   }
