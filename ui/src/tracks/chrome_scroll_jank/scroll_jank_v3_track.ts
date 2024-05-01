@@ -76,8 +76,8 @@ export class ScrollJankV3Track extends CustomSqlTableSliceTrack<NamedSliceTrackT
     };
   }
 
-  async onDestroy(): Promise<void> {
-    await super.onDestroy();
+  onDestroy() {
+    super.onDestroy();
     ScrollJankPluginState.getInstance().unregisterTrack(ScrollJankV3Track.kind);
   }
 

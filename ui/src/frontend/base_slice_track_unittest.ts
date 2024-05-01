@@ -19,16 +19,16 @@ import {Slice} from '../public';
 import {filterVisibleSlicesForTesting as filterVisibleSlices} from './base_slice_track';
 
 function slice(start: number, duration: number, depth: number = 0): Slice {
-  const startNs = Time.fromRaw(BigInt(start));
-  const durNs = Time.fromRaw(BigInt(duration));
-  const endNs = Time.fromRaw(startNs + durNs);
+  const startNsQ = Time.fromRaw(BigInt(start));
+  const durNsQ = Time.fromRaw(BigInt(duration));
+  const endNsQ = Time.fromRaw(startNsQ + durNsQ);
   return {
     id: 42,
-    startNs,
-    endNs,
-    durNs,
-    ts: startNs,
-    dur: durNs,
+    startNsQ,
+    endNsQ,
+    durNsQ,
+    ts: startNsQ,
+    dur: durNsQ,
     depth,
     flags: 0,
     title: '',
