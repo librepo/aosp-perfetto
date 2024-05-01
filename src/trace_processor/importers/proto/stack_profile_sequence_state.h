@@ -23,21 +23,20 @@
 #include "perfetto/ext/base/flat_hash_map.h"
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/string_view.h"
-#include "src/trace_processor/importers/common/mapping_tracker.h"
-#include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/storage/trace_storage.h"
+#include "src/trace_processor/types/destructible.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 
 namespace perfetto {
 namespace trace_processor {
 
+class IncrementalState;
 class TraceProcessorContext;
 class VirtualMemoryMapping;
 
-class StackProfileSequenceState final
-    : public PacketSequenceStateGeneration::InternedDataTracker {
+class StackProfileSequenceState final : public Destructible {
  public:
-  explicit StackProfileSequenceState(TraceProcessorContext* context);
+  explicit StackProfileSequenceState(const IncrementalState* incremental_state);
 
   StackProfileSequenceState(const StackProfileSequenceState&);
 
@@ -58,6 +57,7 @@ class StackProfileSequenceState final
   std::optional<FrameId> FindOrInsertFrame(UniquePid upid, uint64_t iid);
 
   TraceProcessorContext* const context_;
+  const IncrementalState* const incremental_state_;
 
   struct OptionalUniquePidAndIid {
     std::optional<UniquePid> upid;

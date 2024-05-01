@@ -31,9 +31,9 @@
 #include "src/trace_processor/importers/common/machine_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/track_tracker.h"
+#include "src/trace_processor/importers/common/virtual_memory_mapping.h"
 #include "src/trace_processor/importers/json/json_utils.h"
 #include "src/trace_processor/importers/proto/packet_analyzer.h"
-#include "src/trace_processor/importers/proto/packet_sequence_state.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/importers/proto/track_event_tracker.h"
@@ -198,7 +198,7 @@ std::optional<base::Status> MaybeParseUnsymbolizedSourceLocation(
   // Interned mapping_id loses it's meaning when the sequence ends. So we need
   // to get an id from stack_profile_mapping table.
   auto mapping = delegate.seq_state()
-                     ->GetOrCreate<StackProfileSequenceState>()
+                     ->GetCustomIncrementalState<StackProfileSequenceState>()
                      ->FindOrInsertMapping(decoder->mapping_id());
   if (!mapping) {
     return std::nullopt;
@@ -477,8 +477,7 @@ class TrackEventParser::EventImporter {
             storage_->process_track_table().id().IndexOf(track_id_);
         if (process_track_row) {
           upid_ = storage_->process_track_table().upid()[*process_track_row];
-          if (auto pid_tid = sequence_state_->GetPidTid();
-              pid_tid.has_value()) {
+          if (auto pid_tid = sequence_state_->pid_tid(); pid_tid.has_value()) {
             UniqueTid utid_candidate = procs->UpdateThread(*pid_tid);
             if (storage_->thread_table().upid()[utid_candidate] == upid_)
               legacy_passthrough_utid_ = utid_candidate;
@@ -492,8 +491,7 @@ class TrackEventParser::EventImporter {
               tracks->mutable_name()->Set(*track_index, name_id_);
           }
 
-          if (auto pid_tid = sequence_state_->GetPidTid();
-              pid_tid.has_value()) {
+          if (auto pid_tid = sequence_state_->pid_tid(); pid_tid.has_value()) {
             legacy_passthrough_utid_ = procs->UpdateThread(*pid_tid);
           }
         }
@@ -512,7 +510,7 @@ class TrackEventParser::EventImporter {
       // |track_uuid| to specify a different track (or use the
       // pid/tid_override fields).
       else if (!event_.has_track_uuid() || !event_.has_type()) {
-        pid_tid = sequence_state_->GetPidTid();
+        pid_tid = sequence_state_->pid_tid();
       }
 
       if (pid_tid && legacy_event_.has_tid_override()) {

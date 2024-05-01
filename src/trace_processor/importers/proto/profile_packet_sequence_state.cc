@@ -23,7 +23,7 @@
 #include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
-#include "src/trace_processor/importers/proto/packet_sequence_state.h"
+#include "src/trace_processor/importers/proto/incremental_state.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
@@ -39,8 +39,9 @@ const char kArtHeapName[] = "com.android.art";
 }
 
 ProfilePacketSequenceState::ProfilePacketSequenceState(
-    TraceProcessorContext* context)
-    : context_(context) {
+    const IncrementalState* incremental_state)
+    : context_(incremental_state->context()),
+      incremental_state_(incremental_state) {
   strings_.Insert(0, "");
 }
 
@@ -284,8 +285,8 @@ std::optional<CallsiteId> ProfilePacketSequenceState::FindOrInsertCallstack(
   if (CallsiteId* id = callstacks_.Find(iid); id) {
     return *id;
   }
-  return GetOrCreate<StackProfileSequenceState>()->FindOrInsertCallstack(upid,
-                                                                         iid);
+  return incremental_state_->GetCustomState<StackProfileSequenceState>()
+      ->FindOrInsertCallstack(upid, iid);
 }
 
 }  // namespace trace_processor
