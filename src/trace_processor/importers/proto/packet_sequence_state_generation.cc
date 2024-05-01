@@ -41,6 +41,37 @@ PacketSequenceStateGeneration::PacketSequenceStateGeneration(
 PacketSequenceStateGeneration::InternedDataTracker::~InternedDataTracker() =
     default;
 
+int64_t PacketSequenceStateGeneration::IncrementAndGetTrackEventTimeNs(
+    int64_t delta_ns) {
+  return state_->IncrementAndGetTrackEventTimeNs(delta_ns);
+}
+int64_t PacketSequenceStateGeneration::IncrementAndGetTrackEventThreadTimeNs(
+    int64_t delta_ns) {
+  return state_->IncrementAndGetTrackEventThreadTimeNs(delta_ns);
+}
+int64_t
+PacketSequenceStateGeneration::IncrementAndGetTrackEventThreadInstructionCount(
+    int64_t delta) {
+  return state_->IncrementAndGetTrackEventThreadInstructionCount(delta);
+}
+bool PacketSequenceStateGeneration::track_event_timestamps_valid() const {
+  return state_->track_event_timestamps_valid();
+}
+
+void PacketSequenceStateGeneration::SetThreadDescriptor(
+    int32_t pid,
+    int32_t tid,
+    int64_t timestamp_ns,
+    int64_t thread_timestamp_ns,
+    int64_t thread_instruction_count) {
+  state_->SetThreadDescriptor(pid, tid, timestamp_ns, thread_timestamp_ns,
+                              thread_instruction_count);
+}
+
+bool PacketSequenceStateGeneration::IsIncrementalStateValid() const {
+  return state_->IsIncrementalStateValid();
+}
+
 std::optional<PidTid> PacketSequenceStateGeneration::GetPidTid() const {
   return state_->pid_tid();
 }
