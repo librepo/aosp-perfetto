@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c2c0b3b_572dc034",
+        "filename": "protos/perfetto/metrics/android/auto_metric.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dcea5c1_650f7775",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cfc26cd_f8e1e6ae",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-01T09:55:44Z",
       "side": 1,
       "message": "Please add a licence header. You can copy paste one from any other SQL file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5909b14_9083143b",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cfc26cd_f8e1e6ae",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "80a81f81_04d06c18",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Could you point me to the docs for presubmit? I run the same checks Perfetto CI does. Both local and remote passed.\n\nDrops removed.",
+      "parentUuid": "10144153_c876641a",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 51
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8d1556a0_be0bacf4",
         "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
         "patchSetId": 17
@@ -83,6 +155,30 @@
       "writtenOn": "2024-05-01T09:55:44Z",
       "side": 1,
       "message": "Please make all of the tables/views/functions that don\u0027t have to be exposed internal (prefix them with _, they also don\u0027t require specifying a schema or special names). It\u0027s generally better to err on the side of caution - if you need something in the future you can just expose it again.",
+      "range": {
+        "startLine": 8,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 51
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdd696e2_0bb73e6c",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d1556a0_be0bacf4",
       "range": {
         "startLine": 8,
         "startChar": 22,
@@ -116,6 +212,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1caed521_4697b8bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b96259_56d6b850",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51b69ef2_4d4da090",
@@ -129,6 +249,30 @@
       "writtenOn": "2024-05-01T09:55:44Z",
       "side": 1,
       "message": "as above",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 54
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9b828d_3975a2bd",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51b69ef2_4d4da090",
       "range": {
         "startLine": 85,
         "startChar": 0,
@@ -162,6 +306,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be99265c_c1336975",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf1810d0_dcd85a05",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 84
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e8de983_40915946",
@@ -175,6 +343,30 @@
       "writtenOn": "2024-05-01T09:55:44Z",
       "side": 1,
       "message": "If you don\u0027t need left joins it is significantly better to use joins generally in SQL.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 8
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5838490_cc9d26e4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1933755
+      },
+      "writtenOn": "2024-05-01T18:22:07Z",
+      "side": 1,
+      "message": "Ack.\n\nLeft join is needed in this case since both either android_auto_user_10_total_cpu_time and android_auto_user_10_total_memory can have no data. All tables here are small enough where it shouldn\u0027t affect the performance.",
+      "parentUuid": "2e8de983_40915946",
       "range": {
         "startLine": 173,
         "startChar": 0,
