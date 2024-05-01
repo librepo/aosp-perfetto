@@ -105,7 +105,8 @@ class BinderTracker : public Destructible {
 
   TraceProcessorContext* const context_;
 
-  base::FlatHashMap<int32_t, OutstandingTransaction> outstanding_transactions_;
+  std::unordered_map<int32_t, OutstandingTransaction> outstanding_transactions_;
+
   struct TxnFrame {
     // The state of this thread at this stack level.
     enum State : uint32_t;
