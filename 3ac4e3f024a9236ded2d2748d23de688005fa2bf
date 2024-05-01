@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3991cbc_173e469e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1952030
+      },
+      "writtenOn": "2024-05-01T17:11:58Z",
+      "side": 1,
+      "message": "This is really only required for the long wakelock track. I think it\u0027s optional for the slices/counter queries. IMO it\u0027s more useful to show the duration we can see vs clicking the slices and seeing \"did not end\".",
+      "revId": "3ac4e3f024a9236ded2d2748d23de688005fa2bf",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
