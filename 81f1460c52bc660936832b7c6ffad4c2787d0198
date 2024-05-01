@@ -34,6 +34,24 @@
       "parentUuid": "a0509389_0b6b7041",
       "revId": "81f1460c52bc660936832b7c6ffad4c2787d0198",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "857c464b_785a6d6c",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1347428
+      },
+      "writtenOn": "2024-05-01T20:45:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5eba02b8_274abc60",
+      "revId": "81f1460c52bc660936832b7c6ffad4c2787d0198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
