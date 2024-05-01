@@ -1691,6 +1691,8 @@ perfetto_filegroup(
 perfetto_filegroup(
     name = "src_trace_processor_importers_perf_perf",
     srcs = [
+        "src/trace_processor/importers/perf/file_buffer.cc",
+        "src/trace_processor/importers/perf/file_buffer.h",
         "src/trace_processor/importers/perf/perf_data_parser.cc",
         "src/trace_processor/importers/perf/perf_data_parser.h",
         "src/trace_processor/importers/perf/perf_data_reader.cc",
@@ -1700,6 +1702,8 @@ perfetto_filegroup(
         "src/trace_processor/importers/perf/perf_data_tracker.cc",
         "src/trace_processor/importers/perf/perf_data_tracker.h",
         "src/trace_processor/importers/perf/perf_event.h",
+        "src/trace_processor/importers/perf/perf_file.h",
+        "src/trace_processor/importers/perf/reader.h",
     ],
 )
 
