@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ab419f_126cbfda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-01T18:40:02Z",
+      "side": 1,
+      "message": "Looks good in general % a few comments",
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cef79ca1_ce6b1999",
+        "filename": "ui/src/common/add_bottom_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-01T18:40:02Z",
+      "side": 1,
+      "message": "Nit: Can we avoid the use of the term \"bottom tab\"? Just \"tab\" should be fine.\n\nAlso, this function is quite ambiguously named. It\u0027s adding an ephemeral tab specifically, so maybe `addEphemeralTab()`?",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ec7b1f7_bb21791d",
+        "filename": "ui/src/frontend/charts/histogram/histogram_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-01T18:40:02Z",
+      "side": 1,
+      "message": "Nit: I think the `Duration.fromRaw()` could be omitted, just `rowVal.toString()` would suffice?",
+      "range": {
+        "startLine": 70,
+        "startChar": 14,
+        "endLine": 70,
+        "endChar": 49
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b03fd79_1f893bf2",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-01T18:40:02Z",
+      "side": 1,
+      "message": "I would avoid pulling out the entire dataset every time we reload. The size of this data could be essentially unbounded.\n\nI think it would make more sense to send the query (or column name \u0026 query) to the histogram tab and have it pull out the data it needs.",
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
