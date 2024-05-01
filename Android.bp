@@ -11672,6 +11672,7 @@ filegroup {
 filegroup {
     name: "perfetto_src_trace_processor_importers_perf_perf",
     srcs: [
+        "src/trace_processor/importers/perf/file_buffer.cc",
         "src/trace_processor/importers/perf/perf_data_parser.cc",
         "src/trace_processor/importers/perf/perf_data_reader.cc",
         "src/trace_processor/importers/perf/perf_data_tokenizer.cc",
@@ -11683,8 +11684,10 @@ filegroup {
 filegroup {
     name: "perfetto_src_trace_processor_importers_perf_unittests",
     srcs: [
+        "src/trace_processor/importers/perf/file_buffer_unittest.cc",
         "src/trace_processor/importers/perf/perf_data_reader_unittest.cc",
         "src/trace_processor/importers/perf/perf_data_tracker_unittest.cc",
+        "src/trace_processor/importers/perf/reader_unittest.cc",
     ],
 }
 
