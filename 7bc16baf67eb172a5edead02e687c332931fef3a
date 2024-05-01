@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca0aeb14_7550e908",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T13:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc94593e_ad2dc4f8",
+      "range": {
+        "startLine": 255,
+        "startChar": 61,
+        "endLine": 265,
+        "endChar": 0
+      },
+      "revId": "7bc16baf67eb172a5edead02e687c332931fef3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58a86c58_35c8f09d",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af2c1d5f_906dc0c2",
+        "filename": "src/trace_processor/db/column/dense_null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T13:03:12Z",
+      "side": 1,
+      "message": "I don\u0027t think so. The above code didn\u0027t remove this null, so it\u0027s fine that the first element here is a NULL.",
+      "parentUuid": "58a86c58_35c8f09d",
+      "range": {
+        "startLine": 268,
+        "startChar": 46,
+        "endLine": 268,
+        "endChar": 47
+      },
+      "revId": "7bc16baf67eb172a5edead02e687c332931fef3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f2d000f_088ea85b",
@@ -60,6 +108,54 @@
       "writtenOn": "2024-04-30T17:01:32Z",
       "side": 1,
       "message": "As above.",
+      "range": {
+        "startLine": 295,
+        "startChar": 63,
+        "endLine": 305,
+        "endChar": 0
+      },
+      "revId": "7bc16baf67eb172a5edead02e687c332931fef3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f37de9f3_f5309abb",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T13:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2d000f_088ea85b",
+      "range": {
+        "startLine": 295,
+        "startChar": 63,
+        "endLine": 305,
+        "endChar": 0
+      },
+      "revId": "7bc16baf67eb172a5edead02e687c332931fef3a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22e4410_c4912679",
+        "filename": "src/trace_processor/db/column/null_overlay.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T13:03:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2d000f_088ea85b",
       "range": {
         "startLine": 295,
         "startChar": 63,
