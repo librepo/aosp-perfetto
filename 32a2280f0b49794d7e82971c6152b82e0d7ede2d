@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5922d06a_2f41a7d0",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-01T13:22:19Z",
+      "side": 1,
+      "message": "Instead of calling this distinct, can we maybe cal this \"OrderType\" and have three options: kSorted, kDistinct and kDistinctSorted? Feels like it would be cleaner.",
+      "range": {
+        "startLine": 101,
+        "startChar": 14,
+        "endLine": 112,
+        "endChar": 38
+      },
+      "revId": "32a2280f0b49794d7e82971c6152b82e0d7ede2d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
