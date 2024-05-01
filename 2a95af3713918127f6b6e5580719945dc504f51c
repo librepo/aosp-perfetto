@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dcea5c1_650f7775",
+        "filename": "protos/perfetto/metrics/android/auto_metric.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "Handling doubles is generally significantly less efficient than ints in perfetto sql, so consider using int64_t and maybe changing to bytes if you need higher precision.",
+      "range": {
+        "startLine": 43,
+        "startChar": 15,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cfc26cd_f8e1e6ae",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "Please add a licence header. You can copy paste one from any other SQL file.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10144153_c876641a",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "Did you run presubmit? It should have caught that DROPS are not allowed in standard library.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 51
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d1556a0_be0bacf4",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "Please make all of the tables/views/functions that don\u0027t have to be exposed internal (prefix them with _, they also don\u0027t require specifying a schema or special names). It\u0027s generally better to err on the side of caution - if you need something in the future you can just expose it again.",
+      "range": {
+        "startLine": 8,
+        "startChar": 22,
+        "endLine": 8,
+        "endChar": 51
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b96259_56d6b850",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 61,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 56
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51b69ef2_4d4da090",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 85,
+        "endChar": 54
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1810d0_dcd85a05",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 139,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 84
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e8de983_40915946",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 17
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-01T09:55:44Z",
+      "side": 1,
+      "message": "If you don\u0027t need left joins it is significantly better to use joins generally in SQL.",
+      "range": {
+        "startLine": 173,
+        "startChar": 0,
+        "endLine": 173,
+        "endChar": 8
+      },
+      "revId": "2a95af3713918127f6b6e5580719945dc504f51c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
