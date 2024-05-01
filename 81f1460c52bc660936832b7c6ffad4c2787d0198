@@ -16,6 +16,24 @@
       "message": "Does this have an assumption (or implicit knowledge) about the range of `tid` values used by Android? What if `INT32_MAX` is used as a `tid`, and the `++last_reserved_tid_` at line 53 overflows?",
       "revId": "81f1460c52bc660936832b7c6ffad4c2787d0198",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5eba02b8_274abc60",
+        "filename": "src/trace_redaction/trace_redaction_framework.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-01T20:38:55Z",
+      "side": 1,
+      "message": "There should be no issues, but I have updated this with more explicit context explaining system behaviour.",
+      "parentUuid": "a0509389_0b6b7041",
+      "revId": "81f1460c52bc660936832b7c6ffad4c2787d0198",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
