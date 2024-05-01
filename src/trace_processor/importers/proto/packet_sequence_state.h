@@ -20,10 +20,12 @@
 #include <stdint.h>
 
 #include <memory>
+#include <optional>
 #include <type_traits>
 #include <vector>
 
 #include "perfetto/base/compiler.h"
+#include "src/trace_processor/importers/common/types.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/types/trace_processor_context.h"
 #include "src/trace_processor/util/interned_message_view.h"
@@ -85,9 +87,7 @@ class PacketSequenceState {
                            int64_t thread_timestamp_ns,
                            int64_t thread_instruction_count) {
     track_event_timestamps_valid_ = true;
-    pid_and_tid_valid_ = true;
-    pid_ = pid;
-    tid_ = tid;
+    pid_tid_ = {static_cast<uint32_t>(pid), static_cast<uint32_t>(tid)};
     track_event_timestamp_ns_ = timestamp_ns;
     track_event_thread_timestamp_ns_ = thread_timestamp_ns;
     track_event_thread_instruction_count_ = thread_instruction_count;
@@ -116,10 +116,7 @@ class PacketSequenceState {
     return track_event_timestamps_valid_;
   }
 
-  bool pid_and_tid_valid() const { return pid_and_tid_valid_; }
-
-  int32_t pid() const { return pid_; }
-  int32_t tid() const { return tid_; }
+  std::optional<PidTid> pid_tid() const { return pid_tid_; }
 
   TraceProcessorContext* context() const { return context_; }
 
@@ -137,15 +134,11 @@ class PacketSequenceState {
   // have observed a thread descriptor (since the last packet loss).
   bool track_event_timestamps_valid_ = false;
 
-  // |pid_| and |tid_| are only valid after we parsed at least one
-  // ThreadDescriptor packet on the sequence.
-  bool pid_and_tid_valid_ = false;
-
   // Process/thread ID of the packet sequence set by a ThreadDescriptor
   // packet. Used as default values for TrackEvents that don't specify a
-  // pid/tid override. Only valid after |pid_and_tid_valid_| is set to true.
-  int32_t pid_ = 0;
-  int32_t tid_ = 0;
+  // pid/tid override. Only set after we parsed at least one ThreadDescriptor
+  // packet on the sequence.
+  std::optional<PidTid> pid_tid_;
 
   // Current wall/thread timestamps/counters used as reference for the next
   // TrackEvent delta timestamp.

@@ -63,11 +63,9 @@ StackProfileSequenceState::~StackProfileSequenceState() = default;
 
 VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMapping(
     uint64_t iid) {
-  if (state()->pid_and_tid_valid()) {
+  if (auto pid_tid = state()->pid_tid(); pid_tid.has_value()) {
     return FindOrInsertMappingImpl(
-        context_->process_tracker->GetOrCreateProcess(
-            static_cast<uint32_t>(state()->pid())),
-        iid);
+        context_->process_tracker->GetOrCreateProcess(pid_tid->pid), iid);
   }
 
   return FindOrInsertMappingImpl(std::nullopt, iid);

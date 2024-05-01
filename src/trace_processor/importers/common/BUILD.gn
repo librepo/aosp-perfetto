@@ -68,6 +68,7 @@ source_set("common") {
   ]
   public_deps = [
     ":trace_parser_hdr",
+    ":types",
     "../../util:proto_to_args_parser",
     "../../util:protozero_to_text",
   ]
@@ -94,6 +95,10 @@ source_set("common") {
 source_set("trace_parser_hdr") {
   sources = [ "trace_parser.h" ]
   deps = [ "../../../../gn:default_deps" ]
+}
+
+source_set("types") {
+  sources = [ "types.h" ]
 }
 
 source_set("parser_types") {

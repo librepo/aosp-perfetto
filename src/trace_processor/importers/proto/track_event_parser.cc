@@ -477,12 +477,9 @@ class TrackEventParser::EventImporter {
             storage_->process_track_table().id().IndexOf(track_id_);
         if (process_track_row) {
           upid_ = storage_->process_track_table().upid()[*process_track_row];
-          if (sequence_state_->state()->pid_and_tid_valid()) {
-            uint32_t pid =
-                static_cast<uint32_t>(sequence_state_->state()->pid());
-            uint32_t tid =
-                static_cast<uint32_t>(sequence_state_->state()->tid());
-            UniqueTid utid_candidate = procs->UpdateThread(tid, pid);
+          if (auto pid_tid = sequence_state_->state()->pid_tid();
+              pid_tid.has_value()) {
+            UniqueTid utid_candidate = procs->UpdateThread(*pid_tid);
             if (storage_->thread_table().upid()[utid_candidate] == upid_)
               legacy_passthrough_utid_ = utid_candidate;
           }
@@ -495,45 +492,35 @@ class TrackEventParser::EventImporter {
               tracks->mutable_name()->Set(*track_index, name_id_);
           }
 
-          if (sequence_state_->state()->pid_and_tid_valid()) {
-            uint32_t pid =
-                static_cast<uint32_t>(sequence_state_->state()->pid());
-            uint32_t tid =
-                static_cast<uint32_t>(sequence_state_->state()->tid());
-            legacy_passthrough_utid_ = procs->UpdateThread(tid, pid);
+          if (auto pid_tid = sequence_state_->state()->pid_tid();
+              pid_tid.has_value()) {
+            legacy_passthrough_utid_ = procs->UpdateThread(*pid_tid);
           }
         }
       }
     } else {
-      bool pid_tid_state_valid = sequence_state_->state()->pid_and_tid_valid();
-
-      // We have a 0-value |track_uuid|. Nevertheless, we should only fall back
-      // if we have either no |track_uuid| specified at all or |track_uuid| was
-      // set explicitly to 0 (e.g. to override a default track_uuid) and we have
-      // a legacy phase. Events with real phases should use |track_uuid| to
-      // specify a different track (or use the pid/tid_override fields).
-      bool fallback_to_legacy_pid_tid_tracks =
-          (!event_.has_track_uuid() || !event_.has_type()) &&
-          pid_tid_state_valid;
-
+      std::optional<PidTid> pid_tid;
       // Always allow fallback if we have a process override.
-      fallback_to_legacy_pid_tid_tracks |= legacy_event_.has_pid_override();
+      if (legacy_event_.has_pid_override()) {
+        pid_tid = {static_cast<uint32_t>(legacy_event_.pid_override()),
+                   static_cast<uint32_t>(-1)};
+      }
+      // We have a 0-value |track_uuid|. Nevertheless, we should only fall
+      // back if we have either no |track_uuid| specified at all or |track_uuid|
+      // was set explicitly to 0 (e.g. to override a default track_uuid) and
+      // we have a legacy phase. Events with real phases should use
+      // |track_uuid| to specify a different track (or use the
+      // pid/tid_override fields).
+      else if (!event_.has_track_uuid() || !event_.has_type()) {
+        pid_tid = sequence_state_->state()->pid_tid();
+      }
 
-      // A thread override requires a valid pid.
-      fallback_to_legacy_pid_tid_tracks |=
-          legacy_event_.has_tid_override() && pid_tid_state_valid;
+      if (pid_tid && legacy_event_.has_tid_override()) {
+        pid_tid->tid = static_cast<uint32_t>(legacy_event_.tid_override());
+      }
 
-      if (fallback_to_legacy_pid_tid_tracks) {
-        uint32_t pid = static_cast<uint32_t>(sequence_state_->state()->pid());
-        uint32_t tid = static_cast<uint32_t>(sequence_state_->state()->tid());
-        if (legacy_event_.has_pid_override()) {
-          pid = static_cast<uint32_t>(legacy_event_.pid_override());
-          tid = static_cast<uint32_t>(-1);
-        }
-        if (legacy_event_.has_tid_override())
-          tid = static_cast<uint32_t>(legacy_event_.tid_override());
-
-        utid_ = procs->UpdateThread(tid, pid);
+      if (pid_tid.has_value()) {
+        utid_ = procs->UpdateThread(*pid_tid);
         upid_ = storage_->thread_table().upid()[*utid_];
         track_id_ = track_tracker->InternThreadTrack(*utid_);
       } else {

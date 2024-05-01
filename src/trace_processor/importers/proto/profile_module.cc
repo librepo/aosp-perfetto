@@ -157,10 +157,13 @@ void ProfileModule::ParseStreamingProfilePacket(
   StackProfileSequenceState& stack_profile_sequence_state =
       *sequence_state->GetOrCreate<StackProfileSequenceState>();
 
-  uint32_t pid = static_cast<uint32_t>(sequence_state->state()->pid());
-  uint32_t tid = static_cast<uint32_t>(sequence_state->state()->tid());
-  const UniqueTid utid = procs->UpdateThread(tid, pid);
-  const UniquePid upid = procs->GetOrCreateProcess(pid);
+  auto pid_tid = sequence_state->state()->pid_tid();
+  if (!pid_tid.has_value()) {
+    return;
+  }
+
+  const UniqueTid utid = procs->UpdateThread(*pid_tid);
+  const UniquePid upid = procs->GetOrCreateProcess(pid_tid->pid);
 
   // Iterate through timestamps and callstacks simultaneously.
   auto timestamp_it = packet.timestamp_delta_us();
