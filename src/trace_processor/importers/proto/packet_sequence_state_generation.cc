@@ -25,11 +25,9 @@ namespace trace_processor {
 
 PacketSequenceStateGeneration::PacketSequenceStateGeneration(
     PacketSequenceState* state,
-    size_t generation_index,
     PacketSequenceStateGeneration* prev_gen,
     TraceBlobView defaults)
     : state_(state),
-      generation_index_(generation_index),
       interned_data_(prev_gen->interned_data_),
       trace_packet_defaults_(InternedMessageView(std::move(defaults))),
       trackers_(prev_gen->trackers_) {
@@ -42,6 +40,10 @@ PacketSequenceStateGeneration::PacketSequenceStateGeneration(
 
 PacketSequenceStateGeneration::InternedDataTracker::~InternedDataTracker() =
     default;
+
+std::optional<PidTid> PacketSequenceStateGeneration::GetPidTid() const {
+  return state_->pid_tid();
+}
 
 TraceProcessorContext* PacketSequenceStateGeneration::GetContext() const {
   return state_->context();

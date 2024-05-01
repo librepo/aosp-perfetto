@@ -19,6 +19,7 @@
 
 #include <array>
 #include <cstddef>
+#include <cstdint>
 #include <memory>
 #include <optional>
 #include <tuple>
@@ -28,6 +29,7 @@
 #include "perfetto/public/compiler.h"
 #include "perfetto/trace_processor/ref_counted.h"
 #include "perfetto/trace_processor/trace_blob_view.h"
+#include "src/trace_processor/importers/common/types.h"
 #include "src/trace_processor/util/interned_message_view.h"
 
 #include "protos/perfetto/trace/trace_packet_defaults.pbzero.h"
@@ -84,7 +86,7 @@ class PacketSequenceStateGeneration : public RefCounted {
       return generation_->GetOrCreate<T>();
     }
 
-    PacketSequenceState* state() const { return generation_->state(); }
+    std::optional<PidTid> GetPidTid() const { return generation_->GetPidTid(); }
 
    private:
     friend PacketSequenceStateGeneration;
@@ -102,6 +104,8 @@ class PacketSequenceStateGeneration : public RefCounted {
     // methods of this class to get any interned data.
     PacketSequenceStateGeneration* generation_ = nullptr;
   };
+
+  std::optional<PidTid> GetPidTid() const;
 
   // Returns |nullptr| if the message with the given |iid| was not found (also
   // records a stat in this case).
@@ -141,9 +145,6 @@ class PacketSequenceStateGeneration : public RefCounted {
     return nullptr;
   }
 
-  PacketSequenceState* state() const { return state_; }
-  size_t generation_index() const { return generation_index_; }
-
   // Extension point for custom sequence state. To add new per sequence state
   // just subclass ´PacketSequenceStateGeneration´ and get your sequence bound
   // instance by calling this method.
@@ -175,12 +176,10 @@ class PacketSequenceStateGeneration : public RefCounted {
     }
   }
 
-  PacketSequenceStateGeneration(PacketSequenceState* state,
-                                size_t generation_index)
-      : state_(state), generation_index_(generation_index) {}
+  explicit PacketSequenceStateGeneration(PacketSequenceState* state)
+      : state_(state) {}
 
   PacketSequenceStateGeneration(PacketSequenceState* state,
-                                size_t generation_index,
                                 PacketSequenceStateGeneration* prev_gen,
                                 TraceBlobView defaults);
 
@@ -194,8 +193,9 @@ class PacketSequenceStateGeneration : public RefCounted {
     trace_packet_defaults_ = InternedMessageView(std::move(defaults));
   }
 
+  // TODO(carlscab): This is dangerous given that PacketSequenceStateGeneration
+  // is refcounted and PacketSequenceState is not.
   PacketSequenceState* state_;
-  size_t generation_index_;
   InternedFieldMap interned_data_;
   std::optional<InternedMessageView> trace_packet_defaults_;
   std::array<RefPtr<InternedDataTracker>,

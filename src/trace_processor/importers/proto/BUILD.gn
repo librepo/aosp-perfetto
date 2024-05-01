@@ -210,6 +210,7 @@ source_set("proto_importer_module") {
 
 source_set("packet_sequence_state_generation_hdr") {
   sources = [ "packet_sequence_state_generation.h" ]
+  public_deps = [ "../common:types" ]
   deps = [
     "../../../../gn:default_deps",
     "../../../../include/perfetto/ext/base",
