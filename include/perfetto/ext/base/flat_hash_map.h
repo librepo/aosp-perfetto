@@ -205,7 +205,7 @@ class FlatHashMap {
         PERFETTO_DCHECK(!(tag_idx == kTombstone && AppendOnly));
         if (!AppendOnly && tag_idx == kTombstone) {
           insertion_slot = idx;
-          continue;
+          break;
         }
         if (tag_idx == tag && keys_[idx] == key) {
           // The key is already in the map.
