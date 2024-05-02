@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a24ed905_23cf16f5",
+        "filename": "src/trace_processor/importers/common/track_tracker.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:19:02Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 257,
+        "startChar": 46,
+        "endLine": 257,
+        "endChar": 57
+      },
+      "revId": "b037b5bf31ef9b18323bf722690d2e28588afc54",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
