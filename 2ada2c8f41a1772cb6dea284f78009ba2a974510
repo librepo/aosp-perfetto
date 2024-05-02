@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6b791b_bacd98f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-02T09:07:31Z",
+      "side": 1,
+      "message": "I moved the FileBuffer to utils, for easier reuse. Please let me know if this is the structure you had in mind.",
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
