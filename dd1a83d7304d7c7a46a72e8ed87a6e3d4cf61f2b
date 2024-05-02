@@ -52,6 +52,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1603e40_b07b3d44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-05-02T18:08:57Z",
+      "side": 1,
+      "message": "Thanks for the reviews and feedback, everyone!\n\nIt sounds like possibly proceeding with changes to base/tracing/stdlib/chrome/ instead is a better way forward. I will abandon this CL and hopefully circle back to that at some point soon.",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31270024_fc714001",
@@ -161,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f08cd25_b57474a2",
+        "filename": "protos/perfetto/metrics/chrome/all_chrome_metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-05-02T18:08:57Z",
+      "side": 1,
+      "message": "SGTM - Thanks for the feedback!",
+      "parentUuid": "7da5a26d_cf928187",
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6eb36278_a9faa113",
         "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
         "patchSetId": 3
@@ -244,6 +279,30 @@
       "side": 1,
       "message": "Metrics inside base/tracing/stdlib/chrome means the source of truth lives inside chromium repo (so they can be modified at the same time you add a new trace event lets say), they then have an autoroller that rolls it from chromium -\u003e perfetto and ends up in the perfetto library here (https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/perfetto_sql/stdlib/chrome/) which then makes its way into the UI.\n\n\nMetrics inside src/trace_processor/metrics/sql/chrome are source of truth in the perfetto repo, so they are default built into the UI but eventually get rolled into chrome as part of the perfetto -\u003e chromium roll. Metrics can also be additional proto output things that then can be run in the metrics tab: https://screenshot.googleplex.com/5GHvvasAVpPcxwu\n\n\nBasically things related to and depending on chrome probably makes sense in the base/tracing/stdlib/chrome/ if chrome is responsible for it.\n\nsrc/trace_processor/metrics/sql/chrome is if you need the proto UI support and it is primarily just about the perfetto UI. They should really be built ontop of //base/tracing/stdlib/chrome scripts with a simple select statement that fills a proto.",
       "parentUuid": "e464f249_6259418d",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 50
+      },
+      "revId": "dd1a83d7304d7c7a46a72e8ed87a6e3d4cf61f2b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4aeb5a7_8f5144bb",
+        "filename": "src/trace_processor/metrics/sql/chrome/mojo_messages.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1932815
+      },
+      "writtenOn": "2024-05-02T18:08:57Z",
+      "side": 1,
+      "message": "Thank you for this additional context! That\u0027s really helpful",
+      "parentUuid": "b9307bff_da78e81a",
       "range": {
         "startLine": 24,
         "startChar": 0,
