@@ -21,6 +21,7 @@
 #include "perfetto/base/compiler.h"
 #include "src/trace_processor/importers/common/parser_types.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
+#include "src/trace_processor/importers/perf/record.h"
 #include "src/trace_processor/sorter/trace_sorter.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/util/bump_allocator.h"
@@ -185,9 +186,9 @@ void TraceSorter::ParseTracePacket(TraceParser* parser,
                                    const TimestampedEvent& event) {
   TraceTokenBuffer::Id id = GetTokenBufferId(event);
   switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
-    case TimestampedEvent::Type::kTraceBlobView:
-      parser->ParseTraceBlobView(event.ts,
-                                 token_buffer_.Extract<TraceBlobView>(id));
+    case TimestampedEvent::Type::kPerfRecord:
+      parser->ParsePerfRecord(event.ts,
+                              token_buffer_.Extract<perf_importer::Record>(id));
       return;
     case TimestampedEvent::Type::kTracePacket:
       parser->ParseTracePacket(event.ts,
@@ -233,7 +234,7 @@ void TraceSorter::ParseEtwPacket(TraceParser* parser,
     case TimestampedEvent::Type::kTrackEvent:
     case TimestampedEvent::Type::kSystraceLine:
     case TimestampedEvent::Type::kTracePacket:
-    case TimestampedEvent::Type::kTraceBlobView:
+    case TimestampedEvent::Type::kPerfRecord:
     case TimestampedEvent::Type::kJsonValue:
     case TimestampedEvent::Type::kFuchsiaRecord:
       PERFETTO_FATAL("Invalid event type");
@@ -262,7 +263,7 @@ void TraceSorter::ParseFtracePacket(TraceParser* parser,
     case TimestampedEvent::Type::kTrackEvent:
     case TimestampedEvent::Type::kSystraceLine:
     case TimestampedEvent::Type::kTracePacket:
-    case TimestampedEvent::Type::kTraceBlobView:
+    case TimestampedEvent::Type::kPerfRecord:
     case TimestampedEvent::Type::kJsonValue:
     case TimestampedEvent::Type::kFuchsiaRecord:
       PERFETTO_FATAL("Invalid event type");
@@ -274,8 +275,8 @@ void TraceSorter::ExtractAndDiscardTokenizedObject(
     const TimestampedEvent& event) {
   TraceTokenBuffer::Id id = GetTokenBufferId(event);
   switch (static_cast<TimestampedEvent::Type>(event.event_type)) {
-    case TimestampedEvent::Type::kTraceBlobView:
-      base::ignore_result(token_buffer_.Extract<TraceBlobView>(id));
+    case TimestampedEvent::Type::kPerfRecord:
+      base::ignore_result(token_buffer_.Extract<perf_importer::Record>(id));
       return;
     case TimestampedEvent::Type::kTracePacket:
       base::ignore_result(token_buffer_.Extract<TracePacketData>(id));
