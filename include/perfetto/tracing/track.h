@@ -294,7 +294,15 @@ class PERFETTO_EXPORT_COMPONENT CounterTrack : public Track {
         unit_name_(unit_name),
         unit_multiplier_(unit_multiplier),
         is_incremental_(is_incremental),
-        type_(type) {}
+        type_(type) {
+    static_assert(
+        std::is_same<decltype(name_), const char* const>::value,
+        "This string is logged in plaintext via UMA trace events uploads, so "
+        "must be static as a privacy requirement. See"
+        "//protos/perfetto/trace/track_event/track_descriptor.proto. "
+        "Contact tracing@chromium.org and base/metrics/OWNERS if this needs to "
+        "change.");
+  }
 
   const char* const name_;
   const char* const category_;
