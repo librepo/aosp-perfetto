@@ -70,6 +70,30 @@
       },
       "revId": "6ab891ee7c5ea7a677d4d38c7e271a4111b5b919",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3fa2daa_b7a7049f",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-02T23:21:41Z",
+      "side": 1,
+      "message": "Tests should do `include perfetto module` to depend on the standard library tables. Intriniscs are an implementation detail and should not be tested against directly.",
+      "parentUuid": "a5fee3e6_bc20d4d7",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "6ab891ee7c5ea7a677d4d38c7e271a4111b5b919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
