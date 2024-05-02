@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc0fa800_8e9dfb07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-02T12:32:26Z",
+      "side": 1,
+      "message": "Thanks! I believe we need this as well!\n\n```\ndiff --git a/BUILD b/BUILD\nindex 0b3a5822e8..c81bfde814 100644\n--- a/BUILD\n+++ b/BUILD\n@@ -4713,6 +4713,9 @@ perfetto_proto_library(\n     deps \u003d [\n         \":protos_perfetto_trace_android_winscope_common_protos\",\n     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,\n+    exports \u003d [\n+        \":protos_perfetto_trace_android__winscope_common_protos\",\n+    ],\n )\n \n # GN target: //protos/perfetto/trace/android:winscope_extensions:zero\ndiff --git a/protos/perfetto/trace/android/BUILD.gn b/protos/perfetto/trace/android/BUILD.gn\nindex ae9ccfe556..0c31db6fd2 100644\n--- a/protos/perfetto/trace/android/BUILD.gn\n+++ b/protos/perfetto/trace/android/BUILD.gn\n@@ -58,7 +58,7 @@ perfetto_proto_library(\"winscope_regular:@TYPE@\") {\n \n # Winscope messages added to TracePacket as extensions\n perfetto_proto_library(\"winscope_extensions:@TYPE@\") {\n-  deps \u003d [ \":winscope_common:@TYPE@\" ]\n+  public_deps \u003d [ \":winscope_common:@TYPE@\" ]\n   sources \u003d [\n     \"inputmethodeditor.proto\",\n     \"graphics/pixelformat.proto\",\n```",
+      "revId": "623dc7da16710cb887f72e1d54f538d0d65b4806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
