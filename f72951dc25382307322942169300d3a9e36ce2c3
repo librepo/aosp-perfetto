@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac8846ee_a4a13826",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-02T05:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d27918c_2d79d6e2",
+      "range": {
+        "startLine": 281,
+        "startChar": 55,
+        "endLine": 281,
+        "endChar": 79
+      },
+      "revId": "f72951dc25382307322942169300d3a9e36ce2c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b760147f_5ea6dfa5",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-01T20:48:14Z",
       "side": 1,
       "message": "s/and/or/ for consistency.\n```suggestion\n    repeated TraceSliceOrThread trace_slices_or_threads \u003d 7;\n```",
+      "range": {
+        "startLine": 289,
+        "startChar": 45,
+        "endLine": 289,
+        "endChar": 48
+      },
+      "revId": "f72951dc25382307322942169300d3a9e36ce2c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8043cc06_13e0cdcf",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 17
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-02T05:23:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b760147f_5ea6dfa5",
       "range": {
         "startLine": 289,
         "startChar": 45,
