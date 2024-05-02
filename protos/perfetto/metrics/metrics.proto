@@ -64,6 +64,7 @@ import "protos/perfetto/metrics/android/simpleperf.proto";
 import "protos/perfetto/metrics/android/startup_metric.proto";
 import "protos/perfetto/metrics/android/surfaceflinger.proto";
 import "protos/perfetto/metrics/android/task_names.proto";
+import "protos/perfetto/metrics/android/test_metric.proto";
 import "protos/perfetto/metrics/android/trace_quality.proto";
 import "protos/perfetto/metrics/android/android_trusty_workqueues.proto";
 import "protos/perfetto/metrics/android/unsymbolized_frames.proto";
@@ -117,7 +118,7 @@ message TraceAnalysisStats {
 
 // Root message for all Perfetto-based metrics.
 //
-// Next id: 66
+// Next id: 67
 message TraceMetrics {
   reserved 4, 10, 13, 14, 16, 19;
 
@@ -297,6 +298,9 @@ message TraceMetrics {
 
   // All blocking calls (e.g. binder calls) for a trace.
   optional AndroidBlockingCallsUnagg android_blocking_calls_unagg = 65;
+
+  // Test Metric
+  optional TestMetric test_metric = 66;
 
   // Demo extensions.
   extensions 450 to 499;

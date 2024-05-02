@@ -138,6 +138,7 @@ perfetto_sql_source_set("android") {
     "sysui_notif_shade_list_builder_metric.sql",
     "sysui_notif_shade_list_builder_slices.sql",
     "sysui_update_notif_on_ui_mode_changed_metric.sql",
+    "test_metric.sql",
     "unsymbolized_frames.sql",
   ]
 }
