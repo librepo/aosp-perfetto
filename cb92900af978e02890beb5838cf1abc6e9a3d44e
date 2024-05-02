@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2431037b_55ff932f",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-05-02T18:07:42Z",
+      "side": 1,
+      "message": "Hi Anna, I suggested adding the unit to this field name. I understand everything in Perfetto is defaulting to ns, but for this project - slow start reasons, some thresholds are easier to comprehend when defined in ms, e.g., `Main Thread - Time spent in Blocking I/O`\u0027s threshold is 450 ms (compared to 450e6 ns). Therefore, IMHO, embedding the unit into the field name helps self documenting. Of course, another option is to write the thresholds in ns, to prevent unit mismatch errors. What do you think?",
+      "parentUuid": "ed9af4a7_c5740f56",
+      "range": {
+        "startLine": 279,
+        "startChar": 29,
+        "endLine": 279,
+        "endChar": 32
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6700698b_c25524f8",
         "filename": "protos/perfetto/metrics/android/startup_metric.proto",
         "patchSetId": 18
