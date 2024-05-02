@@ -1386,6 +1386,12 @@ class TrackDecider {
     }
   }
 
+  private runTrackProviders(): void {
+    globals.store.edit((draft) =>
+      globals.trackManager.trackProviders.forEach((tp) => tp(draft)),
+    );
+  }
+
   async addScrollJankPluginTracks(): Promise<void> {
     if (ENABLE_SCROLL_JANK_PLUGIN_V2.get()) {
       const result = await getScrollJankTracks(this.engine);
@@ -1422,6 +1428,7 @@ class TrackDecider {
       this.engine.getProxy('TrackDecider::addCpuPerfCounterTracks'),
     );
     this.addPluginTracks();
+    this.runTrackProviders();
     await this.addAnnotationTracks(
       this.engine.getProxy('TrackDecider::addAnnotationTracks'),
     );

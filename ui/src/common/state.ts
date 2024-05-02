@@ -292,7 +292,7 @@ export interface TrackGroupState {
   collapsed: boolean;
   tracks: string[]; // Child track ids.
   fixedOrdering?: boolean; // Render tracks without sorting.
-  summaryTrack: string | undefined;
+  summaryTrack?: string;
 }
 
 export interface EngineConfig {

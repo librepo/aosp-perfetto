@@ -37,6 +37,8 @@ export interface Tab {
   // Whether to show a close button on the tab handle or not.
   // Default = false.
   hasCloseButton?: boolean;
+
+  className?: string;
 }
 
 export interface TabDropdownEntry {
@@ -184,11 +186,12 @@ export class DragHandle implements m.ClassComponent<DragHandleAttrs> {
     const icon = this.isClosed ? UP_ICON : DOWN_ICON;
     const title = this.isClosed ? 'Show panel' : 'Hide panel';
     const renderTab = (tab: Tab) => {
-      const {key, hasCloseButton = false} = tab;
+      const {key, hasCloseButton = false, className} = tab;
       const tag = currentTabKey === key ? '.tab[active]' : '.tab';
       return m(
         tag,
         {
+          className,
           key,
           onclick: (event: Event) => {
             if (!event.defaultPrevented) {

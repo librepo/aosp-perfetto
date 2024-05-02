@@ -47,6 +47,10 @@
       align-items: baseline;
       gap: 2px;
 
+      &.pf-ghost-tab {
+        opacity: 0.5;
+      }
+
       &:hover {
         background-color: hsla(0, 0%, 85%, 1);
       }

@@ -26,6 +26,7 @@ import {
 } from '../public';
 
 import {ObjectByKey, State, TrackState} from './state';
+import {Draft} from 'immer';
 
 export interface TrackCacheEntry {
   track: Track;
@@ -47,6 +48,8 @@ export interface TrackCacheEntry {
 //   trackCache.flushOldTracks(); // <-- Destroys any unused cached tracks
 // }
 
+export type TrackProvider = (state: Draft<State>) => void;
+
 // Example of how flushing works:
 // First cycle
 //   resolveTrack('foo', ...) <-- new track 'foo' created
@@ -63,6 +66,7 @@ export class TrackManager {
   private currentTracks = new Map<string, TrackCacheEntry>();
   private trackRegistry = new Registry<TrackDescriptor>(({uri}) => uri);
   private defaultTracks = new Set<TrackRef>();
+  readonly trackProviders = new Set<TrackProvider>();
 
   private store: Store<State>;
   private trackState?: ObjectByKey<TrackState>;

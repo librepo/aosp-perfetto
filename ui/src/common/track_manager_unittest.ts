@@ -15,7 +15,7 @@
 import {createStore, Track, TrackDescriptor} from '../public';
 
 import {createEmptyState} from './empty_state';
-import {TrackManager} from './track_cache';
+import {TrackManager} from './track_manager';
 
 function makeMockTrack(): Track {
   return {

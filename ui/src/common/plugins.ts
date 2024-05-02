@@ -39,13 +39,15 @@ import {
 import {Engine} from '../trace_processor/engine';
 
 import {Actions} from './actions';
-import {SCROLLING_TRACK_GROUP} from './state';
+import {SCROLLING_TRACK_GROUP, State} from './state';
 import {addQueryResultsTab} from '../frontend/query_result_tab';
 import {Flag, featureFlags} from '../core/feature_flags';
 import {assertExists} from '../base/logging';
 import {raf} from '../core/raf_scheduler';
 import {defaultPlugins} from '../core/default_plugins';
 import {HighPrecisionTimeSpan} from './high_precision_time';
+import {TrackProvider} from './track_manager';
+import {GhostTabProvider} from './tab_manager';
 
 // Every plugin gets its own PluginContext. This is how we keep track
 // what each plugin is doing and how we can blame issues on particular
@@ -90,6 +92,10 @@ export class PluginContextImpl implements PluginContext, Disposable {
 
   constructor(readonly pluginId: string) {}
 
+  get state(): State {
+    return globals.state;
+  }
+
   dispose(): void {
     this.trash.dispose();
     this.alive = false;
@@ -106,6 +112,10 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
 
   constructor(private ctx: PluginContext, readonly engine: EngineProxy) {
     this.trash.add(engine);
+  }
+
+  get state(): State {
+    return this.ctx.state;
   }
 
   registerCommand(cmd: Command): void {
@@ -152,6 +162,15 @@ class PluginContextTraceImpl implements PluginContextTrace, Disposable {
   addDefaultTab(uri: string): void {
     const remove = globals.tabManager.addDefaultTab(uri);
     this.trash.add(remove);
+  }
+
+  registerTrackProvider(x: TrackProvider): void {
+    globals.trackManager.trackProviders.add(x);
+  }
+
+  registerGhostTabProvider(x: GhostTabProvider): void {
+    const unreg = globals.tabManager.registerGhostTabProvider(x);
+    this.trash.add(unreg);
   }
 
   registerDetailsPanel(section: DetailsPanel): void {

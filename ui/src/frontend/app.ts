@@ -496,12 +496,15 @@ export class App implements m.ClassComponent {
     {
       // Selects & reveals the first track on the timeline with a given URI.
       id: 'perfetto.FindTrack',
-      name: 'Find track by URI',
+      name: 'Find track by name',
       callback: async () => {
-        const tracks = globals.trackManager.getAllTracks();
-        const options = tracks.map(({uri}): PromptOption => {
-          return {key: uri, displayName: uri};
-        });
+        const options: PromptOption[] = [];
+        for (const key in globals.state.tracks) {
+          if (Object.prototype.hasOwnProperty.call(globals.state.tracks, key)) {
+            const name = globals.state.tracks[key].name;
+            options.push({key, displayName: name});
+          }
+        }
 
         // Sort tracks in a natural sort order
         const collator = new Intl.Collator('en', {
@@ -513,31 +516,12 @@ export class App implements m.ClassComponent {
         });
 
         try {
-          const selectedUri = await this.prompt(
+          const selectedTrackKey = await this.prompt(
             'Choose a track...',
             sortedOptions,
           );
 
-          // Find the first track with this URI
-          const firstTrack = Object.values(globals.state.tracks).find(
-            ({uri}) => uri === selectedUri,
-          );
-          if (firstTrack) {
-            console.log(firstTrack);
-            verticalScrollToTrack(firstTrack.key, true);
-            const traceTime = globals.stateTraceTimeTP();
-            globals.makeSelection(
-              Actions.selectArea({
-                area: {
-                  start: traceTime.start,
-                  end: traceTime.end,
-                  tracks: [firstTrack.key],
-                },
-              }),
-            );
-          } else {
-            alert(`No tracks with uri ${selectedUri} on the timeline`);
-          }
+          verticalScrollToTrack(selectedTrackKey);
         } catch {
           // Prompt was probably cancelled - do nothing.
         }
