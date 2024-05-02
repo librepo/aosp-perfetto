@@ -16,6 +16,98 @@
       "message": "I moved the FileBuffer to utils, for easier reuse. Please let me know if this is the structure you had in mind.",
       "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82855776_bb785150",
+        "filename": "src/trace_processor/importers/perf/reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T16:00:34Z",
+      "side": 1,
+      "message": "Please mention that it is not particularly specific to PerfImporter and can be generalised to reading any traceblobview.",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 72
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e929e42a_6da1510e",
+        "filename": "src/trace_processor/importers/perf/reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T16:00:34Z",
+      "side": 1,
+      "message": "Is this a good idea to have this check on each Read/Skip? Maybe the caller could be responsible to making sure that it\u0027s a possible operation?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7107de6_04502c4d",
+        "filename": "src/trace_processor/util/file_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T16:00:34Z",
+      "side": 1,
+      "message": "It is still too complicated. Can you maybe just read contagiously and if something can\u0027t be parsed now you can create a traceblob out of it and store it (and use it if needed)",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98934404_b5e6ec10",
+        "filename": "src/trace_processor/util/file_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T16:00:34Z",
+      "side": 1,
+      "message": "You should stop operating on TraceBlobViews and focus on TraceBlobs. TraceBlobViews should not be put in any vector/queue.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
