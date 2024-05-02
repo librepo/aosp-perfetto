@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8189f27_8509f0e4",
+        "filename": "src/trace_processor/tables/winscope_tables.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-02T12:18:23Z",
+      "side": 1,
+      "message": "Please prefix all of the sql_name of these tables with __intrinsic: this is a new policy in TP as we want to expose modules through the standard library rather than exposing them by default.\n\nYou should then add a new stdlib module under stdlib/android/winscope (a new folder you should create) where you create views which just select from these tables.",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 0
+      },
+      "revId": "6ab891ee7c5ea7a677d4d38c7e271a4111b5b919",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
