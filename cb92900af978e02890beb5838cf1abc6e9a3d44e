@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed9af4a7_c5740f56",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T13:36:22Z",
+      "side": 1,
+      "message": "Is this required? Everything in Perfetto is defaulting to ns. Here and below",
+      "range": {
+        "startLine": 279,
+        "startChar": 29,
+        "endLine": 279,
+        "endChar": 32
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6700698b_c25524f8",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T13:36:22Z",
+      "side": 1,
+      "message": "Are you sure about this grouping? slices and threads are very different concepts and apart from the fact that they all start and end they don\u0027t have a lot in common. Maybe it\u0027s better to have two repeated fields for them?",
+      "range": {
+        "startLine": 289,
+        "startChar": 13,
+        "endLine": 289,
+        "endChar": 31
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "656e171d_a6480b29",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T13:36:22Z",
+      "side": 1,
+      "message": "e.g.",
+      "range": {
+        "startLine": 299,
+        "startChar": 34,
+        "endLine": 299,
+        "endChar": 37
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a37e6ff_e73f4e0a",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T13:36:22Z",
+      "side": 1,
+      "message": "Capitalise.",
+      "range": {
+        "startLine": 299,
+        "startChar": 28,
+        "endLine": 299,
+        "endChar": 29
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "067bd000_887f50ec",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T13:36:22Z",
+      "side": 1,
+      "message": "expected_higher or higher_expected?",
+      "range": {
+        "startLine": 309,
+        "startChar": 18,
+        "endLine": 309,
+        "endChar": 31
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11cdb6dd_1082d30d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T13:36:22Z",
+      "side": 1,
+      "message": "\"E.g. if the ...\"",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 317,
+        "endChar": 13
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
