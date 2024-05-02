@@ -34,6 +34,24 @@
       "parentUuid": "bc0fa800_8e9dfb07",
       "revId": "623dc7da16710cb887f72e1d54f538d0d65b4806",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c797db_55dd5ec9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1896186
+      },
+      "writtenOn": "2024-05-02T16:17:10Z",
+      "side": 1,
+      "message": "uff, that\u0027s not enough (bazel is broken now).\n\nWe also need:\n\n```\ndiff --git a/BUILD b/BUILD\nindex d95dfcc867..2f53ea54e5 100644\n--- a/BUILD\n+++ b/BUILD\n@@ -4716,7 +4716,7 @@ perfetto_proto_library(\n         \":protos_perfetto_trace_android_winscope_common_protos\",\n     ] + PERFETTO_CONFIG.deps.protobuf_descriptor_proto,\n     exports \u003d [\n-        \":protos_perfetto_trace_android__winscope_common_protos\",\n+        \":protos_perfetto_trace_android_winscope_common_protos\",\n     ],\n )\n \ndiff --git a/gn/proto_library.gni b/gn/proto_library.gni\nindex a7a77c6134..8bf8d78850 100644\n--- a/gn/proto_library.gni\n+++ b/gn/proto_library.gni\n@@ -372,7 +372,11 @@ template(\"perfetto_proto_library\") {\n         metadata \u003d {\n           proto_library_sources \u003d invoker.sources\n           proto_import_dirs \u003d import_dirs_\n-          exports \u003d get_path_info(public_deps_, \"abspath\")\n+          exports \u003d []\n+          foreach (i, public_deps_) {\n+            # Get the absolute target path\n+            exports +\u003d [get_label_info(i, \"dir\") + \":\" + get_label_info(i, \"name\")]\n+          }\n         }\n         forward_variables_from(invoker, vars_to_forward)\n       }\n```\n\nWe were using get_path_info(), but that works with paths, not with target names. Our new target generated an export string like \"android/:winscope\". The \"/\" followed by \":\" don\u0027t make sense and confused the logic in python.",
+      "parentUuid": "6d6be3c2_9e9413b7",
+      "revId": "623dc7da16710cb887f72e1d54f538d0d65b4806",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
