@@ -16,6 +16,24 @@
       "message": "hold up, we were hasty, it still makes sense to finish the probing sequence.",
       "revId": "8fb1edc0f5c3cdf8e100a833447c1c0cda0ec127",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb930b7_86ce43e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-02T19:23:58Z",
+      "side": 1,
+      "message": "Ah damn you are right, the continue was not a bug. \nWe need to walk all the tombstones because we need to detect the case of a duplicate key (in which case we don\u0027t want to re-insert).\n\nAt very least this warrants a comment and a test (which i\u0027ll get soon)\n\nThinking more I think the right solution is that erase needs to de-tombstone by finding the new highest watermark",
+      "parentUuid": "7a56fb34_1368b9f3",
+      "revId": "8fb1edc0f5c3cdf8e100a833447c1c0cda0ec127",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
