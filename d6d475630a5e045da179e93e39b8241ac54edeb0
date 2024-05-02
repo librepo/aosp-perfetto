@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "34e7b1e5_83e8e563",
+        "filename": "protos/perfetto/metrics/android/java_heap_class_stats.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-02T12:03:23Z",
+      "side": 1,
+      "message": "nit:date",
+      "range": {
+        "startLine": 2,
+        "startChar": 17,
+        "endLine": 2,
+        "endChar": 21
+      },
+      "revId": "d6d475630a5e045da179e93e39b8241ac54edeb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b512100_d5d89e65",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_class_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-02T12:03:23Z",
+      "side": 1,
+      "message": "nit:date",
+      "range": {
+        "startLine": 2,
+        "startChar": 13,
+        "endLine": 2,
+        "endChar": 17
+      },
+      "revId": "d6d475630a5e045da179e93e39b8241ac54edeb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8e5961b3_20893ca6",
         "filename": "src/trace_processor/metrics/sql/android/java_heap_class_stats.sql",
         "patchSetId": 2
