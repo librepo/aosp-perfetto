@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e5961b3_20893ca6",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_class_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-02T12:02:48Z",
+      "side": 1,
+      "message": "Why do we need this?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 58
+      },
+      "revId": "d6d475630a5e045da179e93e39b8241ac54edeb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "502c35aa_c4f50dff",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_class_stats.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-02T12:02:48Z",
+      "side": 1,
+      "message": "Why are these left joins? Is it because of reachability? Please add a comment.",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 52
+      },
+      "revId": "d6d475630a5e045da179e93e39b8241ac54edeb0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
