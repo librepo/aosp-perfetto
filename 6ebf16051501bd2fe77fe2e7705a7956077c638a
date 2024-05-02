@@ -16,6 +16,23 @@
       "message": "Note: Parking this until b/338237477 has been fixed",
       "revId": "6ebf16051501bd2fe77fe2e7705a7956077c638a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f36108ec_25a2b9ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-02T09:42:12Z",
+      "side": 1,
+      "message": "Actually... I\u0027ll just hold off fixing the version in channels.json",
+      "revId": "6ebf16051501bd2fe77fe2e7705a7956077c638a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
