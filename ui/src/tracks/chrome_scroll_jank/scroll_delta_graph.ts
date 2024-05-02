@@ -19,17 +19,19 @@ import {EngineProxy} from '../../trace_processor/engine';
 import {LONG, NUM} from '../../trace_processor/query_result';
 import {VegaView} from '../../widgets/vega_view';
 
-const USER_CATEGORY = 'User';
-const APPLIED_CATEGORY = 'Applied';
+const INPUT_CATEGORY = 'Input';
+const PRESENTED_CATEGORY = 'Presented';
+const PRESENTED_JANKY_CATEGORY = 'Presented with Predictor Jank';
 
 interface ScrollDeltaPlotDatum {
-  // What type of data this is - user scroll or applied scroll. This is used
+  // What type of data this is - input scroll or presented scroll. This is used
   // to denote the color of the data point.
   category: string;
   offset: number;
   scrollUpdateId: number;
   ts: number;
   delta: number;
+  predictorJank: number;
 }
 
 export interface ScrollDeltaDetails {
@@ -37,6 +39,7 @@ export interface ScrollDeltaDetails {
   scrollUpdateId: number;
   scrollDelta: number;
   scrollOffset: number;
+  predictorJank: number;
 }
 
 export interface JankIntervalPlotDetails {
@@ -44,10 +47,9 @@ export interface JankIntervalPlotDetails {
   end_ts: number;
 }
 
-export async function getUserScrollDeltas(
+export async function getInputScrollDeltas(
   engine: EngineProxy,
-  startTs: time,
-  dur: duration,
+  scrollId: number,
 ): Promise<ScrollDeltaDetails[]> {
   const queryResult = await engine.query(`
     INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_offsets;
@@ -58,7 +60,7 @@ export async function getUserScrollDeltas(
       delta_y AS deltaY,
       relative_offset_y AS offsetY
     FROM chrome_scroll_input_offsets
-    WHERE ts >= ${startTs} AND ts <= ${startTs + dur};
+    WHERE scroll_id = ${scrollId};
   `);
 
   const it = queryResult.iter({
@@ -75,16 +77,16 @@ export async function getUserScrollDeltas(
       scrollUpdateId: it.scrollUpdateId,
       scrollOffset: it.offsetY,
       scrollDelta: it.deltaY,
+      predictorJank: 0,
     });
   }
 
   return deltas;
 }
 
-export async function getAppliedScrollDeltas(
+export async function getPresentedScrollDeltas(
   engine: EngineProxy,
-  startTs: time,
-  dur: duration,
+  scrollId: number,
 ): Promise<ScrollDeltaDetails[]> {
   const queryResult = await engine.query(`
     INCLUDE PERFETTO MODULE chrome.scroll_jank.scroll_offsets;
@@ -95,7 +97,7 @@ export async function getAppliedScrollDeltas(
       delta_y AS deltaY,
       relative_offset_y AS offsetY
     FROM chrome_presented_scroll_offsets
-    WHERE ts >= ${startTs} AND ts <= ${startTs + dur}
+    WHERE scroll_id = ${scrollId}
       AND delta_y IS NOT NULL;
   `);
 
@@ -116,6 +118,50 @@ export async function getAppliedScrollDeltas(
       scrollUpdateId: it.scrollUpdateId,
       scrollOffset: offset,
       scrollDelta: it.deltaY,
+      predictorJank: 0,
+    });
+  }
+
+  return deltas;
+}
+
+export async function getPredictorJankDeltas(
+  engine: EngineProxy,
+  scrollId: number,
+): Promise<ScrollDeltaDetails[]> {
+  const queryResult = await engine.query(`
+    INCLUDE PERFETTO MODULE chrome.scroll_jank.predictor_jank;
+
+    SELECT
+      ts,
+      IFNULL(scroll_update_id, 0) AS scrollUpdateIds,
+      delta_y AS deltaY,
+      offset_y AS offsetY,
+      predictor_jank AS predictorJank
+    FROM chrome_predictor_janks
+    WHERE scroll_id = ${scrollId}
+      AND predictor_jank != 0 AND predictor_jank IS NOT NULL;
+  `);
+
+  const it = queryResult.iter({
+    ts: LONG,
+    scrollUpdateIds: NUM,
+    deltaY: NUM,
+    offsetY: NUM,
+    predictorJank: NUM,
+  });
+  const deltas: ScrollDeltaDetails[] = [];
+  let offset = 0;
+
+  for (; it.valid(); it.next()) {
+    offset = it.offsetY;
+
+    deltas.push({
+      ts: Time.fromRaw(it.ts),
+      scrollUpdateIds: it.scrollUpdateIds.toString(),
+      scrollOffset: offset,
+      scrollDelta: it.deltaY,
+      predictorJank: it.predictorJank,
     });
   }
 
@@ -155,19 +201,43 @@ export async function getJankIntervals(
 }
 
 export function buildScrollOffsetsGraph(
-  userDeltas: ScrollDeltaDetails[],
-  appliedDeltas: ScrollDeltaDetails[],
+  inputDeltas: ScrollDeltaDetails[],
+  presentedDeltas: ScrollDeltaDetails[],
+  predictorDeltas: ScrollDeltaDetails[],
   jankIntervals: JankIntervalPlotDetails[],
 ): m.Child {
-  const userData = buildOffsetData(userDeltas, USER_CATEGORY);
-  const appliedData = buildOffsetData(appliedDeltas, APPLIED_CATEGORY);
+  const inputData = buildOffsetData(inputDeltas, INPUT_CATEGORY);
+
+  // Filter out the predictor deltas from the presented deltas, as these will be
+  // rendered in a new layer, with new tooltip/color/etc.
+  const filteredPresentedDeltas = presentedDeltas.filter((item) => {
+    for (let i = 0; i < predictorDeltas.length; i++) {
+      const predictorDelta: ScrollDeltaDetails = predictorDeltas[i];
+      if (
+        predictorDelta.ts == item.ts &&
+        predictorDelta.scrollUpdateIds == item.scrollUpdateIds
+      ) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  const presentedData = buildOffsetData(
+    filteredPresentedDeltas,
+    PRESENTED_CATEGORY,
+  );
+  const predictorData = buildOffsetData(
+    predictorDeltas,
+    PRESENTED_JANKY_CATEGORY,
+  );
   const jankData = buildJankLayerData(jankIntervals);
 
   return m(VegaView, {
     spec: `
 {
   "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-  "description": "Scatter plot showcasing the pixel offset deltas between user scrolling and applied scrolling.",
+  "description": "Scatter plot showcasing the pixel offset deltas between input frames and presented frames.",
   "width": "container",
   "height": 200,
   "padding": 5,
@@ -224,8 +294,12 @@ export function buildScrollOffsetsGraph(
           "field": "category",
           "type": "nominal",
           "scale": {
-            "domain": ["${USER_CATEGORY}", "${APPLIED_CATEGORY}"],
-            "range": ["blue", "red"]
+            "domain": [
+              "${INPUT_CATEGORY}",
+              "${PRESENTED_CATEGORY}",
+              "${PRESENTED_JANKY_CATEGORY}"
+            ],
+            "range": ["blue", "red", "orange"]
           },
           "legend": {
             "title":null
@@ -237,6 +311,11 @@ export function buildScrollOffsetsGraph(
             "field": "scrollUpdateId",
             "type": "quantititive",
             "title": "Trace Id"
+          },
+          {
+            "field": "predictorJank",
+            "type": "nominal",
+            "title": "Predictor Jank"
           }
         ]
       }
@@ -244,7 +323,7 @@ export function buildScrollOffsetsGraph(
   ]
 }
 `,
-    data: {table: userData.concat(appliedData)},
+    data: {table: inputData.concat(presentedData).concat(predictorData)},
   });
 }
 
@@ -260,6 +339,7 @@ function buildOffsetData(
       scrollUpdateId: delta.scrollUpdateId,
       offset: delta.scrollOffset,
       delta: delta.scrollDelta,
+      predictorJank: delta.predictorJank,
     });
   }
 
