@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f247237_eb0a274f",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-02T23:23:20Z",
+      "side": 1,
+      "message": "Why are we sorting here? This seems unnecessary.",
+      "range": {
+        "startLine": 134,
+        "startChar": 48,
+        "endLine": 135,
+        "endChar": 58
+      },
+      "revId": "94d3beb3b569029b3700337292ff4f078bbc0ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
