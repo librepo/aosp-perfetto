@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57287748_c0339ab6",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:05:53Z",
+      "side": 1,
+      "message": "Please add diff tests for two tables/views you are adding here.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "31f3db4e1b4d52f2f35c19e5e68e38c21201e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b806ff_2faead16",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:05:53Z",
+      "side": 1,
+      "message": "Not needed",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "31f3db4e1b4d52f2f35c19e5e68e38c21201e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd021cb9_6e277d94",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:05:53Z",
+      "side": 1,
+      "message": "Please describe what is start user id in here or in table description.",
+      "range": {
+        "startLine": 24,
+        "startChar": 7,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "31f3db4e1b4d52f2f35c19e5e68e38c21201e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bbc5150_ce099b06",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:05:53Z",
+      "side": 1,
+      "message": "Not needed, everything is in ns, unless specified otherwise. Here and below",
+      "range": {
+        "startLine": 27,
+        "startChar": 20,
+        "endLine": 27,
+        "endChar": 23
+      },
+      "revId": "31f3db4e1b4d52f2f35c19e5e68e38c21201e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81964b6f_daef4be3",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:05:53Z",
+      "side": 1,
+      "message": "It would be preferable to keep everything in ns as long as possible and try to also use ns everywhere. It\u0027s more consistent with Perfetto and standard library in general plus it allows us to do future optimisations for time in ns.",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 36,
+        "endChar": 15
+      },
+      "revId": "31f3db4e1b4d52f2f35c19e5e68e38c21201e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb554b7e_995611f0",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:05:53Z",
+      "side": 1,
+      "message": "Are you sure about this? This will add for each user_start all of the ends that happened afterwards. Please take a look at this table and decide whether this is what you wanted.",
+      "range": {
+        "startLine": 74,
+        "startChar": 3,
+        "endLine": 74,
+        "endChar": 45
+      },
+      "revId": "31f3db4e1b4d52f2f35c19e5e68e38c21201e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76283147_b599ad49",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 18
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-02T07:05:53Z",
+      "side": 1,
+      "message": "Please add full name and use `quotes` (`) around tables or variables.",
+      "range": {
+        "startLine": 138,
+        "startChar": 21,
+        "endLine": 138,
+        "endChar": 37
+      },
+      "revId": "31f3db4e1b4d52f2f35c19e5e68e38c21201e3ce",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
