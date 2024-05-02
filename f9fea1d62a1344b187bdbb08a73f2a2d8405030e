@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f16f935f_f7d1a6cb",
+        "filename": "src/trace_processor/metrics/sql/android/java_heap_class_stats.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1386032
+      },
+      "writtenOn": "2024-05-02T18:12:36Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 31,
+        "startChar": 42,
+        "endLine": 31,
+        "endChar": 50
+      },
+      "revId": "f9fea1d62a1344b187bdbb08a73f2a2d8405030e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
