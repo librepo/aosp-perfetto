@@ -33,7 +33,8 @@ import {globals} from '../../frontend/globals';
 import {PanelSize} from '../../frontend/panel';
 import {SliceDetailsPanel} from '../../frontend/slice_details_panel';
 import {
-  EngineProxy,
+  EngineError,
+  Engine,
   Plugin,
   PluginContextTrace,
   PluginDescriptor,
@@ -67,12 +68,12 @@ class CpuSliceTrack implements Track {
   private fetcher = new TimelineFetcher<Data>(this.onBoundsChange.bind(this));
 
   private lastRowId = -1;
-  private engine: EngineProxy;
+  private engine: Engine;
   private cpu: number;
   private trackKey: string;
   private trackUuid = uuidv4Sql();
 
-  constructor(engine: EngineProxy, trackKey: string, cpu: number) {
+  constructor(engine: Engine, trackKey: string, cpu: number) {
     this.engine = engine;
     this.trackKey = trackKey;
     this.cpu = cpu;
@@ -165,10 +166,14 @@ class CpuSliceTrack implements Track {
   }
 
   async onDestroy() {
-    if (this.engine.isAlive) {
+    try {
       await this.engine.query(
         `drop table if exists cpu_slice_${this.trackUuid}`,
       );
+    } catch (e: unknown) {
+      if (!(e instanceof EngineError)) {
+        throw e;
+      }
     }
     this.fetcher.dispose();
   }
@@ -493,7 +498,7 @@ class CpuSlices implements Plugin {
     });
   }
 
-  async guessCpuSizes(engine: EngineProxy): Promise<Map<number, string>> {
+  async guessCpuSizes(engine: Engine): Promise<Map<number, string>> {
     const cpuToSize = new Map<number, string>();
     await engine.query(`
       INCLUDE PERFETTO MODULE cpu.size;
