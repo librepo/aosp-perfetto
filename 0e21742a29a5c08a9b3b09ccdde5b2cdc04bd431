@@ -22,6 +22,30 @@
       },
       "revId": "0e21742a29a5c08a9b3b09ccdde5b2cdc04bd431",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ee9c930_917f9b44",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-03T14:14:18Z",
+      "side": 1,
+      "message": "So run `Distinct` twice, on sorted and unsorted distincts?",
+      "parentUuid": "1201d6b9_a489d9ba",
+      "range": {
+        "startLine": 135,
+        "startChar": 0,
+        "endLine": 142,
+        "endChar": 5
+      },
+      "revId": "0e21742a29a5c08a9b3b09ccdde5b2cdc04bd431",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
