@@ -18,7 +18,8 @@ import {v4 as uuidv4} from 'uuid';
 import {Actions} from '../../common/actions';
 import {globals} from '../../frontend/globals';
 import {
-  EngineProxy,
+  EngineError,
+  Engine,
   Plugin,
   PluginContextTrace,
   PluginDescriptor,
@@ -36,7 +37,7 @@ export class VisualisedArgsTrack extends ChromeSliceTrack {
   private helperViewName: string;
 
   constructor(
-    engine: EngineProxy,
+    engine: Engine,
     maxDepth: number,
     trackKey: string,
     trackId: number,
@@ -78,8 +79,12 @@ export class VisualisedArgsTrack extends ChromeSliceTrack {
   }
 
   async onDestroy(): Promise<void> {
-    if (this.engine.isAlive) {
+    try {
       await this.engine.query(`drop view ${this.helperViewName}`);
+    } catch (e: unknown) {
+      if (!(e instanceof EngineError)) {
+        throw e;
+      }
     }
   }
 
