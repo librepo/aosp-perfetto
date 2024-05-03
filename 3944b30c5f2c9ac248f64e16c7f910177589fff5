@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0e00502_dc400b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-03T13:47:17Z",
+      "side": 1,
+      "message": "\u003e Sounds good. The reason I proposed this is that currently you would see errors as the given parser does not override those methods. Now you would see a SEGV instead. Please confirm that this is indeed acceptable.\n\nGiven this is only a problem in the case where they are not initialized (which should only happen with TraceProcessorStorage), yes this is very much acceptable and really, what we want as well.\n\n\u003e If we go this path it probably makes sense to make all these methods in ProtoTraceParser, JsonTraceParser, FuchsiaRecordParser, and PerfRecordParser pure virtual. WDYT?\n\nMaking them pure virutal if we can SGTM.",
+      "parentUuid": "677babb8_d181fcc0",
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5b39d7d_48e61b83",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 2
