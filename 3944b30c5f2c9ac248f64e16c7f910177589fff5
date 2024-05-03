@@ -158,6 +158,30 @@
       },
       "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c889d5_ede6e956",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T13:52:13Z",
+      "side": 1,
+      "message": "Now that we set this in TraceProcessorStorageImpl the comment does not apply right?",
+      "parentUuid": "34f8a2fe_89857578",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
