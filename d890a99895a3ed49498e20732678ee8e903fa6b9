@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "faafd450_fe682763",
+        "filename": "ui/src/common/add_bottom_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-03T15:51:12Z",
+      "side": 1,
+      "message": "That\u0027s the plan, though no plugin has needed it yet - this code is part of the core.",
+      "parentUuid": "980a5eaa_0aeb8c07",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ec7b1f7_bb21791d",
         "filename": "ui/src/frontend/charts/histogram/histogram_tab.ts",
         "patchSetId": 1
