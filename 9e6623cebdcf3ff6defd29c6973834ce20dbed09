@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3c96886_932fc852",
+        "filename": "src/trace_processor/perfetto_sql/stdlib/android/auto/multiuser.sql",
+        "patchSetId": 20
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1884365
+      },
+      "writtenOn": "2024-05-03T20:10:13Z",
+      "side": 1,
+      "message": "This should be fine for most reasonable cases. But what is guaranteed is that the `user id` will be at `least` 2 characters. Theoretically we could have a user id with more than 2 characters, although it would be quite rare.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 82
+      },
+      "revId": "9e6623cebdcf3ff6defd29c6973834ce20dbed09",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
