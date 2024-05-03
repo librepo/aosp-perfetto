@@ -5816,6 +5816,43 @@ message DisplayState {
 
 // End of protos/perfetto/trace/android/surfaceflinger_transactions.proto
 
+// Begin of protos/perfetto/trace/android/viewcapture.proto
+
+message ViewCapture {
+  optional int32 package_name_iid = 1;
+  optional int32 window_name_iid = 2;
+  repeated View views = 3;
+
+  message View {
+    optional int32 id = 1;
+    optional int32 parent_id = 2;
+    optional int32 hashcode = 3;
+    optional int32 view_id_iid = 4;
+    optional int32 class_name_iid = 5;
+
+    optional int32 left = 6;
+    optional int32 top = 7;
+    optional int32 width = 8;
+    optional int32 height = 9;
+    optional int32 scroll_x = 10;
+    optional int32 scroll_y = 11;
+
+    optional float translation_x = 12;
+    optional float translation_y = 13;
+    optional float scale_x = 14;
+    optional float scale_y = 15;
+    optional float alpha = 16;
+
+    optional bool will_not_draw = 17;
+    optional bool clip_children = 18;
+    optional int32 visibility = 19;
+
+    optional float elevation = 20;
+  }
+}
+
+// End of protos/perfetto/trace/android/viewcapture.proto
+
 // Begin of protos/perfetto/trace/android/winscope_extensions.proto
 
 message WinscopeExtensions {
@@ -12902,6 +12939,10 @@ message InternedData {
   repeated InternedString protolog_string_args = 36;
   // Interned protolog stacktraces.
   repeated InternedString protolog_stacktrace = 37;
+
+  // Interned viewcapture strings (package names, window names,
+  // class names, android resource names)
+  repeated InternedString viewcapture_strings = 38;
 }
 
 // End of protos/perfetto/trace/interned_data/interned_data.proto
@@ -14859,7 +14900,7 @@ message UiState {
 // See the [Buffers and Dataflow](/docs/concepts/buffers.md) doc for details.
 //
 // Next reserved id: 14 (up to 15).
-// Next id: 113.
+// Next id: 114.
 message TracePacket {
   // The timestamp of the TracePacket.
   // By default this timestamps refers to the trace clock (CLOCK_BOOTTIME on
@@ -14984,6 +15025,7 @@ message TracePacket {
     ProtoLogMessage protolog_message = 104;
     ProtoLogViewerConfig protolog_viewer_config = 105;
     WinscopeExtensions winscope_extensions = 112;
+    ViewCapture viewcapture = 113;
 
     // Events from the Windows etw infrastructure.
     EtwTraceEventBundle etw_events = 95;
