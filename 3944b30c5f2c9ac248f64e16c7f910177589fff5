@@ -20,6 +20,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b1d827e_f687f101",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-03T13:36:45Z",
+      "side": 1,
+      "message": "\u003e TBH my understanding of this minimal TP is minimal. Lalit can you help me understand where common setup functionality for the TraceProcessorContext should happen?\n\nSee my other comment.\n\n\u003e Also it probably makes sense to initialize all parsers to the default no/op/loog error versions in the TraceProcessorContext constructor, wdyt?\n\nPlease don\u0027t - it\u0027s very much intended that code should crash on nullptr if they are accessing it. Crashes are the most obvious way to know something is going wrong.",
+      "parentUuid": "1a0539f7_0f44f4b2",
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b39d7d_48e61b83",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-03T13:36:45Z",
+      "side": 1,
+      "message": "This should happen in TraceProcessorStorageImpl",
+      "range": {
+        "startLine": 342,
+        "startChar": 52,
+        "endLine": 344,
+        "endChar": 56
+      },
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "34f8a2fe_89857578",
         "filename": "src/trace_processor/types/trace_processor_context.h",
         "patchSetId": 2
