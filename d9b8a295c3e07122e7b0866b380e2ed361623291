@@ -16,6 +16,52 @@
       "message": "Hi Lalit, this is the cl chain of what we discussed the other day. Basically make sure everyone only uses PacketSequenceGeneration and make it really explicit when IncrementalState is reused or cleared.",
       "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "609109d3_513bac1f",
+        "filename": "src/trace_processor/importers/proto/incremental_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-03T11:21:51Z",
+      "side": 1,
+      "message": "I\u0027m not understanding why there is a second layer of refcounting here. To me logcially, there should only be one: either at the generation level or here. Why both?",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa0f5ad_cc8b1a52",
+        "filename": "src/trace_processor/importers/proto/incremental_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-03T11:21:51Z",
+      "side": 1,
+      "message": "nit: please add a comment.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
