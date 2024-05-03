@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "980a5eaa_0aeb8c07",
+        "filename": "ui/src/common/add_bottom_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-03T12:38:51Z",
+      "side": 1,
+      "message": "I also wonder if this should be a part of the helper surface that is available to the plugins?",
+      "parentUuid": "cef79ca1_ce6b1999",
+      "range": {
+        "startLine": 7,
+        "startChar": 16,
+        "endLine": 7,
+        "endChar": 28
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8ec7b1f7_bb21791d",
         "filename": "ui/src/frontend/charts/histogram/histogram_tab.ts",
         "patchSetId": 1
@@ -66,6 +90,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "46b6de68_3f5ca2dd",
+        "filename": "ui/src/frontend/charts/histogram/histogram_tab.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-03T12:38:51Z",
+      "side": 1,
+      "message": "One UX question: could we flip the axis for the nominal data? Currently it\u0027s hard to read the vertical labels, and if we flip the axis, they become horizontal.",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9b03fd79_1f893bf2",
         "filename": "ui/src/frontend/sql_table/state.ts",
         "patchSetId": 1
@@ -77,6 +124,24 @@
       "writtenOn": "2024-05-01T18:40:02Z",
       "side": 1,
       "message": "I would avoid pulling out the entire dataset every time we reload. The size of this data could be essentially unbounded.\n\nI think it would make more sense to send the query (or column name \u0026 query) to the histogram tab and have it pull out the data it needs.",
+      "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52be238f_670a53f2",
+        "filename": "ui/src/frontend/sql_table/state.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1792075
+      },
+      "writtenOn": "2024-05-03T12:38:51Z",
+      "side": 1,
+      "message": "Big +1 here. We also should do the necessary aggregations (group by / aggregation) in SQL.",
+      "parentUuid": "9b03fd79_1f893bf2",
       "revId": "d890a99895a3ed49498e20732678ee8e903fa6b9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
