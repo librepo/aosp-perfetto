@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c356efcd_dad4fd37",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-03T11:18:20Z",
+      "side": 1,
+      "message": "Honestly this feels like an unnecessary abstraction. almost everyone calling this needs either pid or tid rarely both so for simplicitly can we just plumb both separately?",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "0c8f8d6d9d206f627299f274e3554223f88303c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
