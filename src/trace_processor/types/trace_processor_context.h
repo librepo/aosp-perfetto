@@ -23,24 +23,11 @@
 #include "perfetto/trace_processor/basic_types.h"
 #include "src/trace_processor/tables/metadata_tables_py.h"
 #include "src/trace_processor/types/destructible.h"
+#include "src/trace_processor/types/trace_type.h"
 
 namespace perfetto {
 namespace trace_processor {
 
-enum TraceType {
-  kUnknownTraceType,
-  kProtoTraceType,
-  kJsonTraceType,
-  kFuchsiaTraceType,
-  kSystraceTraceType,
-  kGzipTraceType,
-  kCtraceTraceType,
-  kNinjaLogTraceType,
-  kAndroidBugreportTraceType,
-  kPerfDataTraceType,
-};
-
-class AndroidProbesTracker;
 class ArgsTracker;
 class ArgsTranslationTable;
 class AsyncTrackSetTracker;
@@ -51,6 +38,7 @@ class DeobfuscationMappingTable;
 class DescriptorPool;
 class EtwModule;
 class EventTracker;
+class FlowTracker;
 class FlowTracker;
 class ForwardingTraceParser;
 class FtraceModule;
@@ -67,13 +55,17 @@ class PerfRecordParser;
 class PerfSampleTracker;
 class ProcessTracker;
 class ProtoImporterModule;
+class ProtoImporterModule;
 class ProtoTraceParser;
 class SchedEventTracker;
 class SliceTracker;
 class SliceTranslationTable;
 class StackProfileTracker;
+class TraceParser;
+class TraceReaderRegistry;
 class TraceSorter;
 class TraceStorage;
+class TrackEventModule;
 class TrackEventModule;
 class TrackTracker;
 
@@ -98,6 +90,8 @@ class TraceProcessorContext {
 
   // |storage| is shared among multiple contexts in multi-machine tracing.
   std::shared_ptr<TraceStorage> storage;
+
+  std::unique_ptr<TraceReaderRegistry> reader_registry;
 
   std::unique_ptr<ChunkedTraceReader> chunk_reader;
 
@@ -152,17 +146,6 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> v8_tracker;                // V8Tracker
   std::unique_ptr<Destructible> jit_tracker;               // JitTracker
   // clang-format on
-
-  // These fields are trace readers which will be called by |forwarding_parser|
-  // once the format of the trace is discovered. They are placed here as they
-  // are only available in the lib target.
-  std::unique_ptr<ChunkedTraceReader> json_trace_tokenizer;
-  std::unique_ptr<ChunkedTraceReader> fuchsia_trace_tokenizer;
-  std::unique_ptr<ChunkedTraceReader> ninja_log_parser;
-  std::unique_ptr<ChunkedTraceReader> android_bugreport_parser;
-  std::unique_ptr<ChunkedTraceReader> systrace_trace_parser;
-  std::unique_ptr<ChunkedTraceReader> gzip_trace_parser;
-  std::unique_ptr<ChunkedTraceReader> perf_data_trace_tokenizer;
 
   std::unique_ptr<ProtoTraceParser> proto_trace_parser;
 
