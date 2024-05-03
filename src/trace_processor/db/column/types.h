@@ -115,6 +115,12 @@ struct Query {
   // Query order bys. Check distinct to know whether they should be used for
   // sorting.
   std::vector<Order> orders;
+
+  // LIMIT value. -1 if no limit.
+  int64_t limit = -1;
+
+  // OFFSET value. -1 if no offset.
+  int64_t offset = -1;
 };
 
 // The enum type of the column.

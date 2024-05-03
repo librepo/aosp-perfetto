@@ -156,21 +156,24 @@ int SqliteValueToSqlValueChecked(SqlValue* sql_val,
   return SQLITE_OK;
 }
 
-int ReadIdxStr(DbSqliteModule::Cursor* cursor,
-               const char* idx_str,
-               sqlite3_value** argv) {
+inline uint32_t ReadLetterAndInt(char letter, base::StringSplitter* splitter) {
+  PERFETTO_CHECK(splitter->Next());
+  PERFETTO_DCHECK(splitter->cur_token_size() >= 2);
+  PERFETTO_DCHECK(splitter->cur_token()[0] == letter);
+  return *base::CStringToUInt32(splitter->cur_token() + 1);
+}
+
+int ReadIdxStrAndUpdateCursor(DbSqliteModule::Cursor* cursor,
+                              const char* idx_str,
+                              sqlite3_value** argv) {
   base::StringSplitter splitter(idx_str, ',');
 
-  PERFETTO_CHECK(splitter.Next());
-  PERFETTO_DCHECK(splitter.cur_token_size() >= 2);
-  PERFETTO_DCHECK(splitter.cur_token()[0] == 'C');
+  uint32_t cs_count = ReadLetterAndInt('C', &splitter);
 
   Query q;
-
-  uint32_t cs_count = *base::CStringToUInt32(splitter.cur_token() + 1);
-  uint32_t c_offset = 0;
   q.constraints.resize(cs_count);
 
+  uint32_t c_offset = 0;
   for (auto& cs : q.constraints) {
     PERFETTO_CHECK(splitter.Next());
     cs.col_idx = *base::CStringToUInt32(splitter.cur_token());
@@ -184,11 +187,7 @@ int ReadIdxStr(DbSqliteModule::Cursor* cursor,
     }
   }
 
-  PERFETTO_CHECK(splitter.Next());
-  PERFETTO_DCHECK(splitter.cur_token_size() >= 2);
-  PERFETTO_DCHECK(splitter.cur_token()[0] == 'O');
-
-  uint32_t ob_count = *base::CStringToUInt32(splitter.cur_token() + 1);
+  uint32_t ob_count = ReadLetterAndInt('O', &splitter);
 
   q.orders.resize(ob_count);
   for (auto& ob : q.orders) {
@@ -198,11 +197,27 @@ int ReadIdxStr(DbSqliteModule::Cursor* cursor,
     ob.desc = *base::CStringToUInt32(splitter.cur_token());
   }
 
-  PERFETTO_CHECK(splitter.Next());
-  PERFETTO_DCHECK(splitter.cur_token_size() == 2);
-  PERFETTO_DCHECK(splitter.cur_token()[0] == 'D');
-  q.distinct = static_cast<Query::OrderType>(
-      *base::CStringToUInt32(splitter.cur_token() + 1));
+  q.distinct = static_cast<Query::OrderType>(ReadLetterAndInt('D', &splitter));
+
+  if (ReadLetterAndInt('L', &splitter) == 1) {
+    auto limit_val_op = sqlite::utils::SqliteValueToSqlValue(argv[c_offset++]);
+    if (limit_val_op.type != SqlValue::kLong) {
+      return sqlite::utils::SetError(cursor->pVtab,
+                                     "LIMIT value has to be an INT");
+    }
+    q.limit = limit_val_op.AsLong();
+    PERFETTO_ELOG("LIMIT: %ld", q.limit);
+  }
+
+  if (ReadLetterAndInt('O', &splitter) == 1) {
+    auto limit_val_op = sqlite::utils::SqliteValueToSqlValue(argv[c_offset++]);
+    if (limit_val_op.type != SqlValue::kLong) {
+      return sqlite::utils::SetError(cursor->pVtab,
+                                     "OFFSET value has to be an INT");
+    }
+    q.offset = limit_val_op.AsLong();
+    PERFETTO_ELOG("OFFSET: %ld", q.offset);
+  }
 
   cursor->query = std::move(q);
   return SQLITE_OK;
@@ -424,6 +439,8 @@ int DbSqliteModule::BestIndex(sqlite3_vtab* vtab, sqlite3_index_info* info) {
   }
 
   std::vector<int> cs_idxes;
+  int limit = -1;
+  int offset = -1;
   cs_idxes.reserve(static_cast<uint32_t>(info->nConstraint));
   for (int i = 0; i < info->nConstraint; ++i) {
     const auto& c = info->aConstraint[i];
@@ -431,6 +448,11 @@ int DbSqliteModule::BestIndex(sqlite3_vtab* vtab, sqlite3_index_info* info) {
       continue;
     }
     if (std::optional<FilterOp> opt_op = SqliteOpToFilterOp(c.op); !opt_op) {
+      if (c.op == SQLITE_INDEX_CONSTRAINT_LIMIT) {
+        limit = i;
+      } else if (c.op == SQLITE_INDEX_CONSTRAINT_OFFSET) {
+        offset = i;
+      }
       continue;
     }
     cs_idxes.push_back(i);
@@ -561,6 +583,31 @@ int DbSqliteModule::BestIndex(sqlite3_vtab* vtab, sqlite3_index_info* info) {
     // distinct.
     idx_str += std::to_string(static_cast<int>(Query::OrderType::kSort));
   }
+  idx_str += ",";
+
+  // LIMIT
+  idx_str += "L";
+  if (limit == -1) {
+    idx_str += "0";
+  } else {
+    auto& o = info->aConstraintUsage[limit];
+    o.omit = true;
+    o.argvIndex = argv_index++;
+    idx_str += "1";
+  }
+  idx_str += ",";
+
+  // OFFSET
+  idx_str += "O";
+  if (offset == -1) {
+    idx_str += "0";
+  } else {
+    auto& o = info->aConstraintUsage[offset];
+    o.omit = true;
+    o.argvIndex = argv_index++;
+    idx_str += "1";
+  }
+  idx_str += ",";
 
   info->idxStr = sqlite3_mprintf("%s", idx_str.c_str());
 
@@ -627,7 +674,8 @@ int DbSqliteModule::Filter(sqlite3_vtab_cursor* cursor,
       }
     }
   } else {
-    if (int r = ReadIdxStr(c, idx_str, argv + offset); r != SQLITE_OK) {
+    if (int r = ReadIdxStrAndUpdateCursor(c, idx_str, argv + offset);
+        r != SQLITE_OK) {
       return r;
     }
     c->last_idx_num = idx_num;
