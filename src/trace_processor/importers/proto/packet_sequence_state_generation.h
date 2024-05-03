@@ -151,6 +151,22 @@ class PacketSequenceStateGeneration : public RefCounted {
   template <typename T>
   std::remove_cv_t<T>* GetOrCreate();
 
+  // TODO(carlscab): All this should be tracked in a dedicated class
+  // TrackEventSequenceState or something attached to the "incremental state".
+  int64_t IncrementAndGetTrackEventTimeNs(int64_t delta_ns);
+  int64_t IncrementAndGetTrackEventThreadTimeNs(int64_t delta_ns);
+  int64_t IncrementAndGetTrackEventThreadInstructionCount(int64_t delta);
+  bool track_event_timestamps_valid() const;
+  void SetThreadDescriptor(int32_t pid,
+                           int32_t tid,
+                           int64_t timestamp_ns,
+                           int64_t thread_timestamp_ns,
+                           int64_t thread_instruction_count);
+
+  // TODO(carlscab): Nobody other than `ProtoTraceReader` should care about
+  // this. Remove.
+  bool IsIncrementalStateValid() const;
+
  private:
   friend class PacketSequenceState;
 
