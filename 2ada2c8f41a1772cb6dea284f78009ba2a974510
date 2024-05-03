@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "995f830e_118c3b98",
+        "filename": "src/trace_processor/importers/perf/reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T09:28:48Z",
+      "side": 1,
+      "message": "Good point. I wonder if we should move this to a more central location too (importer/common)?",
+      "parentUuid": "82855776_bb785150",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 72
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e929e42a_6da1510e",
         "filename": "src/trace_processor/importers/perf/reader.h",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2024-05-02T16:00:34Z",
       "side": 1,
       "message": "Is this a good idea to have this check on each Read/Skip? Maybe the caller could be responsible to making sure that it\u0027s a possible operation?",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 5
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a21c7726_d3fe616f",
+        "filename": "src/trace_processor/importers/perf/reader.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T09:28:48Z",
+      "side": 1,
+      "message": "Well that would move that check to the calling code and make it a bit harder to read. But there are instances where we know that there is enough data (places where I PERFETTO_CHECK the result of these calls). Those could potentially be avoided but we are dealing here with \"untrusted\" input data, so I\u0027d rather err on the side of too many checks.\n\nI could have two versions of these methods MaybeRead* that do the check and just Read* that do not. But not sure the extra complexity is worth and that just adds the potential to use the wrong one.\n\nDon\u0027t think performance is an issue here, but we could add a PERFETTO_UNLIKELY to all of these.",
+      "parentUuid": "e929e42a_6da1510e",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d187d65_1283f127",
+        "filename": "src/trace_processor/util/file_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T09:28:48Z",
+      "side": 1,
+      "message": "Well this class all about hiding complexity. Dealing with all this buffering of all data is complicated and not really relevant to the parsing code. E.g. see https://cs.android.com/android/platform/superproject/main/+/main:external/perfetto/src/trace_processor/importers/fuchsia/fuchsia_trace_tokenizer.cc;l\u003d100;drc\u003d074bb2dc367bde42b837a8de4d4e88f26c074c32;bpv\u003d0;bpt\u003d1 there is a wall of text and then 60 liners of code just to explain and deal with this issue. That is just noise in the tokenizer code and distracts from the actual tokenization that is going on there. I want to abstract all this away into a class with a simple easy to understand interface.\n\nAs you can see in the followup cls for records we just read from the front of the queue (and that was the main reason I suggested having a specialization of the reader interface for this class, maybe I can convince you in follow up cl reviews to at least add a peekFront method 😊) but you also need to do semi-random reads somewhere into the buffer.",
+      "parentUuid": "a7107de6_04502c4d",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "98934404_b5e6ec10",
         "filename": "src/trace_processor/util/file_buffer.h",
         "patchSetId": 11
@@ -100,6 +172,30 @@
       "writtenOn": "2024-05-02T16:00:34Z",
       "side": 1,
       "message": "You should stop operating on TraceBlobViews and focus on TraceBlobs. TraceBlobViews should not be put in any vector/queue.",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 4
+      },
+      "revId": "2ada2c8f41a1772cb6dea284f78009ba2a974510",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9186f621_7cffbe33",
+        "filename": "src/trace_processor/util/file_buffer.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T09:28:48Z",
+      "side": 1,
+      "message": "We store TraceBlobView instances because that is what we get as input into the ChunkedTraceReader so why do an extra copy into a TraceBlob if there is no need. Also we keep appending and removing from (mainly the front) so that would mean we need to copy data for each of those operations.\n\nI could get the pointer to the underlying buffer and store it here along with an extra size field, but that makes it just more complicated. Moreover TraceBlobViews can have an offset as well so I would need to at least CHECK that the ones inserted do not have it. And on top of that I would still need to keep the current offset for the front chunk. That is a lot of complexity that is currently nicely hidden away in the TraceBlobView, so unless there is a very compelling reason I would not want to go that route.",
+      "parentUuid": "98934404_b5e6ec10",
       "range": {
         "startLine": 66,
         "startChar": 0,
