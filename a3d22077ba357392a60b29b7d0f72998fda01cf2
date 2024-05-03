@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8b1b545_0216f442",
+        "filename": "src/trace_redaction/redact_process_free.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-03T16:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ef8eb37_517eb454",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 36
+      },
+      "revId": "a3d22077ba357392a60b29b7d0f72998fda01cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cbdfad45_e32c203e",
@@ -85,6 +109,30 @@
       "writtenOn": "2024-05-03T11:22:49Z",
       "side": 1,
       "message": "nit: this should be moved above.",
+      "range": {
+        "startLine": 101,
+        "startChar": 67,
+        "endLine": 104,
+        "endChar": 30
+      },
+      "revId": "a3d22077ba357392a60b29b7d0f72998fda01cf2",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee8630e5_72c030f0",
+        "filename": "src/trace_redaction/redact_task_newtask.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1079734
+      },
+      "writtenOn": "2024-05-03T16:45:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbdfad45_e32c203e",
       "range": {
         "startLine": 101,
         "startChar": 67,
