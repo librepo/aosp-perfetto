@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "878b98e1af354510a4b7ac5e7507a332d10851b4",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89f91f4e_9fd698a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-03T07:49:48Z",
+      "side": 1,
+      "message": "Can you plz update also the hotkey dialog (it still says ctrl+s)\n\nTangentially, is there a way to have two hotkeys and also bind shift+s?\nThis has the same issue i just found on Pitot (which recently worked on the search omnibox). On some keyboard layouts (e.g. italian) / requires a Shift (Shift+7 or shift+, in my custom layout). But that doesn\u0027t hit the hotkey because is perceived as a Shift modifier.\n\nI think the right thing to do here is to mask out the Shift modifier when the key is NOT an A-Z letter (A-Z). In all other cases, looking at the shift modifier will almost always do the wrong thing, because Shift+. or shift+/ or shift+: will always lead to some other punctuation symbol.\n\nWhat I am trying to say, is that even if you assume everybody has a US layout, there is no point binding Shift+, (comma) because Shift+Comma becomes \u003c (but then is seen as \u003c with a shift modifier). So it goes for any other non-letter symbol",
+      "revId": "878b98e1af354510a4b7ac5e7507a332d10851b4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
