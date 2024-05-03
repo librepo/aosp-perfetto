@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "677babb8_d181fcc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T13:45:35Z",
+      "side": 1,
+      "message": "\u003e \u003e TBH my understanding of this minimal TP is minimal. Lalit can you help me understand where common setup functionality for the TraceProcessorContext should happen?\n\u003e \n\u003e See my other comment.\n\nThanks!!\n\n\u003e \n\u003e \u003e Also it probably makes sense to initialize all parsers to the default no/op/loog error versions in the TraceProcessorContext constructor, wdyt?\n\u003e \n\u003e Please don\u0027t - it\u0027s very much intended that code should crash on nullptr if they are accessing it. Crashes are the most obvious way to know something is going wrong.\n\nSounds good. The reason I proposed this is that currently you would see errors as the given parser does not override those methods. Now you would see a SEGV instead. Please confirm that this is indeed acceptable.\n\nIf we go this path it probably makes sense to make all these methods in ProtoTraceParser, JsonTraceParser, FuchsiaRecordParser, and PerfRecordParser pure virtual. WDYT?",
+      "parentUuid": "8b1d827e_f687f101",
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e5b39d7d_48e61b83",
         "filename": "src/trace_processor/trace_processor_impl.cc",
         "patchSetId": 2
@@ -49,6 +67,30 @@
       "writtenOn": "2024-05-03T13:36:45Z",
       "side": 1,
       "message": "This should happen in TraceProcessorStorageImpl",
+      "range": {
+        "startLine": 342,
+        "startChar": 52,
+        "endLine": 344,
+        "endChar": 56
+      },
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e39d363d_4f0843b3",
+        "filename": "src/trace_processor/trace_processor_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T13:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5b39d7d_48e61b83",
       "range": {
         "startLine": 342,
         "startChar": 52,
