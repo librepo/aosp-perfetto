@@ -4806,6 +4806,7 @@ perfetto_proto_library(
         "protos/perfetto/trace/android/surfaceflinger_common.proto",
         "protos/perfetto/trace/android/surfaceflinger_layers.proto",
         "protos/perfetto/trace/android/surfaceflinger_transactions.proto",
+        "protos/perfetto/trace/android/viewcapture.proto",
     ],
     visibility = [
         PERFETTO_CONFIG.proto_library_visibility,

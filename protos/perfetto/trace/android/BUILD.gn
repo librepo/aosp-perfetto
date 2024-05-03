@@ -53,6 +53,7 @@ perfetto_proto_library("winscope_regular_@TYPE@") {
     "surfaceflinger_common.proto",
     "surfaceflinger_layers.proto",
     "surfaceflinger_transactions.proto",
+    "viewcapture.proto",
   ]
 }
 
