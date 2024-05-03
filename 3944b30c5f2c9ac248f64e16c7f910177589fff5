@@ -230,6 +230,30 @@
       },
       "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d578f99_e0109f09",
+        "filename": "src/trace_processor/types/trace_processor_context.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-03T13:55:54Z",
+      "side": 1,
+      "message": "It should definitely not be: otherwise, forwarding_trace_parser would not be able to access it.",
+      "parentUuid": "d17e93ac_6aacac95",
+      "range": {
+        "startLine": 166,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 0
+      },
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
