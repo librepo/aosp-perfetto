@@ -26,7 +26,7 @@ import {
   PluginContextTrace,
   PluginDescriptor,
 } from '../../public';
-import {Engine, EngineProxy} from '../../trace_processor/engine';
+import {Engine} from '../../trace_processor/engine';
 import {CustomSqlDetailsPanelConfig} from '../custom_sql_table_slices';
 
 import {ChromeTasksScrollJankTrack} from './chrome_tasks_scroll_jank_track';
@@ -382,7 +382,7 @@ class ChromeScrollJankPlugin implements Plugin {
   }
 }
 
-async function isChromeTrace(engine: EngineProxy) {
+async function isChromeTrace(engine: Engine) {
   const queryResult = await engine.query(`
       select utid, upid
       from thread
