@@ -67,6 +67,30 @@
       ],
       "revId": "43b7d68a0d028d026d5a9df1011c38f75db98c8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a19a4d_a68c84c3",
+        "filename": "ui/src/base/hotkeys.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-03T11:05:50Z",
+      "side": 1,
+      "message": "The list of allowed keys is well defined in the types above.\n\nThis is the complete subset of those keys which should be shift-excepted.\n\nI figured I\u0027d use this list rather than the inverse because this list is shorter.",
+      "parentUuid": "b2fab738_5a3188c9",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 6
+      },
+      "revId": "43b7d68a0d028d026d5a9df1011c38f75db98c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
