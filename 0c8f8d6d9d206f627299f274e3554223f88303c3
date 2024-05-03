@@ -22,6 +22,30 @@
       },
       "revId": "0c8f8d6d9d206f627299f274e3554223f88303c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3748d024_3befe274",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T11:25:55Z",
+      "side": 1,
+      "message": "Sure. But I would really like to get rid of pid_and_tid_valid() and use std::optional return values\n\nso\n\nstd::optional\u003cuint32_t\u003e pid() const;\nstd::optional\u003cuint32_t\u003e tid() const;",
+      "parentUuid": "c356efcd_dad4fd37",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "0c8f8d6d9d206f627299f274e3554223f88303c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
