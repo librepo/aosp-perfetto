@@ -22,6 +22,30 @@
       },
       "revId": "94d3beb3b569029b3700337292ff4f078bbc0ef3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b16ed13_7a5a4046",
+        "filename": "src/trace_processor/db/table.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-03T11:46:21Z",
+      "side": 1,
+      "message": "So, it\u0027s the \n```\n  const auto\u0026 first_col \u003d columns_[ob.front().col_idx];\n  if (ob.size() \u003d\u003d 1 \u0026\u0026 first_col.IsSorted() \u0026\u0026 !ob.front().desc)\n    return rm;\n``` \nPart that assumes the results are sorted. I can have a separate branch for this though.",
+      "parentUuid": "4f247237_eb0a274f",
+      "range": {
+        "startLine": 134,
+        "startChar": 48,
+        "endLine": 135,
+        "endChar": 58
+      },
+      "revId": "94d3beb3b569029b3700337292ff4f078bbc0ef3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
