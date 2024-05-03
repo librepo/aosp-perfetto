@@ -331,9 +331,9 @@ export abstract class BaseSliceTrack<
     // [     B  ]
     // Does it lead to odd results?
     const extraCols = this.extraSqlColumns.join(',');
-    let queryRes;
+    let query;
     if (CROP_INCOMPLETE_SLICE_FLAG.get()) {
-      queryRes = await this.engine.query(`
+      query = `
           select
             ${this.depthColumn()},
             ts as tsQ,
@@ -344,9 +344,9 @@ export abstract class BaseSliceTrack<
             ${extraCols ? ',' + extraCols : ''}
           from (${this.getSqlSource()})
           where dur = -1;
-        `);
+        `;
     } else {
-      queryRes = await this.engine.query(`
+      query = `
         select
           ${this.depthColumn()},
           max(ts) as tsQ,
@@ -356,10 +356,12 @@ export abstract class BaseSliceTrack<
           id
           ${extraCols ? ',' + extraCols : ''}
         from (${this.getSqlSource()})
-        where dur = -1
         group by 1
-      `);
+        having dur = -1;
+      `;
     }
+    console.log(query);
+    const queryRes = await this.engine.query(query);
     const incomplete = new Array<CastInternal<T['slice']>>(queryRes.numRows());
     const it = queryRes.iter(this.getRowSpec());
     for (let i = 0; it.valid(); it.next(), ++i) {
