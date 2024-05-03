@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "03dabec6_5ff5a12d",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-03T11:33:31Z",
+      "side": 1,
+      "message": "If there is no strong reason to use ms it would be preferable to have ns as the default time unit for everything relating to perfetto, and only translate to ms at the last step (if you need ms) and document it then.",
+      "parentUuid": "2431037b_55ff932f",
+      "range": {
+        "startLine": 279,
+        "startChar": 29,
+        "endLine": 279,
+        "endChar": 32
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6700698b_c25524f8",
         "filename": "protos/perfetto/metrics/android/startup_metric.proto",
         "patchSetId": 18
