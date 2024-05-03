@@ -16,6 +16,57 @@
       "message": "PTAnL, thanks!",
       "revId": "43b7d68a0d028d026d5a9df1011c38f75db98c8a",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2fab738_5a3188c9",
+        "filename": "ui/src/base/hotkeys.ts",
+        "patchSetId": 3
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-03T09:59:32Z",
+      "side": 1,
+      "message": "I would have done the opposite, and listed the ShiftAllowed instead.\nCause ere you are missing `{}\u003c\u003e#|?\u003d+-` etc .",
+      "range": {
+        "startLine": 125,
+        "startChar": 5,
+        "endLine": 125,
+        "endChar": 6
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d7e98dfb_71983144",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/base/hotkeys.ts",
+              "range": {
+                "startLine": 107,
+                "startChar": 0,
+                "endLine": 126,
+                "endChar": 0
+              },
+              "replacement": "// The following list of keys can be pressed with or without the presence of the\n// Shift modifier on most keyboard layouts. Thus we should ignore shift in these\n// cases.\nconst shiftAllowed \u003d [\n  \u0027A\u0027,\n  \u0027B\u0027,\n  \u0027C\u0027,\n  \u0027D\u0027,\n  \u0027E\u0027,\n  \u0027F\u0027,\n  \u0027G\u0027,\n  \u0027H\u0027,\n  \u0027I\u0027,\n  \u0027J\u0027,\n  \u0027K\u0027,\n  \u0027L\u0027,\n  \u0027M\u0027,\n  \u0027N\u0027,\n  \u0027O\u0027,\n  \u0027P\u0027,\n  \u0027Q\u0027,\n  \u0027R\u0027,\n  \u0027S\u0027,\n  \u0027T\u0027,\n  \u0027U\u0027,\n  \u0027V\u0027,\n  \u0027W\u0027,\n  \u0027X\u0027,\n  \u0027Y\u0027,\n  \u0027Z\u0027,\n  \u0027Enter\u0027,\n  \u0027Escape\u0027,\n  \u0027Space\u0027,\n  \u0027ArrowUp\u0027,\n  \u0027ArrowDown\u0027,\n  \u0027ArrowLeft\u0027,\n  \u0027ArrowRight\u0027,\n"
+            },
+            {
+              "path": "ui/src/base/hotkeys.ts",
+              "range": {
+                "startLine": 216,
+                "startChar": 0,
+                "endLine": 217,
+                "endChar": 0
+              },
+              "replacement": "    shiftAllowed.includes(key as string) || shiftKey \u003d\u003d\u003d wantShift;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "43b7d68a0d028d026d5a9df1011c38f75db98c8a",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
