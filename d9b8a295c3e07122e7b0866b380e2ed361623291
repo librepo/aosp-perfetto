@@ -134,6 +134,30 @@
       },
       "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85aa1b4c_da026349",
+        "filename": "src/trace_processor/importers/proto/incremental_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T11:43:39Z",
+      "side": 1,
+      "message": "If that is the case then yes, just copying over makes a lot of sense. I might need to rework the Builder a bit (no longer have direct access to the IncrementalState) and some tests. But that should be fine nothing a friend declaration can not solve 😊",
+      "parentUuid": "134fe9ee_5826fcb5",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
