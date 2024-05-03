@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a0539f7_0f44f4b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T13:04:52Z",
+      "side": 1,
+      "message": "It seems the trace_processor_minimal_smoke_tests are failing because nobody is initializing the parsers. Maybe we should initialize them all/some in TraceProcessorContext constructor?\n\nTBH my understanding of this minimal TP is minimal. Lalit can you help me understand where common setup functionality for the TraceProcessorContext should happen?\n\nAlso it probably makes sense to initialize all parsers to the default no/op/loog error versions in the TraceProcessorContext constructor, wdyt?",
+      "revId": "3944b30c5f2c9ac248f64e16c7f910177589fff5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34f8a2fe_89857578",
