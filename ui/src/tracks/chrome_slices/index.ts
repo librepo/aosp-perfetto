@@ -27,7 +27,7 @@ import {SliceData, SliceTrackLEGACY} from '../../frontend/slice_track';
 import {NewTrackArgs} from '../../frontend/track';
 import {
   BottomTabToSCSAdapter,
-  EngineProxy,
+  Engine,
   Plugin,
   PluginContextTrace,
   PluginDescriptor,
@@ -48,7 +48,7 @@ export class ChromeSliceTrack extends SliceTrackLEGACY {
   private maxDurNs: duration = 0n;
 
   constructor(
-    protected engine: EngineProxy,
+    protected engine: Engine,
     maxDepth: number,
     trackKey: string,
     private trackId: number,
