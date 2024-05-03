@@ -62,6 +62,54 @@
       },
       "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6667f9b0_8f341d48",
+        "filename": "src/trace_processor/importers/proto/incremental_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T11:33:36Z",
+      "side": 1,
+      "message": "Yes I think all this state tracking business could in general use a lot more comments. Will rework comments in IncrementalState, PacketSequenceStateBuilder, and PacketSequenceStateGeneration.\n\nWas planning to do this but somehow I forgot.",
+      "parentUuid": "2aa0f5ad_cc8b1a52",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 44
+      },
+      "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b99d899_346d0f44",
+        "filename": "src/trace_processor/importers/proto/incremental_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-03T11:33:36Z",
+      "side": 1,
+      "message": "Different generations can point to the same IncrementalState, \n\nA new generation is created when either:\n1) incremental state changes: thus we have a new IncrementalState and a new Generation)\n2) Packet defaults change: we only have a new Generation and reuse the IncrementalState\n\nActually it gets even worse, pid and tid are sequence global, so we could even have another SequenceState : public RefCounted... but I went with just copying it over 😊 (until there is a bit more state that needs to be carried over)",
+      "parentUuid": "609109d3_513bac1f",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
