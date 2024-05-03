@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {EngineProxy, TrackContext} from '../public';
+import {EngineError, Engine, TrackContext} from '../public';
 import {
   CustomSqlDetailsPanelConfig,
   CustomSqlTableDefConfig,
@@ -35,7 +35,7 @@ export class SimpleSliceTrack extends CustomSqlTableSliceTrack<NamedSliceTrackTy
   private sqlTableName: string;
 
   constructor(
-    engine: EngineProxy,
+    engine: Engine,
     ctx: TrackContext,
     config: SimpleSliceTrackConfig,
   ) {
@@ -108,8 +108,12 @@ export class SimpleSliceTrack extends CustomSqlTableSliceTrack<NamedSliceTrackTy
   }
 
   private async destroyTrackTable() {
-    if (this.engine.isAlive) {
+    try {
       await this.engine.query(`DROP TABLE IF EXISTS ${this.sqlTableName}`);
+    } catch (e: unknown) {
+      if (!(e instanceof EngineError)) {
+        throw e;
+      }
     }
   }
 }

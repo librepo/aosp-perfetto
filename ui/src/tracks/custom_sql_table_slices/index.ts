@@ -26,7 +26,7 @@ import {
   NamedSliceTrackTypes,
 } from '../../frontend/named_slice_track';
 import {NewTrackArgs} from '../../frontend/track';
-import {Plugin, PluginDescriptor} from '../../public';
+import {EngineError, Plugin, PluginDescriptor} from '../../public';
 
 export interface CustomSqlImportConfig {
   modules: string[];
@@ -94,9 +94,13 @@ export abstract class CustomSqlTableSliceTrack<
       });
     await this.engine.query(sql);
     return DisposableCallback.from(() => {
-      if (this.engine.isAlive) {
+      try {
         this.engine.query(`DROP VIEW ${this.tableName}`);
         config.dispose?.dispose();
+      } catch (e: unknown) {
+        if (!(e instanceof EngineError)) {
+          throw e;
+        }
       }
     });
   }
