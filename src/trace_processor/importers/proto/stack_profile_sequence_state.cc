@@ -30,6 +30,7 @@
 #include "src/trace_processor/importers/common/mapping_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/stack_profile_tracker.h"
+#include "src/trace_processor/importers/proto/incremental_state.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include "src/trace_processor/importers/proto/profile_packet_utils.h"
 #include "src/trace_processor/storage/stats.h"
@@ -56,14 +57,15 @@ bool IsMagicalKernelMapping(const CreateMappingParams& params) {
 }  // namespace
 
 StackProfileSequenceState::StackProfileSequenceState(
-    TraceProcessorContext* context)
-    : context_(context) {}
+    const IncrementalState* incremental_state)
+    : context_(incremental_state->context()),
+      incremental_state_(incremental_state) {}
 
 StackProfileSequenceState::~StackProfileSequenceState() = default;
 
 VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMapping(
     uint64_t iid) {
-  if (auto pid_tid = GetPidTid(); pid_tid.has_value()) {
+  if (auto pid_tid = incremental_state_->pid_tid(); pid_tid.has_value()) {
     return FindOrInsertMappingImpl(
         context_->process_tracker->GetOrCreateProcess(pid_tid->pid), iid);
   }
@@ -77,9 +79,9 @@ VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMappingImpl(
   if (auto ptr = cached_mappings_.Find({upid, iid}); ptr) {
     return *ptr;
   }
-  auto* decoder =
-      LookupInternedMessage<protos::pbzero::InternedData::kMappingsFieldNumber,
-                            protos::pbzero::Mapping>(iid);
+  auto* decoder = incremental_state_->LookupInternedMessage<
+      protos::pbzero::InternedData::kMappingsFieldNumber,
+      protos::pbzero::Mapping>(iid);
   if (!decoder) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     return nullptr;
@@ -141,9 +143,9 @@ StackProfileSequenceState::LookupInternedBuildId(uint64_t iid) {
   if (iid == 0) {
     return "";
   }
-  auto* decoder =
-      LookupInternedMessage<protos::pbzero::InternedData::kBuildIdsFieldNumber,
-                            protos::pbzero::InternedString>(iid);
+  auto* decoder = incremental_state_->LookupInternedMessage<
+      protos::pbzero::InternedData::kBuildIdsFieldNumber,
+      protos::pbzero::InternedString>(iid);
   if (!decoder) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     return std::nullopt;
@@ -154,7 +156,7 @@ StackProfileSequenceState::LookupInternedBuildId(uint64_t iid) {
 
 std::optional<base::StringView>
 StackProfileSequenceState::LookupInternedMappingPath(uint64_t iid) {
-  auto* decoder = LookupInternedMessage<
+  auto* decoder = incremental_state_->LookupInternedMessage<
       protos::pbzero::InternedData::kMappingPathsFieldNumber,
       protos::pbzero::InternedString>(iid);
   if (!decoder) {
@@ -171,7 +173,7 @@ std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
   if (CallsiteId* id = cached_callstacks_.Find({upid, iid}); id) {
     return *id;
   }
-  auto* decoder = LookupInternedMessage<
+  auto* decoder = incremental_state_->LookupInternedMessage<
       protos::pbzero::InternedData::kCallstacksFieldNumber,
       protos::pbzero::Callstack>(iid);
   if (!decoder) {
@@ -207,9 +209,9 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
   if (FrameId* id = cached_frames_.Find({upid, iid}); id) {
     return *id;
   }
-  auto* decoder =
-      LookupInternedMessage<protos::pbzero::InternedData::kFramesFieldNumber,
-                            protos::pbzero::Frame>(iid);
+  auto* decoder = incremental_state_->LookupInternedMessage<
+      protos::pbzero::InternedData::kFramesFieldNumber, protos::pbzero::Frame>(
+      iid);
   if (!decoder) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
     return std::nullopt;
@@ -246,7 +248,7 @@ StackProfileSequenceState::LookupInternedFunctionName(uint64_t iid) {
   if (iid == 0) {
     return "";
   }
-  auto* decoder = LookupInternedMessage<
+  auto* decoder = incremental_state_->LookupInternedMessage<
       protos::pbzero::InternedData::kFunctionNamesFieldNumber,
       protos::pbzero::InternedString>(iid);
   if (!decoder) {
