@@ -338,7 +338,7 @@ class Parsing(TestSuite):
         SELECT ts, cpu, dur, ts_end, utid, end_state, priority, upid, name, tid
         FROM sched
         JOIN thread USING(utid)
-        ORDER BY ts;
+        ORDER BY ts, sched.id;
         """,
         out=Path('systrace_html.out'))
 
@@ -759,7 +759,7 @@ class Parsing(TestSuite):
         SELECT
           freq,
           GROUP_CONCAT(cpu_id) AS cpus
-        FROM cpu_freq
+        FROM cpu_frequencies
         GROUP BY freq
         ORDER BY freq;
         """,
@@ -1395,7 +1395,7 @@ class Parsing(TestSuite):
         SELECT
           freq,
           GROUP_CONCAT(cpu_id) AS cpus
-        FROM cpu_freq
+        FROM cpu_frequencies
         WHERE machine_id is not NULL
         GROUP BY freq
         ORDER BY freq;
