@@ -121,22 +121,6 @@ class ProcessThreadTimeline {
   // subset of events will, on average, be trivally small.
   void Sort();
 
-  // OPTIONAL: minimizes the distance between the leaf nodes and the package
-  // nodes (a node with a uid value not equal to zero).
-  void Flatten();
-
-  // OPTIONAL: Removes events from the timeline that:
-  //
-  //  1. Reduces the number of events in the timeline to shrink the search
-  //  space.
-  //
-  //  2. Does not invalidate the timeline.
-  //
-  // This can only be called after calling Sort(). Calling Reduce() before
-  // Sort() has undefined behaviour. Calling Reduce() after AppendOpen() if
-  // AppendClose() (without a call to Sort() call) has undefined behaviour.
-  void Reduce(uint64_t package_uid);
-
   // Returns a snapshot that contains a process's pid and ppid, but contains the
   // first uid found in its parent-child chain. If a uid cannot be found, uid=0
   // is returned.

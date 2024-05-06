@@ -57,33 +57,6 @@ void ProcessThreadTimeline::Sort() {
   write_only_events_.clear();
 }
 
-void ProcessThreadTimeline::Flatten() {
-  // Union-find-like action to collapse the tree.
-  for (auto& event : read_only_events_) {
-    if (event.type() != Event::Type::kOpen) {
-      continue;
-    }
-
-    auto event_with_package = Search(0, event.ts(), event.pid());
-
-    if (event_with_package.has_value()) {
-      event = Event::Open(event.ts(), event.pid(), event.ppid(),
-                          event_with_package->uid());
-    }
-  }
-}
-
-void ProcessThreadTimeline::Reduce(uint64_t package_uid) {
-  auto remove_open_events = [package_uid](const Event& event) {
-    return event.uid() != package_uid && event.type() == Event::Type::kOpen;
-  };
-
-  read_only_events_.erase(
-      std::remove_if(read_only_events_.begin(), read_only_events_.end(),
-                     remove_open_events),
-      read_only_events_.end());
-}
-
 ProcessThreadTimeline::Slice ProcessThreadTimeline::Search(uint64_t ts,
                                                            int32_t pid) const {
   Slice s;
