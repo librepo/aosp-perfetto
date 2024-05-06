@@ -710,3 +710,36 @@ class TablesSched(TestSuite):
         "count(*)"
         0
         """))
+
+  def test_sched_cpu_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_switch_original.pb'),
+        query="""
+        SELECT * from cpu
+        """,
+        out=Csv("""
+        "ucpu","id","type","cluster_id","processor","machine_id"
+        0,2,"cpu",0,"[NULL]","[NULL]"
+        1,4,"cpu",0,"[NULL]","[NULL]"
+        2,1,"cpu",0,"[NULL]","[NULL]"
+        3,0,"cpu",0,"[NULL]","[NULL]"
+        4,3,"cpu",0,"[NULL]","[NULL]"
+        5,7,"cpu",0,"[NULL]","[NULL]"
+        """))
+
+  def test_sched_cpu_id_machine_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_switch_original.pb'),
+        trace_modifier=TraceInjector(['ftrace_events'], {'machine_id': 1001}),
+        query="""
+        SELECT * from cpu
+        """,
+        out=Csv("""
+        "ucpu","id","type","cluster_id","processor","machine_id"
+        0,2,"cpu",0,"[NULL]",1
+        1,4,"cpu",0,"[NULL]",1
+        2,1,"cpu",0,"[NULL]",1
+        3,0,"cpu",0,"[NULL]",1
+        4,3,"cpu",0,"[NULL]",1
+        5,7,"cpu",0,"[NULL]",1
+        """))
