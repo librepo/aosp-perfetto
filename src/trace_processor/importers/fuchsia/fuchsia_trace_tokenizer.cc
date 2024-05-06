@@ -22,6 +22,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/trace_processor/trace_blob.h"
+#include "src/trace_processor/importers/common/cpu_tracker.h"
 #include "src/trace_processor/importers/common/process_tracker.h"
 #include "src/trace_processor/importers/common/slice_tracker.h"
 #include "src/trace_processor/importers/fuchsia/fuchsia_record.h"
@@ -287,10 +288,11 @@ void FuchsiaTraceTokenizer::SwitchTo(Thread* thread,
     thread->last_state_row.reset();
   }
 
+  auto ucpu = context_->cpu_tracker->GetOrCreateCpu(cpu);
   // Open a new slice record for this thread.
   tables::SchedSliceTable::Row slice_row;
   slice_row.ts = ts;
-  slice_row.cpu = cpu;
+  slice_row.ucpu = ucpu;
   slice_row.dur = -1;
   slice_row.utid = utid;
   slice_row.priority = weight;
