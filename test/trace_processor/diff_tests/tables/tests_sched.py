@@ -682,7 +682,9 @@ class TablesSched(TestSuite):
         trace=DataPath('android_sched_and_ps.pb'),
         trace_modifier=TraceInjector(['ftrace_events'], {'machine_id': 1001}),
         query="""
-        SELECT ts, cpu, machine_id FROM sched WHERE ts >= 81473797418963 LIMIT 10;
+        SELECT ts, cpu, machine_id
+        FROM sched LEFT JOIN cpu on sched.cpu_id = cpu.id
+        WHERE ts >= 81473797418963 LIMIT 10;
         """,
         out=Csv("""
         "ts","cpu","machine_id"
@@ -709,4 +711,37 @@ class TablesSched(TestSuite):
         out=Csv("""
         "count(*)"
         0
+        """))
+
+  def test_sched_cpu_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_switch_original.pb'),
+        query="""
+        SELECT * from cpu
+        """,
+        out=Csv("""
+        "id","type","cpu_id","cluster_id","processor","machine_id"
+        0,"cpu",2,0,"[NULL]","[NULL]"
+        1,"cpu",4,0,"[NULL]","[NULL]"
+        2,"cpu",1,0,"[NULL]","[NULL]"
+        3,"cpu",0,0,"[NULL]","[NULL]"
+        4,"cpu",3,0,"[NULL]","[NULL]"
+        5,"cpu",7,0,"[NULL]","[NULL]"
+        """))
+
+  def test_sched_cpu_id_machine_id(self):
+    return DiffTestBlueprint(
+        trace=DataPath('sched_switch_original.pb'),
+        trace_modifier=TraceInjector(['ftrace_events'], {'machine_id': 1001}),
+        query="""
+        SELECT * from cpu
+        """,
+        out=Csv("""
+        "id","type","cpu_id","cluster_id","processor","machine_id"
+        0,"cpu",2,0,"[NULL]",1
+        1,"cpu",4,0,"[NULL]",1
+        2,"cpu",1,0,"[NULL]",1
+        3,"cpu",0,0,"[NULL]",1
+        4,"cpu",3,0,"[NULL]",1
+        5,"cpu",7,0,"[NULL]",1
         """))

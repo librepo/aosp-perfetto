@@ -27,7 +27,7 @@ from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.public import TableDoc
 from python.generators.trace_processor_table.public import WrappingSqlView
 
-from src.trace_processor.tables.metadata_tables import MACHINE_TABLE
+from src.trace_processor.tables.metadata_tables import MACHINE_TABLE, CPU_TABLE
 
 SCHED_SLICE_TABLE = Table(
     python_module=__file__,
@@ -40,7 +40,7 @@ SCHED_SLICE_TABLE = Table(
         C('utid', CppUint32()),
         C('end_state', CppString()),
         C('priority', CppInt32()),
-        C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
+        C('cpu_id', CppTableId(CPU_TABLE)),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -74,10 +74,9 @@ SCHED_SLICE_TABLE = Table(
                 ''',
             'priority':
                 '''The kernel priority that the thread ran at.''',
-            'machine_id':
+            'cpu_id':
                 '''
-                  Machine identifier, non-null for scheduling slices on a remote
-                  machine.
+                  The unique CPU identifier.
                 ''',
         }))
 
