@@ -27,20 +27,19 @@ from python.generators.trace_processor_table.public import Table
 from python.generators.trace_processor_table.public import TableDoc
 from python.generators.trace_processor_table.public import WrappingSqlView
 
-from src.trace_processor.tables.metadata_tables import MACHINE_TABLE
+from src.trace_processor.tables.metadata_tables import MACHINE_TABLE, CPU_TABLE
 
 SCHED_SLICE_TABLE = Table(
     python_module=__file__,
     class_name='SchedSliceTable',
-    sql_name='sched_slice',
+    sql_name='__intrinsic_sched_slice',
     columns=[
         C('ts', CppInt64(), flags=ColumnFlag.SORTED),
         C('dur', CppInt64()),
-        C('cpu', CppUint32()),
         C('utid', CppUint32()),
         C('end_state', CppString()),
         C('priority', CppInt32()),
-        C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
+        C('ucpu', CppTableId(CPU_TABLE)),
     ],
     tabledoc=TableDoc(
         doc='''
@@ -58,9 +57,7 @@ SCHED_SLICE_TABLE = Table(
             'dur':
                 '''The duration of the slice (in nanoseconds).''',
             'utid':
-                '''The thread's unique id in the trace..''',
-            'cpu':
-                '''The CPU that the slice executed on.''',
+                '''The thread's unique id in the trace.''',
             'end_state':
                 '''
                   A string representing the scheduling state of the kernel
@@ -74,10 +71,9 @@ SCHED_SLICE_TABLE = Table(
                 ''',
             'priority':
                 '''The kernel priority that the thread ran at.''',
-            'machine_id':
+            'ucpu':
                 '''
-                  Machine identifier, non-null for scheduling slices on a remote
-                  machine.
+                  The unique CPU identifier that the slice executed on.
                 ''',
         }))
 
