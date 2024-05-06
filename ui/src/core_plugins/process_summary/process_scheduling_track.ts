@@ -86,7 +86,7 @@ export class ProcessSchedulingTrack implements Track {
               dur
             ) as dur,
             cpu as depth
-          from experimental_sched_upid
+          from experimental_sched_upid left join cpu using (ucpu)
           where
             utid != 0 and
             upid = ${this.config.upid}
