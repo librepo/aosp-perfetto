@@ -362,6 +362,7 @@ CPU_TABLE = Table(
     class_name='CpuTable',
     sql_name='cpu',
     columns=[
+        C('cpu_id', CppUint32()),
         C('cluster_id', CppUint32()),
         C('processor', CppString()),
         C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
@@ -372,6 +373,8 @@ CPU_TABLE = Table(
         ''',
         group='Misc',
         columns={
+            'cpu_id':
+                '''the CPU index''',
             'cluster_id':
                 '''the cluster id is shared by CPUs in
 the same cluster''',
@@ -390,18 +393,11 @@ CPU_FREQ_TABLE = Table(
     columns=[
         C('cpu_id', CppTableId(CPU_TABLE)),
         C('freq', CppUint32()),
-        C('machine_id', CppOptional(CppTableId(MACHINE_TABLE))),
     ],
     tabledoc=TableDoc(
-        doc='''''',
-        group='Misc',
-        columns={
+        doc='''''', group='Misc', columns={
             'cpu_id': '''''',
             'freq': '''''',
-            'machine_id':
-                '''
-                  Machine identifier, non-null for CPUs on a remote machine.
-                ''',
         }))
 
 CLOCK_SNAPSHOT_TABLE = Table(

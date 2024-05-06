@@ -1394,8 +1394,9 @@ class Parsing(TestSuite):
         query="""
         SELECT
           freq,
-          GROUP_CONCAT(cpu_id) AS cpus
+          GROUP_CONCAT(cpu_freq.cpu_id) AS cpus
         FROM cpu_freq
+        LEFT JOIN cpu ON cpu_freq.cpu_id = cpu.id
         WHERE machine_id is not NULL
         GROUP BY freq
         ORDER BY freq;
