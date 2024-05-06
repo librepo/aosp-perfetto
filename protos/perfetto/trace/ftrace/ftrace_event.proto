@@ -90,7 +90,7 @@ import "protos/perfetto/trace/ftrace/generic.proto";
 
 package perfetto.protos;
 
-message FtraceEvent {
+  message FtraceEvent {
   // Timestamp in nanoseconds using .../tracing/trace_clock.
   optional uint64 timestamp = 1;
 

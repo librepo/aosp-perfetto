@@ -65,6 +65,9 @@ class FtraceTokenizer {
   void TokenizeFtraceGpuWorkPeriod(uint32_t cpu,
                                    TraceBlobView event,
                                    PacketSequenceState* state);
+  void TokenizeFtraceThermalExynosAcpmBulk(uint32_t cpu,
+                                   TraceBlobView event,
+                                   PacketSequenceState* state);
 
   void DlogWithLimit(const base::Status& status) {
     static std::atomic<uint32_t> dlog_count(0);
