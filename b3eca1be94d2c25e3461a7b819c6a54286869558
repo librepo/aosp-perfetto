@@ -50,6 +50,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c7a63a59_155d2406",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-06T12:46:47Z",
+      "side": 1,
+      "message": "Can you not do std::optional and then value_or? I can imagine in the future doing optimizations based on whether or not limit/offset are present.\n\nOr TBH you can wrap both limit/offset into a struct and put *that* into an optional because you either care that either are present or not.",
+      "parentUuid": "964b6658_25e6ceb6",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97543721_827f19c4",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 5
@@ -132,6 +156,30 @@
       "side": 1,
       "message": "No. It is saved as 0 or 1 based on whether we have to apply limit/offset. As they are constraints, we don\u0027t have access to the limit/offset values now, we are only getting them later, when we actually read the idxstr.",
       "parentUuid": "0f65ffe3_64195e63",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 214,
+        "endChar": 46
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6340e6ab_e711cd42",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-06T12:46:47Z",
+      "side": 1,
+      "message": "Then I would say you should not be checking \u003d\u003d 1, you should be returning bool (and add a comment saying how `ReadLetterAndInt` works).",
+      "parentUuid": "925e1854_2031b258",
       "range": {
         "startLine": 213,
         "startChar": 11,
