@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0712f2a7_e63e9ee8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-06T07:52:03Z",
+      "side": 1,
+      "message": "Please measure the impact of this change on loading the trace with a suspend/resume ftrace events.",
+      "revId": "014a50aa20a4d4d0d520822e9253d19ebde9bd11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
