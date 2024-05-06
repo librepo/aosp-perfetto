@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "041d07c2_4a062bc1",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-06T12:33:11Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be std::optional too?",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97543721_827f19c4",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-06T12:33:11Z",
+      "side": 1,
+      "message": "nit: leave a todo to support things other than limit 1?",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f65ffe3_64195e63",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-06T12:33:11Z",
+      "side": 1,
+      "message": "Does this not mean that you only support offset 1?",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 214,
+        "endChar": 46
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
