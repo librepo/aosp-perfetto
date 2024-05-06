@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "964b6658_25e6ceb6",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-06T12:40:02Z",
+      "side": 1,
+      "message": "No, it\u0027s cheaper to just add zero to RowMap selector.",
+      "parentUuid": "041d07c2_4a062bc1",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "97543721_827f19c4",
         "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
         "patchSetId": 5
@@ -37,6 +61,30 @@
       "writtenOn": "2024-05-06T12:33:11Z",
       "side": 1,
       "message": "nit: leave a todo to support things other than limit 1?",
+      "range": {
+        "startLine": 202,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ce67d37_96ca01a3",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-06T12:40:02Z",
+      "side": 1,
+      "message": "We support things other than limit 1.",
+      "parentUuid": "97543721_827f19c4",
       "range": {
         "startLine": 202,
         "startChar": 0,
@@ -60,6 +108,30 @@
       "writtenOn": "2024-05-06T12:33:11Z",
       "side": 1,
       "message": "Does this not mean that you only support offset 1?",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 214,
+        "endChar": 46
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "925e1854_2031b258",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-06T12:40:02Z",
+      "side": 1,
+      "message": "No. It is saved as 0 or 1 based on whether we have to apply limit/offset. As they are constraints, we don\u0027t have access to the limit/offset values now, we are only getting them later, when we actually read the idxstr.",
+      "parentUuid": "0f65ffe3_64195e63",
       "range": {
         "startLine": 213,
         "startChar": 11,
