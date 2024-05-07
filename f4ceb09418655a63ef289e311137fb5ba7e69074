@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e74279d6_6720821b",
+        "filename": "src/trace_processor/importers/common/cpu_tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T09:48:04Z",
+      "side": 1,
+      "message": "You definitely don\u0027t need a hashmap here, this can just be a vector.",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 69
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad3cf484_b264dc4f",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T09:48:04Z",
+      "side": 1,
+      "message": "Please call this __intrinsic_cpu and add a new view wrapping this in stdlib/prelude/tables_views.sql and also expose the cpu::id column as cpu::ucpu for easy joins.",
+      "range": {
+        "startLine": 363,
+        "startChar": 14,
+        "endLine": 363,
+        "endChar": 17
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "256d793f_7c2dd201",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T09:48:04Z",
+      "side": 1,
+      "message": "What does CPU index mean in this context? This is quite confusing comment as it\u0027s not clear to me if this is the number on device or in trace processor.\n\nIf the former, I would not use the term \"id\" as in most cases in tp that corresponds to the trace processor id. I\u0027d just call this \"cpu\" in that case.",
+      "range": {
+        "startLine": 377,
+        "startChar": 19,
+        "endLine": 377,
+        "endChar": 33
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5d7c7f1_19a8b0c5",
+        "filename": "src/trace_processor/tables/sched_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T09:48:04Z",
+      "side": 1,
+      "message": "Please change this to __intrinisic_sched_slice and add a new view wrapping this in stdlib/prelude/tables_views.sql.",
+      "range": {
+        "startLine": 35,
+        "startChar": 14,
+        "endLine": 35,
+        "endChar": 25
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c68831_807b90f8",
+        "filename": "src/trace_processor/tables/sched_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T09:48:04Z",
+      "side": 1,
+      "message": "Please call this ucpu and remove the cpu column.",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
