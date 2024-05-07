@@ -33,6 +33,24 @@
       "message": "There are a few issues with this, let\u0027s discuss internally.",
       "revId": "5abc340b5e1e73d7ac062a004a7b76db76fdf325",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b445caa9_4b31c947",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-07T16:36:59Z",
+      "side": 1,
+      "message": "I implemented filtering on WriteTrackDescriptor, and used StaticString for CounterTrack (I don\u0027t think we need to support DynamicString if no callsite uses it?)",
+      "parentUuid": "851e1181_b96c32b8",
+      "revId": "5abc340b5e1e73d7ac062a004a7b76db76fdf325",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
