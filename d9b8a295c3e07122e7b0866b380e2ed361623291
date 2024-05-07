@@ -175,6 +175,30 @@
       },
       "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed5ecca5_f66bae5e",
+        "filename": "src/trace_processor/importers/proto/incremental_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-07T23:32:16Z",
+      "side": 1,
+      "message": "I just realized that this does not play well with the CustomState, as this would require those classes to provide a constructor that copies state from a previous instances + changes the parent IncrementalState. I guess that if we support copying IncrementalState instances we should support this too.",
+      "parentUuid": "85aa1b4c_da026349",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
