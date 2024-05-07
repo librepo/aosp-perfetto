@@ -94,6 +94,30 @@
       },
       "revId": "0c8f8d6d9d206f627299f274e3554223f88303c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7128a363_5bec4d98",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T14:22:39Z",
+      "side": 1,
+      "message": "Reverting SGTM: I\u0027m not a fan of the PidTid struct being used in this part of the API but not elsewhere.",
+      "parentUuid": "d54820d3_eeda6800",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "0c8f8d6d9d206f627299f274e3554223f88303c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
