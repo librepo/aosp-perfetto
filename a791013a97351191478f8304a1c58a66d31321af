@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cafaa4ae_995df1a0",
+        "filename": "ui/src/common/track_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-07T08:45:09Z",
+      "side": 1,
+      "message": "FYI we have functions for this\n\n```suggestion\n      const startQ \u003d BigintMath.quantFloor(start, resolution);\n      const endQ \u003d BigintMath.quantCeil(end, resolution);\n```",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "a791013a97351191478f8304a1c58a66d31321af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
