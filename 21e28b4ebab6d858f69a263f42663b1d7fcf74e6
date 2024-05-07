@@ -16,6 +16,29 @@
       "message": "As discussed removed the dependent cls.",
       "revId": "21e28b4ebab6d858f69a263f42663b1d7fcf74e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e6464e3_070d6daf",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T21:16:56Z",
+      "side": 1,
+      "message": "Can we keep this at the bottom of the header? This seems like quite a perf sensitive function.",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "21e28b4ebab6d858f69a263f42663b1d7fcf74e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
