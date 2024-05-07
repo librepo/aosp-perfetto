@@ -22,6 +22,30 @@
       },
       "revId": "a791013a97351191478f8304a1c58a66d31321af",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8df148_133abf95",
+        "filename": "ui/src/common/track_helper.ts",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T09:52:29Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "cafaa4ae_995df1a0",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 78
+      },
+      "revId": "a791013a97351191478f8304a1c58a66d31321af",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
