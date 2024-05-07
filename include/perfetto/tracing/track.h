@@ -25,6 +25,7 @@
 #include "perfetto/tracing/internal/fnv1a.h"
 #include "perfetto/tracing/internal/tracing_muxer.h"
 #include "perfetto/tracing/platform.h"
+#include "perfetto/tracing/string_helpers.h"
 #include "protos/perfetto/trace/trace_packet.pbzero.h"
 #include "protos/perfetto/trace/track_event/counter_descriptor.gen.h"
 #include "protos/perfetto/trace/track_event/counter_descriptor.pbzero.h"
@@ -205,40 +206,40 @@ class PERFETTO_EXPORT_COMPONENT CounterTrack : public Track {
       perfetto::protos::gen::CounterDescriptor::BuiltinCounterType;
 
   // |name| must outlive this object.
-  constexpr explicit CounterTrack(const char* name,
+  constexpr explicit CounterTrack(StaticString name,
                                   Track parent = MakeProcessTrack())
-      : Track(internal::Fnv1a(name) ^ kCounterMagic, parent),
+      : Track(internal::Fnv1a(name.value) ^ kCounterMagic, parent),
         name_(name),
         category_(nullptr) {}
 
   // |unit_name| is a free-form description of the unit used by this counter. It
   // must outlive this object.
-  constexpr CounterTrack(const char* name,
+  constexpr CounterTrack(StaticString name,
                          const char* unit_name,
                          Track parent = MakeProcessTrack())
-      : Track(internal::Fnv1a(name) ^ kCounterMagic, parent),
+      : Track(internal::Fnv1a(name.value) ^ kCounterMagic, parent),
         name_(name),
         category_(nullptr),
         unit_name_(unit_name) {}
 
-  constexpr CounterTrack(const char* name,
+  constexpr CounterTrack(StaticString name,
                          Unit unit,
                          Track parent = MakeProcessTrack())
-      : Track(internal::Fnv1a(name) ^ kCounterMagic, parent),
+      : Track(internal::Fnv1a(name.value) ^ kCounterMagic, parent),
         name_(name),
         category_(nullptr),
         unit_(unit) {}
 
-  static constexpr CounterTrack Global(const char* name,
+  static constexpr CounterTrack Global(StaticString name,
                                        const char* unit_name) {
     return CounterTrack(name, unit_name, Track());
   }
 
-  static constexpr CounterTrack Global(const char* name, Unit unit) {
+  static constexpr CounterTrack Global(StaticString name, Unit unit) {
     return CounterTrack(name, unit, Track());
   }
 
-  static constexpr CounterTrack Global(const char* name) {
+  static constexpr CounterTrack Global(StaticString name) {
     return Global(name, nullptr);
   }
 
@@ -280,7 +281,7 @@ class PERFETTO_EXPORT_COMPONENT CounterTrack : public Track {
  private:
   constexpr CounterTrack(uint64_t uuid_,
                          uint64_t parent_uuid_,
-                         const char* name,
+                         StaticString name,
                          const char* category,
                          Unit unit,
                          const char* unit_name,
@@ -296,7 +297,7 @@ class PERFETTO_EXPORT_COMPONENT CounterTrack : public Track {
         is_incremental_(is_incremental),
         type_(type) {}
 
-  const char* const name_;
+  StaticString name_;
   const char* const category_;
   Unit unit_ = perfetto::protos::pbzero::CounterDescriptor::UNIT_UNSPECIFIED;
   const char* const unit_name_ = nullptr;
@@ -353,6 +354,7 @@ class PERFETTO_EXPORT_COMPONENT TrackRegistry {
   template <typename TrackType>
   void SerializeTrack(
       const TrackType& track,
+      bool filter_dynamic_event_names,
       protozero::MessageHandle<protos::pbzero::TracePacket> packet) {
     // If the track has extra metadata (recorded with UpdateTrack), it will be
     // found in the registry. To minimize the time the lock is held, make a copy
@@ -366,8 +368,10 @@ class PERFETTO_EXPORT_COMPONENT TrackRegistry {
         PERFETTO_DCHECK(!desc_copy.empty());
       }
     }
+
     if (!desc_copy.empty()) {
-      WriteTrackDescriptor(std::move(desc_copy), std::move(packet));
+      WriteTrackDescriptor(std::move(desc_copy), filter_dynamic_event_names,
+                           std::move(packet));
     } else {
       // Otherwise we just write the basic descriptor for this type of track
       // (e.g., just uuid, no name).
@@ -377,6 +381,7 @@ class PERFETTO_EXPORT_COMPONENT TrackRegistry {
 
   static void WriteTrackDescriptor(
       const SerializedTrackDescriptor& desc,
+      bool filter_dynamic_event_names,
       protozero::MessageHandle<protos::pbzero::TracePacket> packet);
 
  private:

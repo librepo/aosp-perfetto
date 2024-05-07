@@ -32,6 +32,9 @@
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 
 namespace perfetto {
+namespace {
+static constexpr const char kFilteredTrackName[] = "FILTERED";
+}
 
 // static
 uint64_t Track::process_uuid;
@@ -111,7 +114,7 @@ void ThreadTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
 
 protos::gen::TrackDescriptor CounterTrack::Serialize() const {
   auto desc = Track::Serialize();
-  desc.set_name(name_);
+  desc.set_name(name_.value);
   auto* counter = desc.mutable_counter();
   if (category_)
     counter->add_categories(category_);
@@ -231,10 +234,21 @@ void TrackRegistry::EraseTrack(Track track) {
 
 // static
 void TrackRegistry::WriteTrackDescriptor(
-    const SerializedTrackDescriptor& desc,
+    const SerializedTrackDescriptor& serialized_desc,
+    bool filter_dynamic_event_names,
     protozero::MessageHandle<protos::pbzero::TracePacket> packet) {
-  packet->AppendString(
-      perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber, desc);
+  protos::gen::TrackDescriptor desc;
+  if (filter_dynamic_event_names && desc.ParseFromString(serialized_desc) &&
+      desc.has_name()) {
+    desc.set_name(kFilteredTrackName);
+    packet->AppendString(
+        perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber,
+        desc.SerializeAsString());
+  } else {
+    packet->AppendString(
+        perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber,
+        serialized_desc);
+  }
 }
 
 }  // namespace internal
