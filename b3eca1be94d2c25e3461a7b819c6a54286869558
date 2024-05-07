@@ -72,6 +72,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98c227fc_4434002a",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-07T12:43:25Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s a good idea. Having LIMIT as an optional makes sense, but offset is a noop if 0 (we don\u0027t have to handle anything special for it) and can only be set if LIMIT is set, so there is no reason for wrapping it in std::optional, as we don\u0027t need to check if any of those are set, only if LIMIT is set.",
+      "parentUuid": "c7a63a59_155d2406",
+      "range": {
+        "startLine": 123,
+        "startChar": 18,
+        "endLine": 124,
+        "endChar": 22
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97543721_827f19c4",
@@ -180,6 +204,30 @@
       "side": 1,
       "message": "Then I would say you should not be checking \u003d\u003d 1, you should be returning bool (and add a comment saying how `ReadLetterAndInt` works).",
       "parentUuid": "925e1854_2031b258",
+      "range": {
+        "startLine": 213,
+        "startChar": 11,
+        "endLine": 214,
+        "endChar": 46
+      },
+      "revId": "b3eca1be94d2c25e3461a7b819c6a54286869558",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f538ec89_c49df6f4",
+        "filename": "src/trace_processor/sqlite/db_sqlite_table.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-07T12:43:25Z",
+      "side": 1,
+      "message": "I don\u0027t really understand, sorry. What would be a better way to write those values to idx_str?",
+      "parentUuid": "6340e6ab_e711cd42",
       "range": {
         "startLine": 213,
         "startChar": 11,
