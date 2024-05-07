@@ -26,6 +26,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58677639_c8b9c89e",
+        "filename": "src/trace_processor/tables/metadata_tables.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-07T23:11:19Z",
+      "side": 1,
+      "message": "We should also remove this while we\u0027re here.",
+      "range": {
+        "startLine": 204,
+        "startChar": 39,
+        "endLine": 205,
+        "endChar": 64
+      },
+      "revId": "f4ceb09418655a63ef289e311137fb5ba7e69074",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad3cf484_b264dc4f",
         "filename": "src/trace_processor/tables/metadata_tables.py",
         "patchSetId": 2
