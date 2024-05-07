@@ -16,6 +16,52 @@
       "message": "PTAL thanks!",
       "revId": "6d55ffd41149a665e3137842df1cb750f63dee4f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6574a70_903ee1f9",
+        "filename": "ui/src/tracks/ftrace/ftrace_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-07T15:48:26Z",
+      "side": 1,
+      "message": "Seeing an object being used after it\u0027s dispose function has been called makes me slightly uncomfortable.\n\nIn this case it\u0027s fine, but maybe we could add an `invalidate()` function to `TrackHelper` and use that instead?",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "6d55ffd41149a665e3137842df1cb750f63dee4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716e086a_342aed0e",
+        "filename": "ui/src/tracks/ftrace/ftrace_track.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-07T15:48:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure this works. You need to poll `monitor.ifStateChanged()`.\n\nYou could probably just move this block to onUpdate before `await this.fetcher.requestDataForCurrentTime();`.\n\nAlso I don\u0027t think the `raf.scheduleFullRedraw();` is required.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "6d55ffd41149a665e3137842df1cb750f63dee4f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
