@@ -70,6 +70,30 @@
       },
       "revId": "0c8f8d6d9d206f627299f274e3554223f88303c3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d54820d3_eeda6800",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-07T14:20:56Z",
+      "side": 1,
+      "message": "Sorry, coming back to your first comment. I counted 5 calls to this method and in 4 of them we need both. So it is actually the other way around, most of the time we need both.\n\nThe main reason behind this change was that I initially thought that it would help me passing the state around in generations (which did not turn out to be the case) As nice side effect it made it less easy to get the pid and tid mixed (which happened to me multiple times, but that is just me 😞) + you no longer need to make 3 function calls to get all the data (pid_and_tid_valid(), pid(), tid()) (which I kind of like because I hate typing and boilerplate code in the middle of my business logic, but this is a very personal thing 😊)\n\nGiven how often we actually need both at the same time I am not so sure I like the \nstd::optional\u003cuint32_t\u003e pid() const;\nstd::optional\u003cuint32_t\u003e tid() const;\napproach more that what we had before. That API implies that you could have a pid but no tid or the other way around, which now makes the checks at the call sites more complicated.\n\nSo unless you have changed your mind about PidTid I think I\u0027ll just revert these two patches.\n\nLMKWYT",
+      "parentUuid": "98390799_2472e9f1",
+      "range": {
+        "startLine": 87,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 0
+      },
+      "revId": "0c8f8d6d9d206f627299f274e3554223f88303c3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
