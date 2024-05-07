@@ -22,6 +22,30 @@
       },
       "revId": "d943da40ee36009215379d08288339b07abc2d74",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81dffe86_9070545c",
+        "filename": "src/trace_processor/db/column/types.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-07T13:18:05Z",
+      "side": 1,
+      "message": "As discussed, you can\u0027t",
+      "parentUuid": "91ddc9ca_68a7f667",
+      "range": {
+        "startLine": 123,
+        "startChar": 19,
+        "endLine": 123,
+        "endChar": 59
+      },
+      "revId": "d943da40ee36009215379d08288339b07abc2d74",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
