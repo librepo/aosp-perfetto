@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a53dd3de_759b8991",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-05-07T16:59:17Z",
+      "side": 1,
+      "message": "This of course now effectively forbids dynamic strings entirely. I\u0027m not sure if SDK users would complain about this, i.e. do we need a DynamicString() version here?",
+      "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af7ea67b_c9d86736",
         "filename": "src/tracing/track.cc",
         "patchSetId": 3
