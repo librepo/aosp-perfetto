@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5589459_de2aa743",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-07T17:25:18Z",
+      "side": 1,
+      "message": "Considering event names should always be static (ValidateEventNameType) it makes sense to me to only allow static track name?",
+      "parentUuid": "a53dd3de_759b8991",
+      "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af7ea67b_c9d86736",
         "filename": "src/tracing/track.cc",
         "patchSetId": 3
@@ -48,6 +66,24 @@
       "writtenOn": "2024-05-07T16:56:49Z",
       "side": 1,
       "message": "@ddiproietto@google.com WDYT about this, should we instead keep the un-serialized gen objects for the track descriptors in the registry?",
+      "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "108d5589_f401bfa2",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-07T17:25:18Z",
+      "side": 1,
+      "message": "I tried keeping gen object as-is, but I\u0027d have to remove UpdateTrack() function which uses pbzero (I haven\u0027t seen any call to it)",
+      "parentUuid": "af7ea67b_c9d86736",
       "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
