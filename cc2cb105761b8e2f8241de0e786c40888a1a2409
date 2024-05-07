@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbea21a0_93bb8c66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-07T09:38:40Z",
+      "side": 1,
+      "message": "The way we typically recommend dealing with this situation is to create a child instant event at the correct time and connect the flow from that instead.\n\nSee: https://github.com/google/perfetto/issues/427\n\nExample: https://screenshot.googleplex.com/MpeFgVnYCxNEP5U.png\n\nI don\u0027t know enough about your use case to know if this is possible or not - happy to be educated here.\n\nAs @altimin already mentioned, flows represent an `A causes B` relationship so logically it must be possible for the causing event to finish before the caused event begins, even if the causing event is a just a dummy event. The problem arises when this causing event is hidden within a longer parent event that carries on after the caused event has already started.\n\nThe solution in this CL could be confusing because now there are two places the arrow may attach to: the front and end of the slice. To the uninitiated, this could indicate two different states, whereas really it\u0027s just a different way of rendering the same state.\n\nI realise I might be nitpicking, but I hope you can see my point that it may not actually be a clear incremental improvement for everyone.\n\nFor reference, I rustled up some concepts for different ways of rendering this a while back [here](https://github.com/google/perfetto/issues/590#issuecomment-1727396679) but I never got round to doing much about it.\n\nI\u0027d be happy to +2 if you put it behind a flag. Even if it\u0027s default enabled. Given the caveat that we might turn it off before it hits stable.\n\nSee an example flag [here](https://source.corp.google.com/h/googleplex-android/platform/superproject/+/master:external/perfetto/ui/src/frontend/viewer_page.ts;l\u003d40).",
+      "parentUuid": "ff11543c_0b3b3421",
+      "revId": "cc2cb105761b8e2f8241de0e786c40888a1a2409",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4993ee78_8d2f84c9",
         "filename": "ui/src/frontend/flow_events_renderer.ts",
         "patchSetId": 3
