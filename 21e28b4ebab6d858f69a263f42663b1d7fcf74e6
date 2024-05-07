@@ -39,6 +39,30 @@
       },
       "revId": "21e28b4ebab6d858f69a263f42663b1d7fcf74e6",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e19ee0fe_d99d751e",
+        "filename": "src/trace_processor/importers/proto/packet_sequence_state_generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-07T23:02:29Z",
+      "side": 1,
+      "message": "Not really, packet_sequence_state.h already has inline calls to this class, so we would get a cyclic import. All this is removed in the followup cl where I break this cycle by splitting PacketSequenceState into IncrementalState and PacketSequenceBuilder and I inline all these calls.\n\nHappy to delay submitting this cl until that one is approved too, so I can submit both almost together. WDYT?",
+      "parentUuid": "0e6464e3_070d6daf",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 52,
+        "endChar": 1
+      },
+      "revId": "21e28b4ebab6d858f69a263f42663b1d7fcf74e6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
