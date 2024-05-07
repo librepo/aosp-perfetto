@@ -30,13 +30,13 @@ namespace perfetto {
 namespace trace_processor {
 
 class TraceProcessorContext;
+class IncrementalState;
 class V8Tracker;
 
 // Helper class to deal with V8 related interned data.
-class V8SequenceState final
-    : public PacketSequenceStateGeneration::InternedDataTracker {
+class V8SequenceState final : public Destructible {
  public:
-  explicit V8SequenceState(TraceProcessorContext* context);
+  explicit V8SequenceState(const IncrementalState* incremental_state);
 
   ~V8SequenceState() override;
 
@@ -54,7 +54,7 @@ class V8SequenceState final
       tables::V8IsolateTable::Id isolate_id);
   std::optional<StringId> GetOrInsertJsFunctionName(uint64_t iid);
 
-  TraceProcessorContext* const context_;
+  const IncrementalState& incremental_state_;
   V8Tracker* const v8_tracker_;
 
   using InterningId = uint64_t;
