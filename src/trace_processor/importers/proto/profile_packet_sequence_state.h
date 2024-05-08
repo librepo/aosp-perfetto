@@ -24,7 +24,6 @@
 #include "perfetto/ext/base/hash.h"
 #include "perfetto/ext/base/string_view.h"
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
-#include "src/trace_processor/importers/proto/stack_profile_sequence_state.h"
 #include "src/trace_processor/storage/trace_storage.h"
 
 namespace perfetto {
@@ -71,8 +70,14 @@ class ProfilePacketSequenceState final
     uint64_t free_count = 0;
   };
 
-  explicit ProfilePacketSequenceState(TraceProcessorContext* context);
-  virtual ~ProfilePacketSequenceState() override;
+  explicit ProfilePacketSequenceState(
+      PacketSequenceStateGeneration* generation);
+  ProfilePacketSequenceState(const ProfilePacketSequenceState& other) = default;
+
+  ~ProfilePacketSequenceState() override;
+
+  std::unique_ptr<CustomState> CopyForNewTracePacketDefaults(
+      PacketSequenceStateGeneration* next_state) override;
 
   // Profile packets keep track of a index to detect packet loss. Call this
   // method to update this index with the latest seen value.
@@ -125,6 +130,7 @@ class ProfilePacketSequenceState final
   std::optional<CallsiteId> FindOrInsertCallstack(UniquePid upid, uint64_t iid);
 
   TraceProcessorContext* const context_;
+  PacketSequenceStateGeneration* generation_;
 
   base::FlatHashMap<SourceStringId, std::string> strings_;
   base::FlatHashMap<SourceMappingId, VirtualMemoryMapping*> mappings_;

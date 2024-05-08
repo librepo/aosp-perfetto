@@ -36,11 +36,13 @@ class VirtualMemoryMapping;
 class StackProfileSequenceState final
     : public PacketSequenceStateGeneration::CustomState {
  public:
-  explicit StackProfileSequenceState(TraceProcessorContext* context);
+  explicit StackProfileSequenceState(PacketSequenceStateGeneration* generation);
+  StackProfileSequenceState(const StackProfileSequenceState&) = default;
 
-  StackProfileSequenceState(const StackProfileSequenceState&);
+  ~StackProfileSequenceState() override;
 
-  virtual ~StackProfileSequenceState() override;
+  std::unique_ptr<CustomState> CopyForNewTracePacketDefaults(
+      PacketSequenceStateGeneration* next_state) override;
 
   // Returns `nullptr`if non could be found.
   VirtualMemoryMapping* FindOrInsertMapping(uint64_t iid);
@@ -57,6 +59,7 @@ class StackProfileSequenceState final
   std::optional<FrameId> FindOrInsertFrame(UniquePid upid, uint64_t iid);
 
   TraceProcessorContext* const context_;
+  PacketSequenceStateGeneration* generation_;
 
   struct OptionalUniquePidAndIid {
     std::optional<UniquePid> upid;

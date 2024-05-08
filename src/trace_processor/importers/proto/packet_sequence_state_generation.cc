@@ -16,6 +16,7 @@
 
 #include "src/trace_processor/importers/proto/packet_sequence_state_generation.h"
 #include <cstddef>
+#include <tuple>
 
 #include "src/trace_processor/importers/proto/track_event_sequence_state.h"
 #include "src/trace_processor/storage/stats.h"
@@ -38,18 +39,22 @@ PacketSequenceStateGeneration::PacketSequenceStateGeneration(
     TraceProcessorContext* context,
     InternedFieldMap interned_data,
     TrackEventSequenceState track_event_sequence_state,
-    CustomStateArray custom_state,
+    const CustomStateArray& src_custom_state,
     TraceBlobView trace_packet_defaults,
     bool is_incremental_state_valid)
     : context_(context),
       interned_data_(std::move(interned_data)),
       track_event_sequence_state_(std::move(track_event_sequence_state)),
-      custom_state_(std::move(custom_state)),
+      custom_state_(),
       trace_packet_defaults_(std::move(trace_packet_defaults)),
       is_incremental_state_valid_(is_incremental_state_valid) {
-  for (auto& s : custom_state_) {
-    if (s.get() != nullptr) {
-      s->set_generation(this);
+  for (size_t i = 0; i < std::tuple_size_v<CustomStateArray>; ++i) {
+    if (src_custom_state[i] != nullptr) {
+      // Make sure no previous CopyForNewTracePacketDefaults call created a
+      // CustomState.
+      PERFETTO_CHECK(custom_state_[i] == nullptr);
+      custom_state_[i] =
+          src_custom_state[i]->CopyForNewTracePacketDefaults(this);
     }
   }
 }

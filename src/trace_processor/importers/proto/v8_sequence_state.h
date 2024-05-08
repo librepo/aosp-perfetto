@@ -35,9 +35,13 @@ class V8Tracker;
 class V8SequenceState final
     : public PacketSequenceStateGeneration::CustomState {
  public:
-  explicit V8SequenceState(TraceProcessorContext* context);
+  explicit V8SequenceState(PacketSequenceStateGeneration* generation);
+  V8SequenceState(const V8SequenceState&) = default;
 
   ~V8SequenceState() override;
+
+  std::unique_ptr<CustomState> CopyForNewTracePacketDefaults(
+      PacketSequenceStateGeneration* next_state) override;
 
   std::optional<tables::V8IsolateTable::Id> GetOrInsertIsolate(uint64_t iid);
   std::optional<tables::V8JsFunctionTable::Id> GetOrInsertJsFunction(
@@ -53,7 +57,7 @@ class V8SequenceState final
       tables::V8IsolateTable::Id isolate_id);
   std::optional<StringId> GetOrInsertJsFunctionName(uint64_t iid);
 
-  TraceProcessorContext* const context_;
+  PacketSequenceStateGeneration* generation_;
   V8Tracker* const v8_tracker_;
 
   using InterningId = uint64_t;
