@@ -122,6 +122,8 @@ Range SelectorOverlay::ChainImpl::OrderedIndexSearchValidated(
 void SelectorOverlay::ChainImpl::StableSort(SortToken* start,
                                             SortToken* end,
                                             SortDirection direction) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "SelectorOverlay::ChainImpl::StableSort");
   for (SortToken* it = start; it != end; ++it) {
     it->index = selector_->IndexOfNthSet(it->index);
   }
@@ -129,6 +131,8 @@ void SelectorOverlay::ChainImpl::StableSort(SortToken* start,
 }
 
 void SelectorOverlay::ChainImpl::Distinct(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "SelectorOverlay::ChainImpl::Distinct");
   if (selector_->size() == selector_->CountSetBits()) {
     return inner_->Distinct(indices);
   }
@@ -145,6 +149,50 @@ void SelectorOverlay::ChainImpl::Distinct(Indices& indices) const {
     }
   }
   return inner_->Distinct(indices);
+}
+
+void SelectorOverlay::ChainImpl::MaxElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "SelectorOverlay::ChainImpl::MaxElement");
+  if (selector_->size() == selector_->CountSetBits()) {
+    return inner_->MaxElement(indices);
+  }
+
+  if (indices.tokens.size() < selector_->size() / kIndexOfNthSetRatio) {
+    for (auto& token : indices.tokens) {
+      token.index = selector_->IndexOfNthSet(token.index);
+    }
+  } else {
+    // TODO(mayzner): once we have a reverse index for IndexOfNthSet in
+    // BitVector, this should no longer be necessary.
+    std::vector<uint32_t> lookup = selector_->GetSetBitIndices();
+    for (auto& token : indices.tokens) {
+      token.index = lookup[token.index];
+    }
+  }
+  return inner_->MaxElement(indices);
+}
+
+void SelectorOverlay::ChainImpl::MinElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "SelectorOverlay::ChainImpl::MinElement");
+  if (selector_->size() == selector_->CountSetBits()) {
+    return inner_->MinElement(indices);
+  }
+
+  if (indices.tokens.size() < selector_->size() / kIndexOfNthSetRatio) {
+    for (auto& token : indices.tokens) {
+      token.index = selector_->IndexOfNthSet(token.index);
+    }
+  } else {
+    // TODO(mayzner): once we have a reverse index for IndexOfNthSet in
+    // BitVector, this should no longer be necessary.
+    std::vector<uint32_t> lookup = selector_->GetSetBitIndices();
+    for (auto& token : indices.tokens) {
+      token.index = lookup[token.index];
+    }
+  }
+  return inner_->MinElement(indices);
 }
 
 void SelectorOverlay::ChainImpl::Serialize(StorageProto* storage) const {

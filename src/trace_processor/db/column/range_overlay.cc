@@ -151,6 +151,22 @@ void RangeOverlay::ChainImpl::Distinct(Indices& indices) const {
   inner_->Distinct(indices);
 }
 
+void RangeOverlay::ChainImpl::MaxElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB, "RangeOverlay::MaxElement");
+  for (auto& token : indices.tokens) {
+    token.index += range_->start;
+  }
+  inner_->MaxElement(indices);
+}
+
+void RangeOverlay::ChainImpl::MinElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB, "RangeOverlay::MinElement");
+  for (auto& token : indices.tokens) {
+    token.index += range_->start;
+  }
+  inner_->MinElement(indices);
+}
+
 void RangeOverlay::ChainImpl::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Not implemented");
 }

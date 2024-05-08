@@ -66,6 +66,10 @@ class SelectorOverlay final : public DataLayer {
 
     void Distinct(Indices&) const override;
 
+    void MaxElement(Indices&) const override;
+
+    void MinElement(Indices&) const override;
+
     void Serialize(StorageProto*) const override;
 
     uint32_t size() const override { return selector_->size(); }

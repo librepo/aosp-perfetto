@@ -110,7 +110,7 @@ struct Query {
     // don't need additional sorting.
     kDistinct = 2
   };
-  OrderType distinct = OrderType::kSort;
+  OrderType order_type = OrderType::kSort;
   // Query constraints.
   std::vector<Constraint> constraints;
   // Query order bys. Check distinct to know whether they should be used for

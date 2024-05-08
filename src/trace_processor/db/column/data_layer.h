@@ -291,6 +291,16 @@ class DataLayerChain {
   // them.
   virtual void Distinct(Indices&) const = 0;
 
+  // After calling this function Indices will have at most one element. If
+  // present it will point to the first index with the largest value in the
+  // chain.
+  virtual void MaxElement(Indices&) const = 0;
+
+  // After calling this function Indices will have at most one element. If
+  // present it will point to the first index with the smallest value in the
+  // chain.
+  virtual void MinElement(Indices&) const = 0;
+
   // Serializes storage data to proto format.
   virtual void Serialize(StorageProto*) const = 0;
 
