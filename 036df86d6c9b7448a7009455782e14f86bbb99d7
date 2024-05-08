@@ -22,6 +22,30 @@
       },
       "revId": "036df86d6c9b7448a7009455782e14f86bbb99d7",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b612e34d_fb804897",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-08T14:09:28Z",
+      "side": 1,
+      "message": "Mmm actually I copied this form PacketSequenceState. And the comment doesn\u0027t even make sense.\n\nFixed.",
+      "parentUuid": "ec3faf4f_bd91173a",
+      "range": {
+        "startLine": 106,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "036df86d6c9b7448a7009455782e14f86bbb99d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
