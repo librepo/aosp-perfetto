@@ -95,7 +95,6 @@ TEST_P(TimelineEventsOpenAndCloseSingleTest, PidsEndOnClose) {
   timeline_.Append(ProcessThreadTimeline::Event::Close(kTimeD, kPidB));
 
   timeline_.Sort();
-  timeline_.Flatten();
 
   auto slice = timeline_.Search(params.ts(), params.pid());
   ASSERT_EQ(slice.pid, params.pid());
@@ -270,7 +269,6 @@ TEST_P(TimelineEventsFlattenTest, AfterFlatten) {
   timeline_.Append(ProcessThreadTimeline::Event::Close(kTimeH, kPidA));
 
   timeline_.Sort();
-  timeline_.Flatten();
 
   auto depth = timeline_.GetDepth(params.ts(), params.pid());
   ASSERT_EQ(depth, params.flat_depth());
