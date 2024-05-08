@@ -96,6 +96,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3fa6a8_1385bede",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-08T05:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8efc76ea_64ab74d6",
+      "range": {
+        "startLine": 279,
+        "startChar": 29,
+        "endLine": 279,
+        "endChar": 32
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6700698b_c25524f8",
@@ -109,6 +133,30 @@
       "writtenOn": "2024-05-02T13:36:22Z",
       "side": 1,
       "message": "Are you sure about this grouping? slices and threads are very different concepts and apart from the fact that they all start and end they don\u0027t have a lot in common. Maybe it\u0027s better to have two repeated fields for them?",
+      "range": {
+        "startLine": 289,
+        "startChar": 13,
+        "endLine": 289,
+        "endChar": 31
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7898cd11_0daef60e",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-08T05:46:01Z",
+      "side": 1,
+      "message": "Thanks for the review. We would like to list slices and thread states so that those with a longer duration appear first. So, instead of showing top slices and top threads separately, they are mixed here.",
+      "parentUuid": "6700698b_c25524f8",
       "range": {
         "startLine": 289,
         "startChar": 13,
@@ -165,6 +213,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f1c0dd8_eec18d53",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-08T05:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "656e171d_a6480b29",
+      "range": {
+        "startLine": 299,
+        "startChar": 34,
+        "endLine": 299,
+        "endChar": 37
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4223eed5_da187721",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-08T05:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a37e6ff_e73f4e0a",
+      "range": {
+        "startLine": 299,
+        "startChar": 28,
+        "endLine": 299,
+        "endChar": 29
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "067bd000_887f50ec",
@@ -188,6 +284,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8e09297_45cb9f3e",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-08T05:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "067bd000_887f50ec",
+      "range": {
+        "startLine": 309,
+        "startChar": 18,
+        "endLine": 309,
+        "endChar": 31
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cdb6dd_1082d30d",
@@ -201,6 +321,30 @@
       "writtenOn": "2024-05-02T13:36:22Z",
       "side": 1,
       "message": "\"E.g. if the ...\"",
+      "range": {
+        "startLine": 317,
+        "startChar": 7,
+        "endLine": 317,
+        "endChar": 13
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c22f2e9_600a1848",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-08T05:46:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11cdb6dd_1082d30d",
       "range": {
         "startLine": 317,
         "startChar": 7,
