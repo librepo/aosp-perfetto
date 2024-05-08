@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec3faf4f_bd91173a",
+        "filename": "src/trace_processor/importers/proto/proto_trace_reader.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-08T14:04:32Z",
+      "side": 1,
+      "message": "FlatHashMap",
+      "range": {
+        "startLine": 106,
+        "startChar": 36,
+        "endLine": 109,
+        "endChar": 0
+      },
+      "revId": "036df86d6c9b7448a7009455782e14f86bbb99d7",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
