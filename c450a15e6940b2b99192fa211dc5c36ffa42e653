@@ -71,6 +71,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d24aee9_f7dc805f",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-08T14:51:03Z",
+      "side": 1,
+      "message": "Done\nA little bit more complex (need some shuffling of constructors)",
+      "parentUuid": "e625cf96_8af31137",
+      "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "af7ea67b_c9d86736",
@@ -120,6 +138,24 @@
       "side": 1,
       "message": "Daniele probably knows the details better than I do now -- IIRC some of the pbzero variants were replaced by gen:: versions. Not sure if we could convert it all to gen:: now and remove the others... I\u0027ll defer to Daniele here 😊",
       "parentUuid": "108d5589_f401bfa2",
+      "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74262955_82d4568b",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1969040
+      },
+      "writtenOn": "2024-05-08T14:51:03Z",
+      "side": 1,
+      "message": "That\u0027d be a breaking change? If so it seems easier to just remove the option with `fill_function`, the use case seems to avoid one extra copy (there\u0027s already 2 copies going on though). If using gen:: eveywhere, then only TrackEventDataSource::SetTrackDescriptor() is useful/needed.",
+      "parentUuid": "bf1fdcf4_713e2b83",
       "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
