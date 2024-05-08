@@ -165,6 +165,33 @@ void ArrangementOverlay::ChainImpl::Distinct(Indices& indices) const {
   inner_->Distinct(indices);
 }
 
+void ArrangementOverlay::ChainImpl::MaxElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "ArrangementOverlay::ChainImpl::MaxElement");
+  for (auto& i : indices.tokens) {
+    i.index = (*arrangement_)[i.index];
+  }
+  // If the indices state is monotonic, we can just pass the arrangement's
+  // state.
+  indices.state = indices.state == Indices::State::kMonotonic
+                      ? arrangement_state_
+                      : Indices::State::kNonmonotonic;
+  inner_->MaxElement(indices);
+}
+void ArrangementOverlay::ChainImpl::MinElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "ArrangementOverlay::ChainImpl::MinElement");
+  for (auto& i : indices.tokens) {
+    i.index = (*arrangement_)[i.index];
+  }
+  // If the indices state is monotonic, we can just pass the arrangement's
+  // state.
+  indices.state = indices.state == Indices::State::kMonotonic
+                      ? arrangement_state_
+                      : Indices::State::kNonmonotonic;
+  inner_->MinElement(indices);
+}
+
 void ArrangementOverlay::ChainImpl::Serialize(StorageProto* storage) const {
   auto* arrangement_overlay = storage->set_arrangement_overlay();
   arrangement_overlay->set_values(

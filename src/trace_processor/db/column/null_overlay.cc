@@ -38,6 +38,39 @@
 namespace perfetto::trace_processor::column {
 namespace {
 
+namespace {
+using Indices = DataLayerChain::Indices;
+
+std::optional<Indices::Token> UpdateIndicesForInner(Indices& indices,
+                                                    const BitVector& non_null) {
+  // Find first NULL.
+  auto first_null_it =
+      std::find_if(indices.tokens.begin(), indices.tokens.end(),
+                   [&non_null](const Indices::Token& t) {
+                     return !non_null.IsSet(t.index);
+                   });
+
+  // Save first NULL.
+  std::optional<Indices::Token> null_tok;
+  if (first_null_it != indices.tokens.end()) {
+    null_tok = *first_null_it;
+  }
+
+  // Erase all NULLs.
+  indices.tokens.erase(std::remove_if(first_null_it, indices.tokens.end(),
+                                      [&non_null](const Indices::Token& idx) {
+                                        return !non_null.IsSet(idx.index);
+                                      }),
+                       indices.tokens.end());
+
+  // Update index of each token so they all point to inner.
+  for (auto& token : indices.tokens) {
+    token.index = non_null.CountSetBits(token.index);
+  }
+  return null_tok;
+}
+}  // namespace
+
 BitVector ReconcileStorageResult(FilterOp op,
                                  const BitVector& non_null,
                                  RangeOrBitVector storage_result,
@@ -297,28 +330,7 @@ void NullOverlay::ChainImpl::StableSort(SortToken* start,
 void NullOverlay::ChainImpl::Distinct(Indices& indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB,
                     "NullOverlay::ChainImpl::Distinct");
-  // Find first NULL.
-  auto first_null_it = std::find_if(
-      indices.tokens.begin(), indices.tokens.end(),
-      [this](const Indices::Token& t) { return !non_null_->IsSet(t.index); });
-
-  // Save first NULL.
-  std::optional<Indices::Token> null_tok;
-  if (first_null_it != indices.tokens.end()) {
-    null_tok = *first_null_it;
-  }
-
-  // Erase all NULLs.
-  indices.tokens.erase(std::remove_if(first_null_it, indices.tokens.end(),
-                                      [this](const Indices::Token& idx) {
-                                        return !non_null_->IsSet(idx.index);
-                                      }),
-                       indices.tokens.end());
-
-  // Update index of each token so they all point to inner.
-  for (auto& token : indices.tokens) {
-    token.index = non_null_->CountSetBits(token.index);
-  }
+  auto null_tok = UpdateIndicesForInner(indices, *non_null_);
 
   inner_->Distinct(indices);
 
@@ -326,6 +338,41 @@ void NullOverlay::ChainImpl::Distinct(Indices& indices) const {
   if (null_tok.has_value()) {
     indices.tokens.push_back(*null_tok);
   }
+}
+
+void NullOverlay::ChainImpl::MaxElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "NullOverlay::ChainImpl::MaxElement");
+  auto null_tok = UpdateIndicesForInner(indices, *non_null_);
+
+  inner_->MaxElement(indices);
+
+  // Add the only null as it is distinct value.
+  if (indices.tokens.empty() && null_tok.has_value()) {
+    indices.tokens.push_back(*null_tok);
+  }
+}
+
+void NullOverlay::ChainImpl::MinElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "NullOverlay::ChainImpl::MinDistinct");
+  // The smallest value would be a NULL, so we should just return NULL here.
+  auto first_null_it = std::find_if(
+      indices.tokens.begin(), indices.tokens.end(),
+      [this](const Indices::Token& t) { return !non_null_->IsSet(t.index); });
+
+  if (first_null_it != indices.tokens.end()) {
+    indices.tokens = {*first_null_it};
+    return;
+  }
+
+  // If we didn't find a null in indices we need to update index of each token
+  // so they all point to inner and look for the smallest value in the storage.
+  for (auto& token : indices.tokens) {
+    token.index = non_null_->CountSetBits(token.index);
+  }
+
+  inner_->MinElement(indices);
 }
 
 void NullOverlay::ChainImpl::Serialize(StorageProto* storage) const {

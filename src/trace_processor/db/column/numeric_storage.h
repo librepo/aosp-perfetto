@@ -16,6 +16,7 @@
 #ifndef SRC_TRACE_PROCESSOR_DB_COLUMN_NUMERIC_STORAGE_H_
 #define SRC_TRACE_PROCESSOR_DB_COLUMN_NUMERIC_STORAGE_H_
 
+#include <algorithm>
 #include <cstdint>
 #include <limits>
 #include <memory>
@@ -114,6 +115,32 @@ class NumericStorage final : public NumericStorageBase {
                            return !s.insert((*vector_)[idx.index]).second;
                          }),
           indices.tokens.end());
+    }
+
+    void MaxElement(Indices& indices) const override {
+      if (indices.tokens.empty()) {
+        return;
+      }
+      auto tok = std::max_element(
+          indices.tokens.begin(), indices.tokens.end(),
+          [this](const Indices::Token& t1, const Indices::Token& t2) {
+            return (*vector_)[t1.index] < (*vector_)[t2.index];
+          });
+
+      indices.tokens = {*tok};
+    }
+
+    void MinElement(Indices& indices) const override {
+      if (indices.tokens.empty()) {
+        return;
+      }
+      auto tok = std::min_element(
+          indices.tokens.begin(), indices.tokens.end(),
+          [this](const Indices::Token& t1, const Indices::Token& t2) {
+            return (*vector_)[t1.index] < (*vector_)[t2.index];
+          });
+
+      indices.tokens = {*tok};
     }
 
     void StableSort(SortToken* start,

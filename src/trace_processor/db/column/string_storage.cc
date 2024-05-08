@@ -685,6 +685,66 @@ void StringStorage::ChainImpl::Distinct(Indices& indices) const {
       indices.tokens.end());
 }
 
+void StringStorage::ChainImpl::MaxElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "StringStorage::ChainImpl::MaxElement");
+  if (indices.tokens.empty()) {
+    return;
+  }
+  auto max_tok = std::max_element(
+      indices.tokens.begin(), indices.tokens.end(),
+      [this](const Indices::Token& lhs, const Indices::Token& rhs) {
+        // If RHS is NULL, we know that LHS is not less than
+        // NULL, as nothing is less then null. This check is
+        // only required to keep the stability of the sort.
+        if ((*data_)[rhs.index] == StringPool::Id::Null()) {
+          return false;
+        }
+
+        // If LHS is NULL, it will always be smaller than any
+        // RHS value.
+        if ((*data_)[lhs.index] == StringPool::Id::Null()) {
+          return true;
+        }
+
+        // If neither LHS or RHS are NULL, we have to simply
+        // check which string is smaller.
+        return string_pool_->Get((*data_)[lhs.index]) <
+               string_pool_->Get((*data_)[rhs.index]);
+      });
+  indices.tokens = {*max_tok};
+}
+
+void StringStorage::ChainImpl::MinElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "StringStorage::ChainImpl::MinElement");
+  if (indices.tokens.empty()) {
+    return;
+  }
+  auto min_tok = std::min_element(
+      indices.tokens.begin(), indices.tokens.end(),
+      [this](const Indices::Token& lhs, const Indices::Token& rhs) {
+        // If RHS is NULL, we know that LHS is not less than
+        // NULL, as nothing is less then null. This check is
+        // only required to keep the stability of the sort.
+        if ((*data_)[rhs.index] == StringPool::Id::Null()) {
+          return false;
+        }
+
+        // If LHS is NULL, it will always be smaller than any
+        // RHS value.
+        if ((*data_)[lhs.index] == StringPool::Id::Null()) {
+          return true;
+        }
+
+        // If neither LHS or RHS are NULL, we have to simply
+        // check which string is smaller.
+        return string_pool_->Get((*data_)[lhs.index]) <
+               string_pool_->Get((*data_)[rhs.index]);
+      });
+  indices.tokens = {*min_tok};
+}
+
 void StringStorage::ChainImpl::Serialize(StorageProto* msg) const {
   auto* string_storage_msg = msg->set_string_storage();
   string_storage_msg->set_is_sorted(is_sorted_);
