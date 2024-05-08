@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc1fe881_7816d800",
+        "filename": "src/trace_processor/importers/common/process_tracker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-08T13:44:49Z",
+      "side": 1,
+      "message": "I don\u0027t understand this comment. It retrieves only the utid for tid + pid set.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 25
+      },
+      "revId": "326a3623223bbf7896925cd50b12bb9562adc4ac",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
