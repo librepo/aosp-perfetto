@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "711dbedc_eae5c472",
+        "filename": "src/trace_redaction/remap_scheduling_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-08T08:57:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we return an error in this case?",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 28
+      },
+      "revId": "73ebe7bbb1d9ab7ad2d2895832d36e1122f962c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b755d88_fe6c5b2f",
+        "filename": "src/trace_redaction/remap_scheduling_events.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-08T08:57:19Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we return an error?",
+      "range": {
+        "startLine": 75,
+        "startChar": 27,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "73ebe7bbb1d9ab7ad2d2895832d36e1122f962c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b910f04c_fa674acd",
+        "filename": "src/trace_redaction/remap_scheduling_events.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-08T08:57:19Z",
+      "side": 1,
+      "message": "Thinking about it a bit more: I don\u0027t think it actually makes sense to retain sched_waking events for processes which we are merging together. sched_waking is emitted when a thread goes from running -\u003e runnable state: for our amalgamated threads though, this is meaningles as \u003e1 thread can be in a runnable state at any one time.",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 14
+      },
+      "revId": "73ebe7bbb1d9ab7ad2d2895832d36e1122f962c8",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
