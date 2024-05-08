@@ -2843,6 +2843,11 @@ bool TracingServiceImpl::IsInitiatorPrivileged(
     // Check for DUMP or PACKAGE_USAGE_STATS: https://bit.ly/3ep0NrR
     return true;
   }
+  if (tracing_session.consumer_uid == AID_SYSTEM) {
+    // system_server is considered a privileged initiator: it can profile apps
+    // that are not profileable by shell.
+    return true;
+  }
 #else
   base::ignore_result(tracing_session);
 #endif
