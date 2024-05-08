@@ -16,6 +16,57 @@
       "message": "PTAL, thanks!",
       "revId": "29be9fa35ffa474041465bcfbc51e25aee932ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873ed3b8_8ec8d53f",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-08T14:42:40Z",
+      "side": 1,
+      "message": "2 questions here:\n\n1. Why Partial\u003c\u003e? in which cases is undefined\n2. Given you introduced SliceLike, isn\u0027t just easier to read if you define it as\n\n```\ninterface SliceLike {\n  ts ?: time;\n  dur ?: duration;\n}\n```",
+      "range": {
+        "startLine": 845,
+        "startChar": 37,
+        "endLine": 845,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "0c71c3f3_a8edde94",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "ui/src/frontend/globals.ts",
+              "range": {
+                "startLine": 838,
+                "startChar": 0,
+                "endLine": 839,
+                "endChar": 0
+              },
+              "replacement": "interface SliceLike extends Partial\u003cSliceDetails\u003e {\n"
+            },
+            {
+              "path": "ui/src/frontend/globals.ts",
+              "range": {
+                "startLine": 845,
+                "startChar": 0,
+                "endLine": 846,
+                "endChar": 0
+              },
+              "replacement": "function findTimeRangeOfSlice(slice: SliceLike): {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "29be9fa35ffa474041465bcfbc51e25aee932ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
