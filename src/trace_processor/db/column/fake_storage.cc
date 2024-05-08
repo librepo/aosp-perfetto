@@ -155,6 +155,13 @@ void FakeStorageChain::Distinct(Indices&) const {
   PERFETTO_FATAL("Not implemented");
 }
 
+void FakeStorageChain::Max(Indices&) const {
+  PERFETTO_FATAL("Not implemented");
+}
+void FakeStorageChain::Min(Indices&) const {
+  PERFETTO_FATAL("Not implemented");
+}
+
 void FakeStorageChain::StableSort(SortToken*, SortToken*, SortDirection) const {
   PERFETTO_FATAL("Not implemented");
 }

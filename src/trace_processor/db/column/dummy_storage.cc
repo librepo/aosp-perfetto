@@ -70,6 +70,14 @@ uint32_t DummyStorage::ChainImpl::size() const {
   return 0;
 }
 
+void DummyStorage::ChainImpl::Max(Indices&) const {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
+void DummyStorage::ChainImpl::Min(Indices&) const {
+  PERFETTO_FATAL("Shouldn't be called");
+}
+
 void DummyStorage::ChainImpl::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Shouldn't be called");
 }

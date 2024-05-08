@@ -342,6 +342,30 @@ void IdStorage::ChainImpl::Distinct(Indices& indices) const {
       indices.tokens.end());
 }
 
+void IdStorage::ChainImpl::Max(Indices& indices) const {
+  if (indices.tokens.empty()) {
+    return;
+  }
+  auto max_tok =
+      std::max_element(indices.tokens.begin(), indices.tokens.end(),
+                       [](const Indices::Token& a, const Indices::Token& b) {
+                         return a.index < b.index;
+                       });
+  indices.tokens = {*max_tok};
+}
+
+void IdStorage::ChainImpl::Min(Indices& indices) const {
+  if (indices.tokens.empty()) {
+    return;
+  }
+  auto tok =
+      std::min_element(indices.tokens.begin(), indices.tokens.end(),
+                       [](const Indices::Token& a, const Indices::Token& b) {
+                         return a.index > b.index;
+                       });
+  indices.tokens = {*tok};
+}
+
 void IdStorage::ChainImpl::Serialize(StorageProto* storage) const {
   storage->set_id_storage();
 }

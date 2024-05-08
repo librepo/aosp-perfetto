@@ -65,6 +65,9 @@ class IdStorage final : public DataLayer {
 
     void Distinct(Indices&) const override;
 
+    void Max(Indices&) const override;
+    void Min(Indices&) const override;
+
     void Serialize(StorageProto*) const override;
 
     uint32_t size() const override {

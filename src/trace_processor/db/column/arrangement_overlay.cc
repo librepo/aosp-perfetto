@@ -165,6 +165,29 @@ void ArrangementOverlay::ChainImpl::Distinct(Indices& indices) const {
   inner_->Distinct(indices);
 }
 
+void ArrangementOverlay::ChainImpl::Max(Indices& indices) const {
+  for (auto& i : indices.tokens) {
+    i.index = (*arrangement_)[i.index];
+  }
+  // If the indices state is monotonic, we can just pass the arrangement's
+  // state.
+  indices.state = indices.state == Indices::State::kMonotonic
+                      ? arrangement_state_
+                      : Indices::State::kNonmonotonic;
+  inner_->Max(indices);
+}
+void ArrangementOverlay::ChainImpl::Min(Indices& indices) const {
+  for (auto& i : indices.tokens) {
+    i.index = (*arrangement_)[i.index];
+  }
+  // If the indices state is monotonic, we can just pass the arrangement's
+  // state.
+  indices.state = indices.state == Indices::State::kMonotonic
+                      ? arrangement_state_
+                      : Indices::State::kNonmonotonic;
+  inner_->Min(indices);
+}
+
 void ArrangementOverlay::ChainImpl::Serialize(StorageProto* storage) const {
   auto* arrangement_overlay = storage->set_arrangement_overlay();
   arrangement_overlay->set_values(

@@ -20,6 +20,7 @@
 #include <cstdint>
 #include <iterator>
 #include <memory>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -34,6 +35,34 @@
 #include "protos/perfetto/trace_processor/serialization.pbzero.h"
 
 namespace perfetto::trace_processor::column {
+namespace {
+using Indices = DataLayerChain::Indices;
+
+std::optional<Indices::Token> RemoveAllNullsAndReturnTheFirstOne(
+    Indices& indices,
+    const BitVector& non_null) {
+  // Find first NULL.
+  auto first_null_it =
+      std::find_if(indices.tokens.begin(), indices.tokens.end(),
+                   [&non_null](const Indices::Token& t) {
+                     return !non_null.IsSet(t.index);
+                   });
+
+  // Save first NULL.
+  std::optional<Indices::Token> null_tok;
+  if (first_null_it != indices.tokens.end()) {
+    null_tok = *first_null_it;
+  }
+
+  // Erase all NULLs.
+  indices.tokens.erase(std::remove_if(first_null_it, indices.tokens.end(),
+                                      [&non_null](const Indices::Token& idx) {
+                                        return !non_null.IsSet(idx.index);
+                                      }),
+                       indices.tokens.end());
+  return null_tok;
+}
+}  // namespace
 
 DenseNullOverlay::ChainImpl::ChainImpl(std::unique_ptr<DataLayerChain> inner,
                                        const BitVector* non_null)
@@ -253,23 +282,8 @@ void DenseNullOverlay::ChainImpl::StableSort(SortToken* start,
 void DenseNullOverlay::ChainImpl::Distinct(Indices& indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB,
                     "DenseNullOverlay::ChainImpl::Distinct");
-  // Find first NULL.
-  auto first_null_it = std::find_if(
-      indices.tokens.begin(), indices.tokens.end(),
-      [this](const Indices::Token& t) { return !non_null_->IsSet(t.index); });
-
-  // Save first NULL.
-  std::optional<Indices::Token> null_tok;
-  if (first_null_it != indices.tokens.end()) {
-    null_tok = *first_null_it;
-  }
-
-  // Erase all NULLs.
-  indices.tokens.erase(std::remove_if(first_null_it, indices.tokens.end(),
-                                      [this](const Indices::Token& idx) {
-                                        return !non_null_->IsSet(idx.index);
-                                      }),
-                       indices.tokens.end());
+  std::optional<Indices::Token> null_tok =
+      RemoveAllNullsAndReturnTheFirstOne(indices, *non_null_);
 
   inner_->Distinct(indices);
 
@@ -277,6 +291,38 @@ void DenseNullOverlay::ChainImpl::Distinct(Indices& indices) const {
   if (null_tok.has_value()) {
     indices.tokens.push_back(*null_tok);
   }
+}
+
+void DenseNullOverlay::ChainImpl::Max(Indices& indices) const {
+  std::optional<Indices::Token> null_tok =
+      RemoveAllNullsAndReturnTheFirstOne(indices, *non_null_);
+
+  inner_->Max(indices);
+
+  if (indices.tokens.empty() && null_tok.has_value()) {
+    indices.tokens = {*null_tok};
+  }
+}
+
+void DenseNullOverlay::ChainImpl::Min(Indices& indices) const {
+  // Return the first NULL if found.
+  auto first_null_it = std::find_if(
+      indices.tokens.begin(), indices.tokens.end(),
+      [this](const Indices::Token& t) { return !non_null_->IsSet(t.index); });
+
+  if (first_null_it != indices.tokens.end()) {
+    indices.tokens = {*first_null_it};
+    return;
+  }
+
+  // Erase all NULLs.
+  indices.tokens.erase(std::remove_if(first_null_it, indices.tokens.end(),
+                                      [this](const Indices::Token& idx) {
+                                        return non_null_->IsSet(idx.index);
+                                      }),
+                       indices.tokens.end());
+
+  inner_->Min(indices);
 }
 
 void DenseNullOverlay::ChainImpl::Serialize(StorageProto* storage) const {
