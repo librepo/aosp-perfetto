@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adb03269_c03ebcc0",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-08T13:42:32Z",
+      "side": 1,
+      "message": "slides?",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 13
+      },
+      "revId": "9863bab94d35f4f3182b2c8c854341e11431fe22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}

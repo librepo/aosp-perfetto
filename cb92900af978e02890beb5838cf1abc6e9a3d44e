@@ -169,6 +169,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5c8defd_34f803eb",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-08T13:42:32Z",
+      "side": 1,
+      "message": "Thread states or threads? It\u0027s beneficial to not use the word `slice` as it\u0027s overloaded. Try to create a field that has one very specific usecase. Those are not generic slices, those are specific slices you are going to put here and they have specific meaning. Slice is a generic concept of something with a name, start and duration. \n\nWhat about the thread? Do you want to add threads here, or thread states?",
+      "parentUuid": "7898cd11_0daef60e",
+      "range": {
+        "startLine": 289,
+        "startChar": 13,
+        "endLine": 289,
+        "endChar": 31
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "656e171d_a6480b29",
         "filename": "protos/perfetto/metrics/android/startup_metric.proto",
         "patchSetId": 18
