@@ -32,11 +32,14 @@
 #include "protos/perfetto/trace/track_event/thread_descriptor.pbzero.h"
 
 namespace perfetto {
+namespace {
+static constexpr const char kFilteredTrackName[] = "FILTERED";
+}
 
 // static
 uint64_t Track::process_uuid;
 
-protos::gen::TrackDescriptor Track::Serialize() const {
+protos::gen::TrackDescriptor Track::Serialize(bool) const {
   protos::gen::TrackDescriptor desc;
   desc.set_uuid(uuid);
   if (parent_uuid)
@@ -44,13 +47,15 @@ protos::gen::TrackDescriptor Track::Serialize() const {
   return desc;
 }
 
-void Track::Serialize(protos::pbzero::TrackDescriptor* desc) const {
-  auto bytes = Serialize().SerializeAsString();
+void Track::Serialize(bool filter_dynamic_event_names,
+                      protos::pbzero::TrackDescriptor* desc) const {
+  auto bytes = Serialize(filter_dynamic_event_names).SerializeAsString();
   desc->AppendRawProtoBytes(bytes.data(), bytes.size());
 }
 
-protos::gen::TrackDescriptor ProcessTrack::Serialize() const {
-  auto desc = Track::Serialize();
+protos::gen::TrackDescriptor ProcessTrack::Serialize(
+    bool filter_dynamic_event_names) const {
+  auto desc = Track::Serialize(filter_dynamic_event_names);
   auto pd = desc.mutable_process();
   pd->set_pid(static_cast<int32_t>(pid));
 #if PERFETTO_BUILDFLAG(PERFETTO_OS_LINUX) || \
@@ -72,13 +77,15 @@ protos::gen::TrackDescriptor ProcessTrack::Serialize() const {
   return desc;
 }
 
-void ProcessTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
-  auto bytes = Serialize().SerializeAsString();
+void ProcessTrack::Serialize(bool filter_dynamic_event_names,
+                             protos::pbzero::TrackDescriptor* desc) const {
+  auto bytes = Serialize(filter_dynamic_event_names).SerializeAsString();
   desc->AppendRawProtoBytes(bytes.data(), bytes.size());
 }
 
-protos::gen::TrackDescriptor ThreadTrack::Serialize() const {
-  auto desc = Track::Serialize();
+protos::gen::TrackDescriptor ThreadTrack::Serialize(
+    bool filter_dynamic_event_names) const {
+  auto desc = Track::Serialize(filter_dynamic_event_names);
   auto td = desc.mutable_thread();
   td->set_pid(static_cast<int32_t>(pid));
   td->set_tid(static_cast<int32_t>(tid));
@@ -104,14 +111,22 @@ ThreadTrack ThreadTrack::ForThread(base::PlatformThreadId tid_) {
       tid_, internal::TrackEventInternal::GetDisallowMergingWithSystemTracks());
 }
 
-void ThreadTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
-  auto bytes = Serialize().SerializeAsString();
+void ThreadTrack::Serialize(bool filter_dynamic_event_names,
+                            protos::pbzero::TrackDescriptor* desc) const {
+  auto bytes = Serialize(filter_dynamic_event_names).SerializeAsString();
   desc->AppendRawProtoBytes(bytes.data(), bytes.size());
 }
 
-protos::gen::TrackDescriptor CounterTrack::Serialize() const {
-  auto desc = Track::Serialize();
-  desc.set_name(name_);
+protos::gen::TrackDescriptor CounterTrack::Serialize(
+    bool filter_dynamic_event_names) const {
+  auto desc = Track::Serialize(filter_dynamic_event_names);
+  if (std::holds_alternative<StaticString>(name_)) {
+    desc.set_name(std::get<StaticString>(name_).value);
+  } else if (filter_dynamic_event_names) {
+    desc.set_name(kFilteredTrackName);
+  } else {
+    desc.set_name(std::get<DynamicString>(name_).value);
+  }
   auto* counter = desc.mutable_counter();
   if (category_)
     counter->add_categories(category_);
@@ -134,8 +149,9 @@ protos::gen::TrackDescriptor CounterTrack::Serialize() const {
   return desc;
 }
 
-void CounterTrack::Serialize(protos::pbzero::TrackDescriptor* desc) const {
-  auto bytes = Serialize().SerializeAsString();
+void CounterTrack::Serialize(bool filter_dynamic_event_names,
+                             protos::pbzero::TrackDescriptor* desc) const {
+  auto bytes = Serialize(filter_dynamic_event_names).SerializeAsString();
   desc->AppendRawProtoBytes(bytes.data(), bytes.size());
 }
 
@@ -231,10 +247,21 @@ void TrackRegistry::EraseTrack(Track track) {
 
 // static
 void TrackRegistry::WriteTrackDescriptor(
-    const SerializedTrackDescriptor& desc,
+    const SerializedTrackDescriptor& serialized_desc,
+    bool filter_dynamic_event_names,
     protozero::MessageHandle<protos::pbzero::TracePacket> packet) {
-  packet->AppendString(
-      perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber, desc);
+  protos::gen::TrackDescriptor desc;
+  if (filter_dynamic_event_names && desc.ParseFromString(serialized_desc) &&
+      desc.has_name()) {
+    desc.set_name(kFilteredTrackName);
+    packet->AppendString(
+        perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber,
+        desc.SerializeAsString());
+  } else {
+    packet->AppendString(
+        perfetto::protos::pbzero::TracePacket::kTrackDescriptorFieldNumber,
+        serialized_desc);
+  }
 }
 
 }  // namespace internal
