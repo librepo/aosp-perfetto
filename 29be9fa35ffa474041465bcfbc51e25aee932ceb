@@ -67,6 +67,30 @@
       ],
       "revId": "29be9fa35ffa474041465bcfbc51e25aee932ceb",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cbbde11_d567671a",
+        "filename": "ui/src/frontend/globals.ts",
+        "patchSetId": 4
+      },
+      "lineNbr": 845,
+      "author": {
+        "id": 1985126
+      },
+      "writtenOn": "2024-05-08T14:56:35Z",
+      "side": 1,
+      "message": "Discussed offline. No difference between the two - I just find Partial\u003c\u003e a bit easier to read. It conveys the fact that all fields are very intentionally optional.",
+      "parentUuid": "873ed3b8_8ec8d53f",
+      "range": {
+        "startLine": 845,
+        "startChar": 37,
+        "endLine": 845,
+        "endChar": 44
+      },
+      "revId": "29be9fa35ffa474041465bcfbc51e25aee932ceb",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
