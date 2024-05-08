@@ -56,17 +56,25 @@ bool IsMagicalKernelMapping(const CreateMappingParams& params) {
 }  // namespace
 
 StackProfileSequenceState::StackProfileSequenceState(
-    TraceProcessorContext* context)
-    : context_(context) {}
+    PacketSequenceStateGeneration* generation)
+    : context_(generation->context()), generation_(generation) {}
 
 StackProfileSequenceState::~StackProfileSequenceState() = default;
 
+std::unique_ptr<PacketSequenceStateGeneration::CustomState>
+StackProfileSequenceState::CopyForNewTracePacketDefaults(
+    PacketSequenceStateGeneration* next_state) {
+  auto* ptr = new StackProfileSequenceState(*this);
+  ptr->generation_ = next_state;
+  return std::unique_ptr<CustomState>(ptr);
+}
+
 VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMapping(
     uint64_t iid) {
-  if (pid_and_tid_valid()) {
+  if (generation_->pid_and_tid_valid()) {
     return FindOrInsertMappingImpl(
         context_->process_tracker->GetOrCreateProcess(
-            static_cast<uint32_t>(pid())),
+            static_cast<uint32_t>(generation_->pid())),
         iid);
   }
 
@@ -79,9 +87,9 @@ VirtualMemoryMapping* StackProfileSequenceState::FindOrInsertMappingImpl(
   if (auto ptr = cached_mappings_.Find({upid, iid}); ptr) {
     return *ptr;
   }
-  auto* decoder =
-      LookupInternedMessage<protos::pbzero::InternedData::kMappingsFieldNumber,
-                            protos::pbzero::Mapping>(iid);
+  auto* decoder = generation_->LookupInternedMessage<
+      protos::pbzero::InternedData::kMappingsFieldNumber,
+      protos::pbzero::Mapping>(iid);
   if (!decoder) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_mapping_id);
     return nullptr;
@@ -143,9 +151,9 @@ StackProfileSequenceState::LookupInternedBuildId(uint64_t iid) {
   if (iid == 0) {
     return "";
   }
-  auto* decoder =
-      LookupInternedMessage<protos::pbzero::InternedData::kBuildIdsFieldNumber,
-                            protos::pbzero::InternedString>(iid);
+  auto* decoder = generation_->LookupInternedMessage<
+      protos::pbzero::InternedData::kBuildIdsFieldNumber,
+      protos::pbzero::InternedString>(iid);
   if (!decoder) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_string_id);
     return std::nullopt;
@@ -156,7 +164,7 @@ StackProfileSequenceState::LookupInternedBuildId(uint64_t iid) {
 
 std::optional<base::StringView>
 StackProfileSequenceState::LookupInternedMappingPath(uint64_t iid) {
-  auto* decoder = LookupInternedMessage<
+  auto* decoder = generation_->LookupInternedMessage<
       protos::pbzero::InternedData::kMappingPathsFieldNumber,
       protos::pbzero::InternedString>(iid);
   if (!decoder) {
@@ -173,7 +181,7 @@ std::optional<CallsiteId> StackProfileSequenceState::FindOrInsertCallstack(
   if (CallsiteId* id = cached_callstacks_.Find({upid, iid}); id) {
     return *id;
   }
-  auto* decoder = LookupInternedMessage<
+  auto* decoder = generation_->LookupInternedMessage<
       protos::pbzero::InternedData::kCallstacksFieldNumber,
       protos::pbzero::Callstack>(iid);
   if (!decoder) {
@@ -209,9 +217,9 @@ std::optional<FrameId> StackProfileSequenceState::FindOrInsertFrame(
   if (FrameId* id = cached_frames_.Find({upid, iid}); id) {
     return *id;
   }
-  auto* decoder =
-      LookupInternedMessage<protos::pbzero::InternedData::kFramesFieldNumber,
-                            protos::pbzero::Frame>(iid);
+  auto* decoder = generation_->LookupInternedMessage<
+      protos::pbzero::InternedData::kFramesFieldNumber, protos::pbzero::Frame>(
+      iid);
   if (!decoder) {
     context_->storage->IncrementStats(stats::stackprofile_invalid_frame_id);
     return std::nullopt;
@@ -248,7 +256,7 @@ StackProfileSequenceState::LookupInternedFunctionName(uint64_t iid) {
   if (iid == 0) {
     return "";
   }
-  auto* decoder = LookupInternedMessage<
+  auto* decoder = generation_->LookupInternedMessage<
       protos::pbzero::InternedData::kFunctionNamesFieldNumber,
       protos::pbzero::InternedString>(iid);
   if (!decoder) {

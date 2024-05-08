@@ -23,6 +23,7 @@
 #include "perfetto/ext/base/utils.h"
 
 #include <algorithm>
+#include <cstring>
 #include <limits>
 
 namespace perfetto {
@@ -154,13 +155,35 @@ class FlatHashMap {
     new (&other) FlatHashMap();
   }
 
+  FlatHashMap(const FlatHashMap& other) noexcept {
+    capacity_ = other.capacity_;
+    size_ = other.size_;
+    max_probe_length_ = other.max_probe_length_;
+    load_limit_ = other.load_limit_;
+    load_limit_percent_ = other.load_limit_percent_;
+
+    if (capacity_ == 0) {
+      return;
+    }
+    tags_.reset(new uint8_t[capacity_]);
+    memcpy(&tags_[0], &other.tags_[0], capacity_);
+    keys_ = AlignedAllocTyped<Key[]>(capacity_);
+    values_ = AlignedAllocTyped<Value[]>(capacity_);
+    for (size_t i = 0; i < capacity_; ++i) {
+      const uint8_t tag = tags_[i];
+      if (tag != kFreeSlot && tag != kTombstone) {
+        keys_[i] = other.keys_[i];
+        values_[i] = other.values_[i];
+      }
+    }
+  }
+
   FlatHashMap& operator=(FlatHashMap&& other) noexcept {
     this->~FlatHashMap();
     new (this) FlatHashMap(std::move(other));
     return *this;
   }
 
-  FlatHashMap(const FlatHashMap&) = delete;
   FlatHashMap& operator=(const FlatHashMap&) = delete;
 
   std::pair<Value*, bool> Insert(Key key, Value value) {

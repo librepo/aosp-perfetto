@@ -55,58 +55,33 @@ using CustomStateClasses = std::tuple<StackProfileSequenceState,
 // data to the sorting stage.
 class PacketSequenceStateGeneration : public RefCounted {
  public:
-  // Base class to attach custom state to the sequence state. This state is keep
-  // per sequence and per incremental state interval, that is, each time
-  // incremental state is reset a new instance is created but not each time
-  // `TracePacketDefaults` are updated. Note that this means that different
-  // `PacketSequenceStateGeneration` instances might point to the same
-  // `CustomState` (because they only differ in their `TracePacketDefaults`).
+  // Base class to attach custom state to a `PacketSequenceStateGeneration`.
+  // There is a 1:1 relation between `PacketSequenceStateGeneration` instances
+  // and concrete `CustomState` instances. When incremental state is reset new
+  // `PacketSequenceStateGeneration` and `CustomState` instances are created.
+  // When `TracePacketDefaults` are updated a new
+  // `PacketSequenceStateGeneration` is still created, but "incremental state"
+  // is copied over to the new generation. `CustomState` exposes the
+  // `CopyForNewTracePacketDefaults()` to make this copy and to update its
+  // associated `PacketSequenceStateGeneration` instance.
   //
   // ATTENTION: You should not create instances of these classes yourself but
   // use the `PacketSequenceStateGeneration::GetCustomState<>' method instead.
-  class CustomState : public RefCounted {
+  class CustomState {
    public:
+    CustomState() = default;
+    CustomState(const CustomState&) = default;
     virtual ~CustomState();
 
-   protected:
-    template <uint32_t FieldId, typename MessageType>
-    typename MessageType::Decoder* LookupInternedMessage(uint64_t iid) {
-      return generation_->LookupInternedMessage<FieldId, MessageType>(iid);
-    }
-
-    InternedMessageView* GetInternedMessageView(uint32_t field_id,
-                                                uint64_t iid) {
-      return generation_->GetInternedMessageView(field_id, iid);
-    }
-
-    template <typename T>
-    std::remove_cv_t<T>* GetCustomState() {
-      return generation_->GetCustomState<T>();
-    }
-
-    bool pid_and_tid_valid() const { return generation_->pid_and_tid_valid(); }
-    int32_t pid() const { return generation_->pid(); }
-    int32_t tid() const { return generation_->tid(); }
-
-   private:
-    friend PacketSequenceStateGeneration;
-    // Called when the a new generation is created as a result of
-    // `TracePacketDefaults` being updated.
-    void set_generation(PacketSequenceStateGeneration* generation) {
-      generation_ = generation;
-    }
-
-    // Note: A `InternedDataTracker` instance can be linked to multiple
-    // `PacketSequenceStateGeneration` instances (when there are multiple
-    // `TracePacketDefaults` in the same interning context). `generation_` will
-    // point to the latest one. We keep this member private to prevent misuse /
-    // confusion around this fact. Instead subclasses should access the public
-    // methods of this class to get any interned data.
-    // TODO(carlscab): Given that CustomState is ref counted this pointer might
-    // become invalid. CustomState should not be ref pointed and instead be
-    // owned by the `PacketSequenceStateGeneration` instance pointed at by
-    // `generation_`.
-    PacketSequenceStateGeneration* generation_ = nullptr;
+    // Called when `TracePacketDefaults` are updated, `next_state` points to the
+    // `PacketSequenceStateGeneration` the new `CustomState` is associated with.
+    // Implementations should just copy their state to a new instance and update
+    // their `PacketSequenceStateGeneration` reference.
+    //
+    // ATTENTION: You should not keep a RefPtr reference to the passed instance
+    // as this would create a circular dependency and thus a memory leak.
+    virtual std::unique_ptr<CustomState> CopyForNewTracePacketDefaults(
+        PacketSequenceStateGeneration* next_state) = 0;
   };
 
   static RefPtr<PacketSequenceStateGeneration> CreateFirst(
@@ -118,6 +93,8 @@ class PacketSequenceStateGeneration : public RefCounted {
 
   RefPtr<PacketSequenceStateGeneration> OnNewTracePacketDefaults(
       TraceBlobView trace_packet_defaults);
+
+  TraceProcessorContext* context() const { return context_; }
 
   bool pid_and_tid_valid() const {
     return track_event_sequence_state_.pid_and_tid_valid();
@@ -221,8 +198,8 @@ class PacketSequenceStateGeneration : public RefCounted {
  private:
   friend class PacketSequenceStateBuilder;
 
-  using CustomStateArray =
-      std::array<RefPtr<CustomState>, std::tuple_size_v<CustomStateClasses>>;
+  using CustomStateArray = std::array<std::unique_ptr<CustomState>,
+                                      std::tuple_size_v<CustomStateClasses>>;
 
   // Helper to find the index in a tuple of a given type. Lookups are done
   // ignoring cv qualifiers. If no index is found size of the tuple is returned.
@@ -257,7 +234,7 @@ class PacketSequenceStateGeneration : public RefCounted {
       TraceProcessorContext* context,
       InternedFieldMap interned_data,
       TrackEventSequenceState track_event_sequence_state,
-      CustomStateArray custom_state,
+      const CustomStateArray& src_custom_state,
       TraceBlobView trace_packet_defaults,
       bool is_incremental_state_valid);
 
@@ -283,8 +260,7 @@ std::remove_cv_t<T>* PacketSequenceStateGeneration::GetCustomState() {
   static_assert(index < std::tuple_size_v<CustomStateClasses>, "Not found");
   auto& ptr = custom_state_[index];
   if (PERFETTO_UNLIKELY(ptr.get() == nullptr)) {
-    ptr.reset(new T(context_));
-    ptr->set_generation(this);
+    ptr.reset(new T(this));
   }
 
   return static_cast<std::remove_cv_t<T>*>(ptr.get());

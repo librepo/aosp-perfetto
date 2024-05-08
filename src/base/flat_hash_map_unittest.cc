@@ -29,6 +29,8 @@ namespace perfetto {
 namespace base {
 namespace {
 
+using ::testing::Eq;
+using ::testing::Pointee;
 using ::testing::Types;
 
 struct CollidingHasher {
@@ -381,6 +383,30 @@ TYPED_TEST(FlatHashMapTest, VsUnorderedMap) {
     for (int key : keys_copy)
       ASSERT_EQ(fmap.Find(key), nullptr);
   }
+}
+
+TYPED_TEST(FlatHashMapTest, CopyConstructor) {
+  FlatHashMap<int, int, CollidingHasher, typename TestFixture::Probe> fmap(
+      /*initial_capacity=*/0, /*load_limit_pct=*/100);
+
+  // Insert four values which collide on the same bucket.
+  EXPECT_TRUE(fmap.Insert(1001, 1001).second);
+  EXPECT_TRUE(fmap.Insert(2001, 2001).second);
+  EXPECT_TRUE(fmap.Insert(3001, 3001).second);
+  EXPECT_TRUE(fmap.Insert(4001, 4001).second);
+
+  // Erase the 2nd one, it will create a tombstone.
+  EXPECT_TRUE(fmap.Erase(2001));
+  EXPECT_EQ(fmap.size(), 3u);
+
+  FlatHashMap<int, int, CollidingHasher, typename TestFixture::Probe> copy(
+      fmap);
+
+  EXPECT_EQ(copy.size(), 3u);
+  EXPECT_THAT(copy.Find(1001), Pointee(Eq(1001)));
+  EXPECT_THAT(copy.Find(2001), Eq(nullptr));
+  EXPECT_THAT(copy.Find(3001), Pointee(Eq(3001)));
+  EXPECT_THAT(copy.Find(4001), Pointee(Eq(4001)));
 }
 
 }  // namespace
