@@ -337,6 +337,31 @@ void SetIdStorage::ChainImpl::Distinct(Indices& indices) const {
       indices.tokens.end());
 }
 
+void SetIdStorage::ChainImpl::Max(Indices& indices) const {
+  if (indices.tokens.empty()) {
+    return;
+  }
+  auto tok = std::max_element(
+      indices.tokens.begin(), indices.tokens.end(),
+      [this](const Indices::Token& t1, const Indices::Token& t2) {
+        return (*values_)[t1.index] < (*values_)[t2.index];
+      });
+
+  indices.tokens = {*tok};
+}
+
+void SetIdStorage::ChainImpl::Min(Indices& indices) const {
+  if (indices.tokens.empty()) {
+    return;
+  }
+  auto tok = std::min_element(
+      indices.tokens.begin(), indices.tokens.end(),
+      [this](const Indices::Token& t1, const Indices::Token& t2) {
+        return (*values_)[t1.index] < (*values_)[t2.index];
+      });
+  indices.tokens = {*tok};
+}
+
 void SetIdStorage::ChainImpl::Serialize(StorageProto* msg) const {
   auto* vec_msg = msg->set_set_id_storage();
   vec_msg->set_values(reinterpret_cast<const uint8_t*>(values_->data()),

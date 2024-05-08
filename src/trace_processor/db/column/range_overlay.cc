@@ -151,6 +151,20 @@ void RangeOverlay::ChainImpl::Distinct(Indices& indices) const {
   inner_->Distinct(indices);
 }
 
+void RangeOverlay::ChainImpl::Max(Indices& indices) const {
+  for (auto& token : indices.tokens) {
+    token.index += range_->start;
+  }
+  inner_->Max(indices);
+}
+
+void RangeOverlay::ChainImpl::Min(Indices& indices) const {
+  for (auto& token : indices.tokens) {
+    token.index += range_->start;
+  }
+  inner_->Min(indices);
+}
+
 void RangeOverlay::ChainImpl::Serialize(StorageProto*) const {
   PERFETTO_FATAL("Not implemented");
 }

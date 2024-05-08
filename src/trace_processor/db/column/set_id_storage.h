@@ -66,6 +66,9 @@ class SetIdStorage final : public DataLayer {
 
     void Distinct(Indices&) const override;
 
+    void Max(Indices&) const override;
+    void Min(Indices&) const override;
+
     uint32_t size() const override {
       return static_cast<uint32_t>(values_->size());
     }

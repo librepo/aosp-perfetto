@@ -147,6 +147,43 @@ void SelectorOverlay::ChainImpl::Distinct(Indices& indices) const {
   return inner_->Distinct(indices);
 }
 
+void SelectorOverlay::ChainImpl::Max(Indices& indices) const {
+  if (selector_->size() == selector_->CountSetBits()) {
+    return inner_->Distinct(indices);
+  }
+  if (indices.tokens.size() < selector_->size() / kIndexOfNthSetRatio) {
+    for (auto& token : indices.tokens) {
+      token.index = selector_->IndexOfNthSet(token.index);
+    }
+  } else {
+    // TODO(mayzner): once we have a reverse index for IndexOfNthSet in
+    // BitVector, this should no longer be necessary.
+    std::vector<uint32_t> lookup = selector_->GetSetBitIndices();
+    for (auto& token : indices.tokens) {
+      token.index = lookup[token.index];
+    }
+  }
+  return inner_->Max(indices);
+}
+void SelectorOverlay::ChainImpl::Min(Indices& indices) const {
+  if (selector_->size() == selector_->CountSetBits()) {
+    return inner_->Distinct(indices);
+  }
+  if (indices.tokens.size() < selector_->size() / kIndexOfNthSetRatio) {
+    for (auto& token : indices.tokens) {
+      token.index = selector_->IndexOfNthSet(token.index);
+    }
+  } else {
+    // TODO(mayzner): once we have a reverse index for IndexOfNthSet in
+    // BitVector, this should no longer be necessary.
+    std::vector<uint32_t> lookup = selector_->GetSetBitIndices();
+    for (auto& token : indices.tokens) {
+      token.index = lookup[token.index];
+    }
+  }
+  return inner_->Min(indices);
+}
+
 void SelectorOverlay::ChainImpl::Serialize(StorageProto* storage) const {
   auto* selector_overlay = storage->set_selector_overlay();
   inner_->Serialize(selector_overlay->set_storage());
