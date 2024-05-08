@@ -223,6 +223,30 @@
       },
       "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc917573_986aaa67",
+        "filename": "src/trace_processor/importers/proto/incremental_state.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-08T09:41:56Z",
+      "side": 1,
+      "message": "Yeah it is just super inconvenient. I just started this and these state classes have a lot of state that needs to be copied one by one, so instead I tried to use the default copy constructor, which turns out not to work as most of them use FlatHashMap (that has no copy constructor), so I ended up adding a copy constructor there too. And finally Destructible needs a copy constructor too 😊\n\nHow do you feel about all this? If I go this route I would spit this cl in two: one that keeps the current RefCounted CustomState and a dedicated one for all the new copy business.\n\nThe reason I am going through this trouble is that having a RefCounted CustomState with a raw pointer to the IncrementalState (or PacketSequenceStateGeneration in the current code) is dangerous as the CustomState might outlive the raw pointer so we would end up with a dangling pointer.",
+      "parentUuid": "9b28db20_d8a1c411",
+      "range": {
+        "startLine": 42,
+        "startChar": 32,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "d9b8a295c3e07122e7b0866b380e2ed361623291",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
