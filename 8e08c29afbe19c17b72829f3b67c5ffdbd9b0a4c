@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e21630b_a6a5db9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-08T15:28:18Z",
+      "side": 1,
+      "message": "LG % 1 comment",
+      "revId": "8e08c29afbe19c17b72829f3b67c5ffdbd9b0a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e63fa364_f8103875",
+        "filename": "src/tracing/service/tracing_service_impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2830,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-08T15:28:18Z",
+      "side": 1,
+      "message": "I would remove this bit and keep only OS_ANDROID.\n\nAID_STATSD is valid both in standarlone and in-tree builds. (and also I\u0027d like to minimize divergencies between the two, id\u0027 only diverge when there is a strong reason for)",
+      "range": {
+        "startLine": 2829,
+        "startChar": 44,
+        "endLine": 2830,
+        "endChar": 46
+      },
+      "revId": "8e08c29afbe19c17b72829f3b67c5ffdbd9b0a4c",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
