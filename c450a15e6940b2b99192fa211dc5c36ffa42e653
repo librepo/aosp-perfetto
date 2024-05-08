@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e625cf96_8af31137",
+        "filename": "include/perfetto/tracing/track.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-05-08T09:32:58Z",
+      "side": 1,
+      "message": "Event names can be dynamic to, e.g. by using TRACE_EVENT(\"cat\", perfetto::DyanmicString(dyn_name)) 😊\n\nNothing today prevents users of perfetto::CounterTrack from using a dynamic std::string with a c_str() call, I believe. The only expectation is that the provided `const char*` outlives the track object.",
+      "parentUuid": "a5589459_de2aa743",
+      "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "af7ea67b_c9d86736",
         "filename": "src/tracing/track.cc",
         "patchSetId": 3
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I tried keeping gen object as-is, but I\u0027d have to remove UpdateTrack() function which uses pbzero (I haven\u0027t seen any call to it)",
       "parentUuid": "af7ea67b_c9d86736",
+      "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf1fdcf4_713e2b83",
+        "filename": "src/tracing/track.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1260559
+      },
+      "writtenOn": "2024-05-08T09:32:58Z",
+      "side": 1,
+      "message": "Daniele probably knows the details better than I do now -- IIRC some of the pbzero variants were replaced by gen:: versions. Not sure if we could convert it all to gen:: now and remove the others... I\u0027ll defer to Daniele here 😊",
+      "parentUuid": "108d5589_f401bfa2",
       "revId": "c450a15e6940b2b99192fa211dc5c36ffa42e653",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
