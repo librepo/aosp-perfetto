@@ -16,6 +16,29 @@
       "message": "Please measure the impact of this change on loading the trace with a suspend/resume ftrace events.",
       "revId": "014a50aa20a4d4d0d520822e9253d19ebde9bd11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77f8fcd5_7869b677",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-08T09:00:19Z",
+      "side": 1,
+      "message": "Drive-by: can we use a base::FlatHashMap here instead?",
+      "range": {
+        "startLine": 478,
+        "startChar": 2,
+        "endLine": 478,
+        "endChar": 20
+      },
+      "revId": "014a50aa20a4d4d0d520822e9253d19ebde9bd11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
