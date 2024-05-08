@@ -275,7 +275,8 @@ class PERFETTO_EXPORT_COMPONENT TrackEventInternal {
     ResetIncrementalStateIfRequired(trace_writer, incr_state, tls_state,
                                     timestamp);
     TrackRegistry::Get()->SerializeTrack(
-        track, NewTracePacket(trace_writer, incr_state, tls_state, timestamp));
+        track, tls_state.filter_dynamic_event_names,
+        NewTracePacket(trace_writer, incr_state, tls_state, timestamp));
   }
 
   // Get the current time in nanoseconds in the trace clock timebase.
