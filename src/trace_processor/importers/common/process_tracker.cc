@@ -25,6 +25,7 @@
 #include "perfetto/base/logging.h"
 #include "perfetto/ext/base/string_view.h"
 #include "perfetto/public/compiler.h"
+#include "src/trace_processor/containers/null_term_string_view.h"
 #include "src/trace_processor/storage/stats.h"
 #include "src/trace_processor/storage/trace_storage.h"
 #include "src/trace_processor/tables/metadata_tables_py.h"
@@ -355,6 +356,17 @@ UniquePid ProcessTracker::SetProcessMetadata(uint32_t pid,
 
   UniquePid upid = GetOrCreateProcess(pid);
   auto* process_table = context_->storage->mutable_process_table();
+
+  // If we both know the previous and current parent pid and the two are not
+  // matching, we must have died and restarted: create a new process.
+  if (pupid) {
+    std::optional<UniquePid> prev_parent_upid =
+        process_table->parent_upid()[upid];
+    if (prev_parent_upid && prev_parent_upid != pupid) {
+      upid = StartNewProcess(std::nullopt, ppid, pid, kNullStringId,
+                             ThreadNamePriority::kOther);
+    }
+  }
 
   StringId proc_name_id = context_->storage->InternString(name);
   process_table->mutable_name()->Set(upid, proc_name_id);
