@@ -57,10 +57,6 @@ class ProcessTracker {
   ProcessTracker& operator=(const ProcessTracker&) = delete;
   virtual ~ProcessTracker();
 
-  using UniqueThreadIterator = std::vector<UniqueTid>::const_iterator;
-  using UniqueThreadBounds =
-      std::pair<UniqueThreadIterator, UniqueThreadIterator>;
-
   // TODO(b/110409911): Invalidation of process and threads is yet to be
   // implemented. This will include passing timestamps into the below methods
   // to ensure the correct upid/utid is found.
@@ -155,15 +151,15 @@ class ProcessTracker {
 
   // Returns the upid for a given pid.
   std::optional<UniquePid> UpidForPidForTesting(uint32_t pid) {
-    auto it = pids_.Find(pid);
+    auto* it = pids_.Find(pid);
     return it ? std::make_optional(*it) : std::nullopt;
   }
 
   // Returns the bounds of a range that includes all UniqueTids that have the
   // requested tid.
-  UniqueThreadBounds UtidsForTidForTesting(uint32_t tid) {
-    const auto& deque = tids_[tid];
-    return std::make_pair(deque.begin(), deque.end());
+  std::optional<UniqueTid> UtidsForTidForTesting(uint32_t tid) {
+    auto* it = tids_.Find(tid);
+    return it ? std::make_optional(*it) : std::nullopt;
   }
 
   // Marks the two threads as belonging to the same process, even if we don't
@@ -224,7 +220,7 @@ class ProcessTracker {
   // simultaneously. This is no longer the case so this should be removed
   // (though it seems like there are subtle things which break in Chrome if this
   // changes).
-  base::FlatHashMap<uint32_t /* tid */, std::vector<UniqueTid>> tids_;
+  base::FlatHashMap<uint32_t /* tid */, UniqueTid> tids_;
 
   // Mapping of the most recently seen pid to the associated upid.
   base::FlatHashMap<uint32_t /* pid (aka tgid) */, UniquePid> pids_;

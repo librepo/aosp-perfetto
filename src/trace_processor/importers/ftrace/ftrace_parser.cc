@@ -2367,10 +2367,9 @@ void FtraceParser::ParseGpuMemTotal(int64_t timestamp,
     // true process id (and not a thread id) so ensure there is an association
     // between the tid and pid.
     UniqueTid updated_utid = context_->process_tracker->UpdateThread(pid, pid);
-    PERFETTO_DCHECK(updated_utid == *opt_utid);
 
     // UpdateThread above should ensure this is always set.
-    UniquePid upid = *context_->storage->thread_table().upid()[*opt_utid];
+    UniquePid upid = *context_->storage->thread_table().upid()[updated_utid];
     PERFETTO_DCHECK(context_->storage->process_table().pid()[upid] == pid);
 
     track = context_->track_tracker->InternProcessCounterTrack(

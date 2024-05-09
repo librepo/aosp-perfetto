@@ -100,7 +100,7 @@ TEST_F(ProcessTrackerTest, UpdateThreadCreate) {
   ASSERT_EQ(context.storage->thread_table().row_count(), 3u);
 
   auto tid_it = context.process_tracker->UtidsForTidForTesting(12);
-  ASSERT_NE(tid_it.first, tid_it.second);
+  ASSERT_TRUE(tid_it.has_value());
   ASSERT_EQ(context.storage->thread_table().upid()[1].value(), 1u);
   auto opt_upid = context.process_tracker->UpidForPidForTesting(2);
   ASSERT_TRUE(opt_upid.has_value());

@@ -77,7 +77,7 @@ UniqueTid ProcessTracker::StartNewThread(std::optional<int64_t> timestamp,
 
   auto* thread_table = context_->storage->mutable_thread_table();
   UniqueTid new_utid = thread_table->Insert(row).row;
-  tids_[tid].emplace_back(new_utid);
+  tids_[tid] = new_utid;
 
   if (PERFETTO_UNLIKELY(thread_name_priorities_.size() <= new_utid)) {
     // This condition can happen in a multi-machine tracing session:
@@ -111,8 +111,7 @@ void ProcessTracker::EndThread(int64_t timestamp, uint32_t tid) {
 
   // Remove the thread from the list of threads being tracked as any event after
   // this one should be ignored.
-  auto& vector = tids_[tid];
-  vector.erase(std::remove(vector.begin(), vector.end(), utid), vector.end());
+  tids_.Erase(tid);
 
   auto opt_upid = thread_table->upid()[utid];
   if (!opt_upid.has_value() || process_table->pid()[*opt_upid] != tid)
@@ -207,34 +206,27 @@ std::optional<UniqueTid> ProcessTracker::GetThreadOrNull(
   auto* threads = context_->storage->mutable_thread_table();
   auto* processes = context_->storage->mutable_process_table();
 
-  auto* vector_it = tids_.Find(tid);
-  if (!vector_it)
+  auto* utid = tids_.Find(tid);
+  if (!utid)
     return std::nullopt;
 
-  // Iterate backwards through the threads so ones later in the trace are more
-  // likely to be picked.
-  const auto& vector = *vector_it;
-  for (auto it = vector.rbegin(); it != vector.rend(); it++) {
-    UniqueTid current_utid = *it;
+  // If we finished this thread, we should have removed it from the vector
+  // entirely.
+  PERFETTO_DCHECK(!threads->end_ts()[*utid].has_value());
 
-    // If we finished this thread, we should have removed it from the vector
-    // entirely.
-    PERFETTO_DCHECK(!threads->end_ts()[current_utid].has_value());
+  // If the thread is dead, ignore it.
+  if (!IsThreadAlive(*utid))
+    return std::nullopt;
 
-    // If the thread is dead, ignore it.
-    if (!IsThreadAlive(current_utid))
-      continue;
+  // If we don't know the parent process, we have to choose this thread.
+  auto opt_current_upid = threads->upid()[*utid];
+  if (!opt_current_upid)
+    return *utid;
 
-    // If we don't know the parent process, we have to choose this thread.
-    auto opt_current_upid = threads->upid()[current_utid];
-    if (!opt_current_upid)
-      return current_utid;
-
-    // We found a thread that matches both the tid and its parent pid.
-    uint32_t current_pid = processes->pid()[*opt_current_upid];
-    if (!pid || current_pid == *pid)
-      return current_utid;
-  }
+  // We found a thread that matches both the tid and its parent pid.
+  uint32_t current_pid = processes->pid()[*opt_current_upid];
+  if (!pid || current_pid == *pid)
+    return *utid;
   return std::nullopt;
 }
 
@@ -555,7 +547,7 @@ void ProcessTracker::AssociateThreadToProcess(UniqueTid utid, UniquePid upid) {
 
 void ProcessTracker::SetPidZeroIsUpidZeroIdleProcess() {
   // Create a mapping from (t|p)id 0 -> u(t|p)id for the idle process.
-  tids_.Insert(0, std::vector<UniqueTid>{swapper_utid_});
+  tids_.Insert(0, swapper_utid_);
   pids_.Insert(0, swapper_upid_);
 
   auto swapper_id = context_->storage->InternString("swapper");
