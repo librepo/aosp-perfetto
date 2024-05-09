@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa52b79e_2e3f417f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-09T17:58:51Z",
+      "side": 1,
+      "message": "On reflection, let\u0027s just live with the refcounted custom state: I think it\u0027s better than introducing copy constructors, especially to flathashmap which can easily go wrong.",
+      "revId": "dde1dd915a03798fe7df4bf9eddc39f9c5b1f55f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
