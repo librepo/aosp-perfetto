@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e424956_7210079e",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-09T06:58:05Z",
+      "side": 1,
+      "message": "I\u0027m sorry, but without seeing the sql query I can\u0027t approve it. Slices and threads are very different concepts they should (to my knowledge) never be grouped. If you are working on the query I would be happy to review those two together.",
+      "range": {
+        "startLine": 323,
+        "startChar": 10,
+        "endLine": 323,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1de5accb_e4a52323",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 281,
+                "startChar": 0,
+                "endLine": 283,
+                "endChar": 0
+              },
+              "replacement": "    // Sum of durations of slices and thread states in\n    // trace_slice_or_thread_sections. Can be used to decide if a couple of top\n    // slices or threads caused the issue.\n"
+            },
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 322,
+                "startChar": 0,
+                "endLine": 323,
+                "endChar": 0
+              },
+              "replacement": "  // Contains information for a section of a slice or thread. The section can be\n  // a slice or a thread state.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20b9d77c235014b8210ed53ebf9c0a60e92b0cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
