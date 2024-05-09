@@ -1,0 +1,62 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48832aaf_cf041cbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-09T23:27:57Z",
+      "side": 1,
+      "message": "Big +2 to this, this is great!",
+      "revId": "2b3ed72903d929ff10209c31ba5bf094b76e2952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ee927d_d74df389",
+        "filename": "src/trace_redaction/process_thread_timeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-09T23:27:57Z",
+      "side": 1,
+      "message": "Nice! This is a big improvement in readability and efficiency!",
+      "range": {
+        "startLine": 52,
+        "startChar": 42,
+        "endLine": 76,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "b8d5371c_6b14cf5a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/trace_redaction/process_thread_timeline.cc",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "// Limit the number of iterations to avoid an infinite loop. 100 is a generous\n// number of iterations. This is a safety check.\nconstexpr size_t kMaxSearchDepth \u003d 100;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2b3ed72903d929ff10209c31ba5bf094b76e2952",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
