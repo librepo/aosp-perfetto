@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90f976bb_f343d30d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1903011
+      },
+      "writtenOn": "2024-05-09T10:11:51Z",
+      "side": 1,
+      "message": "As promised, this is the approach with copying CustomState instances",
+      "revId": "68b93a03a35ce097a99857f71ad6c54900627e17",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
