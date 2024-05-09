@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acdb9206_e162e2ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1040443
+      },
+      "writtenOn": "2024-05-09T10:16:09Z",
+      "side": 1,
+      "message": "This LGTM and is a very nice cleanup.\n\nRe engine.ts, shouldn\u0027t we expose only query()? why is execute exposed at all?",
+      "revId": "ad200cf21c1bb0a727bd9cb9db18aa7737a29b92",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
