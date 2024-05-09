@@ -248,6 +248,7 @@ PerfDataTokenizer::SeekRecords() {
   if (!buffer_.PopFrontUntil(header_.data.offset)) {
     return ParsingResult::kMoreDataNeeded;
   }
+  parsing_state_ = ParsingState::kParseRecords;
   return ParsingResult::kSuccess;
 }
 
