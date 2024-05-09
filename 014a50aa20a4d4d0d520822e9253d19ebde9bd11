@@ -39,6 +39,30 @@
       },
       "revId": "014a50aa20a4d4d0d520822e9253d19ebde9bd11",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5450689b_c9c7d65a",
+        "filename": "src/trace_processor/importers/ftrace/ftrace_parser.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1988540
+      },
+      "writtenOn": "2024-05-09T18:21:36Z",
+      "side": 1,
+      "message": "Just read why FlatHashMap was introduced. Very interesting! \nDone.",
+      "parentUuid": "77f8fcd5_7869b677",
+      "range": {
+        "startLine": 478,
+        "startChar": 2,
+        "endLine": 478,
+        "endChar": 20
+      },
+      "revId": "014a50aa20a4d4d0d520822e9253d19ebde9bd11",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
