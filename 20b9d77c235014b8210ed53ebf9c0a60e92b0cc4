@@ -3,6 +3,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ed3c8f29_4f50397c",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-05-09T18:13:18Z",
+      "side": 1,
+      "message": "s/ms/ns/.",
+      "range": {
+        "startLine": 299,
+        "startChar": 40,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f59d4e6c_d6c4c557",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "protos/perfetto/metrics/android/startup_metric.proto",
+              "range": {
+                "startLine": 299,
+                "startChar": 0,
+                "endLine": 300,
+                "endChar": 0
+              },
+              "replacement": "    // Expected value unit. Enum, e.g. \"ns\", \"%\"\n"
+            }
+          ]
+        }
+      ],
+      "revId": "20b9d77c235014b8210ed53ebf9c0a60e92b0cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1e424956_7210079e",
         "filename": "protos/perfetto/metrics/android/startup_metric.proto",
         "patchSetId": 22
