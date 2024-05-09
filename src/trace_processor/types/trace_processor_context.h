@@ -151,6 +151,7 @@ class TraceProcessorContext {
   std::unique_ptr<Destructible> ftrace_sched_tracker;      // FtraceSchedEventTracker
   std::unique_ptr<Destructible> v8_tracker;                // V8Tracker
   std::unique_ptr<Destructible> jit_tracker;               // JitTracker
+  std::unique_ptr<Destructible> perf_features_tracker;     // FeaturesTracker
   // clang-format on
 
   // These fields are trace readers which will be called by |forwarding_parser|
