@@ -24,6 +24,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eea7fac_d92035eb",
+        "filename": "src/trace_processor/db/column/data_layer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-09T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37a82b14_a4f412d8",
+      "range": {
+        "startLine": 293,
+        "startChar": 0,
+        "endLine": 302,
+        "endChar": 46
+      },
+      "revId": "b12d49df062ee9864fd5de11304d510d7494f67d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "67448e87_f9bc430e",
@@ -47,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "439e6b09_5c6f2f26",
+        "filename": "src/trace_processor/db/column/selector_overlay.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-09T06:23:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67448e87_f9bc430e",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 3
+      },
+      "revId": "b12d49df062ee9864fd5de11304d510d7494f67d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5b207af0_4bc9fd70",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-05-08T14:10:09Z",
       "side": 1,
       "message": "This doesn\u0027t seem right? Won\u0027t this return nulls?",
+      "range": {
+        "startLine": 693,
+        "startChar": 3,
+        "endLine": 714,
+        "endChar": 9
+      },
+      "revId": "b12d49df062ee9864fd5de11304d510d7494f67d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf00f6ab_abc77446",
+        "filename": "src/trace_processor/db/column/string_storage.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1947781
+      },
+      "writtenOn": "2024-05-09T06:23:21Z",
+      "side": 1,
+      "message": "I don\u0027t understand. This is the less comparator for strings. Same as for stable sort less.",
+      "parentUuid": "5b207af0_4bc9fd70",
       "range": {
         "startLine": 693,
         "startChar": 3,
