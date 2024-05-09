@@ -43,10 +43,9 @@ namespace {
 template <typename Comparator>
 void IndexSearchWithComparator(uint32_t val, DataLayerChain::Indices& indices) {
   indices.tokens.erase(
-      std::remove_if(indices.tokens.begin(), indices.tokens.end(),
-                     [val](const DataLayerChain::Indices::Token& idx) {
-                       return !Comparator()(idx.index, val);
-                     }),
+      std::remove_if(
+          indices.tokens.begin(), indices.tokens.end(),
+          [val](const Token& idx) { return !Comparator()(idx.index, val); }),
       indices.tokens.end());
 }
 
@@ -335,11 +334,34 @@ void IdStorage::ChainImpl::Distinct(Indices& indices) const {
   PERFETTO_TP_TRACE(metatrace::Category::DB, "IdStorage::ChainImpl::Distinct");
   std::unordered_set<uint32_t> s;
   indices.tokens.erase(
-      std::remove_if(indices.tokens.begin(), indices.tokens.end(),
-                     [&s](const Indices::Token& idx) {
-                       return !s.insert(idx.index).second;
-                     }),
+      std::remove_if(
+          indices.tokens.begin(), indices.tokens.end(),
+          [&s](const Token& idx) { return !s.insert(idx.index).second; }),
       indices.tokens.end());
+}
+
+std::optional<Token> IdStorage::ChainImpl::MaxElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "IdStorage::ChainImpl::MaxElement");
+  auto tok = std::max_element(
+      indices.tokens.begin(), indices.tokens.end(),
+      [](const Token& a, const Token& b) { return a.index < b.index; });
+  if (tok == indices.tokens.end()) {
+    return std::nullopt;
+  }
+  return *tok;
+}
+
+std::optional<Token> IdStorage::ChainImpl::MinElement(Indices& indices) const {
+  PERFETTO_TP_TRACE(metatrace::Category::DB,
+                    "IdStorage::ChainImpl::MinElement");
+  auto tok = std::min_element(
+      indices.tokens.begin(), indices.tokens.end(),
+      [](const Token& a, const Token& b) { return a.index > b.index; });
+  if (tok == indices.tokens.end()) {
+    return std::nullopt;
+  }
+  return *tok;
 }
 
 void IdStorage::ChainImpl::Serialize(StorageProto* storage) const {
