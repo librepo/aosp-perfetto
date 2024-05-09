@@ -191,6 +191,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18dcdd0d_45888a01",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 18
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-09T06:30:17Z",
+      "side": 1,
+      "message": "Switching to \"TraceSliceOrThreadSection\" since our purpose here is to highlight a part of a slice or thread that needs attention. There is indeed no need to specifically mention thread state as the only information provided in the message are the thread id and start and end timestamp, developers can get which thread state to focus on from the slow start reason description.",
+      "parentUuid": "d5c8defd_34f803eb",
+      "range": {
+        "startLine": 289,
+        "startChar": 13,
+        "endLine": 289,
+        "endChar": 31
+      },
+      "revId": "cb92900af978e02890beb5838cf1abc6e9a3d44e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "656e171d_a6480b29",

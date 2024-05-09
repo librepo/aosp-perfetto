@@ -22,6 +22,30 @@
       },
       "revId": "9863bab94d35f4f3182b2c8c854341e11431fe22",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7c5de9b_eb443309",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 20
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-09T06:30:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adb03269_c03ebcc0",
+      "range": {
+        "startLine": 288,
+        "startChar": 7,
+        "endLine": 288,
+        "endChar": 13
+      },
+      "revId": "9863bab94d35f4f3182b2c8c854341e11431fe22",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
