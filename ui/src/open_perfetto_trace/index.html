@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang='en-us'>
+
+<body>
+
+  <script src="open_perfetto_trace_bundle.js"></script>
+
+<div style="display: flex; flex-direction: column; max-width: 800px;">
+  <select id='trace_source' size='5'>
+    <option>https://storage.googleapis.com/perfetto-misc/example_android_trace_15s</option>
+    <option selected>https://storage.googleapis.com/perfetto-misc/chrome_example_wikipedia.perfetto_trace.gz</option>
+  </select>
+  <input type='button' value='Fetch and open selected trace' id='fetch'>
+  <progress id='progress' value="0" style="width: 100%;">
+</div>
+
+<script type='text/javascript'>
+
+const args = {};
+
+if (location.host.startsWith('127.0.0.1') ||
+    location.host.startsWith('localhost')) {
+  args.perfettoUrl = `${location.protocol}//${location.host}`;
+}
+
+document.getElementById('fetch').addEventListener('click', () => {
+  const traceUrl = document.getElementById('trace_source').value;
+  open_perfetto_trace.fetchAndOpenTrace(traceUrl, args, {
+    onProgress: (loaded, total) => {
+      document.getElementById('progress').value = loaded/total;
+    }
+  });
+});
+
+</script>
+</body>
+</html>
+
