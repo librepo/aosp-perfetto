@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5467103_a39729da",
+        "filename": "src/trace_redaction/process_thread_timeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1080238
+      },
+      "writtenOn": "2024-05-10T18:28:06Z",
+      "side": 1,
+      "message": "nit: couple of",
+      "range": {
+        "startLine": 88,
+        "startChar": 5,
+        "endLine": 88,
+        "endChar": 11
+      },
+      "revId": "3d303f81cb715399b42ccc71cd0389f8c54c1eb3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
