@@ -148,8 +148,8 @@ inline void MaybeSerializeLastLogsForCrashReporting() {}
                           __LINE__, ##__VA_ARGS__);                           \
   } while (0)
 #elif defined(PERFETTO_DISABLE_LOG)
-#define PERFETTO_XLOG(level, fmt, ...) ::perfetto::base::ignore_result(level, \
-                                fmt, ##__VA_ARGS__)
+#define PERFETTO_XLOG(level, fmt, ...) \
+  ::perfetto::base::ignore_result(level, fmt, ##__VA_ARGS__)
 #else
 #define PERFETTO_XLOG(level, fmt, ...)                                      \
   ::perfetto::base::LogMessage(level, ::perfetto::base::Basename(__FILE__), \
@@ -169,6 +169,20 @@ inline void MaybeSerializeLastLogsForCrashReporting() {}
     ::perfetto::base::MaybeSerializeLastLogsForCrashReporting(); \
     __builtin_trap();                                            \
     __builtin_unreachable();                                     \
+  } while (0)
+#endif
+
+#if defined(_MSC_VER)
+#define PERFETTO_IMMEDIATE_CRASH_NO_LOGGING() \
+  do {                                        \
+    __debugbreak();                           \
+    __assume(0);                              \
+  } while (0)
+#else
+#define PERFETTO_IMMEDIATE_CRASH_NO_LOGGING() \
+  do {                                        \
+    __builtin_trap();                         \
+    __builtin_unreachable();                  \
   } while (0)
 #endif
 
