@@ -42,6 +42,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a6794f_87ecc8fb",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-10T05:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed3c8f29_4f50397c",
+      "range": {
+        "startLine": 299,
+        "startChar": 40,
+        "endLine": 299,
+        "endChar": 42
+      },
+      "revId": "20b9d77c235014b8210ed53ebf9c0a60e92b0cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e424956_7210079e",
@@ -107,6 +131,30 @@
       "side": 1,
       "message": "Hi Anna, thanks a lot for the detailed review. I took another look at the history as to how we came up with the current message, you are right, they don\u0027t have to be mixed. For each slow start reason, the sections should be either slices or threads, but not a mix of both. I am making a change and separate them into two messages.",
       "parentUuid": "1e424956_7210079e",
+      "range": {
+        "startLine": 323,
+        "startChar": 10,
+        "endLine": 323,
+        "endChar": 35
+      },
+      "revId": "20b9d77c235014b8210ed53ebf9c0a60e92b0cc4",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c05aeef_bb89c089",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 22
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1647205
+      },
+      "writtenOn": "2024-05-10T05:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f21e1d53_1f30451a",
       "range": {
         "startLine": 323,
         "startChar": 10,
