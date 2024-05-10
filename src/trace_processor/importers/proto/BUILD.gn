@@ -26,6 +26,8 @@ source_set("minimal") {
     "chrome_system_probes_parser.h",
     "default_modules.cc",
     "default_modules.h",
+    "interning_args_writer.cc",
+    "interning_args_writer.h",
     "jit_tracker.cc",
     "jit_tracker.h",
     "memory_tracker_snapshot_module.cc",
