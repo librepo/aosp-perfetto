@@ -18,6 +18,23 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49a4d59a_1a1c5177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-05-10T17:52:10Z",
+      "side": 1,
+      "message": "I don\u0027t mean to step on anyone\u0027s toes, but I\u0027m sharing my thoughts (from the perspective of a consumer of these protos) so we are on the same page.",
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9549ee36_7d15b2bc",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-05-10T06:43:28Z",
       "side": 1,
       "message": "What is this value?",
+      "range": {
+        "startLine": 302,
+        "startChar": 6,
+        "endLine": 302,
+        "endChar": 20
+      },
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5cde98_8ca0eefe",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-05-10T17:52:10Z",
+      "side": 1,
+      "message": "I think it\u0027s probably meant to be `THRESHOLD_UNIT_UNSPECIFIED`.",
+      "parentUuid": "9549ee36_7d15b2bc",
       "range": {
         "startLine": 302,
         "startChar": 6,
@@ -78,6 +119,30 @@
           ]
         }
       ],
+      "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a71fb7ce_457db02e",
+        "filename": "protos/perfetto/metrics/android/startup_metric.proto",
+        "patchSetId": 24
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1079424
+      },
+      "writtenOn": "2024-05-10T17:52:10Z",
+      "side": 1,
+      "message": "My interpretation: When `higher_expected` is true, an app startup is considered performant (good) if `actual_value` is higher than `expected_value`.\n\nDo you have any suggestions on the field\u0027s naming or the comment\u0027s wording?",
+      "parentUuid": "ddc4865d_c9c6a1df",
+      "range": {
+        "startLine": 310,
+        "startChar": 18,
+        "endLine": 310,
+        "endChar": 33
+      },
       "revId": "e652abb9287b44b5472733ff3c66aad85306db1f",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
