@@ -495,7 +495,7 @@ class TrackEventDataSource
   static void SetTrackDescriptor(const Track& track,
                                  const protos::gen::TrackDescriptor& desc) {
     PERFETTO_DCHECK(track.uuid == desc.uuid());
-    TrackRegistry::Get()->UpdateTrack(track, desc.SerializeAsString());
+    TrackRegistry::Get()->UpdateTrack(track, desc);
     Base::template Trace([&](typename Base::TraceContext ctx) {
       TrackEventInternal::WriteTrackDescriptor(
           track, ctx.tls_inst_->trace_writer.get(), ctx.GetIncrementalState(),
